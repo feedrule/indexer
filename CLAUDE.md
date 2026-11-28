@@ -101,7 +101,8 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   today, pinned posts dated 2099/9999, theme defaults, typos, mostly good personal blogs): the parser drops item dates
   later than now + `feed.FUTURE_MARGIN` (1 day) for `last_item_date` and each recent post's date (an item with only such
   dates is undated), so the feed is sorted and kept listed by its real posts; all dates in the future gives no date (not
-  listed, like an undated feed). No penalty otherwise; proposals show `future_dated`.
+  listed, like an undated feed). No penalty otherwise; proposals show `future_dated`. Feeds checked before the
+  guard: changeset `003-recheck-future-dates` (asked 2026-11-29) marks their inputs never checked, so the next run rechecks them first.
 - Batches: the `--batch` most outdated inputs, never checked first, then oldest `last_checked_at` (ties random);
   none checked within `--check-cooldown-minutes` (1440, agreed 2026-11-22); storing a
   row sets `inputs.last_checked_at` whatever the outcome.

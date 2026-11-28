@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-recheck-future-dates
+      author: feedrule-indexer
+      comment: >-
+        Feeds checked before the parser ignored item dates more than a day ahead
+        (feed.FUTURE_MARGIN) kept a newest item date in the future (2099, 9999...), which sorted
+        them first. Mark their inputs never checked, so the next check run picks them first and
+        stores their real date. Nothing is deleted or guessed. Asked by the user on 2026-11-29.
+      changes:
+        - sql:
+            sql: >-
+              UPDATE inputs SET last_checked_at = NULL
+              WHERE url IN (
+                SELECT url FROM health_checks
+                WHERE error IS NULL AND last_item_date > checked_at + interval '1 day'
+              )
