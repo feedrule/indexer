@@ -760,10 +760,10 @@ def test_source_selector_lists_the_page_sources_in_order() -> None:
     html = page(topic)
     options = re.findall(r'<option value="([^"]*)">([^<]*)</option>', html)
     assert options == [
-        ("", "All sources (4)"),
-        ("kagisearch/smallweb", "kagisearch/smallweb (2)"),
-        ("data/proposals/", "data/proposals/ (1)"),
-        ("Unknown", "Unknown (1)"),
+        ("", "All sources (4 feeds)"),
+        ("kagisearch/smallweb", "kagisearch/smallweb (2 feeds)"),
+        ("data/proposals/", "data/proposals/ (1 feed)"),
+        ("Unknown", "Unknown (1 feed)"),
     ]
     assert sorted(re.findall(r'<tr data-source="([^"]*)">', html)) == [
         "Unknown",
