@@ -6,35 +6,16 @@ import contextlib
 import os
 import sys
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
-from datetime import date
 from pathlib import Path
 
 from indexer.db import DEFAULT_DATABASE_URL, Database
 from indexer.net.fetch import FetchConfig, open_fetcher
-from indexer.proposals.run import Proposal
-from indexer.proposals.scoring import sort_by_score
-from indexer.proposals.training import TrainingError, cached_model
 from indexer.sources import SourceError, SourcesConfig, load_config
 from indexer.text.embeddings import EmbeddingsError
 from indexer.text.language import MODEL_ENV, LanguageModel
 from indexer.text.topics import TopicModel, TopicsError
 
 type BodyFetch = Callable[..., Awaitable[bytes]]  # fetch(url, headers=None) -> body
-
-
-def scored_proposals(
-    proposals: list[Proposal], training: Path, crawl: str, today: date
-) -> list[Proposal]:
-    """The proposals scored by the model trained on `training`'s files, best first; as they are
-    if there is no such file, or (with a warning) if the model can't be had."""
-    if not proposals or not training.exists():
-        return proposals
-    try:
-        model = cached_model(training)
-    except (OSError, ValueError, TrainingError) as exc:
-        print(f"warning: proposals not scored: {exc}", file=sys.stderr)
-        return proposals
-    return sort_by_score(proposals, model, crawl, today)
 
 
 def add_database_url(parser: argparse.ArgumentParser) -> None:

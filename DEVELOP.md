@@ -10,7 +10,6 @@ file doesn't repeat them.
 | --- | --- | --- | --- |
 | load feed URLs from the sources | `indexer load-inputs data/sources.toml` | `input` | `input.yml` |
 | propose old Common Crawl feeds still active | `indexer proposals` | `proposals` | `proposals.yml` |
-| run the proposal rules on given feed URLs | `indexer check-proposal URL ...` | | |
 | check the most outdated inputs | `indexer run --from-inputs` | `check` | `check.yml` |
 | write the published lists | `indexer export` | `export` | `publish.yml` |
 | delete old checks | `indexer cleanup` | `cleanup` | `cleanup.yml` |
@@ -278,19 +277,6 @@ disagree with before merging:
 ```sh
 uv run indexer review proposals/data/proposals/202611/19-041105.yaml   # from the repo root
 git -C proposals diff
-```
-
-To see what a run would make of a feed you found yourself, `indexer check-proposal URL ...`
-puts each URL through the same URL rules, check and feed rules (not the per-site and known-URL
-steps), prints its verdict (skipped by the URL rules, the rule it fails, or passes) and whether
-it is already in a proposal file (`--dir`), then the entries of those that pass, scored, as a
-proposal file would have them. It writes nothing and needs no database. It needs the language
-model, which only the image has, so run it in the `proposals` service (its mounts are the
-command's defaults: the proposal files, `training.toml` and the cached model):
-
-```sh
-docker compose build proposals   # after a code change
-docker compose run --rm --no-deps proposals check-proposal https://photographylife.com/feed
 ```
 
 The branch has no workflows of its own, so a merge starts nothing: the daily input job checks

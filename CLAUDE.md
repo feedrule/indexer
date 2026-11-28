@@ -277,10 +277,6 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
 
 - `docker compose up -d postgres && docker compose run --rm liquibase`
 - `uv run pytest`, `uv run ruff format . && uv run ruff check .`, `uv run mypy --strict src`
-- `uv run indexer check-proposal URL ...` (asked 2026-11-28): a run's URL rules, check and feed rules on feed
-  URLs given by hand (`proposals.run.check_given`, `feed_links.given_feed_url`, `run.judge`); prints verdicts and
-  the passing entries, scored; writes nothing, no database; needs the image's language model:
-  `docker compose run --rm --no-deps proposals check-proposal URL`.
 - `docker compose build` after code changes, before running services.
 
 ## Required tests

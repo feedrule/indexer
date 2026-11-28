@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow
-from indexer.proposals.feed_links import WatScan, given_feed_url, scan_wat
+from indexer.proposals.feed_links import WatScan, scan_wat
 from indexer.proposals.filters import (
     Reason,
     Rules,
@@ -144,13 +144,7 @@ async def propose(
     for start in range(0, len(to_check), _CHECK_BATCH):
         batch = to_check[start : start + _CHECK_BATCH]
         result.checked += len(batch)
-        new = []
-        for row in await check(batch):
-            verdict = judge(row, rules, wat_url)
-            if isinstance(verdict, Proposal):
-                new.append(verdict)
-            else:
-                result.rejected[verdict] += 1
+        new = [s for row in await check(batch) if (s := _judge(row, rules, wat_url, result))]
         for proposal in await _unknown(new, known, result):
             site = _site(proposal.url)
             best = by_site.get(site)
@@ -191,29 +185,16 @@ def _shortest_per_site(urls: Iterable[str], limit: int) -> list[str]:
     ]
 
 
-async def check_given(
-    urls: Sequence[str], check: _Check, rules: Rules, found_in: str
-) -> list[tuple[str, Proposal | Reason | None]]:
-    """`indexer check-proposal`: URLs given by hand through a run's URL rules, check and feed
-    rules (not the per-site and known-URL steps). Per given URL, in order: its proposal, the rule
-    it fails, or None if the URL rules skip it (not fetched)."""
-    links = {url: given_feed_url(url, rules.exclude) for url in urls}
-    to_check = sorted({link for link in links.values() if link})
-    rows = await check(to_check) if to_check else []
-    verdicts = {row.url: judge(row, rules, found_in) for row in rows}
-    return [(url, verdicts[link] if link else None) for url, link in links.items()]
-
-
-def judge(row: CheckRow, rules: Rules, found_in: str) -> Proposal | Reason:
-    """The proposal for a checked feed that passes every rule, else the first rule it fails.
-    `found_in`: where the URL was found (the WAT file)."""
+def _judge(row: CheckRow, rules: Rules, wat_url: str, result: ProposalsResult) -> Proposal | None:
+    """The proposal for a checked feed that passes every rule; else None, its reason counted."""
     if reason := rejection(row, rules):
-        return reason
+        result.rejected[reason] += 1
+        return None
     url = served_url(row, rules.exclude)
     assert url is not None and row.last_item_date is not None  # rejection() made sure
     return Proposal(
         url,
-        found_in,
+        wat_url,
         row.title,
         row.language,
         row.last_item_date,

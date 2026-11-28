@@ -75,14 +75,6 @@ def filter_page_links(page: str, links: Any, exclude: frozenset[str] = frozenset
     return kept
 
 
-def given_feed_url(url: str, exclude: frozenset[str] = frozenset()) -> str | None:
-    """A feed URL given by hand, through the same rules as a page's feed link (`filter_page_links`:
-    on https, session parameters stripped, shaped like a feed URL, ...); None if they skip it."""
-    link = {"rel": "alternate", "type": "application/rss+xml", "url": url}
-    kept = filter_page_links("", [link], exclude)
-    return kept[0] if kept else None
-
-
 def is_unwanted(url: str) -> bool:
     """On a free domain or matching a rejected pattern: checked on the links before fetching,
     and again on the URL a feed is served from after redirects."""
