@@ -12,7 +12,10 @@
 <section id="review" hidden>
 <div class="rv-bar">
 <p id="stats" class="rv-stats"></p>
+<span class="rv-out">
+<button id="copy" class="button ghost" type="button" title="Copy the file with your decisions, to paste on GitHub's edit page">Copy the file</button>
 <button id="download" class="button" type="button">Download the file</button>
+</span>
 </div>
 <p id="saved" class="muted rv-note"></p>
 <div class="rv-actions">
@@ -29,7 +32,7 @@
 // Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml): from its proposals-<stamp>
 // branch, else (merged) from the proposals branch. The file is untrusted text: it is parsed with
 // js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
-// URLs become links. The download is the original text with, for each decided feed, its
+// URLs become links. The download (or copy) is the original text with, for each decided feed, its
 // accept/learn/reason lines replaced (as proposals/review.py does), every edited feed read back
 // and checked to differ only in those keys. Nothing is stored: a reload starts over.
 (() => {
@@ -120,7 +123,7 @@
     const left = n - tally.accept - tally.reject - tally.unsure;
     stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`;
     $("saved").textContent = dirty
-      ? `${left ? `${left} undecided feeds keep accept: false (they count as rejected). ` : ""}Not downloaded yet.`
+      ? `${left ? `${left} undecided feeds keep accept: false (they count as rejected). ` : ""}Not downloaded or copied yet.`
       : "";
     $("prev").disabled = at === 0;
     for (const b of document.querySelectorAll("[data-verdict], [data-reason]")) {
@@ -132,11 +135,14 @@
     page.replaceChildren();
     if (at >= n) {
       page.append(el("h2", null, left ? `End of the file: ${left} feeds left undecided.` : "All feeds reviewed."));
-      const p = el("p", null, "Download the file, then upload it to the branch ");
-      const up = el("a", null, file.branch);
+      const p = el("p", null, "Copy the file and paste it over the whole file on its ");
+      const ed = el("a", null, "edit page");
+      ed.href = `${REPO}/edit/${file.branch}/${file.path}`;
+      const up = el("a", null, "upload it");
       up.href = `${REPO}/upload/${file.branch}/${file.path.slice(0, file.path.lastIndexOf("/"))}`;
-      up.rel = "noopener";
-      p.append(up, " (same name: it replaces the file) and merge the branch as its summary says.");
+      for (const a of [ed, up]) { a.rel = "noopener"; a.target = "_blank"; }
+      p.append(ed, `, or download it and `, up, ` to the branch ${file.branch} (same name: it replaces`,
+        " the file); then merge the branch as its summary says.");
       page.append(p);
       return;
     }
@@ -198,14 +204,35 @@
     scrollTo(0, 0);
   };
 
-  const download = () => {
-    let text;
+  // The file with the decisions, or null (and why, in the status line) if an edit fails its check.
+  const output = (what) => {
     try {
-      text = file.header + file.pieces.map((p, i) => (file.decisions[i] ? edit(p, file.decisions[i]) : p)).join("");
+      return file.header + file.pieces.map((p, i) => (file.decisions[i] ? edit(p, file.decisions[i]) : p)).join("");
     } catch (e) {
-      status.textContent = `Not downloaded: ${e.message}`;
+      status.textContent = `Not ${what}: ${e.message}`;
+      return null;
+    }
+  };
+
+  const copy = async () => {
+    const text = output("copied");
+    if (text == null) return;
+    const button = $("copy");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      status.textContent = "The browser did not allow copying: download the file instead.";
       return;
     }
+    dirty = false;
+    render();
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = "Copy the file"; }, 2000);
+  };
+
+  const download = () => {
+    const text = output("downloaded");
+    if (text == null) return;
     const a = el("a");
     a.href = URL.createObjectURL(new Blob([text], { type: "application/yaml" }));
     a.download = file.path.slice(file.path.lastIndexOf("/") + 1);
@@ -220,7 +247,7 @@
   const load = async (stamp) => {
     const m = STAMP.exec(stamp);
     if (!m) { status.textContent = "A proposal looks like 20261128-161818."; return; }
-    if (dirty && !confirm("Your decisions on this file are not downloaded. Load another one?")) return;
+    if (dirty && !confirm("Your decisions on this file are not downloaded or copied. Load another one?")) return;
     const path = `data/proposals/${m[1]}/${m[2]}-${m[3]}.yaml`;
     status.textContent = "Loading…";
     review.hidden = true;
@@ -262,6 +289,7 @@
   }
   $("prev").addEventListener("click", () => { if (at > 0) { at--; render(); } });
   $("download").addEventListener("click", download);
+  $("copy").addEventListener("click", copy);
   $("pick").addEventListener("submit", (e) => {
     e.preventDefault();
     load($("stamp").value.trim() || $("open").value);

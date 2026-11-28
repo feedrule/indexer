@@ -238,10 +238,10 @@ git push origin proposals && git push origin --delete proposals-20261119-041105
 `proposals-*` branches (GitHub's API, anonymous), loads that proposal's file from its branch over
 raw.githubusercontent.com (or, once merged, from `proposals`) and shows one feed at a time: Accept
 (`a`), Reject (`r`, or `1`–`9` for a reason), Unsure (`u`), Previous (`←`). "Download the file"
-gives the same file with `accept`, `learn` and `reason` set as `indexer review` sets them, only
+(or "Copy the file", to paste over the file on GitHub's edit page on the branch) gives the same file with `accept`, `learn` and `reason` set as `indexer review` sets them, only
 on the feeds decided (the others keep `accept: false`, so they count as rejected); each edited
-feed is read back and must differ only in those keys. Upload it to the branch (same name, it
-replaces the file), then merge as above. Nothing is stored in the browser: a reload starts over,
+feed is read back and must differ only in those keys. Paste it on the edit page, or upload it to
+the branch (same name, it replaces the file), then merge as above. Nothing is stored in the browser: a reload starts over,
 and the page warns before leaving with decisions not downloaded. It parses YAML with js-yaml
 4.1.0 (MIT, `src/indexer/publish/js-yaml.min.js`, `dist/` of the npm package, its sha512
 integrity checked; replace the file to update it), core schema only, and shows the file's text
