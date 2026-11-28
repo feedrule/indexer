@@ -53,14 +53,18 @@ one town told by a local historian).
 - `seo`: content made to rank or to earn commissions: generic how-to and product-news filler,
   short product blurbs, gift guides, deals, seasonal lists, "food holidays" calendars and
   sponsored recipes as the main content, meta-tag descriptions ("Discover…", "Learn…"), guest
-  posts promoting the guest's business or book, blog tours.
+  posts promoting the guest's business or book, blog tours. Also a feed whose posts are mostly
+  titled like search queries or numbered idea lists ("Can I Give Peanut Butter to Babies?", "20
+  Bedroom Design Ideas") or are generic "Whether you're…" guides, with categories that read as
+  search keywords, even under one person's name.
 - `republished`: content from elsewhere: syndicated or scraped articles, a TV or radio
   station's feed that is mostly wire copy, teasers of other sites' news, link aggregators and
-  link roundups with no writing of their own, content farms (generic entertainment or music
-  news under stock bylines, many sites alike). An author republishing their own work first
-  printed elsewhere is not `republished`: judge the writing.
-- `machine`: generated listings with no writing: jobs, packages, products, fonts, maps,
-  version releases.
+  link roundups with no writing of their own, a fan site reposting a game's or company's
+  official news, content farms (generic entertainment or music news under stock bylines, many
+  sites alike). An author republishing their own work first printed elsewhere is not
+  `republished`: judge the writing.
+- `machine`: listings with no writing: jobs, packages, products, fonts, maps, version
+  releases, playlists.
 - `forum`: forums, issue trackers, discussion boards, a feed of someone's comments on other
   sites.
 - `unsafe`: scams, spam, gambling, adult content, piracy (sharing copies of films, music, books
@@ -113,6 +117,7 @@ https://www.enterprisetimes.co.uk/feed/podcast/enterprise-times/ | who: a trade 
 https://anubhavmunjaal.com/feed/ | who: a web consultant, stories about their clients | for: prospects | reject commercial
 https://theseventhart.info/feed/ | who: a film critic, own reviews first printed in a festival daily | for: cinephiles | accept -
 https://www.product-reviews.net/feed/ | who: a filler site, chocolate bars and patch notes | for: search engines | reject seo
+https://www.mylittlemoppet.com/feed/ | who: a parenting blogger; search-query titles and keyword categories | for: searchers | reject seo
 https://thedeliciouslife.com/feed/ | who: a food blogger; a produce list, a holidays calendar, a sponsored recipe | for: searchers | reject seo
 https://www.tusharmangl.com/feeds/posts/default | who: guest posts by company founders | for: promotion | reject seo
 https://wordlesstech.com/feed/ | who: one-line teasers of others' news | for: clicks | reject republished
