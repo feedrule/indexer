@@ -31,8 +31,9 @@ school newspaper, a university's news. For each feed, answer two questions first
 
 **Accept** a feed written by people for readers interested in its subject, mainstream or niche:
 a personal blog, a writer, a researcher, a hobbyist, a magazine, a newsletter, a well-known
-news outlet (see News below), a political blog of any side, a project's blog, a podcast. A narrow subject is fine (knitting patterns, Rust compilers,
-birdwatching in Norway, the history of one town told by a local historian).
+news outlet (see News below), a political blog of any side, a project's blog, a podcast. A
+narrow subject is fine (knitting patterns, Rust compilers, birdwatching in Norway, the history of
+one town told by a local historian).
 
 **Reject** the rest, with one reason:
 
@@ -41,31 +42,38 @@ birdwatching in Norway, the history of one town told by a local historian).
   university department, a county extension office, a company's staff news, a small
   community's paper made mostly of obituaries, classifieds and school sports.
 - `press`: an organisation announcing itself to the press: news releases from companies,
-  universities or PR wires, often with a press contact, or every post opening with the same
+  universities or PR wires, often with a press contact; an NGO's or a charity's statements,
+  submissions and anniversaries, however worthy its cause; or every post opening with the same
   city and date ("Mumbai, 28th November 2026:") then a promoted artist or product. A dateline
   alone is normal in real news.
 - `commercial`: a business's own marketing: a shop, an agency, a service provider, a product's
-  own blog (its releases and announcements), a marketer selling a method.
+  own blog (its releases and announcements), a marketer selling a method, a consultant's
+  stories about their clients, a trade site's podcast or roundtable of vendors' executives
+  talking about their products.
 - `seo`: content made to rank or to earn commissions: generic how-to and product-news filler,
   short product blurbs, gift guides and deals as the main content, meta-tag descriptions
   ("Discover…", "Learn…"), guest posts promoting the guest's business or book, blog tours.
 - `republished`: content from elsewhere: syndicated or scraped articles, a TV or radio
   station's feed that is mostly wire copy, teasers of other sites' news, link aggregators and
-  link roundups with no writing of their own, content farms (generic entertainment or music news under stock bylines,
-  many sites alike).
+  link roundups with no writing of their own, content farms (generic entertainment or music
+  news under stock bylines, many sites alike). An author republishing their own work first
+  printed elsewhere is not `republished`: judge the writing.
 - `machine`: generated listings with no writing: jobs, packages, products, fonts, maps,
   version releases.
-- `forum`: forums, issue trackers, discussion boards.
+- `forum`: forums, issue trackers, discussion boards, a feed of someone's comments on other
+  sites.
 - `unsafe`: scams, spam, gambling, adult content, piracy (sharing copies of films, music, books
   or software: "vinyl rip … FLAC", download links, file hosts), and posts that promote conspiracy
   theories, election-fraud claims, medical misinformation or hatred of a group of people.
 - `other`: anything else not worth following.
 
-Five cases need care:
+Four cases need care:
 
-- **A church, a school or a local group** is `notices` unless its posts are clearly written for
-  outsiders: a known theologian's essays, a teacher writing about teaching for other teachers.
-  Service times, sermons for the congregation, school sports and events are `notices`.
+- **An organisation** (a church, a school, a local group, a company, a charity) is `notices`,
+  `press` or `commercial` unless its posts are clearly written for outsiders interested in the
+  subject: a known theologian's essays, a teacher writing about teaching for other teachers, an
+  opera company's essays on the history of its operas. Service times, sermons for the
+  congregation, school sports, events, statements and product news are not.
 - **Affiliate links or `sponsored: true` alone** don't make a feed `seo`: a writer linking to
   their own books, or a real news site that also posts deals, is judged by what it mostly
   publishes.
@@ -98,6 +106,11 @@ https://www.cavsconnect.com/feed/ | who: a high school's student paper | for: it
 https://www.lyndaleucc.org/feed/ | who: a church, sermons and prayers | for: its congregation | reject notices
 https://cvm.missouri.edu/feed/ | who: a university college, news releases | for: the press | reject press
 https://opensprinkler.com/feed/ | who: a product's maker, firmware releases | for: its customers | reject commercial
+https://www.seattleoperablog.com/feeds/posts/default | who: an opera company, essays on composers and works | for: opera lovers | accept -
+https://www.icj.org/feed/ | who: a human-rights NGO, its statements and legal briefs | for: the press | reject press
+https://www.enterprisetimes.co.uk/feed/podcast/enterprise-times/ | who: a trade site, vendors' executives on their products | for: buyers | reject commercial
+https://anubhavmunjaal.com/feed/ | who: a web consultant, stories about their clients | for: prospects | reject commercial
+https://theseventhart.info/feed/ | who: a film critic, own reviews first printed in a festival daily | for: cinephiles | accept -
 https://www.product-reviews.net/feed/ | who: a filler site, chocolate bars and patch notes | for: search engines | reject seo
 https://www.tusharmangl.com/feeds/posts/default | who: guest posts by company founders | for: promotion | reject seo
 https://wordlesstech.com/feed/ | who: one-line teasers of others' news | for: clicks | reject republished
