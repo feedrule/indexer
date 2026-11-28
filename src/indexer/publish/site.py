@@ -31,7 +31,6 @@ from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescap
 if TYPE_CHECKING:
     from indexer.publish.export import ListedFeed, Topic
 
-from indexer.proposals.training import REJECT_REASONS
 
 PAGE_ROWS = 200  # feeds on a topic page (the first ones of its feeds.opml)
 SHOWN_ROWS = 20  # of those, shown at first; "Show more" reveals as many again
@@ -234,9 +233,9 @@ def render_preview_page(
 def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> str:
     """The proposal review page (docs/review/index.html): its script lists the open proposals-*
     branches, loads one's file from raw.githubusercontent.com (or a merged one from the
-    proposals branch), shows one feed at a time to accept, reject (with an optional reason) or
-    mark unsure, and downloads the file with those decisions. Nothing is stored. noindex and not
-    in the sitemap."""
+    proposals branch), shows one feed at a time to accept, reject (no reason: a reject drops
+    any reason line) or mark unsure, and downloads the file with those decisions. Nothing is
+    stored. noindex and not in the sitemap."""
     return _env.get_template("review.html").render(
         title="Review proposals",
         description="Review proposed feeds one at a time.",
@@ -247,7 +246,6 @@ def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> 
         raw_repo=RAW_REPO,
         proposal_refs=PROPOSAL_REFS,
         repo_url=REPO,
-        reasons=REJECT_REASONS,
         js_yaml=JS_YAML,
         noindex=True,
     )

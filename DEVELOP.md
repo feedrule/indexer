@@ -237,7 +237,7 @@ git push origin proposals && git push origin --delete proposals-20261119-041105
 **On the site.** `review/?p=<yyyymmdd-HHMMSS>` on the website (the summary links it) lists the open
 `proposals-*` branches (GitHub's API, anonymous), loads that proposal's file from its branch over
 raw.githubusercontent.com (or, once merged, from `proposals`) and shows one feed at a time: Accept
-(`a`), Reject (`r`, or `1`–`9` for a reason), Unsure (`u`), Previous (`←`). "Download the file"
+(`a`), Reject (`r`; no reason, and a reject drops any `reason` line), Unsure (`u`), Previous (`←`). "Download the file"
 (or "Copy the file", to paste over the file on GitHub's edit page on the branch) gives the same file with `accept`, `learn` and `reason` set as `indexer review` sets them, only
 on the feeds decided (the others keep `accept: false`, so they count as rejected); each edited
 feed is read back and must differ only in those keys. Paste it on the edit page, or upload it to

@@ -133,7 +133,7 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   missing posts say none saved yet; an "Imported from <source name> (<license>)" line, the name linking the index's `#sources` table (previews keep no source URL); `noindex`, not in the sitemap.
   **Review page** (asked 2026-11-28): `docs/review/?p=<yyyymmdd-HHMMSS>` (`templates/review.html`) lists the open
   `proposals-*` branches (GitHub API, anonymous, CORS), loads the file from that branch on raw (else from `proposals`),
-  one feed at a time: Accept / Reject (optional reason buttons, `REJECT_REASONS`) / Unsure, Previous, stats (left first);
+  one feed at a time: Accept / Reject (no reason: removed 2026-11-28 at the user's request; a reject drops any reason line) / Unsure, Previous, stats (left first);
   "Download the file" / "Copy the file" (clipboard, asked 2026-11-28, to paste on GitHub's edit page) = the original text with only the decided feeds' accept/learn/reason lines replaced (as
   `review.py`'s `_edit`), read back and checked; the operator uploads it to the branch. **No localStorage** (user's
   choice: keep it simple; a beforeunload warning instead). Parsed with vendored js-yaml 4.1.0 (`publish/js-yaml.min.js`,

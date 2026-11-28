@@ -24,7 +24,6 @@
 <button data-verdict="reject" class="button ghost" type="button" title="Reject (r)">Reject <kbd>r</kbd></button>
 <button data-verdict="unsure" class="button ghost" type="button" title="Unsure (u)">Unsure <kbd>u</kbd></button>
 </div>
-<div id="reasons" class="rv-reasons"><span class="muted">Reject as:</span></div>
 <article id="feed" class="pv rv-feed"></article>
 </section>
 <script src="../{{ js_yaml }}"></script>
@@ -33,11 +32,10 @@
 // branch, else (merged) from the proposals branch. The file is untrusted text: it is parsed with
 // js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
 // URLs become links. The download (or copy) is the original text with, for each decided feed, its
-// accept/learn/reason lines replaced (as proposals/review.py does), every edited feed read back
-// and checked to differ only in those keys. Nothing is stored: a reload starts over.
+// accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
+// edited feed read back and checked to differ only in those keys. Nothing is stored: a reload starts over.
 (() => {
   const RAW = {{ raw_repo|tojson }}, REFS = {{ proposal_refs|tojson }}, REPO = {{ repo_url|tojson }};
-  const REASONS = {{ reasons|list|tojson }};
   const STAMP = /^(\d{6})(\d{2})-(\d{6})$/, KEYS = ["accept", "learn", "reason"];
   const $ = (id) => document.getElementById(id);
   const status = $("status"), review = $("review"), page = $("feed"), stats = $("stats");
@@ -85,11 +83,7 @@
     }
     return feed;
   };
-  const keysOf = (d) => {
-    const keys = { accept: d.verdict === "accept", learn: d.verdict !== "unsure" };
-    if (d.reason) keys.reason = d.reason;
-    return keys;
-  };
+  const keysOf = (d) => ({ accept: d.verdict === "accept", learn: d.verdict !== "unsure" });
   const without = (feed) => {
     const rest = { ...feed };
     for (const k of KEYS) delete rest[k];
@@ -126,10 +120,8 @@
       ? `${left ? `${left} undecided feeds keep accept: false (they count as rejected). ` : ""}Not downloaded or copied yet.`
       : "";
     $("prev").disabled = at === 0;
-    for (const b of document.querySelectorAll("[data-verdict], [data-reason]")) {
-      const mine = d[at] && (b.dataset.verdict ? d[at].verdict === b.dataset.verdict
-        : d[at].verdict === "reject" && d[at].reason === b.dataset.reason);
-      b.classList.toggle("on", Boolean(mine));
+    for (const b of document.querySelectorAll("[data-verdict]")) {
+      b.classList.toggle("on", Boolean(d[at] && d[at].verdict === b.dataset.verdict));
       b.disabled = at >= n;
     }
     page.replaceChildren();
@@ -195,9 +187,9 @@
     page.append(list);
   };
 
-  const decide = (verdict, reason) => {
+  const decide = (verdict) => {
     if (!file || at >= file.feeds.length) return;
-    file.decisions[at] = { verdict, reason: verdict === "reject" ? reason || null : null };
+    file.decisions[at] = { verdict };
     dirty = true;
     at++;
     render();
@@ -276,14 +268,6 @@
     }
   };
 
-  for (const [i, reason] of REASONS.entries()) {
-    const b = el("button", "button ghost small", reason);
-    b.type = "button";
-    b.dataset.reason = reason;
-    if (i < 9) { b.title = `Reject: ${reason} (${i + 1})`; b.append(" ", el("kbd", null, String(i + 1))); }
-    b.addEventListener("click", () => decide("reject", reason));
-    $("reasons").append(b);
-  }
   for (const b of document.querySelectorAll("[data-verdict]")) {
     b.addEventListener("click", () => decide(b.dataset.verdict));
   }
@@ -302,7 +286,6 @@
     else if (k === "r") decide("reject");
     else if (k === "u") decide("unsure");
     else if (k === "arrowleft" && at > 0) { at--; render(); }
-    else if (/^[1-9]$/.test(k) && REASONS[k - 1]) decide("reject", REASONS[k - 1]);
     else return;
     e.preventDefault();
   });

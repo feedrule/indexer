@@ -11,7 +11,6 @@ from pathlib import Path
 import pytest
 from defusedxml import ElementTree as SafeET
 
-from indexer.proposals.training import REJECT_REASONS
 from indexer.publish.export import (
     LINKS_MAX,
     MARKER,
@@ -586,7 +585,7 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert "/^(\\d{6})(\\d{2})-(\\d{6})$/" in html  # the only parameter: a proposal's stamp
     assert '"https://raw.githubusercontent.com/feedrule/indexer/"' in html
     assert "matching-refs/heads/proposals-" in html
-    assert f"REASONS = {json.dumps(list(REJECT_REASONS), separators=(',', ':'))};" in html
+    assert "REASONS" not in html and "data-reason" not in html  # a reject takes no reason
     assert "schema: jsyaml.CORE_SCHEMA" in html
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
     assert "localStorage" not in html and "sessionStorage" not in html  # nothing is stored
