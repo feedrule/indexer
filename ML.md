@@ -384,6 +384,7 @@ for word in ("press", "rust", "diary"):
 # weight of 'rust' towards rejected: -0.97
 # weight of 'diary' towards rejected: -0.97
 
+
 # Inference: a new text goes through the same steps (unknown words are ignored).
 def p_accepted(text: str) -> float:
     row: Matrix = np.array([[text.split().count(w) for w in vocab]], dtype=float) * idf
