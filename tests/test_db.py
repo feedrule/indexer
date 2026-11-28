@@ -63,7 +63,7 @@ async def test_run_and_row_round_trip() -> None:
             "SELECT recent_posts FROM health_checks WHERE run_id = %s", (run_id,)
         )
         assert await cur.fetchone() == (
-            [{"link": "https://example.com/a", "title": "A", "description": None}],
+            [{"link": "https://example.com/a", "title": "A", "description": None, "date": None}],
         )
         cur = await conn.execute(
             "SELECT parsed_at, feed_kind, generator, title,"
