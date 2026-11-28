@@ -7,7 +7,7 @@ Commands, in pipeline order:
   export       write the published lists (output/topic/<topic>/...) and website (output/docs/)
   cleanup      delete health checks older than a few months
   drop-tables  delete every table of this project (all data); needs --yes
-  reset-proposal-checks  one-time: delete the proposal feeds' checks, recheck them first
+  recheck-proposals  one-time: mark the proposal feeds never checked, rechecked first
   topics       the topics of some text (no feed, no database): to try the topic model
   languages    the languages of some text (no feed, no database): to try the language model
   train        train the proposal filter on the reviewed proposals (data/proposals/training.toml)
@@ -30,7 +30,7 @@ from indexer.cli import (
     languages,
     load_inputs,
     proposals,
-    reset_proposal_checks,
+    recheck_proposals,
     review,
     run,
     topics,
@@ -58,7 +58,7 @@ COMMANDS: tuple[Command, ...] = (
     export,
     cleanup,
     undo,
-    reset_proposal_checks,
+    recheck_proposals,
     drop_tables,
     topics,
     embeddings,

@@ -364,19 +364,17 @@ async def test_delete_old_checks() -> None:
         await db.close()
 
 
-async def test_reset_proposal_checks() -> None:
+async def test_recheck_proposals() -> None:
     """Proposal feeds (data/proposals, or the old data/survivors) first seen more than `hours`
-    ago lose their checks and are marked never checked; newer proposals and other sources keep
-    theirs. feeds rows stay."""
+    ago are marked never checked; newer proposals and other sources are not. Nothing is
+    deleted."""
     assert DSN is not None
     base = "https://github.com/feedrule/indexer/tree/"
-    old_new = f"{base}proposals/data/proposals"
-    old_name = f"{base}develop/data/survivors"
     urls = {
-        "https://indexer-reset.example/old": old_new,  # reset
-        "https://indexer-reset.example/renamed": old_name,  # reset
-        "https://indexer-reset.example/new": old_new,  # first seen now: kept
-        "https://indexer-reset.example/list": "https://raw.example/list.txt",  # kept
+        "https://indexer-recheck.example/old": f"{base}proposals/data/proposals",  # marked
+        "https://indexer-recheck.example/renamed": f"{base}develop/data/survivors",  # marked
+        "https://indexer-recheck.example/new": f"{base}proposals/data/proposals",  # too new
+        "https://indexer-recheck.example/list": "https://raw.example/list.txt",  # not a proposal
     }
     db = await Database.connect(DSN)
     conn = db._conn
@@ -394,20 +392,19 @@ async def test_reset_proposal_checks() -> None:
         for url in urls:
             await db.insert_check(run, CheckRow(url=url, checked_at=datetime.now(UTC), title="t"))
 
-        feeds, checks = await db.reset_proposal_checks(24)
-        assert feeds >= 2 and checks >= 2  # other tests' proposal rows may count too
+        assert await db.recheck_proposals(24) >= 2  # other tests' proposal rows may count too
         cur = await conn.execute(
-            "SELECT i.url, i.last_checked_at IS NULL, count(h.url), count(f.url) FROM inputs i"
-            " LEFT JOIN health_checks h USING (url) LEFT JOIN feeds f USING (url)"
-            " WHERE i.url = ANY(%s) GROUP BY i.url, i.last_checked_at ORDER BY i.url",
+            "SELECT i.url, i.last_checked_at IS NULL, count(h.url) FROM inputs i"
+            " LEFT JOIN health_checks h USING (url) WHERE i.url = ANY(%s) GROUP BY i.url",
             (list(urls),),
         )
-        rows = {url: (never, n, f) for url, never, n, f in await cur.fetchall()}
-        assert rows["https://indexer-reset.example/old"][:2] == (True, 0)
-        assert rows["https://indexer-reset.example/renamed"][:2] == (True, 0)
-        assert rows["https://indexer-reset.example/new"][1] == 1
-        assert rows["https://indexer-reset.example/list"][1] == 1
-        assert all(f >= 1 for _, _, f in rows.values())  # feeds rows stay
+        rows = {url: (never, checks) for url, never, checks in await cur.fetchall()}
+        assert rows == {
+            "https://indexer-recheck.example/old": (True, 1),
+            "https://indexer-recheck.example/renamed": (True, 1),
+            "https://indexer-recheck.example/new": (False, 1),
+            "https://indexer-recheck.example/list": (False, 1),
+        }
     finally:
         await db.close()
 

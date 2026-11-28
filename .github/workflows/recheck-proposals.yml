@@ -1,18 +1,12 @@
-# ONE-TIME: deletes every health check of the proposal feeds (inputs.source under data/proposals,
-# or data/survivors before the rename) first seen more than 24 hours ago, and marks them never
-# checked so the next check runs (500 URLs each) recheck them first, with their recent posts.
-# Until rechecked they are not published (export needs a successful check). feeds and inputs
-# rows stay. There is no undo. Manual only, with the confirmation typed exactly; delete this
-# workflow once it has run. Uses the same SUPABASE_DB_* secrets as input.yml.
-name: reset-proposal-checks
+# ONE-TIME: marks the proposal feeds (inputs.source under data/proposals, or data/survivors
+# before the rename) first seen more than 24 hours ago as never checked, so the next check runs
+# (500 URLs each) recheck them first, with their recent posts. Deletes nothing: their checks stay
+# and they stay published meanwhile. Manual only; delete this workflow once it has run. Uses the
+# same SUPABASE_DB_* secrets as input.yml.
+name: recheck-proposals
 
 on:
   workflow_dispatch:
-    inputs:
-      confirm:
-        description: 'Type "delete proposal checks" to delete the proposal feeds'' health checks'
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -22,8 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  reset:
-    if: inputs.confirm == 'delete proposal checks'
+  recheck:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -41,13 +34,12 @@ jobs:
           persist-credentials: false
 
       - name: Build images
-        run: docker compose build liquibase reset-proposal-checks
+        run: docker compose build liquibase recheck-proposals
 
       - name: Migrate schema
         run: docker compose run --rm --no-deps -T liquibase
 
-      - name: Delete the proposal feeds' checks
+      - name: Mark the proposal feeds never checked
         run: |
           set -o pipefail
-          docker compose run --rm --no-deps -T reset-proposal-checks reset-proposal-checks --hours 24 --yes \
-            | tee -a "$GITHUB_STEP_SUMMARY"
+          docker compose run --rm --no-deps -T recheck-proposals | tee -a "$GITHUB_STEP_SUMMARY"
