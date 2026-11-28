@@ -13,11 +13,20 @@
 <p class="tip"><img src="../../{{ icon }}" width="20" height="20" alt=""><span>Click the icon at the right
 of a feed to get its new posts by email: a free digest from <a href="{{ feedrule }}">feedrule.com</a>,
 with keyword filters and no account.</span></p>
+{% if sources|length > 1 %}
+<p class="source-pick" id="source-pick" hidden><label for="source">Source</label>
+<select id="source">
+<option value="">All sources ({{ rows|length|num }})</option>
+{% for name, count in sources %}
+<option value="{{ name }}">{{ name }} ({{ count|num }})</option>
+{% endfor %}
+</select></p>
+{% endif %}
 <table class="feeds">
 <thead><tr><th>Feed</th></tr></thead>
 <tbody>
 {% for row in rows %}
-<tr>
+<tr data-source="{{ row.source }}">
 <td class="feed">
 <a class="title" href="{{ row.site }}" rel="nofollow">{{ row.label }}</a>
 <span class="meta host">{{ row.host }}</span>
@@ -39,18 +48,28 @@ with keyword filters and no account.</span></p>
 </table>
 {% if rows|length > shown_rows %}
 <p class="more"><button id="more" class="button ghost" type="button" hidden>Show more</button></p>
+{% endif %}
+{% if rows|length > shown_rows or sources|length > 1 %}
 <script>
-// All rows are in the page; show SHOWN_ROWS, then as many again per click.
+// All rows are in the page. Of the selected source's rows (all by default), show SHOWN_ROWS,
+// then as many again per "Show more" click.
 const step = {{ shown_rows }}, more = document.getElementById("more"),
+  pick = document.getElementById("source"),
   rows = [...document.querySelectorAll(".feeds tbody tr")];
 let shown = step;
-rows.slice(shown).forEach((row) => { row.hidden = true; });
-more.hidden = false;
-more.addEventListener("click", () => {
-  shown += step;
-  rows.slice(0, shown).forEach((row) => { row.hidden = false; });
-  more.hidden = shown >= rows.length;
-});
+function update() {
+  const want = pick ? pick.value : "";
+  const match = rows.filter((row) => !want || row.dataset.source === want);
+  rows.forEach((row) => { row.hidden = true; });
+  match.slice(0, shown).forEach((row) => { row.hidden = false; });
+  if (more) more.hidden = shown >= match.length;
+}
+if (pick) {
+  document.getElementById("source-pick").hidden = false;
+  pick.addEventListener("change", () => { shown = step; update(); });
+}
+if (more) more.addEventListener("click", () => { shown += step; update(); });
+update();
 </script>
 {% endif %}
 {% endblock %}

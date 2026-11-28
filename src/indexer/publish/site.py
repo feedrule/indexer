@@ -34,6 +34,7 @@ if TYPE_CHECKING:
 
 PAGE_ROWS = 200  # feeds on a topic page (the first ones of its feeds.opml)
 SHOWN_ROWS = 20  # of those, shown at first; "Show more" reveals as many again
+UNKNOWN_SOURCE = "Unknown"  # the source selector's name for a feed not in SOURCES (or inputs)
 SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
 EXCERPT_CHARS = 300  # a post's description on the preview page, cut beyond this
 INDEX_TOPICS = 50  # topics shown on the home page (the filter box searches all of them)
@@ -151,6 +152,7 @@ def render_topic_page(
     """`published` maps the name of each topic with a page to its slug (a feed's other topics
     link to theirs)."""
     total = len(topic.feeds)
+    rows = [_row(f, topic.name, published or {}) for f in topic.feeds[:PAGE_ROWS]]
     return _env.get_template("topic.html").render(
         title=f"{total:,} active {topic.name} RSS feeds",
         description=(
@@ -166,10 +168,22 @@ def render_topic_page(
         data=f"{data_url}topic/{topic.slug}/",
         opml_max=opml_max,
         links_max=links_max,
-        rows=[_row(f, topic.name, published or {}) for f in topic.feeds[:PAGE_ROWS]],
+        rows=rows,
+        sources=page_sources(rows),
         shown_rows=SHOWN_ROWS,
         noindex=not indexed(topic),
     )
+
+
+def page_sources(rows: Sequence[Mapping[str, object]]) -> list[tuple[str, int]]:
+    """The sources of a topic page's rows with their row counts, in SOURCES order, Unknown
+    last: the options of its source selector."""
+    counts: dict[str, int] = {}
+    for row in rows:
+        name = str(row["source"])
+        counts[name] = counts.get(name, 0) + 1
+    order = [s.name for s in SOURCES] + [UNKNOWN_SOURCE]
+    return [(name, counts[name]) for name in order if name in counts]
 
 
 def indexed(topic: Topic) -> bool:
@@ -285,6 +299,7 @@ def _row(feed: ListedFeed, current: str, published: Mapping[str, str]) -> dict[s
     # the feed's website, or else the home page of the feed's own domain
     site = safe_href(feed.site_url) or safe_href(f"{parts.scheme}://{parts.netloc}/") or ""
     label = " ".join((feed.title or "").split()) or feed.url
+    source = source_of(feed.source)
     return {
         "label": label,
         "subtitle": subtitle_line(feed, label),
@@ -295,4 +310,5 @@ def _row(feed: ListedFeed, current: str, published: Mapping[str, str]) -> dict[s
         "preview": f"preview/?sha={url_hash(feed.url)}",
         "topics": other_topics(feed, current, published),
         "date": feed.last_item_date.date().isoformat() if feed.last_item_date else "",
+        "source": source.name if source else UNKNOWN_SOURCE,
     }

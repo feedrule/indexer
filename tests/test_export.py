@@ -747,6 +747,35 @@ def test_show_more_reveals_the_rest_of_the_rows() -> None:
     assert 'id="more"' not in page(small)  # nothing more to show
 
 
+def test_source_selector_lists_the_page_sources_in_order() -> None:
+    smallweb = "https://raw.githubusercontent.com/kagisearch/smallweb/main/smallweb.txt"
+    proposals = "https://github.com/feedrule/indexer/blob/proposals/data/proposals/x.yaml"
+    feeds = [
+        replace(feed(1, "x"), source=proposals),
+        replace(feed(2, "x"), source=smallweb),
+        replace(feed(3, "x"), source=smallweb),
+        feed(4, "x"),  # not in inputs
+    ]
+    (topic,) = top_topics(feeds, 1)
+    html = page(topic)
+    options = re.findall(r'<option value="([^"]*)">([^<]*)</option>', html)
+    assert options == [
+        ("", "All sources (4)"),
+        ("kagisearch/smallweb", "kagisearch/smallweb (2)"),
+        ("data/proposals/", "data/proposals/ (1)"),
+        ("Unknown", "Unknown (1)"),
+    ]
+    assert sorted(re.findall(r'<tr data-source="([^"]*)">', html)) == [
+        "Unknown",
+        "data/proposals/",
+        "kagisearch/smallweb",
+        "kagisearch/smallweb",
+    ]
+    assert 'id="source-pick" hidden' in html  # shown by the script only
+    (single,) = top_topics([feed(i, "x") for i in range(3)], 1)
+    assert 'id="source"' not in page(single)  # one source: nothing to choose
+
+
 def test_with_synonyms_maps_stored_topics_at_publish_time() -> None:
     synonyms = {"quantum-computing": "quantum", "quantum-physics": "quantum", "film": "movies"}
     feeds = [

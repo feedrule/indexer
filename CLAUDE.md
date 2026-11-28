@@ -124,7 +124,9 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   don't count toward the Pages limit. Colours: feedrule.com's (Tailwind zinc + orange), light and dark. Jinja templates
   (`src/indexer/publish/templates/`: base, index, topic, sitemap) with autoescaping on and StrictUndefined; `publish/site.py` only prepares
   the data. No front-end framework, no build step; small inline scripts (topic filter; "Show more" on topic pages: 20 rows, then 20 more per click,
-  `site.SHOWN_ROWS`; the preview page). Pages may need JavaScript (the no-script rule was dropped 2026-11-28 at the user's request).
+  `site.SHOWN_ROWS`; the topic page's source selector, asked 2026-11-28: "All sources" by default, else one
+  `site.SOURCES` name (or Unknown) of the page's 200 rows, with counts, `site.page_sources`; only when the page has 2 or more;
+  it filters the rows, not the OPML or links.txt; the preview page). Pages may need JavaScript (the no-script rule was dropped 2026-11-28 at the user's request).
   **Preview page** (asked 2026-11-28): each row's meta line ends "Website · Feed · Preview"; Preview links
   `docs/preview/?sha=<SHA-256 hex of the feed URL>` (`site.url_hash`), one static page whose script accepts only
   `^[0-9a-f]{64}$`, fetches `previews/<2>/<sha>.json` (`--data-url`) and `data/posts/<2>/<sha>.json` (`--posts-url`) in
