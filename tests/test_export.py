@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 from defusedxml import ElementTree as SafeET
 
+from indexer.proposals.training import REJECT_REASONS
 from indexer.publish.export import (
     LINKS_MAX,
     MARKER,
@@ -253,7 +254,9 @@ def test_write_output(tmp_path: Path) -> None:
         ".nojekyll",
         "feedrule.svg",
         "index.html",
+        "js-yaml.min.js",
         "preview",
+        "review",
         "sitemap.xml",
         "style.css",
         "topic",
@@ -570,6 +573,26 @@ def test_preview_page_fetches_by_hash_only(tmp_path: Path) -> None:
     assert "preview" not in sitemap
 
 
+def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    write_output(
+        out, [feed(1, "x")], top=1, generated=NOW, success_days=180, item_years=5, site_url=SITE
+    )
+    html = (out / "docs" / "review" / "index.html").read_text()
+    assert '<meta name="robots" content="noindex">' in html
+    assert f'<link rel="canonical" href="{SITE}review/">' in html
+    assert '<script src="../js-yaml.min.js"></script>' in html
+    assert (out / "docs" / "js-yaml.min.js").read_text().startswith("/*! js-yaml 4.1.0 ")
+    assert "/^(\\d{6})(\\d{2})-(\\d{6})$/" in html  # the only parameter: a proposal's stamp
+    assert '"https://raw.githubusercontent.com/feedrule/indexer/"' in html
+    assert "matching-refs/heads/proposals-" in html
+    assert f"REASONS = {json.dumps(list(REJECT_REASONS), separators=(',', ':'))};" in html
+    assert "schema: jsyaml.CORE_SCHEMA" in html
+    assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
+    assert "localStorage" not in html and "sessionStorage" not in html  # nothing is stored
+    assert "review" not in (out / "docs" / "sitemap.xml").read_text()
+
+
 def test_posts_dir_must_exist(tmp_path: Path) -> None:
     with pytest.raises(ExportError, match="posts branch"):
         write_with_posts(tmp_path / "out", tmp_path / "missing", [feed(1)])
@@ -641,6 +664,8 @@ def test_repository_spec_matches_the_output() -> None:
         "docs/index.html",
         "docs/topic/<slug>/index.html",
         "docs/preview/index.html",
+        "docs/review/index.html",
+        "docs/js-yaml.min.js",
         "docs/style.css",
         "docs/feedrule.svg",
         "docs/sitemap.xml",

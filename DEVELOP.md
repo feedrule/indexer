@@ -234,6 +234,19 @@ git merge --squash --allow-unrelated-histories origin/proposals-20261119-041105 
 git push origin proposals && git push origin --delete proposals-20261119-041105
 ```
 
+**On the site.** `review/?p=<yyyymmdd-HHMMSS>` on the website (the summary links it) lists the open
+`proposals-*` branches (GitHub's API, anonymous), loads that proposal's file from its branch over
+raw.githubusercontent.com (or, once merged, from `proposals`) and shows one feed at a time: Accept
+(`a`), Reject (`r`, or `1`–`9` for a reason), Unsure (`u`), Previous (`←`). "Download the file"
+gives the same file with `accept`, `learn` and `reason` set as `indexer review` sets them, only
+on the feeds decided (the others keep `accept: false`, so they count as rejected); each edited
+feed is read back and must differ only in those keys. Upload it to the branch (same name, it
+replaces the file), then merge as above. Nothing is stored in the browser: a reload starts over,
+and the page warns before leaving with decisions not downloaded. It parses YAML with js-yaml
+4.1.0 (MIT, `src/indexer/publish/js-yaml.min.js`, `dist/` of the npm package, its sha512
+integrity checked; replace the file to update it), core schema only, and shows the file's text
+with `textContent`, linking only http(s) URLs.
+
 **A first pass by a model.** `prompts/review-proposals.md` asks a model (Haiku is enough) to
 judge every feed of a file, with no tools: it gets the prompt and the file's text and answers one
 line per feed, `<url> | who: … | for: … | <verdict>`, the verdict being `accept -`, `reject
@@ -346,7 +359,8 @@ feedrule.com link prefilled with the feed, a Preview link and its other topics),
 `preview/index.html` (one page for every feed: `preview/?sha=<SHA-256 of the feed URL>`; its
 script accepts only 64 hex characters, fetches the feed's preview from `--data-url` and its posts
 file from `--posts-url`, builds the page with `textContent` only and links only http(s) URLs;
-`noindex`, not in the sitemap), `style.css` and `feedrule.svg` (package data:
+`noindex`, not in the sitemap), `review/index.html` (the proposal review page, above; `noindex`,
+not in the sitemap), `js-yaml.min.js`, `style.css` and `feedrule.svg` (package data:
 `src/indexer/publish/style.css`, `src/indexer/publish/feedrule.svg`), `sitemap.xml` and `.nojekyll`. Topic pages with fewer than 3 feeds are marked `noindex` and left out of
 the sitemap (near-empty pages would count as thin content); they are still linked and searchable. Pages link
 `style.css?v=<hash of its content>`, so browsers load a changed stylesheet at once. GitHub Pages

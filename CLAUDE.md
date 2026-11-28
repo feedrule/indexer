@@ -131,6 +131,14 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   parallel and builds the page with textContent only (never innerHTML), links only http(s) URLs (feed, site and post
   links nofollow); post descriptions cut at `site.EXCERPT_CHARS` (300); a missing preview says the feed is not listed,
   missing posts say none saved yet; an "Imported from <source name> (<license>)" line, the name linking the index's `#sources` table (previews keep no source URL); `noindex`, not in the sitemap.
+  **Review page** (asked 2026-11-28): `docs/review/?p=<yyyymmdd-HHMMSS>` (`templates/review.html`) lists the open
+  `proposals-*` branches (GitHub API, anonymous, CORS), loads the file from that branch on raw (else from `proposals`),
+  one feed at a time: Accept / Reject (optional reason buttons, `REJECT_REASONS`) / Unsure, Previous, stats (left first);
+  "Download the file" = the original text with only the decided feeds' accept/learn/reason lines replaced (as
+  `review.py`'s `_edit`), read back and checked; the operator uploads it to the branch. **No localStorage** (user's
+  choice: keep it simple; a beforeunload warning instead). Parsed with vendored js-yaml 4.1.0 (`publish/js-yaml.min.js`,
+  npm sha512 checked), core schema; text via textContent, http(s) links only; `noindex`, not in the sitemap. The
+  proposals summary links it.
   The stylesheet is linked as `style.css?v=<content hash>` (`site.STYLE_VERSION`: Pages caches it 10 minutes). The header links
   the GitHub repository ("Open source").
   Each feed row has feedrule.com's icon at its top right (last in the cell, labelled and titled "Email digest by Feedrule"; tried as a text line first) (`src/indexer/publish/feedrule.svg`, copied to docs/;

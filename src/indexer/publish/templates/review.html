@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% block body %}
+<nav class="crumbs"><a href="../">All topics</a> / Review proposals</nav>
+<h1>Review proposals</h1>
+<form id="pick" class="rv-pick">
+<select id="open" aria-label="Open proposals"><option value="">Looking for open proposals…</option></select>
+<input id="stamp" class="filter" placeholder="or a proposal, e.g. 20261128-161818" aria-label="Proposal" autocomplete="off">
+<button class="button" type="submit">Load</button>
+</form>
+<p id="status" class="lead"></p>
+<noscript><p class="lead">This page needs JavaScript.</p></noscript>
+<section id="review" hidden>
+<div class="rv-bar">
+<p id="stats" class="rv-stats"></p>
+<button id="download" class="button" type="button">Download the file</button>
+</div>
+<p id="saved" class="muted rv-note"></p>
+<div class="rv-actions">
+<button id="prev" class="button ghost" type="button" title="Previous (←)">← Previous</button>
+<button data-verdict="accept" class="button" type="button" title="Accept (a)">Accept <kbd>a</kbd></button>
+<button data-verdict="reject" class="button ghost" type="button" title="Reject (r)">Reject <kbd>r</kbd></button>
+<button data-verdict="unsure" class="button ghost" type="button" title="Unsure (u)">Unsure <kbd>u</kbd></button>
+</div>
+<div id="reasons" class="rv-reasons"><span class="muted">Reject as:</span></div>
+<article id="feed" class="pv rv-feed"></article>
+</section>
+<script src="../{{ js_yaml }}"></script>
+<script>
+// Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml): from its proposals-<stamp>
+// branch, else (merged) from the proposals branch. The file is untrusted text: it is parsed with
+// js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
+// URLs become links. The download is the original text with, for each decided feed, its
+// accept/learn/reason lines replaced (as proposals/review.py does), every edited feed read back
+// and checked to differ only in those keys. Nothing is stored: a reload starts over.
+(() => {
+  const RAW = {{ raw_repo|tojson }}, REFS = {{ proposal_refs|tojson }}, REPO = {{ repo_url|tojson }};
+  const REASONS = {{ reasons|list|tojson }};
+  const STAMP = /^(\d{6})(\d{2})-(\d{6})$/, KEYS = ["accept", "learn", "reason"];
+  const $ = (id) => document.getElementById(id);
+  const status = $("status"), review = $("review"), page = $("feed"), stats = $("stats");
+
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const href = (url) => {
+    try {
+      const u = new URL(String(url));
+      return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+    } catch { return null; }
+  };
+  const link = (url, text, cls) => {
+    const h = href(url);
+    if (!h) return el("span", cls, text);
+    const a = el("a", cls, text);
+    a.href = h;
+    a.rel = "nofollow noopener noreferrer";
+    a.target = "_blank";
+    return a;
+  };
+  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  const counts = (map) => (map && typeof map === "object" && !Array.isArray(map)
+    ? Object.entries(map).map(([k, n]) => `${k} (${n})`).join(", ") : "");
+  const when = (stamp) => {
+    const m = STAMP.exec(stamp), t = m[3];
+    return `${m[1].slice(0, 4)}-${m[1].slice(4)}-${m[2]} ${t.slice(0, 2)}:${t.slice(2, 4)}:${t.slice(4)} UTC`;
+  };
+
+  // The file cut as proposals/review.py cuts it: the header, then one piece per "---" line.
+  const split = (text) => {
+    const starts = [...text.matchAll(/^---[ \t]*$/gm)].map((m) => m.index);
+    if (!starts.length) throw new Error("no feed in the file");
+    const pieces = starts.map((s, i) => text.slice(s, starts[i + 1] ?? text.length));
+    return { header: text.slice(0, starts[0]), pieces };
+  };
+  const parse = (piece) => {
+    const feed = jsyaml.load(piece, { schema: jsyaml.CORE_SCHEMA });
+    if (!feed || typeof feed !== "object" || Array.isArray(feed) || typeof feed.url !== "string") {
+      throw new Error("a feed without a url");
+    }
+    return feed;
+  };
+  const keysOf = (d) => {
+    const keys = { accept: d.verdict === "accept", learn: d.verdict !== "unsure" };
+    if (d.reason) keys.reason = d.reason;
+    return keys;
+  };
+  const without = (feed) => {
+    const rest = { ...feed };
+    for (const k of KEYS) delete rest[k];
+    return rest;
+  };
+  // A feed's piece with its review keys removed and the decision's written after its url line.
+  const edit = (piece, d) => {
+    const lines = piece.split(/(?<=\n)/).filter((l) => !/^(accept|learn|reason):/.test(l));
+    const at = lines.findIndex((l) => l.startsWith("url:"));
+    if (at < 0) throw new Error("a feed without a url line");
+    if (!lines[at].endsWith("\n")) lines[at] += "\n";
+    const keys = keysOf(d);
+    lines.splice(at + 1, 0, Object.entries(keys).map(([k, v]) => `${k}: ${v}\n`).join(""));
+    const edited = lines.join("");
+    // read back: the edited feed must be the original apart from those keys
+    const canon = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, o[k]]));
+    const got = parse(edited);
+    if (canon(got) !== canon({ ...without(parse(piece)), ...keys })) {
+      throw new Error(`${got.url}: the edit would change more than accept, learn and reason`);
+    }
+    return edited;
+  };
+
+  let file = null; // {stamp, branch, path, header, pieces, feeds, decisions}
+  let at = 0, dirty = false;
+
+  const render = () => {
+    const n = file.feeds.length, d = file.decisions;
+    const tally = { accept: 0, reject: 0, unsure: 0 };
+    for (const x of d) if (x) tally[x.verdict]++;
+    const left = n - tally.accept - tally.reject - tally.unsure;
+    stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`;
+    $("saved").textContent = dirty
+      ? `${left ? `${left} undecided feeds keep accept: false (they count as rejected). ` : ""}Not downloaded yet.`
+      : "";
+    $("prev").disabled = at === 0;
+    for (const b of document.querySelectorAll("[data-verdict], [data-reason]")) {
+      const mine = d[at] && (b.dataset.verdict ? d[at].verdict === b.dataset.verdict
+        : d[at].verdict === "reject" && d[at].reason === b.dataset.reason);
+      b.classList.toggle("on", Boolean(mine));
+      b.disabled = at >= n;
+    }
+    page.replaceChildren();
+    if (at >= n) {
+      page.append(el("h2", null, left ? `End of the file: ${left} feeds left undecided.` : "All feeds reviewed."));
+      const p = el("p", null, "Download the file, then upload it to the branch ");
+      const up = el("a", null, file.branch);
+      up.href = `${REPO}/upload/${file.branch}/${file.path.slice(0, file.path.lastIndexOf("/"))}`;
+      up.rel = "noopener";
+      p.append(up, " (same name: it replaces the file) and merge the branch as its summary says.");
+      page.append(p);
+      return;
+    }
+    show(file.feeds[at], at, n);
+  };
+
+  const show = (feed, i, n) => {
+    const title = line(feed.title) || feed.url;
+    page.append(el("p", "meta", `Feed ${i + 1} of ${n}` + (typeof feed.score === "number" ? ` · score ${feed.score}` : "")));
+    page.append(el("h2", "rv-title", title));
+    const feedUrl = href(feed.url);
+    const site = href(feed.site) || (feedUrl ? `${new URL(feedUrl).origin}/` : null);
+    if (site) page.append(el("p", "host", new URL(site).hostname));
+    const about = line(feed.about);
+    if (about && about.toLowerCase() !== title.toLowerCase()) page.append(el("p", "sub", about));
+    const meta = el("p", "meta");
+    meta.append(link(site, "Website"), " · ", link(feed.url, "Feed"));
+    page.append(meta);
+    const facts = [];
+    if (feed.language) facts.push(`Language: ${line(feed.language)}`);
+    if (feed.last_post) facts.push(`Last post: ${line(feed.last_post)}`);
+    if (feed.posts_read != null) facts.push(`${line(feed.posts_read)} posts read`);
+    if (feed.future_dated === true) facts.push("some posts dated in the future");
+    if (facts.length) page.append(el("p", "meta", facts.join(" · ")));
+    const cats = counts(feed.categories), authors = counts(feed.authors);
+    if (cats) page.append(el("p", "meta", `Categories: ${cats}`));
+    if (authors) page.append(el("p", "meta", `Authors: ${authors}`));
+    const was = [];
+    if (feed.accept === true) was.push("accept: true");
+    if (feed.learn === false) was.push("learn: false");
+    if (feed.reason) was.push(`reason: ${line(feed.reason)}`);
+    if (was.length) page.append(el("p", "meta rv-was", `In the file now: ${was.join(", ")}`));
+
+    page.append(el("h3", null, "Recent posts"));
+    const posts = Array.isArray(feed.recent_posts) ? feed.recent_posts : [];
+    if (!posts.length) { page.append(el("p", "muted", "No posts.")); return; }
+    const list = el("ol", "posts");
+    for (const post of posts) {
+      if (!post || typeof post !== "object") continue;
+      const item = el("li");
+      item.append(link(post.link, line(post.title) || line(post.link) || "Untitled", "ptitle"));
+      const bits = [post.date ? line(post.date) : "", post.sponsored === true ? "sponsored" : ""].filter(Boolean);
+      if (bits.length) item.append(el("time", null, bits.join(" · ")));
+      const text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
+      if (text) item.append(el("p", null, text));
+      const links = counts(post.links);
+      if (links) item.append(el("p", "meta", `Links to: ${links}`));
+      list.append(item);
+    }
+    page.append(list);
+  };
+
+  const decide = (verdict, reason) => {
+    if (!file || at >= file.feeds.length) return;
+    file.decisions[at] = { verdict, reason: verdict === "reject" ? reason || null : null };
+    dirty = true;
+    at++;
+    render();
+    scrollTo(0, 0);
+  };
+
+  const download = () => {
+    let text;
+    try {
+      text = file.header + file.pieces.map((p, i) => (file.decisions[i] ? edit(p, file.decisions[i]) : p)).join("");
+    } catch (e) {
+      status.textContent = `Not downloaded: ${e.message}`;
+      return;
+    }
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/yaml" }));
+    a.download = file.path.slice(file.path.lastIndexOf("/") + 1);
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    dirty = false;
+    render();
+  };
+
+  const load = async (stamp) => {
+    const m = STAMP.exec(stamp);
+    if (!m) { status.textContent = "A proposal looks like 20261128-161818."; return; }
+    if (dirty && !confirm("Your decisions on this file are not downloaded. Load another one?")) return;
+    const path = `data/proposals/${m[1]}/${m[2]}-${m[3]}.yaml`;
+    status.textContent = "Loading…";
+    review.hidden = true;
+    try {
+      let text = null, branch = null;
+      for (const b of [`proposals-${stamp}`, "proposals"]) {
+        const r = await fetch(`${RAW}${b}/${path}`, { cache: "no-store" });
+        if (r.status === 404) continue;
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        text = await r.text();
+        branch = b;
+        break;
+      }
+      if (text == null) { status.textContent = `No proposal ${stamp} on its branch or on proposals.`; return; }
+      const { header, pieces } = split(text);
+      const feeds = pieces.map(parse);
+      file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null) };
+      at = 0;
+      dirty = false;
+      history.replaceState(null, "", `?p=${stamp}`);
+      status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}.`;
+      review.hidden = false;
+      render();
+    } catch (e) {
+      status.textContent = `The proposal could not be loaded: ${e.message}`;
+    }
+  };
+
+  for (const [i, reason] of REASONS.entries()) {
+    const b = el("button", "button ghost small", reason);
+    b.type = "button";
+    b.dataset.reason = reason;
+    if (i < 9) { b.title = `Reject: ${reason} (${i + 1})`; b.append(" ", el("kbd", null, String(i + 1))); }
+    b.addEventListener("click", () => decide("reject", reason));
+    $("reasons").append(b);
+  }
+  for (const b of document.querySelectorAll("[data-verdict]")) {
+    b.addEventListener("click", () => decide(b.dataset.verdict));
+  }
+  $("prev").addEventListener("click", () => { if (at > 0) { at--; render(); } });
+  $("download").addEventListener("click", download);
+  $("pick").addEventListener("submit", (e) => {
+    e.preventDefault();
+    load($("stamp").value.trim() || $("open").value);
+  });
+  addEventListener("keydown", (e) => {
+    if (!file || review.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("input, select, textarea")) return;
+    const k = e.key.toLowerCase();
+    if (k === "a") decide("accept");
+    else if (k === "r") decide("reject");
+    else if (k === "u") decide("unsure");
+    else if (k === "arrowleft" && at > 0) { at--; render(); }
+    else if (/^[1-9]$/.test(k) && REASONS[k - 1]) decide("reject", REASONS[k - 1]);
+    else return;
+    e.preventDefault();
+  });
+  addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // The open proposals: the proposals-<stamp> branches (each is deleted once merged).
+  const wanted = new URLSearchParams(location.search).get("p") || "";
+  fetch(REFS)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`GitHub API: HTTP ${r.status}`))))
+    .then((refs) => {
+      const stamps = (Array.isArray(refs) ? refs : [])
+        .map((r) => /^refs\/heads\/proposals-(\d{8}-\d{6})$/.exec(r && r.ref)?.[1])
+        .filter((s) => s && STAMP.test(s)).sort().reverse();
+      const open = $("open");
+      open.replaceChildren(...(stamps.length
+        ? stamps.map((s) => { const o = el("option", null, when(s)); o.value = s; return o; })
+        : [Object.assign(el("option", null, "No open proposals"), { value: "" })]));
+    })
+    .catch((e) => {
+      $("open").replaceChildren(Object.assign(el("option", null, "Open proposals unavailable"), { value: "" }));
+      if (!wanted) status.textContent = `Could not list the open proposals (${e.message}): type one.`;
+    });
+  if (wanted) { $("stamp").value = wanted; load(wanted); }
+})();
+</script>
+{% endblock %}

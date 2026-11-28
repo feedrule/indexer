@@ -368,7 +368,7 @@ def write_output(
         shutil.copyfile(spec, path / "SPEC.md")
     listed = len({f.url for t in topics for f in t.feeds})
     docs.mkdir(exist_ok=True)
-    for name in (site.ICON, site.STYLE):
+    for name in (site.ICON, site.STYLE, site.JS_YAML):
         (docs / name).write_bytes(site.FILES.joinpath(name).read_bytes())
     (docs / ".nojekyll").write_text("")
     (docs / "preview").mkdir()
@@ -376,6 +376,11 @@ def write_output(
         site.render_preview_page(
             generated, site_url=site_url, data_url=data_url, posts_url=posts_url
         ),
+        encoding="utf-8",
+    )
+    (docs / "review").mkdir()
+    (docs / "review" / "index.html").write_text(
+        site.render_review_page(generated, site_url=site_url, data_url=data_url),
         encoding="utf-8",
     )
     ranked = by_popularity(topics)

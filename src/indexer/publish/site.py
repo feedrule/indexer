@@ -1,7 +1,9 @@
 """The published website: static HTML pages in output/docs/, served by GitHub Pages from the
 output branch's /docs folder. An index of the topics, one page per topic (its most recently
 active feeds), one preview page (preview/?sha=<SHA-256 of a feed URL>: a script fetches that
-feed's preview and posts files and shows them), a stylesheet, feedrule.com's icon, a sitemap
+feed's preview and posts files and shows them), one review page (review/?p=<yyyymmdd-HHMMSS>:
+a script lists the open proposal branches, loads a proposal file and lets the operator decide
+feed by feed, then downloads the edited file), a stylesheet, feedrule.com's icon, a sitemap
 and .nojekyll. The data files (links.txt, OPML, previews) stay outside docs/ and are linked on
 raw.githubusercontent.com, so they don't count toward the Pages size limit.
 
@@ -10,7 +12,9 @@ a feed is escaped unless marked safe (nothing is). Escaping does not make a URL 
 is only written for an http(s) URL (`safe_href`: a feed's site URL could be `javascript:`).
 Links to the feeds and their sites are rel="nofollow"; links to feedrule.com are not. The
 preview page's script takes only a 64-hex parameter, builds the page with textContent (never
-HTML) and links only http(s) URLs.
+HTML) and links only http(s) URLs. The review page does the same with the proposal file it
+loads (parsed with the vendored js-yaml, JS_YAML), and edits only the file's accept, learn and
+reason lines, as `proposals.review` does.
 """
 
 from __future__ import annotations
@@ -27,6 +31,8 @@ from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescap
 if TYPE_CHECKING:
     from indexer.publish.export import ListedFeed, Topic
 
+from indexer.proposals.training import REJECT_REASONS
+
 PAGE_ROWS = 200  # feeds on a topic page (the first ones of its feeds.opml)
 SHOWN_ROWS = 20  # of those, shown at first; "Show more" reveals as many again
 SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
@@ -38,6 +44,12 @@ FEEDRULE_FORM = "https://feedrule.com/?feed="  # the email-digest form, prefille
 REPO = "https://github.com/feedrule/indexer"
 FILES = files("indexer.publish")  # the templates, stylesheet and icon sit next to this module
 ICON = "feedrule.svg"
+# js-yaml 4.1.0 (MIT), dist/js-yaml.min.js of the npm package, whose sha512 integrity was checked:
+# the review page parses proposal files with it. Pinned: replace the file to update it.
+JS_YAML = "js-yaml.min.js"
+RAW_REPO = "https://raw.githubusercontent.com/feedrule/indexer/"  # + <branch>/<path>
+# open proposal branches: listed anonymously (CORS allowed, 60 calls an hour per IP)
+PROPOSAL_REFS = "https://api.github.com/repos/feedrule/indexer/git/matching-refs/heads/proposals-"
 STYLE = "style.css"
 # Pages link the stylesheet as style.css?v=<hash of its content>: GitHub Pages lets browsers
 # cache it for 10 minutes, and a new URL makes them load a changed stylesheet right away.
@@ -215,6 +227,28 @@ def render_preview_page(
         posts_url=posts_url,
         feedrule_form=FEEDRULE_FORM,
         excerpt_chars=EXCERPT_CHARS,
+        noindex=True,
+    )
+
+
+def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> str:
+    """The proposal review page (docs/review/index.html): its script lists the open proposals-*
+    branches, loads one's file from raw.githubusercontent.com (or a merged one from the
+    proposals branch), shows one feed at a time to accept, reject (with an optional reason) or
+    mark unsure, and downloads the file with those decisions. Nothing is stored. noindex and not
+    in the sitemap."""
+    return _env.get_template("review.html").render(
+        title="Review proposals",
+        description="Review proposed feeds one at a time.",
+        canonical=f"{site_url}review/",
+        root="../",
+        generated=generated,
+        data_url=data_url,
+        raw_repo=RAW_REPO,
+        proposal_refs=PROPOSAL_REFS,
+        repo_url=REPO,
+        reasons=REJECT_REASONS,
+        js_yaml=JS_YAML,
         noindex=True,
     )
 
