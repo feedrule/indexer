@@ -244,7 +244,7 @@ def checked(
         language=language,
         title=title,
         subtitle=subtitle,
-        recent_posts=(RecentPost(url + "#post", "A post", "Some text. " * 40),),
+        recent_posts=(RecentPost(url + "#post", "A post", "Some text. " * 100),),
     )
 
 
@@ -539,6 +539,10 @@ async def test_proposals_skips_known_urls_before_and_after_checking() -> None:
     assert result.known == 2
 
 
+# Enough text for the short_text rule, for the tests of the other rules.
+LONG_POST = RecentPost("https://s.example/long", "A long post", "Plenty to read. " * 70)
+
+
 def test_simple_junk_rules() -> None:
     rules = Rules(NOW, 365)
 
@@ -546,7 +550,7 @@ def test_simple_junk_rules() -> None:
         subtitle: str | None = "About things", *posts: RecentPost, texts: str = ""
     ) -> object:
         row = checked("https://s.example/feed/", 3, subtitle=subtitle)
-        row.recent_posts = posts or row.recent_posts
+        row.recent_posts = (*posts, LONG_POST) if posts else row.recent_posts
         row.item_texts = (texts,) if texts else ()
         return rejection(row, rules)
 
@@ -604,7 +608,7 @@ def test_wordpress_formats_count_as_the_main_feed() -> None:
 def test_repeated_posts() -> None:
     def judged(*posts: RecentPost) -> object:
         row = checked("https://s.example/feed/", 3)
-        row.recent_posts = posts
+        row.recent_posts = (*posts, LONG_POST)
         return rejection(row, Rules(NOW, 365))
 
     same = RecentPost("https://s.example/p-5/", "Invoicing errors", "PUE, PPD and REP explained")
@@ -628,8 +632,12 @@ def test_keywords_count_recent_post_titles() -> None:
 def test_seo_summaries() -> None:
     def judged(*descriptions: str) -> object:
         row = checked("https://s.example/feed/", 3)
-        row.recent_posts = tuple(
-            RecentPost(f"https://s.example/{i}", f"Post {i}", d) for i, d in enumerate(descriptions)
+        row.recent_posts = (
+            *(
+                RecentPost(f"https://s.example/{i}", f"Post {i}", d)
+                for i, d in enumerate(descriptions)
+            ),
+            LONG_POST,
         )
         return rejection(row, Rules(NOW, 365))
 
@@ -642,8 +650,9 @@ def test_seo_summaries() -> None:
 def test_title_echo_and_reposts() -> None:
     def judged(*posts: tuple[str, str]) -> object:
         row = checked("https://s.example/feed/", 3)
-        row.recent_posts = tuple(
-            RecentPost(f"https://s.example/{i}", t, d) for i, (t, d) in enumerate(posts)
+        row.recent_posts = (
+            *(RecentPost(f"https://s.example/{i}", t, d) for i, (t, d) in enumerate(posts)),
+            LONG_POST,
         )
         return rejection(row, Rules(NOW, 365))
 
@@ -660,13 +669,13 @@ def test_posts_with_too_little_text() -> None:
     row.recent_posts = (RecentPost("https://s.example/1", "A title", None),)
     assert rejection(row, Rules(NOW, 365)) == "short_text"
     row.recent_posts = (
-        RecentPost("https://s.example/1", "A", "x" * 199),
-        RecentPost("https://s.example/2", "B", "y  " * 100),  # 199 characters, spaces collapsed
+        RecentPost("https://s.example/1", "A", "x" * 499),
+        RecentPost("https://s.example/2", "B", "y  " * 250),  # 499 characters, spaces collapsed
     )
-    assert post_text_length(row.recent_posts) == 398
+    assert post_text_length(row.recent_posts) == 998
     assert rejection(row, Rules(NOW, 365)) == "short_text"
     row.recent_posts = (*row.recent_posts, RecentPost("https://s.example/3", None, "z z"))
-    assert post_text_length(row.recent_posts) == 401
+    assert post_text_length(row.recent_posts) == 1001
     assert rejection(row, Rules(NOW, 365)) is None
 
 

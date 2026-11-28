@@ -8,8 +8,6 @@ are in feed_links.py).
     untitled     the feed has no title
     keyword      an excluded keyword (`[commoncrawl] exclude_keywords`) in its title, or 3 in its
                  subtitle and posts
-    short_text   its recent posts' descriptions have under MIN_POST_TEXT (400) characters in all
-                 (whitespace collapsed): too little to judge (agreed 2026-11-28)
     business     its title or description names a business or an organisation (_BUSINESS:
                  service(s), agency, shop, company, law firm, radio station, parish, ...)
     job_board    its description starts "Jobs from" (job-board software)
@@ -24,6 +22,8 @@ are in feed_links.py).
                  ...", "Learn ...", "Explore ...", "Understand ..."): content farms
     title_echo   two recent posts' descriptions start with the post's own title: generated text
     reposted     a post credits another outlet ("... article appeared in the Guardian")
+    short_text   its recent posts' descriptions have under MIN_POST_TEXT (1,000) characters in all
+                 (whitespace collapsed): too little to judge (asked 2026-11-28; 400 for an hour)
     unwanted_url served from a URL the link rules reject (feed_links.is_unwanted), reached by a
                  redirect
     not_https    not served over https today (or redirected to an excluded domain)
@@ -44,7 +44,7 @@ from indexer.net.urls import drop_excluded, strip_session, valid_urls
 from indexer.proposals.feed_links import is_unwanted
 
 _MIN_TEXT_KEYWORDS = 3  # excluded words in a feed's subtitle and posts that exclude it
-MIN_POST_TEXT = 400  # characters of recent post descriptions, in all, a proposal needs
+MIN_POST_TEXT = 1000  # characters of recent post descriptions, in all, a proposal needs
 
 type Reason = Literal[
     "failed",
@@ -52,7 +52,6 @@ type Reason = Literal[
     "not_english",
     "untitled",
     "keyword",
-    "short_text",
     "business",
     "job_board",
     "wiki",
@@ -63,6 +62,7 @@ type Reason = Literal[
     "seo_summary",
     "title_echo",
     "reposted",
+    "short_text",
     "unwanted_url",
     "not_https",
 ]
@@ -105,8 +105,6 @@ def rejection(row: CheckRow, rules: Rules) -> Reason | None:
         return "untitled"
     if _has_keyword(row, rules.keywords):
         return "keyword"
-    if post_text_length(row.recent_posts) < MIN_POST_TEXT:
-        return "short_text"
     if _BUSINESS.search(f"{row.title} {row.subtitle}"):
         return "business"
     if (row.subtitle or "").strip().lower().startswith("jobs from"):
@@ -131,6 +129,8 @@ def rejection(row: CheckRow, rules: Rules) -> Reason | None:
         return "title_echo"
     if any(_REPOSTED.search(text) for text in texts):
         return "reposted"
+    if post_text_length(row.recent_posts) < MIN_POST_TEXT:
+        return "short_text"
     served = served_url(row, rules.exclude)
     if served is None:
         return "not_https"

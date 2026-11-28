@@ -152,10 +152,12 @@ shared hosts like `fc2.com` or `free.fr`). A feed is proposed only if:
 - it is **in English**: `en` is the only language detected on its items (see `language`
   below). The feed's own `<language>` is not read: WordPress says `en-US` unless the owner changes it;
 - it **has a title** (the feed's description is not required: that rule, removed on 2026-11-21,
-  would have dropped 1 in 7 of the listed feeds), and its recent posts' descriptions have at least
-  400 characters in all (`filters.MIN_POST_TEXT`, agreed 2026-11-28: under that a reviewer can't
-  judge it; in the 56 feeds of 28-161818 it would have dropped 4, two of them accepted on titles
-  or one-line synopses);
+  would have dropped 1 in 7 of the listed feeds), and its recent posts' descriptions (the latest 3) have at
+  least 1,000 characters in all (`filters.MIN_POST_TEXT`, asked 2026-11-28, checked after the
+  junk rules below: under that a feed can't be judged. On the 737 feeds reviewed with full
+  descriptions, a quarter were under it, accepted as often as the rest but mostly on their name
+  alone, with 3 times as many unsure verdicts under 400 and a model AUC of 0.68-0.70 against 0.79;
+  those feeds were removed from the proposal files and undone);
 - neither its title nor its description names a business or an organisation ("service(s)",
   "attorney(s)", "agency", "book now", "supplies", "equipment", "shop", "company", "store",
   "consultants", "law firm", "law group", "LLC", "radio station", "station for",

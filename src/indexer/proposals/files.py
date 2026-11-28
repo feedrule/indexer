@@ -91,7 +91,6 @@ _WIDTH = 60  # characters per line of a post's description, for phones
 REJECTIONS: tuple[tuple[Reason, str], ...] = (
     ("untitled", "without a title"),
     ("keyword", "with an excluded keyword"),
-    ("short_text", "with too little post text"),
     ("business", "businesses or organisations"),
     ("job_board", "job boards"),
     ("wiki", "wiki edits"),
@@ -102,6 +101,7 @@ REJECTIONS: tuple[tuple[Reason, str], ...] = (
     ("seo_summary", "with SEO summaries"),
     ("title_echo", "echoing titles"),
     ("reposted", "reposting other outlets"),
+    ("short_text", "with too little post text"),
     ("unwanted_url", "redirected to an unwanted URL"),
 )
 
