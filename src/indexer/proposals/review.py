@@ -24,7 +24,9 @@ fails with ReviewError and the file is not written. The edit itself is checked t
 feed is read back and must equal the original apart from those three keys.
 
 `review_file` asks the model itself, so a large file needs no splitting by hand: the file is cut
-into batches of BATCH_SIZE feeds (the header, then whole documents), each batch goes to the
+into batches of BATCH_SIZE feeds, each feed rewritten for the model (`for_reviewer`: only the
+fields that are evidence, a post's description as one line; no score, so the model's verdict is
+its own and can be compared with the score; no bookkeeping), each batch goes to the
 reviewer command (REVIEWER: Claude Code with Haiku, no tools, no MCP servers, no saved session)
 on stdin after the prompt, from an empty temporary directory (so no project instructions are
 loaded), with PARALLEL batches at a time. A batch's answer must decide exactly that batch's URLs;
@@ -185,19 +187,42 @@ def _feed(document: str) -> dict[str, Any]:
     return feeds[0]
 
 
+# What the model is shown of a feed and of each post, in this order; the rest (accept, learn,
+# score, found_in, language, posts_read, future_dated) is bookkeeping or the model's own guess.
+REVIEWER_FIELDS = ("url", "title", "site", "about", "last_post", "categories", "authors")
+REVIEWER_POST_FIELDS = ("link", "date", "title", "links", "sponsored", "description")
+
+
+def for_reviewer(feed: Mapping[str, Any]) -> str:
+    """A feed as the model reads it: one YAML document of the REVIEWER_FIELDS it has, each post
+    with its REVIEWER_POST_FIELDS and its description joined into one line. Written by
+    yaml.safe_dump, so feed text is quoted as in the file."""
+    shown: dict[str, Any] = {k: feed[k] for k in REVIEWER_FIELDS if feed.get(k) is not None}
+    posts = []
+    for post in feed.get("recent_posts") or []:
+        kept = {k: post[k] for k in REVIEWER_POST_FIELDS if post.get(k) is not None}
+        if isinstance(kept.get("description"), list):
+            kept["description"] = " ".join(str(line) for line in kept["description"])
+        posts.append(kept)
+    if posts:
+        shown["recent_posts"] = posts
+    return "---\n" + yaml.safe_dump(
+        shown, default_flow_style=False, sort_keys=False, allow_unicode=True, width=1_000_000
+    )
+
+
 def batches(text: str, size: int = BATCH_SIZE) -> list[tuple[str, list[str]]]:
-    """The proposal file cut into batches of at most `size` feeds, each with the file's header,
-    and the URLs of each batch's feeds."""
+    """The proposal file's feeds in batches of at most `size`, each feed as `for_reviewer`
+    writes it, and the URLs of each batch's feeds."""
     if size < 1:
         raise ReviewError("a batch needs at least one feed")
     starts = [m.start() for m in _DOCUMENT_START.finditer(text)]
     if not starts:
         raise ReviewError("no feed in the file")
-    header = text[: starts[0]]
-    documents = [text[a:b] for a, b in zip(starts, [*starts[1:], len(text)], strict=True)]
+    feeds = [_feed(text[a:b]) for a, b in zip(starts, [*starts[1:], len(text)], strict=True)]
     return [
-        (header + "".join(chunk), [_feed(d)["url"] for d in chunk])
-        for chunk in (documents[i : i + size] for i in range(0, len(documents), size))
+        ("".join(for_reviewer(f) for f in chunk), [f["url"] for f in chunk])
+        for chunk in (feeds[i : i + size] for i in range(0, len(feeds), size))
     ]
 
 

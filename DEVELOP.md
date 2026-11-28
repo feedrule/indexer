@@ -238,8 +238,12 @@ saying it. With the verdict first, Haiku wrote "for: its school community" and a
 batch a note could land on a neighbour's URL. The note is kept in the answer for whoever checks
 it, never written to the file. `indexer review FILE`
 asks it: a file is too big for one call (~150 feeds, ~600 KB), so it is cut into batches of 5
-feeds (`--batch-size`; the header, then whole feeds; few, so a feed's `about` line isn't lost among
-the others' posts), 4 reviewed at once (`--parallel`), each sent
+feeds (`--batch-size`; few, so a feed's `about` line isn't lost among the others' posts). Each feed is
+rewritten for the model (`review.for_reviewer`): only the fields that are evidence (url, title, site,
+about, last_post, categories, authors, and each post's link, date, title, links, sponsored and
+description, the description as one line), with `yaml.safe_dump`; no score, so the model's verdict
+is independent of it and can be compared with it, and no bookkeeping (accept, learn, found_in,
+language, posts_read, future_dated), 4 reviewed at once (`--parallel`), each sent
 to `claude --model haiku --tools "" --strict-mcp-config --no-session-persistence -p` (`--reviewer`:
 no built-in tools, no MCP servers, no saved session) from an empty temporary directory, so no
 project instructions are loaded. A batch whose answer doesn't decide exactly its feeds, or whose
