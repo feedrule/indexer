@@ -8,7 +8,8 @@ are in feed_links.py).
     untitled     the feed has no title
     keyword      an excluded keyword (`[commoncrawl] exclude_keywords`) in its title, or 3 in its
                  subtitle and posts
-    no_text      none of its recent posts has a title or a description
+    short_text   its recent posts' descriptions have under MIN_POST_TEXT (400) characters in all
+                 (whitespace collapsed): too little to judge (agreed 2026-11-28)
     business     its title or description names a business or an organisation (_BUSINESS:
                  service(s), agency, shop, company, law firm, radio station, parish, ...)
     job_board    its description starts "Jobs from" (job-board software)
@@ -43,6 +44,7 @@ from indexer.net.urls import drop_excluded, strip_session, valid_urls
 from indexer.proposals.feed_links import is_unwanted
 
 _MIN_TEXT_KEYWORDS = 3  # excluded words in a feed's subtitle and posts that exclude it
+MIN_POST_TEXT = 400  # characters of recent post descriptions, in all, a proposal needs
 
 type Reason = Literal[
     "failed",
@@ -50,7 +52,7 @@ type Reason = Literal[
     "not_english",
     "untitled",
     "keyword",
-    "no_text",
+    "short_text",
     "business",
     "job_board",
     "wiki",
@@ -103,8 +105,8 @@ def rejection(row: CheckRow, rules: Rules) -> Reason | None:
         return "untitled"
     if _has_keyword(row, rules.keywords):
         return "keyword"
-    if not any(post.title or post.description for post in row.recent_posts):
-        return "no_text"
+    if post_text_length(row.recent_posts) < MIN_POST_TEXT:
+        return "short_text"
     if _BUSINESS.search(f"{row.title} {row.subtitle}"):
         return "business"
     if (row.subtitle or "").strip().lower().startswith("jobs from"):
@@ -138,6 +140,11 @@ def rejection(row: CheckRow, rules: Rules) -> Reason | None:
 
 
 # --- the rules after checking ---------------------------------------------------------------
+
+
+def post_text_length(posts: tuple[RecentPost, ...]) -> int:
+    """The characters of the posts' descriptions, in all, whitespace collapsed."""
+    return sum(len(" ".join((post.description or "").split())) for post in posts)
 
 
 def served_url(row: CheckRow, exclude: frozenset[str] = frozenset()) -> str | None:

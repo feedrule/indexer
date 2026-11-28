@@ -18,6 +18,7 @@ from indexer.proposals.filters import (
     _has_keyword,
     _is_active,
     _is_english,
+    post_text_length,
     rejection,
     served_url,
 )
@@ -243,7 +244,7 @@ def checked(
         language=language,
         title=title,
         subtitle=subtitle,
-        recent_posts=(RecentPost(url + "#post", "A post", "Some text"),),
+        recent_posts=(RecentPost(url + "#post", "A post", "Some text. " * 40),),
     )
 
 
@@ -654,12 +655,18 @@ def test_title_echo_and_reposts() -> None:
     assert judged(reposted, ("x", "y")) == "reposted"
 
 
-def test_posts_without_any_text() -> None:
+def test_posts_with_too_little_text() -> None:
     row = checked("https://s.example/feed/", 3)
-    row.recent_posts = (RecentPost("https://s.example/1", None, None),)
-    assert rejection(row, Rules(NOW, 365)) == "no_text"
-    row.recent_posts = (RecentPost("https://s.example/1", None, None),
-                        RecentPost("https://s.example/2", "A title", None))  # fmt: skip
+    row.recent_posts = (RecentPost("https://s.example/1", "A title", None),)
+    assert rejection(row, Rules(NOW, 365)) == "short_text"
+    row.recent_posts = (
+        RecentPost("https://s.example/1", "A", "x" * 199),
+        RecentPost("https://s.example/2", "B", "y  " * 100),  # 199 characters, spaces collapsed
+    )
+    assert post_text_length(row.recent_posts) == 398
+    assert rejection(row, Rules(NOW, 365)) == "short_text"
+    row.recent_posts = (*row.recent_posts, RecentPost("https://s.example/3", None, "z z"))
+    assert post_text_length(row.recent_posts) == 401
     assert rejection(row, Rules(NOW, 365)) is None
 
 

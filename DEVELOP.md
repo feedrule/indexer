@@ -151,8 +151,11 @@ shared hosts like `fc2.com` or `free.fr`). A feed is proposed only if:
   date more than a day in the future is ignored by the parser, see `last_item_date`);
 - it is **in English**: `en` is the only language detected on its items (see `language`
   below). The feed's own `<language>` is not read: WordPress says `en-US` unless the owner changes it;
-- it **has a title**, and at least one of its recent posts has a title or text (a missing
-  description is fine: removed on 2026-11-21, it would have dropped 1 in 7 of the listed feeds);
+- it **has a title** (the feed's description is not required: that rule, removed on 2026-11-21,
+  would have dropped 1 in 7 of the listed feeds), and its recent posts' descriptions have at least
+  400 characters in all (`filters.MIN_POST_TEXT`, agreed 2026-11-28: under that a reviewer can't
+  judge it; in the 56 feeds of 28-161818 it would have dropped 4, two of them accepted on titles
+  or one-line synopses);
 - neither its title nor its description names a business or an organisation ("service(s)",
   "attorney(s)", "agency", "book now", "supplies", "equipment", "shop", "company", "store",
   "consultants", "law firm", "law group", "LLC", "radio station", "station for",
@@ -602,7 +605,10 @@ files are removed; a directory it can't write to only costs the training time). 
 of neighbouring words, then a logistic regression over accepted and rejected, in numpy. Training
 is deterministic: the same files always give the same model. Its threshold is the 30th percentile
 (`training.CUT`) of the examples' cross-validated scores. `indexer train` trains it the same way
-and prints its size and threshold. Until 2026-11-28 proposals below the threshold were dropped
+and prints its size and threshold. `scripts/proposal_auc.py FILE ...` (standalone, PyYAML only)
+measures how well it ranked a reviewed file: the AUC of each feed's `score` against its `accept`,
+every feed counted (`learn: false` as rejected); the scores were written before the review, so it
+is a held-out measure (28-161818: 0.789 over its 52 feeds). Until 2026-11-28 proposals below the threshold were dropped
 (only counted in the summary); now the score only orders the file, because dropped feeds were
 never seen and the model's wrong drops couldn't be measured. Each new proposal's text (taken from its own rendered block) gets its probability of "accepted", and
 every proposal is written, best first, with its `score` (`--training`; with a warning and in the

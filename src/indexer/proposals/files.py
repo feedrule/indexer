@@ -91,7 +91,7 @@ _WIDTH = 60  # characters per line of a post's description, for phones
 REJECTIONS: tuple[tuple[Reason, str], ...] = (
     ("untitled", "without a title"),
     ("keyword", "with an excluded keyword"),
-    ("no_text", "whose posts have no text"),
+    ("short_text", "with too little post text"),
     ("business", "businesses or organisations"),
     ("job_board", "job boards"),
     ("wiki", "wiki edits"),
