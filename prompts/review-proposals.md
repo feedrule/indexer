@@ -51,8 +51,9 @@ one town told by a local historian).
   stories about their clients, a trade site's podcast or roundtable of vendors' executives
   talking about their products.
 - `seo`: content made to rank or to earn commissions: generic how-to and product-news filler,
-  short product blurbs, gift guides and deals as the main content, meta-tag descriptions
-  ("Discover…", "Learn…"), guest posts promoting the guest's business or book, blog tours.
+  short product blurbs, gift guides, deals, seasonal lists, "food holidays" calendars and
+  sponsored recipes as the main content, meta-tag descriptions ("Discover…", "Learn…"), guest
+  posts promoting the guest's business or book, blog tours.
 - `republished`: content from elsewhere: syndicated or scraped articles, a TV or radio
   station's feed that is mostly wire copy, teasers of other sites' news, link aggregators and
   link roundups with no writing of their own, content farms (generic entertainment or music
@@ -112,6 +113,7 @@ https://www.enterprisetimes.co.uk/feed/podcast/enterprise-times/ | who: a trade 
 https://anubhavmunjaal.com/feed/ | who: a web consultant, stories about their clients | for: prospects | reject commercial
 https://theseventhart.info/feed/ | who: a film critic, own reviews first printed in a festival daily | for: cinephiles | accept -
 https://www.product-reviews.net/feed/ | who: a filler site, chocolate bars and patch notes | for: search engines | reject seo
+https://thedeliciouslife.com/feed/ | who: a food blogger; a produce list, a holidays calendar, a sponsored recipe | for: searchers | reject seo
 https://www.tusharmangl.com/feeds/posts/default | who: guest posts by company founders | for: promotion | reject seo
 https://wordlesstech.com/feed/ | who: one-line teasers of others' news | for: clicks | reject republished
 https://www.berkeleyside.org/feed | who: a well-known nonprofit newsroom, city reporting | for: anyone following Berkeley | accept -
