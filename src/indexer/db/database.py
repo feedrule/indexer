@@ -161,6 +161,16 @@ class Database:
                     counts[table] += 1
         return found
 
+    async def reset_proposal_checks(self, hours: int) -> tuple[int, int]:
+        """One-time: delete every health check of the proposal feeds first seen more than `hours`
+        ago and set their inputs.last_checked_at to NULL (checked first again), in one
+        transaction. Returns (feeds reset, checks deleted)."""
+        async with self._lock, self._conn.transaction():
+            cur = await self._conn.execute(_query("reset_proposal_checks"), {"hours": hours})
+            row = await cur.fetchone()
+        assert row is not None
+        return int(row[0]), int(row[1])
+
     async def delete_old_checks(self, months: int, posts_days: int) -> tuple[int, int, int]:
         """Keep only each URL's most recent successful check (however old) and the failed
         checks of the last `months`; delete runs older than that with no checks left; clear

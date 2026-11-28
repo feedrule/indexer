@@ -1,0 +1,53 @@
+# ONE-TIME: deletes every health check of the proposal feeds (inputs.source under data/proposals,
+# or data/survivors before the rename) first seen more than 24 hours ago, and marks them never
+# checked so the next check runs (500 URLs each) recheck them first, with their recent posts.
+# Until rechecked they are not published (export needs a successful check). feeds and inputs
+# rows stay. There is no undo. Manual only, with the confirmation typed exactly; delete this
+# workflow once it has run. Uses the same SUPABASE_DB_* secrets as input.yml.
+name: reset-proposal-checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "delete proposal checks" to delete the proposal feeds'' health checks'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexer-db # waits for any running pipeline job
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    if: inputs.confirm == 'delete proposal checks'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LIQUIBASE_COMMAND_URL: jdbc:postgresql://${{ secrets.SUPABASE_DB_HOST }}:${{ secrets.SUPABASE_DB_PORT }}/${{ secrets.SUPABASE_DB_NAME }}?sslmode=require
+      LIQUIBASE_COMMAND_USERNAME: ${{ secrets.SUPABASE_DB_USER }}
+      LIQUIBASE_COMMAND_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      DATABASE_URL: >-
+        host=${{ secrets.SUPABASE_DB_HOST }} port=${{ secrets.SUPABASE_DB_PORT }}
+        dbname=${{ secrets.SUPABASE_DB_NAME }} user=${{ secrets.SUPABASE_DB_USER }}
+        sslmode=require
+      PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build images
+        run: docker compose build liquibase reset-proposal-checks
+
+      - name: Migrate schema
+        run: docker compose run --rm --no-deps -T liquibase
+
+      - name: Delete the proposal feeds' checks
+        run: |
+          set -o pipefail
+          docker compose run --rm --no-deps -T reset-proposal-checks reset-proposal-checks --hours 24 --yes \
+            | tee -a "$GITHUB_STEP_SUMMARY"

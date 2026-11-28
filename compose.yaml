@@ -1,7 +1,8 @@
 name: indexer
 
-# Shared by the indexer services (input, proposals, check, export, cleanup, undo, drop-tables): one image, the
-# database settings, and the hardening for a process that handles untrusted content.
+# Shared by the indexer services (input, proposals, check, export, cleanup, undo, drop-tables,
+# reset-proposal-checks): one image, the database settings, and the hardening for a process that
+# handles untrusted content.
 x-indexer: &indexer
   build:
     context: .
@@ -160,6 +161,12 @@ services:
     volumes:
       - ./data/undo.txt:/work/data/undo.txt:ro
     command: ["undo", "data/undo.txt"]
+
+  # One-time: deletes the health checks of the proposal feeds first seen more than 24 hours
+  # ago and marks them never checked (rechecked first). Refuses without --yes.
+  reset-proposal-checks:
+    <<: *indexer
+    command: ["reset-proposal-checks"]
 
   # Deletes health checks older than 8 months and exits. feeds and inputs are kept.
   cleanup:
