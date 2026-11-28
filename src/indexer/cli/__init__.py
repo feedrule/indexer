@@ -3,6 +3,7 @@
 Commands, in pipeline order:
   load-inputs  load the feed URLs from the lists in data/sources.toml into the inputs table
   proposals    propose feeds from a ~5-year-old Common Crawl crawl still active today
+  check-proposal  the proposal rules on feed URLs given by hand
   run          check a URL file, or the most outdated inputs, and record one row per URL
   export       write the published lists (output/topic/<topic>/...) and website (output/docs/)
   cleanup      delete health checks older than a few months
@@ -21,6 +22,7 @@ import sys
 from typing import Protocol
 
 from indexer.cli import (
+    check_proposal,
     cleanup,
     clusters,
     drop_tables,
@@ -52,6 +54,7 @@ class Command(Protocol):
 COMMANDS: tuple[Command, ...] = (
     load_inputs,
     proposals,
+    check_proposal,
     run,
     export,
     cleanup,

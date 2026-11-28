@@ -13,19 +13,19 @@ from indexer.cli.common import (
     body_fetch,
     database,
     language_model,
+    scored_proposals,
     sources_config,
 )
 from indexer.net.fetch import FetchConfig, open_fetcher
 from indexer.proposals import files
 from indexer.proposals import run as proposals_run
-from indexer.proposals.scoring import sort_by_score
-from indexer.proposals.training import TRAINING_CONFIG, TrainingError, cached_model
+from indexer.proposals.training import TRAINING_CONFIG
 from indexer.proposals.wat import CommonCrawlError
 
 NAME = "proposals"
 HELP = (
     "propose feeds from a ~5-year-old crawl still active today (English, https)"
-    " by appending them to --file for review"
+    " in a new file under --dir for review"
 )
 
 
@@ -53,8 +53,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         type=Path,
         default=TRAINING_CONFIG,
         help="score each proposal with the model trained on the reviewed proposal files listed"
-        " here, drop the lowest-scoring and list the rest best first; skipped if the file is"
-        f" missing (default {TRAINING_CONFIG})",
+        " here and list them best first; skipped if the file is missing (default"
+        f" {TRAINING_CONFIG})",
     )
     parser.add_argument(
         "--report",
@@ -132,13 +132,7 @@ async def run(args: argparse.Namespace) -> int:
     new = result.rows
     steps = files.funnel(result, args.slice_mb, args.active_days)
     rejected = files.rejections(result)
-    if new and args.training.exists():
-        try:
-            model = cached_model(args.training)
-        except (OSError, ValueError, TrainingError) as exc:
-            print(f"warning: proposals not sorted: {exc}", file=sys.stderr)
-        else:
-            new = sort_by_score(new, model, result.crawl, started.date())
+    new = scored_proposals(new, args.training, result.crawl, started.date())
     acceptance = files.acceptance(len(new), result.checked)
     # Checked in random order, so this is also the expected share of all the advertised feed URLs.
     steps.append(

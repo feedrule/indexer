@@ -12,7 +12,12 @@ import pytest
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow
-from indexer.proposals.feed_links import filter_page_links, is_unwanted, scan_wat
+from indexer.proposals.feed_links import (
+    filter_page_links,
+    given_feed_url,
+    is_unwanted,
+    scan_wat,
+)
 from indexer.proposals.filters import (
     Rules,
     _has_keyword,
@@ -22,7 +27,7 @@ from indexer.proposals.filters import (
     rejection,
     served_url,
 )
-from indexer.proposals.run import _CHECK_BATCH, propose
+from indexer.proposals.run import _CHECK_BATCH, Proposal, check_given, propose
 from indexer.proposals.wat import (
     _INDEX_URL,
     DATA_URL,
@@ -770,3 +775,36 @@ def _one_slice(feeds: int) -> tuple[Fetch, Fetch]:
         return data
 
     return fetch, fetch_slice
+
+
+def test_given_feed_url_applies_the_url_rules() -> None:
+    assert (
+        given_feed_url("http://blog.example/feed/") == "https://blog.example/feed/"
+    )  # tried on https
+    assert given_feed_url("https://blog.example/feed/atom/") == "https://blog.example/feed/"
+    assert given_feed_url("https://blog.example/comments/feed/") is None  # a comment feed
+    assert given_feed_url("https://www.youtube.com/feeds/x.xml", frozenset({"youtube.com"})) is None
+    assert given_feed_url("ftp://blog.example/feed") is None
+
+
+async def test_check_given_runs_a_runs_rules_on_given_urls() -> None:
+    """Each given URL, in order: skipped by the URL rules (not fetched), the rule it fails, or
+    its proposal (served URL after redirects)."""
+    asked: list[str] = []
+
+    async def check(urls: Sequence[str]) -> list[CheckRow]:
+        asked.extend(urls)
+        return [
+            checked(url, 400) if "old" in url else checked(url, 3, final_url=url + "?moved")
+            for url in urls
+        ]
+
+    rules = Rules(NOW, 365, frozenset(), KEYWORDS)
+    given = ["http://a.example/feed", "https://old.example/rss", "https://c.example/comments/feed/"]
+    verdicts = await check_given(given, check, rules, "by hand")
+    assert sorted(asked) == ["https://a.example/feed", "https://old.example/rss"]
+    assert [url for url, _ in verdicts] == given
+    proposal = verdicts[0][1]
+    assert isinstance(proposal, Proposal) and proposal.wat_url == "by hand"
+    assert proposal.url == "https://a.example/feed?moved"
+    assert verdicts[1][1] == "inactive" and verdicts[2][1] is None
