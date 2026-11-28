@@ -610,7 +610,7 @@ is deterministic: the same files always give the same model. Its threshold is th
 and prints its size and threshold. `scripts/proposal_auc.py FILE ...` (standalone, PyYAML only)
 measures how well it ranked a reviewed file: the AUC of each feed's `score` against its `accept`,
 every feed counted (`learn: false` as rejected); the scores were written before the review, so it
-is a held-out measure (28-161818: 0.789 over its 52 feeds). Until 2026-11-28 proposals below the threshold were dropped
+is a held-out measure (28-161818: 0.860 over its 41 feeds with 1,000 characters of post text). Until 2026-11-28 proposals below the threshold were dropped
 (only counted in the summary); now the score only orders the file, because dropped feeds were
 never seen and the model's wrong drops couldn't be measured. Each new proposal's text (taken from its own rendered block) gets its probability of "accepted", and
 every proposal is written, best first, with its `score` (`--training`; with a warning and in the
