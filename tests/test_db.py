@@ -364,51 +364,6 @@ async def test_delete_old_checks() -> None:
         await db.close()
 
 
-async def test_recheck_proposals() -> None:
-    """Proposal feeds (data/proposals, or the old data/survivors) first seen more than `hours`
-    ago are marked never checked; newer proposals and other sources are not. Nothing is
-    deleted."""
-    assert DSN is not None
-    base = "https://github.com/feedrule/indexer/tree/"
-    urls = {
-        "https://indexer-recheck.example/old": f"{base}proposals/data/proposals",  # marked
-        "https://indexer-recheck.example/renamed": f"{base}develop/data/survivors",  # marked
-        "https://indexer-recheck.example/new": f"{base}proposals/data/proposals",  # too new
-        "https://indexer-recheck.example/list": "https://raw.example/list.txt",  # not a proposal
-    }
-    db = await Database.connect(DSN)
-    conn = db._conn
-    try:
-        for url in urls:
-            await conn.execute("DELETE FROM health_checks WHERE url = %s", (url,))
-            await conn.execute("DELETE FROM feeds WHERE url = %s", (url,))
-            await conn.execute("DELETE FROM inputs WHERE url = %s", (url,))
-        await db.upsert_inputs([InputRow(u, s, "MIT") for u, s in urls.items()], {"MIT": 0})
-        await conn.execute(
-            "UPDATE inputs SET first_seen_at = now() - interval '2 days' WHERE url = ANY(%s)",
-            ([u for u in urls if not u.endswith("/new")],),
-        )
-        run = await db.start_run()
-        for url in urls:
-            await db.insert_check(run, CheckRow(url=url, checked_at=datetime.now(UTC), title="t"))
-
-        assert await db.recheck_proposals(24) >= 2  # other tests' proposal rows may count too
-        cur = await conn.execute(
-            "SELECT i.url, i.last_checked_at IS NULL, count(h.url) FROM inputs i"
-            " LEFT JOIN health_checks h USING (url) WHERE i.url = ANY(%s) GROUP BY i.url",
-            (list(urls),),
-        )
-        rows = {url: (never, checks) for url, never, checks in await cur.fetchall()}
-        assert rows == {
-            "https://indexer-recheck.example/old": (True, 1),
-            "https://indexer-recheck.example/renamed": (True, 1),
-            "https://indexer-recheck.example/new": (False, 1),
-            "https://indexer-recheck.example/list": (False, 1),
-        }
-    finally:
-        await db.close()
-
-
 async def test_delete_urls_from_every_table() -> None:
     """The listed URLs go from inputs, health_checks and feeds; others stay; unknown URLs are
     simply not in the result."""

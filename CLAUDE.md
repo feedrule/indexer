@@ -18,7 +18,6 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
 | embedding sets (`data/embeddings/`) | `indexer embeddings [NAME ...]` | `embeddings` | `embeddings.yml` (on push to develop changing a set's source, e.g. `data/topics/topics.txt`, or `Dockerfile`; manual) |
 | sentence clusters (`data/clusters/posts.{npy,json,md}` on the `binaries` branch) | `indexer clusters --posts DIR` | `clusters` | `clusters.yml` (Mondays; manual) |
 | delete listed URLs | `indexer undo data/undo.txt` | `undo` | `undo.yml` (on push to develop changing `data/undo.txt`; manual) |
-| one-time (asked 2026-11-28): mark the proposal feeds first seen > 24 h ago never checked, so they are rechecked first; deletes nothing | `indexer recheck-proposals` | `recheck-proposals` | `recheck-proposals.yml` (manual; delete once run) |
 | start over (all data) | `indexer drop-tables --yes` | `drop-tables` | `drop-tables.yml` (manual, typed confirmation) |
 
 ## Decisions made with the user (keep them)
