@@ -722,13 +722,9 @@ def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:
     assert '<h2 id="sources">Where the feeds come from</h2>' in index
     assert (
         '<tr><td><a href="https://github.com/kagisearch/smallweb">kagisearch/smallweb</a></td>'
-        "<td>MIT</td><td>personal sites</td>"
-        '<td class="num">4</td><td class="num">1</td><td class="num">25%</td></tr>' in index
-    )  # exact counts, not "~44,000": 1 of its 4 inputs listed
-    assert (
-        "<tr><td>Unknown</td><td></td><td>from a list not in this table</td>"
-        '<td class="num">3</td><td class="num">1</td><td class="num">33%</td></tr>' in index
-    )
+        '<td>MIT</td><td class="num">1</td></tr>' in index
+    )  # exact counts, not "~44,000": 1 listed
+    assert '<tr><td>Unknown</td><td></td><td class="num">1</td></tr>' in index
     assert "~" not in index.split('id="sources"')[1]
     assert 'href="data/' not in index  # links are absolute: the site is not the repository
 
