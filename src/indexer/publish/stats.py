@@ -8,7 +8,7 @@ lists) and the working feeds (each URL's latest successful check in the last `su
 days, listed or not: what a feed reader meets). The output branch keeps no history, so every
 number is a snapshot, except the inputs added per month (inputs are never deleted).
 
-Generator names and hosting domains are the only text from feeds or their URLs on the page, and
+Generator names and domains are the only text from feeds or their URLs on the page, and
 only for groups of at least MIN_GROUP feeds, so no single feed can put words on it; the
 template escapes them like everything else.
 """
@@ -29,9 +29,11 @@ from publicsuffixlist import PublicSuffixList
 from indexer.net.fetch import FetchConfig
 from indexer.publish import site
 
-MIN_GROUP = 20  # a generator or hosting domain is shown only with at least this many feeds
-TOP_GROUPS = 15  # generators, hosting domains shown at most
-HOSTING_SHARE = 0.005  # a hosting domain is shown only with at least this share of working feeds
+MIN_GROUP = (
+    20  # a generator (feeds) or parent domain (domains) is shown only with at least this many
+)
+TOP_GROUPS = 15  # generators, parent domains shown at most
+DOMAIN_SHARE = 0.005  # a parent domain is shown only with at least this share of the domains
 # Common Crawl's inputs (data/sources.toml): stored under the URL they redirect to
 CRAWL_LICENSE = "LicenseRef-CommonCrawl-ToU"
 _FETCH = FetchConfig()  # the limits every check runs with (check.yml changes only concurrency)
@@ -72,7 +74,7 @@ class DatabaseStats:
     checks: Mapping[str, int | None]  # the one row of stats_checks.sql, by column
     outcomes: Sequence[tuple[str | None, int, int]]  # (error or None, checks in 7 days, in 1 day)
     generators: Sequence[tuple[str, int]]  # (generator as declared, working feeds)
-    domains: Sequence[tuple[str, int]]  # (registrable domain, working feeds)
+    domains: Sequence[str]  # the working feeds' distinct domains (parent_domain)
     inputs: Sequence[tuple[str, str, int]]  # (first seen YYYY-MM, inputs.source, inputs)
 
 
@@ -89,7 +91,7 @@ def generator_name(raw: str) -> str | None:
     return _GENERATORS.get(key, key[:NAME_CHARS]) or None
 
 
-def hosting_domain(domain: str) -> str:
+def icann_domain(domain: str) -> str:
     """The ICANN registrable domain: alice.blogspot.com and bob.github.io (each its own
     parent_domain) count under blogspot.com and github.io."""
     found: str | None = _icann().privatesuffix(domain)
@@ -117,7 +119,8 @@ def compute(
         "generated": generated.isoformat(timespec="seconds"),
         "success_days": success_days,  # what counts as a working feed
         "min_group": MIN_GROUP,
-        "hosting_share": HOSTING_SHARE,
+        "domain_share": DOMAIN_SHARE,
+        "domains": len(db.domains),
         "limits": {  # what a check allows: a feed beyond them fails (too_large, timeout)
             "max_bytes": _FETCH.max_body_bytes,
             "deadline_s": _FETCH.deadline,
@@ -136,10 +139,11 @@ def compute(
             for error, n, _ in sorted(db.outcomes, key=lambda o: (-o[1], o[0] or ""))
         ],
         "generators": _groups(((generator_name(g), n) for g, n in db.generators), "name"),
-        "hosting": _groups(
-            ((hosting_domain(d), n) for d, n in db.domains),
+        "by_domain": _groups(  # how many of the distinct domains each parent domain has
+            ((icann_domain(d), 1) for d in db.domains),
             "domain",
-            math.ceil(HOSTING_SHARE * (checks.get("working") or 0)),
+            math.ceil(DOMAIN_SHARE * len(db.domains)),
+            "domains",
         ),
     }
 
@@ -182,10 +186,10 @@ def _growth(inputs: Sequence[tuple[str, str, int]], today: date) -> list[dict[st
 
 
 def _groups(
-    pairs: Iterable[tuple[str | None, int]], key: str, least: int = 0
+    pairs: Iterable[tuple[str | None, int]], key: str, least: int = 0, count: str = "feeds"
 ) -> list[dict[str, Any]]:
-    """(name, feeds) pairs summed by name; the TOP_GROUPS largest of at least MIN_GROUP (and
-    `least`) feeds."""
+    """(name, n) pairs summed by name; the TOP_GROUPS largest of at least MIN_GROUP (and
+    `least`), as {key: name, count: n}."""
     totals: defaultdict[str, int] = defaultdict(int)
     for name, n in pairs:
         if name:
@@ -193,4 +197,4 @@ def _groups(
     big = sorted(
         (t for t in totals.items() if t[1] >= max(MIN_GROUP, least)), key=lambda t: (-t[1], t[0])
     )
-    return [{key: name, "feeds": n} for name, n in big[:TOP_GROUPS]]
+    return [{key: name, count: n} for name, n in big[:TOP_GROUPS]]

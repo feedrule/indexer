@@ -71,10 +71,13 @@ limit above; <code>timeout</code> means no answer within {{ s.limits.connect_s|r
 {{ min_group }} feeds.</p>
 {{ bars(generators, c.working) }}
 
-<h3>Where feeds are hosted</h3>
-<p class="note">The domain of the feed URLs (blogs on blogspot.com or github.io count under it); only
-domains with at least {{ min_group }} feeds and {{ '%.1f'|format(100 * hosting_share) }}% of the working feeds.</p>
-{{ bars(hosting, c.working) }}
+<h3>By domain</h3>
+<p class="note">The {{ s.domains|num }} distinct domains of the working feeds' URLs, by the domain under their
+public suffix: alice.bearblog.dev and bob.bearblog.dev count as two domains of bearblog.dev, and a
+site with several feeds counts once. A blog on its own domain counts under that domain, whatever
+software it runs (see Generators). Only parent domains with at least {{ min_group }} domains and
+{{ '%.1f'|format(100 * domain_share) }}% of them.</p>
+{{ bars(by_domain, s.domains) }}
 
 <h3>Feed metadata</h3>
 {{ bars(metadata, c.working) }}

@@ -14,7 +14,7 @@ from indexer.publish.stats import (
     DatabaseStats,
     compute,
     generator_name,
-    hosting_domain,
+    icann_domain,
     write_stats,
 )
 
@@ -78,7 +78,8 @@ def db_stats(**changes: Any) -> DatabaseStats:
             ("Hugo 0.120.0", MIN_GROUP),
             ("<script>alert(1)</script>", 1),
         ],
-        "domains": [("alice.blogspot.com", 12), ("bob.blogspot.com", 9), ("solo.example", 3)],
+        # 20 blogs on blogspot.com (one domain each), one other site
+        "domains": [f"b{n}.blogspot.com" for n in range(MIN_GROUP)] + ["solo.example"],
         "inputs": [("2026-11", SMALLWEB, 30), ("2026-10", "https://other.example/list", 5)],
     }
     values.update(changes)
@@ -106,10 +107,10 @@ def test_generator_names_lose_versions_and_group() -> None:
     assert generator_name("1.2.3") is None and generator_name("  ") is None
 
 
-def test_hosting_domain_groups_blog_platforms() -> None:
-    assert hosting_domain("alice.blogspot.com") == "blogspot.com"
-    assert hosting_domain("bob.github.io") == "github.io"
-    assert hosting_domain("example.co.uk") == "example.co.uk"
+def test_icann_domain_groups_blog_platforms() -> None:
+    assert icann_domain("alice.blogspot.com") == "blogspot.com"
+    assert icann_domain("bob.github.io") == "github.io"
+    assert icann_domain("example.co.uk") == "example.co.uk"
 
 
 def test_stats_numbers(output: Path) -> None:
@@ -125,10 +126,12 @@ def test_stats_numbers(output: Path) -> None:
     assert s["outcomes"][0] == {"error": "ok", "checks": 900}
     # groups under MIN_GROUP feeds are left out: no single feed names itself on the page
     assert s["generators"] == [{"name": "WordPress", "feeds": 25}, {"name": "Hugo", "feeds": 20}]
-    assert s["hosting"] == [{"domain": "blogspot.com", "feeds": 21}]
-    # and hosting domains under 0.5% of the working feeds: 21 of 10,000 would show as 0%
-    many = compute(db_stats(checks={**CHECKS, "working": 10_000}), out, NOW, 180)
-    assert many["hosting"] == []
+    # distinct domains under each parent domain; solo.example has one, under MIN_GROUP
+    assert s["domains"] == 21 and s["by_domain"] == [{"domain": "blogspot.com", "domains": 20}]
+    # and parent domains under 0.5% of the domains: 20 of 10,000 would show as 0%
+    lots = [f"d{n}.example" for n in range(10_000)]
+    many = compute(db_stats(domains=db_stats().domains + lots), out, NOW, 180)
+    assert many["by_domain"] == []
 
 
 def test_page_and_json_are_written(output: Path) -> None:

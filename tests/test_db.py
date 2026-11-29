@@ -512,8 +512,8 @@ async def test_stats_reads_the_aggregates() -> None:
         assert after.checks["bytes_p50"] is not None
         outcomes = {error: week for error, week, _ in after.outcomes}
         assert outcomes.get("dns_nxdomain", 0) >= 1 and outcomes.get(None, 0) >= 1
-        assert ("indexer-stats-1.example", 1) in after.domains
-        assert ("indexer-stats-2.example", 1) not in after.domains  # failed: not working
+        assert "indexer-stats-1.example" in after.domains
+        assert "indexer-stats-2.example" not in after.domains  # failed: not working
         assert ("Indexer Stats 1.0", 1) in after.generators
         assert all(len(month) == 7 for month, _, _ in after.inputs)
     finally:

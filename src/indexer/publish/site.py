@@ -315,7 +315,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         title="RSS feed statistics",
         description=(
             f"{s['listed']:,} active RSS and Atom feeds in numbers: how often they post, where"
-            " they come from, HTTP caching, generators, hosting and why feeds fail."
+            " they come from, HTTP caching, generators, domains and why feeds fail."
         ),
         canonical=f"{site_url}{STATS_PAGE}",
         root="../",
@@ -325,7 +325,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         c=c,
         success_days=s["success_days"],
         min_group=s["min_group"],
-        hosting_share=s["hosting_share"],
+        domain_share=s["domain_share"],
         active=active,
         growth=growth,
         growth_max=max((g[1] for g in growth), default=0),
@@ -343,7 +343,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         ],
         outcomes=[(o["error"], o["checks"], None) for o in s["outcomes"]],
         generators=[(g["name"], g["feeds"], None) for g in s["generators"]],
-        hosting=[(h["domain"], h["feeds"], None) for h in s["hosting"]],
+        by_domain=[(d["domain"], d["domains"], None) for d in s["by_domain"]],
         metadata=[
             ("An icon or logo", c["image"], None),
             ("Rights or a license", c["rights"], None),

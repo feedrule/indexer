@@ -151,7 +151,7 @@ class Database:
         generators = [
             (str(g), int(n)) for g, n in await self._rows(_query("stats_generators"), params)
         ]
-        domains = [(str(d), int(n)) for d, n in await self._rows(_query("stats_domains"), params)]
+        domains = [str(d) for (d,) in await self._rows(_query("stats_domains"), params)]
         inputs = [
             (str(m), str(s), int(n)) for m, s, n in await self._rows(_query("stats_inputs"), params)
         ]

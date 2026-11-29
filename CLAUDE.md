@@ -161,12 +161,13 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   (in the sitemap, linked from the home page and every footer: export adds both) and `stats.json` (the same numbers).
   Listed feeds (previews): activity; inputs added per
   month (the one trend: inputs are append-only); working feeds (latest successful check in 180 days): caching, sizes,
-  redirects, outcomes of the last 7 days, generators, hosting (ICANN registrable domain), metadata. **No feed kind**
+  redirects, outcomes of the last 7 days, generators, "By domain" (asked 2026-11-30: the distinct parent_domains, mapped to
+  their ICANN registrable domain with `stats.icann_domain`, counted as domains, not feeds), metadata. **No feed kind**
   (user: biased, duplicates are removed). Generator and domain names only for groups of ≥ `stats.MIN_GROUP` (20)
   feeds; no feed named. No history kept (snapshot). Asked 2026-11-29 too: notes on the fetch limits (5 MB, 3 s / 7 s:
   beyond them a feed fails, so it is not in the sizes and times) by those numbers; size and item-count percentiles 10/25/50/75/90/99 and the largest, one row per percentile (asked 2026-11-30), and the
   largest; growth from the first month with inputs; redirects only for feeds not from Common Crawl (stored under the URL
-  they redirect to); hosting domains also need ≥ `stats.HOSTING_SHARE` (0.5%) of the working feeds. **No posting weekdays,
+  they redirect to); parent domains also need ≥ `stats.DOMAIN_SHARE` (0.5%) of the distinct domains. **No posting weekdays,
   languages, largest topics or sources** (removed 2026-11-30 at the user's request: skewed sample, English by design, on the
   home page). The home page's sources table has the exact counts instead (asked 2026-11-30): tracked (inputs per source,
   `Database.inputs_by_source`, read by export), listed and their share, `site.source_counts`, plus an Unknown row when
