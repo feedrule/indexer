@@ -518,7 +518,7 @@ and any inputs that exist only in the database, are lost for good.
 
 `drop-tables.yml` runs it against Supabase. It never runs on a schedule: start it from the
 Actions tab and type `delete all tables` as the confirmation; anything else skips the job. It
-waits for any running pipeline job (same concurrency group).
+waits for any running job that writes to the database (same concurrency group).
 
 ## Deployment: GitHub Actions and Supabase
 
@@ -540,8 +540,8 @@ service, all with `docker compose run --no-deps` so the local `postgres` service
 The database settings in `compose.yaml` default to the local database and are overridden from
 the environment (`LIQUIBASE_COMMAND_URL`, `LIQUIBASE_COMMAND_USERNAME`,
 `LIQUIBASE_COMMAND_PASSWORD`, `DATABASE_URL`, `PGPASSWORD`). The workflows that use the database
-share one concurrency group, so they never overlap (publish, read-only on it, queues in its own;
-embeddings and clusters, with no database, have theirs). They use a read-only repository token,
+share one concurrency group, so they never overlap (publish and proposals, read-only on it, queue in
+their own; embeddings and clusters, with no database, have theirs). They use a read-only repository token,
 except those that push: `publish.yml` (`output`, `posts`), `proposals.yml`
 (`proposals-<timestamp>`), `embeddings.yml` (`data/embeddings/` to develop) and `clusters.yml`
 (`binaries`). They

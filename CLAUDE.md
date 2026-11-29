@@ -180,8 +180,8 @@ Don't change, undo or work around any of these without asking the user.
 - Workflows run `docker compose run --rm --no-deps -T`.
   - Permissions: `contents: read`, except the workflows that push (publish, proposals,
     embeddings, clusters: `write`) and cleanup (`issues: write`); `persist-credentials: false`.
-  - One shared concurrency group (`indexer-db`), except publish (read-only on the database, its
-    own queued group), embeddings and clusters (no database, their own groups).
+  - One shared concurrency group (`indexer-db`), except publish and proposals (read-only on the
+    database, their own queued groups), embeddings and clusters (no database, their own groups).
   - Supabase goes through the IPv4 session pooler.
 - All DB writes share one connection; `Database` serializes them with a lock.
 - `SPEC.md` is copied into the output; keep it in sync with export (a test checks it).
