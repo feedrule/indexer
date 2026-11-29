@@ -60,6 +60,7 @@ STYLE_VERSION = hashlib.sha256(FILES.joinpath(STYLE).read_bytes()).hexdigest()[:
 # mark on its own once its topic grows.
 MIN_INDEXED_FEEDS = 3
 STATS_PAGE = "stats/"  # docs/stats/index.html, written by `indexer stats` after the export
+API_PAGE = "api/"  # docs/api/index.html: a tutorial on using the data files and the search index
 
 
 _env = Environment(
@@ -78,6 +79,7 @@ _env.globals.update(
     feedrule=FEEDRULE,
     repo=REPO,
     stats_page=STATS_PAGE,
+    api_page=API_PAGE,
     noindex=False,
 )
 
@@ -309,6 +311,19 @@ def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> 
     )
 
 
+def render_api_page(generated: datetime, *, site_url: str) -> str:
+    """The API page (docs/api/index.html): a tutorial, with the examples of SPEC.md (a test
+    checks they are the same) and their illustrative outputs."""
+    return _env.get_template("api.html").render(
+        title="API: build on the feeds",
+        description="Use the feeds, topics, posts and search index from your own code: plain "
+        "files on GitHub, no key and no server.",
+        canonical=f"{site_url}{API_PAGE}",
+        root="../",
+        generated=generated,
+    )
+
+
 def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str) -> str:
     """The statistics page (docs/stats/index.html) from `indexer.publish.stats.compute`'s
     numbers: each list of numbers becomes rows of (label, value, link or None) for bars."""
@@ -362,8 +377,8 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
 
 def render_sitemap(topics: Iterable[Topic], generated: datetime, site_url: str) -> str:
     """The index, the stats page (written by `indexer stats` after the export: publish.yml fails
-    before pushing if it does not) and every indexed topic page."""
-    urls = [site_url, f"{site_url}{STATS_PAGE}"]
+    before pushing if it does not), the API page and every indexed topic page."""
+    urls = [site_url, f"{site_url}{STATS_PAGE}", f"{site_url}{API_PAGE}"]
     urls += [f"{site_url}topic/{t.slug}/" for t in topics if indexed(t)]
     return _env.get_template("sitemap.xml").render(urls=urls, day=generated.date().isoformat())
 

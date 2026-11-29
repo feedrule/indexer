@@ -2,6 +2,7 @@
 directory."""
 
 import hashlib
+import html
 import json
 import re
 from dataclasses import replace
@@ -251,6 +252,7 @@ def test_write_output(tmp_path: Path) -> None:
     docs = out / "docs"
     assert sorted(p.name for p in docs.iterdir()) == [
         ".nojekyll",
+        "api",
         "feedrule.svg",
         "index.html",
         "js-yaml.min.js",
@@ -276,7 +278,7 @@ def test_write_output(tmp_path: Path) -> None:
     sitemap = SafeET.fromstring((docs / "sitemap.xml").read_bytes())
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     # no topic has 3 feeds; the stats page is written later, by indexer stats
-    assert [u.findtext(f"{ns}loc") for u in sitemap] == [SITE, f"{SITE}stats/"]
+    assert [u.findtext(f"{ns}loc") for u in sitemap] == [SITE, f"{SITE}stats/", f"{SITE}api/"]
 
 
 def test_small_topics_are_published_but_not_indexed(tmp_path: Path) -> None:
@@ -706,12 +708,32 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     assert index.index('id="results"') < index.index('id="found"')  # topics below the feeds
     see = index.split('<h2 class="see">See also</h2>')[1]  # the footer, on every page
     assert '<a href="https://feedrule.com/">Feedrule</a>' in see  # feedrule.com: followed
-    assert '<a href="stats/">Statistics</a>' in see
+    assert '<a href="stats/">Statistics</a>' in see and '<a href="api/">API</a>' in see
     assert (
         'rel="nofollow">GitHub</a>' in see
         and 'blob/output/SPEC.md" rel="nofollow">Dataset</a>' in see
     )
     assert "statistics</a>" not in index.split("See also")[0]  # not in the lead any more
+
+
+def test_api_page_shows_the_examples_of_the_spec(tmp_path: Path) -> None:
+    """The API page's code and outputs are SPEC.md's examples, and the code runs as one file
+    (compiled here only: tests never touch the network)."""
+    write_output(
+        tmp_path / "o", [feed(1, "css")], top=1, generated=NOW, success_days=180, item_years=5
+    )
+    page = (tmp_path / "o" / "docs" / "api" / "index.html").read_text()
+    spec = (ROOT / "SPEC.md").read_text(encoding="utf-8").split("\n## Examples\n")[1]
+    blocks = re.findall(r"```(python)?\n(.*?)\n```", spec, re.DOTALL)
+    assert len(blocks) == 9  # the setup, then 4 examples with their outputs
+    shown = [
+        html.unescape(b)
+        for b in re.findall(r"<pre class=\"\w+\"><\w+>(.*?)</\w+></pre>", page, re.DOTALL)
+    ]
+    assert shown == [text for _, text in blocks]
+    compile("\n\n".join(text for lang, text in blocks if lang), "examples", "exec")
+    assert re.search(r'<link rel="canonical" href="https://[^"]+/api/">', page)
+    assert "noindex" not in page
 
 
 def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:

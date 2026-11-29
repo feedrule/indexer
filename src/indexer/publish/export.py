@@ -380,6 +380,10 @@ def write_output(
         ),
         encoding="utf-8",
     )
+    (docs / "api").mkdir()
+    (docs / "api" / "index.html").write_text(
+        site.render_api_page(generated, site_url=site_url), encoding="utf-8"
+    )
     (docs / "review").mkdir()
     (docs / "review" / "index.html").write_text(
         site.render_review_page(generated, site_url=site_url, data_url=data_url),

@@ -38,7 +38,8 @@ The data behind the pages is on the `output` branch, in `topic/<topic>/`:
 `topic/topics.txt` lists the topic names, one per line, most feeds first. A feed none of whose
 topics stands out is in no topic. **Every** listed feed, with a topic or not, is in
 the `all/` folder: `all/links.txt` (one URL per line) and `all/feeds.opml`. `SPEC.md` on the
-branch describes the data files.
+branch describes the data files, and the [API page](https://feedrule.github.io/indexer/api/)
+shows how to use them (and the search index) from your own code.
 
 ## Subscribe to a whole topic
 
