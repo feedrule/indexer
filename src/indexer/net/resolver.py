@@ -28,7 +28,9 @@ from indexer.net.ippolicy import is_public_ip
 from indexer.net.validate import IPPolicy
 
 BLOCKED_MARKER = "indexer-blocked:"
-DNS_THREADS = 32  # lookups at once: more than the fetches at once (check.yml: 50, per host 2)
+# lookups at once: a lookup takes milliseconds and only a fetch opening a new connection needs
+# one, so fewer threads than fetches at once (check.yml: 50) is plenty
+DNS_THREADS = 32
 
 type Lookup = Callable[[str, int], Awaitable[Sequence[str]]]
 
