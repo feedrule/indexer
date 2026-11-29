@@ -12,7 +12,7 @@ import pytest
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow
-from indexer.proposals.feed_links import filter_page_links, is_unwanted, scan_wat
+from indexer.proposals.feed_links import MAX_META, filter_page_links, is_unwanted, scan_wat
 from indexer.proposals.filters import (
     Rules,
     _has_keyword,
@@ -49,10 +49,18 @@ def record(body: bytes, warc_type: str = "metadata") -> bytes:
     return head.encode() + body + b"\r\n\r\n"
 
 
-def page(url: str, links: list[dict[str, str]] | None, html: bool = True) -> bytes:
+def page(
+    url: str,
+    links: list[dict[str, str]] | None,
+    html: bool = True,
+    metas: object = None,
+) -> bytes:
     response: dict[str, object] = {}
     if html:
-        response["HTML-Metadata"] = {"Head": {"Link": links or []}}
+        head: dict[str, object] = {"Link": links or []}
+        if metas is not None:
+            head["Metas"] = metas
+        response["HTML-Metadata"] = {"Head": head}
     envelope = {
         "WARC-Header-Metadata": {"WARC-Target-URI": url},
         "Payload-Metadata": {"HTTP-Response-Metadata": response},
@@ -213,6 +221,42 @@ def test_crawl_near_picks_the_crawl_that_ended_closest() -> None:
         _crawl_near(json.dumps([{"id": OLD, "to": "not a date"}]).encode(), NOW)
 
 
+def test_scan_wat_keeps_what_the_advertising_pages_say_about_themselves() -> None:
+    wordpress = {"name": "generator", "content": "WordPress 5.8.2"}
+    plugin = {"name": "Generator", "content": "Powered by Slider Revolution"}
+    data = wat(
+        page("https://a.example/", [feed_link("/feed/")], metas=[wordpress, plugin]),
+        page(
+            "https://a.example/post/",
+            [feed_link("/feed/")],
+            metas=[{"property": "og:type", "content": "article"}, plugin],
+        ),
+        page(
+            "https://a.example/other/",
+            [feed_link("/feed/")],
+            metas=[{"name": "OG:Type", "content": "article"}, {"content": "no name"}],
+        ),
+        page("https://b.example/", [feed_link("/feed/")], metas=[{"name": "generator"}]),
+        page("https://c.example/", [feed_link("/feed/")], metas="not a list"),
+        page("https://d.example/", [], metas=[wordpress]),  # no feed: nothing kept
+    )
+    scan = scan_wat(data, PATH)
+    a = scan.advertisers["https://a.example/feed/"]
+    # the first generator of each page; the most common one wins, the first seen on a tie
+    assert a.generators == {"WordPress 5.8.2": 1, "Powered by Slider Revolution": 1}
+    assert a.generator == "WordPress 5.8.2"
+    assert a.og_type == "article"  # by property or by name, any case
+    b, c = scan.advertisers["https://b.example/feed/"], scan.advertisers["https://c.example/feed/"]
+    assert b.generator is b.og_type is c.generator is None  # no content, not a list
+    assert set(scan.advertisers) == {f"https://{h}.example/feed/" for h in "abc"}
+    long = wat(
+        page(
+            "https://e.example/", [feed_link("/feed/")], metas=[{**wordpress, "content": "x" * 999}]
+        )
+    )
+    assert scan_wat(long, PATH).advertisers["https://e.example/feed/"].generator == "x" * MAX_META
+
+
 def test_complete_prefix_drops_a_record_cut_off_by_the_range() -> None:
     whole = wat(page("https://a.example/", [feed_link("/feed")]), page("https://b.example/", []))
     assert complete_prefix(whole) == whole
@@ -367,7 +411,14 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
         page("https://a.free.fr/", [feed_link("/feed/")]),  # two users of one shared host
         page("https://b.free.fr/", [feed_link("/feed/")]),
         page("https://x.example/", [feed_link("https://feeds.feedburner.com/x")]),  # not a shape
-        page("https://blog.example/", [feed_link("/feed/")]),  # shorter: kept
+        page(
+            "https://blog.example/",
+            [feed_link("/feed/")],
+            metas=[
+                {"name": "generator", "content": "Hugo 0.120"},
+                {"property": "og:type", "content": "website"},
+            ],
+        ),  # shorter: kept
         page("https://blog.example/p/", [feed_link("/posts/feed/")]),
         page("https://multi.example/", [feed_link("/a/feed"), feed_link("/b/feed")]),  # both
         page("https://shared.example/", [feed_link("/feed/")]),  # no dated items
@@ -459,7 +510,11 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
         "https://new.example/feed",
         "https://s.example/feed/",
     ]
+    blog = next(row for row in result.rows if row.url == "https://blog.example/feed/")
+    assert (blog.generator, blog.og_type) == ("Hugo 0.120", "website")
     for row in result.rows:
+        if row is not blog:
+            assert row.generator is row.og_type is None
         assert row.wat_url == sliced[0]  # credited to the WAT file it was found in
         assert row.language == "en"
         days = 3 if row.url == "https://new.example/feed" else 30  # as the fake check said

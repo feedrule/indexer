@@ -158,6 +158,8 @@
     if (feed.last_post) facts.push(`Last post: ${line(feed.last_post)}`);
     if (feed.posts_read != null) facts.push(`${line(feed.posts_read)} posts read`);
     if (feed.future_dated === true) facts.push("some posts dated in the future");
+    if (feed.generator) facts.push(`Generator: ${line(feed.generator)}`);
+    if (feed.og_type) facts.push(`og:type: ${line(feed.og_type)}`);
     if (facts.length) page.append(el("p", "meta", facts.join(" · ")));
     const cats = counts(feed.categories), authors = counts(feed.authors);
     if (cats) page.append(el("p", "meta", `Categories: ${cats}`));

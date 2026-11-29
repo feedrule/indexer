@@ -49,6 +49,8 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
                 categories=(("budgeting", 12), ("kids", 9)),
                 posts_read=30,
                 authors=(("Jo Bloggs", 30),),
+                generator="WordPress\n6.4",
+                og_type="article",
             )
         ],
         "CC-MAIN-2021-49",
@@ -68,6 +70,8 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
         "last_post: 2026-11-12\n"
         "future_dated: false\n"
         "about: Saving money with kids\n"
+        "generator: WordPress 6.4\n"  # one line
+        "og_type: article\n"
         "posts_read: 30\n"
         "categories:\n"
         "  budgeting: 12\n"

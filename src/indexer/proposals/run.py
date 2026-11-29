@@ -62,6 +62,8 @@ class Proposal:
     site_url: str | None = None  # the website the feed names (untrusted, never fetched)
     authors: tuple[tuple[str, int], ...] = ()  # the posts' authors: (name, posts), top
     future_dated: bool = False  # some post dated in the future (that date ignored)
+    generator: str | None = None  # the advertising pages' `<meta name="generator">` (untrusted)
+    og_type: str | None = None  # and their `<meta property="og:type">` (untrusted)
 
 
 @dataclass(slots=True)
@@ -144,7 +146,7 @@ async def propose(
     for start in range(0, len(to_check), _CHECK_BATCH):
         batch = to_check[start : start + _CHECK_BATCH]
         result.checked += len(batch)
-        new = [s for row in await check(batch) if (s := _judge(row, rules, wat_url, result))]
+        new = [s for row in await check(batch) if (s := _judge(row, rules, result))]
         for proposal in await _unknown(new, known, result):
             site = _site(proposal.url)
             best = by_site.get(site)
@@ -185,16 +187,17 @@ def _shortest_per_site(urls: Iterable[str], limit: int) -> list[str]:
     ]
 
 
-def _judge(row: CheckRow, rules: Rules, wat_url: str, result: ProposalsResult) -> Proposal | None:
+def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | None:
     """The proposal for a checked feed that passes every rule; else None, its reason counted."""
     if reason := rejection(row, rules):
         result.rejected[reason] += 1
         return None
     url = served_url(row, rules.exclude)
     assert url is not None and row.last_item_date is not None  # rejection() made sure
+    advertisers = result.scan.advertisers.get(row.url)
     return Proposal(
         url,
-        wat_url,
+        DATA_URL + result.scan.path,
         row.title,
         row.language,
         row.last_item_date,
@@ -205,6 +208,8 @@ def _judge(row: CheckRow, rules: Rules, wat_url: str, result: ProposalsResult) -
         site_url=row.site_url,
         authors=_top_authors(row.item_authors),
         future_dated=row.future_dated,
+        generator=advertisers.generator if advertisers else None,
+        og_type=advertisers.og_type if advertisers else None,
     )
 
 

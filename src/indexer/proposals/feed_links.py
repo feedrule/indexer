@@ -1,12 +1,13 @@
 """Offline filtering of the feed links a crawled page advertises: URL rules, nothing fetched."""
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 from indexer.net.urls import drop_excluded, strip_session, valid_urls
-from indexer.proposals.wat import html_pages
+from indexer.proposals.wat import HtmlPage, html_pages
 
 FEED_TYPES = frozenset({"application/rss+xml", "application/atom+xml", "application/rdf+xml"})
 
@@ -15,8 +16,36 @@ MAX_SLASHES = 7  # in the path
 MAX_SEGMENT = 25  # characters in the longest path segment
 # Top-level domains Freenom gave away for free: mostly spam (agreed 2026-11-21).
 FREE_TLDS = frozenset({"tk", "ml", "ga", "cf", "gq"})
+MAX_META = 200  # characters kept of a page's generator or og:type
 # WordPress serves its feed in several formats; /feed/ is the one we keep.
 _WORDPRESS_FORMAT = re.compile(r"/feed/(atom|rss|rss2|rdf)/?$", re.IGNORECASE)
+
+
+@dataclass(slots=True)
+class Advertisers:
+    """What the pages advertising one feed say about themselves: counts of each value."""
+
+    generators: Counter[str] = field(default_factory=Counter)
+    og_types: Counter[str] = field(default_factory=Counter)
+
+    def add(self, page: HtmlPage) -> None:
+        if generator := page.meta("generator"):
+            self.generators[generator[:MAX_META]] += 1
+        if og_type := page.meta("og:type"):
+            self.og_types[og_type[:MAX_META]] += 1
+
+    @property
+    def generator(self) -> str | None:
+        """The most common one (the first seen on a tie), or None."""
+        return _most_common(self.generators)
+
+    @property
+    def og_type(self) -> str | None:
+        return _most_common(self.og_types)
+
+
+def _most_common(counts: Counter[str]) -> str | None:
+    return counts.most_common(1)[0][0] if counts else None
 
 
 @dataclass(slots=True)
@@ -29,18 +58,21 @@ class WatScan:
     feed_links: int = 0  # feed links on those pages
     # per page with at least one: its valid feed links outside the excluded domains
     page_feeds: list[list[str]] = field(default_factory=list)
+    advertisers: dict[str, Advertisers] = field(default_factory=dict)  # by feed URL
 
 
 def scan_wat(data: bytes, path: str, exclude: frozenset[str] = frozenset()) -> WatScan:
     """The feed URLs worth checking on each page of a (complete) WAT slice."""
     scan = WatScan(path)
-    for page, links in html_pages(data, path):
+    for page in html_pages(data, path):
         scan.pages += 1
-        feeds = filter_page_links(page, links, exclude)
+        feeds = filter_page_links(page.url, page.links, exclude)
         scan.pages_with_feed += bool(feeds)
         scan.feed_links += len(feeds)
         if feeds:
             scan.page_feeds.append(feeds)
+        for url in feeds:
+            scan.advertisers.setdefault(url, Advertisers()).add(page)
     return scan
 
 

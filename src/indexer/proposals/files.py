@@ -144,6 +144,10 @@ def _entry(s: Proposal) -> dict[str, Any]:
     entry["future_dated"] = s.future_dated
     if subtitle := _one_line(s.subtitle, _MAX_SUBTITLE):
         entry["about"] = subtitle
+    if generator := _one_line(s.generator, _MAX_TITLE):
+        entry["generator"] = generator
+    if og_type := _one_line(s.og_type, _MAX_TITLE):
+        entry["og_type"] = og_type
     if s.posts_read:
         entry["posts_read"] = s.posts_read
         categories: dict[str, int] = {}

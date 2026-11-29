@@ -1,5 +1,6 @@
-"""Reading Common Crawl: pick a crawl and one of its WAT files, list the `<link>` elements of its
-HTML pages. Nothing here knows about feeds worth checking: callers apply their own rules.
+"""Reading Common Crawl: pick a crawl and one of its WAT files, list the `<link>` and `<meta>`
+elements of its HTML pages. Nothing here knows about feeds worth checking: callers apply their
+own rules.
 
 A WAT file holds metadata for every page of a crawl, including the `<link>` elements of its HTML
 head. A page that advertises a feed has
@@ -17,6 +18,7 @@ import random
 import re
 import zlib
 from collections.abc import Awaitable, Callable, Iterator
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, Protocol
 
@@ -32,6 +34,27 @@ type Fetch = Callable[[str], Awaitable[bytes]]
 
 class CommonCrawlError(Exception):
     pass
+
+
+@dataclass(frozen=True, slots=True)
+class HtmlPage:
+    """An HTML page of a WAT file: its URL and the elements of its head (untrusted JSON)."""
+
+    url: str
+    links: Any  # the `<link>` elements
+    metas: Any  # the `<meta>` elements
+
+    def meta(self, key: str) -> str | None:
+        """The content of the first `<meta>` whose name or property is `key` (any case)."""
+        for element in self.metas if isinstance(self.metas, list) else []:
+            if not isinstance(element, dict):
+                continue
+            names = (element.get("name"), element.get("property"))
+            if any(isinstance(n, str) and n.strip().lower() == key for n in names):
+                content = element.get("content")
+                if isinstance(content, str) and content.strip():
+                    return content
+        return None
 
 
 async def pick_wat_file(fetch: Fetch, target: datetime, rng: random.Random) -> tuple[str, str]:
@@ -65,13 +88,12 @@ def complete_prefix(data: bytes) -> bytes:
     return data[:end]
 
 
-def html_pages(data: bytes, path: str) -> Iterator[tuple[str, Any]]:
-    """(page URL, the `<link>` elements of its head, untrusted JSON) for each HTML page of a
-    (complete) WAT slice; `path` names the file in errors."""
+def html_pages(data: bytes, path: str) -> Iterator[HtmlPage]:
+    """Each HTML page of a (complete) WAT slice; `path` names the file in errors."""
     try:
         with gzip.open(io.BytesIO(data), "rb") as stream:
             for envelope in _metadata_envelopes(stream):
-                found = _head_links(envelope)
+                found = _html_page(envelope)
                 if found is not None:  # None: not an HTML page
                     yield found
     except (OSError, EOFError) as exc:
@@ -145,10 +167,11 @@ def _warc_records(stream: _Readable) -> Iterator[tuple[dict[bytes, bytes], bytes
         yield headers, stream.read(length)
 
 
-def _head_links(envelope: dict[str, Any]) -> tuple[str, Any] | None:
-    """(page URL, the `<link>` elements of its head) for an HTML page; None for anything else."""
+def _html_page(envelope: dict[str, Any]) -> HtmlPage | None:
+    """The page of a metadata record if it is HTML; None for anything else."""
     page = envelope.get("WARC-Header-Metadata", {}).get("WARC-Target-URI")
     response = envelope.get("Payload-Metadata", {}).get("HTTP-Response-Metadata", {})
     if not isinstance(page, str) or "HTML-Metadata" not in response:
         return None
-    return page, response["HTML-Metadata"].get("Head", {}).get("Link", []) or []
+    head = response["HTML-Metadata"].get("Head", {})
+    return HtmlPage(page, head.get("Link", []) or [], head.get("Metas", []) or [])

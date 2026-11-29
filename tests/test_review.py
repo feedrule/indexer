@@ -36,6 +36,8 @@ def proposal(url: str, title: str) -> Proposal:
         recent_posts=(post,),
         categories=(("cats", 3),),
         score=0.5,
+        generator="WordPress 6.4",
+        og_type="article",
     )
 
 
@@ -186,7 +188,7 @@ def test_batches_show_the_model_only_the_evidence() -> None:
     shown = [d for batch, _ in parts for d in yaml.safe_load_all(batch)]
     assert [d["url"] for d in shown] == [A, B, C]
     first = shown[0]
-    assert list(first) == ["url", "title", "last_post", "recent_posts"]
+    assert list(first) == ["url", "title", "generator", "og_type", "last_post", "recent_posts"]
     for hidden in ("accept", "learn", "score", "found_in", "language", "future_dated"):
         assert hidden not in first
         assert not any(line.startswith(f"{hidden}:") for line in parts[0][0].splitlines())

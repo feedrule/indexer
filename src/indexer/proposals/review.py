@@ -189,7 +189,17 @@ def _feed(document: str) -> dict[str, Any]:
 
 # What the model is shown of a feed and of each post, in this order; the rest (accept, learn,
 # score, found_in, language, posts_read, future_dated) is bookkeeping or the model's own guess.
-REVIEWER_FIELDS = ("url", "title", "site", "about", "last_post", "categories", "authors")
+REVIEWER_FIELDS = (
+    "url",
+    "title",
+    "site",
+    "about",
+    "generator",
+    "og_type",
+    "last_post",
+    "categories",
+    "authors",
+)
 REVIEWER_POST_FIELDS = ("link", "date", "title", "links", "sponsored", "description")
 
 
