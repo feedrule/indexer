@@ -517,9 +517,12 @@ locally: build the images, migrate the schema with the `liquibase` service, then
 service, all with `docker compose run --no-deps` so the local `postgres` service never starts.
 The database settings in `compose.yaml` default to the local database and are overridden from
 the environment (`LIQUIBASE_COMMAND_URL`, `LIQUIBASE_COMMAND_USERNAME`,
-`LIQUIBASE_COMMAND_PASSWORD`, `DATABASE_URL`, `PGPASSWORD`). The workflows share one concurrency
-group, so they never overlap; they use a read-only repository token (except `publish.yml`, which pushes `output`, and
-`proposals.yml`, which pushes `proposals-<timestamp>`) and
+`LIQUIBASE_COMMAND_PASSWORD`, `DATABASE_URL`, `PGPASSWORD`). The workflows that use the database
+share one concurrency group, so they never overlap (publish, read-only on it, queues in its own;
+embeddings and clusters, with no database, have theirs). They use a read-only repository token,
+except those that push: `publish.yml` (`output`, `posts`), `proposals.yml`
+(`proposals-<timestamp>`), `embeddings.yml` (`data/embeddings/` to develop) and `clusters.yml`
+(`binaries`). They
 pin the checkout action by commit SHA. They need these repository secrets:
 
 | secret | value |

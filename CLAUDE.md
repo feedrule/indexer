@@ -162,10 +162,10 @@ Don't change, undo or work around any of these without asking the user.
   no-new-privileges). The local password is only in a git-ignored `.env`; settings are overridden by
   env.
 - Workflows run `docker compose run --rm --no-deps -T`.
-  - Permissions: `contents: read`, except publish and proposals (`write`) and cleanup
-    (`issues: write`); `persist-credentials: false`.
-  - One shared concurrency group, except publish (read-only on the database, its own queued group)
-    and embeddings.
+  - Permissions: `contents: read`, except the workflows that push (publish, proposals,
+    embeddings, clusters: `write`) and cleanup (`issues: write`); `persist-credentials: false`.
+  - One shared concurrency group (`indexer-db`), except publish (read-only on the database, its
+    own queued group), embeddings and clusters (no database, their own groups).
   - Supabase goes through the IPv4 session pooler.
 - All DB writes share one connection; `Database` serializes them with a lock.
 - `SPEC.md` is copied into the output; keep it in sync with export (a test checks it).
