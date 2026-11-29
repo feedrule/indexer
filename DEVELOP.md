@@ -391,8 +391,9 @@ wipe anything else.
 
 **The website.** `site.py` only prepares the data; the Jinja templates (base, index, topic,
 preview, review, stats, sitemap) have autoescaping on and `StrictUndefined`. No front-end
-framework and no build step: small inline scripts only (the index's topic filter over an inline
-JSON list; on topic pages "Show more", 20 rows at first then 20 more per click,
+framework and no build step: small inline scripts only (the index's search box: a topic filter over an inline
+JSON list and, with text, a feed search over `docs/search/` (`indexer search-index`, a proof of
+concept; its tokenizer must match `search.words`, see `tests/fixtures/search_words.json`); on topic pages "Show more", 20 rows at first then 20 more per click,
 `site.SHOWN_ROWS`, and the source selector, shown when the page's 200 rows come from 2 or more
 `site.SOURCES` entries (or Unknown), with counts, `site.page_sources`; it filters the rows, not
 the OPML or links.txt). Colours are feedrule.com's (Tailwind zinc and orange), light and dark.
