@@ -1,4 +1,5 @@
-Do not modify this file without prior user confirmation.
+This file is maintained by the user.
+Do not modify it without prior user confirmation.
 
 # Feedrule Indexer
 
