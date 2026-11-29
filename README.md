@@ -56,11 +56,18 @@ platform feeds, not independent sites.
 
 ### Feeds from Common Crawl
 
-[Common Crawl](https://commoncrawl.org) is a free archive of billions of web pages. Once a week,
-the pipeline takes a crawl from about 5 years ago, collects the feeds those pages linked to, and
-checks whether they still work today. A feed that has lasted that long is usually an independent
-site worth reading. A few simple, strict rules filter out about **99%** of them, and **every
-remaining feed is reviewed, by an LLM or a human, before it is merged**.
+[Common Crawl](https://commoncrawl.org) provides free dumps of billions of web pages. You're probably guessing, considering that dumps are the opposite of curation, that most feeds are garbage. You're correct. Only about 1% of the advertised feeds make their way to our directory. Here's how we filter them. 
+
+1. We extract feed links from a ~5 years old crawl to be checked now.
+1. We check the feed link format to filter out comment threads, automated change notifications, and other links incorrectly advertised as feeds.
+1. We fetch the feed contents and exclude those that are dead, inactive, malformed, lacking enough text to be judged, or containing unwanted patterns.
+
+Feeds that pass the above checks are proposed on a temporary branch to be reviewed.
+
+All proposed feeds are initially marked as rejected. A human or an LLM then reviews the file, marks feeds that match the project intent as accepted, and merges it into a long-lived branch.
+
+After the merge, the accepted proposals go through the same flow as the other curated feeds (input, check and publish). It categorizes and indexes the feed on the website.
+
 
 ## Add a feed
 
