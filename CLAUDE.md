@@ -76,7 +76,8 @@ Don't change, undo or work around any of these without asking the user.
 
 **Working rules**
 - Commit each verified step to `develop`. Push only when asked. There is no `main` branch yet.
-- Never run training or inference code on more than 10 items without asking the user first.
+- Never run training or inference locally on more than 10 items without asking the user first
+  (workflows are fine).
 - Agree any selection or quality heuristic with the user before implementing it.
 - Proposal review criteria (what to accept or reject) live only in
   `prompts/review-proposals.md`, never in this file.
