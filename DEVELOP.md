@@ -403,10 +403,9 @@ pushes never race.
 `sql/stats_checks.sql` over each URL's latest successful check in `--success-days`, `stats_errors.sql`
 over the last 7 days of checks, `stats_generators.sql`, `stats_domains.sql`, `stats_inputs.sql`), the
 export's `previews/` and `topic/topics.txt`. Export lists the page in the sitemap and links it from
-the home page and the footer. Generator names (versions stripped, a few spellings grouped) appear
-only for at least 20 feeds; "By domain" counts the distinct domains of the feed URLs under their ICANN
-registrable domain (`publicsuffixlist`, ICANN section only, so blogspot.com counts its blogs), shown
-for at least 20 domains, so no single feed can put text on the page.
+the home page and the footer. Generator names (versions stripped, a few spellings grouped) and hosting
+domains (`publicsuffixlist`, ICANN section only, so blogspot.com counts its blogs) appear only for
+groups of at least 20 feeds, so no single feed can put text on the page.
 
 ```sh
 HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm stats   # after export
