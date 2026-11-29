@@ -13,6 +13,7 @@ Commands, in pipeline order:
   train        train the proposal filter on the reviewed proposals (data/proposals/training.toml)
   review       apply a model's review (prompts/review-proposals.md) to a proposal file
   clusters     cluster the sentences of recent posts (posts branch, rejected proposals) with k-means
+  search-index build the sharded JSON search index from previews and posts (proof of concept)
 """
 
 import argparse
@@ -32,6 +33,7 @@ from indexer.cli import (
     proposals,
     review,
     run,
+    search_index,
     stats,
     topics,
     train,
@@ -66,6 +68,7 @@ COMMANDS: tuple[Command, ...] = (
     review,
     languages,
     clusters,
+    search_index,
 )
 
 

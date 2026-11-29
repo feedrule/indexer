@@ -1,0 +1,132 @@
+"""A static full-text index of the listed feeds, as sharded JSON (proof of concept).
+
+It answers one question: which feeds (by the SHA-256 of their URL) contain every word of a
+query. No positions, no excerpts, no scores: results are newest feed first.
+
+Input: a checkout of the output branch's `previews/` and of the posts branch's `data/posts/`
+(both `<h:2>/<h>.json`). Output, in one directory:
+
+- `words/<n>.json`: `{word: [id, ...]}`, ids ascending. Shard n holds a range of words in sorted
+  order; `shards.json` lists the first word of each shard, so a word's shard is found by bisection.
+- `ids/<n>.json`: the SHA-256 of ids n*IDS_PER_FILE ... as a list (id = position).
+
+Ids are given newest post first (the preview's `last`, then the SHA), so an ascending id list is
+already in result order. Words come from the preview's title, subtitle, topics and URL host, and
+the posts' titles and descriptions. This module imports nothing from indexer.
+"""
+
+import bisect
+import json
+import re
+import unicodedata
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit
+
+SHARD_BYTES = 50_000  # a words shard is cut once its JSON reaches this size (before compression)
+IDS_PER_FILE = 1000
+MAX_WORD = 40  # longer tokens (hashes, base64...) are not indexed
+
+# Runs of letters and digits; JS: /[\p{L}\p{N}]+/gu.
+_WORD = re.compile(r"[^\W_]+")
+
+
+def words(text: str) -> list[str]:
+    """The index words of some text: NFKC, case-folded, accents removed, letter/digit runs."""
+    folded = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).casefold())
+    plain = "".join(c for c in folded if not unicodedata.combining(c))
+    return [w for w in _WORD.findall(plain) if len(w) <= MAX_WORD]
+
+
+@dataclass(frozen=True)
+class Feed:
+    sha: str
+    last: str  # YYYY-MM-DD, or "" if unknown
+    text: list[str]
+
+
+def read_feeds(previews: Path, posts: Path, limit: int | None = None) -> list[Feed]:
+    """The feeds that have a preview and a posts file with at least one post, by SHA."""
+    feeds: list[Feed] = []
+    for path in sorted(previews.glob("*/*.json")):
+        posts_file = posts / path.parent.name / path.name
+        if not posts_file.is_file():
+            continue
+        items = json.loads(posts_file.read_text(encoding="utf-8")).get("posts") or []
+        if not items:
+            continue
+        preview = json.loads(path.read_text(encoding="utf-8"))
+        text = [preview.get("title"), preview.get("subtitle"), urlsplit(preview["url"]).hostname]
+        text += preview.get("topics") or []
+        for item in items:
+            text += [item.get("title"), item.get("description")]
+        feeds.append(Feed(path.stem, preview.get("last") or "", [t for t in text if t]))
+        if limit is not None and len(feeds) == limit:
+            break
+    return feeds
+
+
+def build(feeds: Iterable[Feed], directory: Path) -> tuple[int, int, int]:
+    """Write the index of `feeds` into `directory`: (feeds, words, words shards)."""
+    ordered = sorted(feeds, key=lambda f: (f.last, f.sha), reverse=True)
+    postings: dict[str, list[int]] = {}
+    for doc_id, feed in enumerate(ordered):
+        for word in {w for t in feed.text for w in words(t)}:
+            postings.setdefault(word, []).append(doc_id)
+
+    (directory / "words").mkdir(parents=True, exist_ok=True)
+    (directory / "ids").mkdir(exist_ok=True)
+    firsts: list[str] = []
+    for n, shard in enumerate(_shards(postings)):
+        firsts.append(next(iter(shard)))
+        _write(directory / "words" / f"{n}.json", shard)
+    _write(directory / "shards.json", firsts)
+    for n in range(0, len(ordered), IDS_PER_FILE):
+        chunk = [f.sha for f in ordered[n : n + IDS_PER_FILE]]
+        _write(directory / "ids" / f"{n // IDS_PER_FILE}.json", chunk)
+    return len(ordered), len(postings), len(firsts)
+
+
+def _shards(postings: dict[str, list[int]]) -> Iterator[dict[str, list[int]]]:
+    """The words in sorted order, cut into shards of about SHARD_BYTES of JSON each."""
+    shard: dict[str, list[int]] = {}
+    size = 0
+    for word in sorted(postings):
+        entry = len(_dumps({word: postings[word]}))
+        if shard and size + entry > SHARD_BYTES:
+            yield shard
+            shard, size = {}, 0
+        shard[word] = postings[word]
+        size += entry
+    if shard:
+        yield shard
+
+
+def search(directory: Path, query: str) -> list[str]:
+    """The SHAs of the feeds that contain every word of `query`, newest first: what the
+    frontend does, for tests and trying the index."""
+    firsts: list[str] = _read(directory / "shards.json")
+    ids: set[int] | None = None
+    for word in set(words(query)):
+        n = bisect.bisect_right(firsts, word) - 1
+        found = _read(directory / "words" / f"{n}.json").get(word, []) if n >= 0 else []
+        ids = set(found) if ids is None else ids & set(found)
+    shas: list[str] = []
+    for doc_id in sorted(ids or ()):
+        chunk = _read(directory / "ids" / f"{doc_id // IDS_PER_FILE}.json")
+        shas.append(chunk[doc_id % IDS_PER_FILE])
+    return shas
+
+
+def _dumps(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _write(path: Path, value: object) -> None:
+    path.write_text(_dumps(value), encoding="utf-8")
+
+
+def _read(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
