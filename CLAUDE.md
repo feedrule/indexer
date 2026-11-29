@@ -36,6 +36,7 @@ There is no other backend server.
   It inserts the check result in the `health_checks` table for each success and failure.
 - The `publish` pipeline publishes the files in the `output` and `posts` directory,
   which contain the GitHub pages site and other data assets. It takes feeds that are live and active only.
+  It also builds the search index (`search-index`) from the `output` and `posts` branches.
 - The `proposals` pipeline picks a random Common Crawl WAT file from around 5 years ago, reads a
   small part of it, collects URLs advertised as feed in the headers, performs various
   checks on them, and then proposes them in an orphaned branch named `proposals-<timestamp>`,
@@ -132,7 +133,8 @@ Don't change, undo or work around any of these without asking the user.
 - All external links must be `nofollow`, except for feedrule.com and the feed sources on the home page.
 
 - Topic pages under 3 feeds: `noindex` and not in the sitemap.
-- Data files stay outside `docs/`, linked on raw.githubusercontent.com.
+- Data files stay outside `docs/`, linked on raw.githubusercontent.com,
+  except the search index (`docs/search/`).
 - The `output` branch is force-pushed as one orphan commit.
 - feedrule.com's icon goes at the row's top right, never before the title,
   so it doesn't read as the feed's own logo.
@@ -146,12 +148,21 @@ Don't change, undo or work around any of these without asking the user.
     A compaction pipeline will be developed later when needed.
   - The container never sees .git or a token.
 
+- Search (experimental): a static index, no backend.
+  - Sharded JSON: word -> feed ids in two tiers (about, mention), delta-encoded; ids -> URL SHAs.
+  - Only feeds with a posts file are indexed.
+  - The site's word splitters must match `search.words` (`tests/fixtures/search_words.json`).
+  - Ranking: about more query words, then exact before prefix, then most recently active.
+  - `?q=` on the home page shares a search; `?highlight=` on the preview page marks its words.
+- API page (`docs/api/`): a tutorial with SPEC.md's examples (a test keeps them identical);
+  its outputs are made up.
+
 ## Stack and conventions
 
 - Layout: DEVELOP.md "Development". `cli/` has one module per command (`NAME`, `HELP`,
   `add_arguments`, `run`), and commands stay thin. `db/` holds all SQL (`sql/`, one statement per
-  file). `db/models.py` must match the schema (a test checks it). `proposals/wat.py` imports
-  nothing from indexer. `text/` has no RSS and no database.
+  file). `db/models.py` must match the schema (a test checks it). `proposals/wat.py` and
+  `search.py` import nothing from indexer. `text/` has no RSS and no database.
 - Python 3.13 with **uv** (commit `uv.lock`), ruff, type hints everywhere, `mypy --strict src`.
 - Tests: pytest with a local server, fake DNS and synthetic files. **Tests never touch the
   network.** Database tests run only with `INDEXER_TEST_DATABASE_URL` set.
