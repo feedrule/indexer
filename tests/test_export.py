@@ -713,6 +713,11 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
         'POSTS = "https://raw.githubusercontent.com/feedrule/indexer/posts/"' in index
     )  # excerpts
     assert index.index('id="results"') < index.index('id="found"')  # topics below the feeds
+    see = index.split('<h2 class="see">See also</h2>')[1]  # the footer, on every page
+    assert '<a href="https://feedrule.com/">Feedrule</a>' in see  # feedrule.com: followed
+    assert '<a href="stats/">Statistics</a>' in see
+    assert 'rel="nofollow">GitHub</a>' in see and 'SPEC.md" rel="nofollow">Dataset</a>' in see
+    assert "statistics</a>" not in index.split("See also")[0]  # not in the lead any more
 
 
 def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:
