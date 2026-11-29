@@ -48,6 +48,14 @@ def test_build_and_search(tmp_path: Path) -> None:
     assert search.search(out, "aaa") == []  # before the first word
 
 
+def test_ids_are_delta_encoded(tmp_path: Path) -> None:
+    _fixtures(tmp_path)
+    out = tmp_path / "index"
+    search.build(search.read_feeds(tmp_path / "previews", tmp_path / "posts"), out)
+    assert json.loads((out / "words" / "0.json").read_text())["example"] == [0, 1]  # ids 0, 1
+    assert search._deltas([3, 7, 8, 120004]) == [3, 4, 1, 119996]
+
+
 def test_shards_split_by_size(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _fixtures(tmp_path)
     monkeypatch.setattr(search, "SHARD_BYTES", 20)

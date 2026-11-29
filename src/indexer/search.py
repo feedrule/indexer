@@ -6,8 +6,10 @@ query. No positions, no excerpts, no scores: results are newest feed first.
 Input: a checkout of the output branch's `previews/` and of the posts branch's `data/posts/`
 (both `<h:2>/<h>.json`). Output, in one directory:
 
-- `words/<n>.json`: `{word: [id, ...]}`, ids ascending. Shard n holds a range of words in sorted
-  order; `shards.json` lists the first word of each shard, so a word's shard is found by bisection.
+- `words/<n>.json`: `{word: [gap, ...]}`: the word's ids ascending, delta-encoded (the first
+  id, then each id minus the previous one; a running sum decodes them). Shard n holds a range of
+  words in sorted order; `shards.json` lists the first word of each shard, so a word's shard is
+  found by bisection.
 - `ids/<n>.json`: the SHA-256 of ids n*IDS_PER_FILE ... as a list (id = position).
 
 Ids are given newest post first (the preview's `last`, then the SHA), so an ascending id list is
@@ -16,6 +18,7 @@ the posts' titles and descriptions. This module imports nothing from indexer.
 """
 
 import bisect
+import itertools
 import json
 import re
 import unicodedata
@@ -79,7 +82,8 @@ def build(feeds: Iterable[Feed], directory: Path) -> tuple[int, int, int]:
     (directory / "words").mkdir(parents=True, exist_ok=True)
     (directory / "ids").mkdir(exist_ok=True)
     firsts: list[str] = []
-    for n, shard in enumerate(_shards(postings)):
+    encoded = {word: _deltas(ids) for word, ids in postings.items()}
+    for n, shard in enumerate(_shards(encoded)):
         firsts.append(next(iter(shard)))
         _write(directory / "words" / f"{n}.json", shard)
     _write(directory / "shards.json", firsts)
@@ -111,13 +115,19 @@ def search(directory: Path, query: str) -> list[str]:
     ids: set[int] | None = None
     for word in set(words(query)):
         n = bisect.bisect_right(firsts, word) - 1
-        found = _read(directory / "words" / f"{n}.json").get(word, []) if n >= 0 else []
+        gaps = _read(directory / "words" / f"{n}.json").get(word, []) if n >= 0 else []
+        found = list(itertools.accumulate(gaps))
         ids = set(found) if ids is None else ids & set(found)
     shas: list[str] = []
     for doc_id in sorted(ids or ()):
         chunk = _read(directory / "ids" / f"{doc_id // IDS_PER_FILE}.json")
         shas.append(chunk[doc_id % IDS_PER_FILE])
     return shas
+
+
+def _deltas(ids: list[int]) -> list[int]:
+    """Ascending ids as the first id, then the gaps between neighbours."""
+    return [b - a for a, b in zip([0, *ids], ids, strict=False)]
 
 
 def _dumps(value: object) -> str:
