@@ -10,7 +10,7 @@ URL in UTF-8; `<h:2>` is its first 2 characters.
 - `all/links.txt` and `all/feeds.opml`: the same for every listed feed, with a topic or not.
 - `previews/<h:2>/<h>.json`: one JSON file per listed feed (see below).
 - `stats.json`: the numbers of the statistics page.
-- `docs/search/`: a full-text search index (experimental: its format may change, see below).
+- `docs/search/`: a full-text search index, from each word to the `<h>` of the feeds containing it (experimental: its format may change, see below).
 
 Topic names are lower-case `a-z`, `0-9`, `-`, `_`, `+` and `#` (`rust`, `web-development`,
 `c++`). A topic's `<slug>` is its name with `+` spelled `plus` and `#` spelled `sharp`
@@ -46,8 +46,10 @@ HTML.
 
 ## Search index
 
-Served by GitHub Pages at `https://feedrule.github.io/indexer/search/`. It covers the feeds with a
-posts file.
+It maps each word to the feeds that contain it, as the `<h>` of their URLs (the same `<h>` as their
+preview and posts file). Served by GitHub Pages at `https://feedrule.github.io/indexer/search/`. It
+covers the feeds with a posts file. To look up a word: find its shard in `shards.json`, read its two
+id lists in that shard, then each id's `<h>` in `ids/`.
 
 - `shards.json`: the first word of each words shard, in sorted order (by UTF-16 code unit).
 - `words/<n>.json`: `{word: [about, mentions]}`, the ids of the feeds about the word (in their
