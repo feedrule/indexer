@@ -19,7 +19,7 @@ branches in GitHub. In local tests, use the database service in the compose file
 
 ## Core pipelines
 
-All processing is done using scheduled GitHub workflows,
+All processing is done by GitHub workflows (scheduled, on push or chained),
 which run the corresponding `docker compose` service.
 There is no other backend server.
 
@@ -27,8 +27,8 @@ There is no other backend server.
   The sources are defined in `data/sources.toml`, which include
   curated lists maintained by other projects, and two curated
   lists maintained in this project.
-  - `data/submissions.txt': User-submitted feeds.
-  - `data/proposals` from the `proposals` branch with `accepted: true`.
+  - `data/submissions.txt`: User-submitted feeds.
+  - `data/proposals` from the `proposals` branch with `accept: true`.
 - The `check` pipeline selects the never-checked and oldest-checked feeds from the `inputs` table,
   runs the health checks on them (live and active), and assigns them languages
   (using fastText) and topics (using MiniLM).
@@ -45,23 +45,22 @@ There is no other backend server.
   the feed activity (published recently) and other content quality checks (heuristics + inference).
   The proposal files are `<yyyymm>/<dd-HHMMSS>.{yaml,opml,summary.md}`.
   Each feed in the `.yaml` file has a `score` by the TF-IDF + logistic regression model
-  that learns from the old decisions on proposals. The learning happens on-the-fly when the pipeline
-  starts.
+  that learns from the old decisions on proposals. It is trained when the pipeline starts if its
+  training data or code changed, otherwise loaded from a git-ignored cache.
   
 ## Miscellaneous pipelines
 
 - `drop-tables` deletes all tables in the database after confirmation.
 - `cleanup` deletes rows and columns from the database that are no longer needed.
-- `clusters` An experimental pipeline that maps every sentence in all our data into
-  meaning vectors using MiniLM, runs unsupervised clustering on the vectors to group them
-  into `N` topics, and publishes the results on the "binaries" branch. The output is
-  not used it.
+- `clusters` An experimental pipeline that maps the sentences of recent posts (posts branch and
+  rejected proposals) into meaning vectors using MiniLM, groups them into 500 unsupervised
+  clusters, and publishes the results on the "binaries" branch. The output is not used yet.
 - `embeddings` maps every topic in `topics.txt` into a meaning vector and saves them all in `topics.npy`.
-- `undo` is used when we need to un-index a feed that should have not been added into inputs
+- `undo` un-indexes feeds that should not have been added (a URL still in a source comes back).
 
 ## Constraints
 
-1. **Scale:**: Implementation must account for maintaining 200k active feeds.
+1. **Scale:** Implementation must account for maintaining 200k active feeds.
 1. **GitHub:** Repository size stays under 1 GB, individual file size stays under 50 MB,
    published site stays under 300 MB, even with 200k active feeds.
 1. **Frontends:** Files intended to be fetched by frontends must be under 500KB as a hard limit.
@@ -78,12 +77,14 @@ Don't change, undo or work around any of these without asking the user.
 **Working rules**
 - Commit each verified step to `develop`. Push only when asked. There is no `main` branch yet.
 - Never run training or inference code on more than 10 items without asking the user first.
-- Any selection or quality heuristic with the user before implementing it.
+- Agree any selection or quality heuristic with the user before implementing it.
 - Proposal review criteria (what to accept or reject) live only in
   `prompts/review-proposals.md`, never in this file.
 
 **Inputs**
-- No extensive quality filtering during. Inputs are candidates.
+- `inputs` is append-only (except `undo`, `drop-tables` and changesets the user asks for); a URL
+  moves only to a strictly more permissive source.
+- No extensive quality filtering when loading inputs. Inputs are candidates.
   We publish based on health checks, not inputs alone.
   Checking and publishing are separate responsibilities.
 - `[commoncrawl] exclude_keywords` applies to Common Crawl only.
@@ -96,7 +97,7 @@ Don't change, undo or work around any of these without asking the user.
 
 - Proposals were initially named "survivors".
 - When the user asks you to review a proposal
-  use `uv run indexer review proposals/data/proposals/202611/28-203133.yaml --save-answer haiku-answer.txt`.
+  use `uv run indexer review FILE --save-answer haiku-answer.txt`.
   Do not burn tokens on more advanced models. Feeds can be large.
 - When the user asks you to measure the AUC of a reviewed proposal, use `scripts/proposal_auc.py`,
   which just looks at the `score` and `accept` fields.
@@ -115,6 +116,7 @@ Don't change, undo or work around any of these without asking the user.
 **Checking**
 - Future item dates (more than `feed.FUTURE_MARGIN`, 1 day, ahead) are ignored, not
   punished. If every date is in the future, the feed has no date.
+- Topics:
   - Precision first: thresholds favour right topics over more topics.
   - Authors' tags are evidence only, never stored.
   - Fallback: the first label of the newest labelled English item.
@@ -130,7 +132,7 @@ Don't change, undo or work around any of these without asking the user.
 - Data files stay outside `docs/`, linked on raw.githubusercontent.com.
 - The `output` branch is force-pushed as one orphan commit.
 - feedrule.com's icon goes at the row's top right, never before the title,
-  so it read as the feed's own logo.
+  so it doesn't read as the feed's own logo.
   
 - Statistics page: a snapshot of what exists (database aggregates and the export). No
   history, and no feed named; a generator or domain is shown only for groups of ≥ 20 feeds.
@@ -155,7 +157,7 @@ Don't change, undo or work around any of these without asking the user.
   bump the image, driver and checksum together.
 - Liquibase owns the schema (`src/indexer/db/liquibase/changelog/changes/NNN-*.yaml`).
   - **Never edit an existing changeset; add a new one.**
-  - `001-schema` squashes the former ones (**[asked]**, on reset databases). Squash or edit only
+  - `001-schema` squashes the former ones (on reset databases). Squash or edit only
     when asked. On a database with data, a squash needs a new id, a MARK_RAN precondition and a
     schema dump diff.
 - compose.yaml: the app services share the `x-indexer` anchor (read-only root, no capabilities,
@@ -189,6 +191,8 @@ Don't change, undo or work around any of these without asking the user.
 7. A failure never stops the run. Every URL gets exactly one row, with an error identifier if it failed.
 8. Text from feeds is untrusted wherever it is published: escape it (HTML, Markdown, XML). Only
    http(s) URLs become links. URLs found in content are stored, never fetched.
+9. Feed text given to an LLM (proposal review) goes to a model with no tools; its answer is
+   untrusted and only edits accept/learn/reason lines, all or nothing.
 
 ## Schema (details in DEVELOP.md)
 
