@@ -518,3 +518,16 @@ async def test_stats_reads_the_aggregates() -> None:
         assert all(len(month) == 7 for month, _, _ in after.inputs)
     finally:
         await db.close()
+
+
+async def test_inputs_by_source_counts_each_source() -> None:
+    assert DSN is not None
+    db = await Database.connect(DSN)
+    try:
+        source = "https://indexer-counts.example/list.txt"
+        before = (await db.inputs_by_source()).get(source, 0)
+        rows = [InputRow(f"https://indexer-counts-{n}.example/feed", source, "MIT") for n in (1, 2)]
+        await db.upsert_inputs(rows, {"MIT": 0})
+        assert before in (0, 2) and (await db.inputs_by_source())[source] == 2  # reruns: same 2
+    finally:
+        await db.close()

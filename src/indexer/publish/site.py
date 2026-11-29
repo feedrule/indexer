@@ -106,6 +106,35 @@ def source_of(url: str | None) -> Source | None:
 _OLD_NAMES = {"data/survivors": "data/proposals"}  # an inputs.source path -> its entry's
 
 
+class SourceCount(NamedTuple):
+    """A row of the index's sources table: the source (None: Unknown), its inputs and how many
+    of them are listed."""
+
+    source: Source | None
+    tracked: int
+    listed: int
+
+
+def source_counts(feeds: Iterable[ListedFeed], tracked: Mapping[str, int]) -> list[SourceCount]:
+    """Per entry of SOURCES, in order, then Unknown (an inputs.source no entry matches, or a
+    feed not in inputs) if it has any: its inputs (`tracked`: inputs per inputs.source) and the
+    listed `feeds` from it."""
+    inputs: dict[str | None, int] = {}
+    for source, n in tracked.items():
+        known = source_of(source)
+        key = known.name if known else None
+        inputs[key] = inputs.get(key, 0) + n
+    listed: dict[str | None, int] = {}
+    for feed in feeds:
+        known = source_of(feed.source)
+        key = known.name if known else None
+        listed[key] = listed.get(key, 0) + 1
+    rows = [SourceCount(s, inputs.get(s.name, 0), listed.get(s.name, 0)) for s in SOURCES]
+    if inputs.get(None) or listed.get(None):
+        rows.append(SourceCount(None, inputs.get(None, 0), listed.get(None, 0)))
+    return rows
+
+
 def safe_href(url: str | None) -> str | None:
     """An untrusted URL usable as a link (the template escapes it), or None unless it is
     http(s)."""
@@ -207,7 +236,9 @@ def render_index(
     *,
     site_url: str,
     data_url: str,
+    sources: Sequence[SourceCount] = (),
 ) -> str:
+    """`sources`: the sources table's rows (`source_counts`)."""
     entries = [(t.name, t.slug, len(t.feeds)) for t in topics]
     return _env.get_template("index.html").render(
         title="Active RSS feeds, by topic",
@@ -226,7 +257,7 @@ def render_index(
         popular=entries[:INDEX_TOPICS],
         topics=entries,  # all of them, for the filter box (tojson escapes </script>)
         filter_matches=FILTER_MATCHES,
-        sources=SOURCES,
+        sources=sources or [SourceCount(s, 0, 0) for s in SOURCES],
     )
 
 
@@ -333,19 +364,19 @@ def render_sitemap(topics: Iterable[Topic], generated: datetime, site_url: str) 
 # The source lists and their licenses, shown on the index. Update with data/sources.toml.
 SOURCES = (
     Source("kagisearch/smallweb", "https://github.com/kagisearch/smallweb",
-           "MIT", "", "~44,000 personal sites", ""),
+           "MIT", "", "personal sites", ""),
     Source("outcoldman/hackernews-personal-blogs",
            "https://github.com/outcoldman/hackernews-personal-blogs",
-           "MIT", "", "~1,230 Hacker News users' blogs", ""),
+           "MIT", "", "Hacker News users' blogs", ""),
     Source("simevidas/web-dev-feeds", "https://github.com/simevidas/web-dev-feeds",
-           "MIT", "", "~1,070 web development blogs", ""),
+           "MIT", "", "web development blogs", ""),
     Source("plenaryapp/awesome-rss-feeds", "https://github.com/plenaryapp/awesome-rss-feeds",
-           "CC0-1.0", "", "~750 by topic, and news sites by country", ""),
+           "CC0-1.0", "", "by topic, and news sites by country", ""),
     Source("tuan3w/awesome-tech-rss", "https://github.com/tuan3w/awesome-tech-rss",
-           "CC0-1.0", "", "~140 startups, science, technology", ""),
+           "CC0-1.0", "", "startups, science, technology", ""),
     Source("matthiasjost/dotnet-creators-opml",
            "https://github.com/matthiasjost/dotnet-creators-opml",
-           "MIT", "", "~140 .NET blogs", ""),
+           "MIT", "", ".NET blogs", ""),
     Source("data/proposals/", f"{REPO}/tree/proposals/data/proposals",
            "Common Crawl terms", "https://commoncrawl.org/terms-of-use",
            "old feeds still active today, reviewed by hand", f"{REPO}#feeds-from-common-crawl"),

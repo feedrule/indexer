@@ -132,6 +132,10 @@ class Database:
         await cur.execute(_query("listed_feeds"), params)
         return await cur.fetchall()
 
+    async def inputs_by_source(self) -> dict[str, int]:
+        """How many inputs each inputs.source has."""
+        return {str(s): int(n) for s, n in await self._rows(_query("inputs_by_source"), {})}
+
     async def stats(self, success_days: int) -> DatabaseStats:
         """Aggregates for the statistics page: the working feeds (a successful check in the last
         `success_days` days) as of their latest such check (redirects: only those not from

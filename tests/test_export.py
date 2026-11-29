@@ -710,13 +710,22 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
 
 def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:
     out = tmp_path / "out"
-    write_output(out, [feed(1, "css")], top=1, generated=NOW, success_days=180, item_years=5)
+    smallweb = "https://raw.githubusercontent.com/kagisearch/smallweb/main/smallweb.txt"
+    feeds = [replace(feed(1, "css"), source=smallweb), feed(2, "css")]  # feed 2: not in inputs
+    tracked = {smallweb: 4, "https://gone.example/list.txt": 3}
+    write_output(out, feeds, top=1, generated=NOW, success_days=180, item_years=5, tracked=tracked)
     index = (out / "docs" / "index.html").read_text()
     assert '<h2 id="sources">Where the feeds come from</h2>' in index
     assert (
         '<tr><td><a href="https://github.com/kagisearch/smallweb">kagisearch/smallweb</a></td>'
-        "<td>MIT</td>" in index
+        "<td>MIT</td><td>personal sites</td>"
+        '<td class="num">4</td><td class="num">1</td><td class="num">25%</td></tr>' in index
+    )  # exact counts, not "~44,000": 1 of its 4 inputs listed
+    assert (
+        "<tr><td>Unknown</td><td></td><td>from a list not in this table</td>"
+        '<td class="num">3</td><td class="num">1</td><td class="num">33%</td></tr>' in index
     )
+    assert "~" not in index.split('id="sources"')[1]
     assert 'href="data/' not in index  # links are absolute: the site is not the repository
 
 

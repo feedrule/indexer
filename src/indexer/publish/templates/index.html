@@ -18,11 +18,14 @@ keyword filters and no account.</span></p>
 <script type="application/json" id="topics">{{ topics|tojson }}</script>
 
 <h2 id="sources">Where the feeds come from</h2>
+<p class="note">Feed URLs tracked from each source, and how many of them are listed today: they work
+and posted in the last {% if item_years == 1 %}year{% else %}{{ item_years }} years{% endif %}.</p>
 <div class="scroll"><table class="sources">
-<thead><tr><th>Source</th><th>License</th><th>Feeds</th></tr></thead>
+<thead><tr><th>Source</th><th>License</th><th>Feeds</th><th class="num">Tracked</th><th class="num">Listed</th><th class="num">Share</th></tr></thead>
 <tbody>
-{% for s in sources %}
-<tr><td><a href="{{ s.url }}">{{ s.name }}</a></td><td>{% if s.license_url %}<a href="{{ s.license_url }}">{{ s.license }}</a>{% else %}{{ s.license }}{% endif %}</td><td>{{ s.feeds }}{% if s.how %} (<a href="{{ s.how }}">how</a>){% endif %}</td></tr>
+{% for row in sources %}
+{% set s = row.source %}
+<tr>{% if s %}<td><a href="{{ s.url }}">{{ s.name }}</a></td><td>{% if s.license_url %}<a href="{{ s.license_url }}">{{ s.license }}</a>{% else %}{{ s.license }}{% endif %}</td><td>{{ s.feeds }}{% if s.how %} (<a href="{{ s.how }}">how</a>){% endif %}</td>{% else %}<td>Unknown</td><td></td><td>from a list not in this table</td>{% endif %}<td class="num">{{ row.tracked|num }}</td><td class="num">{{ row.listed|num }}</td><td class="num">{% if row.tracked %}{{ '%.0f'|format(100 * row.listed / row.tracked) }}%{% endif %}</td></tr>
 {% endfor %}
 </tbody>
 </table></div>

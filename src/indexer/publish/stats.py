@@ -129,7 +129,6 @@ def compute(
         "checks_day": sum(n for _, _, n in db.outcomes),
         "checks_week": week,
         "active": _active(previews, today),
-        "sources": _sources(previews, db.inputs),
         "growth": _growth(db.inputs, today),
         "checks": checks,
         "outcomes": [
@@ -165,23 +164,6 @@ def _previews(output: Path) -> list[dict[str, Any]]:
 def _active(previews: Sequence[Mapping[str, Any]], today: date) -> list[dict[str, int]]:
     days = [(today - date.fromisoformat(p["last"])).days for p in previews if p.get("last")]
     return [{"days": d, "feeds": sum(1 for x in days if x <= d)} for d in ACTIVE_DAYS]
-
-
-def _sources(
-    previews: Sequence[Mapping[str, Any]], inputs: Sequence[tuple[str, str, int]]
-) -> list[dict[str, Any]]:
-    """Per source of the site's table (then Unknown): inputs tracked and feeds listed."""
-    tracked: Counter[str] = Counter()
-    for _, source, n in inputs:
-        known = site.source_of(source)
-        tracked[known.name if known else site.UNKNOWN_SOURCE] += n
-    listed = Counter((p.get("source") or {}).get("name") or site.UNKNOWN_SOURCE for p in previews)
-    rows = [(s.name, s.license) for s in site.SOURCES] + [(site.UNKNOWN_SOURCE, "")]
-    return [
-        {"name": name, "license": license, "tracked": tracked[name], "listed": listed[name]}
-        for name, license in rows
-        if tracked[name] or listed[name]
-    ]
 
 
 def _growth(inputs: Sequence[tuple[str, str, int]], today: date) -> list[dict[str, Any]]:

@@ -113,10 +113,6 @@ def test_stats_numbers(output: Path) -> None:
     assert s["listed"] == 3 and s["topics"] == 2 and s["tracked"] == 35
     assert s["checks_day"] == 130 and s["checks_week"] == 1000
     assert [a["feeds"] for a in s["active"]] == [1, 2, 2, 3]  # 7, 30, 90, 365 days
-    smallweb = next(r for r in s["sources"] if r["name"] == "kagisearch/smallweb")
-    assert smallweb["tracked"] == 30 and smallweb["listed"] == 2
-    unknown = next(r for r in s["sources"] if r["name"] == "Unknown")
-    assert unknown["tracked"] == 5 and unknown["listed"] == 1
     # from the first month with inputs; a month with none in between is kept
     assert s["growth"] == [{"month": "2026-10", "inputs": 5}, {"month": "2026-11", "inputs": 30}]
     early = compute(db_stats(inputs=[("2026-08", SMALLWEB, 1)]), out, NOW, 180)
@@ -140,7 +136,7 @@ def test_page_and_json_are_written(output: Path) -> None:
     assert 'name="robots"' not in html
     assert f'href="{DATA}stats.json"' in html
     assert "blogspot.com" in html
-    for gone in ("Largest topics", "Languages", "Which day"):  # removed at the user's request
+    for gone in ("Largest topics", "Languages", "Which day", "Where the feeds"):  # removed
         assert gone not in html
     assert "WordPress" in html and "<script>alert" not in html
     assert "&lt;ttl&gt;" in html and "42 KB" in html and " ms" not in html  # no times

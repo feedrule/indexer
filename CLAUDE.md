@@ -159,7 +159,7 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   publish.yml, before the pushes (a failure pushes nothing), from what exists only: database aggregates (`Database.stats`,
   `sql/stats_*.sql`) and the export's previews and topics.txt. Writes `docs/stats/index.html`
   (in the sitemap, linked from the home page and every footer: export adds both) and `stats.json` (the same numbers).
-  Listed feeds (previews): activity, sources (tracked vs listed); inputs added per
+  Listed feeds (previews): activity; inputs added per
   month (the one trend: inputs are append-only); working feeds (latest successful check in 180 days): caching, sizes,
   redirects, outcomes of the last 7 days, generators, hosting (ICANN registrable domain), metadata. **No feed kind**
   (user: biased, duplicates are removed). Generator and domain names only for groups of ≥ `stats.MIN_GROUP` (20)
@@ -167,7 +167,10 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   beyond them a feed fails, so it is not in the sizes and times) by those numbers; size percentiles 10/25/50/75/90/99 and the
   largest; growth from the first month with inputs; redirects only for feeds not from Common Crawl (stored under the URL
   they redirect to); hosting domains also need ≥ `stats.HOSTING_SHARE` (0.5%) of the working feeds. **No posting weekdays,
-  languages or largest topics** (removed 2026-11-30 at the user's request: skewed sample, English by design, on the home page).
+  languages, largest topics or sources** (removed 2026-11-30 at the user's request: skewed sample, English by design, on the
+  home page). The home page's sources table has the exact counts instead (asked 2026-11-30): tracked (inputs per source,
+  `Database.inputs_by_source`, read by export), listed and their share, `site.source_counts`, plus an Unknown row when
+  some inputs or feeds match no entry; the descriptions carry no approximate counts any more.
   **No response times** (hidden 2026-11-30 at the user's request: a 2.5 s median showed the checker's own queueing).
 - **Check queueing** (asked 2026-11-30): DNS lookups run in their own pool (`resolver.DNS_THREADS`, 32), never asyncio's default;
   parsing, fastText (one call at a time) and MiniLM in `runner._cpu` (≤ 4 threads), never on the event loop: a fetch's

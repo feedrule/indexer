@@ -27,18 +27,6 @@
 <p class="note">Listed feeds whose newest post is at most this old.</p>
 {{ bars(active, s.listed) }}
 
-<h2>Where the feeds come from</h2>
-<p class="note">Feed URLs tracked from each <a href="{{ root }}#sources">source</a>, and how many of them are
-listed today: they work and posted in the last year.</p>
-<div class="scroll"><table>
-<thead><tr><th>Source</th><th>License</th><th class="num">Tracked</th><th class="num">Listed</th><th class="num">Share</th></tr></thead>
-<tbody>
-{% for row in s.sources %}
-<tr><td>{{ row.name }}</td><td>{{ row.license }}</td><td class="num">{{ row.tracked|num }}</td><td class="num">{{ row.listed|num }}</td><td class="num">{% if row.tracked %}{{ pct(row.listed, row.tracked) }}{% endif %}</td></tr>
-{% endfor %}
-</tbody>
-</table></div>
-
 <h2>Feed URLs added per month</h2>
 <p class="note">When each URL was first loaded (UTC), since the first month with any.</p>
 {{ bars(growth, growth_max, share=False) }}

@@ -97,6 +97,7 @@ async def run(args: argparse.Namespace) -> int:
         return 1
     async with database(args) as db:
         feeds = with_synonyms(await db.listed_feeds(args.success_days, args.item_years), synonyms)
+        tracked = await db.inputs_by_source()
     try:
         topics = write_output(
             args.output_dir,
@@ -110,6 +111,7 @@ async def run(args: argparse.Namespace) -> int:
             data_url=args.data_url,
             posts_dir=args.posts_dir,
             posts_url=args.posts_url,
+            tracked=tracked,
         )
     except ExportError as exc:
         print(f"error: {exc}", file=sys.stderr)

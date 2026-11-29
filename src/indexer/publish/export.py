@@ -307,12 +307,14 @@ def write_output(
     data_url: str = DATA_URL,
     posts_dir: Path | None = None,
     posts_url: str = POSTS_URL,
+    tracked: Mapping[str, int] | None = None,
 ) -> list[Topic]:
     """Write everything to `path` (cleared first), with a copy of `spec` (SPEC.md) if given:
     the data files at the top, the website in docs/. With `posts_dir` (a checkout of the posts
     branch, served at `posts_url`), the feeds' posts files are written there first
     (`write_posts`) and each preview links to its feed's file; without it, no preview has a
-    posts_url. `site_url`, `data_url` and `posts_url` end with '/'."""
+    posts_url. `tracked` (inputs per inputs.source) gives the index's sources table its tracked
+    counts. `site_url`, `data_url` and `posts_url` end with '/'."""
     if spec is not None and not spec.is_file():
         raise ExportError(f"{spec} not found: the output's SPEC.md is copied from it")
     if posts_dir is not None and not posts_dir.is_dir():
@@ -394,6 +396,7 @@ def write_output(
             len(everything.feeds),
             site_url=site_url,
             data_url=data_url,
+            sources=site.source_counts(everything.feeds, tracked or {}),
         ),
         encoding="utf-8",
     )

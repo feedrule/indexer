@@ -354,7 +354,8 @@ first. The feeds' recent posts are not in the output: with `--posts-dir` (a chec
 no change) and never deletes one, so a feed keeps its latest
 posts after cleanup clears them from the database. Each preview's `posts_url` links to that file
 (`--posts-url`, default `https://raw.githubusercontent.com/feedrule/indexer/posts/`), or is null. It also writes the website, `output/docs/` (`src/indexer/publish/site.py`): `index.html` (the 50 largest
-topics, a search box over all of them, and the sources),
+topics, a search box over all of them, and the sources with their exact tracked and listed counts: export reads
+`Database.inputs_by_source`),
 `topic/<slug>/index.html` for every topic (the 200 most recently active feeds, each with a
 feedrule.com link prefilled with the feed, a Preview link and its other topics),
 `preview/index.html` (one page for every feed: `preview/?sha=<SHA-256 of the feed URL>`; its
