@@ -1,8 +1,7 @@
 # Development
 
 How indexer works, how to run it, and how it is deployed. What the lists are, which feeds get
-listed, where they come from, and when each workflow runs are in the [README](README.md); this
-file doesn't repeat them.
+listed and where they come from are in the [README](README.md); this file doesn't repeat them.
 
 ## Commands
 
@@ -13,6 +12,7 @@ file doesn't repeat them.
 | check the most outdated inputs | `indexer run --from-inputs` | `check` | `check.yml` |
 | write the published lists | `indexer export` | `export` | `publish.yml` |
 | write the statistics page | `indexer stats` | `stats` | `publish.yml` |
+| build the search index | `indexer search-index` | `search-index` | `publish.yml` |
 | delete old checks | `indexer cleanup` | `cleanup` | `cleanup.yml` |
 | delete the URLs in `data/undo.txt` | `indexer undo data/undo.txt` | `undo` | `undo.yml` |
 | rebuild the topic matrix | `indexer embeddings` | `embeddings` | `embeddings.yml` |
@@ -378,7 +378,7 @@ raw.githubusercontent.com, so they don't count toward the Pages size limit. `--s
 `https://feedrule.github.io/indexer/`) is used for canonical links and the sitemap; `--data-url` for the data links. There is
 no Markdown in the output except `SPEC.md`.
 
-The files and listing rules are described in the [README](README.md#which-feeds-are-listed). The
+The files are described in `SPEC.md`, the listing rules in the [README](README.md#which-feeds-are-listed). The
 limits are options: `--top-topics` (default: all), `--success-days`, `--item-years`. A topic's `<slug>` is its name with `+`
 spelled `plus` and `#` spelled `sharp` (`export.topic_slug`). Titles and
 URLs come from the feeds: the pages are Jinja templates (`src/indexer/publish/templates/`) with
@@ -517,6 +517,18 @@ Actions tab and type `delete all tables` as the confirmation; anything else skip
 waits for any running pipeline job (same concurrency group).
 
 ## Deployment: GitHub Actions and Supabase
+
+| workflow | when | what it does |
+| --- | --- | --- |
+| `input` | daily, and on every merge that changes the lists in `data/` | reads the sources in `data/sources.toml` and adds new feed URLs to the database |
+| `check` | every 3 hours | fetches 500 feeds not checked in the last 14 days and records whether they work, their last post, title, languages and topics |
+| `publish` | after each successful check run, when the published code changes; Mondays as a fallback | writes the topic folders, the site, its statistics page and the search index, pushes the posts to `posts` and force-pushes the rest to `output` |
+| `proposals` | Wednesdays | samples an old Common Crawl crawl, checks the feeds it finds, and proposes the active ones on a branch for review |
+| `cleanup` | daily | keeps each feed's latest successful check and 8 months of failures; clears stored recent posts after 3 days; opens an issue if the database is over 300 MB |
+| `undo` | when `data/undo.txt` changes | deletes the feed URLs listed there from the database and reports which were deleted and which were not found |
+| `embeddings` | when the topic list changes | recomputes the MiniLM embedding sets in `data/embeddings/` (today the topic names') and commits them |
+| `clusters` | Mondays | clusters the sentences of recent posts and publishes them on the `binaries` branch (experimental, not used yet) |
+| `drop-tables` | by hand only | deletes every table and all data, after confirmation |
 
 The workflows in `.github/workflows` run everything through docker compose, exactly as
 locally: build the images, migrate the schema with the `liquibase` service, then run the stage's
