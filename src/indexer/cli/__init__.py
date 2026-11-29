@@ -5,6 +5,7 @@ Commands, in pipeline order:
   proposals    propose feeds from a ~5-year-old Common Crawl crawl still active today
   run          check a URL file, or the most outdated inputs, and record one row per URL
   export       write the published lists (output/topic/<topic>/...) and website (output/docs/)
+  stats        write the statistics page and stats.json into export's output
   cleanup      delete health checks older than a few months
   drop-tables  delete every table of this project (all data); needs --yes
   topics       the topics of some text (no feed, no database): to try the topic model
@@ -31,6 +32,7 @@ from indexer.cli import (
     proposals,
     review,
     run,
+    stats,
     topics,
     train,
     undo,
@@ -54,6 +56,7 @@ COMMANDS: tuple[Command, ...] = (
     proposals,
     run,
     export,
+    stats,
     cleanup,
     undo,
     drop_tables,

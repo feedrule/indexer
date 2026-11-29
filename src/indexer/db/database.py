@@ -9,17 +9,18 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from importlib.resources import files
-from typing import Self
+from typing import Any, Self
 
 import psycopg
 from psycopg import sql
-from psycopg.rows import class_row
+from psycopg.rows import class_row, dict_row
 from psycopg.types.json import Jsonb
 
 from indexer.check.feed import STORED_POST_FIELDS
 from indexer.check.runner import CheckRow
 from indexer.db.models import Feed, HealthCheck, Input, IPAddress, Model, Run, columns, values
 from indexer.publish.export import ListedFeed
+from indexer.publish.stats import DatabaseStats
 from indexer.sources import InputRow
 
 DEFAULT_DATABASE_URL = "postgresql://indexer@127.0.0.1:5432/indexer"  # password: $PGPASSWORD
@@ -130,6 +131,31 @@ class Database:
         params = {"success_days": success_days, "item_years": item_years}
         await cur.execute(_query("listed_feeds"), params)
         return await cur.fetchall()
+
+    async def stats(self, success_days: int) -> DatabaseStats:
+        """Aggregates for the statistics page: the working feeds (a successful check in the last
+        `success_days` days) as of their latest such check, the checks of the last 7 days by
+        outcome, the working feeds' generators and domains, and the inputs per month and
+        source. Only reads."""
+        params = {"success_days": success_days}
+        cur = self._conn.cursor(row_factory=dict_row)
+        await cur.execute(_query("stats_checks"), params)
+        checks = await cur.fetchone() or {}
+        outcomes = [
+            (e, int(w), int(d)) for e, w, d in await self._rows(_query("stats_errors"), params)
+        ]
+        generators = [
+            (str(g), int(n)) for g, n in await self._rows(_query("stats_generators"), params)
+        ]
+        domains = [(str(d), int(n)) for d, n in await self._rows(_query("stats_domains"), params)]
+        inputs = [
+            (str(m), str(s), int(n)) for m, s, n in await self._rows(_query("stats_inputs"), params)
+        ]
+        return DatabaseStats(checks, outcomes, generators, domains, inputs)
+
+    async def _rows(self, query: str, params: Mapping[str, object]) -> list[tuple[Any, ...]]:
+        cur = await self._conn.execute(query, params)
+        return list(await cur.fetchall())
 
     async def drop_all_tables(self) -> list[str]:
         """Drop every table this project owns, Liquibase's bookkeeping included, so the next

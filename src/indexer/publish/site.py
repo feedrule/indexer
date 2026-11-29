@@ -23,7 +23,7 @@ import hashlib
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import datetime
 from importlib.resources import files
-from typing import TYPE_CHECKING, NamedTuple
+from typing import TYPE_CHECKING, Any, NamedTuple
 from urllib.parse import quote, urlsplit
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
@@ -58,6 +58,7 @@ STYLE_VERSION = hashlib.sha256(FILES.joinpath(STYLE).read_bytes()).hexdigest()[:
 # sitemap: near-empty pages would count as thin content against the whole site. A page loses the
 # mark on its own once its topic grows.
 MIN_INDEXED_FEEDS = 3
+STATS_PAGE = "stats/"  # docs/stats/index.html, written by `indexer stats` after the export
 
 
 _env = Environment(
@@ -71,7 +72,12 @@ _env = Environment(
 _env.filters["num"] = lambda n: f"{n:,}"
 _env.policies["json.dumps_kwargs"] = {"separators": (",", ":")}  # compact topic list
 _env.globals.update(
-    icon=ICON, style=f"{STYLE}?v={STYLE_VERSION}", feedrule=FEEDRULE, repo=REPO, noindex=False
+    icon=ICON,
+    style=f"{STYLE}?v={STYLE_VERSION}",
+    feedrule=FEEDRULE,
+    repo=REPO,
+    stats_page=STATS_PAGE,
+    noindex=False,
 )
 
 
@@ -265,8 +271,68 @@ def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> 
     )
 
 
+def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str) -> str:
+    """The statistics page (docs/stats/index.html) from `indexer.publish.stats.compute`'s
+    numbers: each list of numbers becomes rows of (label, value, link or None) for bars."""
+    s, c = stats, stats["checks"]
+    active = [
+        ("Last year" if a["days"] == 365 else f"Last {a['days']} days", a["feeds"], None)
+        for a in s["active"]
+    ]
+    weekdays = [(d["day"], d["posts"], None) for d in s["weekdays"]["days"]]
+    growth = [(g["month"], g["inputs"], None) for g in s["growth"]]
+    topics = [(t["name"], t["feeds"], f"../topic/{t['slug']}/") for t in s["top_topics"]]
+    return _env.get_template("stats.html").render(
+        title="RSS feed statistics",
+        description=(
+            f"{s['listed']:,} active RSS and Atom feeds in numbers: how often they post, where"
+            " they come from, HTTP caching, generators, hosting and why feeds fail."
+        ),
+        canonical=f"{site_url}{STATS_PAGE}",
+        root="../",
+        generated=datetime.fromisoformat(s["generated"]),
+        data_url=data_url,
+        s=s,
+        c=c,
+        success_days=s["success_days"],
+        min_group=s["min_group"],
+        active=active,
+        growth=growth,
+        growth_max=max((g[1] for g in growth), default=0),
+        topics=topics,
+        topics_max=max((t[1] for t in topics), default=0),
+        languages=[(lang["code"], lang["feeds"], None) for lang in s["languages"]],
+        weekdays=weekdays,
+        weekdays_total=sum(d[1] for d in weekdays),
+        caching=[
+            ("ETag", c["etag"], None),
+            ("Last-Modified", c["last_modified"], None),
+            ("Both", c["both_validators"], None),
+            ("Neither", c["no_validator"], None),
+            ("<ttl>", c["ttl"], None),
+        ],
+        redirects=[
+            ("Redirected", c["redirected"], None),
+            ("Permanently (301, 308)", c["permanent_redirects"], None),
+            ("Temporarily (302, 303, 307)", c["temporary_redirects"], None),
+        ],
+        outcomes=[(o["error"], o["checks"], None) for o in s["outcomes"]],
+        generators=[(g["name"], g["feeds"], None) for g in s["generators"]],
+        hosting=[(h["domain"], h["feeds"], None) for h in s["hosting"]],
+        metadata=[
+            ("An icon or logo", c["image"], None),
+            ("Rights or a license", c["rights"], None),
+            ("A self link", c["self_link"], None),
+            ("A new feed URL (moved)", c["new_feed_url"], None),
+        ],
+    )
+
+
 def render_sitemap(topics: Iterable[Topic], generated: datetime, site_url: str) -> str:
-    urls = [site_url] + [f"{site_url}topic/{t.slug}/" for t in topics if indexed(t)]
+    """The index, the stats page (written by `indexer stats` after the export: publish.yml fails
+    before pushing if it does not) and every indexed topic page."""
+    urls = [site_url, f"{site_url}{STATS_PAGE}"]
+    urls += [f"{site_url}topic/{t.slug}/" for t in topics if indexed(t)]
     return _env.get_template("sitemap.xml").render(urls=urls, day=generated.date().isoformat())
 
 

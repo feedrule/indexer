@@ -1,7 +1,8 @@
 # Publishes the lists after every successful check run, on a push to develop that changes
 # the publish package (src/indexer/publish/), weekly as a fallback, or by hand:
 # regenerates output/ from Supabase (feeds with a successful check in
-# the last 6 months and a post in the last year, every topic) and force-pushes it as a single
+# the last 6 months and a post in the last year, every topic), adds the statistics page
+# (indexer stats) and force-pushes it as a single
 # fresh commit to the `output` branch. The branch has no history: each publish replaces it.
 # workflow_run triggers only use this file as it is on the default branch.
 #
@@ -71,6 +72,11 @@ jobs:
           mkdir -p output
           mv posts/.git posts.git
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T export
+
+      # The statistics page (docs/stats/, linked from every page and the sitemap) and stats.json:
+      # if this fails, nothing is pushed.
+      - name: Stats
+        run: HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T stats
 
       - name: Push to the posts branch
         env:

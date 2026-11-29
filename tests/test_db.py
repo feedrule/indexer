@@ -484,3 +484,37 @@ async def test_size_reports_the_tables_and_posts() -> None:
         assert size.posts_checks >= 0 and size.posts_bytes >= 0
     finally:
         await db.close()
+
+
+async def test_stats_reads_the_aggregates() -> None:
+    assert DSN is not None
+    db = await Database.connect(DSN)
+    try:
+        before = await db.stats(180)
+        run_id = await db.start_run()
+        now = datetime.now(UTC)
+        for n, error in ((1, None), (2, "dns_nxdomain")):
+            await db.insert_check(
+                run_id,
+                CheckRow(
+                    url=f"https://indexer-stats-{n}.example/feed",
+                    checked_at=now,
+                    parent_domain=f"indexer-stats-{n}.example",
+                    etag='"x"' if error is None else None,
+                    file_size=100,
+                    generator="Indexer Stats 1.0",
+                    error=error,
+                ),
+            )
+        after = await db.stats(180)
+        assert after.checks["working"] == (before.checks["working"] or 0) + 1
+        assert after.checks["etag"] == (before.checks["etag"] or 0) + 1
+        assert after.checks["bytes_p50"] is not None
+        outcomes = {error: week for error, week, _ in after.outcomes}
+        assert outcomes.get("dns_nxdomain", 0) >= 1 and outcomes.get(None, 0) >= 1
+        assert ("indexer-stats-1.example", 1) in after.domains
+        assert ("indexer-stats-2.example", 1) not in after.domains  # failed: not working
+        assert ("Indexer Stats 1.0", 1) in after.generators
+        assert all(len(month) == 7 for month, _, _ in after.inputs)
+    finally:
+        await db.close()

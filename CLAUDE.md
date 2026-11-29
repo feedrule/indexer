@@ -14,6 +14,7 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
 | old CC feeds still active, proposed on a branch | `indexer proposals` | `proposals` | `proposals.yml` (Wednesdays) |
 | health checks | `indexer run --from-inputs` (or `run FILE`) | `check` | `check.yml` (every 3 h, 500 URLs, 3 h timeout) |
 | publish | `indexer export` | `export` | `publish.yml` (after each successful check run; on push to develop changing src/indexer/publish/; Mondays as fallback; manual too. Re-enabled 2026-11-19 at the user's request) |
+| statistics page (`docs/stats/`, `stats.json`) | `indexer stats` | `stats` | `publish.yml` (after export, before the pushes) |
 | retention | `indexer cleanup` | `cleanup` | `cleanup.yml` (daily since 2026-11-27, was Sundays) |
 | embedding sets (`data/embeddings/`) | `indexer embeddings [NAME ...]` | `embeddings` | `embeddings.yml` (on push to develop changing a set's source, e.g. `data/topics/topics.txt`, or `Dockerfile`; manual) |
 | sentence clusters (`data/clusters/posts.{npy,json,md}` on the `binaries` branch) | `indexer clusters --posts DIR` | `clusters` | `clusters.yml` (Mondays; manual) |
@@ -154,6 +155,15 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   `topic/topics.txt`: the published topic names, one per line, most feeds first (ties by name). Topic directories and
   URLs use `export.topic_slug` (+ → plus, # → sharp: `c++` → `cplusplus`); pages show the name.
   publish.yml force-pushes output/ as one orphan commit to the `output` branch (no history, by design).
+- **Statistics page** (asked 2026-11-29): `indexer stats` (`publish/stats.py`, `templates/stats.html`) runs after export in
+  publish.yml, before the pushes (a failure pushes nothing), from what exists only: database aggregates (`Database.stats`,
+  `sql/stats_*.sql`), the export's previews and topics.txt, the posts branch (read-only). Writes `docs/stats/index.html`
+  (in the sitemap, linked from the home page and every footer: export adds both) and `stats.json` (the same numbers).
+  Listed feeds (previews): activity, sources (tracked vs listed), topics, languages, posting weekdays; inputs added per
+  month (the one trend: inputs are append-only); working feeds (latest successful check in 180 days): caching, sizes,
+  redirects, outcomes of the last 7 days, generators, hosting (ICANN registrable domain), metadata. **No feed kind**
+  (user: biased, duplicates are removed). Generator and domain names only for groups of ≥ `stats.MIN_GROUP` (20)
+  feeds; no feed named. No history kept (snapshot).
 - **Posts branch** (asked 2026-11-27: keep each feed's recent posts in git as long as the feed exists, beyond the
   database's 3 days): orphan branch `posts`, one file per feed at `data/posts/<2 hex>/<sha256 of the URL>.json` (the preview's name
   under data/posts/, asked 2026-11-27), `{url, posts}` (posts as in `recent_posts`: link (http(s) only), title, description, date (added 2026-11-28 for the preview page); no check date, asked 2026-11-27: keep it simple, so

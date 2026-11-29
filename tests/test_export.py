@@ -275,7 +275,8 @@ def test_write_output(tmp_path: Path) -> None:
     assert f'<link rel="canonical" href="{SITE}topic/css/">' in topic_page
     sitemap = SafeET.fromstring((docs / "sitemap.xml").read_bytes())
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-    assert [u.findtext(f"{ns}loc") for u in sitemap] == [SITE]  # no topic has 3 feeds
+    # no topic has 3 feeds; the stats page is written later, by indexer stats
+    assert [u.findtext(f"{ns}loc") for u in sitemap] == [SITE, f"{SITE}stats/"]
 
 
 def test_small_topics_are_published_but_not_indexed(tmp_path: Path) -> None:
@@ -669,6 +670,8 @@ def test_repository_spec_matches_the_output() -> None:
         "docs/feedrule.svg",
         "docs/sitemap.xml",
         "docs/.nojekyll",
+        "docs/stats/index.html",
+        "stats.json",
     ):
         assert f"`{pattern}`" in spec
     assert f"{LINKS_MAX:,}" in spec and f"the {OPML_MAX} most" in spec

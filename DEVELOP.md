@@ -12,6 +12,7 @@ file doesn't repeat them.
 | propose old Common Crawl feeds still active | `indexer proposals` | `proposals` | `proposals.yml` |
 | check the most outdated inputs | `indexer run --from-inputs` | `check` | `check.yml` |
 | write the published lists | `indexer export` | `export` | `publish.yml` |
+| write the statistics page | `indexer stats` | `stats` | `publish.yml` |
 | delete old checks | `indexer cleanup` | `cleanup` | `cleanup.yml` |
 | delete the URLs in `data/undo.txt` | `indexer undo data/undo.txt` | `undo` | `undo.yml` |
 | rebuild the topic matrix | `indexer embeddings` | `embeddings` | `embeddings.yml` |
@@ -392,6 +393,23 @@ Before that it checks out the `posts` branch, moves its `.git` aside so the cont
 the files, and after the export commits what changed and pushes it normally (never forced), before
 the output, so a preview never links a missing file. Runs queue in one concurrency group, so two
 pushes never race.
+
+### Statistics
+
+`indexer stats` runs after `indexer export` (publish.yml, before the pushes) and adds
+`output/docs/stats/index.html` and `output/stats.json` to its output (`src/indexer/publish/stats.py`,
+`templates/stats.html`). It reads only what exists: aggregates from the database (`Database.stats`:
+`sql/stats_checks.sql` over each URL's latest successful check in `--success-days`, `stats_errors.sql`
+over the last 7 days of checks, `stats_generators.sql`, `stats_domains.sql`, `stats_inputs.sql`), the
+export's `previews/` and `topic/topics.txt`, and the posts checkout (`--posts-dir`, read-only: the
+weekdays of the posts dated in the last year). Export lists the page in the sitemap and links it from
+the home page and the footer. Generator names (versions stripped, a few spellings grouped) and hosting
+domains (`publicsuffixlist`, ICANN section only, so blogspot.com counts its blogs) appear only for
+groups of at least 20 feeds, so no single feed can put text on the page.
+
+```sh
+HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm stats   # after export
+```
 
 ## Cleanup
 
