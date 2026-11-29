@@ -15,7 +15,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--previews", type=Path, help="the output branch's previews/ directory")
     parser.add_argument("--posts", type=Path, help="the posts branch's data/posts/ directory")
     parser.add_argument(
-        "--limit", type=int, default=100, help="index the first N feeds with posts (default 100)"
+        "--limit", type=int, help="index only the first N feeds with posts (default all)"
     )
     parser.add_argument(
         "-o", "--output-dir", type=Path, required=True, help="where the index is (written)"

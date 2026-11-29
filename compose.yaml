@@ -117,6 +117,31 @@ services:
       - ./output:/work/output
     command: ["stats", "--output-dir", "output"]
 
+  # Writes the search index (proof of concept) into the site, output/docs/search/, from the
+  # previews export just wrote and the posts branch checkout. No database, no network. After
+  # export:  HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm search-index
+  search-index:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: indexer:0.1.0
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    user: "${HOST_UID:-10001}:${HOST_GID:-10001}" # owns what it writes
+    volumes:
+      - ./output:/work/output
+      - ./posts:/work/posts:ro
+    command:
+      - search-index
+      - --previews
+      - output/previews
+      - --posts
+      - posts/data/posts
+      - --output-dir
+      - output/docs/search
+
   # Rebuilds the embedding sets in data/embeddings/ (the set "topics" from data/topics/topics.txt)
   # with the image's MiniLM. No database, no network:
   #   HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm embeddings

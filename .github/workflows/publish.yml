@@ -22,6 +22,7 @@ on:
     branches: [develop]
     paths:
       - src/indexer/publish/**
+      - src/indexer/search.py
   workflow_dispatch:
   workflow_run: # right after a check run, so the published lists follow the database
     workflows: [check]
@@ -55,7 +56,7 @@ jobs:
           persist-credentials: false
 
       - name: Build images
-        run: docker compose build liquibase export
+        run: docker compose build liquibase export search-index
 
       - name: Migrate schema
         run: docker compose run --rm --no-deps -T liquibase
@@ -77,6 +78,10 @@ jobs:
       # if this fails, nothing is pushed.
       - name: Stats
         run: HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T stats
+
+      # The search index (proof of concept), into the site: output/docs/search/.
+      - name: Search index
+        run: HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T search-index
 
       - name: Push to the posts branch
         env:
