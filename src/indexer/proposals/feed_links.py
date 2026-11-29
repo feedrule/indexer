@@ -154,6 +154,12 @@ _ACCEPTED = _patterns(
     r"/spip\.php\?page=backend",  # SPIP
     r"/backend\.php",  # PHP-Nuke, XOOPS, old SPIP
     r"/blog-feed\.xml",  # Wix
+    r"/index\.xml",  # Hugo, at the root only: deeper, a tag, category or section feed
+    r"/feed/?\?type=rss",  # Bear Blog
+    r"/posts_feed",  # Pika
+    r"/feed_rss_(created|updated)\.xml",  # MkDocs blog (the RSS plugin)
+    r"/feeds/all\.atom\.xml",  # Pelican
+    r"/feed/@[a-zA-Z0-9_.-]+",  # Medium
     # feed paths
     r"/(atom|rss|rss2|feed|feeds)(\.feed\.php)?/?",
     r"/(atom|rss|rss2|feed|feeds)\.xml",

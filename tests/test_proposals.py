@@ -125,6 +125,13 @@ def test_filter_page_links() -> None:
         feed_link("/backend.php"),
         feed_link("/blog-feed.xml"),  # Wix
         feed_link("/blog/blog-feed.xml"),  # not at the root: not Wix's
+        feed_link("/index.xml"),  # Hugo
+        feed_link("/tags/rust/index.xml"),  # Hugo's tag feed
+        feed_link("/feed/?type=rss"),  # Bear Blog
+        feed_link("/posts_feed"),  # Pika
+        feed_link("/feed_rss_created.xml"),  # MkDocs blog
+        feed_link("/feeds/all.atom.xml"),  # Pelican
+        feed_link("https://medium.com/feed/@alice"),  # Medium
         feed_link("/spip.php?page=article&id=3"),  # not the feed page
         feed_link("https://www.youtube.com/feeds/videos.xml"),
         feed_link("ftp://s.example/feed"),
@@ -144,6 +151,12 @@ def test_filter_page_links() -> None:
         "https://s.example/index.php?format=feed&type=atom",
         "https://s.example/backend.php",
         "https://s.example/blog-feed.xml",
+        "https://s.example/index.xml",
+        "https://s.example/feed/?type=rss",
+        "https://s.example/posts_feed",
+        "https://s.example/feed_rss_created.xml",
+        "https://s.example/feeds/all.atom.xml",
+        "https://medium.com/feed/@alice",
         "https://s.example/rss/",
     ]
     assert filter_page_links(page_url, None) == []
