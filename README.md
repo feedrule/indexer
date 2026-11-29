@@ -56,18 +56,21 @@ platform feeds, not independent sites.
 
 ### Feeds from Common Crawl
 
-[Common Crawl](https://commoncrawl.org) provides free dumps of billions of web pages. You're probably guessing, considering that dumps are the opposite of curation, that most feeds are garbage. You're correct. Only about 1% of the advertised feeds make their way to our directory. Here's how we filter them. 
+[Common Crawl](https://commoncrawl.org) provides free dumps of billions of web pages. You're probably thinking that most feeds in a dump are garbage.
+You're correct.
+Only about 1% of the advertised feeds make their way to our directory. Here's how we filter them. 
 
-1. We extract feed links from a ~5 years old crawl to be checked now.
+1. We pick a crawl from about five years ago and extract the links advertised as RSS/Atom. A feed that still passes the checks five years later is evidence of a site that lasts.
 1. We check the feed link format to filter out comment threads, automated change notifications, and other links incorrectly advertised as feeds.
 1. We fetch the feed contents and exclude those that are dead, inactive, malformed, lacking enough text to be judged, or containing unwanted patterns.
 
-Feeds that pass the above checks are proposed on a temporary branch to be reviewed.
+Feeds that pass the above checks are proposed on a temporary branch. Each feed is assigned a score by a model (TF-IDF and logistic regression), representing the acceptance probability.
 
-All proposed feeds are initially marked as rejected. A human or an LLM then reviews the file, marks feeds that match the project intent as accepted, and merges it into a long-lived branch.
+All proposed feeds are initially marked as rejected. A human or an LLM then reviews the file and marks feeds that match the project intent as accepted. We then double check accepted feeds that had low scores and rejected feeds that had high scores.
 
-After the merge, the accepted proposals go through the same flow as the other curated feeds (input, check and publish). It categorizes and indexes the feed on the website.
+After merging the proposals, the accepted feeds go through the same flow as the other sources (input, check and publish), and the feed gets indexed on the website.
 
+The merged proposal contributes back to the same scoring model to improve scoring for future proposals.
 
 ## Add a feed
 
