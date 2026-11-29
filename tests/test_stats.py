@@ -43,8 +43,6 @@ CHECKS: dict[str, int | None] = {
     "bytes_max": 5_000_000,
     "items_p50": 10,
     "items_p90": 50,
-    "response_ms_p50": 180,
-    "response_ms_p90": 900,
     "image": 30,
     "rights": 4,
     "self_link": 55,
@@ -155,8 +153,8 @@ def test_page_and_json_are_written(output: tuple[Path, Path]) -> None:
     assert f'href="{DATA}stats.json"' in html
     assert 'href="../topic/rust/"' in html and "blogspot.com" in html
     assert "WordPress" in html and "<script>alert" not in html
-    assert "&lt;ttl&gt;" in html and "42 KB" in html and "900 ms" in html
-    assert "1200 KB" in html and "at most 5 MB" in html and "after 3 s to connect" in html
+    assert "&lt;ttl&gt;" in html and "42 KB" in html and " ms" not in html  # no times
+    assert "1200 KB" in html and "at most 5 MB" in html and "within 3 s to connect" in html
     assert "7 s in all" in html and "Of the 80 working feeds not from Common Crawl" in html
     assert 'style="width:12.5%"' in html  # 10 of the 80 not from Common Crawl redirected
     assert "classifying feeds easier" in html

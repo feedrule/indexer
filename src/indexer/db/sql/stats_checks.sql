@@ -1,9 +1,10 @@
 -- Statistics over the working feeds: each URL's latest successful check in the last
 -- success_days days, with its metadata in feeds. One row; percentiles are null with no rows.
 -- Redirects count only the feeds not from Common Crawl (crawl_license): those are stored under
--- the URL they redirect to, so they never redirect.
+-- the URL they redirect to, so they never redirect. No response times: until 2026-11-30 they
+-- included the checker's own queueing (DNS behind CPU work), so they are not published.
 WITH latest_ok AS (
-    SELECT DISTINCT ON (url) url, file_size, item_count, response_time_ms, ttl, etag,
+    SELECT DISTINCT ON (url) url, file_size, item_count, ttl, etag,
            last_modified, redirected, first_redirect_status
     FROM health_checks
     WHERE error IS NULL AND checked_at > now() - make_interval(days => %(success_days)s)
@@ -30,8 +31,6 @@ SELECT count(*) AS working,
        max(file_size) AS bytes_max,
        percentile_disc(0.5) WITHIN GROUP (ORDER BY item_count) AS items_p50,
        percentile_disc(0.9) WITHIN GROUP (ORDER BY item_count) AS items_p90,
-       percentile_disc(0.5) WITHIN GROUP (ORDER BY response_time_ms) AS response_ms_p50,
-       percentile_disc(0.9) WITHIN GROUP (ORDER BY response_time_ms) AS response_ms_p90,
        count(*) FILTER (WHERE f.icon IS NOT NULL OR f.logo IS NOT NULL) AS image,
        count(*) FILTER (WHERE f.rights IS NOT NULL OR f.license IS NOT NULL) AS rights,
        count(*) FILTER (WHERE f.self_url IS NOT NULL) AS self_link,

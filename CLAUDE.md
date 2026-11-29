@@ -168,6 +168,10 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   largest; growth from the first month with inputs; redirects only for feeds not from Common Crawl (stored under the URL
   they redirect to); hosting domains also need ≥ `stats.HOSTING_SHARE` (0.5%) of the working feeds; the languages note
   says English dominates by design (Common Crawl feeds kept only in English, topics only from English posts: easier classification).
+  **No response times** (hidden 2026-11-30 at the user's request: a 2.5 s median showed the checker's own queueing).
+- **Check queueing** (asked 2026-11-30): DNS lookups run in their own pool (`resolver.DNS_THREADS`, 32), never asyncio's default;
+  parsing, fastText (one call at a time) and MiniLM in `runner._cpu` (≤ 4 threads), never on the event loop: a fetch's
+  deadline and response time no longer count time spent waiting behind CPU work.
 - **Posts branch** (asked 2026-11-27: keep each feed's recent posts in git as long as the feed exists, beyond the
   database's 3 days): orphan branch `posts`, one file per feed at `data/posts/<2 hex>/<sha256 of the URL>.json` (the preview's name
   under data/posts/, asked 2026-11-27), `{url, posts}` (posts as in `recent_posts`: link (http(s) only), title, description, date (added 2026-11-28 for the preview page); no check date, asked 2026-11-27: keep it simple, so

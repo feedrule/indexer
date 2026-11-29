@@ -1,8 +1,17 @@
-"""Check every URL concurrently. Each URL yields exactly one CheckRow, whatever happens."""
+"""Check every URL concurrently. Each URL yields exactly one CheckRow, whatever happens.
+
+The CPU work (parsing, fastText, MiniLM) runs in its own small thread pool (`_cpu`), never on
+the event loop nor in asyncio's default pool: while the loop is busy, every fetch's clock (its
+deadline and response time) keeps running, and DNS lookups have a pool of their own
+(`indexer.net.resolver`)."""
 
 import asyncio
+import functools
 import logging
+import os
+import threading
 from collections.abc import Awaitable, Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
@@ -15,6 +24,24 @@ from indexer.text.language import feed_languages
 from indexer.text.topics import Post
 
 log = logging.getLogger(__name__)
+CPU_THREADS = min(4, os.cpu_count() or 1)
+_LANGUAGES = threading.Lock()  # one fastText call at a time: it was never called concurrently
+
+
+@functools.cache
+def _cpu_pool() -> ThreadPoolExecutor:
+    return ThreadPoolExecutor(max_workers=CPU_THREADS, thread_name_prefix="indexer-cpu")
+
+
+async def _cpu[T](fn: Callable[..., T], *args: object, **kwargs: object) -> T:
+    """fn(*args, **kwargs) in the CPU pool."""
+    loop = asyncio.get_running_loop()
+    return await loop.run_in_executor(_cpu_pool(), functools.partial(fn, *args, **kwargs))
+
+
+def _post_languages(model: "SupportsLanguages", texts: Sequence[str]) -> list[str | None]:
+    with _LANGUAGES:
+        return model.post_languages(texts)
 
 
 class SupportsFetch(Protocol):
@@ -101,7 +128,7 @@ async def check_one(
         body = res.body or b""
         row.file_size = len(body)
         try:
-            info = await asyncio.to_thread(parse_feed, body, res.final_url)
+            info = await _cpu(parse_feed, body, res.final_url)
         except CheckError as exc:
             row.error, row.detail = str(exc.code), exc.detail
             return row
@@ -121,7 +148,7 @@ async def check_one(
         row.item_authors = info.item_authors
         row.future_dated = info.future_dated
         if languages is not None:
-            per_post = languages.post_languages(info.item_texts)
+            per_post = await _cpu(_post_languages, languages, info.item_texts)
             labels = feed_languages(per_post)
             row.language = ", ".join(labels) or None
             # Topic names and MiniLM are English: only the English items count. Their tags are
@@ -133,7 +160,7 @@ async def check_one(
                 if code == "en"
             ]
             if topics is not None and posts:
-                found = await asyncio.to_thread(
+                found = await _cpu(
                     topics.topics,
                     posts,
                     info.title,

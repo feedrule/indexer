@@ -1,3 +1,6 @@
+import asyncio
+import threading
+import time
 from collections.abc import Sequence
 
 from aiohttp.test_utils import TestServer
@@ -156,3 +159,32 @@ async def test_no_first_label_fallback_unless_detected_english() -> None:
         ["https://a.example/feed"], OneFeedFetcher(), languages=MostlyGerman(), topics=model
     )
     assert row.language == "de" and model.first_label == [False] and row.topics is None
+
+
+async def test_cpu_work_never_blocks_the_event_loop() -> None:
+    """Slow language detection runs off the loop: other fetches' clocks are not held up."""
+
+    class SlowLanguages:
+        thread = ""
+
+        def post_languages(self, texts: Sequence[str]) -> list[str | None]:
+            SlowLanguages.thread = threading.current_thread().name
+            time.sleep(0.3)  # holds its thread, not the loop
+            return ["en" for _ in texts]
+
+    gaps: list[float] = []
+
+    async def ticker() -> None:  # runs while the slow call does: 0.4 s of 20 ms ticks
+        last = time.monotonic()
+        for _ in range(20):
+            await asyncio.sleep(0.02)
+            now = time.monotonic()
+            gaps.append(now - last)
+            last = now
+
+    urls = ["https://a.example/feed"]
+    (row,), _ = await asyncio.gather(
+        run_checks(urls, OneFeedFetcher(), languages=SlowLanguages()), ticker()
+    )
+    assert row.language == "en" and SlowLanguages.thread.startswith("indexer-cpu")
+    assert max(gaps) < 0.2  # on the loop, one gap would be the whole 0.3 s

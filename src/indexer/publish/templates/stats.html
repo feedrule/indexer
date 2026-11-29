@@ -10,7 +10,6 @@
 {% macro pct(value, total) %}{{ '%.0f'|format(100 * value / total) if total else 0 }}%{% endmacro %}
 {% macro kb(v) %}{{ '%.0f KB'|format(v / 1000) if v is not none else '–' }}{% endmacro %}
 {% macro mb(v) %}{{ '%.0f MB'|format(v / 1048576) }}{% endmacro %}
-{% macro ms(v) %}{{ v|num ~ ' ms' if v is not none else '–' }}{% endmacro %}
 {% macro n(v) %}{{ v|num if v is not none else '–' }}{% endmacro %}
 {% block body %}
 <h1>Statistics</h1>
@@ -79,17 +78,13 @@ the last {{ success_days }} days, listed or not, as of its latest one.</p>
 <p class="note">After decompression. A check reads at most {{ mb(s.limits.max_bytes) }}: a larger feed fails as
 <code>too_large</code> and is not counted here, so the largest is at most that.</p>
 
-<h3>Items and speed</h3>
+<h3>Items</h3>
 <div class="scroll"><table>
 <thead><tr><th></th><th class="num">Median</th><th class="num">90th percentile</th></tr></thead>
 <tbody>
 <tr><td>Items in the feed</td><td class="num">{{ n(c.items_p50) }}</td><td class="num">{{ n(c.items_p90) }}</td></tr>
-<tr><td>Time to the response headers</td><td class="num">{{ ms(c.response_ms_p50) }}</td><td class="num">{{ ms(c.response_ms_p90) }}</td></tr>
 </tbody>
 </table></div>
-<p class="note">Times from GitHub's runners. A check gives up after {{ s.limits.connect_s|round|int }} s to connect and
-{{ s.limits.deadline_s|round|int }} s in all (redirects and body included): slower feeds fail as <code>timeout</code>
-and are not counted here.</p>
 
 <h3>Redirects</h3>
 <p class="note">Of the {{ c.not_crawled|num }} working feeds not from Common Crawl, those whose URL redirects.
@@ -98,8 +93,9 @@ redirect and would only lower the share.</p>
 {{ bars(redirects, c.not_crawled) }}
 
 <h3>Why checks fail</h3>
-<p class="note">The outcome of the {{ s.checks_week|num }} checks of the last 7 days; <code>too_large</code> and
-<code>timeout</code> are the limits above
+<p class="note">The outcome of the {{ s.checks_week|num }} checks of the last 7 days. <code>too_large</code> is the size
+limit above; <code>timeout</code> means no answer within {{ s.limits.connect_s|round|int }} s to connect or
+{{ s.limits.deadline_s|round|int }} s in all (redirects and body included)
 (<a href="{{ repo }}/blob/develop/src/indexer/errors.py">what each one means</a>).</p>
 {{ bars(outcomes, s.checks_week) }}
 

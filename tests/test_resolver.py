@@ -1,6 +1,9 @@
 """The guarded resolver and socket factory, including the DNS-rebinding (TOCTOU) case."""
 
+import asyncio
 import socket
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from aiohttp.test_utils import TestServer
@@ -8,7 +11,7 @@ from conftest import FakeDNS, RecordingSocketFactory, local_policy, url
 
 from indexer.errors import ErrorCode
 from indexer.net.fetch import FetchConfig, open_fetcher
-from indexer.net.resolver import BlockedAddressError, GuardedResolver
+from indexer.net.resolver import BlockedAddressError, GuardedResolver, system_lookup
 
 
 async def test_resolver_returns_checked_addresses() -> None:
@@ -140,3 +143,16 @@ async def test_hostname_resolving_to_private_ip_blocked(
     assert sockets.attempted == []
     # the detail names the host and only the refused address(es)
     assert result.detail == f"{host} -> non-public address(es): {refused}"
+
+
+async def test_system_lookup_does_not_wait_for_the_default_pool() -> None:
+    """A full default executor (the checks' CPU work used to share it) never delays DNS."""
+    loop = asyncio.get_running_loop()
+    loop.set_default_executor(ThreadPoolExecutor(max_workers=1))
+    release = threading.Event()
+    blocker = loop.run_in_executor(None, release.wait)
+    try:
+        assert "127.0.0.1" in await asyncio.wait_for(system_lookup("127.0.0.1", 80), 2)
+    finally:
+        release.set()
+        await blocker

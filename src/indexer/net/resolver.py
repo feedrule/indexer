@@ -6,14 +6,20 @@ GuardedResolver does the one lookup per connection and rejects the host if any a
 non-public, so the checked addresses are exactly the addresses the socket connects to. The
 connector must run with use_dns_cache=False so every new connection goes through it.
 
+Lookups run in their own thread pool (DNS_THREADS), never asyncio's default one: that one also
+runs the checks' CPU work, and a lookup queued behind it would count against the fetch's
+deadline and response time.
+
 guarded_socket_factory is a second layer: aiohttp calls it with the final address right before
 creating each socket, so even an address that skipped the resolver cannot be connected to.
 """
 
 import asyncio
+import functools
 import ipaddress
 import socket
 from collections.abc import Awaitable, Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
 
 from aiohappyeyeballs import AddrInfoType, SocketFactoryType
 from aiohttp.abc import AbstractResolver, ResolveResult
@@ -22,6 +28,7 @@ from indexer.net.ippolicy import is_public_ip
 from indexer.net.validate import IPPolicy
 
 BLOCKED_MARKER = "indexer-blocked:"
+DNS_THREADS = 32  # lookups at once: more than the fetches at once (check.yml: 50, per host 2)
 
 type Lookup = Callable[[str, int], Awaitable[Sequence[str]]]
 
@@ -38,15 +45,22 @@ class BlockedAddressError(OSError):
 
 
 async def system_lookup(host: str, port: int) -> list[str]:
-    """Resolve with the system resolver; return unique addresses in the order given."""
+    """Resolve with the system resolver, in the DNS pool; return unique addresses in the order
+    given."""
     loop = asyncio.get_running_loop()
-    infos = await loop.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    lookup = functools.partial(socket.getaddrinfo, host, port, type=socket.SOCK_STREAM)
+    infos = await loop.run_in_executor(_dns_pool(), lookup)
     addresses: list[str] = []
     for *_, sockaddr in infos:
         address = str(sockaddr[0])
         if address not in addresses:
             addresses.append(address)
     return addresses
+
+
+@functools.cache
+def _dns_pool() -> ThreadPoolExecutor:
+    return ThreadPoolExecutor(max_workers=DNS_THREADS, thread_name_prefix="indexer-dns")
 
 
 class GuardedResolver(AbstractResolver):
