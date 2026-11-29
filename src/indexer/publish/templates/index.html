@@ -61,7 +61,7 @@ function showTopics(v) {
 // recently active first. Feed text is untrusted: it only goes in through textContent, and only
 // http(s) URLs become links.
 const SEARCH = "search/", DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }}, FORM = {{ feedrule_form|tojson }},
-  FIRST = {{ search_first }}, MORE = {{ search_more }}, SUBTITLE = {{ subtitle_chars }},
+  CARDS = {{ search_cards }}, SUBTITLE = {{ subtitle_chars }},
   MAX_WORD = 40, MIN_PREFIX = 3, PREFIX_SHARDS = 3, IDS_PER_FILE = 1000; // as in search.py
 const results = document.getElementById("results"), body = results.tBodies[0],
   status = document.getElementById("status"), more = document.getElementById("more"),
@@ -229,16 +229,15 @@ async function card(id, td) {
 }
 
 let ids = [], shown = 0, run = 0, timer = 0;
-// FIRST cards for a new query, then MORE per "Show more" click.
+// CARDS cards for a new query, then as many again per "Show more" click.
 function showMore() {
-  const step = shown ? MORE : FIRST;
-  for (const id of ids.slice(shown, shown + step)) {
+  for (const id of ids.slice(shown, shown + CARDS)) {
     const tr = el("tr"), td = el("td", "feed", "Loading…");
     tr.append(td);
     body.append(tr);
     card(id, td).catch(() => tr.remove());
   }
-  shown = Math.min(ids.length, shown + step);
+  shown = Math.min(ids.length, shown + CARDS);
   more.hidden = shown >= ids.length;
 }
 more.addEventListener("click", showMore);
