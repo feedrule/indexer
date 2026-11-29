@@ -45,20 +45,49 @@ def test_build_and_search(tmp_path: Path) -> None:
     assert [f.sha[0] for f in feeds] == ["a", "b"]  # c has no posts
     out = tmp_path / "index"
     assert search.build(feeds, out)[0] == 2
-    assert search.search(out, "rust") == ["b" * 64, "a" * 64]  # newest first
+    assert search.search(out, "rust") == ["a" * 64, "b" * 64]  # a is about it, b mentions it
     assert search.search(out, "RUST ownership") == ["a" * 64]
     assert search.search(out, "cafe") == ["b" * 64]
-    assert search.search(out, "example") == ["b" * 64, "a" * 64]  # URL host
+    assert search.search(out, "example") == ["b" * 64, "a" * 64]  # both about it: newest first
+    assert search.search(out, "coffee") == ["b" * 64]  # in a post
     assert search.search(out, "missing") == []
     assert search.search(out, "aaa") == []  # before the first word
 
 
-def test_ids_are_delta_encoded(tmp_path: Path) -> None:
+def test_ids_are_delta_encoded_in_two_tiers(tmp_path: Path) -> None:
     _fixtures(tmp_path)
     out = tmp_path / "index"
     search.build(search.read_feeds(tmp_path / "previews", tmp_path / "posts"), out)
-    assert json.loads((out / "words" / "0.json").read_text())["example"] == [0, 1]  # ids 0, 1
+    shard = json.loads((out / "words" / "0.json").read_text())
+    assert shard["example"] == [[0, 1], []]  # ids 0 (b, newer) and 1 (a): both about it
+    assert shard["rust"] == [[1], [0]]  # a (id 1) is about it, b (id 0) only mentions it
     assert search._deltas([3, 7, 8, 120004]) == [3, 4, 1, 119996]
+
+
+def test_ranks_by_the_query_words_a_feed_is_about(tmp_path: Path) -> None:
+    root = tmp_path
+    _feed(
+        root,
+        "a" * 64,
+        {"url": "https://a.example/f", "title": "Rust", "last": "2026-01-01"},
+        [{"title": "Linux notes"}],
+    )
+    _feed(
+        root,
+        "b" * 64,
+        {"url": "https://b.example/f", "title": "Rust on Linux", "last": "2025-01-01"},
+        [{"title": "Hello"}],
+    )
+    _feed(
+        root,
+        "c" * 64,
+        {"url": "https://c.example/f", "title": "Diary", "last": "2026-06-01"},
+        [{"title": "Rust and Linux"}],
+    )
+    out = tmp_path / "index"
+    search.build(search.read_feeds(root / "previews", root / "posts"), out)
+    # b is about both words, a about one, c about none (newest, but last)
+    assert search.search(out, "rust linux") == ["b" * 64, "a" * 64, "c" * 64]
 
 
 def test_shards_split_by_size(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

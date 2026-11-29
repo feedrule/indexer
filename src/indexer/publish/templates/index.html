@@ -56,8 +56,8 @@ function showTopics(v) {
 }
 
 // Feed search over search/ (written by `indexer search-index`, format in SPEC.md): the feeds
-// containing every word of the query, and the last word as a prefix (3+ characters), most
-// recently active first. Feed text is untrusted: it only goes in through textContent, and only
+// containing every word of the query, and the last word as a prefix (3+ characters), ranked by
+// `matches`. Feed text is untrusted: it only goes in through textContent, and only
 // http(s) URLs become links.
 const SEARCH = "search/", DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }}, FORM = {{ feedrule_form|tojson }},
   CARDS = {{ search_cards }}, SUBTITLE = {{ subtitle_chars }},
@@ -86,30 +86,44 @@ const shardOf = (firsts, word) => {
   while (lo < hi) { const mid = (lo + hi) >> 1; if (firsts[mid] <= word) lo = mid + 1; else hi = mid; }
   return lo - 1;
 };
+// A query word's feeds: `all` (about it or mentioning it), `about` (it is in the feed's title,
+// subtitle, URL host or topics) and `exact` (the word itself, not only a longer one it prefixes).
 async function lookup(word, prefix) {
   const firsts = await get(SEARCH + "shards.json"), n = shardOf(firsts, word);
+  const found = { all: new Set(), about: new Set(), exact: new Set() };
+  const add = (w, [about, more]) => {
+    for (const id of decode(about)) { found.all.add(id); found.about.add(id); if (w === word) found.exact.add(id); }
+    for (const id of decode(more)) { found.all.add(id); if (w === word) found.exact.add(id); }
+  };
   if (!prefix) {
-    if (n < 0) return [];
-    const shard = await get(`${SEARCH}words/${n}.json`);
-    return Object.hasOwn(shard, word) ? decode(shard[word]) : [];
+    if (n >= 0) {
+      const shard = await get(`${SEARCH}words/${n}.json`);
+      if (Object.hasOwn(shard, word)) add(word, shard[word]);
+    }
+    return found;
   }
-  const ids = new Set(), start = Math.max(n, 0);
+  const start = Math.max(n, 0);
   for (let i = start; i < firsts.length && i < start + PREFIX_SHARDS; i++) {
     if (i > start && !firsts[i].startsWith(word)) break;
     const shard = await get(`${SEARCH}words/${i}.json`);
-    for (const [w, gaps] of Object.entries(shard)) if (w.startsWith(word)) decode(gaps).forEach((id) => ids.add(id));
+    for (const [w, tiers] of Object.entries(shard)) if (w.startsWith(word)) add(w, tiers);
   }
-  return [...ids].sort((a, b) => a - b);
+  return found;
 }
+// The feeds with every query word, ranked: about more of the words first, then matching more of
+// them exactly (not only by prefix), then most recently active (lower id) first.
 async function matches(query) {
   const ws = [...new Set(words(query))];
   if (!ws.length) return { terms: [], ids: null };
   const last = /\s$/.test(query) ? null : ws[ws.length - 1];
   const terms = ws.map((w) => ({ word: w, prefix: w === last && [...w].length >= MIN_PREFIX }));
-  const lists = await Promise.all(terms.map((t) => lookup(t.word, t.prefix)));
-  lists.sort((a, b) => a.length - b.length);
-  const rest = lists.slice(1).map((l) => new Set(l));
-  return { terms, ids: lists[0].filter((id) => rest.every((s) => s.has(id))) };
+  const found = await Promise.all(terms.map((t) => lookup(t.word, t.prefix)));
+  const smallest = found.reduce((a, b) => (b.all.size < a.all.size ? b : a));
+  const ids = [...smallest.all].filter((id) => found.every((f) => f.all.has(id)));
+  const about = new Map(ids.map((id) => [id, found.filter((f) => f.about.has(id)).length]));
+  const exact = new Map(ids.map((id) => [id, found.filter((f) => f.exact.has(id)).length]));
+  ids.sort((a, b) => about.get(b) - about.get(a) || exact.get(b) - exact.get(a) || a - b);
+  return { terms, ids };
 }
 
 const el = (tag, cls, text) => {
@@ -251,7 +265,7 @@ async function searchFeeds(query, mine) {
     body.replaceChildren();
     results.hidden = !ids.length;
     status.hidden = result.ids === null;
-    status.textContent = ids.length === 1 ? "1 feed matches." : ids.length ? `${ids.length.toLocaleString("en")} feeds match, most recently active first.` : "No feed matches.";
+    status.textContent = ids.length === 1 ? "1 feed matches." : ids.length ? `${ids.length.toLocaleString("en")} feeds match, best matches first.` : "No feed matches.";
     showMore();
   } catch {
     if (mine !== run) return;
