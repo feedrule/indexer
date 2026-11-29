@@ -431,12 +431,13 @@ pushes never race.
 
 ### Statistics
 
-`indexer stats` runs after `indexer export` (publish.yml, before the pushes) and adds
+`indexer stats` runs after `indexer export` and `indexer search-index` (publish.yml, before the pushes) and adds
 `output/docs/stats/index.html` and `output/stats.json` to its output (`src/indexer/publish/stats.py`,
 `templates/stats.html`). It reads only what exists: aggregates from the database (`Database.stats`:
 `sql/stats_checks.sql` over each URL's latest successful check in `--success-days`, `stats_errors.sql`
 over the last 7 days of checks, `stats_generators.sql`, `stats_domains.sql`, `stats_inputs.sql`), the
-export's `previews/` and `topic/topics.txt`. Export lists the page in the sitemap and links it from
+export's `previews/` and `topic/topics.txt`, and the search index's `ids/` (the searchable feeds; `–`
+when there is no index). Export lists the page in the sitemap and links it from
 the footer's See also list. The API page (`docs/api/`, `templates/api.html`) is a tutorial, linked from
 `SPEC.md`: its examples build on each other (a test compiles them as one file), and their outputs
 are made up, so they never go stale. Generator names (versions stripped, a few spellings grouped) and hosting
@@ -444,7 +445,7 @@ domains (`publicsuffixlist`, ICANN section only, so blogspot.com counts its blog
 groups of at least 20 feeds, so no single feed can put text on the page.
 
 ```sh
-HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm stats   # after export
+HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm stats   # after export and search-index
 ```
 
 ## Cleanup

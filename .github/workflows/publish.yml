@@ -74,14 +74,15 @@ jobs:
           mv posts/.git posts.git
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T export
 
+      # The search index (proof of concept), into the site: output/docs/search/.
+      # Before the stats, which count its feeds.
+      - name: Search index
+        run: HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T search-index
+
       # The statistics page (docs/stats/, linked from every page and the sitemap) and stats.json:
       # if this fails, nothing is pushed.
       - name: Stats
         run: HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T stats
-
-      # The search index (proof of concept), into the site: output/docs/search/.
-      - name: Search index
-        run: HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T search-index
 
       - name: Push to the posts branch
         env:

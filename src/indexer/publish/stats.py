@@ -1,7 +1,8 @@
 """The statistics page (output/docs/stats/index.html) and its numbers (output/stats.json), written
 by `indexer stats` after `indexer export`, from what already exists: aggregates over the database
-(`DatabaseStats`, read by `Database.stats`) and the export's previews and topics.txt. Nothing is
-fetched and no feed is named.
+(`DatabaseStats`, read by `Database.stats`), the export's previews and topics.txt, and the search
+index (docs/search/, written by `indexer search-index` before this). Nothing is fetched and no feed
+is named.
 
 Two populations, each section saying which: the listed feeds (the previews: what the site
 lists) and the working feeds (each URL's latest successful check in the last `success_days`
@@ -125,6 +126,7 @@ def compute(
         },
         "listed": len(previews),
         "topics": len(published),
+        "searchable": _searchable(output),
         "tracked": sum(n for _, _, n in db.inputs),
         "checks_day": sum(n for _, _, n in db.outcomes),
         "checks_week": week,
@@ -159,6 +161,14 @@ def _previews(output: Path) -> list[dict[str, Any]]:
         json.loads(p.read_text(encoding="utf-8"))
         for p in sorted((output / "previews").glob("*/*.json"))
     ]
+
+
+def _searchable(output: Path) -> int | None:
+    """The feeds in the search index (one id each in ids/), or None if there is no index."""
+    files = list((output / "docs" / "search" / "ids").glob("*.json"))
+    if not files:
+        return None
+    return sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in files)
 
 
 def _active(previews: Sequence[Mapping[str, Any]], today: date) -> list[dict[str, int]]:

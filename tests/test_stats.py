@@ -116,6 +116,12 @@ def test_stats_numbers(output: Path) -> None:
     out = output
     s = compute(db_stats(), out, NOW, 180)
     assert s["listed"] == 3 and s["topics"] == 2 and s["tracked"] == 35
+    assert s["searchable"] is None  # no search index
+    ids = out / "docs" / "search" / "ids"
+    ids.mkdir(parents=True)
+    (ids / "0.json").write_text(json.dumps(["a" * 64] * 1000))
+    (ids / "1.json").write_text(json.dumps(["b" * 64] * 2))
+    assert compute(db_stats(), out, NOW, 180)["searchable"] == 1002
     assert s["checks_day"] == 130 and s["checks_week"] == 1000
     assert [a["feeds"] for a in s["active"]] == [1, 2, 2, 3]  # 7, 30, 90, 365 days
     # from the first month with inputs; a month with none in between is kept
@@ -141,6 +147,7 @@ def test_page_and_json_are_written(output: Path) -> None:
     assert 'name="robots"' not in html
     assert f'href="{DATA}stats.json"' in html
     assert "blogspot.com" in html
+    assert '<span class="big">\u2013</span><span class="what">feeds searchable</span>' in html
     for gone in ("Largest topics", "Languages", "Which day", "Where the feeds"):  # removed
         assert gone not in html
     assert "WordPress" in html and "<script>alert" not in html
