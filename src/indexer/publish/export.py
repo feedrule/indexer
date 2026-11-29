@@ -396,6 +396,7 @@ def write_output(
             len(everything.feeds),
             site_url=site_url,
             data_url=data_url,
+            posts_url=posts_url,
             sources=site.source_counts(everything.feeds, tracked or {}),
         ),
         encoding="utf-8",

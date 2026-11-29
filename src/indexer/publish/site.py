@@ -236,9 +236,11 @@ def render_index(
     *,
     site_url: str,
     data_url: str,
+    posts_url: str,
     sources: Sequence[SourceCount] = (),
 ) -> str:
-    """`sources`: the sources table's rows (`source_counts`)."""
+    """`sources`: the sources table's rows (`source_counts`). The search box reads the matching
+    feeds' previews from `data_url` and their posts files (for excerpts) from `posts_url`."""
     entries = [(t.name, t.slug, len(t.feeds)) for t in topics]
     return _env.get_template("index.html").render(
         title="Active RSS feeds, by topic",
@@ -250,6 +252,7 @@ def render_index(
         root="",
         generated=generated,
         data_url=data_url,
+        posts_url=posts_url,
         total=total,
         listed=listed,
         success_days=success_days,

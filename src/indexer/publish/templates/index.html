@@ -60,7 +60,7 @@ function showTopics(v) {
 // containing every word of the query, and the last word as a prefix (3+ characters), most
 // recently active first. Feed text is untrusted: it only goes in through textContent, and only
 // http(s) URLs become links.
-const SEARCH = "search/", DATA = {{ data_url|tojson }}, FORM = {{ feedrule_form|tojson }},
+const SEARCH = "search/", DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }}, FORM = {{ feedrule_form|tojson }},
   CARDS = {{ search_cards }}, SUBTITLE = {{ subtitle_chars }},
   MAX_WORD = 40, MIN_PREFIX = 3, PREFIX_SHARDS = 3, IDS_PER_FILE = 1000; // as in search.py
 const results = document.getElementById("results"), body = results.tBodies[0],
@@ -104,12 +104,13 @@ async function lookup(word, prefix) {
 }
 async function matches(query) {
   const ws = [...new Set(words(query))];
-  if (!ws.length) return null;
+  if (!ws.length) return { terms: [], ids: null };
   const last = /\s$/.test(query) ? null : ws[ws.length - 1];
-  const lists = await Promise.all(ws.map((w) => lookup(w, w === last && [...w].length >= MIN_PREFIX)));
+  const terms = ws.map((w) => ({ word: w, prefix: w === last && [...w].length >= MIN_PREFIX }));
+  const lists = await Promise.all(terms.map((t) => lookup(t.word, t.prefix)));
   lists.sort((a, b) => a.length - b.length);
   const rest = lists.slice(1).map((l) => new Set(l));
-  return lists[0].filter((id) => rest.every((s) => s.has(id)));
+  return { terms, ids: lists[0].filter((id) => rest.every((s) => s.has(id))) };
 }
 
 const el = (tag, cls, text) => {
@@ -135,6 +136,49 @@ const link = (url, text, cls) => {
 const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
 const cut = (text, n) => (text.length > n ? text.slice(0, n - 1).trimEnd() + "…" : text);
 
+// Excerpts: the runs of letters, digits and marks of some text whose words match the query's,
+// as [start, end) offsets; then up to EXCERPT characters around the first one, matches in <mark>.
+let terms = [];
+const RUN = /[\p{L}\p{N}\p{M}]+/gu, EXCERPT = 200, BEFORE = 60;
+const matching = (w) => terms.some((t) => (t.prefix ? w.startsWith(t.word) : w === t.word));
+const hits = (text) => [...text.matchAll(RUN)]
+  .filter((m) => words(m[0]).some(matching)).map((m) => [m.index, m.index + m[0].length]);
+function marked(text, spans, start = 0, end = text.length) {
+  const out = document.createDocumentFragment();
+  let at = start;
+  for (const [a, b] of spans) {
+    if (a < start || b > end) continue;
+    out.append(text.slice(at, a), el("mark", null, text.slice(a, b)));
+    at = b;
+  }
+  out.append(text.slice(at, end));
+  return out;
+}
+function excerpt(text, spans) {
+  let start = Math.max(0, spans[0][0] - BEFORE), end = Math.min(text.length, start + EXCERPT);
+  if (start > 0) { const sp = text.indexOf(" ", start); if (sp >= 0 && sp < spans[0][0]) start = sp + 1; }
+  if (end < text.length) { const sp = text.lastIndexOf(" ", end); if (sp > spans[0][1]) end = sp; }
+  const out = marked(text, spans, start, end);
+  if (start > 0) out.prepend("…");
+  if (end < text.length) out.append("…");
+  return out;
+}
+// The first post whose title or description matches: its title (a link) and an excerpt.
+function postExcerpt(stored) {
+  for (const post of Array.isArray(stored?.posts) ? stored.posts : []) {
+    const title = line(post.title), text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
+    const inTitle = hits(title), inText = hits(text);
+    if (!inTitle.length && !inText.length) continue;
+    const span = el("span", "excerpt"), h = href(post.link), a = el(h ? "a" : "span");
+    if (h) { a.href = h; a.rel = "nofollow noopener"; }
+    a.append(marked(title || "Untitled", inTitle));
+    span.append(a);
+    if (inText.length) span.append(": ", excerpt(text, inText));
+    return span;
+  }
+  return null;
+}
+
 // One result row, filled in when the feed's preview arrives (rows keep the result order).
 async function card(id, td) {
   const sha = (await get(`${SEARCH}ids/${Math.floor(id / IDS_PER_FILE)}.json`))[id % IDS_PER_FILE];
@@ -143,8 +187,19 @@ async function card(id, td) {
   if (!feedUrl) throw new Error("bad feed");
   const u = new URL(feedUrl), site = href(feed.site) || `${u.protocol}//${u.host}/`;
   const title = line(feed.title) || u.hostname, subtitle = line(feed.subtitle);
-  td.replaceChildren(link(site, title, "title"), el("span", "meta host", new URL(site).hostname));
-  if (subtitle && subtitle.toLowerCase() !== title.toLowerCase()) td.append(el("span", "sub", cut(subtitle, SUBTITLE)));
+  const titleLink = link(site, "", "title");
+  titleLink.append(marked(title, hits(title)));
+  td.replaceChildren(titleLink, el("span", "meta host", new URL(site).hostname));
+  if (subtitle && subtitle.toLowerCase() !== title.toLowerCase()) {
+    const sub = el("span", "sub"), shown = cut(subtitle, SUBTITLE);
+    sub.append(marked(shown, hits(shown)));
+    td.append(sub);
+  }
+  const holder = el("span");
+  td.append(holder);
+  get(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`)
+    .then((stored) => { const x = postExcerpt(stored); if (x) holder.replaceWith(x); })
+    .catch(() => {});
   const meta = el("span", "meta"), preview = el("a", "preview", "Preview");
   preview.href = `preview/?sha=${sha}`;
   meta.append(link(site, "Website", "site"), " · ", link(feedUrl, "Feed", "rss"), " · ", preview);
@@ -188,13 +243,14 @@ more.addEventListener("click", showMore);
 
 async function searchFeeds(query, mine) {
   try {
-    const hits = await matches(query);
+    const result = await matches(query);
     if (mine !== run) return; // a newer query started
-    ids = hits || [];
+    terms = result.terms;
+    ids = result.ids || [];
     shown = 0;
     body.replaceChildren();
     results.hidden = !ids.length;
-    status.hidden = hits === null;
+    status.hidden = result.ids === null;
     status.textContent = ids.length === 1 ? "1 feed matches." : ids.length ? `${ids.length.toLocaleString("en")} feeds match, most recently active first.` : "No feed matches.";
     showMore();
   } catch {

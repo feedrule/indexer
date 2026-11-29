@@ -709,6 +709,7 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     # the same box searches the feeds: search/ (indexer search-index) and the previews
     assert 'SEARCH = "search/"' in index and "previews/" in index
     assert "CARDS = 20," in index
+    assert 'POSTS = "https://raw.githubusercontent.com/feedrule/indexer/posts/"' in index  # excerpts
     assert index.index('id="results"') < index.index('id="found"')  # topics below the feeds
 
 
