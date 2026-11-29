@@ -163,7 +163,11 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   month (the one trend: inputs are append-only); working feeds (latest successful check in 180 days): caching, sizes,
   redirects, outcomes of the last 7 days, generators, hosting (ICANN registrable domain), metadata. **No feed kind**
   (user: biased, duplicates are removed). Generator and domain names only for groups of ≥ `stats.MIN_GROUP` (20)
-  feeds; no feed named. No history kept (snapshot).
+  feeds; no feed named. No history kept (snapshot). Asked 2026-11-29 too: notes on the fetch limits (5 MB, 3 s / 7 s:
+  beyond them a feed fails, so it is not in the sizes and times) by those numbers; size percentiles 10/25/50/75/90/99 and the
+  largest; growth from the first month with inputs; redirects only for feeds not from Common Crawl (stored under the URL
+  they redirect to); hosting domains also need ≥ `stats.HOSTING_SHARE` (0.5%) of the working feeds; the languages note
+  says English dominates by design (Common Crawl feeds kept only in English, topics only from English posts: easier classification).
 - **Posts branch** (asked 2026-11-27: keep each feed's recent posts in git as long as the feed exists, beyond the
   database's 3 days): orphan branch `posts`, one file per feed at `data/posts/<2 hex>/<sha256 of the URL>.json` (the preview's name
   under data/posts/, asked 2026-11-27), `{url, posts}` (posts as in `recent_posts`: link (http(s) only), title, description, date (added 2026-11-28 for the preview page); no check date, asked 2026-11-27: keep it simple, so

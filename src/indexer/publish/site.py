@@ -296,6 +296,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         c=c,
         success_days=s["success_days"],
         min_group=s["min_group"],
+        hosting_share=s["hosting_share"],
         active=active,
         growth=growth,
         growth_max=max((g[1] for g in growth), default=0),

@@ -20,7 +20,7 @@ from indexer.check.feed import STORED_POST_FIELDS
 from indexer.check.runner import CheckRow
 from indexer.db.models import Feed, HealthCheck, Input, IPAddress, Model, Run, columns, values
 from indexer.publish.export import ListedFeed
-from indexer.publish.stats import DatabaseStats
+from indexer.publish.stats import CRAWL_LICENSE, DatabaseStats
 from indexer.sources import InputRow
 
 DEFAULT_DATABASE_URL = "postgresql://indexer@127.0.0.1:5432/indexer"  # password: $PGPASSWORD
@@ -134,10 +134,10 @@ class Database:
 
     async def stats(self, success_days: int) -> DatabaseStats:
         """Aggregates for the statistics page: the working feeds (a successful check in the last
-        `success_days` days) as of their latest such check, the checks of the last 7 days by
-        outcome, the working feeds' generators and domains, and the inputs per month and
-        source. Only reads."""
-        params = {"success_days": success_days}
+        `success_days` days) as of their latest such check (redirects: only those not from
+        Common Crawl), the checks of the last 7 days by outcome, the working feeds' generators
+        and domains, and the inputs per month and source. Only reads."""
+        params = {"success_days": success_days, "crawl_license": CRAWL_LICENSE}
         cur = self._conn.cursor(row_factory=dict_row)
         await cur.execute(_query("stats_checks"), params)
         checks = await cur.fetchone() or {}

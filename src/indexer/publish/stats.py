@@ -14,6 +14,7 @@ template escapes them like everything else.
 """
 
 import json
+import math
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
@@ -25,6 +26,7 @@ from typing import Any
 
 from publicsuffixlist import PublicSuffixList
 
+from indexer.net.fetch import FetchConfig
 from indexer.publish import site
 from indexer.publish.export import DAY, topic_slug
 
@@ -32,7 +34,10 @@ MIN_GROUP = 20  # a generator or hosting domain is shown only with at least this
 TOP_GROUPS = 15  # generators, hosting domains shown at most
 TOP_TOPICS = 20
 TOP_LANGUAGES = 12
-GROWTH_MONTHS = 24  # inputs added per month: this many months, the current one last
+HOSTING_SHARE = 0.005  # a hosting domain is shown only with at least this share of working feeds
+# Common Crawl's inputs (data/sources.toml): stored under the URL they redirect to
+CRAWL_LICENSE = "LicenseRef-CommonCrawl-ToU"
+_FETCH = FetchConfig()  # the limits every check runs with (check.yml changes only concurrency)
 ACTIVE_DAYS = (7, 30, 90, 365)  # listed feeds with a post within each
 NAME_CHARS = 40  # a generator's name, cut beyond this
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -117,6 +122,12 @@ def compute(
         "generated": generated.isoformat(timespec="seconds"),
         "success_days": success_days,  # what counts as a working feed
         "min_group": MIN_GROUP,
+        "hosting_share": HOSTING_SHARE,
+        "limits": {  # what a check allows: a feed beyond them fails (too_large, timeout)
+            "max_bytes": _FETCH.max_body_bytes,
+            "deadline_s": _FETCH.deadline,
+            "connect_s": _FETCH.connect_timeout,
+        },
         "listed": len(previews),
         "topics": len(published),
         "tracked": sum(n for _, _, n in db.inputs),
@@ -135,7 +146,11 @@ def compute(
             for error, n, _ in sorted(db.outcomes, key=lambda o: (-o[1], o[0] or ""))
         ],
         "generators": _groups(((generator_name(g), n) for g, n in db.generators), "name"),
-        "hosting": _groups(((hosting_domain(d), n) for d, n in db.domains), "domain"),
+        "hosting": _groups(
+            ((hosting_domain(d), n) for d, n in db.domains),
+            "domain",
+            math.ceil(HOSTING_SHARE * (checks.get("working") or 0)),
+        ),
     }
 
 
@@ -179,15 +194,18 @@ def _sources(
 
 
 def _growth(inputs: Sequence[tuple[str, str, int]], today: date) -> list[dict[str, Any]]:
+    """Inputs added per month, from the first month with any to the current one."""
     added: Counter[str] = Counter()
     for first_seen, _, n in inputs:
         added[first_seen] += n
+    if not added:
+        return []
+    year, month = map(int, min(added).split("-"))
     months: list[str] = []
-    year, month = today.year, today.month
-    for _ in range(GROWTH_MONTHS):
+    while (year, month) <= (today.year, today.month):
         months.append(f"{year:04d}-{month:02d}")
-        year, month = (year, month - 1) if month > 1 else (year - 1, 12)
-    return [{"month": m, "inputs": added[m]} for m in reversed(months)]
+        year, month = (year, month + 1) if month < 12 else (year + 1, 1)
+    return [{"month": m, "inputs": added[m]} for m in months]
 
 
 def _top_topics(
@@ -224,11 +242,16 @@ def _weekdays(posts_dir: Path | None, today: date) -> dict[str, Any]:
     }
 
 
-def _groups(pairs: Iterable[tuple[str | None, int]], key: str) -> list[dict[str, Any]]:
-    """(name, feeds) pairs summed by name; the TOP_GROUPS largest of at least MIN_GROUP."""
+def _groups(
+    pairs: Iterable[tuple[str | None, int]], key: str, least: int = 0
+) -> list[dict[str, Any]]:
+    """(name, feeds) pairs summed by name; the TOP_GROUPS largest of at least MIN_GROUP (and
+    `least`) feeds."""
     totals: defaultdict[str, int] = defaultdict(int)
     for name, n in pairs:
         if name:
             totals[name] += n
-    big = sorted((t for t in totals.items() if t[1] >= MIN_GROUP), key=lambda t: (-t[1], t[0]))
+    big = sorted(
+        (t for t in totals.items() if t[1] >= max(MIN_GROUP, least)), key=lambda t: (-t[1], t[0])
+    )
     return [{key: name, "feeds": n} for name, n in big[:TOP_GROUPS]]

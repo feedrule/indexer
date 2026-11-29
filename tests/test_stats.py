@@ -30,11 +30,17 @@ CHECKS: dict[str, int | None] = {
     "both_validators": 50,
     "no_validator": 20,
     "ttl": 5,
+    "not_crawled": 80,
     "redirected": 10,
     "permanent_redirects": 7,
     "temporary_redirects": 3,
+    "bytes_p10": 3_000,
+    "bytes_p25": 12_000,
     "bytes_p50": 42_000,
+    "bytes_p75": 90_000,
     "bytes_p90": 250_000,
+    "bytes_p99": 1_200_000,
+    "bytes_max": 5_000_000,
     "items_p50": 10,
     "items_p90": 50,
     "response_ms_p50": 180,
@@ -122,9 +128,10 @@ def test_stats_numbers(output: tuple[Path, Path]) -> None:
     assert smallweb["tracked"] == 30 and smallweb["listed"] == 2
     unknown = next(r for r in s["sources"] if r["name"] == "Unknown")
     assert unknown["tracked"] == 5 and unknown["listed"] == 1
-    growth = s["growth"]
-    assert len(growth) == 24 and growth[-1] == {"month": "2026-11", "inputs": 30}
-    assert growth[-2] == {"month": "2026-10", "inputs": 5} and growth[0]["month"] == "2024-12"
+    # from the first month with inputs; a month with none in between is kept
+    assert s["growth"] == [{"month": "2026-10", "inputs": 5}, {"month": "2026-11", "inputs": 30}]
+    early = compute(db_stats(inputs=[("2026-08", SMALLWEB, 1)]), out, posts, NOW, 180)
+    assert [g["inputs"] for g in early["growth"]] == [1, 0, 0, 0]
     days = {d["day"]: d["posts"] for d in s["weekdays"]["days"]}
     assert s["weekdays"]["feeds"] == 1 and days["Monday"] == 2 and days["Sunday"] == 1
     assert sum(days.values()) == 3
@@ -132,6 +139,9 @@ def test_stats_numbers(output: tuple[Path, Path]) -> None:
     # groups under MIN_GROUP feeds are left out: no single feed names itself on the page
     assert s["generators"] == [{"name": "WordPress", "feeds": 25}, {"name": "Hugo", "feeds": 20}]
     assert s["hosting"] == [{"domain": "blogspot.com", "feeds": 21}]
+    # and hosting domains under 0.5% of the working feeds: 21 of 10,000 would show as 0%
+    many = compute(db_stats(checks={**CHECKS, "working": 10_000}), out, posts, NOW, 180)
+    assert many["hosting"] == []
 
 
 def test_page_and_json_are_written(output: tuple[Path, Path]) -> None:
@@ -146,6 +156,10 @@ def test_page_and_json_are_written(output: tuple[Path, Path]) -> None:
     assert 'href="../topic/rust/"' in html and "blogspot.com" in html
     assert "WordPress" in html and "<script>alert" not in html
     assert "&lt;ttl&gt;" in html and "42 KB" in html and "900 ms" in html
+    assert "1200 KB" in html and "at most 5 MB" in html and "after 3 s to connect" in html
+    assert "7 s in all" in html and "Of the 80 working feeds not from Common Crawl" in html
+    assert 'style="width:12.5%"' in html  # 10 of the 80 not from Common Crawl redirected
+    assert "classifying feeds easier" in html
     assert 'style="width:90.0%"' in html  # 900 of 1,000 checks succeeded
 
 

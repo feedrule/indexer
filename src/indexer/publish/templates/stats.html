@@ -9,6 +9,7 @@
 {% endmacro %}
 {% macro pct(value, total) %}{{ '%.0f'|format(100 * value / total) if total else 0 }}%{% endmacro %}
 {% macro kb(v) %}{{ '%.0f KB'|format(v / 1000) if v is not none else '–' }}{% endmacro %}
+{% macro mb(v) %}{{ '%.0f MB'|format(v / 1048576) }}{% endmacro %}
 {% macro ms(v) %}{{ v|num ~ ' ms' if v is not none else '–' }}{% endmacro %}
 {% macro n(v) %}{{ v|num if v is not none else '–' }}{% endmacro %}
 {% block body %}
@@ -40,7 +41,7 @@ listed today: they work and posted in the last year.</p>
 </table></div>
 
 <h2>Feed URLs added per month</h2>
-<p class="note">When each URL was first loaded, over the last {{ s.growth|length }} months (UTC).</p>
+<p class="note">When each URL was first loaded (UTC), since the first month with any.</p>
 {{ bars(growth, growth_max, share=False) }}
 
 <h2>Largest topics</h2>
@@ -49,7 +50,9 @@ listed today: they work and posted in the last year.</p>
 clearly enough. All {{ s.topics|num }} topics are on the <a href="{{ root }}">home page</a>.</p>
 
 <h2>Languages</h2>
-<p class="note">Languages detected on the listed feeds' posts (ISO 639 codes); a feed can have several.</p>
+<p class="note">Languages detected on the listed feeds' posts (ISO 639 codes); a feed can have several.
+English dominates by design: feeds from Common Crawl are kept only when their posts are in English,
+and topics come only from English posts. One language makes classifying feeds easier.</p>
 {{ bars(languages, s.listed) }}
 
 <h2>Which day people post</h2>
@@ -66,24 +69,37 @@ the last {{ success_days }} days, listed or not, as of its latest one.</p>
 304 instead of the whole feed, and RSS's <code>&lt;ttl&gt;</code>.</p>
 {{ bars(caching, c.working) }}
 
-<h3>Size and speed</h3>
+<h3>Feed size</h3>
+<div class="scroll"><table>
+<thead><tr><th class="num">10th</th><th class="num">25th</th><th class="num">Median</th><th class="num">75th</th><th class="num">90th</th><th class="num">99th percentile</th><th class="num">Largest</th></tr></thead>
+<tbody>
+<tr>{% for key in ("bytes_p10", "bytes_p25", "bytes_p50", "bytes_p75", "bytes_p90", "bytes_p99", "bytes_max") %}<td class="num">{{ kb(c[key]) }}</td>{% endfor %}</tr>
+</tbody>
+</table></div>
+<p class="note">After decompression. A check reads at most {{ mb(s.limits.max_bytes) }}: a larger feed fails as
+<code>too_large</code> and is not counted here, so the largest is at most that.</p>
+
+<h3>Items and speed</h3>
 <div class="scroll"><table>
 <thead><tr><th></th><th class="num">Median</th><th class="num">90th percentile</th></tr></thead>
 <tbody>
-<tr><td>Feed size</td><td class="num">{{ kb(c.bytes_p50) }}</td><td class="num">{{ kb(c.bytes_p90) }}</td></tr>
 <tr><td>Items in the feed</td><td class="num">{{ n(c.items_p50) }}</td><td class="num">{{ n(c.items_p90) }}</td></tr>
 <tr><td>Time to the response headers</td><td class="num">{{ ms(c.response_ms_p50) }}</td><td class="num">{{ ms(c.response_ms_p90) }}</td></tr>
 </tbody>
 </table></div>
-<p class="note">Sizes after decompression; times from GitHub's runners.</p>
+<p class="note">Times from GitHub's runners. A check gives up after {{ s.limits.connect_s|round|int }} s to connect and
+{{ s.limits.deadline_s|round|int }} s in all (redirects and body included): slower feeds fail as <code>timeout</code>
+and are not counted here.</p>
 
 <h3>Redirects</h3>
-<p class="note">Feeds whose URL redirects. Feeds from Common Crawl are stored after their redirects, so
-this counts mostly the curated lists.</p>
-{{ bars(redirects, c.working) }}
+<p class="note">Of the {{ c.not_crawled|num }} working feeds not from Common Crawl, those whose URL redirects.
+Feeds from Common Crawl are left out: they are stored under the URL they redirect to, so they never
+redirect and would only lower the share.</p>
+{{ bars(redirects, c.not_crawled) }}
 
 <h3>Why checks fail</h3>
-<p class="note">The outcome of the {{ s.checks_week|num }} checks of the last 7 days
+<p class="note">The outcome of the {{ s.checks_week|num }} checks of the last 7 days; <code>too_large</code> and
+<code>timeout</code> are the limits above
 (<a href="{{ repo }}/blob/develop/src/indexer/errors.py">what each one means</a>).</p>
 {{ bars(outcomes, s.checks_week) }}
 
@@ -94,7 +110,7 @@ this counts mostly the curated lists.</p>
 
 <h3>Where feeds are hosted</h3>
 <p class="note">The domain of the feed URLs (blogs on blogspot.com or github.io count under it); only
-domains with at least {{ min_group }} feeds.</p>
+domains with at least {{ min_group }} feeds and {{ '%.1f'|format(100 * hosting_share) }}% of the working feeds.</p>
 {{ bars(hosting, c.working) }}
 
 <h3>Feed metadata</h3>
