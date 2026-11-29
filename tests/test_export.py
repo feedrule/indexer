@@ -708,7 +708,8 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     assert (tmp_path / "o" / "docs" / "topic" / "t069" / "index.html").exists()  # published
     # the same box searches the feeds: search/ (indexer search-index) and the previews
     assert 'SEARCH = "search/"' in index and "previews/" in index
-    assert "TOPICS = 5," in index and "CARDS = 20," in index
+    assert "CARDS = 20," in index
+    assert index.index('id="results"') < index.index('id="found"')  # topics below the feeds
 
 
 def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:

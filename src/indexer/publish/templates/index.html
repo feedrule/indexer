@@ -14,10 +14,10 @@ keyword filters and no account.</span></p>
 <li><a href="topic/{{ slug }}/">{{ name }}<span class="n">{{ count|num }}</span></a></li>
 {% endfor %}
 </ul>
-<ul id="found" class="topics" hidden></ul>
 <p id="status" class="note" hidden></p>
 <table class="feeds" id="results" hidden><tbody></tbody></table>
 <p class="more"><button id="more" class="button ghost" type="button" hidden>Show more</button></p>
+<ul id="found" class="topics" hidden></ul>
 <script type="application/json" id="topics">{{ topics|tojson }}</script>
 
 <h2 id="sources">Where the feeds come from</h2>
@@ -39,11 +39,10 @@ const q = document.getElementById("q"), popular = document.getElementById("popul
   topics = JSON.parse(document.getElementById("topics").textContent);
 q.hidden = false;
 
-// The topics whose name contains the query: all of them (up to FILTER_MATCHES) with no feed
-// search, SEARCH_TOPICS above the matching feeds.
-function showTopics(v, max) {
+// The topics whose name contains the query (up to FILTER_MATCHES), below the matching feeds.
+function showTopics(v) {
   found.replaceChildren();
-  const hits = v ? topics.filter(([t]) => t.includes(v)).slice(0, max) : [];
+  const hits = v ? topics.filter(([t]) => t.includes(v)).slice(0, {{ filter_matches }}) : [];
   for (const [t, slug, n] of hits) {
     const li = document.createElement("li"), a = document.createElement("a"),
       count = document.createElement("span");
@@ -63,7 +62,7 @@ function showTopics(v, max) {
 // recently active first. Feed text is untrusted: it only goes in through textContent, and only
 // http(s) URLs become links.
 const SEARCH = "search/", DATA = {{ data_url|tojson }}, FORM = {{ feedrule_form|tojson }},
-  CARDS = {{ search_cards }}, TOPICS = {{ search_topics }}, SUBTITLE = {{ subtitle_chars }},
+  CARDS = {{ search_cards }}, SUBTITLE = {{ subtitle_chars }},
   MAX_WORD = 40, MIN_PREFIX = 3, PREFIX_SHARDS = 3, IDS_PER_FILE = 1000; // as in search.py
 const results = document.getElementById("results"), body = results.tBodies[0],
   status = document.getElementById("status"), more = document.getElementById("more"),
@@ -209,7 +208,7 @@ async function searchFeeds(query, mine) {
 q.addEventListener("input", () => {
   const query = q.value, v = query.trim().toLowerCase().split(/\s+/).join("-");
   popular.hidden = v !== "";
-  showTopics(v, v ? TOPICS : 0);
+  showTopics(v);
   const mine = ++run;
   clearTimeout(timer);
   if (!v) {
