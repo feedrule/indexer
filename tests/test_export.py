@@ -566,7 +566,16 @@ def test_preview_page_fetches_by_hash_only(tmp_path: Path) -> None:
     assert '<meta name="robots" content="noindex">' in html
     assert f'<link rel="canonical" href="{SITE}preview/">' in html
     assert 'DATA = "https://d.example/out/", POSTS = "https://p.example/posts/"' in html
-    assert "/^[0-9a-f]{64}$/.test(sha)" in html  # the only parameter: a SHA-256
+    assert "/^[0-9a-f]{64}$/.test(sha)" in html  # the feed: a SHA-256
+    assert 'params.get("highlight")' in html  # and the words to mark
+    index = (out / "docs" / "index.html").read_text()
+    split = 'normalize("NFKC").toLowerCase().normalize("NFKD")'
+    assert split in html and split in index  # both split words as search.words does
+    assert "&highlight=${encodeURIComponent(searched)}" in index  # the index passes its query
+    assert (
+        'URLSearchParams(location.search).get("q")' in index
+        and 'address.searchParams.set("q", query)' in index
+    )
     assert "${DATA}previews/${name}" in html and "${POSTS}data/posts/${name}" in html
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
     assert '"Imported from "' in html and 'a.href = "../#sources"' in html

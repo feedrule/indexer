@@ -8,12 +8,14 @@
 </article>
 <script>
 // Shows one feed: ?sha=<SHA-256 of its URL, 64 hex> names its preview (output branch) and its
-// posts file (posts branch). Everything fetched is untrusted text: it only ever goes in through
+// posts file (posts branch). ?highlight=<query> marks the query's words, as the home page's
+// search matches them (the last word, of 3+ characters, also as a prefix). Everything fetched is untrusted text: it only ever goes in through
 // textContent, and only http(s) URLs become links.
 (() => {
   const DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }},
     FEEDRULE = {{ feedrule_form|tojson }}, EXCERPT = {{ excerpt_chars }};
-  const sha = new URLSearchParams(location.search).get("sha") || "";
+  const params = new URLSearchParams(location.search);
+  const sha = params.get("sha") || "";
   const page = document.getElementById("preview"), status = document.getElementById("status");
 
   const el = (tag, cls, text) => {
@@ -38,6 +40,25 @@
   };
   const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
   const cut = (text, n) => (text.length > n ? text.slice(0, n - 1).trimEnd() + "…" : text);
+  // Must split text exactly as search.words does (tests/fixtures/search_words.json).
+  const words = (text) => (text.normalize("NFKC").toLowerCase().normalize("NFKD")
+    .replace(/\p{Mn}/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+/gu) || [])
+    .filter((w) => [...w].length <= 40);
+  const highlight = params.get("highlight") || "", wanted = [...new Set(words(highlight))];
+  const last = /\s$/.test(highlight) ? null : wanted[wanted.length - 1];
+  const matching = (w) => wanted.some((t) => w === t || (t === last && [...t].length >= 3 && w.startsWith(t)));
+  // Some text, with the runs of letters, digits and marks whose words match in <mark>.
+  const marked = (text) => {
+    const out = document.createDocumentFragment();
+    let at = 0;
+    for (const m of wanted.length ? text.matchAll(/[\p{L}\p{N}\p{M}]+/gu) : []) {
+      if (!words(m[0]).some(matching)) continue;
+      out.append(text.slice(at, m.index), el("mark", null, m[0]));
+      at = m.index + m[0].length;
+    }
+    out.append(text.slice(at));
+    return out;
+  };
   const json = async (url) => {
     const r = await fetch(url);
     if (r.status === 404) return null;
@@ -48,13 +69,17 @@
   const show = (feed, stored) => {
     const title = line(feed.title) || feed.url;
     document.title = `${title}: RSS feed preview`;
-    document.getElementById("title").textContent = title;
+    document.getElementById("title").replaceChildren(marked(title));
     status.remove();
     const feedUrl = new URL(feed.url);
     const site = href(feed.site) || `${feedUrl.protocol}//${feedUrl.host}/`;
     page.append(el("p", "host", new URL(site).hostname));
     const subtitle = line(feed.subtitle);
-    if (subtitle && subtitle.toLowerCase() !== title.toLowerCase()) page.append(el("p", "sub", subtitle));
+    if (subtitle && subtitle.toLowerCase() !== title.toLowerCase()) {
+      const sub = el("p", "sub");
+      sub.append(marked(subtitle));
+      page.append(sub);
+    }
 
     const meta = el("p", "meta");
     const digest = el("a", "digest corner");
@@ -103,14 +128,20 @@
     const list = el("ol", "posts");
     for (const post of posts) {
       const item = el("li");
-      item.append(link(post.link, line(post.title) || post.link || "Untitled", "ptitle"));
+      const ptitle = link(post.link, "", "ptitle");
+      ptitle.append(marked(line(post.title) || post.link || "Untitled"));
+      item.append(ptitle);
       if (post.date) {
         const t = el("time", null, post.date);
         t.dateTime = post.date;
         item.append(t);
       }
       const text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
-      if (text) item.append(el("p", null, cut(text, EXCERPT)));
+      if (text) {
+        const p = el("p");
+        p.append(marked(cut(text, EXCERPT)));
+        item.append(p);
+      }
       list.append(item);
     }
     page.append(list);

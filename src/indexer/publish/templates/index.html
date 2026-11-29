@@ -151,7 +151,7 @@ const cut = (text, n) => (text.length > n ? text.slice(0, n - 1).trimEnd() + "�
 
 // Excerpts: the runs of letters, digits and marks of some text whose words match the query's,
 // as [start, end) offsets; then up to EXCERPT characters around the first one, matches in <mark>.
-let terms = [];
+let terms = [], searched = ""; // the query of the shown results
 const RUN = /[\p{L}\p{N}\p{M}]+/gu, EXCERPT = 200, BEFORE = 60;
 const matching = (w) => terms.some((t) => (t.prefix ? w.startsWith(t.word) : w === t.word));
 const hits = (text) => [...text.matchAll(RUN)]
@@ -214,7 +214,8 @@ async function card(id, td) {
     .then((stored) => { const x = postExcerpt(stored); if (x) holder.replaceWith(x); })
     .catch(() => {});
   const meta = el("span", "meta"), preview = el("a", "preview", "Preview");
-  preview.href = `preview/?sha=${sha}`;
+  // the preview page highlights the query's words (?highlight=)
+  preview.href = `preview/?sha=${sha}&highlight=${encodeURIComponent(searched)}`;
   meta.append(link(site, "Website", "site"), " · ", link(feedUrl, "Feed", "rss"), " · ", preview);
   td.append(meta);
   if (feed.last) {
@@ -260,6 +261,7 @@ async function searchFeeds(query, mine) {
     const result = await matches(query);
     if (mine !== run) return; // a newer query started
     terms = result.terms;
+    searched = query;
     ids = result.ids || [];
     shown = 0;
     body.replaceChildren();
@@ -276,6 +278,11 @@ async function searchFeeds(query, mine) {
 
 q.addEventListener("input", () => {
   const query = q.value, v = query.trim().toLowerCase().split(/\s+/).join("-");
+  // ?q= in the address, so a search can be shared or bookmarked
+  const address = new URL(location.href);
+  if (query.trim()) address.searchParams.set("q", query);
+  else address.searchParams.delete("q");
+  history.replaceState(null, "", address);
   popular.hidden = v !== "";
   showTopics(v);
   const mine = ++run;
@@ -288,5 +295,11 @@ q.addEventListener("input", () => {
   }
   timer = setTimeout(() => searchFeeds(query, mine), 200);
 });
+// A shared search: index.html?q=<query>.
+const shared = new URLSearchParams(location.search).get("q");
+if (shared) {
+  q.value = shared;
+  q.dispatchEvent(new Event("input"));
+}
 </script>
 {% endblock %}

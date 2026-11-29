@@ -409,7 +409,10 @@ index doesn't link the `all/` files (too big); its sources table is `site.SOURCE
 or feeds match no entry. A preview's `source` is that entry (`site.source_of`), else `{null,
 license}`, and null for a feed not in inputs; previews hold no source URL. The preview page cuts
 post descriptions at `site.EXCERPT_CHARS` (300), says so when a feed is not listed or has no saved
-posts, and links the source name to the index's `#sources` table.
+posts, and links the source name to the index's `#sources` table. The index keeps its search box
+in the address (`?q=`, so searches can be shared) and links each result's preview with
+`&highlight=<query>`: the preview page marks the query's words as the search matched them (its
+word splitter is a copy of the index's).
 
 Posts files are overwritten by each check's posts, not merged across checks.
 
