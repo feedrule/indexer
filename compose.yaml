@@ -108,15 +108,14 @@ services:
     command: ["export", "--output-dir", "output", "--posts-dir", "posts"]
 
   # Writes the statistics page and stats.json into the output export just wrote: reads the
-  # database (aggregates only), output/ and the posts checkout (read-only). After export:
+  # database (aggregates only) and output/. After export:
   #   HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm stats
   stats:
     <<: *indexer
     user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
     volumes:
       - ./output:/work/output
-      - ./posts:/work/posts:ro
-    command: ["stats", "--output-dir", "output", "--posts-dir", "posts"]
+    command: ["stats", "--output-dir", "output"]
 
   # Rebuilds the embedding sets in data/embeddings/ (the set "topics" from data/topics/topics.txt)
   # with the image's MiniLM. No database, no network:

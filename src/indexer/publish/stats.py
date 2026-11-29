@@ -1,7 +1,7 @@
 """The statistics page (output/docs/stats/index.html) and its numbers (output/stats.json), written
 by `indexer stats` after `indexer export`, from what already exists: aggregates over the database
-(`DatabaseStats`, read by `Database.stats`), the export's previews and topics.txt, and the posts
-branch's files. Nothing is fetched and no feed is named.
+(`DatabaseStats`, read by `Database.stats`) and the export's previews and topics.txt. Nothing is
+fetched and no feed is named.
 
 Two populations, each section saying which: the listed feeds (the previews: what the site
 lists) and the working feeds (each URL's latest successful check in the last `success_days`
@@ -19,7 +19,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -28,19 +28,15 @@ from publicsuffixlist import PublicSuffixList
 
 from indexer.net.fetch import FetchConfig
 from indexer.publish import site
-from indexer.publish.export import DAY, topic_slug
 
 MIN_GROUP = 20  # a generator or hosting domain is shown only with at least this many feeds
 TOP_GROUPS = 15  # generators, hosting domains shown at most
-TOP_TOPICS = 20
-TOP_LANGUAGES = 12
 HOSTING_SHARE = 0.005  # a hosting domain is shown only with at least this share of working feeds
 # Common Crawl's inputs (data/sources.toml): stored under the URL they redirect to
 CRAWL_LICENSE = "LicenseRef-CommonCrawl-ToU"
 _FETCH = FetchConfig()  # the limits every check runs with (check.yml changes only concurrency)
 ACTIVE_DAYS = (7, 30, 90, 365)  # listed feeds with a post within each
 NAME_CHARS = 40  # a generator's name, cut beyond this
-WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
 # Generators grouped under one name: the URL WordPress writes in RSS, the name in Atom...
 _GENERATORS = {
@@ -108,7 +104,6 @@ def _icann() -> PublicSuffixList:
 def compute(
     db: DatabaseStats,
     output: Path,
-    posts_dir: Path | None,
     generated: datetime,
     success_days: int,
 ) -> dict[str, Any]:
@@ -136,10 +131,6 @@ def compute(
         "active": _active(previews, today),
         "sources": _sources(previews, db.inputs),
         "growth": _growth(db.inputs, today),
-        "top_topics": _top_topics(previews, published),
-        "no_topic": sum(1 for p in previews if not p.get("topics")),
-        "languages": _languages(previews),
-        "weekdays": _weekdays(posts_dir, today),
         "checks": checks,
         "outcomes": [
             {"error": error or "ok", "checks": n}
@@ -206,40 +197,6 @@ def _growth(inputs: Sequence[tuple[str, str, int]], today: date) -> list[dict[st
         months.append(f"{year:04d}-{month:02d}")
         year, month = (year, month + 1) if month < 12 else (year + 1, 1)
     return [{"month": m, "inputs": added[m]} for m in months]
-
-
-def _top_topics(
-    previews: Sequence[Mapping[str, Any]], published: Sequence[str]
-) -> list[dict[str, Any]]:
-    counts = Counter(t for p in previews for t in p.get("topics") or ())
-    names = published[:TOP_TOPICS]  # topics.txt is most feeds first
-    return [{"name": n, "slug": topic_slug(n), "feeds": counts[n]} for n in names]
-
-
-def _languages(previews: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    counts = Counter(code for p in previews for code in p.get("languages") or ())
-    top = sorted(counts.items(), key=lambda c: (-c[1], c[0]))[:TOP_LANGUAGES]
-    return [{"code": code, "feeds": n} for code, n in top]
-
-
-def _weekdays(posts_dir: Path | None, today: date) -> dict[str, Any]:
-    """The weekday of every post dated in the last year in the posts branch's files."""
-    counts = [0] * 7
-    feeds = 0
-    if posts_dir is not None:
-        oldest = today - timedelta(days=365)
-        for path in (posts_dir / "data" / "posts").glob("*/*.json"):
-            feeds += 1
-            for post in json.loads(path.read_text(encoding="utf-8")).get("posts") or ():
-                day = post.get("date")
-                if isinstance(day, str) and DAY.fullmatch(day):
-                    when = date.fromisoformat(day)
-                    if oldest <= when <= today:
-                        counts[when.weekday()] += 1
-    return {
-        "feeds": feeds,
-        "days": [{"day": d, "posts": n} for d, n in zip(WEEKDAYS, counts, strict=True)],
-    }
 
 
 def _groups(

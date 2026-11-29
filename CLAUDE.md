@@ -157,17 +157,17 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   publish.yml force-pushes output/ as one orphan commit to the `output` branch (no history, by design).
 - **Statistics page** (asked 2026-11-29): `indexer stats` (`publish/stats.py`, `templates/stats.html`) runs after export in
   publish.yml, before the pushes (a failure pushes nothing), from what exists only: database aggregates (`Database.stats`,
-  `sql/stats_*.sql`), the export's previews and topics.txt, the posts branch (read-only). Writes `docs/stats/index.html`
+  `sql/stats_*.sql`) and the export's previews and topics.txt. Writes `docs/stats/index.html`
   (in the sitemap, linked from the home page and every footer: export adds both) and `stats.json` (the same numbers).
-  Listed feeds (previews): activity, sources (tracked vs listed), topics, languages, posting weekdays; inputs added per
+  Listed feeds (previews): activity, sources (tracked vs listed); inputs added per
   month (the one trend: inputs are append-only); working feeds (latest successful check in 180 days): caching, sizes,
   redirects, outcomes of the last 7 days, generators, hosting (ICANN registrable domain), metadata. **No feed kind**
   (user: biased, duplicates are removed). Generator and domain names only for groups of ≥ `stats.MIN_GROUP` (20)
   feeds; no feed named. No history kept (snapshot). Asked 2026-11-29 too: notes on the fetch limits (5 MB, 3 s / 7 s:
   beyond them a feed fails, so it is not in the sizes and times) by those numbers; size percentiles 10/25/50/75/90/99 and the
   largest; growth from the first month with inputs; redirects only for feeds not from Common Crawl (stored under the URL
-  they redirect to); hosting domains also need ≥ `stats.HOSTING_SHARE` (0.5%) of the working feeds; the languages note
-  says English dominates by design (Common Crawl feeds kept only in English, topics only from English posts: easier classification).
+  they redirect to); hosting domains also need ≥ `stats.HOSTING_SHARE` (0.5%) of the working feeds. **No posting weekdays,
+  languages or largest topics** (removed 2026-11-30 at the user's request: skewed sample, English by design, on the home page).
   **No response times** (hidden 2026-11-30 at the user's request: a 2.5 s median showed the checker's own queueing).
 - **Check queueing** (asked 2026-11-30): DNS lookups run in their own pool (`resolver.DNS_THREADS`, 32), never asyncio's default;
   parsing, fastText (one call at a time) and MiniLM in `runner._cpu` (≤ 4 threads), never on the event loop: a fetch's

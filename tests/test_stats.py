@@ -1,4 +1,4 @@
-"""The statistics page and stats.json, from a real export's output, a posts directory and fake
+"""The statistics page and stats.json, from a real export's output and fake
 database aggregates (no database needed)."""
 
 import json
@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from indexer.publish.export import ListedFeed, posts_path, write_output
+from indexer.publish.export import ListedFeed, write_output
 from indexer.publish.stats import (
     MIN_GROUP,
     DatabaseStats,
@@ -81,21 +81,15 @@ def db_stats(**changes: Any) -> DatabaseStats:
 
 
 @pytest.fixture
-def output(tmp_path: Path) -> tuple[Path, Path]:
-    out, posts = tmp_path / "out", tmp_path / "posts"
-    posts.mkdir()
+def output(tmp_path: Path) -> Path:
+    out = tmp_path / "out"
     feeds = [
         feed(1, datetime(2026, 11, 28, tzinfo=UTC), "rust, wasm"),
         feed(2, datetime(2026, 11, 20, tzinfo=UTC), "rust"),
         feed(3, datetime(2026, 8, 1, tzinfo=UTC), None, "de, en"),
     ]
     write_output(out, feeds, top=None, generated=NOW, success_days=180, item_years=1)
-    # posts on a Monday, a Monday and a Sunday, one too old and one in the future: not counted
-    path = posts / posts_path(feeds[0].url)
-    path.parent.mkdir(parents=True)
-    dates = ["2026-11-23", "2026-11-16", "2026-11-22", "2024-01-01", "2099-01-01", None]
-    path.write_text(json.dumps({"url": feeds[0].url, "posts": [{"date": d} for d in dates]}))
-    return out, posts
+    return out
 
 
 def test_generator_names_lose_versions_and_group() -> None:
@@ -113,71 +107,65 @@ def test_hosting_domain_groups_blog_platforms() -> None:
     assert hosting_domain("example.co.uk") == "example.co.uk"
 
 
-def test_stats_numbers(output: tuple[Path, Path]) -> None:
-    out, posts = output
-    s = compute(db_stats(), out, posts, NOW, 180)
+def test_stats_numbers(output: Path) -> None:
+    out = output
+    s = compute(db_stats(), out, NOW, 180)
     assert s["listed"] == 3 and s["topics"] == 2 and s["tracked"] == 35
     assert s["checks_day"] == 130 and s["checks_week"] == 1000
     assert [a["feeds"] for a in s["active"]] == [1, 2, 2, 3]  # 7, 30, 90, 365 days
-    assert s["top_topics"][0] == {"name": "rust", "slug": "rust", "feeds": 2}
-    assert s["no_topic"] == 1
-    assert s["languages"] == [{"code": "en", "feeds": 3}, {"code": "de", "feeds": 1}]
     smallweb = next(r for r in s["sources"] if r["name"] == "kagisearch/smallweb")
     assert smallweb["tracked"] == 30 and smallweb["listed"] == 2
     unknown = next(r for r in s["sources"] if r["name"] == "Unknown")
     assert unknown["tracked"] == 5 and unknown["listed"] == 1
     # from the first month with inputs; a month with none in between is kept
     assert s["growth"] == [{"month": "2026-10", "inputs": 5}, {"month": "2026-11", "inputs": 30}]
-    early = compute(db_stats(inputs=[("2026-08", SMALLWEB, 1)]), out, posts, NOW, 180)
+    early = compute(db_stats(inputs=[("2026-08", SMALLWEB, 1)]), out, NOW, 180)
     assert [g["inputs"] for g in early["growth"]] == [1, 0, 0, 0]
-    days = {d["day"]: d["posts"] for d in s["weekdays"]["days"]}
-    assert s["weekdays"]["feeds"] == 1 and days["Monday"] == 2 and days["Sunday"] == 1
-    assert sum(days.values()) == 3
     assert s["outcomes"][0] == {"error": "ok", "checks": 900}
     # groups under MIN_GROUP feeds are left out: no single feed names itself on the page
     assert s["generators"] == [{"name": "WordPress", "feeds": 25}, {"name": "Hugo", "feeds": 20}]
     assert s["hosting"] == [{"domain": "blogspot.com", "feeds": 21}]
     # and hosting domains under 0.5% of the working feeds: 21 of 10,000 would show as 0%
-    many = compute(db_stats(checks={**CHECKS, "working": 10_000}), out, posts, NOW, 180)
+    many = compute(db_stats(checks={**CHECKS, "working": 10_000}), out, NOW, 180)
     assert many["hosting"] == []
 
 
-def test_page_and_json_are_written(output: tuple[Path, Path]) -> None:
-    out, posts = output
-    s = compute(db_stats(), out, posts, NOW, 180)
+def test_page_and_json_are_written(output: Path) -> None:
+    out = output
+    s = compute(db_stats(), out, NOW, 180)
     write_stats(out, s, site_url=SITE, data_url=DATA)
     assert json.loads((out / "stats.json").read_text()) == s
     html = (out / "docs" / "stats" / "index.html").read_text()
     assert f'<link rel="canonical" href="{SITE}stats/">' in html
     assert 'name="robots"' not in html
     assert f'href="{DATA}stats.json"' in html
-    assert 'href="../topic/rust/"' in html and "blogspot.com" in html
+    assert "blogspot.com" in html
+    for gone in ("Largest topics", "Languages", "Which day"):  # removed at the user's request
+        assert gone not in html
     assert "WordPress" in html and "<script>alert" not in html
     assert "&lt;ttl&gt;" in html and "42 KB" in html and " ms" not in html  # no times
     assert "1200 KB" in html and "at most 5 MB" in html and "within 3 s to connect" in html
     assert "7 s in all" in html and "Of the 80 working feeds not from Common Crawl" in html
     assert 'style="width:12.5%"' in html  # 10 of the 80 not from Common Crawl redirected
-    assert "classifying feeds easier" in html
     assert 'style="width:90.0%"' in html  # 900 of 1,000 checks succeeded
 
 
-def test_page_survives_an_empty_database(output: tuple[Path, Path]) -> None:
-    out, _ = output
+def test_page_survives_an_empty_database(output: Path) -> None:
+    out = output
     empty = {k: None if "_p" in k else 0 for k in CHECKS}
     s = compute(
         db_stats(checks=empty, outcomes=[], generators=[], domains=[], inputs=[]),
         out,
-        None,
         NOW,
         180,
     )
     write_stats(out, s, site_url=SITE, data_url=DATA)
     html = (out / "docs" / "stats" / "index.html").read_text()
-    assert "\u2013" in html and s["weekdays"]["feeds"] == 0
+    assert "\u2013" in html
 
 
-def test_export_links_the_stats_page(output: tuple[Path, Path]) -> None:
-    out, _ = output
+def test_export_links_the_stats_page(output: Path) -> None:
+    out = output
     docs = out / "docs"
     assert 'href="stats/"' in (docs / "index.html").read_text()
     assert 'href="../../stats/"' in (docs / "topic" / "rust" / "index.html").read_text()

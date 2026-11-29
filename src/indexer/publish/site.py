@@ -279,9 +279,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         ("Last year" if a["days"] == 365 else f"Last {a['days']} days", a["feeds"], None)
         for a in s["active"]
     ]
-    weekdays = [(d["day"], d["posts"], None) for d in s["weekdays"]["days"]]
     growth = [(g["month"], g["inputs"], None) for g in s["growth"]]
-    topics = [(t["name"], t["feeds"], f"../topic/{t['slug']}/") for t in s["top_topics"]]
     return _env.get_template("stats.html").render(
         title="RSS feed statistics",
         description=(
@@ -300,11 +298,6 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         active=active,
         growth=growth,
         growth_max=max((g[1] for g in growth), default=0),
-        topics=topics,
-        topics_max=max((t[1] for t in topics), default=0),
-        languages=[(lang["code"], lang["feeds"], None) for lang in s["languages"]],
-        weekdays=weekdays,
-        weekdays_total=sum(d[1] for d in weekdays),
         caching=[
             ("ETag", c["etag"], None),
             ("Last-Modified", c["last_modified"], None),
