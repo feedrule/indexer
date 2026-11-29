@@ -384,7 +384,7 @@ spelled `plus` and `#` spelled `sharp` (`export.topic_slug`). Titles and
 URLs come from the feeds: the pages are Jinja templates (`src/indexer/publish/templates/`) with
 autoescaping on, the OPML is escaped by hand, and only http(s) URLs become
 links (a site URL could be `javascript:`); feed and site links are `rel="nofollow"`. `SPEC.md`,
-the hand-written description of these files at the repository root, is copied into the output
+the hand-written description of the data files (not the site's pages) at the repository root, is copied into the output
 (`--spec`; the compose `export` service mounts it read-only). The output directory is cleared on
 every run, but only if it is empty or holds the `.indexer-output` marker, so a wrong path cannot
 wipe anything else.
@@ -397,7 +397,7 @@ concept; its tokenizer must match `search.words`, see `tests/fixtures/search_wor
 `site.SHOWN_ROWS`, and the source selector, shown when the page's 200 rows come from 2 or more
 `site.SOURCES` entries (or Unknown), with counts, `site.page_sources`; it filters the rows, not
 the OPML or links.txt). Colours are feedrule.com's (Tailwind zinc and orange), light and dark.
-The header links the GitHub repository ("Open source"). A feed row (layout in `SPEC.md`): title
+The header links the GitHub repository ("Open source"). A feed row: title
 and "Website" go to the feed's `site_url`, else its domain's home page; the subtitle line is at
 most 200 characters and left out when it repeats the title (`site.subtitle_line`); the other
 topics (`site.other_topics`) link to their page when published. feedrule.com's icon sits at the

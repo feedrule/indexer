@@ -652,7 +652,7 @@ def test_missing_spec_fails_before_touching_the_output(tmp_path: Path) -> None:
 
 
 def test_repository_spec_matches_the_output() -> None:
-    """SPEC.md is hand-written: it must list every file pattern and the current limits."""
+    """SPEC.md is hand-written: it must list every data file pattern and the current limits."""
     spec = (ROOT / "SPEC.md").read_text(encoding="utf-8")
     for pattern in (
         "topic/topics.txt",
@@ -661,21 +661,12 @@ def test_repository_spec_matches_the_output() -> None:
         "all/links.txt",
         "all/feeds.opml",
         "previews/<h:2>/<h>.json",
-        "docs/index.html",
-        "docs/topic/<slug>/index.html",
-        "docs/preview/index.html",
-        "docs/review/index.html",
-        "docs/js-yaml.min.js",
-        "docs/style.css",
-        "docs/feedrule.svg",
-        "docs/sitemap.xml",
-        "docs/.nojekyll",
-        "docs/stats/index.html",
         "stats.json",
+        "docs/search/",
     ):
         assert f"`{pattern}`" in spec
     assert f"{LINKS_MAX:,}" in spec and f"the {OPML_MAX} most" in spec
-    assert f"first {PAGE_ROWS} of those feeds" in spec and "SHA-256" in spec
+    assert "SHA-256" in spec
     assert "`cplusplus`" in spec and "`csharp`" in spec  # the slug rule
     for field in (
         "url",
@@ -716,7 +707,10 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     see = index.split('<h2 class="see">See also</h2>')[1]  # the footer, on every page
     assert '<a href="https://feedrule.com/">Feedrule</a>' in see  # feedrule.com: followed
     assert '<a href="stats/">Statistics</a>' in see
-    assert 'rel="nofollow">GitHub</a>' in see and 'SPEC.md" rel="nofollow">Dataset</a>' in see
+    assert (
+        'rel="nofollow">GitHub</a>' in see
+        and 'blob/output/SPEC.md" rel="nofollow">Dataset</a>' in see
+    )
     assert "statistics</a>" not in index.split("See also")[0]  # not in the lead any more
 
 
