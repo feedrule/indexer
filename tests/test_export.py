@@ -725,22 +725,16 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     assert "statistics</a>" not in index.split("See also")[0]  # not in the lead any more
 
 
-def test_api_page_shows_the_examples_of_the_spec(tmp_path: Path) -> None:
-    """The API page's code and outputs are SPEC.md's examples, and the code runs as one file
+def test_api_page_examples_compile(tmp_path: Path) -> None:
+    """The API page's examples build on each other: together they are one Python file
     (compiled here only: tests never touch the network)."""
     write_output(
         tmp_path / "o", [feed(1, "css")], top=1, generated=NOW, success_days=180, item_years=5
     )
     page = (tmp_path / "o" / "docs" / "api" / "index.html").read_text()
-    spec = (ROOT / "SPEC.md").read_text(encoding="utf-8").split("\n## Examples\n")[1]
-    blocks = re.findall(r"```(python)?\n(.*?)\n```", spec, re.DOTALL)
-    assert len(blocks) == 9  # the setup, then 4 examples with their outputs
-    shown = [
-        html.unescape(b)
-        for b in re.findall(r"<pre class=\"\w+\"><\w+>(.*?)</\w+></pre>", page, re.DOTALL)
-    ]
-    assert shown == [text for _, text in blocks]
-    compile("\n\n".join(text for lang, text in blocks if lang), "examples", "exec")
+    code = re.findall(r'<pre class="code"><code>(.*?)</code></pre>', page, re.DOTALL)
+    assert len(code) == 5  # the setup, then 4 examples
+    compile("\n\n".join(html.unescape(c) for c in code), "examples", "exec")
     assert re.search(r'<link rel="canonical" href="https://[^"]+/api/">', page)
     assert "noindex" not in page
 

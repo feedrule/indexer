@@ -437,9 +437,9 @@ pushes never race.
 `sql/stats_checks.sql` over each URL's latest successful check in `--success-days`, `stats_errors.sql`
 over the last 7 days of checks, `stats_generators.sql`, `stats_domains.sql`, `stats_inputs.sql`), the
 export's `previews/` and `topic/topics.txt`. Export lists the page in the sitemap and links it from
-the footer's See also list. The API page (`docs/api/`, `templates/api.html`) is a tutorial: its code
-and outputs are `SPEC.md`'s examples, which a test keeps identical (the outputs are made up, so they
-never go stale). Generator names (versions stripped, a few spellings grouped) and hosting
+the footer's See also list. The API page (`docs/api/`, `templates/api.html`) is a tutorial, linked from
+`SPEC.md`: its examples build on each other (a test compiles them as one file), and their outputs
+are made up, so they never go stale. Generator names (versions stripped, a few spellings grouped) and hosting
 domains (`publicsuffixlist`, ICANN section only, so blogspot.com counts its blogs) appear only for
 groups of at least 20 feeds, so no single feed can put text on the page.
 

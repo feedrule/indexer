@@ -312,8 +312,8 @@ def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> 
 
 
 def render_api_page(generated: datetime, *, site_url: str) -> str:
-    """The API page (docs/api/index.html): a tutorial, with the examples of SPEC.md (a test
-    checks they are the same) and their illustrative outputs."""
+    """The API page (docs/api/index.html): a tutorial whose examples build on each other, with
+    illustrative outputs."""
     return _env.get_template("api.html").render(
         title="API: build on the feeds",
         description="Use the feeds, topics, posts and search index from your own code: plain "
