@@ -154,8 +154,8 @@ Don't change, undo or work around any of these without asking the user.
   - The site's word splitters must match `search.words` (`tests/fixtures/search_words.json`).
   - Ranking: about more query words, then exact before prefix, then most recently active.
   - `?q=` on the home page shares a search; `?highlight=` on the preview page marks its words.
-- API page (`docs/api/`): a tutorial with SPEC.md's examples (a test keeps them identical);
-  its outputs are made up.
+- API page (`docs/api/`): a tutorial, linked from SPEC.md; its examples build on each other
+  (a test compiles them) and its outputs are made up.
 
 ## Stack and conventions
 
