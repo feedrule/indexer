@@ -33,7 +33,9 @@
 // js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
 // URLs become links. The download (or copy) is the original text with, for each decided feed, its
 // accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
-// edited feed read back and checked to differ only in those keys. Nothing is stored: a reload starts over.
+// edited feed read back and checked to differ only in those keys. A feed the file already rejects
+// (accept: false with a reason) is not shown, and its text is kept as it is in the download.
+// Nothing is stored: a reload starts over.
 (() => {
   const RAW = {{ raw_repo|tojson }}, REFS = {{ proposal_refs|tojson }}, REPO = {{ repo_url|tojson }};
   const STAMP = /^(\d{6})(\d{2})-(\d{6})$/, KEYS = ["accept", "learn", "reason"];
@@ -107,21 +109,27 @@
     return edited;
   };
 
-  let file = null; // {stamp, branch, path, header, pieces, feeds, decisions}
+  // Already rejected: accept: false with a reason (a model's or a person's reject). A file just
+  // proposed has accept: false and no reason on every feed; an unsure feed has no reason either.
+  const rejected = (feed) => feed.accept === false && line(feed.reason) !== "";
+
+  let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
   let at = 0, dirty = false;
 
   const render = () => {
-    const n = file.feeds.length, d = file.decisions;
+    const n = file.shown.length, d = file.decisions, i = file.shown[at];
+    const hidden = file.feeds.length - n;
     const tally = { accept: 0, reject: 0, unsure: 0 };
     for (const x of d) if (x) tally[x.verdict]++;
     const left = n - tally.accept - tally.reject - tally.unsure;
-    stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`;
+    stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`
+      + (hidden ? ` · ${hidden} already rejected, not shown` : "");
     $("saved").textContent = dirty
-      ? `${left ? `${left} undecided feeds keep accept: false (they count as rejected). ` : ""}Not downloaded or copied yet.`
+      ? `${left ? `${left} undecided feeds keep their lines as in the file (accept: false counts as rejected). ` : ""}Not downloaded or copied yet.`
       : "";
     $("prev").disabled = at === 0;
     for (const b of document.querySelectorAll("[data-verdict]")) {
-      b.classList.toggle("on", Boolean(d[at] && d[at].verdict === b.dataset.verdict));
+      b.classList.toggle("on", Boolean(d[i] && d[i].verdict === b.dataset.verdict));
       b.disabled = at >= n;
     }
     page.replaceChildren();
@@ -138,7 +146,7 @@
       page.append(p);
       return;
     }
-    show(file.feeds[at], at, n);
+    show(file.feeds[i], at, n);
   };
 
   const show = (feed, i, n) => {
@@ -190,8 +198,8 @@
   };
 
   const decide = (verdict) => {
-    if (!file || at >= file.feeds.length) return;
-    file.decisions[at] = { verdict };
+    if (!file || at >= file.shown.length) return;
+    file.decisions[file.shown[at]] = { verdict };
     dirty = true;
     at++;
     render();
@@ -258,11 +266,14 @@
       if (text == null) { status.textContent = `No proposal ${stamp} on its branch or on proposals.`; return; }
       const { header, pieces } = split(text);
       const feeds = pieces.map(parse);
-      file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null) };
+      const shown = feeds.flatMap((f, i) => (rejected(f) ? [] : [i]));
+      file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown };
       at = 0;
       dirty = false;
       history.replaceState(null, "", `?p=${stamp}`);
-      status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}.`;
+      const hidden = feeds.length - shown.length;
+      status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}`
+        + (hidden ? `; ${hidden} already rejected are not shown (the file keeps them as they are).` : ".");
       review.hidden = false;
       render();
     } catch (e) {
