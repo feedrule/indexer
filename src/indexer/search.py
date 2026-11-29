@@ -8,8 +8,8 @@ Input: a checkout of the output branch's `previews/` and of the posts branch's `
 
 - `words/<n>.json`: `{word: [gap, ...]}`: the word's ids ascending, delta-encoded (the first
   id, then each id minus the previous one; a running sum decodes them). Shard n holds a range of
-  words in sorted order; `shards.json` lists the first word of each shard, so a word's shard is
-  found by bisection.
+  words in sorted order (by UTF-16 code unit, as JS compares strings); `shards.json` lists
+  the first word of each shard, so a word's shard is found by bisection.
 - `ids/<n>.json`: the SHA-256 of ids n*IDS_PER_FILE ... as a list (id = position).
 
 Ids are given newest post first (the preview's `last`, then the SHA), so an ascending id list is
@@ -20,7 +20,6 @@ the posts' titles and descriptions. This module imports nothing from indexer.
 import bisect
 import itertools
 import json
-import re
 import unicodedata
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -32,15 +31,22 @@ SHARD_BYTES = 50_000  # a words shard is cut once its JSON reaches this size (be
 IDS_PER_FILE = 1000
 MAX_WORD = 40  # longer tokens (hashes, base64...) are not indexed
 
-# Runs of letters and digits; JS: /[\p{L}\p{N}]+/gu.
-_WORD = re.compile(r"[^\W_]+")
 
-
+# The site's search box splits a query the same way, in JS:
+#   text.normalize("NFKC").toLowerCase().normalize("NFKD").replace(/\p{Mn}/gu, "")
+#     .match(/[\p{L}\p{N}\p{Mc}\p{Me}]+/gu), keeping the words of at most MAX_WORD code points.
 def words(text: str) -> list[str]:
-    """The index words of some text: NFKC, case-folded, accents removed, letter/digit runs."""
-    folded = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).casefold())
-    plain = "".join(c for c in folded if not unicodedata.combining(c))
-    return [w for w in _WORD.findall(plain) if len(w) <= MAX_WORD]
+    """The index words of some text: NFKC, lower-cased, NFKD without the nonspacing marks
+    (accents), then the runs of letters, digits and spacing or enclosing marks."""
+    plain = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).lower())
+    chars = []
+    for c in plain:
+        category = unicodedata.category(c)
+        if category == "Mn":
+            continue
+        word = category[0] in "LN" or category in ("Mc", "Me")
+        chars.append(c if word else " ")
+    return [w for w in "".join(chars).split() if len(w) <= MAX_WORD]
 
 
 @dataclass(frozen=True)
@@ -97,7 +103,7 @@ def _shards(postings: dict[str, list[int]]) -> Iterator[dict[str, list[int]]]:
     """The words in sorted order, cut into shards of about SHARD_BYTES of JSON each."""
     shard: dict[str, list[int]] = {}
     size = 0
-    for word in sorted(postings):
+    for word in sorted(postings, key=_order):
         entry = len(_dumps({word: postings[word]}))
         if shard and size + entry > SHARD_BYTES:
             yield shard
@@ -114,7 +120,7 @@ def search(directory: Path, query: str) -> list[str]:
     firsts: list[str] = _read(directory / "shards.json")
     ids: set[int] | None = None
     for word in set(words(query)):
-        n = bisect.bisect_right(firsts, word) - 1
+        n = bisect.bisect_right(firsts, _order(word), key=_order) - 1
         gaps = _read(directory / "words" / f"{n}.json").get(word, []) if n >= 0 else []
         found = list(itertools.accumulate(gaps))
         ids = set(found) if ids is None else ids & set(found)
@@ -128,6 +134,11 @@ def search(directory: Path, query: str) -> list[str]:
 def _deltas(ids: list[int]) -> list[int]:
     """Ascending ids as the first id, then the gaps between neighbours."""
     return [b - a for a, b in zip([0, *ids], ids, strict=False)]
+
+
+def _order(word: str) -> bytes:
+    """Words sort as JS compares strings (by UTF-16 code unit), so the site's bisection agrees."""
+    return word.encode("utf-16-be")
 
 
 def _dumps(value: object) -> str:

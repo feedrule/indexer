@@ -39,6 +39,7 @@ SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
 EXCERPT_CHARS = 300  # a post's description on the preview page, cut beyond this
 INDEX_TOPICS = 50  # topics shown on the home page (the filter box searches all of them)
 FILTER_MATCHES = 100  # topics the filter box shows at most
+SEARCH_TOPICS = 5  # topics the box shows above the matching feeds, when it searches feeds too
 FEEDRULE = "https://feedrule.com/"
 FEEDRULE_FORM = "https://feedrule.com/?feed="  # the email-digest form, prefilled with a feed
 REPO = "https://github.com/feedrule/indexer"
@@ -257,6 +258,10 @@ def render_index(
         popular=entries[:INDEX_TOPICS],
         topics=entries,  # all of them, for the filter box (tojson escapes </script>)
         filter_matches=FILTER_MATCHES,
+        search_topics=SEARCH_TOPICS,
+        search_cards=SHOWN_ROWS,
+        subtitle_chars=SUBTITLE_CHARS,
+        feedrule_form=FEEDRULE_FORM,
         sources=sources or [SourceCount(s, 0, 0) for s in SOURCES],
     )
 

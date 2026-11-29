@@ -30,8 +30,13 @@ def _fixtures(root: Path) -> None:
     _feed(root, "c" * 64, {"url": "https://c.example/feed", "title": "No posts"}, [])
 
 
-def test_words_fold_case_accents_and_punctuation() -> None:
-    assert search.words("Écrire du C++, ﬁne!") == ["ecrire", "du", "c", "fine"]
+WORDS = Path(__file__).parent / "fixtures" / "search_words.json"
+
+
+@pytest.mark.parametrize(("text", "expected"), json.loads(WORDS.read_text(encoding="utf-8")))
+def test_words(text: str, expected: list[str]) -> None:
+    """The fixture is shared with the site's JS tokenizer (index.html), which must agree."""
+    assert search.words(text) == expected
 
 
 def test_build_and_search(tmp_path: Path) -> None:

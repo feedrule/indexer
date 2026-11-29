@@ -706,6 +706,9 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     assert len(topics) == INDEX_TOPICS + 21 and topics[0] == ["t000", "t000", 2]
     assert ["c#", "csharp", 1] in topics  # name, slug (the filter links to topic/<slug>/), feeds
     assert (tmp_path / "o" / "docs" / "topic" / "t069" / "index.html").exists()  # published
+    # the same box searches the feeds: search/ (indexer search-index) and the previews
+    assert 'SEARCH = "search/"' in index and "previews/" in index
+    assert "TOPICS = 5," in index and "CARDS = 20," in index
 
 
 def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:
