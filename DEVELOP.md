@@ -139,7 +139,7 @@ rules only look at the URL and live in `feed_links.py`; the rules below need the
 live in `filters.py`. Feeds outside those
 shapes are dropped (FeedBurner among them), except the main feeds of platforms without a feed
 word in the path: Blogger `/feeds/posts/default`, WordPress without pretty links `/?feed=rss2`,
-Joomla `?format=feed&type=rss`, SPIP `spip.php?page=backend` and `backend.php`. Google Web
+Joomla `?format=feed&type=rss`, SPIP `spip.php?page=backend` and `backend.php`, Wix `/blog-feed.xml`. Google Web
 Stories feeds (`/web-stories/`) are dropped, and so is the page's own feed (the page URL followed
 by `/feed`, a post's comments) when the page offers another. Session parameters (`sid`,
 `PHPSESSID`, `jsessionid`, ...) are removed. It checks **every** remaining link, each URL once and at most 10 per site (the shortest

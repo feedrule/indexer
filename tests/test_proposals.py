@@ -123,6 +123,8 @@ def test_filter_page_links() -> None:
         feed_link("/?feed=rss2"),  # WordPress without pretty links
         feed_link("/index.php?format=feed&type=atom"),  # Joomla
         feed_link("/backend.php"),
+        feed_link("/blog-feed.xml"),  # Wix
+        feed_link("/blog/blog-feed.xml"),  # not at the root: not Wix's
         feed_link("/spip.php?page=article&id=3"),  # not the feed page
         feed_link("https://www.youtube.com/feeds/videos.xml"),
         feed_link("ftp://s.example/feed"),
@@ -141,6 +143,7 @@ def test_filter_page_links() -> None:
         "https://s.example/?feed=rss2",
         "https://s.example/index.php?format=feed&type=atom",
         "https://s.example/backend.php",
+        "https://s.example/blog-feed.xml",
         "https://s.example/rss/",
     ]
     assert filter_page_links(page_url, None) == []

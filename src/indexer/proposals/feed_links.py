@@ -153,6 +153,7 @@ _ACCEPTED = _patterns(
     r"/(index\.php)?\?format=feed&type=(rss|atom)",  # Joomla
     r"/spip\.php\?page=backend",  # SPIP
     r"/backend\.php",  # PHP-Nuke, XOOPS, old SPIP
+    r"/blog-feed\.xml",  # Wix
     # feed paths
     r"/(atom|rss|rss2|feed|feeds)(\.feed\.php)?/?",
     r"/(atom|rss|rss2|feed|feeds)\.xml",
