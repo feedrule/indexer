@@ -314,6 +314,8 @@ here are not stored: once merged, the inputs get their regular checks from `chec
 fails to download (Common Crawl answers busy periods with 503), the run fails without retrying;
 the next weekly run picks another file.
 
+Still open: a guard against domain takeovers, and storing the checks made here.
+
 ## Checking
 
 ```sh
@@ -340,6 +342,11 @@ appear in the summary. Other options: `--concurrency` (20; check.yml passes 50),
 (7 s). The `ETag` and `Last-Modified` of each successful response are stored as sent (values
 that are not printable ASCII, or longer than 1024 characters, are dropped); nothing sends them
 back yet.
+
+Nothing slow runs on the event loop, so a fetch's deadline and response time never include time
+spent waiting behind other work: DNS lookups run in their own thread pool (`resolver.DNS_THREADS`,
+32), never asyncio's default one, and parsing, fastText (one call at a time) and MiniLM run in
+`runner._cpu` (at most 4 threads).
 
 ## Published lists
 
@@ -381,6 +388,29 @@ the hand-written description of these files at the repository root, is copied in
 (`--spec`; the compose `export` service mounts it read-only). The output directory is cleared on
 every run, but only if it is empty or holds the `.indexer-output` marker, so a wrong path cannot
 wipe anything else.
+
+**The website.** `site.py` only prepares the data; the Jinja templates (base, index, topic,
+preview, review, stats, sitemap) have autoescaping on and `StrictUndefined`. No front-end
+framework and no build step: small inline scripts only (the index's topic filter over an inline
+JSON list; on topic pages "Show more", 20 rows at first then 20 more per click,
+`site.SHOWN_ROWS`, and the source selector, shown when the page's 200 rows come from 2 or more
+`site.SOURCES` entries (or Unknown), with counts, `site.page_sources`; it filters the rows, not
+the OPML or links.txt). Colours are feedrule.com's (Tailwind zinc and orange), light and dark.
+The header links the GitHub repository ("Open source"). A feed row (layout in `SPEC.md`): title
+and "Website" go to the feed's `site_url`, else its domain's home page; the subtitle line is at
+most 200 characters and left out when it repeats the title (`site.subtitle_line`); the other
+topics (`site.other_topics`) link to their page when published. feedrule.com's icon sits at the
+row's top right, last in the cell, labelled "Email digest by Feedrule", linking to
+`https://feedrule.com/?feed=<feed URL, percent-encoded except : and />` (`site.feedrule_link`; not
+nofollow). Untrusted text is escaped and only http(s) URLs become links (`site.safe_href`). The
+index doesn't link the `all/` files (too big); its sources table is `site.SOURCES`, updated with
+`data/sources.toml`, with exact counts (`site.source_counts`) and an Unknown row when some inputs
+or feeds match no entry. A preview's `source` is that entry (`site.source_of`), else `{null,
+license}`, and null for a feed not in inputs; previews hold no source URL. The preview page cuts
+post descriptions at `site.EXCERPT_CHARS` (300), says so when a feed is not listed or has no saved
+posts, and links the source name to the index's `#sources` table.
+
+Posts files are overwritten by each check's posts, not merged across checks.
 
 ```sh
 mkdir -p output posts && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm export
@@ -452,7 +482,8 @@ git fetch origin binaries && git checkout origin/binaries -- data/clusters
 ```
 
 Clusters are counted in feeds as well as sentences: a cluster whose sentences come from one or two
-feeds says little about other feeds.
+feeds says little about other feeds. Planned: marking unwanted clusters in develop (e.g.
+`data/clusters/unwanted.txt`) so spam assessment knows what to ignore.
 
 ## Undo: deleting listed URLs
 
@@ -723,7 +754,7 @@ Source layout (`src/indexer/`):
 | `sources.py` | data/sources.toml and loading the lists into inputs |
 | `net/` | fetching untrusted URLs: `fetch.py` (the guarded fetcher), `validate.py` (URL rules, URL files), `resolver.py`, `ippolicy.py`, `urls.py`, `domains.py` |
 | `check/` | `runner.py` (one check per URL), `feed.py` (parsing RSS/Atom) |
-| `proposals/` | `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`s of each HTML page in a WAT slice; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (dropping proposals the trained model scores low), `training.py` (training that model on reviewed proposals) |
+| `proposals/` | `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`s of each HTML page in a WAT slice; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (ordering proposals by the trained model's score), `training.py` (training that model on reviewed proposals) |
 | `text/` | models on plain text: `topics.py`, `language.py` (fastText), `embeddings.py` (MiniLM and the embedding sets in data/embeddings/) |
 
 ```sh
