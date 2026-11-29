@@ -40,23 +40,18 @@ the last {{ success_days }} days, listed or not, as of its latest one.</p>
 304 instead of the whole feed, and RSS's <code>&lt;ttl&gt;</code>.</p>
 {{ bars(caching, c.working) }}
 
-<h3>Feed size</h3>
-<div class="scroll"><table>
-<thead><tr><th class="num">10th</th><th class="num">25th</th><th class="num">Median</th><th class="num">75th</th><th class="num">90th</th><th class="num">99th percentile</th><th class="num">Largest</th></tr></thead>
+<h3>Feed size and items</h3>
+<div class="scroll"><table class="pct">
+<thead><tr><th>Percentile</th><th class="num">Feed size</th><th class="num">Items</th></tr></thead>
 <tbody>
-<tr>{% for key in ("bytes_p10", "bytes_p25", "bytes_p50", "bytes_p75", "bytes_p90", "bytes_p99", "bytes_max") %}<td class="num">{{ kb(c[key]) }}</td>{% endfor %}</tr>
+{% for key, label in (("p10", "10th"), ("p25", "25th"), ("p50", "Median"), ("p75", "75th"), ("p90", "90th"), ("p99", "99th"), ("max", "Largest")) %}
+<tr><td>{{ label }}</td><td class="num">{{ kb(c["bytes_" ~ key]) }}</td><td class="num">{{ n(c["items_" ~ key]) }}</td></tr>
+{% endfor %}
 </tbody>
 </table></div>
-<p class="note">After decompression. A check reads at most {{ mb(s.limits.max_bytes) }}: a larger feed fails as
-<code>too_large</code> and is not counted here, so the largest is at most that.</p>
-
-<h3>Items</h3>
-<div class="scroll"><table>
-<thead><tr><th></th><th class="num">Median</th><th class="num">90th percentile</th></tr></thead>
-<tbody>
-<tr><td>Items in the feed</td><td class="num">{{ n(c.items_p50) }}</td><td class="num">{{ n(c.items_p90) }}</td></tr>
-</tbody>
-</table></div>
+<p class="note">Sizes after decompression. A check reads at most {{ mb(s.limits.max_bytes) }}: a larger feed fails as
+<code>too_large</code> and is not counted here, so the largest is at most that. Items: the entries the feed
+holds now, not how many it ever published.</p>
 
 <h3>Redirects</h3>
 <p class="note">Of the {{ c.not_crawled|num }} working feeds not from Common Crawl, those whose URL redirects.

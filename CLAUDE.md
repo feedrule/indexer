@@ -164,7 +164,7 @@ Runs locally against the compose Postgres; deployed as GitHub Actions workflows 
   redirects, outcomes of the last 7 days, generators, hosting (ICANN registrable domain), metadata. **No feed kind**
   (user: biased, duplicates are removed). Generator and domain names only for groups of ≥ `stats.MIN_GROUP` (20)
   feeds; no feed named. No history kept (snapshot). Asked 2026-11-29 too: notes on the fetch limits (5 MB, 3 s / 7 s:
-  beyond them a feed fails, so it is not in the sizes and times) by those numbers; size percentiles 10/25/50/75/90/99 and the
+  beyond them a feed fails, so it is not in the sizes and times) by those numbers; size and item-count percentiles 10/25/50/75/90/99 and the largest, one row per percentile (asked 2026-11-30), and the
   largest; growth from the first month with inputs; redirects only for feeds not from Common Crawl (stored under the URL
   they redirect to); hosting domains also need ≥ `stats.HOSTING_SHARE` (0.5%) of the working feeds. **No posting weekdays,
   languages, largest topics or sources** (removed 2026-11-30 at the user's request: skewed sample, English by design, on the

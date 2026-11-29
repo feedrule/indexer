@@ -41,8 +41,13 @@ CHECKS: dict[str, int | None] = {
     "bytes_p90": 250_000,
     "bytes_p99": 1_200_000,
     "bytes_max": 5_000_000,
+    "items_p10": 3,
+    "items_p25": 7,
     "items_p50": 10,
+    "items_p75": 20,
     "items_p90": 50,
+    "items_p99": 250,
+    "items_max": 9_999,
     "image": 30,
     "rights": 4,
     "self_link": 55,
@@ -140,6 +145,9 @@ def test_page_and_json_are_written(output: Path) -> None:
         assert gone not in html
     assert "WordPress" in html and "<script>alert" not in html
     assert "&lt;ttl&gt;" in html and "42 KB" in html and " ms" not in html  # no times
+    # one row per percentile: size, then items
+    assert '<tr><td>99th</td><td class="num">1200 KB</td><td class="num">250</td></tr>' in html
+    assert '<tr><td>Largest</td><td class="num">5000 KB</td><td class="num">9,999</td></tr>' in html
     assert "1200 KB" in html and "at most 5 MB" in html and "within 3 s to connect" in html
     assert "7 s in all" in html and "Of the 80 working feeds not from Common Crawl" in html
     assert 'style="width:12.5%"' in html  # 10 of the 80 not from Common Crawl redirected
