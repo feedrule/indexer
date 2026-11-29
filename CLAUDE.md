@@ -63,7 +63,8 @@ There is no other backend server.
 1. **Scale:** Implementation must account for maintaining 200k active feeds.
 1. **GitHub:** Repository size stays under 1 GB, individual file size stays under 50 MB,
    published site stays under 300 MB, even with 200k active feeds.
-1. **Frontends:** Files intended to be fetched by frontends must be under 500KB as a hard limit.
+1. **Frontends:** Files intended to be fetched by frontends must stay below 100 KB, estimated
+   compressed size.
 1. **Supabase:** Database stays under 500 MB as a hard limit, preferably under 300 MB.
 1. **LLMs:** Do not pass large corpus of text from the feed input/output into Opus without asking
    the user and having their confirmation first.
