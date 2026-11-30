@@ -8,8 +8,8 @@
 #
 # The feeds' recent posts go to the `posts` branch instead (one file per feed, written when its
 # posts change; the previews link to it), pushed first and normally: files are never deleted
-# or rewritten from scratch, so that branch is never force-pushed. Publishes queue (one
-# concurrency group) so two pushes never race. The container gets the branch's files without
+# or rewritten from scratch. Only compact-posts.yml force-pushes that branch (its history, same
+# files), in this concurrency group. Publishes queue (one concurrency group) so two pushes never race. The container gets the branch's files without
 # its .git directory (moved aside), so nothing it writes runs on the runner.
 #
 # It reads the database and writes text; it never fetches feeds. Uses the same SUPABASE_DB_* secrets as input.yml.

@@ -434,6 +434,15 @@ the files, and after the export commits what changed and pushes it normally (nev
 the output, so a preview never links a missing file. Runs queue in one concurrency group, so two
 pushes never race.
 
+`compact-posts.yml` keeps the `posts` history short: daily, when the branch has more than 10
+commits, it force-pushes one commit with the same files (the tip's tree) in their place. Nothing
+reads that history (previews, search and clusters use the tip). It is plain git on the runner,
+no container: a shallow fetch of the last 11 commits, `git commit-tree` and a
+`--force-with-lease` push on the fetched tip, in publish's concurrency group, so a publish's
+posts are never overwritten. GitHub frees the old objects later, by its own garbage collection.
+Measured on 26 commits (3 days, 35k files): 47.8 MiB packed with history, 44.2 MiB as one
+commit, as git stores a rewritten posts file as a small delta.
+
 ### Statistics
 
 `indexer stats` runs after `indexer export` and `indexer search-index` (publish.yml, before the pushes) and adds
@@ -530,6 +539,7 @@ waits for any running job that writes to the database (same concurrency group).
 | `check` | every 3 hours | fetches 500 feeds not checked in the last 14 days and records whether they work, their last post, title, languages and topics |
 | `publish` | after each successful check run, when the published code changes; Mondays as a fallback | writes the topic folders, the site, its statistics page and the search index, pushes the posts to `posts` and force-pushes the rest to `output` |
 | `proposals` | Wednesdays | samples an old Common Crawl crawl, checks the feeds it finds, and proposes the active ones on a branch for review |
+| `compact-posts` | daily | when the `posts` branch has more than 10 commits, replaces them with one commit holding the same files |
 | `cleanup` | daily | keeps each feed's latest successful check and 8 months of failures; clears stored recent posts after 3 days; opens an issue if the database is over 300 MB |
 | `undo` | when `data/undo.txt` changes | deletes the feed URLs listed there from the database and reports which were deleted and which were not found |
 | `embeddings` | when the topic list changes | recomputes the MiniLM embedding sets in `data/embeddings/` (today the topic names') and commits them |
@@ -546,7 +556,7 @@ share one concurrency group, so they never overlap (publish and proposals, read-
 their own; embeddings and clusters, with no database, have theirs). They use a read-only repository token,
 except those that push: `publish.yml` (`output`, `posts`), `proposals.yml`
 (`proposals-<timestamp>`), `embeddings.yml` (`data/embeddings/` to develop) and `clusters.yml`
-(`binaries`). They
+(`binaries`), and `compact-posts.yml` (force-pushes `posts`, in publish's concurrency group). They
 pin the checkout action by commit SHA. They need these repository secrets:
 
 | secret | value |

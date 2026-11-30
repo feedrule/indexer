@@ -1,0 +1,49 @@
+# Daily: when the `posts` branch has more than MAX_COMMITS commits, replaces its history with one
+# commit holding the same files (the same tree), so the history of rewritten posts files stops
+# growing the repository. Nothing reads that history: previews, search and clusters use the tip.
+# GitHub frees the old objects later, by its own garbage collection.
+#
+# Only git, no container and no database. It fetches the last MAX_COMMITS + 1 commits (shallow),
+# enough to count them and to reuse the tip's tree. The push is --force-with-lease on the fetched
+# tip, and the job shares publish's concurrency group, so posts pushed by publish are never lost.
+name: compact-posts
+
+on:
+  schedule:
+    - cron: "37 4 * * *" # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write # to force-push the posts branch
+
+concurrency:
+  group: publish # publish pushes to posts: never both at once
+  cancel-in-progress: false
+
+jobs:
+  compact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MAX_COMMITS: 10
+    steps:
+      - name: Compact the posts branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git init -q --bare posts.git
+          cd posts.git
+          git fetch -q --no-tags --depth="$((MAX_COMMITS + 1))" "$remote" posts:refs/heads/posts
+          count="$(git rev-list --count posts)"
+          if [ "$count" -le "$MAX_COMMITS" ]; then
+            echo "posts has $count commits (at most $MAX_COMMITS): nothing to compact"
+            exit 0
+          fi
+          old="$(git rev-parse posts)"
+          new="$(git -c user.name="github-actions[bot]" \
+                     -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                     commit-tree "posts^{tree}" -m "Recent posts, compacted $(date -u +%F)")"
+          git push -q --force-with-lease="refs/heads/posts:$old" "$remote" "$new:refs/heads/posts"
+          echo "posts compacted: more than $MAX_COMMITS commits -> 1 ($old -> $new)"
