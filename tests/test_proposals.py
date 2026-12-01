@@ -12,7 +12,13 @@ import pytest
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow
-from indexer.proposals.feed_links import MAX_META, filter_page_links, is_unwanted, scan_wat
+from indexer.proposals.feed_links import (
+    MAX_META,
+    MAX_PHONES,
+    filter_page_links,
+    is_unwanted,
+    scan_wat,
+)
 from indexer.proposals.filters import (
     Rules,
     _has_keyword,
@@ -54,13 +60,20 @@ def page(
     links: list[dict[str, str]] | None,
     html: bool = True,
     metas: object = None,
+    scripts: object = None,
+    outlinks: object = None,
 ) -> bytes:
     response: dict[str, object] = {}
     if html:
         head: dict[str, object] = {"Link": links or []}
         if metas is not None:
             head["Metas"] = metas
-        response["HTML-Metadata"] = {"Head": head}
+        if scripts is not None:
+            head["Scripts"] = scripts
+        metadata: dict[str, object] = {"Head": head}
+        if outlinks is not None:
+            metadata["Links"] = outlinks
+        response["HTML-Metadata"] = metadata
     envelope = {
         "WARC-Header-Metadata": {"WARC-Target-URI": url},
         "Payload-Metadata": {"HTTP-Response-Metadata": response},
@@ -255,6 +268,53 @@ def test_scan_wat_keeps_what_the_advertising_pages_say_about_themselves() -> Non
         )
     )
     assert scan_wat(long, PATH).advertisers["https://e.example/feed/"].generator == "x" * MAX_META
+
+
+def test_scan_wat_counts_phone_links_and_finds_the_wordpress_theme() -> None:
+    def tel(number: str) -> dict[str, str]:
+        return {"path": "A@/href", "url": number}
+
+    style = {"url": "/wp-content/themes/Divi/style.css", "rel": "stylesheet"}
+    child = {"url": "https://a.example/wp-content/themes/divi-child/style.css", "rel": "stylesheet"}
+    data = wat(
+        page(
+            "https://a.example/",
+            [feed_link("/feed/"), style, child],
+            outlinks=[tel("tel:+1 (555) 010-0199"), tel("TEL:+15550100199"), tel("tel:")],
+        ),
+        page(
+            "https://a.example/contact/",
+            [feed_link("/feed/")],
+            scripts=[{"path": "SCRIPT@/src", "url": "/wp-content/themes/Divi/js/custom.js"}],
+            outlinks=[tel("tel:0123 456"), {"path": "A@/href", "url": "/about/"}, "not a link"],
+        ),
+        page("https://b.example/", [feed_link("/feed/")], scripts="not a list", outlinks=[{}]),
+        page(
+            "https://d.wordpress.com/",
+            [
+                feed_link("/feed/"),
+                {
+                    "url": "https://s0.wp.com/wp-content/themes/h4/global.css?m=1",
+                    "rel": "stylesheet",
+                },
+                {"url": "https://s1.wp.com/wp-content/themes/pub/varia/style.css", "rel": "x"},
+            ],
+        ),
+        page(
+            "https://c.example/",
+            [feed_link("/feed/")],
+            outlinks=[tel(f"tel:{n}") for n in range(99)],
+        ),
+    )
+    scan = scan_wat(data, PATH)
+    a = scan.advertisers["https://a.example/feed/"]
+    # one number however it's written; a tel: link without a number is none
+    assert a.tel == 2
+    assert a.theme == "Divi"  # on both pages (the child theme on one): the parent wins
+    b = scan.advertisers["https://b.example/feed/"]
+    assert (b.tel, b.theme) == (0, None)
+    assert scan.advertisers["https://c.example/feed/"].tel == MAX_PHONES
+    assert scan.advertisers["https://d.wordpress.com/feed/"].theme == "varia"  # not h4, not pub
 
 
 def test_complete_prefix_drops_a_record_cut_off_by_the_range() -> None:
@@ -511,7 +571,12 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
         "https://s.example/feed/",
     ]
     blog = next(row for row in result.rows if row.url == "https://blog.example/feed/")
-    assert (blog.generator, blog.og_type) == ("Hugo 0.120", "website")
+    assert (blog.generator, blog.og_type, blog.theme, blog.tel) == (
+        "Hugo 0.120",
+        "website",
+        None,
+        0,
+    )
     for row in result.rows:
         if row is not blog:
             assert row.generator is row.og_type is None

@@ -8,10 +8,9 @@ file.
 ## The feed
 
 A YAML document, starting with the feed's `url`. The other fields:
-`title`, `site` (its website), `about` (the feed's own description), `generator` (the software
-its site's pages say they are made with, such as WordPress), `og_type` (the kind of page they
-declare, such as `article` or `website`), `last_post`, `categories` (the authors' tags, with
-counts), `authors` (who wrote the posts, with counts) and `recent_posts`. Each recent post has a `link`, a `date`, a `title`, `links` (other sites it links
+`title`, `site` (its website), `about` (the feed's own description), `last_post`, `categories`
+(the authors' tags, with counts), `authors` (who wrote the posts, with counts) and
+`recent_posts`. Each recent post has a `link`, a `date`, a `title`, `links` (other sites it links
 to, with counts), `sponsored: true` when it has affiliate or sponsored links, and a
 `description` (the start of the post's text). A field with nothing in it is left out.
 

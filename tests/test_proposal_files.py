@@ -51,6 +51,8 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
                 authors=(("Jo Bloggs", 30),),
                 generator="WordPress\n6.4",
                 og_type="article",
+                theme="twentytwenty",
+                tel=0,
             )
         ],
         "CC-MAIN-2021-49",
@@ -70,8 +72,11 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
         "last_post: 2026-11-12\n"
         "future_dated: false\n"
         "about: Saving money with kids\n"
-        "generator: WordPress 6.4\n"  # one line
-        "og_type: article\n"
+        "wat:\n"
+        "  tel: 0\n"
+        "  generator: WordPress 6.4\n"  # one line
+        "  og_type: article\n"
+        "  theme: twentytwenty\n"
         "posts_read: 30\n"
         "categories:\n"
         "  budgeting: 12\n"
@@ -91,6 +96,7 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
     assert extract_urls(accepted.encode(), "proposals") == ["https://missfrugalmommy.com/feed/"]
     bare = render_entries([proposal("https://a.example/f", "A")], "C", date(2026, 1, 1))
     assert "about:" not in bare and "categories:" not in bare and "authors:" not in bare
+    assert "wat:" not in bare  # nothing known of the advertising pages
     assert "recent_posts: []\n" in bare
 
 

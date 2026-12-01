@@ -2,6 +2,7 @@
 
 import re
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import urljoin, urlsplit
@@ -17,22 +18,49 @@ MAX_SEGMENT = 25  # characters in the longest path segment
 # Top-level domains Freenom gave away for free: mostly spam (agreed 2026-11-21).
 FREE_TLDS = frozenset({"tk", "ml", "ga", "cf", "gq"})
 MAX_META = 200  # characters kept of a page's generator or og:type
+MAX_PHONES = 50  # distinct phone numbers counted per feed's advertising pages
 # WordPress serves its feed in several formats; /feed/ is the one we keep.
 _WORDPRESS_FORMAT = re.compile(r"/feed/(atom|rss|rss2|rdf)/?$", re.IGNORECASE)
+# A theme's folder name, as WordPress allows it (letters, digits, - _ .), in a style or script URL.
+# WordPress.com keeps its themes one level down (themes/pub/NAME/, themes/premium/NAME/) and its
+# shared styles in themes/h4/, which is no theme.
+_WORDPRESS_THEME = re.compile(
+    r"/wp-content/themes/(?:(?:pub|premium)/)?(?!h4/)([A-Za-z0-9_.-]{1,60})/"
+)
 
 
 @dataclass(slots=True)
 class Advertisers:
-    """What the pages advertising one feed say about themselves: counts of each value."""
+    """What the pages advertising one feed say about themselves: counts of each value, and the
+    phone numbers they link to."""
 
     generators: Counter[str] = field(default_factory=Counter)
     og_types: Counter[str] = field(default_factory=Counter)
+    themes: Counter[str] = field(default_factory=Counter)
+    phones: set[str] = field(default_factory=set)  # distinct `tel:` links, at most MAX_PHONES
 
     def add(self, page: HtmlPage) -> None:
         if generator := page.meta("generator"):
             self.generators[generator[:MAX_META]] += 1
         if og_type := page.meta("og:type"):
             self.og_types[og_type[:MAX_META]] += 1
+        if theme := _theme(page):
+            self.themes[theme] += 1
+        for url in _urls(page.outlinks):
+            # "+1 (555) 010-0199" and "+15550100199" are one number; no digit, no number
+            number = re.sub(r"[^0-9+]", "", url[4:]) if url[:4].lower() == "tel:" else ""
+            if number and len(self.phones) < MAX_PHONES:
+                self.phones.add(number)
+
+    @property
+    def theme(self) -> str | None:
+        """The WordPress theme most pages load (the first seen on a tie), or None."""
+        return _most_common(self.themes)
+
+    @property
+    def tel(self) -> int:
+        """How many distinct phone numbers (`tel:` links) the pages link to."""
+        return len(self.phones)
 
     @property
     def generator(self) -> str | None:
@@ -46,6 +74,22 @@ class Advertisers:
 
 def _most_common(counts: Counter[str]) -> str | None:
     return counts.most_common(1)[0][0] if counts else None
+
+
+def _urls(elements: Any) -> Iterator[str]:
+    """The `url` of each element of a WAT list (untrusted: anything else is skipped)."""
+    for element in elements if isinstance(elements, list) else []:
+        if isinstance(element, dict) and isinstance(url := element.get("url"), str):
+            yield url.strip()
+
+
+def _theme(page: HtmlPage) -> str | None:
+    """The WordPress theme a page loads its styles or scripts from (`/wp-content/themes/NAME/`),
+    the first one named; a child theme's page names its own theme and its parent's."""
+    for url in (*_urls(page.links), *_urls(page.scripts)):
+        if found := _WORDPRESS_THEME.search(url):
+            return found[1]
+    return None
 
 
 @dataclass(slots=True)

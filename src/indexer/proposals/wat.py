@@ -1,6 +1,6 @@
-"""Reading Common Crawl: pick a crawl and one of its WAT files, list the `<link>` and `<meta>`
-elements of its HTML pages. Nothing here knows about feeds worth checking: callers apply their
-own rules.
+"""Reading Common Crawl: pick a crawl and one of its WAT files, list the `<link>`, `<meta>` and
+`<script>` elements of its HTML pages and every link they hold. Nothing here knows about feeds
+worth checking: callers apply their own rules.
 
 A WAT file holds metadata for every page of a crawl, including the `<link>` elements of its HTML
 head. A page that advertises a feed has
@@ -38,11 +38,14 @@ class CommonCrawlError(Exception):
 
 @dataclass(frozen=True, slots=True)
 class HtmlPage:
-    """An HTML page of a WAT file: its URL and the elements of its head (untrusted JSON)."""
+    """An HTML page of a WAT file: its URL, the elements of its head and the links of its body
+    (untrusted JSON)."""
 
     url: str
     links: Any  # the `<link>` elements
     metas: Any  # the `<meta>` elements
+    scripts: Any = ()  # the head's `<script src>` elements
+    outlinks: Any = ()  # every link of the page (`<a href>`, `<img src>`, ...): {path, url}
 
     def meta(self, key: str) -> str | None:
         """The content of the first `<meta>` whose name or property is `key` (any case)."""
@@ -173,5 +176,16 @@ def _html_page(envelope: dict[str, Any]) -> HtmlPage | None:
     response = envelope.get("Payload-Metadata", {}).get("HTTP-Response-Metadata", {})
     if not isinstance(page, str) or "HTML-Metadata" not in response:
         return None
-    head = response["HTML-Metadata"].get("Head", {})
-    return HtmlPage(page, head.get("Link", []) or [], head.get("Metas", []) or [])
+    html = response["HTML-Metadata"]
+    if not isinstance(html, dict):
+        return None
+    head = html.get("Head", {})
+    if not isinstance(head, dict):
+        head = {}
+    return HtmlPage(
+        page,
+        head.get("Link", []) or [],
+        head.get("Metas", []) or [],
+        head.get("Scripts", []) or [],
+        html.get("Links", []) or [],
+    )

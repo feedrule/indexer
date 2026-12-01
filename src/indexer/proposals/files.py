@@ -144,10 +144,8 @@ def _entry(s: Proposal) -> dict[str, Any]:
     entry["future_dated"] = s.future_dated
     if subtitle := _one_line(s.subtitle, _MAX_SUBTITLE):
         entry["about"] = subtitle
-    if generator := _one_line(s.generator, _MAX_TITLE):
-        entry["generator"] = generator
-    if og_type := _one_line(s.og_type, _MAX_TITLE):
-        entry["og_type"] = og_type
+    if wat := _wat(s):
+        entry["wat"] = wat
     if s.posts_read:
         entry["posts_read"] = s.posts_read
         categories: dict[str, int] = {}
@@ -184,6 +182,19 @@ def _entry(s: Proposal) -> dict[str, Any]:
         posts.append(item)
     entry["recent_posts"] = posts
     return entry
+
+
+def _wat(s: Proposal) -> dict[str, Any]:
+    """What the advertising pages said in the crawl, for people only (the model reviewing the
+    feed doesn't see it): `tel` (distinct phone numbers linked), `generator`, `og_type` and
+    `theme` (the WordPress theme), each left out when unknown."""
+    wat: dict[str, Any] = {}
+    if s.tel is not None:
+        wat["tel"] = s.tel
+    for key, value in (("generator", s.generator), ("og_type", s.og_type), ("theme", s.theme)):
+        if text := _one_line(value, _MAX_TITLE):
+            wat[key] = text
+    return wat
 
 
 def _is_http(url: str) -> bool:

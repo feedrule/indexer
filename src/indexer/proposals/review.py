@@ -285,14 +285,14 @@ def _feed(document: str) -> dict[str, Any]:
 
 
 # What the model is shown of a feed and of each post, in this order; the rest (accept, learn,
-# score, found_in, language, posts_read, future_dated) is bookkeeping or the model's own guess.
+# score, found_in, language, posts_read, future_dated) is bookkeeping or the model's own guess,
+# and `wat` (what the crawled pages said) is for people: measured against their decisions, it
+# stays out of the model's so it doesn't steer them.
 REVIEWER_FIELDS = (
     "url",
     "title",
     "site",
     "about",
-    "generator",
-    "og_type",
     "last_post",
     "categories",
     "authors",

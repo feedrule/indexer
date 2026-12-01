@@ -166,9 +166,15 @@
     if (feed.last_post) facts.push(`Last post: ${line(feed.last_post)}`);
     if (feed.posts_read != null) facts.push(`${line(feed.posts_read)} posts read`);
     if (feed.future_dated === true) facts.push("some posts dated in the future");
-    if (feed.generator) facts.push(`Generator: ${line(feed.generator)}`);
-    if (feed.og_type) facts.push(`og:type: ${line(feed.og_type)}`);
     if (facts.length) page.append(el("p", "meta", facts.join(" · ")));
+    // What the crawled pages said (not shown to the model that reviews the file).
+    const wat = feed.wat && typeof feed.wat === "object" ? feed.wat : {};
+    const crawled = [];
+    if (typeof wat.tel === "number") crawled.push(`Phone links: ${wat.tel}`);
+    if (wat.generator) crawled.push(`Generator: ${line(wat.generator)}`);
+    if (wat.theme) crawled.push(`Theme: ${line(wat.theme)}`);
+    if (wat.og_type) crawled.push(`og:type: ${line(wat.og_type)}`);
+    if (crawled.length) page.append(el("p", "meta", `In the crawl: ${crawled.join(" · ")}`));
     const cats = counts(feed.categories), authors = counts(feed.authors);
     if (cats) page.append(el("p", "meta", `Categories: ${cats}`));
     if (authors) page.append(el("p", "meta", `Authors: ${authors}`));

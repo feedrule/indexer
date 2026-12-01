@@ -62,8 +62,11 @@ class Proposal:
     site_url: str | None = None  # the website the feed names (untrusted, never fetched)
     authors: tuple[tuple[str, int], ...] = ()  # the posts' authors: (name, posts), top
     future_dated: bool = False  # some post dated in the future (that date ignored)
-    generator: str | None = None  # the advertising pages' `<meta name="generator">` (untrusted)
-    og_type: str | None = None  # and their `<meta property="og:type">` (untrusted)
+    # What the pages advertising it said in the crawl (feed_links.Advertisers; untrusted):
+    generator: str | None = None  # their `<meta name="generator">`
+    og_type: str | None = None  # their `<meta property="og:type">`
+    theme: str | None = None  # the WordPress theme they load
+    tel: int | None = None  # distinct phone numbers they link to (`tel:`); None: not known
 
 
 @dataclass(slots=True)
@@ -210,6 +213,8 @@ def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | N
         future_dated=row.future_dated,
         generator=advertisers.generator if advertisers else None,
         og_type=advertisers.og_type if advertisers else None,
+        theme=advertisers.theme if advertisers else None,
+        tel=advertisers.tel if advertisers else None,
     )
 
 

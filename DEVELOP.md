@@ -206,7 +206,12 @@ header, then one document per feed, separated by `---`: `url`, `accept: false`, 
 more than a day ahead, a date that is ignored), `about` (the subtitle), `posts_read` and
 `categories` (the 8 categories its authors used most on those posts, with counts), `authors`
 (who wrote those posts: the 5 names on most of them, with counts; names only, an email address is
-dropped; left out when no post names one; never stored), `found_in`
+dropped; left out when no post names one; never stored), `wat` (what the pages advertising
+the feed said in the crawl, `proposals/feed_links.py`: `tel`, the distinct phone numbers they
+link to (`tel:` links, at most 50); `generator` and `og_type`, their most common
+`<meta name="generator">` and `og:type`; `theme`, the WordPress theme most of them load
+(`/wp-content/themes/NAME/`, or `themes/pub/NAME/` on WordPress.com); each left out when unknown;
+for people only, see review below), `found_in`
 (the WAT file) and `recent_posts` (the 3 most recent: `link`, `date` (the item's newest date, a
 UTC day), `title`, `links` (the other sites the post's HTML links to: registrable domains with
 counts, at most 5, most linked first), `sponsored: true` on a post with affiliate or sponsored
@@ -267,8 +272,9 @@ neighbour's URL, and now and then a feed got no line, failing the whole file). E
 rewritten for the model (`review.for_reviewer`): only the fields that are evidence (url, title, site,
 about, last_post, categories, authors, and each post's link, date, title, links, sponsored and
 description, the description as one line), with `yaml.safe_dump`; no score, so the model's verdict
-is independent of it and can be compared with it, and no bookkeeping (accept, learn, found_in,
-language, posts_read, future_dated), 4 feeds reviewed at once (`--parallel`), each sent
+is independent of it and can be compared with it, no bookkeeping (accept, learn, found_in,
+language, posts_read, future_dated), and no `wat` (shown on the review page only: measured
+against the decisions, it must not steer them), 4 feeds reviewed at once (`--parallel`), each sent
 to `claude --model haiku --tools "" --strict-mcp-config --no-session-persistence -p
 --output-format json --system-prompt-file {prompt}` (`--reviewer`: no built-in tools, no MCP
 servers, no saved session) from an empty temporary directory, so no project instructions are
@@ -799,7 +805,7 @@ Source layout (`src/indexer/`):
 | `sources.py` | data/sources.toml and loading the lists into inputs |
 | `net/` | fetching untrusted URLs: `fetch.py` (the guarded fetcher), `validate.py` (URL rules, URL files), `resolver.py`, `ippolicy.py`, `urls.py`, `domains.py` |
 | `check/` | `runner.py` (one check per URL), `feed.py` (parsing RSS/Atom) |
-| `proposals/` | `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`s of each HTML page in a WAT slice; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (ordering proposals by the trained model's score), `training.py` (training that model on reviewed proposals) |
+| `proposals/` | `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`, `<meta>` and `<script>` elements and the links of each HTML page in a WAT slice; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (ordering proposals by the trained model's score), `training.py` (training that model on reviewed proposals) |
 | `text/` | models on plain text: `topics.py`, `language.py` (fastText), `embeddings.py` (MiniLM and the embedding sets in data/embeddings/) |
 
 ```sh
