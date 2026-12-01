@@ -315,3 +315,16 @@ def test_review_file_reports_usage_even_when_it_fails(capsys: pytest.CaptureFixt
         review_file(FILE, PROMPT, ["m"], retries=1, parallel=1, run=slow_after_a)
     err = capsys.readouterr().err
     assert "usage: " in err and "feed 3/3" not in err  # the last feed is never asked
+
+
+def test_the_prompt_goes_in_a_file_when_the_command_asks_for_it() -> None:
+    seen: list[tuple[str, str]] = []
+
+    def reviewer(argv: Sequence[str], text: str) -> str:
+        assert argv[:2] == ["model", "--system-prompt-file"] and len(argv) == 3
+        seen.append((Path(argv[2]).read_text(), text))
+        return accept_all(argv, PROMPT + text)
+
+    review_file(FILE, PROMPT, ["model", "--system-prompt-file", "{prompt}"], run=reviewer)
+    assert len(seen) == 3
+    assert all(prompt == PROMPT and text.startswith("---\nurl: ") for prompt, text in seen)

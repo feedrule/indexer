@@ -268,9 +268,12 @@ description, the description as one line), with `yaml.safe_dump`; no score, so t
 is independent of it and can be compared with it, and no bookkeeping (accept, learn, found_in,
 language, posts_read, future_dated), 4 feeds reviewed at once (`--parallel`), each sent
 to `claude --model haiku --tools "" --strict-mcp-config --no-session-persistence -p
---output-format json` (`--reviewer`:
-no built-in tools, no MCP servers, no saved session) from an empty temporary directory, so no
-project instructions are loaded. A feed whose answer isn't exactly one line for its URL, or whose
+--output-format json --system-prompt-file {prompt}` (`--reviewer`: no built-in tools, no MCP
+servers, no saved session) from an empty temporary directory, so no project instructions are
+loaded. The prompt is the system prompt (`{prompt}`: a file holding it), replacing Claude Code's
+own: the same in every call, so it is cached once and read from the cache after, and only the feed
+is new in each call; a feed costs about a third of what it did with the prompt sent before it on
+stdin (which a command without `{prompt}` still gets). A feed whose answer isn't exactly one line for its URL, or whose
 call fails, is asked again once (`--retries`), then the review fails and the file is not written.
 The reviewer answers with `--output-format json`; the review adds up its token counts and cost over
 every call, retries included, and prints them at the end (`usage: …`), even when it fails, which it

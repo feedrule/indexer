@@ -27,9 +27,13 @@ line now and then, or put a note on a neighbour's URL): each feed is rewritten f
 (`for_reviewer`: only the fields that are evidence, a post's description as one line; no score,
 so the model's verdict is its own and can be compared with the score; no bookkeeping) and goes to
 the reviewer command (REVIEWER: Claude Code with Haiku, no tools, no MCP servers, no saved
-session) on stdin after the prompt, from an empty temporary directory (so no project
-instructions are loaded), with PARALLEL calls at a time. A call's answer must decide exactly that
-feed; if not, it is asked again (RETRIES times), then the review fails and nothing is written.
+session) on stdin, from an empty temporary directory (so no project instructions are loaded),
+with PARALLEL calls at a time. The prompt is the system prompt (`{prompt}` in the command, a file
+holding it): the same in every call, so the model's prompt cache keeps it, and only the feed is
+new in each call (about a third of the cost of sending the prompt with each feed). A command
+without `{prompt}` gets the prompt on stdin, before the feed. A call's answer must decide exactly
+that feed; if not, it is asked again (RETRIES times), then the review fails and nothing is
+written.
 The reviewer answers in JSON (`--output-format json`): the answer is its `result`, and its token
 counts and cost are added up over every call, retries included, and printed at the end, even when
 the review fails (it stops at the first feed that fails). A reviewer that prints plain text is
@@ -58,6 +62,9 @@ Verdict = Literal["accept", "reject", "unsure"]
 VERDICTS: tuple[Verdict, ...] = ("accept", "reject", "unsure")
 
 REVIEW_PROMPT = Path("prompts/review-proposals.md")
+# In the reviewer command, replaced by the path of a file holding the prompt; a command without it
+# gets the prompt on stdin, before the feed.
+PROMPT_PLACEHOLDER = "{prompt}"
 REVIEWER = (
     "claude",
     "--model",
@@ -69,6 +76,8 @@ REVIEWER = (
     "-p",
     "--output-format",
     "json",
+    "--system-prompt-file",
+    PROMPT_PLACEHOLDER,
 )
 PARALLEL = 4  # feeds reviewed at once
 RETRIES = 1  # more calls for a feed whose answer doesn't decide exactly that feed
@@ -305,6 +314,14 @@ def review_file(
     call = run or _run
     usage = Usage()
     feeds = reviewer_feeds(text)
+    prompt_dir = tempfile.TemporaryDirectory(prefix="indexer-prompt-")
+    prompt_file = Path(prompt_dir.name) / "prompt.md"
+    prompt_file.write_text(prompt, "utf-8")
+    if PROMPT_PLACEHOLDER in reviewer:
+        argv = [str(prompt_file) if a == PROMPT_PLACEHOLDER else a for a in reviewer]
+        before = ""
+    else:
+        argv, before = list(reviewer), prompt.rstrip("\n") + "\n\n"
 
     def one(index: int) -> str:
         shown, url = feeds[index]
@@ -312,7 +329,7 @@ def review_file(
         for attempt in range(retries + 1):
             try:
                 try:
-                    answer, reported = reply(call(reviewer, prompt.rstrip("\n") + "\n\n" + shown))
+                    answer, reported = reply(call(argv, before + shown))
                 except ReviewError:
                     usage.add(None)
                     raise
@@ -339,6 +356,7 @@ def review_file(
     finally:
         # A failed feed fails the review: the feeds not started yet are not asked.
         pool.shutdown(wait=True, cancel_futures=True)
+        prompt_dir.cleanup()
         print(usage, file=sys.stderr)
 
 

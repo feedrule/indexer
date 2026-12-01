@@ -38,7 +38,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--reviewer",
         default=shlex.join(REVIEWER),
-        help="the command that reads prompt and feed on stdin and prints the answer"
+        help="the command that reads the feed on stdin and prints the answer; {prompt} in it is"
+        " the prompt's file, and without it the prompt comes on stdin first"
         " (default: %(default)s)",
     )
     parser.add_argument("--parallel", type=int, default=PARALLEL, help="calls at once")
