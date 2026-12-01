@@ -8,8 +8,7 @@ The model reads the file with no tools and answers one line per feed:
 
 The URL comes first, so the line is tied to its feed before anything is said about it, and the
 verdict last, so the model writes who the feed is for before it decides (verdict first, it
-decided, then explained: a note "for: its school community" ended in accept; with several feeds
-in a call, a note and a verdict could also land on the wrong URL). The note in between
+decided, then explained: a note "for: its school community" ended in accept). The note in between
 (optional) is kept in the answer for the person who checks the review, never written to the
 file.
 
@@ -23,14 +22,14 @@ unknown word or reason, a URL not in the file or given twice, or a feed left wit
 fails with ReviewError and the file is not written. The edit itself is checked too: each edited
 feed is read back and must equal the original apart from those three keys.
 
-`review_file` asks the model itself, so a large file needs no splitting by hand: the file is cut
-into batches of BATCH_SIZE feeds, each feed rewritten for the model (`for_reviewer`: only the
-fields that are evidence, a post's description as one line; no score, so the model's verdict is
-its own and can be compared with the score; no bookkeeping), each batch goes to the
-reviewer command (REVIEWER: Claude Code with Haiku, no tools, no MCP servers, no saved session)
-on stdin after the prompt, from an empty temporary directory (so no project instructions are
-loaded), with PARALLEL batches at a time. A batch's answer must decide exactly that batch's URLs;
-if not, the batch is asked again (RETRIES times), then the review fails and nothing is written.
+`review_file` asks the model itself, one feed per call (several feeds in one call lost a feed's
+line now and then, or put a note on a neighbour's URL): each feed is rewritten for the model
+(`for_reviewer`: only the fields that are evidence, a post's description as one line; no score,
+so the model's verdict is its own and can be compared with the score; no bookkeeping) and goes to
+the reviewer command (REVIEWER: Claude Code with Haiku, no tools, no MCP servers, no saved
+session) on stdin after the prompt, from an empty temporary directory (so no project
+instructions are loaded), with PARALLEL calls at a time. A call's answer must decide exactly that
+feed; if not, it is asked again (RETRIES times), then the review fails and nothing is written.
 """
 
 import os
@@ -63,9 +62,8 @@ REVIEWER = (
     "--no-session-persistence",
     "-p",
 )
-BATCH_SIZE = 5  # feeds per call: few, so a feed's about line isn't lost among others' posts
-PARALLEL = 4  # batches reviewed at once
-RETRIES = 1  # more calls for a batch whose answer doesn't decide exactly its feeds
+PARALLEL = 4  # feeds reviewed at once
+RETRIES = 1  # more calls for a feed whose answer doesn't decide exactly that feed
 TIMEOUT = 600  # seconds per call
 
 # Runs the reviewer command (argv) with the text on stdin and returns its stdout.
@@ -221,56 +219,49 @@ def for_reviewer(feed: Mapping[str, Any]) -> str:
     )
 
 
-def batches(text: str, size: int = BATCH_SIZE) -> list[tuple[str, list[str]]]:
-    """The proposal file's feeds in batches of at most `size`, each feed as `for_reviewer`
-    writes it, and the URLs of each batch's feeds."""
-    if size < 1:
-        raise ReviewError("a batch needs at least one feed")
+def reviewer_feeds(text: str) -> list[tuple[str, str]]:
+    """The proposal file's feeds, each as `for_reviewer` writes it, with its URL."""
     starts = [m.start() for m in _DOCUMENT_START.finditer(text)]
     if not starts:
         raise ReviewError("no feed in the file")
     feeds = [_feed(text[a:b]) for a, b in zip(starts, [*starts[1:], len(text)], strict=True)]
-    return [
-        ("".join(for_reviewer(f) for f in chunk), [f["url"] for f in chunk])
-        for chunk in (feeds[i : i + size] for i in range(0, len(feeds), size))
-    ]
+    return [(for_reviewer(f), f["url"]) for f in feeds]
 
 
 def review_file(
     text: str,
     prompt: str,
     reviewer: Sequence[str] = REVIEWER,
-    size: int = BATCH_SIZE,
     parallel: int = PARALLEL,
     retries: int = RETRIES,
     run: Run | None = None,
 ) -> str:
-    """The model's answer for the whole file, batch by batch, in file order."""
+    """The model's answer for the whole file, one call per feed, in file order."""
     call = run or _run
-    parts = batches(text, size)
+    feeds = reviewer_feeds(text)
 
     def one(index: int) -> str:
-        batch, urls = parts[index]
+        shown, url = feeds[index]
         problem = ""
         for attempt in range(retries + 1):
             try:
-                answer = call(reviewer, prompt.rstrip("\n") + "\n\n" + batch)
-                decided = parse_decisions(answer)
-                if set(decided) != set(urls):
-                    missing, extra = set(urls) - set(decided), set(decided) - set(urls)
-                    raise ReviewError(f"{len(missing)} feeds not decided, {len(extra)} unknown")
+                decided = parse_decisions(call(reviewer, prompt.rstrip("\n") + "\n\n" + shown))
+                if len(decided) != 1:
+                    raise ReviewError(f"expected one line, got {len(decided)}")
+                if url not in decided:
+                    raise ReviewError("the line is not for this feed's URL")
             except ReviewError as exc:
                 problem = str(exc)
                 print(
-                    f"batch {index + 1}/{len(parts)}, try {attempt + 1}: {problem}", file=sys.stderr
+                    f"feed {index + 1}/{len(feeds)}, try {attempt + 1}: {problem}", file=sys.stderr
                 )
                 continue
-            print(f"batch {index + 1}/{len(parts)}: {len(urls)} feeds reviewed", file=sys.stderr)
-            return "".join(_line(decided[url], url) + "\n" for url in urls)
-        raise ReviewError(f"batch {index + 1}/{len(parts)}: {problem}")
+            print(f"feed {index + 1}/{len(feeds)}: reviewed", file=sys.stderr)
+            return _line(decided[url], url) + "\n"
+        raise ReviewError(f"feed {index + 1}/{len(feeds)}: {problem}")
 
     with ThreadPoolExecutor(max_workers=max(1, parallel)) as pool:
-        return "".join(pool.map(one, range(len(parts))))
+        return "".join(pool.map(one, range(len(feeds))))
 
 
 def _line(decision: Decision, url: str) -> str:

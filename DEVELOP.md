@@ -254,23 +254,22 @@ integrity checked; replace the file to update it), core schema only, and shows t
 with `textContent`, linking only http(s) URLs.
 
 **A first pass by a model.** `prompts/review-proposals.md` asks a model (Haiku is enough) to
-judge every feed of a file, with no tools: it gets the prompt and the file's text and answers one
-line per feed, `<url> | who: … | for: … | <verdict>`, the verdict being `accept -`, `reject
+judge a feed of a file, with no tools: it gets the prompt and the feed's text and answers one
+line, `<url> | who: … | for: … | <verdict>`, the verdict being `accept -`, `reject
 <reason>` or `unsure -`. The URL comes first, tying the line to its feed; the note (who writes the
 feed and for whom, the test the prompt asks first) before the verdict, so the model decides after
-saying it. With the verdict first, Haiku wrote "for: its school community" and accepted, and in a
-batch a note could land on a neighbour's URL. The note is kept in the answer for whoever checks
+saying it. With the verdict first, Haiku wrote "for: its school community" and accepted. The note is kept in the answer for whoever checks
 it, never written to the file. `indexer review FILE`
-asks it: a file is too big for one call (~150 feeds, ~600 KB), so it is cut into batches of 5
-feeds (`--batch-size`; few, so a feed's `about` line isn't lost among the others' posts). Each feed is
+asks it one feed per call (fixed: with several feeds in a call, a note could land on a
+neighbour's URL, and now and then a feed got no line, failing the whole file). Each feed is
 rewritten for the model (`review.for_reviewer`): only the fields that are evidence (url, title, site,
 about, last_post, categories, authors, and each post's link, date, title, links, sponsored and
 description, the description as one line), with `yaml.safe_dump`; no score, so the model's verdict
 is independent of it and can be compared with it, and no bookkeeping (accept, learn, found_in,
-language, posts_read, future_dated), 4 reviewed at once (`--parallel`), each sent
+language, posts_read, future_dated), 4 feeds reviewed at once (`--parallel`), each sent
 to `claude --model haiku --tools "" --strict-mcp-config --no-session-persistence -p` (`--reviewer`:
 no built-in tools, no MCP servers, no saved session) from an empty temporary directory, so no
-project instructions are loaded. A batch whose answer doesn't decide exactly its feeds, or whose
+project instructions are loaded. A feed whose answer isn't exactly one line for its URL, or whose
 call fails, is asked again once (`--retries`), then the review fails and the file is not written.
 `--save-answer PATH` keeps the answer; `indexer review FILE ANSWER` (`-` reads stdin) applies one
 given instead. The answer is applied: accept sets `accept: true`, reject `accept: false`

@@ -17,9 +17,9 @@ from indexer.proposals.review import (
     ReviewError,
     apply_decisions,
     apply_file,
-    batches,
     parse_decisions,
     review_file,
+    reviewer_feeds,
 )
 from indexer.proposals.run import Proposal
 from indexer.proposals.training import parse_proposals
@@ -100,7 +100,7 @@ def test_review_file_keeps_the_notes() -> None:
     def reviewer(argv: Sequence[str], text: str) -> str:
         return "".join(f"{url} |  who:   me | accept -\n" for url in _urls(text))
 
-    answer = review_file(FILE, PROMPT, ["m"], size=5, run=reviewer)
+    answer = review_file(FILE, PROMPT, ["m"], run=reviewer)
     assert answer == "".join(f"{u} | who: me | accept -\n" for u in (A, B, C))
     edited = apply_decisions(FILE, parse_decisions(answer))
     assert "who:" not in edited
@@ -182,10 +182,10 @@ def accept_all(argv: Sequence[str], text: str) -> str:
 PROMPT = "Review these.\n"
 
 
-def test_batches_show_the_model_only_the_evidence() -> None:
-    parts = batches(FILE, 2)
-    assert [urls for _, urls in parts] == [[A, B], [C]]
-    shown = [d for batch, _ in parts for d in yaml.safe_load_all(batch)]
+def test_reviewer_feeds_show_the_model_only_the_evidence() -> None:
+    parts = reviewer_feeds(FILE)
+    assert [url for _, url in parts] == [A, B, C]
+    shown = [yaml.safe_load(feed) for feed, _ in parts]
     assert [d["url"] for d in shown] == [A, B, C]
     first = shown[0]
     assert list(first) == ["url", "title", "generator", "og_type", "last_post", "recent_posts"]
@@ -197,41 +197,40 @@ def test_batches_show_the_model_only_the_evidence() -> None:
     assert "Proposed" not in parts[0][0]  # no file header
 
 
-def test_review_file_asks_per_batch_and_answers_in_file_order() -> None:
+def test_review_file_asks_per_feed_and_answers_in_file_order() -> None:
     calls: list[str] = []
 
     def reviewer(argv: Sequence[str], text: str) -> str:
         calls.append(text)
-        return "".join(f"{url} | accept -\n" for url in reversed(_urls(text)))  # any order
+        return accept_all(argv, text)
 
-    answer = review_file(FILE, PROMPT, ["model"], size=2, parallel=1, run=reviewer)
+    answer = review_file(FILE, PROMPT, ["model"], parallel=2, run=reviewer)
     assert answer == f"{A} | accept -\n{B} | accept -\n{C} | accept -\n"
-    assert len(calls) == 2 and all(c.startswith(PROMPT + "\n") for c in calls)
+    assert len(calls) == 3 and all(c.startswith(PROMPT + "\n") for c in calls)
+    assert all(len(_urls(c)) == 1 for c in calls)
     assert "url: https://evil.example/" not in answer  # text inside a post is not a feed
 
 
-def test_a_bad_batch_is_asked_again_then_fails() -> None:
-    answers = iter(
-        [f"{A} | accept -\n", f"{A} | accept -\n{B} | reject seo\n"]
-    )  # B missing, then ok
-    answer = review_file(
-        FILE,
-        PROMPT,
-        ["m"],
-        size=2,
-        parallel=1,
-        retries=1,
-        run=lambda argv, text: next(answers) if A in _urls(text) else accept_all(argv, text),
-    )
+def test_a_bad_answer_is_asked_again_then_fails() -> None:
+    answers = iter([f"{A} | reject seo\n", f"{B} | reject seo\n"])  # A's line, then B's
+
+    def reviewer(argv: Sequence[str], text: str) -> str:
+        return next(answers) if B in _urls(text) else accept_all(argv, text)
+
+    answer = review_file(FILE, PROMPT, ["m"], parallel=1, retries=1, run=reviewer)
     assert answer.splitlines()[1] == f"{B} | reject seo"
 
     def broken(argv: Sequence[str], text: str) -> str:
         raise ReviewError("claude exited 1")
 
-    with pytest.raises(ReviewError, match="batch 1/2: claude exited 1"):
-        review_file(FILE, PROMPT, ["m"], size=2, retries=2, run=broken)
-    with pytest.raises(ReviewError, match="1 feeds not decided"):
-        review_file(FILE, PROMPT, ["m"], size=2, retries=0, run=lambda a, t: f"{A} | accept -")
+    with pytest.raises(ReviewError, match="feed 1/3: claude exited 1"):
+        review_file(FILE, PROMPT, ["m"], retries=2, run=broken)
+    with pytest.raises(ReviewError, match="expected one line, got 2"):
+        review_file(
+            FILE, PROMPT, ["m"], retries=0, run=lambda a, t: f"{A} | accept -\n{B} | accept -"
+        )
+    with pytest.raises(ReviewError, match="not for this feed's URL"):
+        review_file(FILE, PROMPT, ["m"], retries=0, run=lambda a, t: f"{C} | accept -")
 
 
 FAKE_REVIEWER = """
@@ -249,7 +248,7 @@ def test_the_command_runs_the_reviewer(tmp_path: Path, capsys: pytest.CaptureFix
     prompt.write_text(PROMPT)
     fake.write_text(FAKE_REVIEWER)
     saved = tmp_path / "answer.txt"
-    args = ["review", str(path), "--prompt", str(prompt), "--batch-size", "2"]
+    args = ["review", str(path), "--prompt", str(prompt)]
     args += ["--reviewer", f"{sys.executable} -I {fake}", "--save-answer", str(saved)]
     assert main(args) == 0
     assert "0 accept, 3 reject, 0 unsure" in capsys.readouterr().out

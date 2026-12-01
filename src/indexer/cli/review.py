@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 from indexer.proposals.review import (
-    BATCH_SIZE,
     PARALLEL,
     RETRIES,
     REVIEW_PROMPT,
@@ -19,8 +18,8 @@ from indexer.proposals.review import (
 
 NAME = "review"
 HELP = (
-    "review every feed of a proposal FILE with a model (in batches, no tools) and set accept,"
-    " learn and reason from its answer, or apply an ANSWER given (one '<url> | <note> |"
+    "review every feed of a proposal FILE with a model (one call per feed, no tools) and set"
+    " accept, learn and reason from its answer, or apply an ANSWER given (one '<url> | <note> |"
     " <accept|reject|unsure> <reason or ->' line per feed); all or nothing"
 )
 
@@ -39,12 +38,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--reviewer",
         default=shlex.join(REVIEWER),
-        help="the command that reads prompt and batch on stdin and prints the answer"
+        help="the command that reads prompt and feed on stdin and prints the answer"
         " (default: %(default)s)",
     )
-    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help="feeds per call")
     parser.add_argument("--parallel", type=int, default=PARALLEL, help="calls at once")
-    parser.add_argument("--retries", type=int, default=RETRIES, help="more calls for a bad batch")
+    parser.add_argument("--retries", type=int, default=RETRIES, help="more calls for a bad answer")
     parser.add_argument("--save-answer", type=Path, help="also write the model's answer here")
 
 
@@ -55,7 +53,6 @@ async def run(args: argparse.Namespace) -> int:
                 args.file.read_text("utf-8"),
                 args.prompt.read_text("utf-8"),
                 shlex.split(args.reviewer),
-                args.batch_size,
                 args.parallel,
                 args.retries,
             )
