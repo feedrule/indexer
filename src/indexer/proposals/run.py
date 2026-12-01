@@ -66,7 +66,7 @@ class Proposal:
     generator: str | None = None  # their `<meta name="generator">`
     og_type: str | None = None  # their `<meta property="og:type">`
     theme: str | None = None  # the WordPress theme they load
-    tel: int | None = None  # distinct phone numbers they link to (`tel:`); None: not known
+    tel: int | None = None  # their `tel:` links, counted; None: not known
 
 
 @dataclass(slots=True)

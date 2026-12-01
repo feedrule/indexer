@@ -18,7 +18,6 @@ MAX_SEGMENT = 25  # characters in the longest path segment
 # Top-level domains Freenom gave away for free: mostly spam (agreed 2026-11-21).
 FREE_TLDS = frozenset({"tk", "ml", "ga", "cf", "gq"})
 MAX_META = 200  # characters kept of a page's generator or og:type
-MAX_PHONES = 50  # distinct phone numbers counted per feed's advertising pages
 # WordPress serves its feed in several formats; /feed/ is the one we keep.
 _WORDPRESS_FORMAT = re.compile(r"/feed/(atom|rss|rss2|rdf)/?$", re.IGNORECASE)
 # A theme's folder name, as WordPress allows it (letters, digits, - _ .), in a style or script URL.
@@ -31,13 +30,13 @@ _WORDPRESS_THEME = re.compile(
 
 @dataclass(slots=True)
 class Advertisers:
-    """What the pages advertising one feed say about themselves: counts of each value, and the
-    phone numbers they link to."""
+    """What the pages advertising one feed say about themselves: counts of each value, and of
+    their phone links."""
 
     generators: Counter[str] = field(default_factory=Counter)
     og_types: Counter[str] = field(default_factory=Counter)
     themes: Counter[str] = field(default_factory=Counter)
-    phones: set[str] = field(default_factory=set)  # distinct `tel:` links, at most MAX_PHONES
+    tel: int = 0  # `tel:` links on the pages, all counted
 
     def add(self, page: HtmlPage) -> None:
         if generator := page.meta("generator"):
@@ -46,21 +45,12 @@ class Advertisers:
             self.og_types[og_type[:MAX_META]] += 1
         if theme := _theme(page):
             self.themes[theme] += 1
-        for url in _urls(page.outlinks):
-            # "+1 (555) 010-0199" and "+15550100199" are one number; no digit, no number
-            number = re.sub(r"[^0-9+]", "", url[4:]) if url[:4].lower() == "tel:" else ""
-            if number and len(self.phones) < MAX_PHONES:
-                self.phones.add(number)
+        self.tel += sum(url[:4].lower() == "tel:" for url in _urls(page.outlinks))
 
     @property
     def theme(self) -> str | None:
         """The WordPress theme most pages load (the first seen on a tie), or None."""
         return _most_common(self.themes)
-
-    @property
-    def tel(self) -> int:
-        """How many distinct phone numbers (`tel:` links) the pages link to."""
-        return len(self.phones)
 
     @property
     def generator(self) -> str | None:

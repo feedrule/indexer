@@ -186,7 +186,7 @@ def _entry(s: Proposal) -> dict[str, Any]:
 
 def _wat(s: Proposal) -> dict[str, Any]:
     """What the advertising pages said in the crawl, for people only (the model reviewing the
-    feed doesn't see it): `tel` (distinct phone numbers linked), `generator`, `og_type` and
+    feed doesn't see it): `tel` (the count of `tel:` links), `generator`, `og_type` and
     `theme` (the WordPress theme), each left out when unknown."""
     wat: dict[str, Any] = {}
     if s.tel is not None:

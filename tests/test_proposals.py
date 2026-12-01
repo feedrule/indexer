@@ -14,7 +14,6 @@ from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow
 from indexer.proposals.feed_links import (
     MAX_META,
-    MAX_PHONES,
     filter_page_links,
     is_unwanted,
     scan_wat,
@@ -280,7 +279,7 @@ def test_scan_wat_counts_phone_links_and_finds_the_wordpress_theme() -> None:
         page(
             "https://a.example/",
             [feed_link("/feed/"), style, child],
-            outlinks=[tel("tel:+1 (555) 010-0199"), tel("TEL:+15550100199"), tel("tel:")],
+            outlinks=[tel("tel:+1 (555) 010-0199"), tel("TEL:+15550100199")],
         ),
         page(
             "https://a.example/contact/",
@@ -303,17 +302,17 @@ def test_scan_wat_counts_phone_links_and_finds_the_wordpress_theme() -> None:
         page(
             "https://c.example/",
             [feed_link("/feed/")],
-            outlinks=[tel(f"tel:{n}") for n in range(99)],
+            outlinks=[tel(f"tel:{n}") for n in range(99)],  # all counted
         ),
     )
     scan = scan_wat(data, PATH)
     a = scan.advertisers["https://a.example/feed/"]
-    # one number however it's written; a tel: link without a number is none
-    assert a.tel == 2
+    # every tel: link on the pages, in any case, the same number twice too
+    assert a.tel == 3
     assert a.theme == "Divi"  # on both pages (the child theme on one): the parent wins
     b = scan.advertisers["https://b.example/feed/"]
     assert (b.tel, b.theme) == (0, None)
-    assert scan.advertisers["https://c.example/feed/"].tel == MAX_PHONES
+    assert scan.advertisers["https://c.example/feed/"].tel == 99
     assert scan.advertisers["https://d.wordpress.com/feed/"].theme == "varia"  # not h4, not pub
 
 

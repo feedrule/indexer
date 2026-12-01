@@ -207,8 +207,8 @@ more than a day ahead, a date that is ignored), `about` (the subtitle), `posts_r
 `categories` (the 8 categories its authors used most on those posts, with counts), `authors`
 (who wrote those posts: the 5 names on most of them, with counts; names only, an email address is
 dropped; left out when no post names one; never stored), `wat` (what the pages advertising
-the feed said in the crawl, `proposals/feed_links.py`: `tel`, the distinct phone numbers they
-link to (`tel:` links, at most 50); `generator` and `og_type`, their most common
+the feed said in the crawl, `proposals/feed_links.py`: `tel`, the count of their `tel:`
+links; `generator` and `og_type`, their most common
 `<meta name="generator">` and `og:type`; `theme`, the WordPress theme most of them load
 (`/wp-content/themes/NAME/`, or `themes/pub/NAME/` on WordPress.com); each left out when unknown;
 for people only, see review below), `found_in`
