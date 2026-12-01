@@ -267,11 +267,15 @@ about, last_post, categories, authors, and each post's link, date, title, links,
 description, the description as one line), with `yaml.safe_dump`; no score, so the model's verdict
 is independent of it and can be compared with it, and no bookkeeping (accept, learn, found_in,
 language, posts_read, future_dated), 4 feeds reviewed at once (`--parallel`), each sent
-to `claude --model haiku --tools "" --strict-mcp-config --no-session-persistence -p` (`--reviewer`:
+to `claude --model haiku --tools "" --strict-mcp-config --no-session-persistence -p
+--output-format json` (`--reviewer`:
 no built-in tools, no MCP servers, no saved session) from an empty temporary directory, so no
 project instructions are loaded. A feed whose answer isn't exactly one line for its URL, or whose
 call fails, is asked again once (`--retries`), then the review fails and the file is not written.
-`--save-answer PATH` keeps the answer; `indexer review FILE ANSWER` (`-` reads stdin) applies one
+The reviewer answers with `--output-format json`; the review adds up its token counts and cost over
+every call, retries included, and prints them at the end (`usage: …`), even when it fails, which it
+does at the first failed feed, the others not asked. A `--reviewer` that prints plain text is read as
+the answer, its usage unknown. `--save-answer PATH` keeps the answer; `indexer review FILE ANSWER` (`-` reads stdin) applies one
 given instead. The answer is applied: accept sets `accept: true`, reject `accept: false`
 with the reason, unsure `accept: false` and `learn: false` (not a training example). It changes
 only those three keys, checks each edited feed reads back the same apart from them, and is all or

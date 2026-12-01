@@ -30,16 +30,22 @@ the reviewer command (REVIEWER: Claude Code with Haiku, no tools, no MCP servers
 session) on stdin after the prompt, from an empty temporary directory (so no project
 instructions are loaded), with PARALLEL calls at a time. A call's answer must decide exactly that
 feed; if not, it is asked again (RETRIES times), then the review fails and nothing is written.
+The reviewer answers in JSON (`--output-format json`): the answer is its `result`, and its token
+counts and cost are added up over every call, retries included, and printed at the end, even when
+the review fails (it stops at the first feed that fails). A reviewer that prints plain text is
+read as the answer, its usage unknown.
 """
 
+import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
+import threading
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
@@ -61,6 +67,8 @@ REVIEWER = (
     "--strict-mcp-config",
     "--no-session-persistence",
     "-p",
+    "--output-format",
+    "json",
 )
 PARALLEL = 4  # feeds reviewed at once
 RETRIES = 1  # more calls for a feed whose answer doesn't decide exactly that feed
@@ -76,6 +84,63 @@ _KEYS = ("accept", "learn", "reason")
 
 class ReviewError(Exception):
     pass
+
+
+@dataclass(slots=True)
+class Usage:
+    """What the reviewer's calls cost, added up: tokens by kind and US dollars."""
+
+    calls: int = 0
+    unknown: int = 0  # calls that reported no usage (plain-text answers, failed calls)
+    input: int = 0
+    cache_write: int = 0
+    cache_read: int = 0
+    output: int = 0
+    cost_usd: float = 0.0
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
+
+    def add(self, reported: Mapping[str, Any] | None) -> None:
+        with self._lock:
+            self.calls += 1
+            if reported is None:
+                self.unknown += 1
+                return
+            tokens = reported.get("usage")
+            tokens = tokens if isinstance(tokens, dict) else {}
+            self.input += _count(tokens.get("input_tokens"))
+            self.cache_write += _count(tokens.get("cache_creation_input_tokens"))
+            self.cache_read += _count(tokens.get("cache_read_input_tokens"))
+            self.output += _count(tokens.get("output_tokens"))
+            cost = reported.get("total_cost_usd")
+            if isinstance(cost, int | float) and not isinstance(cost, bool) and cost >= 0:
+                self.cost_usd += cost
+
+    def __str__(self) -> str:
+        text = (
+            f"usage: {self.calls} calls, {self.input:,} input tokens"
+            f" (+{self.cache_write:,} cache write, {self.cache_read:,} cache read),"
+            f" {self.output:,} output tokens, ${self.cost_usd:.4f}"
+        )
+        return text + (f"; {self.unknown} calls reported no usage" if self.unknown else "")
+
+
+def _count(value: object) -> int:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else 0
+
+
+def reply(stdout: str) -> tuple[str, dict[str, Any] | None]:
+    """The answer in the reviewer's output, and what it reported about the call: a Claude Code
+    JSON result (`--output-format json`) gives its `result` and itself; any other output is the
+    answer as it is, with nothing reported. ReviewError for a JSON result that is an error."""
+    try:
+        data = json.loads(stdout)
+    except ValueError:
+        return stdout, None
+    if not isinstance(data, dict) or data.get("type") != "result":
+        return stdout, None
+    if data.get("is_error") or not isinstance(data.get("result"), str):
+        raise ReviewError(f"the reviewer reported an error: {str(data.get('subtype'))[:100]}")
+    return data["result"], data
 
 
 @dataclass(frozen=True, slots=True)
@@ -238,6 +303,7 @@ def review_file(
 ) -> str:
     """The model's answer for the whole file, one call per feed, in file order."""
     call = run or _run
+    usage = Usage()
     feeds = reviewer_feeds(text)
 
     def one(index: int) -> str:
@@ -245,7 +311,13 @@ def review_file(
         problem = ""
         for attempt in range(retries + 1):
             try:
-                decided = parse_decisions(call(reviewer, prompt.rstrip("\n") + "\n\n" + shown))
+                try:
+                    answer, reported = reply(call(reviewer, prompt.rstrip("\n") + "\n\n" + shown))
+                except ReviewError:
+                    usage.add(None)
+                    raise
+                usage.add(reported)
+                decided = parse_decisions(answer)
                 if len(decided) != 1:
                     raise ReviewError(f"expected one line, got {len(decided)}")
                 if url not in decided:
@@ -260,8 +332,14 @@ def review_file(
             return _line(decided[url], url) + "\n"
         raise ReviewError(f"feed {index + 1}/{len(feeds)}: {problem}")
 
-    with ThreadPoolExecutor(max_workers=max(1, parallel)) as pool:
-        return "".join(pool.map(one, range(len(feeds))))
+    pool = ThreadPoolExecutor(max_workers=max(1, parallel))
+    try:
+        futures = [pool.submit(one, index) for index in range(len(feeds))]
+        return "".join(future.result() for future in futures)
+    finally:
+        # A failed feed fails the review: the feeds not started yet are not asked.
+        pool.shutdown(wait=True, cancel_futures=True)
+        print(usage, file=sys.stderr)
 
 
 def _line(decision: Decision, url: str) -> str:

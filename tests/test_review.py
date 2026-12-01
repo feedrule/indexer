@@ -1,6 +1,8 @@
 """Applying a model's review to a proposal file."""
 
+import json
 import sys
+import time
 from collections.abc import Sequence
 from dataclasses import replace
 from datetime import UTC, date, datetime
@@ -15,9 +17,11 @@ from indexer.proposals.files import render_entries
 from indexer.proposals.review import (
     Decision,
     ReviewError,
+    Usage,
     apply_decisions,
     apply_file,
     parse_decisions,
+    reply,
     review_file,
     reviewer_feeds,
 )
@@ -256,3 +260,58 @@ def test_the_command_runs_the_reviewer(tmp_path: Path, capsys: pytest.CaptureFix
     assert main([*args[:4], "--reviewer", f"{sys.executable} -I -c 'import sys; sys.exit(3)'"]) == 1
     assert "exited 3" in capsys.readouterr().err
     assert all(d["reason"] == "other" for d in proposal_documents(path.read_bytes()))
+
+
+def _json_reply(answer: str, cost: object = 0.25, **tokens: object) -> str:
+    usage = {"input_tokens": 3, "cache_creation_input_tokens": 100, "cache_read_input_tokens": 50}
+    usage |= {"output_tokens": 7, **tokens}
+    return json.dumps(
+        {
+            "type": "result",
+            "is_error": False,
+            "result": answer,
+            "usage": usage,
+            "total_cost_usd": cost,
+        }
+    )
+
+
+def test_reply_reads_a_claude_json_result_or_plain_text() -> None:
+    assert reply(_json_reply(f"{A} | accept -"))[0] == f"{A} | accept -"
+    assert reply(f"{A} | accept -\n") == (f"{A} | accept -\n", None)
+    assert reply('{"type": "other"}') == ('{"type": "other"}', None)
+    with pytest.raises(ReviewError, match="reported an error"):
+        reply(json.dumps({"type": "result", "is_error": True, "subtype": "error_max_turns"}))
+
+
+def test_usage_adds_up_every_call_and_ignores_bad_numbers() -> None:
+    usage = Usage()
+    usage.add(json.loads(_json_reply("x")))
+    usage.add(json.loads(_json_reply("x", cost="free", output_tokens=-5, input_tokens=True)))
+    usage.add(None)
+    assert (usage.calls, usage.unknown, usage.input, usage.output) == (3, 1, 3, 7)
+    assert (usage.cache_write, usage.cache_read, usage.cost_usd) == (200, 100, 0.25)
+    assert str(usage).startswith(
+        "usage: 3 calls, 3 input tokens (+200 cache write, 100 cache read)"
+    )
+    assert str(usage).endswith("$0.2500; 1 calls reported no usage")
+
+
+def test_review_file_reports_usage_even_when_it_fails(capsys: pytest.CaptureFixture[str]) -> None:
+    answer = review_file(
+        FILE, PROMPT, ["m"], run=lambda a, t: _json_reply(accept_all(a, t)), parallel=1
+    )
+    assert answer == f"{A} | accept -\n{B} | accept -\n{C} | accept -\n"
+    assert "usage: 3 calls, 9 input tokens (+300 cache write, 150 cache read)," in (
+        capsys.readouterr().err
+    )
+
+    def slow_after_a(argv: Sequence[str], text: str) -> str:
+        if A not in _urls(text):
+            time.sleep(0.5)  # the review has failed on A and cancelled C by the time B ends
+        return _json_reply("?")
+
+    with pytest.raises(ReviewError, match="feed 1/3"):
+        review_file(FILE, PROMPT, ["m"], retries=1, parallel=1, run=slow_after_a)
+    err = capsys.readouterr().err
+    assert "usage: " in err and "feed 3/3" not in err  # the last feed is never asked
