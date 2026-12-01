@@ -162,13 +162,15 @@ class Decision:
 def parse_decisions(text: str) -> dict[str, Decision]:
     """The model's answer, by URL. Blank lines and code fences (```) are ignored; anything else
     must be `<url> [| <note> |] <accept|reject|unsure> <reason or ->`: the URL is the first
-    word, the verdict and reason the last two, the note what lies between. ReviewError
-    otherwise."""
+    word, the verdict and reason the last two, the note what lies between. A `url:` before the URL
+    (copied from the feed's YAML) is dropped. ReviewError otherwise."""
     decisions: dict[str, Decision] = {}
     for number, line in enumerate(text.splitlines(), 1):
         if not line.strip() or line.strip().startswith("```"):
             continue
         fields = line.split()
+        if fields[0] == "url:":
+            fields = fields[1:]
         if len(fields) < 3:
             raise ReviewError(f"line {number}: expected '<url> | <note> | <verdict> <reason or ->'")
         url, word, reason = fields[0], fields[-2], fields[-1]

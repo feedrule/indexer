@@ -98,6 +98,9 @@ def test_the_note_between_url_and_verdict_is_kept_apart() -> None:
     assert a == (A, Decision("accept", None, "who: a person | for: anyone"))
     assert b == (f"{B}#x|y", Decision("reject", "seo", "who: a shop"))
     assert c == (C, Decision("unsure", None, ""))
+    assert parse_decisions(f"url: {A} | who: me | accept -") == parse_decisions(
+        f"{A} | who: me | accept -"
+    )
 
 
 def test_review_file_keeps_the_notes() -> None:
