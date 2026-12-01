@@ -21,6 +21,7 @@ from indexer.proposals.review import (
     apply_decisions,
     apply_file,
     parse_decisions,
+    parse_reply,
     reply,
     review_file,
     reviewer_feeds,
@@ -98,14 +99,44 @@ def test_the_note_between_url_and_verdict_is_kept_apart() -> None:
     assert a == (A, Decision("accept", None, "who: a person | for: anyone"))
     assert b == (f"{B}#x|y", Decision("reject", "seo", "who: a shop"))
     assert c == (C, Decision("unsure", None, ""))
-    assert parse_decisions(f"url: {A} | who: me | accept -") == parse_decisions(
-        f"{A} | who: me | accept -"
-    )
+
+
+@pytest.mark.parametrize(
+    ("reply_text", "decision"),
+    [
+        (
+            "who: a person | for: anyone | accept -",
+            Decision("accept", None, "who: a person | for: anyone"),
+        ),
+        (
+            "`who: a shop | reject seo`\n",
+            Decision("reject", "seo", "who: a shop"),
+        ),  # as the examples
+        ("```\n\nunsure -\n```", Decision("unsure", None, "")),
+    ],
+)
+def test_the_model_s_reply_is_one_line_without_a_url(reply_text: str, decision: Decision) -> None:
+    assert parse_reply(reply_text) == decision
+
+
+@pytest.mark.parametrize(
+    ("reply_text", "match"),
+    [
+        ("", "expected one line, got 0"),
+        ("who: a | accept -\nwho: b | accept -", "expected one line, got 2"),
+        ("accept", "expected '<note>"),
+        (f"{A} | who: a | accept", "unknown verdict"),
+        ("who: a | reject boring", "unknown reason"),
+    ],
+)
+def test_a_bad_reply_fails(reply_text: str, match: str) -> None:
+    with pytest.raises(ReviewError, match=match):
+        parse_reply(reply_text)
 
 
 def test_review_file_keeps_the_notes() -> None:
     def reviewer(argv: Sequence[str], text: str) -> str:
-        return "".join(f"{url} |  who:   me | accept -\n" for url in _urls(text))
+        return "who:   me |  accept -\n"
 
     answer = review_file(FILE, PROMPT, ["m"], run=reviewer)
     assert answer == "".join(f"{u} | who: me | accept -\n" for u in (A, B, C))
@@ -183,7 +214,7 @@ def _urls(batch: str) -> list[str]:
 
 
 def accept_all(argv: Sequence[str], text: str) -> str:
-    return "".join(f"{url} | accept -\n" for url in _urls(text.split(PROMPT, 1)[1]))
+    return "accept -\n"
 
 
 PROMPT = "Review these.\n"
@@ -219,7 +250,7 @@ def test_review_file_asks_per_feed_and_answers_in_file_order() -> None:
 
 
 def test_a_bad_answer_is_asked_again_then_fails() -> None:
-    answers = iter([f"{A} | reject seo\n", f"{B} | reject seo\n"])  # A's line, then B's
+    answers = iter(["reject boring\n", "reject seo\n"])  # an unknown reason, then ok
 
     def reviewer(argv: Sequence[str], text: str) -> str:
         return next(answers) if B in _urls(text) else accept_all(argv, text)
@@ -232,20 +263,14 @@ def test_a_bad_answer_is_asked_again_then_fails() -> None:
 
     with pytest.raises(ReviewError, match="feed 1/3: claude exited 1"):
         review_file(FILE, PROMPT, ["m"], retries=2, run=broken)
-    with pytest.raises(ReviewError, match="expected one line, got 2"):
-        review_file(
-            FILE, PROMPT, ["m"], retries=0, run=lambda a, t: f"{A} | accept -\n{B} | accept -"
-        )
-    with pytest.raises(ReviewError, match="not for this feed's URL"):
-        review_file(FILE, PROMPT, ["m"], retries=0, run=lambda a, t: f"{C} | accept -")
+    with pytest.raises(ReviewError, match="feed 1/3: expected one line, got 2"):
+        review_file(FILE, PROMPT, ["m"], retries=0, run=lambda a, t: "accept -\naccept -")
 
 
 FAKE_REVIEWER = """
 import sys
 text = sys.stdin.read()
-for line in text.splitlines():
-    if line.startswith("url: "):
-        print(line[5:], "| who: a fake | reject other")
+print("who: a fake | reject other")
 """
 
 

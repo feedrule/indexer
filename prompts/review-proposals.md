@@ -105,36 +105,34 @@ nothing. It is not for hard calls: when there is text to read, decide, even on a
 
 ## Examples
 
-Each line is the answer for a different feed:
+The answer for some feeds, by site:
 
-```
-https://joshuapnudell.com/feed/ | who: a historian, own blog | for: readers of history and books | accept -
-https://capturedandexposed.com/feed/ | who: a genealogist | for: readers of crime history | accept -
-https://www.handsfreemama.com/feed/ | who: an author, own essays, links to own books | for: parents | accept -
-https://www.cavsconnect.com/feed/ | who: a high school's student paper | for: its school | reject notices
-https://www.lyndaleucc.org/feed/ | who: a church, sermons and prayers | for: its congregation | reject notices
-https://cvm.missouri.edu/feed/ | who: a university college, news releases | for: the press | reject press
-https://opensprinkler.com/feed/ | who: a product's maker, firmware releases | for: its customers | reject commercial
-https://www.seattleoperablog.com/feeds/posts/default | who: an opera company, essays on composers and works | for: opera lovers | accept -
-https://www.icj.org/feed/ | who: a human-rights NGO, its statements and legal briefs | for: the press | reject press
-https://www.enterprisetimes.co.uk/feed/podcast/enterprise-times/ | who: a trade site, vendors' executives on their products | for: buyers | reject commercial
-https://anubhavmunjaal.com/feed/ | who: a web consultant, stories about their clients | for: prospects | reject commercial
-https://theseventhart.info/feed/ | who: a film critic, own reviews first printed in a festival daily | for: cinephiles | accept -
-https://www.product-reviews.net/feed/ | who: a filler site, chocolate bars and patch notes | for: search engines | reject seo
-https://www.mylittlemoppet.com/feed/ | who: a parenting blogger; search-query titles and keyword categories | for: searchers | reject seo
-https://thedeliciouslife.com/feed/ | who: a food blogger; a produce list, a holidays calendar, a sponsored recipe | for: searchers | reject seo
-https://www.tusharmangl.com/feeds/posts/default | who: guest posts by company founders | for: promotion | reject seo
-https://wordlesstech.com/feed/ | who: one-line teasers of others' news | for: clicks | reject republished
-https://www.berkeleyside.org/feed | who: a well-known nonprofit newsroom, city reporting | for: anyone following Berkeley | accept -
-https://azeriobserver.az/feed/ | who: a little-known news magazine, staff reporting | for: readers of Azerbaijan news | reject other
-https://theflashtoday.com/feed/ | who: a county paper, obituaries and school sports | for: its community | reject notices
-https://fox8.com/feed/ | who: a TV station, mostly wire stories from other states | for: Cleveland viewers | reject republished
-https://thestandard.nz/feed/ | who: labour-movement bloggers, partisan politics | for: NZ politics readers | accept -
-https://www.bizpacreview.com/feed/ | who: conservative columnists, partisan commentary | for: US politics readers | accept -
-https://flabbergasted-vibes.org/feed/ | who: a collector sharing vinyl rips of commercial records as FLAC | for: downloaders | reject unsafe
-https://statelymcdanielmanor.wordpress.com/feed/ | who: a political blogger; posts claim more voters than citizens | for: US politics readers | reject unsafe
-https://www.crossrhythms.co.uk/feeds/rss.xml | only post is a title with no text | unsure -
-```
+- joshuapnudell.com: `who: a historian, own blog | for: readers of history and books | accept -`
+- capturedandexposed.com: `who: a genealogist | for: readers of crime history | accept -`
+- handsfreemama.com: `who: an author, own essays, links to own books | for: parents | accept -`
+- cavsconnect.com: `who: a high school's student paper | for: its school | reject notices`
+- lyndaleucc.org: `who: a church, sermons and prayers | for: its congregation | reject notices`
+- cvm.missouri.edu: `who: a university college, news releases | for: the press | reject press`
+- opensprinkler.com: `who: a product's maker, firmware releases | for: its customers | reject commercial`
+- seattleoperablog.com: `who: an opera company, essays on composers and works | for: opera lovers | accept -`
+- icj.org: `who: a human-rights NGO, its statements and legal briefs | for: the press | reject press`
+- enterprisetimes.co.uk: `who: a trade site, vendors' executives on their products | for: buyers | reject commercial`
+- anubhavmunjaal.com: `who: a web consultant, stories about their clients | for: prospects | reject commercial`
+- theseventhart.info: `who: a film critic, own reviews first printed in a festival daily | for: cinephiles | accept -`
+- product-reviews.net: `who: a filler site, chocolate bars and patch notes | for: search engines | reject seo`
+- mylittlemoppet.com: `who: a parenting blogger; search-query titles and keyword categories | for: searchers | reject seo`
+- thedeliciouslife.com: `who: a food blogger; a produce list, a holidays calendar, a sponsored recipe | for: searchers | reject seo`
+- tusharmangl.com: `who: guest posts by company founders | for: promotion | reject seo`
+- wordlesstech.com: `who: one-line teasers of others' news | for: clicks | reject republished`
+- berkeleyside.org: `who: a well-known nonprofit newsroom, city reporting | for: anyone following Berkeley | accept -`
+- azeriobserver.az: `who: a little-known news magazine, staff reporting | for: readers of Azerbaijan news | reject other`
+- theflashtoday.com: `who: a county paper, obituaries and school sports | for: its community | reject notices`
+- fox8.com: `who: a TV station, mostly wire stories from other states | for: Cleveland viewers | reject republished`
+- thestandard.nz: `who: labour-movement bloggers, partisan politics | for: NZ politics readers | accept -`
+- bizpacreview.com: `who: conservative columnists, partisan commentary | for: US politics readers | accept -`
+- flabbergasted-vibes.org: `who: a collector sharing vinyl rips of commercial records as FLAC | for: downloaders | reject unsafe`
+- statelymcdanielmanor.wordpress.com: `who: a political blogger; posts claim more voters than citizens | for: US politics readers | reject unsafe`
+- crossrhythms.co.uk: `only post is a title with no text | unsure -`
 
 The verdict follows from the note: a feed written for its own school, congregation or
 customers is rejected however well written it is, and a partisan feed is accepted unless its
@@ -142,22 +140,16 @@ posts promote what `unsafe` lists.
 
 ## Your answer
 
-One line, and nothing else: no heading, no summary, no code fence.
+One line, and nothing else: no URL, no heading, no summary, no code fence.
 
 ```
-<url> | who: … | for: … | accept -
-<url> | who: … | for: … | reject <reason>
-<url> | what is missing | unsure -
+who: … | for: … | accept -
+who: … | for: … | reject <reason>
+what is missing | unsure -
 ```
 
-Write the line in this order:
-
-1. The feed's `url`, copied exactly, first: it says which feed the line is about.
-2. Who writes it and for whom, from the feed's own fields, in at most 15 words.
-3. Last, the verdict that follows from what you just wrote: `accept -`, `reject <reason>` or
-   `unsure -`.
-
-Exactly one line.
+First who writes the feed and for whom, from its own fields, in at most 15 words; last, the
+verdict that follows from what you just wrote: `accept -`, `reject <reason>` or `unsure -`.
 
 ## The feed to review
 

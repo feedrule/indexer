@@ -1,16 +1,17 @@
 """Applying a model's review (prompts/review-proposals.md) to a proposal file.
 
-The model reads the file with no tools and answers one line per feed:
+The model reads one feed with no tools and answers one line (`parse_reply`):
 
-    <url> | who: ... | for: ... | accept -
-    <url> | who: ... | for: ... | reject <reason>
-    <url> | what is missing | unsure -
+    who: ... | for: ... | accept -
+    who: ... | for: ... | reject <reason>
+    what is missing | unsure -
 
-The URL comes first, so the line is tied to its feed before anything is said about it, and the
-verdict last, so the model writes who the feed is for before it decides (verdict first, it
-decided, then explained: a note "for: its school community" ended in accept). The note in between
-(optional) is kept in the answer for the person who checks the review, never written to the
-file.
+The verdict comes last, so the model writes who the feed is for before it decides (verdict first,
+it decided, then explained: a note "for: its school community" ended in accept). The model gives
+no URL: the script knows which feed it asked about, and a URL to copy was copied wrong. The
+answer for the file (`--save-answer`, or one given by hand, `parse_decisions`) is one line per
+feed, `<url> | <note> | <verdict> <reason or ->`. The note (optional) is kept in the answer for
+the person who checks the review, never written to the file.
 
 `apply_decisions` sets only the `accept`, `learn` and `reason` keys of each feed: accept gives
 `accept: true` and `learn: true`, reject `accept: false`, `learn: true` and the reason, unsure
@@ -160,32 +161,54 @@ class Decision:
 
 
 def parse_decisions(text: str) -> dict[str, Decision]:
-    """The model's answer, by URL. Blank lines and code fences (```) are ignored; anything else
+    """An answer for a file, by URL. Blank lines and code fences (```) are ignored; anything else
     must be `<url> [| <note> |] <accept|reject|unsure> <reason or ->`: the URL is the first
-    word, the verdict and reason the last two, the note what lies between. A `url:` before the URL
-    (copied from the feed's YAML) is dropped. ReviewError otherwise."""
+    word, the verdict and reason the last two, the note what lies between. ReviewError
+    otherwise."""
     decisions: dict[str, Decision] = {}
-    for number, line in enumerate(text.splitlines(), 1):
-        if not line.strip() or line.strip().startswith("```"):
-            continue
+    for number, line in _lines(text):
         fields = line.split()
-        if fields[0] == "url:":
-            fields = fields[1:]
         if len(fields) < 3:
             raise ReviewError(f"line {number}: expected '<url> | <note> | <verdict> <reason or ->'")
-        url, word, reason = fields[0], fields[-2], fields[-1]
-        note = " ".join(fields[1:-2]).strip("| ")
-        verdict = next((v for v in VERDICTS if v == word), None)
-        if verdict is None:
-            raise ReviewError(f"line {number}: unknown verdict {word!r}")
-        if word == "reject" and reason not in REJECT_REASONS:
-            raise ReviewError(f"line {number}: unknown reason {reason!r}")
-        if word != "reject" and reason != "-":
-            raise ReviewError(f"line {number}: only a reject takes a reason")
+        url = fields[0]
         if url in decisions:
             raise ReviewError(f"line {number}: {url} decided twice")
-        decisions[url] = Decision(verdict, reason if verdict == "reject" else None, note)
+        decisions[url] = _decision(fields[1:], number)
     return decisions
+
+
+def parse_reply(text: str) -> Decision:
+    """The model's answer for one feed: one line, `[<note> |] <accept|reject|unsure> <reason or
+    ->`, maybe in backticks; blank lines and code fences ignored. ReviewError otherwise."""
+    lines = list(_lines(text))
+    if len(lines) != 1:
+        raise ReviewError(f"expected one line, got {len(lines)}")
+    number, line = lines[0]
+    return _decision(line.strip().strip("`").split(), number)  # `…` as in the examples
+
+
+def _lines(text: str) -> list[tuple[int, str]]:
+    return [
+        (number, line)
+        for number, line in enumerate(text.splitlines(), 1)
+        if line.strip() and not line.strip().startswith("```")
+    ]
+
+
+def _decision(fields: list[str], number: int) -> Decision:
+    """A decision from a line's words, its URL left out: the note, then the verdict and reason."""
+    if len(fields) < 2:
+        raise ReviewError(f"line {number}: expected '<note> | <verdict> <reason or ->'")
+    word, reason = fields[-2], fields[-1]
+    note = " ".join(fields[:-2]).strip("| ")
+    verdict = next((v for v in VERDICTS if v == word), None)
+    if verdict is None:
+        raise ReviewError(f"line {number}: unknown verdict {word!r}")
+    if word == "reject" and reason not in REJECT_REASONS:
+        raise ReviewError(f"line {number}: unknown reason {reason!r}")
+    if word != "reject" and reason != "-":
+        raise ReviewError(f"line {number}: only a reject takes a reason")
+    return Decision(verdict, reason if verdict == "reject" else None, note)
 
 
 def apply_decisions(text: str, decisions: Mapping[str, Decision]) -> str:
@@ -336,11 +359,7 @@ def review_file(
                     usage.add(None)
                     raise
                 usage.add(reported)
-                decided = parse_decisions(answer)
-                if len(decided) != 1:
-                    raise ReviewError(f"expected one line, got {len(decided)}")
-                if url not in decided:
-                    raise ReviewError("the line is not for this feed's URL")
+                decision = parse_reply(answer)
             except ReviewError as exc:
                 problem = str(exc)
                 print(
@@ -348,7 +367,7 @@ def review_file(
                 )
                 continue
             print(f"feed {index + 1}/{len(feeds)}: reviewed", file=sys.stderr)
-            return _line(decided[url], url) + "\n"
+            return _line(decision, url) + "\n"
         raise ReviewError(f"feed {index + 1}/{len(feeds)}: {problem}")
 
     pool = ThreadPoolExecutor(max_workers=max(1, parallel))

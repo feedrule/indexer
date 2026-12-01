@@ -255,11 +255,13 @@ with `textContent`, linking only http(s) URLs.
 
 **A first pass by a model.** `prompts/review-proposals.md` asks a model (Haiku is enough) to
 judge a feed of a file, with no tools: it gets the prompt and the feed's text and answers one
-line, `<url> | who: … | for: … | <verdict>`, the verdict being `accept -`, `reject
-<reason>` or `unsure -`. The URL comes first, tying the line to its feed; the note (who writes the
-feed and for whom, the test the prompt asks first) before the verdict, so the model decides after
-saying it. With the verdict first, Haiku wrote "for: its school community" and accepted. The note is kept in the answer for whoever checks
-it, never written to the file. `indexer review FILE`
+line, `who: … | for: … | <verdict>`, the verdict being `accept -`, `reject <reason>` or
+`unsure -`, with no URL: the script knows which feed it asked about and adds it, so the answer for
+the file is `<url> | who: … | for: … | <verdict>` per feed (asked to copy the URL, Haiku now and
+then copied the `url:` key with it). The note (who writes the feed and for whom, the test the
+prompt asks first) comes before the verdict, so the model decides after saying it. With the
+verdict first, Haiku wrote "for: its school community" and accepted. The note is kept in the
+answer for whoever checks it, never written to the file. `indexer review FILE`
 asks it one feed per call (fixed: with several feeds in a call, a note could land on a
 neighbour's URL, and now and then a feed got no line, failing the whole file). Each feed is
 rewritten for the model (`review.for_reviewer`): only the fields that are evidence (url, title, site,
