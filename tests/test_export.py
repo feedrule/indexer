@@ -256,6 +256,7 @@ def test_write_output(tmp_path: Path) -> None:
         ".nojekyll",
         "api",
         "feedrule.svg",
+        "googleb49cf20fcade157e.html",
         "index.html",
         "js-yaml.min.js",
         "preview",

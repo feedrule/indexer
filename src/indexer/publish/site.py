@@ -45,6 +45,8 @@ FEEDRULE_FORM = "https://feedrule.com/?feed="  # the email-digest form, prefille
 REPO = "https://github.com/feedrule/indexer"
 FILES = files("indexer.publish")  # the templates, stylesheet and icon sit next to this module
 ICON = "feedrule.svg"
+# Google Search Console's ownership proof for the site: it must stay at docs/<name>.
+GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
 # js-yaml 4.1.0 (MIT), dist/js-yaml.min.js of the npm package, whose sha512 integrity was checked:
 # the review page parses proposal files with it. Pinned: replace the file to update it.
 JS_YAML = "js-yaml.min.js"
