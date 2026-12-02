@@ -1,8 +1,9 @@
 """The statistics page (output/docs/stats/index.html) and its numbers (output/stats.json), written
 by `indexer stats` after `indexer export`, from what already exists: aggregates over the database
 (`DatabaseStats`, read by `Database.stats`), the export's previews and topics.txt, and the search
-index (docs/search/, written by `indexer search-index` before this). Nothing is fetched and no feed
-is named.
+index (docs/search/, written by `indexer search-index` before this), and the sizes of the
+published files (the output branch, the site in it, the search index and the posts branch's
+checkout). Nothing is fetched and no feed is named.
 
 Two populations, each section saying which: the listed feeds (the previews: what the site
 lists) and the working feeds (each URL's latest successful check in the last `success_days`
@@ -14,9 +15,11 @@ only for groups of at least MIN_GROUP feeds, so no single feed can put words on 
 template escapes them like everything else.
 """
 
+import gzip
 import json
 import math
 import re
+import statistics
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
@@ -39,6 +42,8 @@ _FETCH = FetchConfig()  # the limits every check runs with (check.yml changes on
 ACTIVE_DAYS = (7, 30, 90, 365)  # listed feeds with a post within each
 NAME_CHARS = 40  # a generator's name, cut beyond this
 DATABASE_LIMIT = 500_000_000  # bytes: Supabase's free tier (CLAUDE.md: a hard limit)
+SITE_LIMIT = 300_000_000  # bytes: the published site, docs/ (CLAUDE.md)
+FETCHED_LIMIT = 100_000  # bytes, compressed: a file the site's pages fetch (CLAUDE.md)
 
 # Generators grouped under one name: the URL WordPress writes in RSS, the name in Atom...
 _GENERATORS = {
@@ -113,8 +118,10 @@ def compute(
     output: Path,
     generated: datetime,
     success_days: int,
+    posts: Path | None = None,
 ) -> dict[str, Any]:
-    """Every number on the page, as written to stats.json."""
+    """Every number on the page, as written to stats.json. `posts` is the posts branch's
+    data/posts/ checkout, if there is one."""
     previews = _previews(output)
     published = (output / "topic" / "topics.txt").read_text(encoding="utf-8").split()
     checks = dict(db.checks)
@@ -147,6 +154,7 @@ def compute(
             "limit_bytes": DATABASE_LIMIT,
             "tables": [{"table": name, "bytes": n} for name, n in db.table_bytes],
         },
+        "files": _files(output, posts),
         "outcomes": [
             {"error": error or "ok", "checks": n}
             for error, n, _ in sorted(db.outcomes, key=lambda o: (-o[1], o[0] or ""))
@@ -205,6 +213,47 @@ def _searchable(output: Path) -> int | None:
     if not files:
         return None
     return sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in files)
+
+
+def _files(output: Path, posts: Path | None) -> dict[str, Any]:
+    """The published files' sizes as written (before Git compresses them): the output branch,
+    the site in it, the posts branch's files and the search index, file by file."""
+    search = output / "docs" / "search"
+    return {
+        "output": _tree(output),
+        "site": _tree(output / "docs"),
+        "site_limit_bytes": SITE_LIMIT,
+        "posts": _tree(posts) if posts is not None else None,
+        "search": _tree(search),
+        "fetched_limit_bytes": FETCHED_LIMIT,
+        "words": _spread(sorted((search / "words").glob("*.json"))),
+        "ids": _spread(sorted((search / "ids").glob("*.json"))),
+        "shards": _spread([search / "shards.json"] if (search / "shards.json").is_file() else []),
+    }
+
+
+def _tree(root: Path) -> dict[str, int] | None:
+    """The files under `root` and their bytes, or None if there is no such directory."""
+    if not root.is_dir():
+        return None
+    sizes = [p.stat().st_size for p in root.rglob("*") if p.is_file()]
+    return {"files": len(sizes), "bytes": sum(sizes)}
+
+
+def _spread(paths: Sequence[Path]) -> dict[str, int] | None:
+    """The sizes of these files (bytes), and the largest gzipped: about what a browser downloads."""
+    if not paths:
+        return None
+    sizes = sorted(p.stat().st_size for p in paths)
+    return {
+        "files": len(sizes),
+        "bytes": sum(sizes),
+        "min": sizes[0],
+        "median": round(statistics.median(sizes)),
+        "mean": round(statistics.fmean(sizes)),
+        "max": sizes[-1],
+        "max_gzip": max(len(gzip.compress(p.read_bytes(), mtime=0)) for p in paths),
+    }
 
 
 def _active(previews: Sequence[Mapping[str, Any]], today: date) -> list[dict[str, int]]:

@@ -1,5 +1,6 @@
 """indexer stats: write the statistics page (output/docs/stats/) and output/stats.json into the
-output `indexer export` just wrote, from the database (aggregates only) and the export's files."""
+output `indexer export` just wrote, from the database (aggregates only), the export's files and
+the posts branch's checkout (sizes only)."""
 
 import argparse
 import sys
@@ -34,6 +35,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         default=1,
         help="as for export: the footer's dates are the listed feeds' checks (default 1)",
     )
+    parser.add_argument(
+        "--posts-dir",
+        type=Path,
+        default=None,
+        help="the posts branch's data/posts/ checkout, for its size (default: none, not shown)",
+    )
     parser.add_argument("--site-url", default=SITE_URL, help=f"as for export (default {SITE_URL})")
     parser.add_argument("--data-url", default=DATA_URL, help=f"as for export (default {DATA_URL})")
     add_database_url(parser)
@@ -50,7 +57,7 @@ async def run(args: argparse.Namespace) -> int:
     async with database(args) as db:
         aggregates = await db.stats(args.success_days, args.item_years)
     generated = datetime.now(UTC)
-    stats = compute(aggregates, out, generated, args.success_days)
+    stats = compute(aggregates, out, generated, args.success_days, args.posts_dir)
     write_stats(out, stats, site_url=args.site_url, data_url=args.data_url)
     print(
         f"stats: {stats['listed']} listed feeds, {stats['checks']['working']} working feeds;"

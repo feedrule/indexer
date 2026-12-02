@@ -225,3 +225,31 @@ def test_tracked_urls_by_last_check(output: Path) -> None:
     assert "1 to 7 days ago" in html and "What became" not in html
     assert "every URL is checked again about every day." in html  # 35 inputs, 130 checks a day
     assert [a["urls"] for a in compute(db_stats(), output, NOW, 180)["last_checked"]] == [0] * 5
+
+
+def test_published_file_sizes(output: Path, tmp_path: Path) -> None:
+    out = output
+    search = out / "docs" / "search"
+    (search / "words").mkdir(parents=True)
+    (search / "ids").mkdir()
+    for i, n in enumerate((100, 300, 2_000)):
+        (search / "words" / f"{i}.json").write_bytes(b"a" * n)
+    (search / "ids" / "0.json").write_bytes(b"[]")
+    (search / "shards.json").write_bytes(b'[""]')
+    posts = tmp_path / "posts"
+    (posts / "ab").mkdir(parents=True)
+    (posts / "ab" / "x.json").write_bytes(b"{}")
+    s = compute(db_stats(), out, NOW, 180, posts)
+    f = s["files"]
+    assert f["search"] == {"files": 5, "bytes": 2_406}
+    assert f["posts"] == {"files": 1, "bytes": 2}
+    assert f["site"]["bytes"] >= 2_406 and f["output"]["bytes"] > f["site"]["bytes"]
+    words = f["words"]
+    assert (words["files"], words["min"], words["median"], words["max"]) == (3, 100, 300, 2_000)
+    assert words["mean"] == 800 and 0 < words["max_gzip"] < 2_000
+    assert f["shards"]["files"] == 1 and f["shards"]["max"] == 4
+    write_stats(out, s, site_url=SITE, data_url=DATA)
+    html = (out / "docs" / "stats" / "index.html").read_text()
+    assert 'id="files"' in html and "2.0 KB" in html and "300 B" in html
+    none = compute(db_stats(), out, NOW, 180)  # no posts checkout
+    assert none["files"]["posts"] is None

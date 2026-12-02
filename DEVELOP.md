@@ -480,7 +480,11 @@ over the last 7 days of checks, `stats_generators.sql`, `stats_domains.sql`, `st
 `stats_last_checked.sql`: the inputs by the age of their last check; and the database's size per table as `cleanup` reports it), the
 export's `previews/` and `topic/topics.txt` (the listed feeds, the topics, and the listed feeds in a
 published topic), and the search index's `ids/` (the searchable feeds; `–`
-when there is no index). Export lists the page in the sitemap and links it from
+when there is no index). Its "Published files" section gives the sizes of the files as written
+(before Git compresses them): the output branch, the site (`docs/`, against the 300 MB limit), the
+search index, and the posts branch's `data/posts/` (`--posts-dir`, mounted read-only; `–` without it);
+then, for the search index's word shards, id lists and `shards.json`: the count, smallest, median,
+mean and largest file, and the largest gzipped (against the 100 KB limit on fetched files). Export lists the page in the sitemap and links it from
 every page's links (`base.html`: GitHub, Feedrule, Statistics, API, Dataset, written once and shown
 in the top bar on wide screens, under a script-free Menu (`<details>`) with what each is on narrow ones).
 Every page's footer gives the oldest and newest of the listed feeds' latest

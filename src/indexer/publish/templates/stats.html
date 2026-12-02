@@ -19,6 +19,8 @@
 {% endfor %}
 </ul>
 {% endmacro %}
+{# a file's size in bytes, in the unit that reads best #}
+{% macro size(v) %}{% if v is none %}–{% elif v < 1000 %}{{ v }} B{% elif v < 10000 %}{{ '%.1f KB'|format(v / 1000) }}{% elif v < 1000000 %}{{ '%.0f KB'|format(v / 1000) }}{% else %}{{ mb1(v) }}{% endif %}{% endmacro %}
 {% macro n(v) %}{{ v|num if v is not none else '–' }}{% endmacro %}
 {% block body %}
 <h1>Statistics</h1>
@@ -118,4 +120,36 @@ under that domain, whatever software it runs (see Generators). Only domains with
 {%- if s.tracked %}, or {{ (d.bytes / s.tracked)|round|int|num }} bytes per feed URL tracked{% endif %}.
 Tables include their indexes; everything else is Postgres' and Liquibase's own.</p>
 {{ sized(database, d.bytes) }}
+
+<h2 id="files">Published files</h2>
+{% set f = s.files %}
+<p class="note">Everything is published from this project's GitHub repository, in two branches:
+<code>output</code>, replaced by each publish (the site in <code>docs/</code>, served by GitHub Pages, and
+the data files beside it), and <code>posts</code>, one file of recent posts per feed, kept from one publish
+to the next. Sizes of the files as written, before Git compresses them.</p>
+{% macro part(t, what, why, limit=None) %}
+<li class="tile"><span class="big">{{ size(t.bytes) if t else '–' }}</span><span class="what">{{ what }}</span>
+{%- if t and limit %}<span class="share">{{ pct(t.bytes, limit) }} of {{ mb1(limit) }}</span>{% endif %}
+<span class="why">{{ n(t.files) if t else '–' }} files. {{ why }}</span></li>
+{% endmacro %}
+<ul class="tiles minor">
+{{ part(f.site, "the site", "The pages in docs/, search index included; GitHub Pages serves at most 1 GB, this project keeps it under 300 MB.", f.site_limit_bytes) }}
+{{ part(f.search, "the search index", "docs/search/: word shards, id lists and shards.json, loaded by the search box.") }}
+{{ part(f.output, "the output branch", "The site and the data files linked on raw.githubusercontent.com (lists, OPML, previews).") }}
+{{ part(f.posts, "the posts branch", "Recent posts, one file per searchable feed.") }}
+</ul>
+
+<h3>Search index files</h3>
+<p class="note">A search loads <code>shards.json</code> (the first word of each shard), then the shard of each
+query word and the id lists of its results. Every file a page fetches stays under
+{{ size(f.fetched_limit_bytes) }} compressed: the last column is about what a browser downloads.</p>
+<div class="scroll"><table class="pct">
+<thead><tr><th>Files</th><th class="num">Count</th><th class="num">Smallest</th><th class="num">Median</th><th class="num">Mean</th><th class="num">Largest</th><th class="num">Largest, gzipped</th></tr></thead>
+<tbody>
+{% for key, label in (("words", "Word shards"), ("ids", "Id lists"), ("shards", "shards.json")) %}
+{% set t = f[key] %}
+<tr><td>{{ label }}</td>{% if t %}<td class="num">{{ t.files|num }}</td><td class="num">{{ size(t.min) }}</td><td class="num">{{ size(t.median) }}</td><td class="num">{{ size(t.mean) }}</td><td class="num">{{ size(t.max) }}</td><td class="num">{{ size(t.max_gzip) }}</td>{% else %}<td class="num" colspan="6">–</td>{% endif %}</tr>
+{% endfor %}
+</tbody>
+</table></div>
 {% endblock %}
