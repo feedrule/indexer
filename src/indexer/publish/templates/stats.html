@@ -27,13 +27,38 @@
 <p class="lead">Numbers about the feeds this site lists and the feed URLs it checks, as of
 {{ generated.date().isoformat() }}. The same numbers are in <a href="{{ data_url }}stats.json">stats.json</a>.</p>
 
+{# every h2 and h3 below, by its id (a test checks none is missing) #}
+<nav class="toc" aria-label="Contents">
+<ol>
+<li><a href="#funnel">From feed URL to listed feed</a></li>
+<li><a href="#activity">How active the listed feeds are</a></li>
+<li><a href="#growth">Feed URLs added per month</a></li>
+<li><a href="#last-checked">When the feed URLs were last checked</a></li>
+<li><a href="#developers">For developers</a>
+<ol>
+<li><a href="#caching">HTTP caching</a></li>
+<li><a href="#size">Feed size and items</a></li>
+<li><a href="#redirects">Redirects</a></li>
+<li><a href="#failures">Why checks fail</a></li>
+<li><a href="#generators">Generators</a></li>
+<li><a href="#domains">By domain</a></li>
+<li><a href="#metadata">Feed metadata</a></li>
+<li><a href="#database">Database size</a></li>
+</ol></li>
+<li><a href="#files">Published files</a>
+<ol>
+<li><a href="#search-files">Search index files</a></li>
+</ol></li>
+</ol>
+</nav>
+
 {# a funnel: each tile is a subset of the one before it, with its share of it #}
 {% macro tile(value, what, why, of=None, total=None) %}
 <li class="tile"><span class="big">{{ n(value) }}</span><span class="what">{{ what }}</span>
 {%- if of and value is not none %}<span class="share">{{ pct(value, total) }} of {{ of }}</span>{% endif %}
 <span class="why">{{ why }}</span></li>
 {% endmacro %}
-<h2 class="tiles-head">From feed URL to listed feed</h2>
+<h2 class="tiles-head" id="funnel">From feed URL to listed feed</h2>
 <ol class="tiles funnel">
 {{ tile(s.tracked, "feed URLs tracked", "Every URL collected from the sources, working or not.") }}
 {{ tile(c.working, "working", "A successful check in the last " ~ success_days ~ " days.", "tracked", s.tracked) }}
@@ -49,15 +74,15 @@
 <span class="why">Successes and failures.</span></li>
 </ul>
 
-<h2>How active the listed feeds are</h2>
+<h2 id="activity">How active the listed feeds are</h2>
 <p class="note">Listed feeds whose newest post is at most this old.</p>
 {{ bars(active, s.listed) }}
 
-<h2>Feed URLs added per month</h2>
+<h2 id="growth">Feed URLs added per month</h2>
 <p class="note">When each URL was first loaded (UTC), since the first month with any.</p>
 {{ bars(growth, growth_max, share=False) }}
 
-<h2>When the feed URLs were last checked</h2>
+<h2 id="last-checked">When the feed URLs were last checked</h2>
 <p class="note">Whatever the outcome. The oldest-checked URLs go first, so this shows how far behind the
 checks are
 {%- if s.checks_day %}{% set cycle = (s.tracked / s.checks_day)|round(0, 'ceil')|int %}: at {{ s.checks_day|num }} checks a day, every URL is checked again about every {{ 'day' if cycle == 1 else cycle|num ~ ' days' }}{% endif %}.</p>
@@ -67,12 +92,12 @@ checks are
 <p class="note">The rest is about the {{ c.working|num }} working feeds: every URL with a successful check in
 the last {{ success_days }} days, listed or not, as of its latest one.</p>
 
-<h3>HTTP caching</h3>
+<h3 id="caching">HTTP caching</h3>
 <p class="note">Validators a reader can send back (If-None-Match, If-Modified-Since) to get a short
 304 instead of the whole feed, and RSS's <code>&lt;ttl&gt;</code>.</p>
 {{ bars(caching, c.working) }}
 
-<h3>Feed size and items</h3>
+<h3 id="size">Feed size and items</h3>
 <div class="scroll"><table class="pct">
 <thead><tr><th>Percentile</th><th class="num">Feed size</th><th class="num">Items</th></tr></thead>
 <tbody>
@@ -85,35 +110,35 @@ the last {{ success_days }} days, listed or not, as of its latest one.</p>
 <code>too_large</code> and is not counted here, so the largest is at most that. Items: the entries the feed
 holds now, not how many it ever published.</p>
 
-<h3>Redirects</h3>
+<h3 id="redirects">Redirects</h3>
 <p class="note">Of the {{ c.not_crawled|num }} working feeds not from Common Crawl, those whose URL redirects.
 Feeds from Common Crawl are left out: they are stored under the URL they redirect to, so they never
 redirect and would only lower the share.</p>
 {{ bars(redirects, c.not_crawled) }}
 
-<h3>Why checks fail</h3>
+<h3 id="failures">Why checks fail</h3>
 <p class="note">The outcome of the {{ s.checks_week|num }} checks of the last 7 days. <code>too_large</code> is the size
 limit above; <code>timeout</code> means no answer within {{ s.limits.connect_s|round|int }} s to connect or
 {{ s.limits.deadline_s|round|int }} s in all (redirects and body included)
 (<a href="{{ repo }}/blob/develop/src/indexer/errors.py">what each one means</a>).</p>
 {{ bars(outcomes, s.checks_week) }}
 
-<h3>Generators</h3>
+<h3 id="generators">Generators</h3>
 <p class="note">The software the feeds say made them, without versions; only those of at least
 {{ min_group }} feeds.</p>
 {{ bars(generators, c.working) }}
 
-<h3>By domain</h3>
+<h3 id="domains">By domain</h3>
 <p class="note">Working feeds by the domain of their URL, under its public suffix: feeds on
 alice.bearblog.dev and bob.bearblog.dev both count for bearblog.dev. A blog on its own domain counts
 under that domain, whatever software it runs (see Generators). Only domains with at least
 {{ min_group }} feeds and {{ '%.1f'|format(100 * hosting_share) }}% of the working feeds.</p>
 {{ bars(hosting, c.working) }}
 
-<h3>Feed metadata</h3>
+<h3 id="metadata">Feed metadata</h3>
 {{ bars(metadata, c.working) }}
 
-<h3>Database size</h3>
+<h3 id="database">Database size</h3>
 {% set d = s.database %}
 <p class="note">Every feed URL and check is kept in one Postgres database on Supabase:
 {{ mb1(d.bytes) }}, {{ pct(d.bytes, d.limit_bytes) }} of the {{ mb1(d.limit_bytes) }} its free tier allows
@@ -139,7 +164,7 @@ to the next. Sizes of the files as written, before Git compresses them.</p>
 {{ part(f.posts, "the posts branch", "Recent posts, one file per searchable feed.") }}
 </ul>
 
-<h3>Search index files</h3>
+<h3 id="search-files">Search index files</h3>
 <p class="note">A search loads <code>shards.json</code> (the first word of each shard), then the shard of each
 query word and the id lists of its results. Every file a page fetches stays under
 {{ size(f.fetched_limit_bytes) }} compressed: the last column is about what a browser downloads.</p>

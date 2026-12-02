@@ -484,7 +484,9 @@ when there is no index). Its "Published files" section gives the sizes of the fi
 (before Git compresses them): the output branch, the site (`docs/`, against the 300 MB limit), the
 search index, and the posts branch's `data/posts/` (`--posts-dir`, mounted read-only; `–` without it);
 then, for the search index's word shards, id lists and `shards.json`: the count, smallest, median,
-mean and largest file, and the largest gzipped (against the 100 KB limit on fetched files). Export lists the page in the sitemap and links it from
+mean and largest file, and the largest gzipped (against the 100 KB limit on fetched files).
+The page opens with a table of contents linking every `h2` and `h3` by its `id` (a test checks none
+is missing). Export lists the page in the sitemap and links it from
 every page's links (`base.html`: GitHub, Feedrule, Statistics, API, Dataset, written once and shown
 in the top bar on wide screens, under a script-free Menu (`<details>`) with what each is on narrow ones).
 Every page's footer gives the oldest and newest of the listed feeds' latest

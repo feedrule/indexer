@@ -2,6 +2,7 @@
 database aggregates (no database needed)."""
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -253,3 +254,13 @@ def test_published_file_sizes(output: Path, tmp_path: Path) -> None:
     assert 'id="files"' in html and "2.0 KB" in html and "300 B" in html
     none = compute(db_stats(), out, NOW, 180)  # no posts checkout
     assert none["files"]["posts"] is None
+
+
+def test_contents_link_every_heading(output: Path) -> None:
+    write_stats(output, compute(db_stats(), output, NOW, 180), site_url=SITE, data_url=DATA)
+    html = (output / "docs" / "stats" / "index.html").read_text()
+    headings = re.findall(r"<h[23][^>]*>", html)
+    ids = [re.search(r'id="([^"]+)"', h) for h in headings]
+    assert all(ids), "a heading without an id"
+    toc = html[html.index('<nav class="toc"') : html.index("</nav>", html.index('class="toc"'))]
+    assert re.findall(r'href="#([^"]+)"', toc) == [m.group(1) for m in ids if m]
