@@ -35,6 +35,7 @@
 // accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
 // edited feed read back and checked to differ only in those keys. A feed the file already rejects
 // (accept: false with a reason or learn: true) is not shown, and its text is kept as it is in the download.
+// The feeds are shown lowest score first; the download keeps the file's order.
 // Nothing is stored: a reload starts over.
 (() => {
   const RAW = {{ raw_repo|tojson }}, REFS = {{ proposal_refs|tojson }}, REPO = {{ repo_url|tojson }};
@@ -273,7 +274,11 @@
       if (text == null) { status.textContent = `No proposal ${stamp} on its branch or on proposals.`; return; }
       const { header, pieces } = split(text);
       const feeds = pieces.map(parse);
-      const shown = feeds.flatMap((f, i) => (rejected(f) ? [] : [i]));
+      // Lowest score first (the feeds most likely to be rejected); a feed without one goes last.
+      const score = (f) => (typeof f.score === "number" ? f.score : Infinity);
+      const shown = feeds
+        .flatMap((f, i) => (rejected(f) ? [] : [i]))
+        .sort((x, y) => score(feeds[x]) - score(feeds[y]) || x - y);
       file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown };
       at = 0;
       dirty = false;

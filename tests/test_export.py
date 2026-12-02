@@ -601,6 +601,7 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert "schema: jsyaml.CORE_SCHEMA" in html
     # a feed already rejected (accept: false with a reason or learn: true) is not shown, but kept
     assert 'feed.accept === false && (line(feed.reason) !== "" || feed.learn === true)' in html
+    assert "score(feeds[x]) - score(feeds[y]) || x - y" in html  # lowest score first
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
     assert "localStorage" not in html and "sessionStorage" not in html  # nothing is stored
     assert "review" not in (out / "docs" / "sitemap.xml").read_text()

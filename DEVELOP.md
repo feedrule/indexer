@@ -248,7 +248,7 @@ git push origin proposals && git push origin --delete proposals-20261119-041105
 
 **On the site.** `review/?p=<yyyymmdd-HHMMSS>` on the website (the summary links it) lists the open
 `proposals-*` branches (GitHub's API, anonymous), loads that proposal's file from its branch over
-raw.githubusercontent.com (or, once merged, from `proposals`) and shows one feed at a time, skipping
+raw.githubusercontent.com (or, once merged, from `proposals`) and shows one feed at a time, lowest `score` first (a feed without one last; the download keeps the file's order), skipping
 the feeds the file already rejects (`accept: false` with a `reason` or `learn: true`, such as a model's first pass;
 the download keeps them as they are): Accept
 (`a`), Reject (`r`; no reason, and a reject drops any `reason` line), Unsure (`u`), Previous (`←`). "Download the file"
