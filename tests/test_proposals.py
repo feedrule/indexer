@@ -570,12 +570,7 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
         "https://s.example/feed/",
     ]
     blog = next(row for row in result.rows if row.url == "https://blog.example/feed/")
-    assert (blog.generator, blog.og_type, blog.theme, blog.tel) == (
-        "Hugo 0.120",
-        "website",
-        None,
-        0,
-    )
+    assert (blog.generator, blog.og_type, blog.theme) == ("Hugo 0.120", "website", None)
     for row in result.rows:
         if row is not blog:
             assert row.generator is row.og_type is None
@@ -649,6 +644,38 @@ async def test_proposals_checks_at_most_10_feeds_per_site_shortest_first() -> No
     assert news == sorted(f"https://news.example/rss/{'s' * i}" for i in range(1, 11))
     assert "https://b.example/feed" in asked
     assert result.candidates == 13 and result.over_site_limit == 2
+
+
+async def test_proposals_never_checks_a_feed_whose_pages_link_a_phone_number() -> None:
+    path = f"crawl-data/{OLD}/segments/1/wat/CC-MAIN-1-00000.warc.wat.gz"
+    served = {
+        _INDEX_URL: json.dumps([{"id": OLD, "to": "2021-12-09T00:00:00"}]).encode(),
+        f"{DATA_URL}crawl-data/{OLD}/wat.paths.gz": gzip.compress(path.encode()),
+    }
+    call = {"path": "A@/href", "url": "tel:+1 555 010 0199"}
+    data = wat(
+        page("https://dentist.example/", [feed_link("/feed")]),
+        page("https://dentist.example/contact/", [feed_link("/feed")], outlinks=[call]),
+        page("https://blog.example/", [feed_link("/feed")], outlinks=[{"url": "/about/"}]),
+    )
+
+    async def fetch(url: str) -> bytes:
+        return served[url]
+
+    async def fetch_slice(url: str) -> bytes:
+        return data
+
+    asked: list[str] = []
+
+    async def check(urls: Sequence[str]) -> list[CheckRow]:
+        asked.extend(urls)
+        return [checked(u, 3) for u in urls]
+
+    result = await propose(fetch, fetch_slice, check, years_ago=5, active_days=365, now=NOW)
+    # one advertising page with a phone link is enough
+    assert asked == ["https://blog.example/feed"]
+    assert (result.candidates, result.phone) == (2, 1)
+    assert [row.url for row in result.rows] == ["https://blog.example/feed"]
 
 
 async def test_proposals_skips_known_urls_before_and_after_checking() -> None:

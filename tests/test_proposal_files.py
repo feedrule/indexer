@@ -52,7 +52,6 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
                 generator="WordPress\n6.4",
                 og_type="article",
                 theme="twentytwenty",
-                tel=0,
             )
         ],
         "CC-MAIN-2021-49",
@@ -73,7 +72,6 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
         "future_dated: false\n"
         "about: Saving money with kids\n"
         "wat:\n"
-        "  tel: 0\n"
         "  generator: WordPress 6.4\n"  # one line
         "  og_type: article\n"
         "  theme: twentytwenty\n"
@@ -305,7 +303,7 @@ def test_funnel_and_rejections_summarise_a_run() -> None:
     result.rejected.update({"untitled": 3, "tracking": 1})
     assert funnel(result, 25, 243) == [
         "25 MB of x.warc.wat.gz",
-        "120 feed URLs (20 already known)",
+        "120 feed URLs (0 with a phone link, 20 already known)",
         "50 checked (stopped: enough feeds)",
         "40 working today",
         "25 with an item in the last 243 days",

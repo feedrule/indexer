@@ -4,7 +4,8 @@ active today, proposed for review.
     1. pick the crawl closest to `years_ago` and one random WAT file of it      wat.py
     2. download the file's first slice and list the feeds its pages advertise,  wat.py,
        minus those the URL rules skip                                          feed_links.py
-    3. drop the URLs we already know; at most 10 per site, the shortest first
+    3. drop the feeds whose advertising pages link a phone number (`tel:`), and
+       the URLs we already know; at most 10 per site, the shortest first
     4. check them in random order, a batch at a time, keep those that pass      filters.py
        and, of those on one site, the shortest URL
     5. stop once `max_feeds` sites have one
@@ -66,7 +67,6 @@ class Proposal:
     generator: str | None = None  # their `<meta name="generator">`
     og_type: str | None = None  # their `<meta property="og:type">`
     theme: str | None = None  # the WordPress theme they load
-    tel: int | None = None  # their `tel:` links, counted; None: not known
 
 
 @dataclass(slots=True)
@@ -74,6 +74,7 @@ class ProposalsResult:
     crawl: str
     scan: WatScan  # the WAT slice that was read
     candidates: int = 0  # distinct feed URLs
+    phone: int = 0  # advertised by pages linking a phone number (a business): skipped
     known: int = 0  # already proposed or in inputs (before or after redirects): skipped
     over_site_limit: int = 0  # new, but beyond a site's _MAX_PER_SITE shortest: not checked
     checked: int = 0  # fewer than candidates when the run stopped early
@@ -134,10 +135,12 @@ async def propose(
     result = ProposalsResult(crawl, scan)
 
     # 3. The URLs worth checking.
-    to_check = await _candidates(scan.page_feeds, result, known, rng)
+    to_check = await _candidates(scan, result, known, rng)
     log.info(
-        "%d candidates (%d already known, %d beyond %d per site), %d to check",
+        "%d candidates (%d with a phone link, %d already known, %d beyond %d per site),"
+        " %d to check",
         result.candidates,
+        result.phone,
         result.known,
         result.over_site_limit,
         _MAX_PER_SITE,
@@ -163,12 +166,18 @@ async def propose(
 
 
 async def _candidates(
-    page_feeds: Iterable[list[str]], result: ProposalsResult, known: _Known, rng: random.Random
+    scan: WatScan, result: ProposalsResult, known: _Known, rng: random.Random
 ) -> list[str]:
-    """Every page's feed links, each once, minus the URLs we already know, at most
-    _MAX_PER_SITE per site, in random order (so stopping early keeps a random subset)."""
-    urls = {url for links in page_feeds for url in links}  # one site's pages repeat its feed
+    """Every page's feed links, each once, minus those whose advertising pages link a phone
+    number and the URLs we already know, at most _MAX_PER_SITE per site, in random order (so
+    stopping early keeps a random subset)."""
+    urls = {url for links in scan.page_feeds for url in links}  # a site's pages repeat its feed
     result.candidates = len(urls)
+    # A clickable phone number marks a business, clinic, council or club: none of the 32 such
+    # feeds that reached review by 2026-12-02 was accepted (agreed 2026-12-02).
+    phone = {url for url in urls if (a := scan.advertisers.get(url)) and a.tel}
+    result.phone = len(phone)
+    urls -= phone
     already = await known(sorted(urls))
     result.known += len(already)
     new = _shortest_per_site(urls - already, _MAX_PER_SITE)
@@ -214,7 +223,6 @@ def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | N
         generator=advertisers.generator if advertisers else None,
         og_type=advertisers.og_type if advertisers else None,
         theme=advertisers.theme if advertisers else None,
-        tel=advertisers.tel if advertisers else None,
     )
 
 

@@ -186,11 +186,9 @@ def _entry(s: Proposal) -> dict[str, Any]:
 
 def _wat(s: Proposal) -> dict[str, Any]:
     """What the advertising pages said in the crawl, for people only (the model reviewing the
-    feed doesn't see it): `tel` (the count of `tel:` links), `generator`, `og_type` and
-    `theme` (the WordPress theme), each left out when unknown."""
+    feed doesn't see it): `generator`, `og_type` and `theme` (the WordPress theme), each left
+    out when unknown. (A feed whose pages link a phone number is never proposed.)"""
     wat: dict[str, Any] = {}
-    if s.tel is not None:
-        wat["tel"] = s.tel
     for key, value in (("generator", s.generator), ("og_type", s.og_type), ("theme", s.theme)):
         if text := _one_line(value, _MAX_TITLE):
             wat[key] = text
@@ -277,12 +275,12 @@ def funnel(result: ProposalsResult, slice_mb: int, active_days: int) -> list[str
     """The run's steps, from the WAT slice to the feeds that passed the rules, one line each,
     for the log and the summary file."""
     passed = len(result.rows)
-    stopped = (
-        " (stopped: enough feeds)" if result.checked < result.candidates - result.known else ""
-    )
+    to_check = result.candidates - result.phone - result.known - result.over_site_limit
+    stopped = " (stopped: enough feeds)" if result.checked < to_check else ""
     return [
         f"{slice_mb} MB of {result.scan.path.rsplit('/', 1)[-1]}",
-        f"{result.candidates} feed URLs ({result.known} already known)",
+        f"{result.candidates} feed URLs ({result.phone} with a phone link,"
+        f" {result.known} already known)",
         f"{result.checked} checked{stopped}",
         f"{result.working} working today",
         f"{result.active} with an item in the last {active_days} days",

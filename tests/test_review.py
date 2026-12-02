@@ -43,7 +43,6 @@ def proposal(url: str, title: str) -> Proposal:
         score=0.5,
         generator="WordPress 6.4",
         og_type="article",
-        tel=1,
     )
 
 

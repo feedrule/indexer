@@ -145,7 +145,11 @@ category or section feed), Bear Blog `/feed/?type=rss`, Pika `/posts_feed`, MkDo
 `/feed/@user`. Google Web
 Stories feeds (`/web-stories/`) are dropped, and so is the page's own feed (the page URL followed
 by `/feed`, a post's comments) when the page offers another. Session parameters (`sid`,
-`PHPSESSID`, `jsessionid`, ...) are removed. It checks **every** remaining link, each URL once and at most 10 per site (the shortest
+`PHPSESSID`, `jsessionid`, ...) are removed. A feed is skipped, unchecked, when any page
+advertising it links a phone number (a `tel:` link, `feed_links.Advertisers.tel`): that marks a
+business, clinic, council or club, and none of the 32 such feeds that reached review by
+2026-12-02 was accepted (agreed 2026-12-02; the summary counts them as "with a phone link"). It
+checks **every** remaining link, each URL once and at most 10 per site (the shortest
 URLs first), today with the guarded fetcher (no retries), and of the feeds
 that pass on one site it keeps the one with the shortest URL (ties by name), so one site is proposed
 once. A site is the host without `www.` (not the registrable domain, which would merge the users of
@@ -207,8 +211,7 @@ more than a day ahead, a date that is ignored), `about` (the subtitle), `posts_r
 `categories` (the 8 categories its authors used most on those posts, with counts), `authors`
 (who wrote those posts: the 5 names on most of them, with counts; names only, an email address is
 dropped; left out when no post names one; never stored), `wat` (what the pages advertising
-the feed said in the crawl, `proposals/feed_links.py`: `tel`, the count of their `tel:`
-links; `generator` and `og_type`, their most common
+the feed said in the crawl, `proposals/feed_links.py`: `generator` and `og_type`, their most common
 `<meta name="generator">` and `og:type`; `theme`, the WordPress theme most of them load
 (`/wp-content/themes/NAME/`, or `themes/pub/NAME/` on WordPress.com); each left out when unknown;
 for people only, see review below), `found_in`
