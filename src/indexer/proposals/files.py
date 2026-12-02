@@ -230,7 +230,8 @@ def log_line(s: Proposal) -> str:
 
 
 def acceptance(proposed: int, checked: int) -> str:
-    """The share of the checked feed URLs that were proposed, e.g. "0.87% (104 of 11944)"."""
+    """`proposed` as a share of `checked` (feed URLs checked or advertised), e.g. "0.87% (104 of
+    11944)"."""
     share = f"{100 * proposed / checked:.2f}%" if checked else "n/a"
     return f"{share} ({proposed} of {checked})"
 

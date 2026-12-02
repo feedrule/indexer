@@ -139,19 +139,17 @@ async def run(args: argparse.Namespace) -> int:
             print(f"warning: proposals not sorted: {exc}", file=sys.stderr)
         else:
             new = sort_by_score(new, model, result.crawl, started.date())
-    acceptance = files.acceptance(len(new), result.checked)
-    # Checked in random order, so this is also the expected share of all the advertised feed URLs.
-    steps.append(
-        f"{len(new)} proposed: {acceptance} of the checked,"
-        " a random sample of the advertised feed URLs"
-    )
+    # Of every feed URL the slice advertised (the "feed URLs" step above), however far the run
+    # got: what a slice yields, phone links, known URLs and early stops included.
+    acceptance = files.acceptance(len(new), result.candidates)
+    steps.append(f"{len(new)} proposed: {acceptance} of the advertised feed URLs")
 
     rules = ", ".join(f"{n} {label}" for n, label in rejected) or "none rejected"
     path = args.dir / files.file_name(started)
     print(f"{result.crawl}: {'; '.join(steps)} (rules: {rules}): {len(new)} proposed in {path}")
     for proposal in new:
         print(files.log_line(proposal))
-    print(f"Acceptance: {acceptance} of the checked feed URLs proposed")
+    print(f"Acceptance: {acceptance} of the advertised feed URLs proposed")
     if new:
         files.write_files(path, new, result.crawl, started)
         if args.report:
