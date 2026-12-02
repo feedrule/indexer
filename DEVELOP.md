@@ -477,7 +477,9 @@ over the last 7 days of checks, `stats_generators.sql`, `stats_domains.sql`, `st
 export's `previews/` and `topic/topics.txt` (the listed feeds, the topics, and the listed feeds in a
 published topic), and the search index's `ids/` (the searchable feeds; `–`
 when there is no index). Export lists the page in the sitemap and links it from
-the footer's See also list. Every page's footer gives the oldest and newest of the listed feeds' latest
+every page's links (`base.html`: GitHub, Feedrule, Statistics, API, Dataset, written once and shown
+in the top bar on wide screens, under a script-free Menu (`<details>`) with what each is on narrow ones).
+Every page's footer gives the oldest and newest of the listed feeds' latest
 successful checks ("Indexed between", UTC dates): export takes them from the listed feeds, and
 `indexer stats` from `stats_indexed.sql` (the same rule, so it takes `--item-years` too) into
 `stats.json`'s `indexed`. The API page (`docs/api/`, `templates/api.html`) is a tutorial, linked from

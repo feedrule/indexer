@@ -313,7 +313,10 @@ def test_header_links_the_repository(tmp_path: Path) -> None:
     index = (out / "docs" / "index.html").read_text()
     topic_page = (out / "docs" / "topic" / "css" / "index.html").read_text()
     for page in (index, topic_page):
-        assert '<a class="gh" href="https://github.com/feedrule/indexer"' in page
+        bar = page.split('<ul class="nav-bar">')[1].split("</ul>")[0]
+        assert '<a href="https://github.com/feedrule/indexer" rel="nofollow"' in bar
+    # a topic page links the site's own pages from two levels down
+    assert '<a href="../../stats/"' in topic_page and '<a href="../../api/"' in topic_page
 
 
 def test_urls_must_end_with_a_slash(tmp_path: Path) -> None:
@@ -720,15 +723,18 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
         'POSTS = "https://raw.githubusercontent.com/feedrule/indexer/posts/"' in index
     )  # excerpts
     assert index.index('id="results"') < index.index('id="found"')  # topics below the feeds
-    see = index.split('<h2 class="see">See also</h2>')[1]  # the footer, on every page
-    assert '<a href="https://feedrule.com/">Feedrule</a>' in see  # feedrule.com: followed
-    assert '<a href="stats/">Statistics</a>' in see and '<a href="api/">API</a>' in see
-    assert (
-        'rel="nofollow">GitHub</a>' in see
-        and 'blob/output/SPEC.md" rel="nofollow">Dataset</a>' in see
-    )
-    assert "statistics</a>" not in index.split("See also")[0]  # not in the lead any more
-    assert "Indexed" not in see  # no feed has a check date
+    nav = index.split('<nav class="nav"')[1].split("</nav>")[0]  # the links, on every page
+    bar, menu = nav.split('<details class="nav-menu">')  # the same links, twice
+    for links in (bar, menu):
+        assert '<a href="https://feedrule.com/"' in links  # feedrule.com: followed
+        assert '<a href="stats/"' in links and '<a href="api/"' in links
+        assert 'rel="nofollow"' in links.split(">GitHub</a>")[0].rsplit("<a ", 1)[1]
+        assert 'blob/output/SPEC.md" rel="nofollow"' in links
+    assert "<summary>Menu</summary>" in menu and "RSQL queries" in menu  # with what each is
+    assert "statistics</a>" not in index.split("<main")[1]  # not in the lead
+    footer = index.split("<footer")[1]
+    assert "See also" not in footer and "<a " not in footer
+    assert "Indexed" not in footer  # no feed has a check date
 
 
 def test_footer_gives_the_listed_feeds_check_dates(tmp_path: Path) -> None:
