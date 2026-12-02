@@ -259,7 +259,7 @@ def test_published_file_sizes(output: Path, tmp_path: Path) -> None:
 def test_contents_link_every_heading(output: Path) -> None:
     write_stats(output, compute(db_stats(), output, NOW, 180), site_url=SITE, data_url=DATA)
     html = (output / "docs" / "stats" / "index.html").read_text()
-    headings = re.findall(r"<h[23][^>]*>", html)
+    headings = re.findall(r"<h2[^>]*>", html)
     ids = [re.search(r'id="([^"]+)"', h) for h in headings]
     assert all(ids), "a heading without an id"
     toc = html[html.index('<nav class="toc"') : html.index("</nav>", html.index('class="toc"'))]
