@@ -848,4 +848,5 @@ The schema lives in `src/indexer/db/liquibase/changelog/changes/NNN-*.yaml`, eac
 `src/indexer/db/liquibase/changelog/db.changelog-master.yaml`. Never edit an existing changeset: add a new numbered file,
 list it in the master changelog, and run `docker compose run --rm liquibase`. Liquibase 5 ships no
 JDBC drivers, so `src/indexer/db/liquibase/liquibase.Dockerfile` adds the PostgreSQL driver at a pinned version,
-verified by its SHA-256 checksum.
+verified by its SHA-256 checksum. It downloads it from PgJDBC's GitHub release (`REL<version>`), not
+Maven Central, which intermittently fails downloads from GitHub's runners; bump the URL with the version.
