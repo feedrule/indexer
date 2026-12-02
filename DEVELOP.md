@@ -400,7 +400,10 @@ file from `--posts-url`, builds the page with `textContent` only and links only 
 not in the sitemap), `js-yaml.min.js`, `style.css` and `feedrule.svg` (package data:
 `src/indexer/publish/style.css`, `src/indexer/publish/feedrule.svg`), `googleb49cf20fcade157e.html`
 (Google Search Console's ownership proof, copied as is from the package), `sitemap.xml` and `.nojekyll`. Topic pages with fewer than 3 feeds are marked `noindex` and left out of
-the sitemap (near-empty pages would count as thin content); they are still linked and searchable. Pages link
+the sitemap (near-empty pages would count as thin content); they are still linked and searchable. The sitemap has 25 URLs at most:
+the index, stats and API pages, and the hand-picked topics in `src/indexer/publish/sitemap-topics.txt`
+(22 at most, in that order; one missing or under 3 feeds is skipped). Other topic pages are indexable and
+found through links. Pages link
 `style.css?v=<hash of its content>`, so browsers load a changed stylesheet at once. GitHub Pages
 serves the `output` branch's `/docs` folder; the pages link the data files on
 raw.githubusercontent.com, so they don't count toward the Pages size limit. `--site-url` (default

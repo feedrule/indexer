@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 from defusedxml import ElementTree as SafeET
 
+from indexer.publish import site
 from indexer.publish.export import (
     LINKS_MAX,
     MARKER,
@@ -296,7 +297,8 @@ def test_small_topics_are_published_but_not_indexed(tmp_path: Path) -> None:
     rust = (docs / "topic" / "rust" / "index.html").read_text()
     assert "noindex" not in css and '<meta name="robots" content="noindex">' in rust
     sitemap = (docs / "sitemap.xml").read_text()
-    assert f"{SITE}topic/css/" in sitemap and "topic/rust/" not in sitemap
+    assert "topic/css/" not in sitemap  # indexed, but not hand-picked for the sitemap
+    assert "topic/rust/" not in sitemap
     index = (docs / "index.html").read_text()
     assert 'href="topic/rust/"' in index  # still linked and searchable
 
@@ -886,3 +888,23 @@ def test_preview_source_names_the_list() -> None:
     unknown = "https://lists.example/feeds.opml"
     assert source(unknown, "CC0-1.0") == {"name": None, "license": "CC0-1.0"}
     assert source(None) is None
+
+
+def test_sitemap_lists_only_the_hand_picked_topics(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    picked = site.sitemap_topics()
+    small = MIN_INDEXED_FEEDS - 1
+    names = [picked[0]] * MIN_INDEXED_FEEDS + [picked[1]] * small + ["css"] * MIN_INDEXED_FEEDS
+    feeds = [feed(i, name) for i, name in enumerate(names, 1)]
+    write_output(out, feeds, top=None, generated=NOW, success_days=60, item_years=5, site_url=SITE)
+    sitemap = SafeET.fromstring((out / "docs" / "sitemap.xml").read_bytes())
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    locs = [u.findtext(f"{ns}loc") for u in sitemap]
+    # picked[1] has too few feeds (noindex), css is not picked, the rest are not published
+    assert locs == [SITE, f"{SITE}stats/", f"{SITE}api/", f"{SITE}topic/{picked[0]}/"]
+
+
+def test_sitemap_topics_stay_within_25_urls() -> None:
+    picked = site.sitemap_topics()
+    assert 0 < len(picked) <= site.SITEMAP_MAX_TOPICS == 22
+    assert len(set(picked)) == len(picked)

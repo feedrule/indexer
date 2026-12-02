@@ -57,6 +57,10 @@ STYLE = "style.css"
 # Pages link the stylesheet as style.css?v=<hash of its content>: GitHub Pages lets browsers
 # cache it for 10 minutes, and a new URL makes them load a changed stylesheet right away.
 STYLE_VERSION = hashlib.sha256(FILES.joinpath(STYLE).read_bytes()).hexdigest()[:12]
+# The topics listed in the sitemap, one slug per line, hand-picked: at most SITEMAP_MAX_TOPICS,
+# so the sitemap stays at 25 URLs with the index, stats and API pages.
+SITEMAP_TOPICS = "sitemap-topics.txt"
+SITEMAP_MAX_TOPICS = 22
 # Topic pages with fewer feeds are published (and linked) but marked noindex and left out of the
 # sitemap: near-empty pages would count as thin content against the whole site. A page loses the
 # mark on its own once its topic grows.
@@ -430,11 +434,19 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
     )
 
 
+def sitemap_topics() -> list[str]:
+    """The hand-picked topic slugs listed in the sitemap, in order (SITEMAP_TOPICS)."""
+    text = FILES.joinpath(SITEMAP_TOPICS).read_text(encoding="utf-8")
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
 def render_sitemap(topics: Iterable[Topic], generated: datetime, site_url: str) -> str:
     """The index, the stats page (written by `indexer stats` after the export: publish.yml fails
-    before pushing if it does not), the API page and every indexed topic page."""
+    before pushing if it does not), the API page and the hand-picked topics (SITEMAP_TOPICS)
+    that are published and indexed. Other topic pages are left to crawlers following links."""
     urls = [site_url, f"{site_url}{STATS_PAGE}", f"{site_url}{API_PAGE}"]
-    urls += [f"{site_url}topic/{t.slug}/" for t in topics if indexed(t)]
+    by_slug = {t.slug: t for t in topics if indexed(t)}
+    urls += [f"{site_url}topic/{s}/" for s in sitemap_topics() if s in by_slug]
     return _env.get_template("sitemap.xml").render(urls=urls, day=generated.date().isoformat())
 
 
