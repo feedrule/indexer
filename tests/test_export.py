@@ -36,12 +36,14 @@ from indexer.publish.site import (
     MIN_INDEXED_FEEDS,
     PAGE_ROWS,
     SHOWN_ROWS,
+    SOURCES,
     STYLE_VERSION,
     SUBTITLE_CHARS,
     feedrule_href,
     other_topics,
     render_topic_page,
     safe_href,
+    source_counts,
 )
 
 SITE = "https://s.example/feeds/"
@@ -768,7 +770,17 @@ def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:
     )  # exact counts, not "~44,000": 1 listed
     assert '<tr><td>Unknown</td><td></td><td class="num">1</td></tr>' in index
     assert "~" not in index.split('id="sources"')[1]
+    table = index.split('id="sources"')[1].split("</table>")[0]
+    assert table.index("kagisearch/smallweb") < table.index("<td>Unknown</td>")  # Unknown last
     assert 'href="data/' not in index  # links are absolute: the site is not the repository
+
+
+def test_sources_are_sorted_by_listed_feeds() -> None:
+    feeds = [replace(feed(n), source=SOURCES[-1].url) for n in range(3)]
+    feeds += [replace(feed(9), source=SOURCES[1].url)]
+    rows = source_counts(feeds, {})
+    assert [r.source for r in rows[:2]] == [SOURCES[-1], SOURCES[1]]  # 3 listed, then 1
+    assert [r.source for r in rows[2:]] == [s for s in SOURCES[:-1] if s is not SOURCES[1]]
 
 
 def test_rows_show_the_subtitle_escaped_and_cut() -> None:

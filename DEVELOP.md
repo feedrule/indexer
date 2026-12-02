@@ -433,7 +433,7 @@ row's top right, last in the cell, labelled "Email digest by Feedrule", linking 
 `https://feedrule.com/?feed=<feed URL, percent-encoded except : and />` (`site.feedrule_link`; not
 nofollow). Untrusted text is escaped and only http(s) URLs become links (`site.safe_href`). The
 index doesn't link the `all/` files (too big); its sources table is `site.SOURCES`, updated with
-`data/sources.toml`, with exact counts (`site.source_counts`) and an Unknown row when some inputs
+`data/sources.toml`, with exact counts (`site.source_counts`), most listed feeds first, and an Unknown row (last) when some inputs
 or feeds match no entry. A preview's `source` is that entry (`site.source_of`), else `{null,
 license}`, and null for a feed not in inputs; previews hold no source URL. The preview page cuts
 post descriptions at `site.EXCERPT_CHARS` (300), says so when a feed is not listed or has no saved

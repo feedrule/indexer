@@ -119,9 +119,9 @@ class SourceCount(NamedTuple):
 
 
 def source_counts(feeds: Iterable[ListedFeed], tracked: Mapping[str, int]) -> list[SourceCount]:
-    """Per entry of SOURCES, in order, then Unknown (an inputs.source no entry matches, or a
-    feed not in inputs) if it has any: its inputs (`tracked`: inputs per inputs.source) and the
-    listed `feeds` from it."""
+    """Per entry of SOURCES, most listed feeds first (ties in SOURCES order), then Unknown (an
+    inputs.source no entry matches, or a feed not in inputs) if it has any: its inputs
+    (`tracked`: inputs per inputs.source) and the listed `feeds` from it."""
     inputs: dict[str | None, int] = {}
     for source, n in tracked.items():
         known = source_of(source)
@@ -133,6 +133,7 @@ def source_counts(feeds: Iterable[ListedFeed], tracked: Mapping[str, int]) -> li
         key = known.name if known else None
         listed[key] = listed.get(key, 0) + 1
     rows = [SourceCount(s, inputs.get(s.name, 0), listed.get(s.name, 0)) for s in SOURCES]
+    rows.sort(key=lambda row: -row.listed)  # stable: ties keep SOURCES order
     if inputs.get(None) or listed.get(None):
         rows.append(SourceCount(None, inputs.get(None, 0), listed.get(None, 0)))
     return rows
