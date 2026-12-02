@@ -64,6 +64,7 @@ class ListedFeed:
     # The latest successful check's most recent posts, [{link, title, description, date}], newest
     # first; None once cleanup has cleared them (after a few days).
     recent_posts: list[dict[str, str | None]] | None = None
+    checked_at: datetime | None = None  # the latest successful check
 
     def languages(self) -> list[str]:
         """The languages detected on the feed's items ("en"), sorted."""
@@ -326,6 +327,8 @@ def write_output(
     root = path.resolve()
     unique = {f.url: f for f in feeds}.values()
     published = {t.name: t.slug for t in topics}
+    checked = [f.checked_at for f in unique if f.checked_at is not None]
+    index_dates = site.indexed_dates((min(checked), max(checked)) if checked else None)
     docs = path / "docs"
     for topic in topics:
         directory = path / "topic" / topic.slug
@@ -347,6 +350,7 @@ def write_output(
                 opml_max=OPML_MAX,
                 links_max=LINKS_MAX,
                 published=published,
+                index_dates=index_dates,
             ),
             encoding="utf-8",
         )
@@ -376,17 +380,24 @@ def write_output(
     (docs / "preview").mkdir()
     (docs / "preview" / "index.html").write_text(
         site.render_preview_page(
-            generated, site_url=site_url, data_url=data_url, posts_url=posts_url
+            generated,
+            site_url=site_url,
+            data_url=data_url,
+            posts_url=posts_url,
+            index_dates=index_dates,
         ),
         encoding="utf-8",
     )
     (docs / "api").mkdir()
     (docs / "api" / "index.html").write_text(
-        site.render_api_page(generated, site_url=site_url), encoding="utf-8"
+        site.render_api_page(generated, site_url=site_url, index_dates=index_dates),
+        encoding="utf-8",
     )
     (docs / "review").mkdir()
     (docs / "review" / "index.html").write_text(
-        site.render_review_page(generated, site_url=site_url, data_url=data_url),
+        site.render_review_page(
+            generated, site_url=site_url, data_url=data_url, index_dates=index_dates
+        ),
         encoding="utf-8",
     )
     ranked = by_popularity(topics)
@@ -402,6 +413,7 @@ def write_output(
             data_url=data_url,
             posts_url=posts_url,
             sources=site.source_counts(everything.feeds, tracked or {}),
+            index_dates=index_dates,
         ),
         encoding="utf-8",
     )

@@ -38,6 +38,7 @@ CRAWL_LICENSE = "LicenseRef-CommonCrawl-ToU"
 _FETCH = FetchConfig()  # the limits every check runs with (check.yml changes only concurrency)
 ACTIVE_DAYS = (7, 30, 90, 365)  # listed feeds with a post within each
 NAME_CHARS = 40  # a generator's name, cut beyond this
+DATABASE_LIMIT = 500_000_000  # bytes: Supabase's free tier (CLAUDE.md: a hard limit)
 
 # Generators grouped under one name: the URL WordPress writes in RSS, the name in Atom...
 _GENERATORS = {
@@ -75,6 +76,11 @@ class DatabaseStats:
     generators: Sequence[tuple[str, int]]  # (generator as declared, working feeds)
     domains: Sequence[tuple[str, int]]  # (registrable domain, working feeds)
     inputs: Sequence[tuple[str, str, int]]  # (first seen YYYY-MM, inputs.source, inputs)
+    # the oldest and newest of the listed feeds' latest successful checks; None with no feed
+    indexed: tuple[datetime, datetime] | None = None
+    database_bytes: int = 0  # the whole database: what Supabase's limit counts
+    table_bytes: Sequence[tuple[str, int]] = ()  # (this project's table, bytes with indexes)
+    tracked: Mapping[str, int] | None = None  # the one row of stats_tracked.sql, by column
 
 
 def generator_name(raw: str) -> str | None:
@@ -124,8 +130,10 @@ def compute(
             "deadline_s": _FETCH.deadline,
             "connect_s": _FETCH.connect_timeout,
         },
+        "indexed": site.indexed_dates(db.indexed),
         "listed": len(previews),
         "topics": len(published),
+        "with_topic": _with_topic(previews, set(published)),
         "searchable": _searchable(output),
         "tracked": sum(n for _, _, n in db.inputs),
         "checks_day": sum(n for _, _, n in db.outcomes),
@@ -133,6 +141,13 @@ def compute(
         "active": _active(previews, today),
         "growth": _growth(db.inputs, today),
         "checks": checks,
+        "tracked_states": _tracked_states(db.tracked),
+        "last_checked": _last_checked(db.tracked),
+        "database": {
+            "bytes": db.database_bytes,
+            "limit_bytes": DATABASE_LIMIT,
+            "tables": [{"table": name, "bytes": n} for name, n in db.table_bytes],
+        },
         "outcomes": [
             {"error": error or "ok", "checks": n}
             for error, n, _ in sorted(db.outcomes, key=lambda o: (-o[1], o[0] or ""))
@@ -161,6 +176,34 @@ def _previews(output: Path) -> list[dict[str, Any]]:
         json.loads(p.read_text(encoding="utf-8"))
         for p in sorted((output / "previews").glob("*/*.json"))
     ]
+
+
+def _tracked_states(row: Mapping[str, int] | None) -> dict[str, int]:
+    """The tracked feed URLs by state; the four add up to every input."""
+    row = row or {}
+    return {k: row.get(k) or 0 for k in ("working", "stopped", "never_worked", "unchecked")}
+
+
+def _last_checked(row: Mapping[str, int] | None) -> list[dict[str, Any]]:
+    """The tracked feed URLs by how long ago they were last checked, whatever the outcome:
+    within 1 day, 1-7 days, 7-30 days, longer, never."""
+    row = row or {}
+    day, week, month, never = (
+        row.get(k) or 0 for k in ("checked_day", "checked_week", "checked_month", "never_checked")
+    )
+    total = sum(_tracked_states(row).values())
+    return [
+        {"ago": "1 day", "urls": day},
+        {"ago": "7 days", "urls": week - day},
+        {"ago": "30 days", "urls": month - week},
+        {"ago": "longer", "urls": total - month - never},
+        {"ago": "never", "urls": never},
+    ]
+
+
+def _with_topic(previews: Sequence[Mapping[str, Any]], published: set[str]) -> int:
+    """The listed feeds in at least one published topic (one with a folder in topic/)."""
+    return sum(1 for p in previews if published.intersection(p["topics"]))
 
 
 def _searchable(output: Path) -> int | None:

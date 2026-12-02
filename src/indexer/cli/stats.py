@@ -28,6 +28,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         default=180,
         help="a working feed had a successful check within this many days (default 180)",
     )
+    parser.add_argument(
+        "--item-years",
+        type=int,
+        default=1,
+        help="as for export: the footer's dates are the listed feeds' checks (default 1)",
+    )
     parser.add_argument("--site-url", default=SITE_URL, help=f"as for export (default {SITE_URL})")
     parser.add_argument("--data-url", default=DATA_URL, help=f"as for export (default {DATA_URL})")
     add_database_url(parser)
@@ -38,11 +44,11 @@ async def run(args: argparse.Namespace) -> int:
     if not (out / MARKER).is_file() or not (out / "topic" / "topics.txt").is_file():
         print(f"error: {out} is not an export's output: run indexer export first", file=sys.stderr)
         return 1
-    if args.success_days < 1:
-        print("error: --success-days must be positive", file=sys.stderr)
+    if min(args.success_days, args.item_years) < 1:
+        print("error: --success-days and --item-years must be positive", file=sys.stderr)
         return 2
     async with database(args) as db:
-        aggregates = await db.stats(args.success_days)
+        aggregates = await db.stats(args.success_days, args.item_years)
     generated = datetime.now(UTC)
     stats = compute(aggregates, out, generated, args.success_days)
     write_stats(out, stats, site_url=args.site_url, data_url=args.data_url)

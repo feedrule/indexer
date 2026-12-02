@@ -136,12 +136,18 @@ class Database:
         """How many inputs each inputs.source has."""
         return {str(s): int(n) for s, n in await self._rows(_query("inputs_by_source"), {})}
 
-    async def stats(self, success_days: int) -> DatabaseStats:
+    async def stats(self, success_days: int, item_years: int) -> DatabaseStats:
         """Aggregates for the statistics page: the working feeds (a successful check in the last
         `success_days` days) as of their latest such check (redirects: only those not from
         Common Crawl), the checks of the last 7 days by outcome, the working feeds' generators
-        and domains, and the inputs per month and source. Only reads."""
-        params = {"success_days": success_days, "crawl_license": CRAWL_LICENSE}
+        and domains, the inputs per month and source, the oldest and newest latest check of
+        the listed feeds (as `listed_feeds`), the database's size (`size`), and the inputs by
+        state and by when they were last checked. Only reads."""
+        params = {
+            "success_days": success_days,
+            "item_years": item_years,
+            "crawl_license": CRAWL_LICENSE,
+        }
         cur = self._conn.cursor(row_factory=dict_row)
         await cur.execute(_query("stats_checks"), params)
         checks = await cur.fetchone() or {}
@@ -155,7 +161,14 @@ class Database:
         inputs = [
             (str(m), str(s), int(n)) for m, s, n in await self._rows(_query("stats_inputs"), params)
         ]
-        return DatabaseStats(checks, outcomes, generators, domains, inputs)
+        [(oldest, newest)] = await self._rows(_query("stats_indexed"), params)
+        indexed = None if oldest is None or newest is None else (oldest, newest)
+        size = await self.size()
+        await cur.execute(_query("stats_tracked"), params)
+        tracked = await cur.fetchone() or {}
+        return DatabaseStats(
+            checks, outcomes, generators, domains, inputs, indexed, size.total, size.tables, tracked
+        )
 
     async def _rows(self, query: str, params: Mapping[str, object]) -> list[tuple[Any, ...]]:
         cur = await self._conn.execute(query, params)

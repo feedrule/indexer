@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Iterable, Mapping, Sequence
-from datetime import datetime
+from datetime import UTC, datetime
 from importlib.resources import files
 from typing import TYPE_CHECKING, Any, NamedTuple
 from urllib.parse import quote, urlsplit
@@ -186,6 +186,7 @@ def render_topic_page(
     opml_max: int,
     links_max: int,
     published: Mapping[str, str] | None = None,
+    index_dates: Mapping[str, str] | None = None,
 ) -> str:
     """`published` maps the name of each topic with a page to its slug (a feed's other topics
     link to theirs)."""
@@ -200,6 +201,7 @@ def render_topic_page(
         canonical=f"{site_url}topic/{topic.slug}/",
         root="../../",
         generated=generated,
+        index_dates=index_dates,
         data_url=data_url,
         topic=topic.name,
         total=total,
@@ -229,6 +231,15 @@ def indexed(topic: Topic) -> bool:
     return len(topic.feeds) >= MIN_INDEXED_FEEDS
 
 
+def indexed_dates(checks: tuple[datetime, datetime] | None) -> dict[str, str] | None:
+    """The footer's "Indexed between": the oldest and newest of the listed feeds' latest
+    successful checks, as UTC dates (YYYY-MM-DD); None with no listed feed."""
+    if checks is None:
+        return None
+    oldest, newest = (c.astimezone(UTC).date().isoformat() for c in checks)
+    return {"oldest": oldest, "newest": newest}
+
+
 def render_index(
     topics: Sequence[Topic],
     listed: int,
@@ -241,6 +252,7 @@ def render_index(
     data_url: str,
     posts_url: str,
     sources: Sequence[SourceCount] = (),
+    index_dates: Mapping[str, str] | None = None,
 ) -> str:
     """`sources`: the sources table's rows (`source_counts`). The search box reads the matching
     feeds' previews from `data_url` and their posts files (for excerpts) from `posts_url`."""
@@ -254,6 +266,7 @@ def render_index(
         canonical=site_url,
         root="",
         generated=generated,
+        index_dates=index_dates,
         data_url=data_url,
         posts_url=posts_url,
         total=total,
@@ -271,7 +284,12 @@ def render_index(
 
 
 def render_preview_page(
-    generated: datetime, *, site_url: str, data_url: str, posts_url: str
+    generated: datetime,
+    *,
+    site_url: str,
+    data_url: str,
+    posts_url: str,
+    index_dates: Mapping[str, str] | None = None,
 ) -> str:
     """The one preview page (docs/preview/index.html): its script reads ?sha=<64 hex>, fetches
     the feed's preview from `data_url` and its posts file from `posts_url`, and shows them.
@@ -282,6 +300,7 @@ def render_preview_page(
         canonical=f"{site_url}preview/",
         root="../",
         generated=generated,
+        index_dates=index_dates,
         data_url=data_url,
         posts_url=posts_url,
         feedrule_form=FEEDRULE_FORM,
@@ -290,7 +309,13 @@ def render_preview_page(
     )
 
 
-def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> str:
+def render_review_page(
+    generated: datetime,
+    *,
+    site_url: str,
+    data_url: str,
+    index_dates: Mapping[str, str] | None = None,
+) -> str:
     """The proposal review page (docs/review/index.html): its script lists the open proposals-*
     branches, loads one's file from raw.githubusercontent.com (or a merged one from the
     proposals branch), shows one feed at a time to accept, reject (no reason: a reject drops
@@ -302,6 +327,7 @@ def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> 
         canonical=f"{site_url}review/",
         root="../",
         generated=generated,
+        index_dates=index_dates,
         data_url=data_url,
         raw_repo=RAW_REPO,
         proposal_refs=PROPOSAL_REFS,
@@ -311,7 +337,9 @@ def render_review_page(generated: datetime, *, site_url: str, data_url: str) -> 
     )
 
 
-def render_api_page(generated: datetime, *, site_url: str) -> str:
+def render_api_page(
+    generated: datetime, *, site_url: str, index_dates: Mapping[str, str] | None = None
+) -> str:
     """The API page (docs/api/index.html): a tutorial whose examples build on each other, with
     illustrative outputs."""
     return _env.get_template("api.html").render(
@@ -321,6 +349,7 @@ def render_api_page(generated: datetime, *, site_url: str) -> str:
         canonical=f"{site_url}{API_PAGE}",
         root="../",
         generated=generated,
+        index_dates=index_dates,
     )
 
 
@@ -342,6 +371,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         canonical=f"{site_url}{STATS_PAGE}",
         root="../",
         generated=datetime.fromisoformat(s["generated"]),
+        index_dates=s.get("indexed"),
         data_url=data_url,
         s=s,
         c=c,
@@ -366,6 +396,34 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
         outcomes=[(o["error"], o["checks"], None) for o in s["outcomes"]],
         generators=[(g["name"], g["feeds"], None) for g in s["generators"]],
         hosting=[(h["domain"], h["feeds"], None) for h in s["hosting"]],
+        database=[(t["table"], t["bytes"], None) for t in s["database"]["tables"]]
+        + [
+            (
+                "Everything else",
+                s["database"]["bytes"] - sum(t["bytes"] for t in s["database"]["tables"]),
+                None,
+            )
+        ],
+        states=[
+            ("Working", s["tracked_states"]["working"], None),
+            ("Stopped working", s["tracked_states"]["stopped"], None),
+            ("Never worked", s["tracked_states"]["never_worked"], None),
+            ("Not checked yet", s["tracked_states"]["unchecked"], None),
+        ],
+        last_checked=[
+            (
+                {
+                    "1 day": "In the last 24 hours",
+                    "7 days": "1 to 7 days ago",
+                    "30 days": "7 to 30 days ago",
+                    "longer": "Longer ago",
+                    "never": "Never",
+                }[a["ago"]],
+                a["urls"],
+                None,
+            )
+            for a in s["last_checked"]
+        ],
         metadata=[
             ("An icon or logo", c["image"], None),
             ("Rights or a license", c["rights"], None),

@@ -10,19 +10,42 @@
 {% macro pct(value, total) %}{{ '%.0f'|format(100 * value / total) if total else 0 }}%{% endmacro %}
 {% macro kb(v) %}{{ '%.0f KB'|format(v / 1000) if v is not none else '–' }}{% endmacro %}
 {% macro mb(v) %}{{ '%.0f MB'|format(v / 1048576) }}{% endmacro %}
+{% macro mb1(v) %}{{ '%.0f MB'|format(v / 1000000) if v >= 10000000 else '%.1f MB'|format(v / 1000000) }}{% endmacro %}
+{# bars whose values are bytes: the size and its share #}
+{% macro sized(rows, total) %}
+<ul class="bars">
+{% for label, value, href in rows %}
+<li><span class="label">{{ label }}</span><span class="track"><span class="fill" style="width:{{ '%.1f'|format(100 * value / total if total else 0) }}%"></span></span><span class="value">{{ mb1(value) }} · {{ pct(value, total) }}</span></li>
+{% endfor %}
+</ul>
+{% endmacro %}
 {% macro n(v) %}{{ v|num if v is not none else '–' }}{% endmacro %}
 {% block body %}
 <h1>Statistics</h1>
 <p class="lead">Numbers about the feeds this site lists and the feed URLs it checks, as of
 {{ generated.date().isoformat() }}. The same numbers are in <a href="{{ data_url }}stats.json">stats.json</a>.</p>
 
-<div class="tiles">
-<p class="tile"><span class="big">{{ s.listed|num }}</span><span class="what">feeds listed</span></p>
-<p class="tile"><span class="big">{{ s.topics|num }}</span><span class="what">topics</span></p>
-<p class="tile"><span class="big">{{ n(s.searchable) }}</span><span class="what">feeds searchable</span></p>
-<p class="tile"><span class="big">{{ s.tracked|num }}</span><span class="what">feed URLs tracked</span></p>
-<p class="tile"><span class="big">{{ s.checks_day|num }}</span><span class="what">checks in the last 24 hours</span></p>
-</div>
+{# a funnel: each tile is a subset of the one before it, with its share of it #}
+{% macro tile(value, what, why, of=None, total=None) %}
+<li class="tile"><span class="big">{{ n(value) }}</span><span class="what">{{ what }}</span>
+{%- if of and value is not none %}<span class="share">{{ pct(value, total) }} of {{ of }}</span>{% endif %}
+<span class="why">{{ why }}</span></li>
+{% endmacro %}
+<h2 class="tiles-head">From feed URL to listed feed</h2>
+<ol class="tiles funnel">
+{{ tile(s.tracked, "feed URLs tracked", "Every URL collected from the sources, working or not.") }}
+{{ tile(c.working, "working", "A successful check in the last " ~ success_days ~ " days.", "tracked", s.tracked) }}
+{{ tile(s.listed, "listed", "Working, with a post in the last year: what this site lists.", "working", c.working) }}
+{{ tile(s.searchable, "searchable", "Listed, with recent posts saved for the search box.", "listed", s.listed) }}
+</ol>
+<ul class="tiles minor">
+<li class="tile"><span class="big">{{ s.topics|num }}</span><span class="what">topics</span>
+<span class="why">With at least one listed feed.</span></li>
+<li class="tile"><span class="big">{{ s.with_topic|num }}</span><span class="what">listed feeds with a topic</span><span class="share">{{ pct(s.with_topic, s.listed) }} of listed</span>
+<span class="why">In at least one topic's list; the rest are only in the full list.</span></li>
+<li class="tile"><span class="big">{{ s.checks_day|num }}</span><span class="what">checks in the last 24 hours</span>
+<span class="why">Successes and failures.</span></li>
+</ul>
 
 <h2>How active the listed feeds are</h2>
 <p class="note">Listed feeds whose newest post is at most this old.</p>
@@ -31,6 +54,18 @@
 <h2>Feed URLs added per month</h2>
 <p class="note">When each URL was first loaded (UTC), since the first month with any.</p>
 {{ bars(growth, growth_max, share=False) }}
+
+<h2>What became of the feed URLs</h2>
+<p class="note">Every tracked URL, by its checks so far. Working: a successful check in the last
+{{ success_days }} days. Stopped working: it worked once, but not in that time. Never worked: checked, but every check
+failed. Not checked yet: waiting for its first check.</p>
+{{ bars(states, s.tracked) }}
+
+<h2>When the feed URLs were last checked</h2>
+<p class="note">Whatever the outcome. The oldest-checked URLs go first, so this shows how far behind the
+checks are
+{%- if s.checks_day %}{% set cycle = (s.tracked / s.checks_day)|round(0, 'ceil')|int %}: at {{ s.checks_day|num }} checks a day, every URL is checked again about every {{ 'day' if cycle == 1 else cycle|num ~ ' days' }}{% endif %}.</p>
+{{ bars(last_checked, s.tracked) }}
 
 <h2 id="developers">For developers</h2>
 <p class="note">The rest is about the {{ c.working|num }} working feeds: every URL with a successful check in
@@ -81,4 +116,12 @@ under that domain, whatever software it runs (see Generators). Only domains with
 
 <h3>Feed metadata</h3>
 {{ bars(metadata, c.working) }}
+
+<h3>Database size</h3>
+{% set d = s.database %}
+<p class="note">Every feed URL and check is kept in one Postgres database on Supabase:
+{{ mb1(d.bytes) }}, {{ pct(d.bytes, d.limit_bytes) }} of the {{ mb1(d.limit_bytes) }} its free tier allows
+{%- if s.tracked %}, or {{ (d.bytes / s.tracked)|round|int|num }} bytes per feed URL tracked{% endif %}.
+Tables include their indexes; everything else is Postgres' and Liquibase's own.</p>
+{{ sized(database, d.bytes) }}
 {% endblock %}

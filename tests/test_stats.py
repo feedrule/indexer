@@ -116,6 +116,30 @@ def test_stats_numbers(output: Path) -> None:
     out = output
     s = compute(db_stats(), out, NOW, 180)
     assert s["listed"] == 3 and s["topics"] == 2 and s["tracked"] == 35
+    assert s["with_topic"] == 2  # feed 3 has no topic
+    assert s["indexed"] is None  # no listed feed checked
+    checks = (datetime(2026, 11, 2, 23, 30, tzinfo=UTC), datetime(2026, 12, 1, 6, tzinfo=UTC))
+    dated = compute(db_stats(indexed=checks), out, NOW, 180)
+    assert dated["indexed"] == {"oldest": "2026-11-02", "newest": "2026-12-01"}
+    write_stats(out, dated, site_url=SITE, data_url=DATA)
+    html = (out / "docs" / "stats" / "index.html").read_text()
+    assert "<p>Indexed between 2026-11-02 and 2026-12-01.</p>" in html  # the footer
+    sized = compute(
+        db_stats(database_bytes=250_000_000, table_bytes=[("health_checks", 200_000_000)]),
+        out,
+        NOW,
+        180,
+    )
+    assert sized["database"] == {
+        "bytes": 250_000_000,
+        "limit_bytes": 500_000_000,
+        "tables": [{"table": "health_checks", "bytes": 200_000_000}],
+    }
+    write_stats(out, sized, site_url=SITE, data_url=DATA)
+    html = (out / "docs" / "stats" / "index.html").read_text()
+    assert "250 MB, 50% of the 500 MB its free tier allows" in html
+    assert "7,142,857 bytes per feed URL tracked" in html  # 250 MB / 35 inputs
+    assert "200 MB · 80%" in html and "50 MB · 20%" in html  # health_checks, everything else
     assert s["searchable"] is None  # no search index
     ids = out / "docs" / "search" / "ids"
     ids.mkdir(parents=True)
@@ -147,7 +171,10 @@ def test_page_and_json_are_written(output: Path) -> None:
     assert 'name="robots"' not in html
     assert f'href="{DATA}stats.json"' in html
     assert "blogspot.com" in html
-    assert '<span class="big">\u2013</span><span class="what">feeds searchable</span>' in html
+    assert (
+        '<span class="big">\u2013</span><span class="what">searchable</span><span class="why">'
+        in html
+    )  # no share
     for gone in ("Largest topics", "Languages", "Which day", "Where the feeds"):  # removed
         assert gone not in html
     assert "WordPress" in html and "<script>alert" not in html
@@ -181,3 +208,24 @@ def test_export_links_the_stats_page(output: Path) -> None:
     assert 'href="stats/"' in (docs / "index.html").read_text()
     assert 'href="../../stats/"' in (docs / "topic" / "rust" / "index.html").read_text()
     assert "/stats/</loc>" in (docs / "sitemap.xml").read_text()
+
+
+def test_tracked_urls_by_state_and_last_check(output: Path) -> None:
+    row = {
+        "working": 20,
+        "stopped": 5,
+        "never_worked": 8,
+        "unchecked": 2,  # 35 in all: the inputs of db_stats
+        "checked_day": 10,
+        "checked_week": 25,
+        "checked_month": 30,
+        "never_checked": 2,
+    }
+    s = compute(db_stats(tracked=row), output, NOW, 180)
+    assert s["tracked_states"] == {"working": 20, "stopped": 5, "never_worked": 8, "unchecked": 2}
+    assert [a["urls"] for a in s["last_checked"]] == [10, 15, 5, 3, 2]  # adds up to 35
+    write_stats(output, s, site_url=SITE, data_url=DATA)
+    html = (output / "docs" / "stats" / "index.html").read_text()
+    assert "Never worked" in html and "1 to 7 days ago" in html
+    assert "every URL is checked again about every day." in html  # 35 inputs, 130 checks a day
+    assert compute(db_stats(), output, NOW, 180)["tracked_states"]["working"] == 0  # no row

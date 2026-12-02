@@ -285,6 +285,9 @@ async def test_listed_feeds_rules() -> None:
         assert set(listed) == {base + "ok"}
         ok = listed[base + "ok"]
         assert (ok.source, ok.source_license) == ("https://lists.example/a.opml", "MIT")
+        assert ok.checked_at == now
+        oldest, newest = (await db.stats(60, 5)).indexed or (None, None)
+        assert oldest is not None and newest is not None and oldest <= now <= newest
         assert ok.recent_posts == [
             {"link": base + "ok/1", "title": "One", "description": "First post", "date": None}
         ]
@@ -490,7 +493,7 @@ async def test_stats_reads_the_aggregates() -> None:
     assert DSN is not None
     db = await Database.connect(DSN)
     try:
-        before = await db.stats(180)
+        before = await db.stats(180, 1)
         run_id = await db.start_run()
         now = datetime.now(UTC)
         for n, error in ((1, None), (2, "dns_nxdomain")):
@@ -506,7 +509,7 @@ async def test_stats_reads_the_aggregates() -> None:
                     error=error,
                 ),
             )
-        after = await db.stats(180)
+        after = await db.stats(180, 1)
         assert after.checks["working"] == (before.checks["working"] or 0) + 1
         assert after.checks["etag"] == (before.checks["etag"] or 0) + 1
         assert after.checks["bytes_p50"] is not None
