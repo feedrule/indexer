@@ -1,21 +1,22 @@
 """Applying a model's review (prompts/review-proposals.md) to a proposal file.
 
-The model reads one feed with no tools and answers one line (`parse_reply`):
+The model reads one feed with no tools, scores it from 1 to 5 and answers one line
+(`parse_reply`), its reasoning first, so it decides after saying why:
 
-    who: ... | for: ... | accept -
-    who: ... | for: ... | reject <reason>
-    what is missing | unsure -
+    reason: a hobbyist's own build logs, written for anyone into the subject | score: 4
 
-The verdict comes last, so the model writes who the feed is for before it decides (verdict first,
-it decided, then explained: a note "for: its school community" ended in accept). The model gives
-no URL: the script knows which feed it asked about, and a URL to copy was copied wrong. The
-answer for the file (`--save-answer`, or one given by hand, `parse_decisions`) is one line per
-feed, `<url> | <note> | <verdict> <reason or ->`. The note (optional) is kept in the answer for
-the person who checks the review, never written to the file.
+A score of ACCEPT_FROM (3) or more is an accept, below it a reject without a reason (the person
+who double-checks the review adds one where it helps; asked for one, the model would go back to
+fitting feeds to categories, which is where an earlier prompt was lenient). The model gives no
+URL: the script knows which feed it asked about, and a URL to copy was copied wrong. The answer
+for the file (`--save-answer`, or one given by hand, `parse_decisions`) is one line per feed,
+`<url> | <note> | <verdict> <reason or ->`, the note being `score N: <reasoning>`; a line written
+by hand may also say `unsure`, or give a reject its reason. The note (optional) is kept in the
+answer for the person who checks the review, never written to the file.
 
 `apply_decisions` sets only the `accept`, `learn` and `reason` keys of each feed: accept gives
-`accept: true` and `learn: true`, reject `accept: false`, `learn: true` and the reason, unsure
-`accept: false` and `learn: false` (no reason; a feed nobody could judge doesn't teach the
+`accept: true` and `learn: true`, reject `accept: false`, `learn: true` and the reason if any,
+unsure `accept: false` and `learn: false` (no reason; a feed nobody could judge doesn't teach the
 proposal filter). Every other line of the file stays as it was, byte for byte.
 
 The answer is untrusted (feed text may have steered the model), so it is all or nothing: an
@@ -80,6 +81,7 @@ REVIEWER = (
     "--system-prompt-file",
     PROMPT_PLACEHOLDER,
 )
+ACCEPT_FROM = 3  # the lowest score the model gives that accepts a feed
 PARALLEL = 4  # feeds reviewed at once
 RETRIES = 1  # more calls for a feed whose answer doesn't decide exactly that feed
 TIMEOUT = 600  # seconds per call
@@ -90,6 +92,7 @@ Run = Callable[[Sequence[str], str], str]
 _DOCUMENT_START = re.compile(r"^---[ \t]*$", re.MULTILINE)
 _REVIEW_KEY = re.compile(r"^(accept|learn|reason):")  # a top-level key: column 0
 _KEYS = ("accept", "learn", "reason")
+_REPLY = re.compile(r"reason:\s*(?P<reasoning>.*?)\s*\|\s*score:\s*(?P<score>[1-5])", re.I)
 
 
 class ReviewError(Exception):
@@ -156,15 +159,15 @@ def reply(stdout: str) -> tuple[str, dict[str, Any] | None]:
 @dataclass(frozen=True, slots=True)
 class Decision:
     verdict: Verdict
-    reason: str | None  # for a reject only
+    reason: str | None  # for a reject only, and optional
     note: str = ""  # the model's note (between the URL and the verdict), for people; not written
 
 
 def parse_decisions(text: str) -> dict[str, Decision]:
     """An answer for a file, by URL. Blank lines and code fences (```) are ignored; anything else
     must be `<url> [| <note> |] <accept|reject|unsure> <reason or ->`: the URL is the first
-    word, the verdict and reason the last two, the note what lies between. ReviewError
-    otherwise."""
+    word, the verdict and reason the last two (a reason for a reject only, and optional), the
+    note what lies between. ReviewError otherwise."""
     decisions: dict[str, Decision] = {}
     for number, line in _lines(text):
         fields = line.split()
@@ -178,13 +181,19 @@ def parse_decisions(text: str) -> dict[str, Decision]:
 
 
 def parse_reply(text: str) -> Decision:
-    """The model's answer for one feed: one line, `[<note> |] <accept|reject|unsure> <reason or
-    ->`, maybe in backticks; blank lines and code fences ignored. ReviewError otherwise."""
-    lines = list(_lines(text))
-    if len(lines) != 1:
-        raise ReviewError(f"expected one line, got {len(lines)}")
-    number, line = lines[0]
-    return _decision(line.strip().strip("`").split(), number)  # `…` as in the examples
+    """The model's answer for one feed: `reason: <reasoning> | score: <1-5>`, maybe in backticks,
+    blank lines and code fences ignored, its lines read as one (the reasoning may wrap). A score
+    of ACCEPT_FROM or more accepts, a lower one rejects. ReviewError otherwise."""
+    lines = _lines(text)
+    if not lines:
+        raise ReviewError("an empty answer")
+    words = " ".join(line.strip().strip("`") for _, line in lines).split()
+    match = _REPLY.fullmatch(" ".join(words))
+    if match is None:
+        raise ReviewError("expected 'reason: … | score: N', N from 1 to 5")
+    score = int(match["score"])
+    verdict: Verdict = "accept" if score >= ACCEPT_FROM else "reject"
+    return Decision(verdict, None, f"score {score}: {match['reasoning']}")
 
 
 def _lines(text: str) -> list[tuple[int, str]]:
@@ -204,11 +213,11 @@ def _decision(fields: list[str], number: int) -> Decision:
     verdict = next((v for v in VERDICTS if v == word), None)
     if verdict is None:
         raise ReviewError(f"line {number}: unknown verdict {word!r}")
-    if word == "reject" and reason not in REJECT_REASONS:
+    if word == "reject" and reason != "-" and reason not in REJECT_REASONS:
         raise ReviewError(f"line {number}: unknown reason {reason!r}")
     if word != "reject" and reason != "-":
         raise ReviewError(f"line {number}: only a reject takes a reason")
-    return Decision(verdict, reason if verdict == "reject" else None, note)
+    return Decision(verdict, None if reason == "-" else reason, note)
 
 
 def apply_decisions(text: str, decisions: Mapping[str, Decision]) -> str:

@@ -599,8 +599,8 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert "matching-refs/heads/proposals-" in html
     assert "REASONS" not in html and "data-reason" not in html  # a reject takes no reason
     assert "schema: jsyaml.CORE_SCHEMA" in html
-    # a feed already rejected (accept: false with a reason) is not shown, but kept in the download
-    assert 'feed.accept === false && line(feed.reason) !== ""' in html
+    # a feed already rejected (accept: false with a reason or learn: true) is not shown, but kept
+    assert 'feed.accept === false && (line(feed.reason) !== "" || feed.learn === true)' in html
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
     assert "localStorage" not in html and "sessionStorage" not in html  # nothing is stored
     assert "review" not in (out / "docs" / "sitemap.xml").read_text()

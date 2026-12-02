@@ -79,6 +79,15 @@ def test_only_the_review_lines_change() -> None:
     assert edited.startswith(FILE[: FILE.index("---")])  # the header comments
 
 
+def test_a_reject_may_go_without_a_reason() -> None:
+    edited = apply_decisions(
+        FILE, parse_decisions(f"{A} | reject -\n{B} | reject seo\n{C} | accept -")
+    )
+    a, b, _ = proposal_documents(edited.encode())
+    assert (a["accept"], a["learn"], "reason" in a) == (False, True, False)
+    assert b["reason"] == "seo"
+
+
 def test_a_second_review_replaces_the_first() -> None:
     once = apply_decisions(FILE, parse_decisions(ANSWER))
     again = apply_decisions(
@@ -105,14 +114,19 @@ def test_the_note_between_url_and_verdict_is_kept_apart() -> None:
     ("reply_text", "decision"),
     [
         (
-            "who: a person | for: anyone | accept -",
-            Decision("accept", None, "who: a person | for: anyone"),
+            "reason: a person's own work | score: 5",
+            Decision("accept", None, "score 5: a person's own work"),
+        ),
+        ("reason: unsure | score: 3", Decision("accept", None, "score 3: unsure")),  # the cut-off
+        ("`reason: a shop | score: 2`\n", Decision("reject", None, "score 2: a shop")),
+        (
+            "```\n\nreason: a shop,\n  its offers | score: 1\n```",  # wrapped
+            Decision("reject", None, "score 1: a shop, its offers"),
         ),
         (
-            "`who: a shop | reject seo`\n",
-            Decision("reject", "seo", "who: a shop"),
-        ),  # as the examples
-        ("```\n\nunsure -\n```", Decision("unsure", None, "")),
+            "reason: it says | score: 5 | so | score: 1",  # the last score counts
+            Decision("reject", None, "score 1: it says | score: 5 | so"),
+        ),
     ],
 )
 def test_the_model_s_reply_is_one_line_without_a_url(reply_text: str, decision: Decision) -> None:
@@ -122,11 +136,11 @@ def test_the_model_s_reply_is_one_line_without_a_url(reply_text: str, decision: 
 @pytest.mark.parametrize(
     ("reply_text", "match"),
     [
-        ("", "expected one line, got 0"),
-        ("who: a | accept -\nwho: b | accept -", "expected one line, got 2"),
-        ("accept", "expected '<note>"),
-        (f"{A} | who: a | accept", "unknown verdict"),
-        ("who: a | reject boring", "unknown reason"),
+        ("", "an empty answer"),
+        ("reason: a | score: 6", "expected 'reason"),
+        ("reason: a | score: 4 | accept", "expected 'reason"),
+        ("score: 4", "expected 'reason"),
+        ("who: a | accept -", "expected 'reason"),  # the old answer
     ],
 )
 def test_a_bad_reply_fails(reply_text: str, match: str) -> None:
@@ -136,12 +150,14 @@ def test_a_bad_reply_fails(reply_text: str, match: str) -> None:
 
 def test_review_file_keeps_the_notes() -> None:
     def reviewer(argv: Sequence[str], text: str) -> str:
-        return "who:   me |  accept -\n"
+        return "reason:   my own  | score: 2\n"
 
     answer = review_file(FILE, PROMPT, ["m"], run=reviewer)
-    assert answer == "".join(f"{u} | who: me | accept -\n" for u in (A, B, C))
+    assert answer == "".join(f"{u} | score 2: my own | reject -\n" for u in (A, B, C))
     edited = apply_decisions(FILE, parse_decisions(answer))
-    assert "who:" not in edited
+    assert "my own" not in edited and not any(
+        d.get("reason") for d in proposal_documents(edited.encode())
+    )
 
 
 def test_blank_lines_and_code_fences_are_ignored() -> None:
@@ -153,7 +169,7 @@ def test_blank_lines_and_code_fences_are_ignored() -> None:
     [
         f"{A} | maybe -",
         f"{A} | reject boring",
-        f"{A} | reject -",
+        f"{A} | unsure seo",
         f"{A} | accept seo",
         f"{A} accept",
         f"{A} | accept - because it is good",
@@ -163,7 +179,7 @@ def test_blank_lines_and_code_fences_are_ignored() -> None:
     ids=[
         "verdict",
         "reason",
-        "reject without reason",
+        "unsure with reason",
         "accept with reason",
         "two fields",
         "words after the verdict",
@@ -214,7 +230,7 @@ def _urls(batch: str) -> list[str]:
 
 
 def accept_all(argv: Sequence[str], text: str) -> str:
-    return "accept -\n"
+    return "reason: good | score: 4\n"
 
 
 PROMPT = "Review these.\n"
@@ -244,34 +260,34 @@ def test_review_file_asks_per_feed_and_answers_in_file_order() -> None:
         return accept_all(argv, text)
 
     answer = review_file(FILE, PROMPT, ["model"], parallel=2, run=reviewer)
-    assert answer == f"{A} | accept -\n{B} | accept -\n{C} | accept -\n"
+    assert answer == "".join(f"{u} | score 4: good | accept -\n" for u in (A, B, C))
     assert len(calls) == 3 and all(c.startswith(PROMPT + "\n") for c in calls)
     assert all(len(_urls(c)) == 1 for c in calls)
     assert "url: https://evil.example/" not in answer  # text inside a post is not a feed
 
 
 def test_a_bad_answer_is_asked_again_then_fails() -> None:
-    answers = iter(["reject boring\n", "reject seo\n"])  # an unknown reason, then ok
+    answers = iter(["reject seo\n", "reason: a shop | score: 1\n"])  # no score, then ok
 
     def reviewer(argv: Sequence[str], text: str) -> str:
         return next(answers) if B in _urls(text) else accept_all(argv, text)
 
     answer = review_file(FILE, PROMPT, ["m"], parallel=1, retries=1, run=reviewer)
-    assert answer.splitlines()[1] == f"{B} | reject seo"
+    assert answer.splitlines()[1] == f"{B} | score 1: a shop | reject -"
 
     def broken(argv: Sequence[str], text: str) -> str:
         raise ReviewError("claude exited 1")
 
     with pytest.raises(ReviewError, match="feed 1/3: claude exited 1"):
         review_file(FILE, PROMPT, ["m"], retries=2, run=broken)
-    with pytest.raises(ReviewError, match="feed 1/3: expected one line, got 2"):
-        review_file(FILE, PROMPT, ["m"], retries=0, run=lambda a, t: "accept -\naccept -")
+    with pytest.raises(ReviewError, match="feed 1/3: expected 'reason"):
+        review_file(FILE, PROMPT, ["m"], retries=0, run=lambda a, t: "accept -")
 
 
 FAKE_REVIEWER = """
 import sys
 text = sys.stdin.read()
-print("who: a fake | reject other")
+print("reason: a fake | score: 2")
 """
 
 
@@ -285,10 +301,10 @@ def test_the_command_runs_the_reviewer(tmp_path: Path, capsys: pytest.CaptureFix
     args += ["--reviewer", f"{sys.executable} -I {fake}", "--save-answer", str(saved)]
     assert main(args) == 0
     assert "0 accept, 3 reject, 0 unsure" in capsys.readouterr().out
-    assert saved.read_text() == "".join(f"{u} | who: a fake | reject other\n" for u in (A, B, C))
+    assert saved.read_text() == "".join(f"{u} | score 2: a fake | reject -\n" for u in (A, B, C))
     assert main([*args[:4], "--reviewer", f"{sys.executable} -I -c 'import sys; sys.exit(3)'"]) == 1
     assert "exited 3" in capsys.readouterr().err
-    assert all(d["reason"] == "other" for d in proposal_documents(path.read_bytes()))
+    assert all("reason" not in d for d in proposal_documents(path.read_bytes()))
 
 
 def _json_reply(answer: str, cost: object = 0.25, **tokens: object) -> str:
@@ -330,7 +346,7 @@ def test_review_file_reports_usage_even_when_it_fails(capsys: pytest.CaptureFixt
     answer = review_file(
         FILE, PROMPT, ["m"], run=lambda a, t: _json_reply(accept_all(a, t)), parallel=1
     )
-    assert answer == f"{A} | accept -\n{B} | accept -\n{C} | accept -\n"
+    assert answer == "".join(f"{u} | score 4: good | accept -\n" for u in (A, B, C))
     assert "usage: 3 calls, 9 input tokens (+300 cache write, 150 cache read)," in (
         capsys.readouterr().err
     )

@@ -20,7 +20,8 @@ NAME = "review"
 HELP = (
     "review every feed of a proposal FILE with a model (one call per feed, no tools) and set"
     " accept, learn and reason from its answer, or apply an ANSWER given (one '<url> | <note> |"
-    " <accept|reject|unsure> <reason or ->' line per feed); all or nothing"
+    " <accept|reject|unsure> <reason or ->' line per feed, a reject's reason optional); all or"
+    " nothing"
 )
 
 

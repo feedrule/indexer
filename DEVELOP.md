@@ -249,7 +249,7 @@ git push origin proposals && git push origin --delete proposals-20261119-041105
 **On the site.** `review/?p=<yyyymmdd-HHMMSS>` on the website (the summary links it) lists the open
 `proposals-*` branches (GitHub's API, anonymous), loads that proposal's file from its branch over
 raw.githubusercontent.com (or, once merged, from `proposals`) and shows one feed at a time, skipping
-the feeds the file already rejects (`accept: false` with a `reason`, such as a model's first pass;
+the feeds the file already rejects (`accept: false` with a `reason` or `learn: true`, such as a model's first pass;
 the download keeps them as they are): Accept
 (`a`), Reject (`r`; no reason, and a reject drops any `reason` line), Unsure (`u`), Previous (`←`). "Download the file"
 (or "Copy the file", to paste over the file on GitHub's edit page on the branch) gives the same file with `accept`, `learn` and `reason` set as `indexer review` sets them, only
@@ -261,15 +261,21 @@ and the page warns before leaving with decisions not downloaded. It parses YAML 
 integrity checked; replace the file to update it), core schema only, and shows the file's text
 with `textContent`, linking only http(s) URLs.
 
-**A first pass by a model.** `prompts/review-proposals.md` asks a model (Haiku is enough) to
-judge a feed of a file, with no tools: it gets the prompt and the feed's text and answers one
-line, `who: … | for: … | <verdict>`, the verdict being `accept -`, `reject <reason>` or
-`unsure -`, with no URL: the script knows which feed it asked about and adds it, so the answer for
-the file is `<url> | who: … | for: … | <verdict>` per feed (asked to copy the URL, Haiku now and
-then copied the `url:` key with it). The note (who writes the feed and for whom, the test the
-prompt asks first) comes before the verdict, so the model decides after saying it. With the
-verdict first, Haiku wrote "for: its school community" and accepted. The note is kept in the
-answer for whoever checks it, never written to the file. `indexer review FILE`
+**A first pass by a model.** `prompts/review-proposals.md` asks a model (Haiku is enough) one
+question about a feed, with no tools: is it a voice worth following, people writing their own work
+for anyone interested in its subject? It answers one line, `reason: … | score: N`, the reasoning
+before the 1-5 score so it decides after saying why; 3 or more is an accept, 2 or less a reject
+(`review.ACCEPT_FROM`), with no reason: the person double-checking adds one where it helps, and a
+list of reasons to pick from pulled an earlier prompt towards fitting feeds to categories. That
+earlier prompt (a who/for note, then `accept`, `reject <reason>` or `unsure`) was replaced on
+2026-12-02: against the corrected decisions, the score's AUC was 0.951 against 0.945 on
+`202612/02-061358` and 0.935 against 0.900 on `202612/01-212938`, which no prompt was tuned on (at
+3 and above, 73 of 80 good feeds kept and 13 of 120 rejects let in, against 78 and 21). There is
+no URL in the answer: the script knows which feed it asked about and adds it, so the answer for
+the file is `<url> | score N: … | <verdict> -` per feed (asked to copy the URL, Haiku now and
+then copied the `url:` key with it). The note is kept in the answer for whoever checks it, never
+written to the file; a line corrected by hand may give a reject its reason (`reject seo`) or say
+`unsure -`. `indexer review FILE`
 asks it one feed per call (fixed: with several feeds in a call, a note could land on a
 neighbour's URL, and now and then a feed got no line, failing the whole file). Each feed is
 rewritten for the model (`review.for_reviewer`): only the fields that are evidence (url, title, site,
@@ -284,14 +290,14 @@ servers, no saved session) from an empty temporary directory, so no project inst
 loaded. The prompt is the system prompt (`{prompt}`: a file holding it), replacing Claude Code's
 own: the same in every call, so it is cached once and read from the cache after, and only the feed
 is new in each call; a feed costs about a third of what it did with the prompt sent before it on
-stdin (which a command without `{prompt}` still gets). A feed whose answer isn't exactly one line for its URL, or whose
+stdin (which a command without `{prompt}` still gets). A feed whose answer isn't a reasoning and a score, or whose
 call fails, is asked again once (`--retries`), then the review fails and the file is not written.
 The reviewer answers with `--output-format json`; the review adds up its token counts and cost over
 every call, retries included, and prints them at the end (`usage: …`), even when it fails, which it
 does at the first failed feed, the others not asked. A `--reviewer` that prints plain text is read as
 the answer, its usage unknown. `--save-answer PATH` keeps the answer; `indexer review FILE ANSWER` (`-` reads stdin) applies one
 given instead. The answer is applied: accept sets `accept: true`, reject `accept: false`
-with the reason, unsure `accept: false` and `learn: false` (not a training example). It changes
+with the reason if any, unsure `accept: false` and `learn: false` (not a training example). It changes
 only those three keys, checks each edited feed reads back the same apart from them, and is all or
 nothing: an unknown verdict or reason, a URL not in the file or given twice, or a feed without a
 line leaves the file untouched (`proposals/review.py`). Then read the diff and fix what you

@@ -34,7 +34,7 @@
 // URLs become links. The download (or copy) is the original text with, for each decided feed, its
 // accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
 // edited feed read back and checked to differ only in those keys. A feed the file already rejects
-// (accept: false with a reason) is not shown, and its text is kept as it is in the download.
+// (accept: false with a reason or learn: true) is not shown, and its text is kept as it is in the download.
 // Nothing is stored: a reload starts over.
 (() => {
   const RAW = {{ raw_repo|tojson }}, REFS = {{ proposal_refs|tojson }}, REPO = {{ repo_url|tojson }};
@@ -109,9 +109,11 @@
     return edited;
   };
 
-  // Already rejected: accept: false with a reason (a model's or a person's reject). A file just
-  // proposed has accept: false and no reason on every feed; an unsure feed has no reason either.
-  const rejected = (feed) => feed.accept === false && line(feed.reason) !== "";
+  // Already rejected: accept: false with a reason or learn: true (a model's or a person's reject;
+  // a model gives none). A file just proposed has accept: false and neither on every feed; an
+  // unsure feed has learn: false.
+  const rejected = (feed) =>
+    feed.accept === false && (line(feed.reason) !== "" || feed.learn === true);
 
   let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
   let at = 0, dirty = false;
