@@ -210,22 +210,18 @@ def test_export_links_the_stats_page(output: Path) -> None:
     assert "/stats/</loc>" in (docs / "sitemap.xml").read_text()
 
 
-def test_tracked_urls_by_state_and_last_check(output: Path) -> None:
+def test_tracked_urls_by_last_check(output: Path) -> None:
     row = {
-        "working": 20,
-        "stopped": 5,
-        "never_worked": 8,
-        "unchecked": 2,  # 35 in all: the inputs of db_stats
         "checked_day": 10,
         "checked_week": 25,
         "checked_month": 30,
-        "never_checked": 2,
+        "checked_older": 3,
+        "never_checked": 2,  # 35 in all: the inputs of db_stats
     }
-    s = compute(db_stats(tracked=row), output, NOW, 180)
-    assert s["tracked_states"] == {"working": 20, "stopped": 5, "never_worked": 8, "unchecked": 2}
-    assert [a["urls"] for a in s["last_checked"]] == [10, 15, 5, 3, 2]  # adds up to 35
+    s = compute(db_stats(last_checked=row), output, NOW, 180)
+    assert [a["urls"] for a in s["last_checked"]] == [10, 15, 5, 3, 2]
     write_stats(output, s, site_url=SITE, data_url=DATA)
     html = (output / "docs" / "stats" / "index.html").read_text()
-    assert "Never worked" in html and "1 to 7 days ago" in html
+    assert "1 to 7 days ago" in html and "What became" not in html
     assert "every URL is checked again about every day." in html  # 35 inputs, 130 checks a day
-    assert compute(db_stats(), output, NOW, 180)["tracked_states"]["working"] == 0  # no row
+    assert [a["urls"] for a in compute(db_stats(), output, NOW, 180)["last_checked"]] == [0] * 5

@@ -80,7 +80,7 @@ class DatabaseStats:
     indexed: tuple[datetime, datetime] | None = None
     database_bytes: int = 0  # the whole database: what Supabase's limit counts
     table_bytes: Sequence[tuple[str, int]] = ()  # (this project's table, bytes with indexes)
-    tracked: Mapping[str, int] | None = None  # the one row of stats_tracked.sql, by column
+    last_checked: Mapping[str, int] | None = None  # the one row of stats_last_checked.sql
 
 
 def generator_name(raw: str) -> str | None:
@@ -141,8 +141,7 @@ def compute(
         "active": _active(previews, today),
         "growth": _growth(db.inputs, today),
         "checks": checks,
-        "tracked_states": _tracked_states(db.tracked),
-        "last_checked": _last_checked(db.tracked),
+        "last_checked": _last_checked(db.last_checked),
         "database": {
             "bytes": db.database_bytes,
             "limit_bytes": DATABASE_LIMIT,
@@ -178,25 +177,19 @@ def _previews(output: Path) -> list[dict[str, Any]]:
     ]
 
 
-def _tracked_states(row: Mapping[str, int] | None) -> dict[str, int]:
-    """The tracked feed URLs by state; the four add up to every input."""
-    row = row or {}
-    return {k: row.get(k) or 0 for k in ("working", "stopped", "never_worked", "unchecked")}
-
-
 def _last_checked(row: Mapping[str, int] | None) -> list[dict[str, Any]]:
     """The tracked feed URLs by how long ago they were last checked, whatever the outcome:
     within 1 day, 1-7 days, 7-30 days, longer, never."""
     row = row or {}
-    day, week, month, never = (
-        row.get(k) or 0 for k in ("checked_day", "checked_week", "checked_month", "never_checked")
+    day, week, month, older, never = (
+        row.get(k) or 0
+        for k in ("checked_day", "checked_week", "checked_month", "checked_older", "never_checked")
     )
-    total = sum(_tracked_states(row).values())
     return [
         {"ago": "1 day", "urls": day},
         {"ago": "7 days", "urls": week - day},
         {"ago": "30 days", "urls": month - week},
-        {"ago": "longer", "urls": total - month - never},
+        {"ago": "longer", "urls": older},
         {"ago": "never", "urls": never},
     ]
 

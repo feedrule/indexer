@@ -404,12 +404,6 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
                 None,
             )
         ],
-        states=[
-            ("Working", s["tracked_states"]["working"], None),
-            ("Stopped working", s["tracked_states"]["stopped"], None),
-            ("Never worked", s["tracked_states"]["never_worked"], None),
-            ("Not checked yet", s["tracked_states"]["unchecked"], None),
-        ],
         last_checked=[
             (
                 {

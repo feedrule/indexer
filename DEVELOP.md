@@ -473,8 +473,7 @@ commit, as git stores a rewritten posts file as a small delta.
 `templates/stats.html`). It reads only what exists: aggregates from the database (`Database.stats`:
 `sql/stats_checks.sql` over each URL's latest successful check in `--success-days`, `stats_errors.sql`
 over the last 7 days of checks, `stats_generators.sql`, `stats_domains.sql`, `stats_inputs.sql`,
-`stats_tracked.sql`: each input as working, stopped working, never worked or not checked yet,
-and by the age of its last check; and the database's size per table as `cleanup` reports it), the
+`stats_last_checked.sql`: the inputs by the age of their last check; and the database's size per table as `cleanup` reports it), the
 export's `previews/` and `topic/topics.txt` (the listed feeds, the topics, and the listed feeds in a
 published topic), and the search index's `ids/` (the searchable feeds; `–`
 when there is no index). Export lists the page in the sitemap and links it from
