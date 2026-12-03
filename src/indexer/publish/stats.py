@@ -87,6 +87,8 @@ class DatabaseStats:
     database_bytes: int = 0  # the whole database: what Supabase's limit counts
     table_bytes: Sequence[tuple[str, int]] = ()  # (this project's table, bytes with indexes)
     last_checked: Mapping[str, int] | None = None  # the one row of stats_last_checked.sql
+    # the rate-limited checks of the last 7 days: (registrable domain, checks, distinct feeds)
+    rate_limited: Sequence[tuple[str | None, int, int]] = ()
 
 
 def generator_name(raw: str) -> str | None:
@@ -160,6 +162,7 @@ def compute(
             {"outcome": outcome or "ok", "checks": n}
             for outcome, n, _ in sorted(db.outcomes, key=lambda o: (-o[1], o[0] or ""))
         ],
+        "rate_limited": _rate_limited(db.rate_limited),
         "generators": _groups(((generator_name(g), n) for g, n in db.generators), "name"),
         "hosting": _groups(
             ((hosting_domain(d), n) for d, n in db.domains),
@@ -275,6 +278,27 @@ def _growth(inputs: Sequence[tuple[str, str, int]], today: date) -> list[dict[st
         months.append(f"{year:04d}-{month:02d}")
         year, month = (year, month + 1) if month < 12 else (year + 1, 1)
     return [{"month": m, "inputs": added[m]} for m in months]
+
+
+def _rate_limited(rows: Iterable[tuple[str | None, int, int]]) -> dict[str, Any]:
+    """The rate-limited checks of the last 7 days, in all and by hosting domain: only the
+    TOP_GROUPS domains with at least MIN_GROUP rate-limited feeds are named."""
+    checks: defaultdict[str, int] = defaultdict(int)
+    feeds: defaultdict[str, int] = defaultdict(int)
+    total_checks = total_feeds = 0
+    for domain, n, f in rows:
+        total_checks, total_feeds = total_checks + n, total_feeds + f
+        if domain:
+            checks[hosting_domain(domain)] += n
+            feeds[hosting_domain(domain)] += f
+    named = sorted((d for d in checks if feeds[d] >= MIN_GROUP), key=lambda d: (-checks[d], d))
+    return {
+        "checks": total_checks,
+        "feeds": total_feeds,
+        "domains": [
+            {"domain": d, "checks": checks[d], "feeds": feeds[d]} for d in named[:TOP_GROUPS]
+        ],
+    }
 
 
 def _groups(

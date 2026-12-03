@@ -148,8 +148,9 @@ class Database:
         `success_days` days) as of their latest such check (redirects: only those not from
         Common Crawl), the checks of the last 7 days by outcome, the working feeds' generators
         and domains, the inputs per month and source, the oldest and newest latest check of
-        the listed feeds (as `listed_feeds`), the database's size (`size`), and the inputs by
-        when they were last checked. Only reads."""
+        the listed feeds (as `listed_feeds`), the database's size (`size`), the inputs by
+        when they were last checked, and the rate-limited checks of the last 7 days by domain.
+        Only reads."""
         params = {
             "success_days": success_days,
             "item_years": item_years,
@@ -173,6 +174,9 @@ class Database:
         size = await self.size()
         await cur.execute(_query("stats_last_checked"), params)
         last_checked = await cur.fetchone() or {}
+        rate_limited = [
+            (d, int(c), int(f)) for d, c, f in await self._rows(_query("stats_rate_limited"), {})
+        ]
         return DatabaseStats(
             checks,
             outcomes,
@@ -183,6 +187,7 @@ class Database:
             size.total,
             size.tables,
             last_checked,
+            rate_limited,
         )
 
     async def _rows(self, query: str, params: Mapping[str, object]) -> list[tuple[Any, ...]]:

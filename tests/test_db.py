@@ -492,11 +492,13 @@ async def test_size_reports_the_tables_and_posts() -> None:
 async def test_stats_reads_the_aggregates() -> None:
     assert DSN is not None
     db = await Database.connect(DSN)
+    mine = [f"https://indexer-stats-{n}.example/feed" for n in (1, 2, 3)]
     try:
+        await db.delete_urls(mine)  # a previous run's rows, if any
         before = await db.stats(180, 1)
         run_id = await db.start_run()
         now = datetime.now(UTC)
-        for n, error in ((1, None), (2, "dns_nxdomain")):
+        for n, error in ((1, None), (2, "dns_nxdomain"), (3, "rate_limited")):
             await db.insert_check(
                 run_id,
                 CheckRow(
@@ -513,6 +515,7 @@ async def test_stats_reads_the_aggregates() -> None:
         assert after.checks["working"] == (before.checks["working"] or 0) + 1
         assert after.checks["etag"] == (before.checks["etag"] or 0) + 1
         assert after.checks["bytes_p50"] is not None
+        assert ("indexer-stats-3.example", 1, 1) in after.rate_limited
         outcomes = {error: week for error, week, _ in after.outcomes}
         assert outcomes.get("dns_nxdomain", 0) >= 1 and outcomes.get(None, 0) >= 1
         assert ("indexer-stats-1.example", 1) in after.domains
@@ -520,6 +523,7 @@ async def test_stats_reads_the_aggregates() -> None:
         assert ("Indexer Stats 1.0", 1) in after.generators
         assert all(len(month) == 7 for month, _, _ in after.inputs)
     finally:
+        await db.delete_urls(mine)
         await db.close()
 
 

@@ -489,7 +489,8 @@ commit, as git stores a rewritten posts file as a small delta.
 `templates/stats.html`). It reads only what exists: aggregates from the database (`Database.stats`:
 `sql/stats_checks.sql` over each URL's latest successful check in `--success-days`, `stats_outcomes.sql`
 over the last 7 days of checks by outcome (the error, or OK (fetched), or OK (no updates) for a 304), `stats_generators.sql`, `stats_domains.sql`, `stats_inputs.sql`,
-`stats_last_checked.sql`: the inputs by the age of their last check; and the database's size per table as `cleanup` reports it), the
+`stats_last_checked.sql`: the inputs by the age of their last check; `stats_rate_limited.sql`: the
+rate-limited checks of the last 7 days by domain, named only for domains with at least 20 such feeds; and the database's size per table as `cleanup` reports it), the
 export's `previews/` and `topic/topics.txt` (the listed feeds, the topics, and the listed feeds in a
 published topic), and the search index's `ids/` (the searchable feeds; `–`
 when there is no index). Its "Published files" section gives the sizes of the files as written

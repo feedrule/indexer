@@ -364,6 +364,13 @@ def render_api_page(
 OUTCOME_LABELS = {"ok": "OK (fetched)", "not_modified": "OK (no updates)"}
 
 
+def _rate_limited_rows(r: Mapping[str, Any]) -> list[tuple[str, int, None]]:
+    """The named domains (with their rate-limited feeds), then the rest if any."""
+    rows = [(f"{d['domain']} ({d['feeds']:,} feeds)", d["checks"], None) for d in r["domains"]]
+    other = r["checks"] - sum(d["checks"] for d in r["domains"])
+    return rows + ([("Other domains", other, None)] if other else [])
+
+
 def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str) -> str:
     """The statistics page (docs/stats/index.html) from `indexer.publish.stats.compute`'s
     numbers: each list of numbers becomes rows of (label, value, link or None) for bars."""
@@ -408,6 +415,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
             (OUTCOME_LABELS.get(o["outcome"], o["outcome"]), o["checks"], None)
             for o in s["outcomes"]
         ],
+        rate_limited=_rate_limited_rows(s["rate_limited"]),
         generators=[(g["name"], g["feeds"], None) for g in s["generators"]],
         hosting=[(h["domain"], h["feeds"], None) for h in s["hosting"]],
         database=[(t["table"], t["bytes"], None) for t in s["database"]["tables"]]

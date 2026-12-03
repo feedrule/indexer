@@ -281,3 +281,28 @@ def test_check_outcomes_split_the_successes(output: Path) -> None:
     assert '<span class="label">OK (fetched)</span>' in html
     assert '<span class="label">OK (no updates)</span>' in html
     assert '<span class="label">timeout</span>' in html
+
+
+def test_rate_limits_name_only_big_domains(output: Path) -> None:
+    rows = [
+        ("alice.bearblog.dev", 3, 1),  # bearblog.dev: 2 * MIN_GROUP feeds in all
+        ("bob.bearblog.dev", 2 * MIN_GROUP + 5, 2 * MIN_GROUP - 1),
+        ("one.example", 30, 1),  # many checks, one feed: not named
+        (None, 2, 2),
+    ]
+    s = compute(db_stats(rate_limited=rows), output, NOW, 180)
+    r = s["rate_limited"]
+    assert (r["checks"], r["feeds"]) == (2 * MIN_GROUP + 40, 2 * MIN_GROUP + 3)
+    assert r["domains"] == [
+        {"domain": "bearblog.dev", "checks": 2 * MIN_GROUP + 8, "feeds": 2 * MIN_GROUP}
+    ]
+    write_stats(output, s, site_url=SITE, data_url=DATA)
+    html = (output / "docs" / "stats" / "index.html").read_text()
+    assert '<h3 id="rate-limits">Rate limits</h3>' in html
+    assert f'<span class="label">bearblog.dev ({2 * MIN_GROUP} feeds)</span>' in html
+    assert '<span class="label">Other domains</span>' in html and "one.example" not in html
+    none = compute(db_stats(), output, NOW, 180)
+    assert none["rate_limited"] == {"checks": 0, "feeds": 0, "domains": []}
+    write_stats(output, none, site_url=SITE, data_url=DATA)
+    html = (output / "docs" / "stats" / "index.html").read_text()
+    assert "No check in the last 7 days was turned away" in html
