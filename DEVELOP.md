@@ -823,7 +823,8 @@ Every URL is untrusted. indexer:
 
 Lists and Common Crawl files are downloaded through the same fetcher (with larger size limits).
 Text from feeds is escaped wherever it is published. The User-Agent is
-`indexer/<version> (awesome-rss feed health checker)`.
+`Feedrule-Indexer/<version> (+https://github.com/feedrule/indexer)`: it names the project and links
+to it, so a site's operator can see who is polling and how to reach us.
 
 ## Development
 

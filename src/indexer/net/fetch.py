@@ -30,7 +30,8 @@ from indexer.net.resolver import (
 )
 from indexer.net.validate import DEFAULT_ALLOWED_PORTS, IPPolicy, validate_url
 
-USER_AGENT = f"indexer/{__version__} (awesome-rss feed health checker)"
+# Names the project and links to it, so a site's operator can see who polls and how to reach us.
+USER_AGENT = f"Feedrule-Indexer/{__version__} (+https://github.com/feedrule/indexer)"
 ACCEPT = (
     "application/rss+xml, application/atom+xml, application/rdf+xml, "
     "application/xml;q=0.9, text/xml;q=0.9, */*;q=0.1"

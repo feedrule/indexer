@@ -191,7 +191,7 @@ async def test_no_cookies_and_honest_user_agent(make_fetcher, server: TestServer
     assert "METHOD: GET" in echoed
     assert "Cookie" not in echoed
     assert f"User-Agent: {USER_AGENT}" in echoed
-    assert "indexer" in USER_AGENT
+    assert USER_AGENT.startswith("Feedrule-Indexer/") and "(+https://github.com/" in USER_AGENT
 
 
 async def test_proxy_environment_ignored(
