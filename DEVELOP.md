@@ -641,6 +641,7 @@ To run the same steps from your machine against Supabase, put those values in a 
 | `file_size` | bytes of the final body, after decompression (on a 304: the previous successful check's, like `item_count`, `last_item_date` and `ttl`) |
 | `item_count` | number of `<item>` / `<entry>` elements |
 | `last_item_date` | newest published/updated date among the items, ignoring dates more than a day ahead (`feed.FUTURE_MARGIN`: pinned posts dated 2099 or 9999, typos); null if every date is |
+| `oldest_item_date` | oldest published/updated date among the items, ignoring future dates like `last_item_date`; `null` on a failure and on a 304 (not parsed, not carried over). Stored for later: nothing reads it yet |
 | `ttl` | RSS `<ttl>` in minutes, if present and valid |
 | `fetch_time_ms` | request start until the body is fully read, redirects included |
 | `response_time_ms` | time to the response headers of the final request |

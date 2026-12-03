@@ -282,6 +282,7 @@ def test_future_item_dates_are_ignored_and_flagged() -> None:
     </rdf:RDF>"""
     info = parse_feed(rdf, now=now)
     assert info.future_dated and info.last_item_date == datetime(2026, 11, 20, tzinfo=UTC)
+    assert info.oldest_item_date == datetime(2026, 11, 20, tzinfo=UTC)  # 3000 is not the oldest
 
 
 def test_recent_posts_carry_their_newest_date_as_a_utc_day() -> None:
@@ -366,3 +367,26 @@ def test_a_longer_limit_than_the_default_keeps_more_text() -> None:
     info = parse_feed(f"{rss}</channel></rss>".encode())
     assert info.title is not None and len(info.title) == MAX_TEXT_LEN
     assert info.subtitle is not None and len(info.subtitle) == MAX_SUBTITLE_LEN > MAX_TEXT_LEN
+
+
+def test_oldest_item_date() -> None:
+    now = datetime(2026, 11, 28, 12, tzinfo=UTC)
+    rss = b"""<rss version="2.0"><channel><title>t</title>
+      <item><link>https://a.example/3</link><pubDate>Mon, 23 Nov 2026 08:00:00 GMT</pubDate></item>
+      <item><link>https://a.example/1</link><pubDate>Thu, 01 Oct 2026 10:00:00 GMT</pubDate></item>
+      <item><link>https://a.example/2</link><pubDate>Sun, 01 Nov 2026 10:00:00 GMT</pubDate></item>
+      <item><link>https://a.example/u</link></item>
+    </channel></rss>"""
+    info = parse_feed(rss, now=now)
+    assert info.oldest_item_date == datetime(2026, 10, 1, 10, tzinfo=UTC)
+    assert info.last_item_date == datetime(2026, 11, 23, 8, tzinfo=UTC)
+    atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><title>t</title>
+      <entry><link href="https://a.example/1"/><published>2026-02-01T00:00:00Z</published>
+        <updated>2026-11-01T00:00:00Z</updated></entry>
+      <entry><link href="https://a.example/2"/><updated>2026-06-01T00:00:00Z</updated></entry>
+    </feed>"""
+    info = parse_feed(atom, now=now)
+    assert info.oldest_item_date == datetime(2026, 2, 1, tzinfo=UTC)  # the earliest of any date
+    undated = b"""<rss version="2.0"><channel><title>t</title>
+      <item><link>https://a.example/1</link></item></channel></rss>"""
+    assert parse_feed(undated, now=now).oldest_item_date is None

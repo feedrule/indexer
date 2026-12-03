@@ -213,6 +213,7 @@ async def test_a_304_carries_the_previous_check_over() -> None:
     assert (row.last_item_date, row.item_count, row.file_size, row.ttl) == (newest, 12, 3456, 60)
     assert (row.etag, row.last_modified) == ('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT")
     assert row.title is None and row.recent_posts == ()  # nothing parsed
+    assert row.oldest_item_date is None  # not carried over
 
 
 async def test_no_validators_no_conditional_fetch() -> None:

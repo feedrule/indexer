@@ -126,6 +126,8 @@ class FeedInfo:
     # Some item is dated more than FUTURE_MARGIN ahead (that date is ignored): shown to reviewers
     # of proposals, never stored.
     future_dated: bool = False
+    # The oldest item date not in the future, like last_item_date: stored, used by nothing yet.
+    oldest_item_date: datetime | None = None
 
 
 def clean_url(value: str | None, base: str | None = None) -> str | None:
@@ -242,11 +244,13 @@ def _iso(value: str) -> datetime | None:
     return datetime.fromisoformat(value)
 
 
-def _newest(
+def _item_dates(
     items: Iterable[Element], tags: tuple[str, ...], latest: datetime
-) -> tuple[datetime | None, bool]:
-    """The newest item date up to `latest`, and whether some item is dated after it."""
+) -> tuple[datetime | None, datetime | None, bool]:
+    """The newest and the oldest item date up to `latest`, and whether some item is dated
+    after it."""
     newest: datetime | None = None
+    oldest: datetime | None = None
     future = False
     for item in items:
         for tag in tags:
@@ -255,9 +259,12 @@ def _newest(
                 continue
             if dt > latest:
                 future = True
-            elif newest is None or dt > newest:
+                continue
+            if newest is None or dt > newest:
                 newest = dt
-    return newest, future
+            if oldest is None or dt < oldest:
+                oldest = dt
+    return newest, oldest, future
 
 
 def _ttl(text: str | None) -> int | None:
@@ -309,7 +316,7 @@ def _parse_root(root: Element, base_url: str | None, latest: datetime) -> FeedIn
         items = channel.findall("item") or root.findall("item")
         date_tags: tuple[str, ...] = _RSS_DATES
         _site, self_url = _atom_links(channel, ATOM, base_url)
-        newest, future = _newest(items, date_tags, latest)
+        newest, oldest, future = _item_dates(items, date_tags, latest)
         return FeedInfo(
             "rss",
             len(items),
@@ -319,6 +326,7 @@ def _parse_root(root: Element, base_url: str | None, latest: datetime) -> FeedIn
             site_url=clean_url(channel.findtext("link"), base_url),
             self_url=self_url,
             new_feed_url=clean_url(channel.findtext(f"{ITUNES}new-feed-url"), base_url),
+            oldest_item_date=oldest,
             future_dated=future,
         )
     if tag in (f"{ATOM}feed", f"{ATOM03}feed"):
@@ -326,7 +334,7 @@ def _parse_root(root: Element, base_url: str | None, latest: datetime) -> FeedIn
         entries = root.findall(f"{ns}entry")
         date_tags = _ATOM_DATES if ns == ATOM else _ATOM03_DATES
         site, self_url = _atom_links(root, ns, base_url)
-        newest, future = _newest(entries, date_tags, latest)
+        newest, oldest, future = _item_dates(entries, date_tags, latest)
         return FeedInfo(
             "atom" if ns == ATOM else "atom03",
             len(entries),
@@ -335,6 +343,7 @@ def _parse_root(root: Element, base_url: str | None, latest: datetime) -> FeedIn
             generator=_atom_generator(root, ns),
             site_url=site,
             self_url=self_url,
+            oldest_item_date=oldest,
             future_dated=future,
         )
     if tag == f"{RDF}RDF":
@@ -347,7 +356,7 @@ def _parse_root(root: Element, base_url: str | None, latest: datetime) -> FeedIn
         items = root.findall(f"{RSS10}item") + root.findall(f"{RSS090}item")
         date_tags = _RDF_DATES
         agent = channel.find(f"{ADMIN}generatorAgent")
-        newest, future = _newest(items, date_tags, latest)
+        newest, oldest, future = _item_dates(items, date_tags, latest)
         return FeedInfo(
             "rdf",
             len(items),
@@ -355,6 +364,7 @@ def _parse_root(root: Element, base_url: str | None, latest: datetime) -> FeedIn
             None,
             generator=_clean_text(agent.get(f"{RDF}resource")) if agent is not None else None,
             site_url=clean_url(channel.findtext(f"{ns}link"), base_url),
+            oldest_item_date=oldest,
             future_dated=future,
         )
     raise CheckError(ErrorCode.NOT_A_FEED, f"root element {tag[:100]}")

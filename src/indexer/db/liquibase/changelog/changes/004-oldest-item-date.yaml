@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-oldest-item-date
+      author: feedrule-indexer
+      comment: Asked by the user on 2026-12-04; stored for later use, read by nothing yet.
+      changes:
+        - addColumn:
+            tableName: health_checks
+            columns:
+              - column:
+                  name: oldest_item_date
+                  type: TIMESTAMP WITH TIME ZONE
+                  remarks: >-
+                    The oldest item date of a parsed feed, ignoring dates more than a day
+                    ahead like last_item_date; null on a failure and on a 304 (not parsed)

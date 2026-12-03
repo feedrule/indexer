@@ -95,6 +95,7 @@ class CheckRow:
     http_status: int | None = None
     parent_domain: str | None = None
     last_item_date: datetime | None = None
+    oldest_item_date: datetime | None = None  # a parsed feed's only: not carried over on a 304
     redirected: bool = False
     first_redirect_status: int | None = None
     ip_address: str | None = None
@@ -170,6 +171,7 @@ async def check_one(
             return row
         row.item_count = info.item_count
         row.last_item_date = info.last_item_date
+        row.oldest_item_date = info.oldest_item_date
         row.ttl = info.ttl
         row.feed_kind = info.kind
         row.generator = info.generator

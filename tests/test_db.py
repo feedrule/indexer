@@ -29,6 +29,7 @@ async def test_run_and_row_round_trip() -> None:
             http_status=200,
             parent_domain="example.com",
             last_item_date=datetime(2024, 1, 1, tzinfo=UTC),
+            oldest_item_date=datetime(2023, 6, 1, tzinfo=UTC),
             redirected=True,
             file_size=123,
             item_count=4,
@@ -59,6 +60,10 @@ async def test_run_and_row_round_trip() -> None:
             (run_id,),
         )
         assert await cur.fetchall() == [(row.url, 4, True, None, '"abc"', 301, "2606:4700::1")]
+        cur = await conn.execute(
+            "SELECT oldest_item_date FROM health_checks WHERE run_id = %s", (run_id,)
+        )
+        assert await cur.fetchone() == (datetime(2023, 6, 1, tzinfo=UTC),)
         cur = await conn.execute(
             "SELECT recent_posts FROM health_checks WHERE run_id = %s", (run_id,)
         )
@@ -601,6 +606,11 @@ async def test_conditional_check_keeps_the_feed() -> None:
             (url,),
         )
         assert await cur.fetchone() == (304, newest, 7, None)
+        cur = await conn.execute(
+            "SELECT oldest_item_date FROM health_checks WHERE url = %s AND http_status = 304",
+            (url,),
+        )
+        assert await cur.fetchone() == (None,)  # not carried over
         listed = {f.url: f for f in await db.listed_feeds(180, 1)}
         assert listed[url].title == "Kept" and listed[url].last_item_date == newest
         outcomes = {o: week for o, week, _ in (await db.stats(180, 1)).outcomes}

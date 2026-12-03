@@ -62,6 +62,7 @@ class HealthCheck:
     first_redirect_status: int | None = None
     ip_address: IPAddress | None = None
     recent_posts: JSON | None = None  # cleared after a few days (cleanup)
+    oldest_item_date: datetime | None = None  # parsed checks only: null on a 304
 
 
 @dataclass(frozen=True, kw_only=True)
