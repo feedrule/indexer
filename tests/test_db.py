@@ -599,6 +599,8 @@ async def test_conditional_check_keeps_the_feed() -> None:
         assert await cur.fetchone() == (304, newest, 7, None)
         listed = {f.url: f for f in await db.listed_feeds(180, 1)}
         assert listed[url].title == "Kept" and listed[url].last_item_date == newest
+        outcomes = {o: week for o, week, _ in (await db.stats(180, 1)).outcomes}
+        assert outcomes.get("not_modified", 0) >= 1 and outcomes.get(None, 0) >= 1
     finally:
         await db.delete_urls([url, stale, plain])
         await db.close()

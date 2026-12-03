@@ -103,8 +103,11 @@ Feeds from Common Crawl are left out: they are stored under the URL they redirec
 redirect and would only lower the share.</p>
 {{ bars(redirects, c.not_crawled) }}
 
-<h3 id="failures">Why checks fail</h3>
-<p class="note">The outcome of the {{ s.checks_week|num }} checks of the last 7 days. <code>too_large</code> is the size
+<h3 id="outcomes">Check outcomes</h3>
+<p class="note">The outcome of the {{ s.checks_week|num }} checks of the last 7 days. Two are successes: OK (fetched)
+downloaded and read the feed; OK (no updates) means the server answered 304 Not Modified to the
+<code>ETag</code> or <code>Last-Modified</code> sent back, so nothing was downloaded. The rest are failures:
+<code>too_large</code> is the size
 limit above; <code>timeout</code> means no answer within {{ s.limits.connect_s|round|int }} s to connect or
 {{ s.limits.deadline_s|round|int }} s in all (redirects and body included)
 (<a href="{{ repo }}/blob/develop/src/indexer/errors.py">what each one means</a>).</p>

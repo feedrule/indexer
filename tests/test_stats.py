@@ -153,7 +153,7 @@ def test_stats_numbers(output: Path) -> None:
     assert s["growth"] == [{"month": "2026-10", "inputs": 5}, {"month": "2026-11", "inputs": 30}]
     early = compute(db_stats(inputs=[("2026-08", SMALLWEB, 1)]), out, NOW, 180)
     assert [g["inputs"] for g in early["growth"]] == [1, 0, 0, 0]
-    assert s["outcomes"][0] == {"error": "ok", "checks": 900}
+    assert s["outcomes"][0] == {"outcome": "ok", "checks": 900}
     # groups under MIN_GROUP feeds are left out: no single feed names itself on the page
     assert s["generators"] == [{"name": "WordPress", "feeds": 25}, {"name": "Hugo", "feeds": 20}]
     assert s["hosting"] == [{"domain": "blogspot.com", "feeds": 21}]
@@ -264,3 +264,20 @@ def test_contents_link_every_heading(output: Path) -> None:
     assert all(ids), "a heading without an id"
     toc = html[html.index('<nav class="toc"') : html.index("</nav>", html.index('class="toc"'))]
     assert re.findall(r'href="#([^"]+)"', toc) == [m.group(1) for m in ids if m]
+
+
+def test_check_outcomes_split_the_successes(output: Path) -> None:
+    outcomes = [(None, 600, 80), ("not_modified", 300, 40), ("timeout", 100, 9)]
+    s = compute(db_stats(outcomes=outcomes), output, NOW, 180)
+    assert s["outcomes"] == [
+        {"outcome": "ok", "checks": 600},
+        {"outcome": "not_modified", "checks": 300},
+        {"outcome": "timeout", "checks": 100},
+    ]
+    assert (s["checks_week"], s["checks_day"]) == (1_000, 129)
+    write_stats(output, s, site_url=SITE, data_url=DATA)
+    html = (output / "docs" / "stats" / "index.html").read_text()
+    assert '<h3 id="outcomes">Check outcomes</h3>' in html and "Why checks fail" not in html
+    assert '<span class="label">OK (fetched)</span>' in html
+    assert '<span class="label">OK (no updates)</span>' in html
+    assert '<span class="label">timeout</span>' in html

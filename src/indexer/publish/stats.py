@@ -77,7 +77,8 @@ class DatabaseStats:
     """What `Database.stats` reads: aggregates only."""
 
     checks: Mapping[str, int | None]  # the one row of stats_checks.sql, by column
-    outcomes: Sequence[tuple[str | None, int, int]]  # (error or None, checks in 7 days, in 1 day)
+    # (error, "not_modified" or None for a parsed success; checks in 7 days, in 1 day)
+    outcomes: Sequence[tuple[str | None, int, int]]
     generators: Sequence[tuple[str, int]]  # (generator as declared, working feeds)
     domains: Sequence[tuple[str, int]]  # (registrable domain, working feeds)
     inputs: Sequence[tuple[str, str, int]]  # (first seen YYYY-MM, inputs.source, inputs)
@@ -156,8 +157,8 @@ def compute(
         },
         "files": _files(output, posts),
         "outcomes": [
-            {"error": error or "ok", "checks": n}
-            for error, n, _ in sorted(db.outcomes, key=lambda o: (-o[1], o[0] or ""))
+            {"outcome": outcome or "ok", "checks": n}
+            for outcome, n, _ in sorted(db.outcomes, key=lambda o: (-o[1], o[0] or ""))
         ],
         "generators": _groups(((generator_name(g), n) for g, n in db.generators), "name"),
         "hosting": _groups(

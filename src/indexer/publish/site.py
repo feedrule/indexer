@@ -360,6 +360,10 @@ def render_api_page(
     )
 
 
+# The stats page's names for the two successful outcomes; failures show their error identifier.
+OUTCOME_LABELS = {"ok": "OK (fetched)", "not_modified": "OK (no updates)"}
+
+
 def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str) -> str:
     """The statistics page (docs/stats/index.html) from `indexer.publish.stats.compute`'s
     numbers: each list of numbers becomes rows of (label, value, link or None) for bars."""
@@ -400,7 +404,10 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
             ("Permanently (301, 308)", c["permanent_redirects"], None),
             ("Temporarily (302, 303, 307)", c["temporary_redirects"], None),
         ],
-        outcomes=[(o["error"], o["checks"], None) for o in s["outcomes"]],
+        outcomes=[
+            (OUTCOME_LABELS.get(o["outcome"], o["outcome"]), o["checks"], None)
+            for o in s["outcomes"]
+        ],
         generators=[(g["name"], g["feeds"], None) for g in s["generators"]],
         hosting=[(h["domain"], h["feeds"], None) for h in s["hosting"]],
         database=[(t["table"], t["bytes"], None) for t in s["database"]["tables"]]

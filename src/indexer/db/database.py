@@ -159,7 +159,7 @@ class Database:
         await cur.execute(_query("stats_checks"), params)
         checks = await cur.fetchone() or {}
         outcomes = [
-            (e, int(w), int(d)) for e, w, d in await self._rows(_query("stats_errors"), params)
+            (e, int(w), int(d)) for e, w, d in await self._rows(_query("stats_outcomes"), params)
         ]
         generators = [
             (str(g), int(n)) for g, n in await self._rows(_query("stats_generators"), params)
