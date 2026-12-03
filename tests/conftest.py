@@ -154,6 +154,17 @@ def build_app() -> web.Application:
         )
         return web.Response(text=html, content_type="text/html")
 
+    @routes.get("/conditional")
+    async def conditional(request: web.Request) -> web.Response:
+        """A feed with validators: 304 when either one sent back matches."""
+        validators = {"ETag": '"v1"', "Last-Modified": "Mon, 01 Dec 2026 10:00:00 GMT"}
+        if (
+            request.headers.get("If-None-Match") == validators["ETag"]
+            or request.headers.get("If-Modified-Since") == validators["Last-Modified"]
+        ):
+            return web.Response(status=304, headers={"ETag": '"v1"'})
+        return web.Response(body=_feed_bytes("rss2.xml"), headers=validators)
+
     @routes.get("/status/{code}")
     async def status(request: web.Request) -> web.Response:
         return web.Response(status=int(request.match_info["code"]))

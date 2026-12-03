@@ -36,6 +36,8 @@ ACCEPT = (
     "application/xml;q=0.9, text/xml;q=0.9, */*;q=0.1"
 )
 REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
+# Request headers that make a fetch conditional: a 304 then means "unchanged", not an error.
+CONDITIONAL_HEADERS = frozenset({hdrs.IF_NONE_MATCH.lower(), hdrs.IF_MODIFIED_SINCE.lower()})
 CHUNK_SIZE = 64 * 1024
 MAX_VALIDATOR_LEN = 1024
 
@@ -82,6 +84,8 @@ class FetchResult:
     ip_address: str | None = None
     etag: str | None = None
     last_modified: str | None = None
+    # A conditional fetch answered 304 Not Modified: no body, and not an error.
+    not_modified: bool = False
 
 
 class HostLimiter:
@@ -212,7 +216,8 @@ class Fetcher:
         """Never raises (except on cancellation): failures are reported in result.error.
 
         `headers` are extra request headers (e.g. Range). They are sent to the original host
-        only: a redirect to any other host drops them."""
+        only: a redirect to any other host drops them. With If-None-Match or If-Modified-Since
+        among them, a 304 answer from that host is a success: `not_modified`, no body."""
         result = FetchResult(url=raw_url)
         try:
             url = self._validate(raw_url)
@@ -298,6 +303,11 @@ class Fetcher:
                         )
                     url = next_url
                     continue
+                if resp.status == 304 and hop_headers and _conditional(hop_headers):
+                    result.not_modified = True
+                    result.etag = _validator(resp.headers.get(hdrs.ETAG))
+                    result.last_modified = _validator(resp.headers.get(hdrs.LAST_MODIFIED))
+                    return
                 retry_after = resp.headers.get(hdrs.RETRY_AFTER)
                 if resp.status == 429 or (resp.status == 503 and retry_after):
                     detail = f"{resp.status}, Retry-After: {retry_after}"
@@ -327,6 +337,10 @@ async def open_fetcher(
     factory = _recording(socket_factory or guarded_socket_factory(policy))
     async with create_session(config, resolver=resolver, socket_factory=factory) as session:
         yield Fetcher(session, config, policy)
+
+
+def _conditional(headers: Mapping[str, str]) -> bool:
+    return any(name.lower() in CONDITIONAL_HEADERS for name in headers)
 
 
 def _validator(value: str | None) -> str | None:

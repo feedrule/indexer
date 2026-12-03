@@ -17,7 +17,7 @@ from psycopg.rows import class_row, dict_row
 from psycopg.types.json import Jsonb
 
 from indexer.check.feed import STORED_POST_FIELDS
-from indexer.check.runner import CheckRow
+from indexer.check.runner import CheckRow, Previous
 from indexer.db.models import Feed, HealthCheck, Input, IPAddress, Model, Run, columns, values
 from indexer.publish.export import ListedFeed
 from indexer.publish.stats import CRAWL_LICENSE, DatabaseStats
@@ -87,6 +87,13 @@ class Database:
         cur = await self._conn.execute(_query("select_batch"), params)
         return [row[0] for row in await cur.fetchall()]
 
+    async def previous_checks(self, urls: Sequence[str], refresh_days: int) -> dict[str, Previous]:
+        """For a conditional fetch of `urls`: each one's latest successful check with an ETag or
+        a Last-Modified, if its feed was parsed in the last `refresh_days` days."""
+        params = {"urls": list(urls), "refresh_days": refresh_days}
+        cur = await self._conn.execute(_query("previous_checks"), params)
+        return {row[0]: Previous(*row[1:]) for row in await cur.fetchall()}
+
     async def known_inputs(self, urls: Sequence[str]) -> set[str]:
         """Those of `urls` that are already inputs."""
         cur = await self._conn.execute(_query("known_inputs"), {"urls": list(urls)})
@@ -96,12 +103,12 @@ class Database:
         """Store one check, in one transaction:
         - the per-check health row;
         - the feed's metadata in `feeds`: replaced when the feed parsed, untouched when the
-          check failed;
+          check failed or the feed was not modified (a 304);
         - `inputs.last_checked_at`, if the URL is an input (any outcome: a failing feed waits
           its turn like the rest)."""
         async with self._lock, self._conn.transaction():
             await self._insert(_health_check(run_id, row))
-            if row.error is None:
+            if row.error is None and not row.not_modified:
                 # Descriptive metadata lives once per feed, not on every check. A parsed feed
                 # replaces all of it: a field the feed dropped becomes null.
                 await self._insert(_feed(row), replace_on="url")

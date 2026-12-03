@@ -3,14 +3,18 @@
 The CPU work (parsing, fastText, MiniLM) runs in its own small thread pool (`_cpu`), never on
 the event loop nor in asyncio's default pool: while the loop is busy, every fetch's clock (its
 deadline and response time) keeps running, and DNS lookups have a pool of their own
-(`indexer.net.resolver`)."""
+(`indexer.net.resolver`).
+
+A URL with a `Previous` check (its stored ETag or Last-Modified) is fetched conditionally: a 304
+Not Modified answer is a success that parses nothing, and its row carries the previous check's
+newest item date, item count, size and ttl, since the feed has not changed."""
 
 import asyncio
 import functools
 import logging
 import os
 import threading
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -45,7 +49,27 @@ def _post_languages(model: "SupportsLanguages", texts: Sequence[str]) -> list[st
 
 
 class SupportsFetch(Protocol):
-    async def fetch(self, raw_url: str) -> FetchResult: ...
+    async def fetch(
+        self, raw_url: str, headers: Mapping[str, str] | None = None
+    ) -> FetchResult: ...
+
+
+@dataclass(frozen=True, slots=True)
+class Previous:
+    """A URL's latest successful check, for a conditional fetch: the validators to send, and
+    what a 304 (the feed unchanged) carries over."""
+
+    etag: str | None = None
+    last_modified: str | None = None
+    last_item_date: datetime | None = None
+    item_count: int | None = None
+    file_size: int | None = None
+    ttl: int | None = None
+
+    def headers(self) -> dict[str, str]:
+        """If-None-Match and If-Modified-Since, from the validators the feed sent."""
+        sent = {"If-None-Match": self.etag, "If-Modified-Since": self.last_modified}
+        return {name: value for name, value in sent.items() if value}
 
 
 class SupportsLanguages(Protocol):  # indexer.text.language.LanguageModel
@@ -101,6 +125,7 @@ class CheckRow:
     item_tags: tuple[tuple[str, ...], ...] = ()  # each of item_texts' categories: proposals only
     item_authors: tuple[str | None, ...] = ()  # each of item_texts' author: proposals only
     future_dated: bool = False  # some item dated in the future (ignored): proposals only
+    not_modified: bool = False  # a 304 to a conditional fetch: stored as http_status 304
     detail: str | None = None  # logged, not stored
 
 
@@ -109,11 +134,13 @@ async def check_one(
     url: str,
     languages: SupportsLanguages | None = None,
     topics: SupportsTopics | None = None,
+    previous: Previous | None = None,
 ) -> CheckRow:
     row = CheckRow(url=url, checked_at=datetime.now(UTC))
     try:
         row.parent_domain = parent_domain_of(url)
-        res = await fetcher.fetch(url)
+        conditional = previous.headers() if previous is not None else {}
+        res = await fetcher.fetch(url, conditional or None)
         row.final_url = res.final_url
         row.http_status = res.http_status
         row.redirected = res.redirected
@@ -124,6 +151,15 @@ async def check_one(
         row.etag, row.last_modified = res.etag, res.last_modified
         if res.error is not None:
             row.error, row.detail = str(res.error), res.detail
+            return row
+        if res.not_modified and previous is not None:
+            # Unchanged since the previous check: keep what it found, and the validators the
+            # server sent with the 304 or else the ones that were sent back.
+            row.not_modified = True
+            row.etag = res.etag or previous.etag
+            row.last_modified = res.last_modified or previous.last_modified
+            row.last_item_date, row.item_count = previous.last_item_date, previous.item_count
+            row.file_size, row.ttl = previous.file_size, previous.ttl
             return row
         body = res.body or b""
         row.file_size = len(body)
@@ -185,9 +221,12 @@ async def run_checks(
     on_row: Callable[[CheckRow], Awaitable[None]] | None = None,
     languages: SupportsLanguages | None = None,
     topics: SupportsTopics | None = None,
+    previous: Mapping[str, Previous] | None = None,
 ) -> list[CheckRow]:
+    """Check every URL; those in `previous` conditionally."""
+
     async def one(url: str) -> CheckRow:
-        row = await check_one(fetcher, url, languages, topics)
+        row = await check_one(fetcher, url, languages, topics, (previous or {}).get(url))
         if on_row is not None:
             await on_row(row)
         return row

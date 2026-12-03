@@ -7,7 +7,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from indexer.check.runner import CheckRow, run_checks
+from indexer.check.runner import CheckRow, Previous, run_checks
 from indexer.cli.common import add_database_url, database, language_model, topic_model
 from indexer.net.fetch import FetchConfig, open_fetcher
 from indexer.net.validate import read_url_file
@@ -38,6 +38,13 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help="with --from-inputs, never pick an input checked less than this many minutes ago"
         " (default 1440: once a day)",
     )
+    parser.add_argument(
+        "--refresh-days",
+        type=int,
+        default=30,
+        help="with --from-inputs, send a feed's ETag and Last-Modified back (a 304 means unchanged)"
+        " unless it was last parsed more than this many days ago; 0 never does (default 30)",
+    )
     parser.add_argument("--concurrency", type=int, default=20, help="fetches at once (default 20)")
     parser.add_argument("--per-host", type=int, default=2, help="fetches per host (default 2)")
     parser.add_argument("--deadline", type=float, default=7.0, help="seconds per fetch (default 7)")
@@ -49,9 +56,10 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 async def run(args: argparse.Namespace) -> int:
     cooldown = args.check_cooldown_minutes
-    if args.from_inputs and (args.batch < 1 or cooldown < 0):
+    if args.from_inputs and (args.batch < 1 or cooldown < 0 or args.refresh_days < 0):
         print(
-            "error: --batch must be positive and --check-cooldown-minutes not negative",
+            "error: --batch must be positive, --check-cooldown-minutes and --refresh-days"
+            " not negative",
             file=sys.stderr,
         )
         return 2
@@ -64,12 +72,15 @@ async def run(args: argparse.Namespace) -> int:
     )
     failed_writes = 0
     checked = 0
+    previous: dict[str, Previous] = {}
     async with database(args) as db:
         if args.from_inputs:
             urls = await db.select_batch(args.batch, cooldown)
             if not urls:
                 print(f"nothing to check: every input was checked in the last {cooldown} minutes")
                 return 0
+            if args.refresh_days > 0:
+                previous = await db.previous_checks(urls, args.refresh_days)
         else:
             urls = read_url_file(args.file)
         # Checks start in this order: shuffled, so a file's or a batch's runs of URLs on one
@@ -92,10 +103,12 @@ async def run(args: argparse.Namespace) -> int:
                 print(f"{checked} feeds checked", flush=True)
 
         async with open_fetcher(config) as fetcher:
-            rows = await run_checks(urls, fetcher, on_row=record, languages=languages, topics=model)
+            rows = await run_checks(
+                urls, fetcher, on_row=record, languages=languages, topics=model, previous=previous
+            )
         await db.finish_run(run_id)
 
-    counts = Counter(row.error or "ok" for row in rows)
+    counts = Counter(row.error or ("not_modified" if row.not_modified else "ok") for row in rows)
     print(f"run {run_id}: {len(rows)} URLs")
     for outcome, n in counts.most_common():
         print(f"  {outcome:<22} {n}")

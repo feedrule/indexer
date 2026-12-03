@@ -1,19 +1,20 @@
 import asyncio
 import threading
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime
 
 from aiohttp.test_utils import TestServer
 from conftest import url
 
-from indexer.check.runner import CheckRow, run_checks
+from indexer.check.runner import CheckRow, Previous, check_one, run_checks
 from indexer.net.domains import registrable_domain
 from indexer.net.fetch import FetchResult
 from indexer.text.topics import Post
 
 
 class ExplodingFetcher:
-    async def fetch(self, raw_url: str) -> FetchResult:
+    async def fetch(self, raw_url: str, headers: Mapping[str, str] | None = None) -> FetchResult:
         if "boom" in raw_url:
             raise RuntimeError("bug")
         return FetchResult(url=raw_url, http_status=200, body=b"<rss><channel/></rss>")
@@ -91,7 +92,7 @@ class OneFeedFetcher:
         + "</channel></rss>"
     ).encode()
 
-    async def fetch(self, raw_url: str) -> FetchResult:
+    async def fetch(self, raw_url: str, headers: Mapping[str, str] | None = None) -> FetchResult:
         return FetchResult(url=raw_url, http_status=200, body=self.BODY)
 
 
@@ -188,3 +189,33 @@ async def test_cpu_work_never_blocks_the_event_loop() -> None:
     )
     assert row.language == "en" and SlowLanguages.thread.startswith("indexer-cpu")
     assert max(gaps) < 0.2  # on the loop, one gap would be the whole 0.3 s
+
+
+class NotModifiedFetcher:
+    def __init__(self) -> None:
+        self.sent: Mapping[str, str] | None = None
+
+    async def fetch(self, raw_url: str, headers: Mapping[str, str] | None = None) -> FetchResult:
+        self.sent = headers
+        return FetchResult(url=raw_url, final_url=raw_url, http_status=304, not_modified=True)
+
+
+async def test_a_304_carries_the_previous_check_over() -> None:
+    fetcher = NotModifiedFetcher()
+    newest = datetime(2026, 11, 30, tzinfo=UTC)
+    previous = Previous('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT", newest, 12, 3456, 60)
+    row = await check_one(fetcher, "https://a.example/feed", previous=previous)
+    assert fetcher.sent == {
+        "If-None-Match": '"v1"',
+        "If-Modified-Since": "Mon, 01 Dec 2026 10:00:00 GMT",
+    }
+    assert row.error is None and row.not_modified and row.http_status == 304
+    assert (row.last_item_date, row.item_count, row.file_size, row.ttl) == (newest, 12, 3456, 60)
+    assert (row.etag, row.last_modified) == ('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT")
+    assert row.title is None and row.recent_posts == ()  # nothing parsed
+
+
+async def test_no_validators_no_conditional_fetch() -> None:
+    fetcher = NotModifiedFetcher()
+    await check_one(fetcher, "https://a.example/feed", previous=Previous(item_count=3))
+    assert fetcher.sent is None

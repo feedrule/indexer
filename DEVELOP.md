@@ -368,8 +368,20 @@ Each result is written as soon as its check finishes, so an interrupted run keep
 done (its `finished_at` stays empty). `-v` prints each failed URL with the reason; successes only
 appear in the summary. Other options: `--concurrency` (20; check.yml passes 50), `--per-host` (2), `--deadline`
 (7 s). The `ETag` and `Last-Modified` of each successful response are stored as sent (values
-that are not printable ASCII, or longer than 1024 characters, are dropped); nothing sends them
-back yet.
+that are not printable ASCII, or longer than 1024 characters, are dropped).
+
+**Conditional requests.** With `--from-inputs`, a feed whose latest successful check stored an
+`ETag` or a `Last-Modified` is fetched with them sent back (`If-None-Match`, `If-Modified-Since`),
+as feed readers do: an unchanged feed answers `304 Not Modified` with no body, which costs its
+server and the checker almost nothing. A 304 is a success (`http_status` 304, no error) that
+parses nothing: its row carries the previous successful check's `last_item_date`, `item_count`,
+`file_size` and `ttl` (the feed has not changed), and `feeds` is left as is. A 304 is only
+accepted when validators were sent, from the feed's own host: they are dropped on a redirect to
+another host (like every extra header), so such a feed is fetched in full. Every feed is parsed
+in full at least every `--refresh-days` (30: no validators are sent once `feeds.parsed_at` is
+older), so a server whose validators never change, or a change to the parser or the models,
+still reaches every feed; `--refresh-days 0` turns conditional requests off. A URL file is always
+fetched in full. The run's summary counts `not_modified` apart from `ok`.
 
 Nothing slow runs on the event loop, so a fetch's deadline and response time never include time
 spent waiting behind other work: DNS lookups run in their own thread pool (`resolver.DNS_THREADS`,
@@ -625,19 +637,19 @@ To run the same steps from your machine against Supabase, put those values in a 
 | `redirected` | at least one redirect was followed |
 | `first_redirect_status` | status of the first redirect: 301/308 permanent (update the URL), 302/303/307 temporary |
 | `ip_address` | the final hop's server address; for a failed connection, the last address tried |
-| `file_size` | bytes of the final body, after decompression |
+| `file_size` | bytes of the final body, after decompression (on a 304: the previous successful check's, like `item_count`, `last_item_date` and `ttl`) |
 | `item_count` | number of `<item>` / `<entry>` elements |
 | `last_item_date` | newest published/updated date among the items, ignoring dates more than a day ahead (`feed.FUTURE_MARGIN`: pinned posts dated 2099 or 9999, typos); null if every date is |
 | `ttl` | RSS `<ttl>` in minutes, if present and valid |
 | `fetch_time_ms` | request start until the body is fully read, redirects included |
 | `response_time_ms` | time to the response headers of the final request |
 | `error` | `null` on success, otherwise one fixed identifier (below) |
-| `etag`, `last_modified` | the validators of the final 200 response, as sent |
+| `etag`, `last_modified` | the validators of the final 200 response, as sent (on a 304, those it sent, or else the ones sent back) |
 | `recent_posts` | JSON list of the feed's most recent posts (up to 3, newest first: `link`, `title`, `description`, `date` (YYYY-MM-DD, UTC), untrusted text); `null` on failure, and cleared by `cleanup` after 3 days |
 
 `feeds` has one row per feed URL with its **latest** metadata, updated in place: a check that
 parses the feed replaces every column (a field the feed no longer has becomes `null`), a failed
-check keeps the last known values.
+check or a 304 keeps the last known values.
 
 | column | meaning |
 | --- | --- |

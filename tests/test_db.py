@@ -534,3 +534,71 @@ async def test_inputs_by_source_counts_each_source() -> None:
         assert before in (0, 2) and (await db.inputs_by_source())[source] == 2  # reruns: same 2
     finally:
         await db.close()
+
+
+async def test_conditional_check_keeps_the_feed() -> None:
+    """A feed parsed recently with validators is fetched conditionally; a 304 stores a
+    successful check that carries the previous values and leaves `feeds` as it was."""
+    assert DSN is not None
+    url, stale, plain = (f"https://indexer-304.example/{n}" for n in ("feed", "stale", "plain"))
+    db = await Database.connect(DSN)
+    conn = db._conn
+    try:
+        await db.delete_urls([url, stale, plain])
+        run_id = await db.start_run()
+        parsed = datetime.now(UTC) - timedelta(days=2)
+        newest = datetime(2026, 11, 20, tzinfo=UTC)
+        for u in (url, stale, plain):
+            validators = (None, None) if u == plain else ('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT")
+            row = CheckRow(
+                url=u,
+                checked_at=parsed,
+                http_status=200,
+                last_item_date=newest,
+                item_count=7,
+                file_size=900,
+                ttl=60,
+                etag=validators[0],
+                last_modified=validators[1],
+                title="Kept",
+            )
+            await db.insert_check(run_id, row)
+        await conn.execute(
+            "UPDATE feeds SET parsed_at = now() - interval '40 days' WHERE url = %s", (stale,)
+        )
+        previous = await db.previous_checks([url, stale, plain], 30)
+        assert set(previous) == {url}  # stale: parsed too long ago; plain: no validators
+        assert previous[url].headers() == {
+            "If-None-Match": '"v1"',
+            "If-Modified-Since": "Mon, 01 Dec 2026 10:00:00 GMT",
+        }
+        assert (previous[url].last_item_date, previous[url].item_count) == (newest, 7)
+        assert set(await db.previous_checks([url, stale], 60)) == {url, stale}
+
+        p = previous[url]
+        not_modified = CheckRow(
+            url=url,
+            checked_at=datetime.now(UTC),
+            http_status=304,
+            not_modified=True,
+            etag=p.etag,
+            last_modified=p.last_modified,
+            last_item_date=p.last_item_date,
+            item_count=p.item_count,
+            file_size=p.file_size,
+            ttl=p.ttl,
+        )
+        await db.insert_check(await db.start_run(), not_modified)  # the next run
+        cur = await conn.execute("SELECT title, parsed_at FROM feeds WHERE url = %s", (url,))
+        assert await cur.fetchone() == ("Kept", parsed)  # not replaced by the empty 304 row
+        cur = await conn.execute(
+            "SELECT http_status, last_item_date, item_count, error FROM health_checks"
+            " WHERE url = %s ORDER BY checked_at DESC LIMIT 1",
+            (url,),
+        )
+        assert await cur.fetchone() == (304, newest, 7, None)
+        listed = {f.url: f for f in await db.listed_feeds(180, 1)}
+        assert listed[url].title == "Kept" and listed[url].last_item_date == newest
+    finally:
+        await db.delete_urls([url, stale, plain])
+        await db.close()

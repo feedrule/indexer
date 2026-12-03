@@ -290,3 +290,23 @@ async def test_validators_are_stored_as_sent(make_fetcher, server: TestServer) -
         bad = await fetcher.fetch(url(server, "/validators/bad"))
     assert (ok.etag, ok.last_modified) == ('W/"v1"', "Mon, 01 Jan 2024 10:00:00 GMT")
     assert bad.error is None and bad.etag is None  # oversized: not stored
+
+
+async def test_conditional_fetch_not_modified(make_fetcher, server: TestServer) -> None:
+    async with make_fetcher() as fetcher:
+        full = await fetcher.fetch(url(server, "/conditional"))
+        assert full.error is None and full.body and not full.not_modified
+        assert (full.etag, full.last_modified) == ('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT")
+        for sent in ({"If-None-Match": '"v1"'}, {"If-Modified-Since": full.last_modified}):
+            result = await fetcher.fetch(url(server, "/conditional"), sent)
+            assert result.error is None and result.not_modified
+            assert result.http_status == 304 and result.body is None
+            assert result.etag == '"v1"'  # the 304's own
+        stale = await fetcher.fetch(url(server, "/conditional"), {"If-None-Match": '"v0"'})
+        assert stale.error is None and stale.body and not stale.not_modified
+
+
+async def test_304_without_validators_is_an_error(make_fetcher, server: TestServer) -> None:
+    async with make_fetcher() as fetcher:
+        result = await fetcher.fetch(url(server, "/status/304"), {"Range": "bytes=0-10"})
+    assert result.error is ErrorCode.HTTP_OTHER and not result.not_modified
