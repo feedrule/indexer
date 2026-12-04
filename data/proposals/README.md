@@ -1,6 +1,6 @@
 # Feeds from Common Crawl
 
-This branch holds the feeds proposed to the [Feedrule Indexer](https://github.com/feedrule/indexer)
+This branch holds the accepted proposed feeds to the [Feedrule Indexer](https://github.com/feedrule/indexer)
 from Common Crawl, and the review decision on each one.
 
 [Common Crawl](https://commoncrawl.org) provides free dumps of billions of web pages. You're
