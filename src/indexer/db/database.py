@@ -16,7 +16,7 @@ from psycopg import sql
 from psycopg.rows import class_row, dict_row
 from psycopg.types.json import Jsonb
 
-from indexer.check.feed import STORED_POST_FIELDS
+from indexer.check.feed import STORED_POST_FIELDS, RecentPost
 from indexer.check.runner import CheckRow, Previous
 from indexer.db.models import Feed, HealthCheck, Input, IPAddress, Model, Run, columns, values
 from indexer.publish.export import ListedFeed
@@ -92,7 +92,21 @@ class Database:
         a Last-Modified, if its feed was parsed in the last `refresh_days` days."""
         params = {"urls": list(urls), "refresh_days": refresh_days}
         cur = await self._conn.execute(_query("previous_checks"), params)
-        return {row[0]: Previous(*row[1:]) for row in await cur.fetchall()}
+        found = {}
+        for url, etag, modified, newest, items, size, ttl, oldest, posts in await cur.fetchall():
+            found[url] = Previous(
+                etag=etag,
+                last_modified=modified,
+                last_item_date=newest,
+                item_count=items,
+                file_size=size,
+                ttl=ttl,
+                oldest_item_date=oldest,
+                recent_posts=tuple(
+                    RecentPost(**{k: p.get(k) for k in STORED_POST_FIELDS}) for p in posts or []
+                ),
+            )
+        return found
 
     async def known_inputs(self, urls: Sequence[str]) -> set[str]:
         """Those of `urls` that are already inputs."""

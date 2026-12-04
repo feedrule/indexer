@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from aiohttp.test_utils import TestServer
 from conftest import url
 
+from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow, Previous, check_one, run_checks
 from indexer.net.domains import registrable_domain
 from indexer.net.fetch import FetchResult
@@ -203,7 +204,11 @@ class NotModifiedFetcher:
 async def test_a_304_carries_the_previous_check_over() -> None:
     fetcher = NotModifiedFetcher()
     newest = datetime(2026, 11, 30, tzinfo=UTC)
-    previous = Previous('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT", newest, 12, 3456, 60)
+    oldest = datetime(2026, 9, 1, tzinfo=UTC)
+    posts = (RecentPost("https://a.example/p", "P", None, "2026-11-30"),)
+    previous = Previous(
+        '"v1"', "Mon, 01 Dec 2026 10:00:00 GMT", newest, 12, 3456, 60, oldest, posts
+    )
     row = await check_one(fetcher, "https://a.example/feed", previous=previous)
     assert fetcher.sent == {
         "If-None-Match": '"v1"',
@@ -212,8 +217,8 @@ async def test_a_304_carries_the_previous_check_over() -> None:
     assert row.error is None and row.not_modified and row.http_status == 304
     assert (row.last_item_date, row.item_count, row.file_size, row.ttl) == (newest, 12, 3456, 60)
     assert (row.etag, row.last_modified) == ('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT")
-    assert row.title is None and row.recent_posts == ()  # nothing parsed
-    assert row.oldest_item_date is None  # not carried over
+    assert row.title is None and row.item_texts == ()  # nothing parsed
+    assert (row.oldest_item_date, row.recent_posts) == (oldest, posts)
 
 
 async def test_no_validators_no_conditional_fetch() -> None:

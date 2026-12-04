@@ -8,9 +8,10 @@ from typing import get_args, get_type_hints
 import pytest
 
 from indexer.check.feed import RecentPost
-from indexer.check.runner import CheckRow
+from indexer.check.runner import CheckRow, check_one
 from indexer.db import Database
 from indexer.db.models import JSON, MODELS, IPAddress, columns
+from indexer.net.fetch import FetchResult
 from indexer.sources import InputRow
 
 DSN = os.environ.get("INDEXER_TEST_DATABASE_URL")
@@ -570,6 +571,8 @@ async def test_conditional_check_keeps_the_feed() -> None:
                 etag=validators[0],
                 last_modified=validators[1],
                 title="Kept",
+                oldest_item_date=datetime(2026, 9, 1, tzinfo=UTC),
+                recent_posts=(RecentPost("https://indexer-304.example/p", "P", "D", "2026-11-20"),),
             )
             await db.insert_check(run_id, row)
         await conn.execute(
@@ -584,33 +587,29 @@ async def test_conditional_check_keeps_the_feed() -> None:
         assert (previous[url].last_item_date, previous[url].item_count) == (newest, 7)
         assert set(await db.previous_checks([url, stale], 60)) == {url, stale}
 
-        p = previous[url]
-        not_modified = CheckRow(
-            url=url,
-            checked_at=datetime.now(UTC),
-            http_status=304,
-            not_modified=True,
-            etag=p.etag,
-            last_modified=p.last_modified,
-            last_item_date=p.last_item_date,
-            item_count=p.item_count,
-            file_size=p.file_size,
-            ttl=p.ttl,
-        )
+        # the 304, through the runner: it carries the 200's content over, column by column
+        class NotModified:
+            async def fetch(self, raw_url: str, headers: object = None) -> FetchResult:
+                return FetchResult(
+                    url=raw_url, final_url=raw_url, http_status=304, not_modified=True
+                )
+
+        not_modified = await check_one(NotModified(), url, previous=previous[url])
         await db.insert_check(await db.start_run(), not_modified)  # the next run
         cur = await conn.execute("SELECT title, parsed_at FROM feeds WHERE url = %s", (url,))
-        assert await cur.fetchone() == ("Kept", parsed)  # not replaced by the empty 304 row
+        assert await cur.fetchone() == ("Kept", parsed)  # not replaced by the 304
+        content = (
+            "etag, last_modified, last_item_date, item_count, file_size, ttl, oldest_item_date,"
+            " recent_posts, error"
+        )
         cur = await conn.execute(
-            "SELECT http_status, last_item_date, item_count, error FROM health_checks"
-            " WHERE url = %s ORDER BY checked_at DESC LIMIT 1",
+            f"SELECT http_status, {content} FROM health_checks WHERE url = %s ORDER BY checked_at",
             (url,),
         )
-        assert await cur.fetchone() == (304, newest, 7, None)
-        cur = await conn.execute(
-            "SELECT oldest_item_date FROM health_checks WHERE url = %s AND http_status = 304",
-            (url,),
-        )
-        assert await cur.fetchone() == (None,)  # not carried over
+        full, cached = await cur.fetchall()
+        assert (full[0], cached[0]) == (200, 304)
+        assert cached[1:] == full[1:]  # the 304 row stands on its own
+        assert cached[-2] and cached[-3] == datetime(2026, 9, 1, tzinfo=UTC)
         listed = {f.url: f for f in await db.listed_feeds(180, 1)}
         assert listed[url].title == "Kept" and listed[url].last_item_date == newest
         outcomes = {o: week for o, week, _ in (await db.stats(180, 1)).outcomes}
