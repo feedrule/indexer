@@ -493,7 +493,7 @@ commit, as git stores a rewritten posts file as a small delta.
 `sql/stats_checks.sql` over each URL's latest successful check in `--success-days`, `stats_outcomes.sql`
 over the last 7 days of checks by outcome (the error, or OK (fetched), or OK (no updates) for a 304), `stats_generators.sql`, `stats_domains.sql`, `stats_inputs.sql`,
 `stats_last_checked.sql`: the inputs by the age of their last check; `stats_rate_limited.sql`: the
-rate-limited checks of the last 7 days by domain, named only for domains with at least 20 such feeds; and the database's size per table as `cleanup` reports it), the
+rate-limited checks of the last 7 days by domain, named for domains rate-limited more than 3 times; and the database's size per table as `cleanup` reports it), the
 export's `previews/` and `topic/topics.txt` (the listed feeds, the topics, and the listed feeds in a
 published topic), and the search index's `ids/` (the searchable feeds; `–`
 when there is no index). Its "Published files" section gives the sizes of the files as written
@@ -511,8 +511,9 @@ successful checks ("Indexed between", UTC dates): export takes them from the lis
 `stats.json`'s `indexed`. The API page (`docs/api/`, `templates/api.html`) is a tutorial, linked from
 `SPEC.md`: its examples build on each other (a test compiles them as one file), and their outputs
 are made up, so they never go stale. Generator names (versions stripped, a few spellings grouped) and hosting
-domains (`publicsuffixlist`, ICANN section only, so blogspot.com counts its blogs) appear only for
-groups of at least 20 feeds, so no single feed can put text on the page.
+domains (`publicsuffixlist`, ICANN section only, so blogspot.com counts its blogs) appear in
+Generators and By domain only for groups of at least 20 feeds; Rate limits names any domain
+rate-limited more than 3 times in the last 7 days.
 
 ```sh
 HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm stats   # after export and search-index

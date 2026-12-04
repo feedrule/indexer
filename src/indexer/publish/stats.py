@@ -10,9 +10,10 @@ lists) and the working feeds (each URL's latest successful check in the last `su
 days, listed or not: what a feed reader meets). The output branch keeps no history, so every
 number is a snapshot, except the inputs added per month (inputs are never deleted).
 
-Generator names and hosting domains are the only text from feeds or their URLs on the page, and
-only for groups of at least MIN_GROUP feeds, so no single feed can put words on it; the
-template escapes them like everything else.
+Generator names and hosting domains are the only text from feeds or their URLs on the page. The
+Generators and By domain sections show only groups of at least MIN_GROUP feeds; Rate limits names
+any domain rate-limited more than RATE_LIMITED_OVER times. The template escapes them like
+everything else.
 """
 
 import gzip
@@ -33,7 +34,8 @@ from publicsuffixlist import PublicSuffixList
 from indexer.net.fetch import FetchConfig
 from indexer.publish import site
 
-MIN_GROUP = 20  # a generator or hosting domain is shown only with at least this many feeds
+MIN_GROUP = 20  # Generators, By domain: a group is shown only with at least this many feeds
+RATE_LIMITED_OVER = 3  # Rate limits: a domain is named with more rate-limited checks than this
 TOP_GROUPS = 15  # generators, hosting domains shown at most
 HOSTING_SHARE = 0.005  # a hosting domain is shown only with at least this share of working feeds
 # Common Crawl's inputs (data/sources.toml): stored under the URL they redirect to
@@ -281,8 +283,8 @@ def _growth(inputs: Sequence[tuple[str, str, int]], today: date) -> list[dict[st
 
 
 def _rate_limited(rows: Iterable[tuple[str | None, int, int]]) -> dict[str, Any]:
-    """The rate-limited checks of the last 7 days, in all and by hosting domain: only the
-    TOP_GROUPS domains with at least MIN_GROUP rate-limited feeds are named."""
+    """The rate-limited checks of the last 7 days, in all and by hosting domain: the TOP_GROUPS
+    domains with more than RATE_LIMITED_OVER of these checks are named."""
     checks: defaultdict[str, int] = defaultdict(int)
     feeds: defaultdict[str, int] = defaultdict(int)
     total_checks = total_feeds = 0
@@ -291,10 +293,13 @@ def _rate_limited(rows: Iterable[tuple[str | None, int, int]]) -> dict[str, Any]
         if domain:
             checks[hosting_domain(domain)] += n
             feeds[hosting_domain(domain)] += f
-    named = sorted((d for d in checks if feeds[d] >= MIN_GROUP), key=lambda d: (-checks[d], d))
+    named = sorted(
+        (d for d in checks if checks[d] > RATE_LIMITED_OVER), key=lambda d: (-checks[d], d)
+    )
     return {
         "checks": total_checks,
         "feeds": total_feeds,
+        "named_over": RATE_LIMITED_OVER,
         "domains": [
             {"domain": d, "checks": checks[d], "feeds": feeds[d]} for d in named[:TOP_GROUPS]
         ],

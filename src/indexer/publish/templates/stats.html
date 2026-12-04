@@ -118,8 +118,8 @@ limit above; <code>timeout</code> means no answer within {{ s.limits.connect_s|r
 {% if r.checks %}
 <p class="note">The {{ r.checks|num }} checks of the last 7 days that a server turned away for asking too often
 (<code>rate_limited</code>: 429 Too Many Requests, or 503 with a <code>Retry-After</code>), of {{ r.feeds|num }}
-feeds, by the domain of the feed's URL as in By domain below. Only domains with at least {{ min_group }} of these
-feeds are named; the rest are under Other domains.</p>
+feeds, by the domain of the feed's URL as in By domain below. Domains turned away more than {{ r.named_over }} times
+are named; the rest are under Other domains.</p>
 {{ bars(rate_limited, r.checks) }}
 {% else %}
 <p class="note">No check in the last 7 days was turned away for asking too often (429 Too Many Requests,

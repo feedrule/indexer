@@ -140,7 +140,7 @@ Don't change, undo or work around any of these without asking the user.
   so it doesn't read as the feed's own logo.
   
 - Statistics page: a snapshot of what exists (database aggregates and the export). No
-  history, and no feed named; a generator or domain is shown only for groups of ≥ 20 feeds.
+  history, and no feed named.
 
 - Posts branch: one file per feed, `{url, posts}`.
   - No check date, so the same posts give the same bytes.
