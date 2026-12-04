@@ -302,7 +302,7 @@ def test_rate_limits_name_domains_over_3_checks(output: Path) -> None:
     html = (output / "docs" / "stats" / "index.html").read_text()
     assert '<h3 id="rate-limits">Rate limits</h3>' in html
     assert '<span class="label">bearblog.dev (3 feeds)</span>' in html
-    assert '<span class="label">one.example (1 feeds)</span>' in html
+    assert '<span class="label">one.example (1 feed)</span>' in html
     assert '<span class="label">Other domains</span>' in html and "three.example" not in html
     none = compute(db_stats(), output, NOW, 180)
     assert none["rate_limited"] == {"checks": 0, "feeds": 0, "named_over": 3, "domains": []}

@@ -366,7 +366,10 @@ OUTCOME_LABELS = {"ok": "OK (fetched)", "not_modified": "OK (no updates)"}
 
 def _rate_limited_rows(r: Mapping[str, Any]) -> list[tuple[str, int, None]]:
     """The named domains (with their rate-limited feeds), then the rest if any."""
-    rows = [(f"{d['domain']} ({d['feeds']:,} feeds)", d["checks"], None) for d in r["domains"]]
+    rows = [
+        (f"{d['domain']} ({d['feeds']:,} feed{'' if d['feeds'] == 1 else 's'})", d["checks"], None)
+        for d in r["domains"]
+    ]
     other = r["checks"] - sum(d["checks"] for d in r["domains"])
     return rows + ([("Other domains", other, None)] if other else [])
 
