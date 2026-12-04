@@ -486,7 +486,7 @@ SOURCES = (
            "MIT", "", ".NET blogs", ""),
     Source("data/proposals/", f"{REPO}/tree/proposals/data/proposals",
            "Common Crawl terms", "https://commoncrawl.org/terms-of-use",
-           "old feeds still active today, reviewed by hand", f"{REPO}#feeds-from-common-crawl"),
+           "old feeds still active today, reviewed by hand", f"{REPO}/tree/proposals#readme"),
     Source("data/submissions.txt", f"{REPO}/blob/develop/data/submissions.txt",
            "MIT", "", "feeds submitted to the project", ""),
 )  # fmt: skip

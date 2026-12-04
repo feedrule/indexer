@@ -49,36 +49,10 @@ feed is alive, not that anyone vouches for its content.
 
 ## Where the feeds come from
 
-The sources and their licenses are listed on the
-[site's home page](https://feedrule.github.io/indexer/#sources). They are read as they are today,
-so feeds added upstream show up here on their own. YouTube and Reddit feeds are left out: they are
-platform feeds, not independent sites.
-
-### Feeds from Common Crawl
-
-[Common Crawl](https://commoncrawl.org) provides free dumps of billions of web pages. You're
-probably thinking that most feeds in a dump are garbage. You're correct. Only about 1% of the
-advertised feeds make their way to our directory. Here's how we filter them.
-
-1. We pick a crawl from about five years ago and extract the links advertised as RSS/Atom. A feed
-   that still passes the checks five years later is evidence of a site that lasts.
-1. We check the feed link format to filter out comment threads, automated change notifications, and
-   other links incorrectly advertised as feeds.
-1. We fetch the feed contents and exclude those that are dead, inactive, malformed, lacking enough
-   text to be judged, or containing unwanted patterns.
-
-Feeds that pass the above checks are proposed on a temporary branch. Each feed gets a score from a
-model (TF-IDF and logistic regression): how likely it is to be accepted, based on past reviews.
-
-All proposed feeds are initially marked as rejected. A human or an LLM then reviews the file and
-marks feeds that match the project intent as accepted. We then double-check every accepted feed, and
-the rejected feeds the model scored highest.
-
-After merging the proposals, the accepted feeds go through the same flow as the other sources
-(input, check and publish), and the feed gets indexed on the website.
-
-The merged proposal contributes back to the same scoring model to improve scoring for future
-proposals.
+Our feeds come from the curated lists shown on the
+[home page](https://feedrule.github.io/indexer/#sources) and from our semi-automated proposal
+process. Read more about that process
+[here](https://github.com/feedrule/indexer/tree/proposals#readme).
 
 ## Add a feed
 
