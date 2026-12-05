@@ -1,0 +1,23 @@
+{
+  "url": "https://gmpy.dev/feeds/atom.all.xml",
+  "posts": [
+    {
+      "link": "https://gmpy.dev/blog/2026/debloat-degoogle-sony-bravia-tv",
+      "title": "Debloating and de-Googling my old Sony Bravia TV",
+      "description": "Even though I never watch TV, I have one at home. It stays there turned off for months, and I occasionally turn it on to watch a movie with the family from a USB stick or on Prime Video. It has always been painfully slow, bloated with all sorts of features, previews, recommendations and services I neither need nor care about. This is what it looks like: As an experiment, I decided to see how much of this stuff I could get rid of and whether it would make the old TV any faster. Setup ¶ This Sony TV (model KD-49XD7005, from 2016) runs on Android TV 9. It has a \"developer mode\" which lets you talk to the TV over Wi-Fi. To enable it: go to Settings → Device Preferences → About , then press Build 7 times go back to Device Preferences → Developer options and enable Debug ADB Then, from the laptop you can install a CLI tool called adb , and talk to the TV (more here and here ): $ sudo apt install adb $ adb connect 10 .0.0.7:5555 The TV will show a prompt, asking if you want to allow access. S",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://gmpy.dev/blog/2026/event-driven-process-waiting",
+      "title": "From Python 3.3 to today: ending 15 years of subprocess polling",
+      "description": "One of the less fun aspects of process management on POSIX systems is waiting for a process to terminate. The standard library's subprocess module has relied on a busy-loop polling approach since the timeout parameter was added to subprocess.Popen.wait() in Python 3.3, around 15 years ago (see source ). And psutil's Process.wait() method uses exactly the same technique (see source ). The logic is straightforward: check whether the process has exited using non-blocking waitpid(WNOHANG) , sleep briefly, check again, sleep a bit longer, and so on. import os , time def wait_busy ( pid , timeout ): end = time . monotonic () + timeout interval = 0.0001 while time . monotonic () < end : pid_done , _ = os . waitpid ( pid , os . WNOHANG ) if pid_done : return time . sleep ( interval ) interval = min ( interval * 2 , 0.04 ) raise TimeoutExpired In this blog post I'll show how I finally addressed this long-standing inefficiency, first in psutil, and most excitingly, directly in CPython's standard",
+      "date": "2026-01-27"
+    },
+    {
+      "link": "https://gmpy.dev/blog/2025/psutil-heap-introspection-apis",
+      "title": "Detecting memory leaks in C extensions with psutil and psleak",
+      "description": "Memory leaks in Python are usually straightforward to diagnose. Just look at RSS , track Python object counts, follow reference graphs, etc. But leaks inside C extension modules are another story. Traditional memory metrics such as RSS and VMS fail to reveal them because Python's memory allocator ( pymalloc ) sits above the platform's native heap . If something in an extension calls malloc(3) without a corresponding free(3) , that memory often won't show up in RSS / VMS . You have a leak, and you don't know. psutil 7.2.0 introduces two new APIs for C heap introspection , designed specifically to catch these kinds of native leaks. They give you a window directly into the underlying platform allocator (e.g. glibc's malloc), letting you track how much memory the C layer actually allocates. If your RSS is flat but your C heap usage climbs, you now have a way to see it. Why native heap introspection matters ¶ Many Python projects rely on C extensions: psutil, NumPy, pandas, PIL, lxml, psyco",
+      "date": "2025-12-22"
+    }
+  ]
+}

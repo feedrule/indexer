@@ -1,0 +1,23 @@
+{
+  "url": "https://ram.tianon.xyz/atom.xml",
+  "posts": [
+    {
+      "link": "https://ram.tianon.xyz/post/2026/05/20/container-security.html",
+      "title": "Containers Are a Security Boundary (some assembly required)",
+      "description": "I've heard \"containers are not a security boundary\" enough times that it's started to feel like received wisdom, and my honest read (after 13+ years) is that it's technically defensible but practically sloppy – and the sloppiness matters. The part that's true: containers share a kernel, and a kernel exploit crosses the container boundary where a VM would not. That difference is real and non-trivial, and the CVE history backs it up – CVE-2019-5736, CVE-2022-0492, and CVE-2024-21626 all happened in \"correctly configured\" production containers. The part I'd push back on is that the comparison point is almost never stated. \"Containers aren't a security boundary\" is being used as shorthand for \"containers aren't a VM boundary\" – but the conclusion people seem to draw from that is \"therefore don't bother\", which doesn't actually follow. The more honest version is that default Docker doesn't provide strong isolation between mutually untrusting parties, but a hardened configuration does. What",
+      "date": "2026-05-20"
+    },
+    {
+      "link": "https://ram.tianon.xyz/post/2025/07/10/yubi-whati.html",
+      "title": "Yubi Whati? (YubiKeys, ECDSA, and X.509)",
+      "description": "Off-and-on over the last several weeks, I've been spending time trying to learn/understand YubiKeys better, especially from the perspective of ECDSA and signing. 🔏 I had a good mental model for how \"slots\" work (canonically referenced by their hexadecimal names such as 9C ), but found that it had a gap related to \"objects\"; while closing that, I was annoyed that the main reference table for this gap lives primarily in either a PDF or inside several implementations , so I figured I should create the reference I want to see in the world, but that it would also be useful to write down some of my understanding for my own (and maybe others') future reference. 😎 So, to that end, I'm going to start with a bit (❗) of background information, with the heavy caveat that this only applies to \"PIV\" ( \"FIPS 201\" ) usage of YubiKeys, and that I only actually care about ECDSA, although I've been reassured that it's the same for at least RSA (anything outside this is firmly Here Be Not Tianon; \"gl hf d",
+      "date": "2025-07-10"
+    },
+    {
+      "link": "https://ram.tianon.xyz/post/2021/03/16/docker-setup-reredux.html",
+      "title": "My Docker Install Process (re-redux)",
+      "description": "See \"My Docker Install Process\" and \"My Docker Install Process (redux)\" . This one's going to be even more to-the-point. grab Docker's APT repo GPG key GNUPGHOME = \" $( mktemp -d ) \" ; export GNUPGHOME gpg --keyserver keyserver.ubuntu.com --recv-keys 9DC858229FC7DD38854AE2D88D81803C0EBFCD88 sudo mkdir -p /etc/apt/tianon.gpg.d gpg --export --armor 9DC858229FC7DD38854AE2D88D81803C0EBFCD88 | sudo tee /etc/apt/tianon.gpg.d/docker.gpg.asc rm -rf \" $GNUPGHOME \" add Docker's APT source source /etc/os-release echo \"deb [ arch=amd64 signed-by=/etc/apt/tianon.gpg.d/docker.gpg.asc ] https://download.docker.com/linux/debian $VERSION_CODENAME stable\" | sudo tee /etc/apt/sources.list.d/docker.list $ sudo apt update ... Get:6 https://download.docker.com/linux/debian buster/stable amd64 Packages [17.8 kB] ... Reading package lists... Done exclude (unwated) CLI plugins echo 'path-exclude /usr/libexec/docker/cli-plugins/*' | sudo tee /etc/dpkg/dpkg.cfg.d/unwanted-docker-cli-plugins pin Docker versions s",
+      "date": "2021-03-16"
+    }
+  ]
+}

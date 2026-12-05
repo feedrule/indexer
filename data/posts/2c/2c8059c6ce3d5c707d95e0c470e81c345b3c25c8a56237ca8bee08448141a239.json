@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.gbrueckl.at/feed/",
+  "posts": [
+    {
+      "link": "https://blog.gbrueckl.at/2026/09/extracting-lineage-information-from-fabric-spark-notebooks/",
+      "title": "Extracting Lineage Information from Fabric Spark Notebooks",
+      "description": "When building data platforms and data pipelines to populate them, one of the most challenging parts is orchestration. You need to figure out dependencies between your pipelines and activities, know the run times/duration and make sure to run them only when all upstream pipelines succeeded. From a technical point of view, this can be easily accomplished within Microsoft Fabric using runMultiple() . (I really dont know why Databricks doesn’t offer something similar out of the box?!?) Now the next question that comes up is: “Where do I get those dependencies from?” – and this is exactly what this blog post is about! Obviously there are various approaches to this problem, but they usually involve some manual maintenance of dependencies between the pipelines and/or notebooks. Taking traditional BI processes populating a star schema as an example, you first need to load your dimensions and generate your surrogate keys before you can load your facts linking to those dimensions via the previou",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://blog.gbrueckl.at/2026/09/using-spark-sql-temporary-views-with-fabric-schema-enabled-lakehouses-and-high-concurrency/",
+      "title": "Using Spark SQL Temporary Views with Fabric Schema-enabled Lakehouses and High-Concurrency",
+      "description": "Some time ago my friend Christian Henrik Reich blogged about how to handle schema-enabled lakehouses in Spark temporary views. We already found a good solution leveraging SQL USE keyword to set the schema once and reference tables by name only in our views. However, after some tests, in particular with notebookutils.notebook.runMultiple , I realized that there are some more things to consider as suddenly my SQL and notebooks stopped working when executed in parallel! But let set the scope for this blogpost first. We recently built a data platform on Microsoft Fabric where we integrated data from different source systems which were combined into a single schema-enabled lakehouse where each source system had it own schema. Naturally, when querying those schemas, we used temporary views to express our business logic in SQL and then continue working with PySpark. We relied heavily on USE to work around the issue describe by Henrik until we realized that this approach does not work in combi",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://blog.gbrueckl.at/2026/06/storing-databricks-unity-catalog-tables-on-fabric-onelake-finally-the-open-lakehouse/",
+      "title": "Storing Databricks Unity Catalog tables on Fabric OneLake – Finally the Open Lakehouse?",
+      "description": "UPDATE 2026-06-30: One day after this blog post was published, Databricks shut down the option to create external locations pointing to any storage item on OneLake EXCEPT for the the new Fabric Databricks Storage Item. While you can still store data on OneLake and shortcut it into Lakehouse tables, some people also pointed out that it is not supported by Databricks/Unity Catalog to modify or write to managed tables on the storage level (ok, this kind of makes sense). The only supported way for bi-directional read-write from both platforms would be to create External Tables on the Fabric Databricks Storage Item which apparently is also not allowed. Which brings us back to use ADLS Gen2 and external tables for such scenarios. Microsoft and Databricks recently announced the next step of their collaboration and integration. It is now possible to store Databricks Unity Catalog tables directly in Microsoft OneLake. Here are the official announcement from Microsoft: https://community.fabric.m",
+      "date": "2026-06-29"
+    }
+  ]
+}

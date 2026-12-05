@@ -1,0 +1,23 @@
+{
+  "url": "https://fredrickb.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://fredrickb.com/2026/10/21/upgrading-k3s-nodes-to-ubuntu-26-04-testing-debian-13-worker-nodes/",
+      "title": "Upgrading K3s nodes to Ubuntu 26.04, testing Debian 13 worker nodes",
+      "description": "It was about time to upgrade K3s nodes from Ubuntu 24.04 to Ubuntu 26.04. I’ve also wanted to test out using Debian 13 as K3s nodes for some time. Using Ansible to automate provisioning of cloud-init VM templates in Proxmox might still be one of the best investments I’ve made. This is the only change required in the role to have Ubuntu 26.04 and Debian 13 available: iso_images_to_download : ... - filename : debian-13-generic-amd64.qcow2 url : https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2 checksum : \" sha512:https://cloud.debian.org/images/cloud/trixie/latest/SHA512SUMS\" is_cloud_init_image : true cloud_init_vm_id : 9003 cloud_init_vm_instance_template_name : debian-13-genericcloud-amd64 enable_qemu_guest_agent : true - filename : ubuntu-26.04-server-cloudimg-amd64.img url : https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img checksum : \" sha256:https://cloud-images.ubuntu.com/releases/resolute/release/SHA2",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://fredrickb.com/2026/09/19/setting-up-falco-in-the-homelab/",
+      "title": "Setting up Falco in the homelab",
+      "description": "I’ve had a note in my backlog since 02.07.2023 with the title: “Setup Falco on K3s cluster when supported”. Over 3 years later its been setup and is now running in the homelab. Compared to the last time I tried setting it up (of which I just remember that something didn’t work), it now worked out of the box using the official Helm chart . One of the issues that I had to fix early on was tuning the kernel parameters which caused the falco daemonset to crash on one worker node: failed to create fsnotify watcher: too many open files After digging around I found some thresholds in a PR , setting them manually and killing the pod that was crashing fixed the issue: k8s-worker-2:~$ sudo sysctl -w fs.inotify.max_user_watches=65536 fs.inotify.max_user_watches = 65536 k8s-worker-2:~$ sudo sysctl -w fs.inotify.max_user_instances=8192 fs.inotify.max_user_instances = 8192 Logs from a new pod in the daemonset on the same worker node: falco Wed Sep 02 19:19:44 2026: [libs]: container: Enabled 'podman",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://fredrickb.com/2026/08/14/some-post-summer-updates/",
+      "title": "Some post summer updates",
+      "description": "Summer is over, took a break from the homelab and OSS projects. Came back to a large set of updates on the Proxmox hosts and a few PRs in calico-flow-logs-otlphttp-exporter (I’m starting to regret the name when having to spell it all out). Proxmox Since I don’t have a good solution for replicated storage for VMs I drain the K3s node VMs on each Proxmox host before rebooting after kernel updates. This saves time compared to migrating the worker node VMs and their 120GB storage drive across the network. It’s a compromise to minimize disruption without spending too much time on Proxmox updates. Rebooting pve4 after having installed updates and drained nodes k8s-control-6 , k8s-worker-1 and k8s-worker-4 : Nodes were down as expected: k get nodes -w NAME STATUS ROLES AGE VERSION k8s-control-4 Ready control-plane,etcd,master 279d v1.35.1+k3s1 k8s-control-5 Ready control-plane,etcd,master 279d v1.35.1+k3s1 k8s-control-6 NotReady,SchedulingDisabled control-plane,etcd,master 279d v1.35.1+k3s1 k",
+      "date": "2026-08-14"
+    }
+  ]
+}

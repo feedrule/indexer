@@ -1,0 +1,23 @@
+{
+  "url": "https://chromic.org/index.xml",
+  "posts": [
+    {
+      "link": "https://chromic.org/blog/ghoti-stu/",
+      "title": "Ghoti Stu",
+      "description": "I didn’t think I would write about gas stations more than once when wrote that first post . This will be the third time now. Unlike the first two , however, this one is a mostly positive one. I stopped by a nearby gas station I don’t often go to (for no reason other than I’m usually closer to other ones) and noticed they had changed their pumps. The cynic in me wondered in what way they enshittified them. The first thing I noticed was the absence of physical buttons. Even the large whack-a-mole-type buttons to choose between octane ratings were replaced by options on a large touch-screen. I’m not a fan of replacing all physical/tactile buttons for a touchscreen but in this scenario, as long as the touch-screen works well (e.g.: is responsive), then I don’t really mind. To my surprise, the touch-screen did work pretty well. We’ll see how it stand the test of time, however. Of course a large screen means large advertisements so the bottom half of the screen rotates through different deal",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://chromic.org/blog/bye-bye-recipes/",
+      "title": "Bye-Bye Recipes",
+      "description": "I’ve removed the “recipes” section from this site. None of them were mine. At best, they should’ve been filed under “ bookmarks ”. The reason why this wasn’t the case though is because recipe websites tend to be riddled with ads, auto-playing videos, paragraphs of back-stories/intro (likely as an attempt to boost SEO rankings), etc. I know about the “Reader Mode”/“Print version” trick that sometimes hides all of the cruft, as well as online tools such as Just the Recipe , but I wanted a “local” cleaned-up version that I could find easily. As a quick-fix, I’ve just been dumping them here until now. They are now being hosted on a separate static-site inside of my LAN. It cleans-up this site a little bit, as well as takes care of potential copyright issues that come with yanking a recipe from somewhere, stripping the cruft and reposting them publicly elsewhere. Anyway. If, for whatever reason, you had subscribed to the recipes.xml RSS feed specifically (every section of this website has i",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://chromic.org/blog/rotate-postmaster-log/",
+      "title": "Rotating PostgreSQL's postmaster.log",
+      "description": "Similar to my `signal-desktop` container a while ago , I noticed my `postgresql` container was taking a while to backup. So of course the first thing I checked was the /tmp directory: root@postgresql # du -chs /tmp 8.0K /tmp/ 8.0K total No issues here. Onto the next typical culprit: root@postgresql # du -chs /var/log/ 80.0K /var/log/messages 204.0K /var/log/messages.0 7.2G /var/log/postgresql 0 /var/log/wtmp 7.2G total root@postgresql # ls -lh /var/log/postgresql/ total 7.2G -rw------- 1 postgres postgres 7.2G Nov 8 13:46 postmaster.log Yeah, a 7GB logfile will do that. So I enabled log rotation in PostgreSQL’s config file: /etc/postgresql/postgresql.conf logging_collector = on log_directory = '/var/log/postgresql' The rotation defaults are: /etc/postgresql/postgresql.conf log_rotation_age = 1 log_rotation_size = 10MB PostgreSQL doesn’t delete old files. A cronjob can do the trick: /etc/periodic/daily #!/bin/sh HOME = /var/lib/postgresql export HOME PG_LOGS = /var/log/postgresql export",
+      "date": "2026-11-08"
+    }
+  ]
+}

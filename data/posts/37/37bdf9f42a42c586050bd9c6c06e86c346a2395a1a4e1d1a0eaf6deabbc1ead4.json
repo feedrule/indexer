@@ -1,0 +1,23 @@
+{
+  "url": "https://isabelroses.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://isabelroses.com/blog/nixos-and-secrets",
+      "title": "NixOS and secrets",
+      "description": "To start this off I will say that I’ve been using NixOS for 3 years now and I have used the main 6 (or 7 if we include ragenix) secrets management tools on NixOS. This consists of: sops-nix agenix or ragenix using your filesystem to its full potential but loosing reproducibility on another machine putting your secrets into private git repo storing them in the main repo with git-crypt writing the secrets directly into your nix configuration Before we go any further I want to say DO NOT use the last three if you intend to do share your machines or make your configuration public. This is because the nix store is world readable and people who have access to the machine will be able to read the secrets. I find this particularly pertinent at the time of writing with the following vulnerabilities: CVE-2026-31431 (copyfail) and CVE-2026-43284 and CVE-2026-43500 (dirtyfrag) . For this reason I will not cover any of these options. But that is not to say I am guilt free in all of this. I have lea",
+      "date": "2026-05-08"
+    },
+    {
+      "link": "https://isabelroses.com/blog/custom-lib-nixossystem",
+      "title": "My custom lib.nixosSystem",
+      "description": "Introduction I’ve been using NixOS for a while now, and my biggest issue was that I have a lot of machines. Which leads to having a lot of different systems on my flake because of that hardware. The normal solution would be to use the module system, but a new issue arises when we add nix-darwin . We suddenly start to fail eval over issues because some modules don’t exist that are in the normal NixOS module system. So my new issue is that I can no longer use my small abstraction over lib.nixosSystem . I would have to expand the abstraction to include lib.darwinSystem since I can no longer unconditionally import all modules I use if they don’t exist in nix-darwin? But what if I don’t want to do that? What if I want to write my own lib.nixosSystem or my own lib.darwinSystem ? What if I call it mkSystem . Well that’s exactly what I did. And this article covers how I got to that point and how my custom “builder” later evolved into easy-hosts . The research To start we should read the docume",
+      "date": "2026-04-20"
+    },
+    {
+      "link": "https://isabelroses.com/blog/nix-pds-guide",
+      "title": "A NixOS PDS hosting guide",
+      "description": "Introduction Over the last number of days leading up to writing this guide I have been sharing my dotfiles left and right as a way to help people setting up their own personal data server, which I shall start to refer to as PDS going forwards. Understanding my assumptions Before we go any further I think it’s best you understand some of the assumptions I have made when writing this guide. I am going to make a logical leap to assume you already are using NixOS as the host for your server. If you are not, I would highly recommend reading the NixOS manual on installing NixOS . I will be keeping all nix code agnostic from flakes and classic nix. We will only be dealing with the reference implementation of the PDS and not alternative implementations such as cocoon even if they are packaged in nixpkgs . I will be targeting my article towards unstable and the next upcoming stable release. If you are using the 25.05 release of NixOS, you will have to change any references of bluesky-pds to pds",
+      "date": "2025-12-09"
+    }
+  ]
+}

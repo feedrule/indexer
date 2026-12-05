@@ -1,0 +1,23 @@
+{
+  "url": "https://www.eddgrant.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.eddgrant.com/blog/2026/07/29/building-a-local-data-agent-with-eve-and-firecracker.html",
+      "title": "Building a sandboxed AI agent that runs entirely on my laptop",
+      "description": "I set myself a slightly daft challenge recently: could I build a small AI agent, and run the entire development lifecycle for it - model, sandbox, tests and all - on my own laptop, for free, without sending a single token to the cloud? My laptop is not a particularly LLM-friendly machine. It has a 4GB GPU, which by today’s standards is small. That was sort of the point though. I wanted to see what it takes to build a working agent on ordinary hardware, when you can’t just throw a big frontier model at the problem. The result is a little data-analysis agent. You give it a CSV and ask a question in plain English, and it answers you: You: which region had the highest average order value? Agent: South, with an average of about $198.88. The interesting bit is what goes on behind the scenes. The agent doesn’t know the answer and it never does any arithmetic itself. It writes a few lines of pandas , runs that code inside a real, throwaway virtual machine, reads the actual output, and tells yo",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://www.eddgrant.com/blog/2026/07/29/making-gh-clis-credential-helper-work-with-multiple-github-accounts.html",
+      "title": "Making the GitHub CLI’s credential helper work with multiple GitHub accounts",
+      "description": "Back in 2023 I wrote about automatically configuring Git based on the remote repository URL , using Git’s hasconfig:remote conditional includes to switch identity, email and signing key depending on which client’s repository I was working in. That configuration solved the identity half of working across multiple GitHub accounts, but it didn’t deal with the authentication side of things. Repository not found I recently switched from a client repository over to one of my own personal ones, and IntelliJ couldn’t pull: remote: Repository not found. https://github.com/eddgrant/spot-secured.git/ The repository obviously exists - I own it. The hasconfig:remote setup from the 2023 post was correctly applying my personal name, email and signing key. But Git was trying to authenticate using the wrong account , hence the “Repository not found” error. Are you affected? This post is for you if: you use gh (the GitHub CLI) as your Git credential helper ( credential.https://github.com.helper = !gh au",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://www.eddgrant.com/blog/2026/06/11/how-a-forgotten-gpg-agent-setting-broke-my-keepassxc-ssh-integration.html",
+      "title": "How a forgotten gpg-agent setting broke my KeePassXC SSH integration",
+      "description": "Shortly after upgrading my workstation to Ubuntu 26.04 LTS, I noticed that my KeePassXC SSH agent integration had quietly stopped behaving the way it used to. The keys I store in KeePassXC, which I use in conjunction with git and SSH, were no longer being loaded and unloaded as I unlocked and locked its databases, so this was something I wanted to get to the bottom of. It took a fair bit of digging (and a diagnosis session with Claude) to untangle, but I eventually discovered the root cause was entirely my own doing: years ago I’d enabled SSH support in gpg-agent - because I was using GPG based Git signing keys at the time - and then completely forgotten about it. That setting sat dormant for years, and then eventually changed the way my KeePassXC worked, around my upgrade to 26.04. (I’m still unsure exactly which update changed things to be honest.) So if you’ve ever enabled gpg-agent ’s SSH support, a modern GNOME desktop may quietly stop KeePassXC behaving the way you expect (I thin",
+      "date": "2026-06-11"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://marler8997.github.io/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://marler8997.github.io/blog/zig-patch/",
+      "title": "Patching Zig's std",
+      "description": "Zig 0.17.0 shipped with std.http.Client.connectUnix broken. The fix is small, but even if I send it upstream today, the earliest it can ship is 0.18.0, and the time between Zig releases has typically been 6 to 9 months. That’s the deal you take when you stick to stable releases instead of following master. Well I don’t like that deal. I want my cake (a stable release) and to eat it too (fix bugs now), so let’s see how. Let’s make an example that needs the now-broken connectUnix function. Docker serves an HTTP API over the unix socket /var/run/docker.sock , so let’s write a client for it. cd into an empty directory and start by running zig 0.17.0 init --minimal . Now yeet that build.zig and replace it with this beauty: pub fn build ( b : * std . Build ) void { const exe = b . addExecutable ( . { . name = \"dockerver\" , . root_module = b . createModule ( . { . root_source_file = b . path ( \"dockerver.zig\" ) , . target = b . standardTargetOptions ( . { } ) , } ) , } ) ; b . installArtifact",
+      "date": "2026-10-12"
+    },
+    {
+      "link": "https://marler8997.github.io/blog/fixed-windows/",
+      "title": "I Fixed Windows Native Development",
+      "description": "Imagine you’re maintaining a native project. You use Visual Studio for building on Windows, so you do the responsible thing and list it as a dependency Build Requirements: Install Visual Studio If you’re lucky enough not to know this yet, I envy you. Unfortunately, at this point even Boromir knows… Well put Boromir What you may not realize is, you’ve actually signed up to be unpaid tech support for Microsoft’s “Visual Studio Installer”. You might notice GitHub Issues becoming less about your code and more about broken builds, specifically on Windows. You find yourself explaining to a contributor that they didn’t check the “Desktop development with C++” workload, but specifically the v143 build tools and the 10.0.22621.0 SDK. No, not that one, the other one. You spend less time on your project because you’re too busy being a human-powered dependency resolver for a 50GB IDE. Saying “Install Visual Studio” is like handing contributors a choose-your-own-adventure book riddled with bad endi",
+      "date": "2026-01-26"
+    },
+    {
+      "link": "https://marler8997.github.io/blog/god-mode/",
+      "title": "Creating a Programming Language and God Mode in a Couple weekends",
+      "description": "A couple weeks ago my gaming group wanted to play the game R.E.P.O , a hilarious co-op horror game. We’d played it many times before and had become accustomed to a mod that allowed us to share upgrades . These upgrades are crucial to surviving further into the game, but they require paying your very limited resources to buy and only apply to a single player. This made the upgrades a point of hostility that I didn’t enjoy much. It was enough of an annoyance that I was willing to help three other “non-technical” friends install a mod that allowed us to share the upgrades. We’ve continuously had to deal with breaking updates. However, on this particular day two weeks ago, the mod no longer worked. Even after updating everyone to the latest version, I noticed the logs complaining about a missing class and realized the mod must not have been patched to work with the latest game version. We continued playing without the mod, but afterwards, I got nerd sniped …hard. If you want a job done rig",
+      "date": "2025-11-18"
+    }
+  ]
+}

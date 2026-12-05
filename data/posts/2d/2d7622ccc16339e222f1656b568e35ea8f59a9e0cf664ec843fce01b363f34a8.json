@@ -1,0 +1,23 @@
+{
+  "url": "https://jameslao.com/index.xml",
+  "posts": [
+    {
+      "link": "https://jameslao.com/post/gcra-burst-limit/",
+      "title": "GCRA With Burst Limiting",
+      "description": "In a previous posts we looked at how to implement a leaky bucket rate limiter using the generic cell rate algorithm (GCRA) and then again how to derive several common rate limiting headers . In this post we’ll look at how to apply a burst limit. Consider a rate limit of \\(X = 10\\) requests per \\(P = 60\\) seconds. With GCRA we can make all 10 requests in an instant because it allows us to consume the entire request budget immediately. This is often called bursting. What if we want to limit how high we can burst but still only allow 10 requests per 60 seconds? If we think about this in terms of the leaky bucket again, the reason we can make 10 requests is because the bucket has capacity \\(P=60\\). When we make a request, we add \\(P/X=6\\) tokens to the bucket so we can make our 10 requests before the bucket is full and can no longer make any more requests. To reduce the burst limit, we simply make our bucket smaller. Let’s say we want to set the burst limit to 8. This means we need a bucke",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "https://jameslao.com/post/gcra-rate-limit-status/",
+      "title": "Rate Limit Status Headers With GCRA",
+      "description": "In the previous post we looked at how to efficiently implement a leaky bucket rate limiter using the generic cell rate algorithm. In this post we’ll look at how to calculate the rate limit status which is often returned in response headers. Many services such as GitHub , Twitter , and Discord return response headers containing information about the rate limits and their current status. GitHub returns the following: Header name Description X-RateLimit-Limit The maximum number of requests you’re permitted to make per hour. X-RateLimit-Remaining The number of requests remaining in the current rate limit window. X-RateLimit-Reset The time at which the current rate limit window resets in UTC epoch seconds. The header names vary from service to service, but they all roughly translate to: The rate limit. This would be the X-RateLimit-Limit header. The remaining number of requests that can be made before getting rate limited. This would be the X-RateLimit-Remaining header. The time at which th",
+      "date": "2019-02-02"
+    },
+    {
+      "link": "https://jameslao.com/post/gcra-rate-limiting/",
+      "title": "GCRA Rate Limiting",
+      "description": "Rate limiting is a simple enough idea, but implementing it efficiently is less obvious. When you go searching for algorithms the token / leaky bucket algorithms inevitably come up. Implementations typically track the number of tokens and the timestamp of the last request. When a new request comes in they look at the timestamp and calculate how much time has passed and add/subtract the appropriate number of tokens from the bucket. The generic cell rate algorithm is a more efficient way to implement leaky bucket that only requires us to track a timestamp. The GCRA page on Wikipedia is a bit heavy on the details with words like “asynchronous transfer mode networks”, “virtual channels”, and a bunch of other jargon that doesn’t matter to those of us just interested in rate limiting. It took me a while to figure out how to map a rate limit policy like “5 requests per minute” to the description, so here’s a cheat sheet and the intuition I came up with to reason about the algorithm. The algori",
+      "date": "2018-12-26"
+    }
+  ]
+}

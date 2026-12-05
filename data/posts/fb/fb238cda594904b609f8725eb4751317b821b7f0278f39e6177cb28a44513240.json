@@ -1,0 +1,23 @@
+{
+  "url": "https://chrisarg.github.io/Killing-It-with-PERL/feed.xml",
+  "posts": [
+    {
+      "link": "https://chrisarg.github.io/Killing-It-with-PERL/2025/11/30/Faster-quantie-calculations-in-PDL.html",
+      "title": "Faster quantile calculations in the Perl Data Language(PDL)",
+      "description": "I was writing a data intensive code in Perl relying heavily on PDL for some statistical calculations (estimation of percentile points in some very BIG vectors, e.g. 100k to 1B elements), when I noticed that PDL was taking a very (and unusually long!) time to produce results compared to my experience in Python. This happened irrespective of whether one used the pct or oddpct functions in PDL::Ufunc . The performance degradation had a very interesting quantitative aspect: if one asked PDL to return a single percentile it did so very fast; but if one were to ask for more than one percentiles, the time-to-solution increased linearly with the number of percentiles specified. Looking at the source code of the pct function, it seems that it is implemented by calling the function pctover , which according to the PDL documentation “ Broadcasts over its inputs. ” But what is exactly broadcasting ? According to PDL::Broadcasting : “[broadcasting] can produce very compact and very fast PDL code by",
+      "date": "2025-11-30"
+    },
+    {
+      "link": "https://chrisarg.github.io/Killing-It-with-PERL/2025/09/02/AI-assisted-coding-of-FFI.html",
+      "title": "Vibe coding a Perl interface to a foreign library - Part 3",
+      "description": "After a very long hiatus due to the triplet of work-vacation-work, we return to Part 3 of my AI assisted coding of a Perl interface to a foreign library. In the last couple of months, many things have happened on the AI front, including the release of additional models, and some much needed injection of reality into the hype, so my final part will have a different tone than the previous ones and try to focus less on details. For those who don’t wont to read the github pages, feel free to browse the MetaCPAN package Bit::Set which features the “vibecoding” section. In these explorations, agentic LLMs were found particularly problematic, often stalling to generate a solution, focusing on the wrong thing when tests were failing and often giving up. I therefore ended up not using them, and relied on the “Ask” mode of Github Copilot. To build this module, I first created the distribution structure with (what else?) Dist::Zilla , and then opened the folder using VS Code. Subsequently, I prov",
+      "date": "2025-09-02"
+    },
+    {
+      "link": "https://chrisarg.github.io/Killing-It-with-PERL/2025/07/04/Vibe-coding-a-Perl-interface-to-a-foreign-library-Part-2.html",
+      "title": "Vibe coding a Perl interface to a foreign library - Part 2",
+      "description": "Of makefiles and alienfiles In the second part of this series, we turn to the chatbot’s output for bringing in the foreign (C) Bit library dependency in Perl using Alien . The C library uses Make as a build system (here is the makefile that was provided as context to Claude if you are interested), to create static and dynamic versions of the Bit library using one of three compilers ( gcc , Intel’s icx and clang ), targetting NVIDIA and AMD GPUs 1 . The makefile makes the two versions of the library, the CPU benchmarks, the GPU benchmarks and the tests, but does not include a make install step in order to stress the chatbot’s quality of representation of the Alien process and its ability to generate good code for less travelled build paths. The task presented to the chatbot, is to look into the makefile and make an Alien module to bring the dependency in Perl . A basic Alien module will use a recipe, i.e. an alienfile , a Perl installer 2 and a skeleton package, e.g. something along the",
+      "date": "2025-07-04"
+    }
+  ]
+}

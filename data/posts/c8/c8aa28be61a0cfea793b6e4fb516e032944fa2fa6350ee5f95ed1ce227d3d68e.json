@@ -1,0 +1,23 @@
+{
+  "url": "http://sergey-melnychuk.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "http://sergey-melnychuk.github.io/2026/09/05/yevm-gate/",
+      "title": "yevm-gate vs. the Bybit hack",
+      "description": "TL;DR: yevm-gate holds a signed transaction between signature and broadcast, simulates the actual signed bytes client-side in the browser via WASM, and shows the real side effects before you decide to send it. Replayed against the Bybit exploit tx, it flags the proxy-implementation swap and the never-touched destination address that $1.5B slipped past. Live at gate.0xff.wtf . On February 21, 2025, at 14:13 UTC, Bybit lost approximately $1.5 billion in a single transaction. It was the largest DeFi hack in history. The attack did not exploit a bug in Ethereum, in Safe’s smart contracts, or in Bybit’s key management. It exploited the one gap nobody was watching: the moment between signing and broadcast. This is that gap. This is what yevm-gate is for. What happened Bybit operated its cold wallet as a Safe multisig — three signers, Ledger hardware wallets, standard institutional setup. On February 21st, they initiated a routine transfer of ~401,000 ETH from cold to hot wallet. The Lazarus",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "http://sergey-melnychuk.github.io/2026/05/23/yevm/",
+      "title": "I built EVM from scratch. Again.",
+      "description": "TL;DR: yevm — (Yield-aware | Yet another) EVM implementation — async-first, WASM-native Ethereum VM in Rust, ~12.7K lines across 8 crates. 99.6% on GeneralStateTests at Cancun, cross-validated against revm on Osaka/Fusaka mainnet. Three application layers on top: in-browser simulation, yevm-lens for decoding execution side effects, and yevm-gate — a local RPC proxy that holds outgoing transactions until the human approves what they actually do. Try it live . Last year I wrote about solenoid , the first EVM I built in Rust to understand the machine from the Yellow Paper up. That post was about the machine — opcode dispatch, gas accounting, the executor loop. This one is about what came after: an EVM rebuilt as a library you’d actually embed, and the three things I built on top to find out whether it’s useful. The short version of the answer: yes, if you frame the EVM not as an execution engine but as an observability primitive . The interesting code is not the loop that runs opcodes. Th",
+      "date": "2026-05-23"
+    },
+    {
+      "link": "http://sergey-melnychuk.github.io/2026/03/07/evm-reentrancy/",
+      "title": "EVM Reentrancy Attack Simulation",
+      "description": "TL/DR: reentrancy.rs — a classic reentrancy attack simulated end-to-end inside solenoid , running real Solidity contracts in-process completely locally. 8 ETH drained, full execution trace, no testnet required. Most reentrancy writeups show you the vulnerable contract and say “trust me, this is what happens.” This one shows you — balance by balance, frame by frame, in Rust. The Vulnerability The bug is simple. A contract sends ETH to the caller before updating its own state: contract Vulnerable { mapping ( address => uint256 ) public balances ; function deposit () public payable { balances [ msg . sender ] += msg . value ; } function withdraw () public { uint256 balance = balances [ msg . sender ]; require ( balance >= 1 ether ); ( bool ok , ) = msg . sender . call { value : balance }( \"\" ); // <-- sends ETH here require ( ok ); balances [ msg . sender ] = 0 ; // <-- updates state here (too late) } } The window between the external call and the state update is the attack surface. Any c",
+      "date": "2026-03-07"
+    }
+  ]
+}

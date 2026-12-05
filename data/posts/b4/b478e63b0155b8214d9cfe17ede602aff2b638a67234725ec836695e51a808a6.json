@@ -1,0 +1,23 @@
+{
+  "url": "https://thomasleecopeland.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://localhost:8000/2026/08/17/from-sphinx-to-postgres-fts.html",
+      "title": "From Sphinx to PostgreSQL full text search",
+      "description": "Way back in 2008 I started a site to track military reading lists . I needed something for searching, and I was most familiar with Sphinx , so, that's what I used. Sphinx served me well over the last 18 years. But it runs as a separate process, and it felt like overkill to have an additional architectural component since I only have about 3000 books in the database. And PostgreSQL has a perfectly good full-text-search capability with a nice Ruby integration in pg_search . So, time to make the switch! This article from Daniela Baron was really helpful on how to make the cutover. She was spot-on with her explaination of how calculating vectors on the fly just is too slow. I saw this even on my small site, where searching a couple thousand books by title/author/description took upwards of two seconds. Since I'm using PostgreSQL 18, I used a generated column rather than a trigger. So the migration looks like: {% highlight ruby %} class AddSearchVectorToBooks Notice the per-column weights,",
+      "date": "2026-08-17"
+    },
+    {
+      "link": "http://localhost:8000/2018/08/12/invalid-or-incomplete-post-parameters.html",
+      "title": "Invalid or incomplete POST parameters",
+      "description": "It took me [insert large number here] years of Rails and Ruby but I finally saw this in my logs: {% highlight text %} Invalid or incomplete POST parameters {% endhighlight text %} But the parameters were fine! It was just an innocuous XML document coming in through the API! After some flailing - basically bisecting a request payload - I reproduced it with: {% highlight bash %} $ curl -si -X POST -d '%' http://localhost/ | head -1 HTTP/1.1 400 Bad Request {% endhighlight bash %} To cut to the chase, adding a content type header solves it. With text/xml , we get a garden-variety 404 error since there's no route for a POST to / : {% highlight bash %} $ curl -si -H 'content-type: text/xml' -X POST -d '%' http://localhost/ | head -1 HTTP/1.1 404 Not Found {% endhighlight bash %} So the root cause is that if there's no explicit content type on a request, Rack attempts to parse it as if it were application/x-www-form-urlencoded and % is invalid input in that case. There are a couple of intere",
+      "date": "2018-08-12"
+    },
+    {
+      "link": "http://localhost:8000/2018/08/09/safer-json-munging.html",
+      "title": "Safer JSON munging",
+      "description": "At work we have an ETL process where we get a CSV from a partner and put it in a database as JSON. Sometimes the column names are a little off and we have to rename things. Also, sometimes we need to derive new values from the data we've imported, and sometimes we delete some of the unnecessary key/value pairs. So basically there's a good bit of munging going on there. Initially I was writing little one-off scripts to do this stuff. For each record, grab it, munge the JSON, save it. But that was kind of stressful since I was always one typo away from messing up the data and having to re-import or restore from the audit records. Unit tests help, of course, but having to write a new script each time was tedious too. Thinking more about the problem, it felt less like an imperative \"if key x is present then do y\" and more like a series of instructions, or transformations, that we were running on the data. This felt nicer, more functional; send in a hash, get back another hash with a slight",
+      "date": "2018-08-09"
+    }
+  ]
+}

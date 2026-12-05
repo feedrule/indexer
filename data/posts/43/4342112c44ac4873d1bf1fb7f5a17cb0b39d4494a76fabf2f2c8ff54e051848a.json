@@ -1,0 +1,23 @@
+{
+  "url": "https://artemis.sh/feed.xml",
+  "posts": [
+    {
+      "link": "https://artemis.sh/2026/11/22/disable-wifi-powersaving-linux.html",
+      "title": "Disabling WiFi Powersaving on Linux",
+      "description": "I typically disable wifi powersaving on devices that are acting as servers instead of clients. Here’s how. NetworkManager Raspberry Pi defaults to using NetworkManager for their networking now, so use this if you’re using their OS. Or any other NetworkManager machine. Do this as root: mkdir -p /etc/NetworkManager/conf.d printf '[connection]\\nwifi.powersave = 2\\n' | tee /etc/NetworkManager/conf.d/powersave.conf chmod 600 /etc/NetworkManager/conf.d/powersave.conf “2” apparently means disable powersave. I think 0 is do not manage powersaving, and 1 is explicitly enable it, but I might have those swapped. We’re not here to turn it on, we’re here to turn it off, so I do not care. Then reboot. This should apply to all radios. I don’t know if you need the chmod but when I was reading forum posts on the raspberry pi forums, someone had the chmod in there, so I did it on my thing too. Doesn’t hurt, anyway. iw (for wpa_supplicant or manual config) wpa_supplicant does not care what your wifi devi",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://artemis.sh/2026/10/23/netbsd-encrypted-zfs.html",
+      "title": "Setting up Encrypted ZFS on NetBSD",
+      "description": "I just set up an encrypted ZFS volume on my NetBSD install. This is my journal on how I did it. I’m using a zpool on top of NetBSD’s cgd Cryptographic Disk layer (similar to LUKS on linux), because NetBSD’s ZFS does not have ZFS’s native encryption available. Most of this post is about setting up cgd. So before I get into things: I haven’t yet done an install with a ZFS rootfs. I also haven’t done an install with an encrypted rootfs. I certainly haven’t done both together. It is possible, but we’re not covering it here. I’ll put links in the references at the bottom of the page that may help if you want to give that a go, but it gets more complicated because you need to set up a ramdisk. Also, since it is 2026, I must unfortunately remind you. GPT, in this article, means “GUID Partition Table” , as it has meant since the 90s. Before we get into setting up the disks, here’s something that will make life easier. Add devpubd=YES to your rc.conf , and turn it on with /etc/rc.d/devpubd star",
+      "date": "2026-10-23"
+    },
+    {
+      "link": "https://artemis.sh/2026/08/17/set-default-browser-linux.html",
+      "title": "A Non-Exhaustive Guide to Setting The Damn Default Browser",
+      "description": "why are there so many things to set anyways. xdg-mime default mybrowser.desktop x-scheme-handler/https x-scheme-handler/http text/html xdg-settings set default-url-scheme-handler http mybrowser.desktop xdg-settings set default-url-scheme-handler https mybrowser.desktop # in your shell profile. note this is a bin on PATH export BROWSER=mybrowser gio mime text/html mybrowser.desktop This should make it so the right browser loads when opening a link and when opening html files on disk. If I’m missing any, please send ‘em in so i can update this.",
+      "date": "2026-08-17"
+    }
+  ]
+}

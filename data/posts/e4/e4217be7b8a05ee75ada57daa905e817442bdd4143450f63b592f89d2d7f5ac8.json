@@ -1,0 +1,23 @@
+{
+  "url": "https://www.dzombak.com/blog/rss/",
+  "posts": [
+    {
+      "link": "https://www.dzombak.com/blog/2026/04/a-vllm-docker-compose-recipe-for-running-qwen-3-6-27b-on-dual-rtx-3090s-opencode-configuration/",
+      "title": "A vLLM Docker Compose recipe for running Qwen 3.6 27B on dual RTX 3090s (+OpenCode configuration)",
+      "description": "I spent some time yesterday getting the new Qwen 3.6 27B model running locally on a (solar-powered) machine with dual RTX 3090 GPUs. With this setup I'm able to achieve around 100 tokens/second and use the model's full 256k context window. This deployment uses vllm/vllm-openai:latest ; no patches or anything else needed: services: vllm-qwen36: image: vllm/vllm-openai:latest container_name: vllm-qwen36 ipc: host shm_size: 32gb ports: - \"8337:8000\" volumes: - /opt/docker/data/vllm/cache/huggingface:/root/.cache/huggingface - /opt/docker/data/vllm/cache/vllm:/root/.cache/vllm environment: VLLM_ALLOW_LONG_MAX_MODEL_LEN: \"1\" deploy: resources: reservations: devices: - driver: nvidia device_ids: ['0', '1'] capabilities: [gpu] command: cyankiwi/Qwen3.6-27B-AWQ-BF16-INT4 --tensor-parallel-size 2 --max-model-len 262144 --gpu-memory-utilization 0.98 --mm-encoder-tp-mode data --kv-cache-dtype fp8 --enable-prefix-caching --enable-chunked-prefill --max-num-batched-tokens 4096 --reasoning-parser qwe",
+      "date": "2026-04-27"
+    },
+    {
+      "link": "https://www.dzombak.com/blog/2026/04/eztag-github-tag-creator/",
+      "title": "eztag: GitHub Tag Creator",
+      "description": "A glaring shortcoming of GitHub's web UI is that it's not possible to create a Git tag without creating a corresponding release. This is a problem for me because I commonly use GitHub Actions workflows that are triggered by the creation of a tag like v1.0.0 and automatically create a corresponding release with built artifacts. See, for example, this workflow for the 1.0.0 release of purpleair2mqtt . Until recently, this flow required me to use the Git CLI or a Git GUI to perform a release. But I've been working recently with Claude Code from my phone and the web, and with Devin on the web. Both these, in combination with GitHub Actions, make it possible to work on my open-source projects without even requiring a local checkout. Enter eztag . eztag is a web UI that allows creating Git tags quickly and easily. After signing in with GitHub OAuth and selecting a repo, you can view a summary of branches, complete with CI status, and existing tags. The \"Create Tag\" button allows creating a t",
+      "date": "2026-04-10"
+    },
+    {
+      "link": "https://www.dzombak.com/blog/2026/03/linux-desktop-amenities/",
+      "title": "Linux Desktop Amenities",
+      "description": "At work I have recently started using an Ubuntu Linux desktop for dev work sometimes, and so I've needed to find Linux equivalents for some tools I use on macOS. Clipboard History I wanted a clipboard history tool that works well under X or Wayland, and provides a minimal equivalent to Pastebot . I have been happy with Ringboard . The README covers installation from source . I wish some sort of package was available, but I can deal with this. After installation, I mapped a global keyboard shortcut in Gnome's Settings, under Keyboard > Custom Shortcuts, as documented here . I also enabled password manager awareness, documented here . Remapping Caps Lock to Control + Escape As with clipboard history, I wanted a solution that works cleanly on Wayland. keyd appears to be a popular solution, and it works well. The README covers installation ; a PPA is available for Ubuntu versions that don't have a keyd package in the default repositories. My /etc/keyd/default.conf is as follows. This remap",
+      "date": "2026-03-23"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://dbmsdrops.kindahl.net/feed/",
+  "posts": [
+    {
+      "link": "https://dbmsdrops.kindahl.net/2026/11/22/building-a-table-access-method-part-9/",
+      "title": "Building a Table Access Method, Part 9: UNLOGGED tables and surviving a restart",
+      "description": "Everything that `pg_memtable` stores lives in shared memory, and a restart of the server destroys it, but the handle is left in the catalog. Since nothing special is done to inform Postgres that tables that use the `memtable` table access method (MemTables) do not survive a restart, it will treat the table as permanent, with “interesting” consequences. In this post you’ll learn about table persistence, how unlogged tables deal with a server restart, how to make every MemTable unlogged so that Postgres handles MemTables correctly, and how to recreate the arena of a table after a restart. In [Part 8](https://dbmsdrops.kindahl.net/2026/11/10/building-a-table-access-method-part-8/) you could see how a backend lets go of an arena that another backend has dropped or truncated. All of that assumed that the server keeps running, but servers can crash or restart while tables are being updated. When that happens, Postgres might run recovery when the server starts again, and it has to deal with t",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://dbmsdrops.kindahl.net/2026/11/10/building-a-table-access-method-part-8/",
+      "title": "Building a Table Access Method, Part 8: Cache invalidation",
+      "description": "A backend keeps its mapping of the arena in its cache. As a result, if another backend drops or truncates the table, the memory of the old arena is not returned until that backend disconnects, so the cache has to be invalidated when the relation changes. This post uses the relcache invalidation messages of Postgres to find out when a table has changed, shows why the callback can only remember what has to be done, and detaches the mappings when the transaction ends. > “There are only two hard things in Computer Science: cache invalidation and naming things.” > > Phil Karlton In [Part 7](https://dbmsdrops.kindahl.net/2026/11/02/building-a-table-access-method-part-7/) any backend could find the arena of a table, and the mapping was kept in the cache entry of the relation so that it only had to be made once. A comparison of the handle of the entry with `relfilenode` made sure that a backend that had read a table started to use the new arena when another backend truncated the table. That co",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://dbmsdrops.kindahl.net/2026/11/02/building-a-table-access-method-part-7/",
+      "title": "Building a Table Access Method, Part 7: Storing and reading rows",
+      "description": "Every `memtable` table now has an arena with a proper lifecycle, but nothing is stored in it. This post stores rows in the arena and reads them back with a full table scan. Along the way it shows what tuple format to use for efficiency, how any backend finds the arena of a table, how space is handed out inside the arena, and the format of TIDs and why they are needed. It also settles which rows a transaction is allowed to see, since two backends can now work on the same table at the same time. Finally, it follows two sessions at work and revisits the `TRUNCATE` from [Part 6](https://dbmsdrops.kindahl.net/2026/10/25/building-a-table-access-method-part-6/) with rows in the table, which shows why each `TRUNCATE` gets a new arena. In [Part 4](https://dbmsdrops.kindahl.net/2026/10/11/building-a-table-access-method-part-4/) to [Part 6](https://dbmsdrops.kindahl.net/2026/10/25/building-a-table-access-method-part-6/) you could see how an arena is created when a table is created, how it is rele",
+      "date": "2026-11-02"
+    }
+  ]
+}

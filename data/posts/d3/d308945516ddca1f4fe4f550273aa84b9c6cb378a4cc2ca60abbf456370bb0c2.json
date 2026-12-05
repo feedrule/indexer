@@ -1,0 +1,23 @@
+{
+  "url": "https://www.joshmedeski.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.joshmedeski.com/posts/one-command-saved-me-2-8m-claude-code-tokens/",
+      "title": "One Command Saved Me 2.8M Claude Code Tokens",
+      "description": "Every command Claude Code runs dumps its output into the context window. A passing test suite, a lint run, an ls of an assets folder. Most of that output is noise, but Claude reads all of it. It clutters the conversation and pushes it toward compaction sooner. RTK (Rust Token Killer) fixes this. It’s a CLI proxy that sits between Claude and your shell and filters command output down to what the agent actually needs. Setup I installed it with Homebrew seven months ago. Since then, all I’ve done is keep it up to date along with the rest of my system dependencies. Terminal window brew install rtk rtk init -g rtk init -g handles the setup for you, so there’s nothing to paste. For reference, this is the PreToolUse hook it adds to your global Claude Code settings: { \"hooks\" : { \"PreToolUse\" : [ { \"matcher\" : \"Bash\" , \"hooks\" : [{ \"type\" : \"command\" , \"command\" : \"rtk hook claude\" }] } ] } } That’s it. It just works This is the part I like most. I don’t think about RTK and neither does Claude",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://www.joshmedeski.com/posts/understanding-temporary-files-on-macos/",
+      "title": "Understanding Temporary Files on macOS",
+      "description": "I’ve been putting files in /tmp for as long as I’ve used a terminal. Debug logs, quick experiments, output I only need for the next five minutes. Lately my AI agents use it even more than I do. But if you’d asked me how /tmp actually works on macOS (when things get deleted, who else can see them) I couldn’t have told you. So I finally looked. TL;DR Rebooting doesn’t clear /tmp . A cleaner runs every night at midnight and deletes files nobody has opened in about three days. /tmp is shared. Every user and process on your Mac can read what’s in it. $TMPDIR is your private temp folder. Use it for anything even mildly sensitive. Tell your agents where scratch work goes , so you decide what gets kept. The assumptions I’d been running on Before digging in, here’s what I half-believed about /tmp : It clears when I reboot. It’s my space. It’s a trash can I never have to empty. Some of those are wrong. One is wrong in a way that matters. Why agents love it too Watching AI agents work is what fin",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://www.joshmedeski.com/posts/how-to-make-your-site-llm-friendly/",
+      "title": "How to Make Your Site LLM-Friendly",
+      "description": "More and more people find my content through an AI agent instead of a search engine. Someone asks their agent “how does Josh set up sesh?” and it goes and reads my site. The problem is that my site was built for browsers. Every page is wrapped in navigation, a footer, newsletter forms, and a pile of markup the agent has to dig through to find the handful of paragraphs it actually wanted. So I made this site LLM-friendly. Here’s what I did, and what I’d do on any site, whatever it’s built with. Serve your content as markdown This is the most important part, and it doesn’t depend on your stack. Agents read markdown really well. It’s compact, it keeps headings and code blocks intact, and it has none of the noise of a rendered page. So every page on my site now has a markdown twin: add .md to the URL and you get the raw content. https://www.joshmedeski.com/projects/sesh/ is the page https://www.joshmedeski.com/projects/sesh.md is the markdown How you get there depends on how your site is b",
+      "date": "2026-11-11"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.seanh.cc/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.seanh.cc/2026/09/21/time-machine-multiple-macs-to-one-hdd/",
+      "title": "How to back up multiple Macs to one Time Machine drive",
+      "description": "You can use a single external drive as the Time Machine backup disk for multiple different Macs. I’m not talking about making a shared drive visible over the network: instead I simply plug a USB external drive into one Mac, back up that Mac, then unplug the drive, take it over to another Mac, plug it in, and back up that Mac. This is a little inconvenient because only one Mac can be backing up at a time, and you have to sneakernet the backup drive between them. It’s also less robust: if the drive breaks you lose the backups of all your Macs at once. But it avoids having to buy a separate backup drive for each Mac. Some fun things I had to learn to get this working: You need to use Disk Utility to create a separate APFS volume on the backup drive for each Mac: macOS’s Disk Utility showing an external drive with two APFS volumes. If you back up two Macs to the same APFS volume, Time Machine on each Mac keeps taking over ownership of all the backups from the other Macs: it thinks they’re",
+      "date": "2026-09-20"
+    },
+    {
+      "link": "https://www.seanh.cc/2026/01/29/transactional-job-queues/",
+      "title": "Transactional Job Queues and the Two Generals’ Problem",
+      "description": "This is the blog post version of a presentation that I gave at the PostgreSQL Edinburgh Meetup in February 2026. Here’s the original PDF slides . Hypothesis Hypothesis is an app that lets users annotate web pages (and PDFs, eBooks, videos, and more). The app is a sidebar that slides in over any web page and enables users to annotate the page and to see each other’s annotations: Hypothesis annotating a web page. Notice the colored highlights drawn over the page text where users have placed annotations, and the corresponding annotation comments in the sidebar to the right. For this post all you need to know about Hypothesis is: the client (the sidebar app pictured above) sends API requests to the server : for example to fetch all the annotations for the page, or to create a new annotation on the page. How Hypothesis fetches annotations When the client launches over a page like in the screenshot above, this is how it fetches the page’s annotations: GET /api/search?url=https://example.com/",
+      "date": "2026-01-29"
+    },
+    {
+      "link": "https://www.seanh.cc/2026/01/18/ruff-format-in-vim/",
+      "title": "Ruff Python formatting in Vim without plugins",
+      "description": "There are lots of ways to add Ruff to Vim: Ruff’s own docs recommend using the vim-lsp plugin (which adds Language Server Protocol support to Vim), coc-pyright, or efm-langserver. There’s a standalone plugin just for Ruff called vim-ruff . Ruff can be added to the ALE plugin as a “fixer”. Etc. But if all you want from Ruff is code formatting (not linting) there’s a simpler way to get that without any plugins or language servers - just add this to your vimrc file: \" ~/.vimrc augroup equalprgs autocmd ! autocmd FileType python setlocal equalprg = ruff\\ format\\ - augroup END You can now use Vim’s = command (see :help = ) to format Python code with Ruff. For example: == to format the current line 2== to format the current line and the one below it =ip to format the current paragraph Select some code and hit = to format the selected code How this works: autocmd FileType python … configures a command to be executed whenever entering a Python file, so we can enable Ruff formatting in Python f",
+      "date": "2026-01-18"
+    }
+  ]
+}

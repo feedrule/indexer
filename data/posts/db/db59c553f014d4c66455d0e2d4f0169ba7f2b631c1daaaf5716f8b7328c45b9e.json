@@ -1,0 +1,23 @@
+{
+  "url": "http://panticz.de/rss.xml?destination=/&_exception_statuscode=404",
+  "posts": [
+    {
+      "link": "https://panticz.de/lego2",
+      "title": "LEGO - Automatic Certificates and HTTPS for everyone.",
+      "description": "LEGO - Automatic Certificates and HTTPS for everyone. ssl letsencrypt panticz 13. September 2026 - 23:35 Install LEGO LEGO_VERSION=$(curl -s https://api.github.com/repos/go-acme/lego/releases/latest | grep '\"tag_name\"' | cut -d'\"' -f4) curl -L \"https://github.com/go-acme/lego/releases/download/ ${LEGO_VERSION} /lego_ ${LEGO_VERSION} _linux_amd64.tar.gz\" | tar -xz sudo mv lego /usr/local/sbin sudo chown root:root /usr/local/sbin sudo chmod 644 /usr/local/sbin/lego LEGO with Hetzner # https://console.hetzner.cloud/ dSecurity → API tokens → Generate (Read & Write) export HETZNER_API_TOKEN=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" export HETZNER_PROPAGATION_TIMEOUT= 600 LEGO confiuration file # .lego.yml accounts: default: email: mail@example.com acceptsTermsOfService: true challenges: hetzner: dns: provider: hetzner #envFile: /root/.lego/hetzner.env dnsTimeout: 600 certificates: example.com: challenge: hetzner domains: - example.com - '*.example.com' i.example.com: challenge: hetzner",
+      "date": "2026-09-13"
+    },
+    {
+      "link": "https://panticz.de/incus/wireguard",
+      "title": "Create Incus WireGuard container",
+      "description": "Create Incus WireGuard container incus wireguard panticz 28. August 2026 - 13:47 Create container CONTAINER=wireguard # Create Incus container incus launch images:ubuntu/ 26 . 04 ${CONTAINER} # update APT packages incus exec ${CONTAINER} -- bash -c \" export http_proxy= ${http_proxy} && apt update && apt -y dist-upgrade && apt -y autoremove\" # Install WireGuard incus exec ${CONTAINER} -- bash -c \" export http_proxy= ${http_proxy} && apt install -y wireguard iptables iputils-ping\" Configure UDP port forward to wireguard container PORT= 51820 incus config device add ${CONTAINER} udp ${PORT} proxy listen=udp: 0 . 0 . 0 . 0 : ${PORT} connect=udp: 127 . 0 . 0 . 1 : ${PORT} Configure WireGuard incus shell ${CONTAINER} cd /etc/wireguard umask 077 ; wg genkey | tee privatekey | wg pubkey > publickey # /etc/wireguard/wg0.conf [Interface] Address = 192 . 168 . 8 . 1 / 24 ListenPort = 51820 PrivateKey = aI+ohS+Jd5T5lMIDXqvLwp8g6eT6U28bQVS43t5YaU8= PostUp = iptables -A FORWARD -i %i -j ACCEPT; ipta",
+      "date": "2026-08-28"
+    },
+    {
+      "link": "https://panticz.de/designate-letsencrypt",
+      "title": "Create LetsEncrypt wildcard certificate with LEGO and OpenStack Designate",
+      "description": "Create LetsEncrypt wildcard certificate with LEGO and OpenStack Designate letsencrypt panticz 15. August 2026 - 13:40 Download LEGO binary https://github.com/go-acme/lego/releases/ LEGO_VERSION=$(curl -s https://api.github.com/repos/go-acme/lego/releases/latest | grep '\"tag_name\"' | cut -d'\"' -f4) curl -L \"https://github.com/go-acme/lego/releases/download/ ${LEGO_VERSION} /lego_ ${LEGO_VERSION} _linux_amd64.tar.gz\" | tar -xz #sudo mv lego /usr/local/sbin mv lego ~/.local/bin/ #sudo chown root:root /usr/local/sbin #sudo chmod 644 /usr/local/sbin chmod 544 ~/.local/bin/lego Request certificate DOMAIN=example.com export OS_CLOUD=os-project1 export DESIGNATE_ZONE_NAME=\" ${DOMAIN} .\" #export OS_REGION_NAME=de-de1 ./lego run \\ --email admin@ ${DOMAIN} \\ --accept-tos \\ --dns designate \\ --domains \"*. ${DOMAIN} \" \\ --domains ${DOMAIN} List certificates ls -l .lego/certificates Convert to p12 file openssl pkcs12 -passout \"pass:\" - export -in _. ${DOMAIN} .crt -inkey _. ${DOMAIN} .key -out _. ${",
+      "date": "2026-08-15"
+    }
+  ]
+}

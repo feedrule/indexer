@@ -1,0 +1,23 @@
+{
+  "url": "https://kyrieblunders.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://kyrieblunders.bearblog.dev/hand-writing-blackwell-gemm/",
+      "title": "Hand-writing a Blackwell GEMM: 164 to 1400 TFLOP/",
+      "description": "I wanted to know what a fast matrix multiply on Blackwell is made of. Not the API calls, the reasons behind them. So I wrote one from scratch on a single B200, in CUTLASS's Python DSL (CuTeDSL), using the raw primitives (tcgen05, TMA, mbarriers, TMEM) and none of the helper abstractions that ship in the CUTLASS repo. The helpers are good. They also hide the exact things I was trying to learn. The first version that computed a correct GEMM ran at 164 TFLOP/s, 11% of cuBLAS. The last one runs at 1401 TFLOP/s on a 4096 cubed problem, 97% of cuBLAS. Eight changes got it there. The list of changes is the boring part. The interesting part is that three of them did nothing, one of them did almost all the work, and which change matters depends on whether you are running prefill or decode. ps: The experiments in this are fully done by Claude, not me. Two workloads, not one Most GEMM write-ups benchmark square matrices, which says little about what an inference server runs. When N and K are larg",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://kyrieblunders.bearblog.dev/the-kernels-that-were-there/",
+      "title": "The kernels that were there: where a hand kernel beats the library, and where it can't",
+      "description": "Sequel to \"The kernel that wasn't there\" . Last time I profiled my way out of writing a kernel and shipped streaming instead. This time I wrote them: a skinny bf16 GEMV that beats cuBLAS by up to 1.36x, and a four-stage SSD scan that loses to Triton by about 2x. The two outcomes together are the point. Last post ended on a promise. Profiling a Mamba2 decode step told me the scan everyone points at is 7% of the layer and already at the memory roofline, so I did not write the fused decode kernel I set out to write. The 85% that actually costs is the two projection matmuls, memory-bound at batch 1 to 2 on reading the weight bytes, where cuBLAS runs a GEMM kernel that pads the tiny M dimension out to a tensor-core tile and wastes most of the multiply. And I flagged prefill as the other place kernels might matter: the tensor-core-bound chunked scan, a genuinely different regime. So this post is two kernels in those two regimes. The decode projections, where a hand-written GEMV wins because",
+      "date": "2026-07-30"
+    },
+    {
+      "link": "https://kyrieblunders.bearblog.dev/the-kernel-that-wasnt-there-profiling-my-way-to-real-time-streaming-zonos/",
+      "title": "The kernel that wasn't there: profiling my way to real-time streaming Zonos",
+      "description": "Or: what 7% taught me before I wrote a single kernel. I set out to write a fused Mamba2 decode kernel for Zonos. The plan, in writing, said 2 to 3x on the per-frame decode step. The first thing profiling told me was that the kernel I was about to write would buy me about 7%, and that the part of it everyone treats as the bottleneck was already sitting at the memory roofline. So I didn't write it. I shipped streaming instead, and that turned out to be the better story. This is a post about a project where the kernels were the point and the honest answer was structure. If that sounds like a climbdown, it isn't. Finding out that the obvious kernel doesn't help, with numbers, before spending three weeks on it, is the job. The setup Zonos is Zyphra's open-weight TTS model. The hybrid checkpoint I used has a Mamba2 + attention backbone that autoregressively predicts DAC codec tokens, and a DAC decoder that turns those tokens into a 44.1 kHz waveform. It's the only open TTS model with a genui",
+      "date": "2026-07-03"
+    }
+  ]
+}

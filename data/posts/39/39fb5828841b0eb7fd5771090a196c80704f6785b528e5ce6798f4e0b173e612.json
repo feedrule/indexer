@@ -1,0 +1,23 @@
+{
+  "url": "https://jamesqquick.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://jamesqquick.com/blog/track-competitor-website-changes-with-cloudflare/",
+      "title": "Track competitor website changes with Cloudflare",
+      "description": "The other day, I stumbled across an AI meetup at a local coffee shop, and I met someone who brought up an interesting use case. They wanted to automatically tracking competitors websites and get alerts if their content had changed. We talked about how this could be built on Cloudflare, so I figured I'd build a demo and use this post to walk through the hands-on details. This specific example checks a list of URLs every day for content changes. It uses: Cloudflare Workers to run the backend Cron Triggers to schedule checks Workers KV to save each page's latest hash Browser Run to retrieve rendered HTML for pages that need JavaScript Create the Worker You'll need Node.js , pnpm , and a Cloudflare account. I'm using Node.js 24.22 and the Cloudflare CLI . From the directory where you keep your projects, run this command to create a Worker using pnpm as the package manager. Then, open the generated site-sentinel directory in your editor. pnpm dlx cf@latest init site-sentinel --package-manag",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://jamesqquick.com/blog/safely-run-agent-generated-code-cloudflare-sandboxes/",
+      "title": "Safely Run Agent-Generated Code with Cloudflare Sandboxes",
+      "description": "AI agents often write code to solve problems. That can be useful, but LLM-generated code is still untrusted code. We need somewhere isolated to run it with guardrails that prevent it from affecting other systems or leaking credentials. We'll use Cloudflare Workers , Cloudflare Containers , and Durable Objects to: create a container for each user session manage each container with a Durable Object control which domains can be accessed in the container securely attach API credentials to outgoing requests The goal Our goal is to support an agentic experience where a user can prompt an agent to take action on a GitHub repository. The user would work with the agent to define the outcome, the agent would generate code, and the agent would send the code to us to run. We are not covering the setup chat experience to generate the code. We are only focused on accepting the code and running it in a safe environment. In this example, we're building a Cloudflare Worker POST endpoint that accepts 2",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://jamesqquick.com/blog/automate-landing-page-review-cloudflare-browser-run/",
+      "title": "AI Automated Landing Page Reviews",
+      "description": "Your landing page makes sense to you. You wrote it, but maybe your visitors don't get it, so I built a tool called QuickGlance to test this. You give it a URL and the number one desired takeaway you want visitors to have. It opens a real browser, extracts the page content, and asks an AI model to grade how well the page delivers your intended message. Let's see how to build the API behind it with: Cloudflare Workers Browser Run Workers AI Workers KV The tutorial stays focused on the API and does not cover the UI. Visit QuickGlance to see the final result. Product Breakdown Here's a quick overview of the technologies we'll use. Web API - Astro endpoints Browser automation - Cloudflare Browser Run extracts the website's content as Markdown. AI grading - Workers AI uses the @cf/meta/llama-3.3-70b-instruct-fp8-fast model for inference. Caching - Cloudflare KV stores each completed analysis for seven days. Requirements Before starting, install Node.js 22.12 or later and pnpm . You also need",
+      "date": "2026-09-22"
+    }
+  ]
+}

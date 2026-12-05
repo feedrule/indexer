@@ -1,0 +1,23 @@
+{
+  "url": "https://rachitsingh.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://rachitsingh.com/reading/token-balancing/",
+      "title": "Token Balancing",
+      "description": "Mixture of Experts (MoEs) are very popular. They've been popular for a long time, but I'm currently catching up, so there's a lot of new things here for me. I think we generally all understand why imbalanced experts are bad; both from a learning perspective (experts don't improve if they don't get enough gradients) and a performance perspective (unbalanced routing means many GPUs idle). Recently I was reading about SonicMoEs, which is focused on improving arithmetic intensity and activation memory usage as the MoE becomes more finegrained. Throughout that the paper talks a lot about the expert routing, but doesn't focus on the routing problem - there's an S: (TK,) which is just score of the $t$th token with the $k$th expert (assuming we've alread filtered the list down to topk) and the corresponding indices ( indices ). It turns out we can compute those scores in a few different ways, but the routing is pretty much all the same - the auxiliary-loss-free load balancing introduced in thi",
+      "date": "2026-07-23"
+    },
+    {
+      "link": "https://rachitsingh.com/reading/training-moes-efficiency/",
+      "title": "Training MoEs - efficiency",
+      "description": "$$ \\newcommand{\\on}[1]{\\operatorname{#1}} \\newcommand{\\dmodel}{d_{\\on{model}}} \\newcommand{\\dexpert}{d_{\\on{expert}}} $$ MoEs are a new major paradigm for scaling models upwards without necessarily increasing compute costs, and they seem to work quite well. There's a lot of interesting work here, but this blog post focuses on recent work on increasing efficiency of MoE kernels. I'm mostly writng about my understanding as I read it. I'm reading two papers about scaling MoEs: SonicMoE (Guo et al), which is from the Tri Dao and Stoica groups about new MoE training kernel optimizations, along with the associated blog post Scaling Laws for Fine-grained Mixture of Experts (Krajewski et al) about how to change your MoE granularity as the flop and token budget increases (along with a new scaling law) They actually use different definitions of \"granularity\"! They're very related: $G_{\\on{Sonic}} = d_{\\on{model}} / d_{\\on{expert}}$ is the ratio of the embedding or residual size and the intermedi",
+      "date": "2026-05-02"
+    },
+    {
+      "link": "https://rachitsingh.com/about/",
+      "title": "About",
+      "description": "Hi, I'm Rachit. I model energy systems (generation, transmission, and loads) using machine learning, and like to write in my spare time. I previously spent time at Stripe , Jane Street , DE Shaw , HRT and in the Harvard NLP group . In college, I trained some LSTMs in Lua torch(7) , and spent some time thinking about statistical inference . Afterwards, I worked as a quant and programmer at DE Shaw. I was part of the YC W22 batch, though I'm working on a new company now. I mostly like to work on technical problems. A lot of my earlier work as a quant was on optimization of various kinds. You might be able to nerd-snipe me into optimizing your code (especially if it's open source). I also enjoy designing things and getting my hands dirty. Please reach out if you're interested in talking about tools, machine learning, or writing. I'm generally happy to grab a coffee if you're in NYC, unless it's a busy time of year.",
+      "date": "2026-04-24"
+    }
+  ]
+}

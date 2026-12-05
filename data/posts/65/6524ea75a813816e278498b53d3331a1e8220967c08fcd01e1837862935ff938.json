@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.dbrgn.ch/feed.atom",
+  "posts": [
+    {
+      "link": "https://blog.dbrgn.ch/2026/1/2/install-brother-mfc9330-driver-on-fedora43/",
+      "title": "Installing Brother MFC9330CDW Driver on Fedora 43",
+      "description": "Brother fortunately provides Linux printer drivers for their printers, but – at least for older models – these are only available for 32bit systems and in an outdated packaging format with broken RPMs. You can still get the driver installed on a modern Fedora 43 though. The guide might work for other models as well, but I have only tested with this one. Download RPMs From the Brother website , download RPMs: LPR printer driver (rpm package) CUPSwrapper printer driver (rpm package) Scanner driver 64bit (rpm package) Install RPMs Because the drivers are 32bit, you need some 32bit libraries: sudo dnf install glibc.i686 libgcc.i686 libstdc++.i686 The RPMs are not properly signed, so you need to enforce installation with an invalid signature: sudo rpm --define '_pkgverify_level none' -ivh \\ mfc9330cdwlpr-1.1.2-1.i386.rpm \\ mfc9330cdwcupswrapper-1.1.4-0.i386.rpm \\ brscan4-0.4.11-1.x86_64.rpm Then restart CUPS or alternatively restart your computer. Add Printer and SELinux Policy Add printer",
+      "date": "2026-01-01"
+    },
+    {
+      "link": "https://blog.dbrgn.ch/2024/6/30/fdroid-sign-with-hsm/",
+      "title": "Signing F-Droid Repository with (Yubi)HSM",
+      "description": "At Threema (my employer), we publish a custom F-Droid repository . Every time a new app is published to such a repository, metadata needs to be updated and cryptographically signed. Normally this is done using a signing keypair stored in regular files on the file system. For improved security, we instead store the signing key securely on a HSM (Hardware Security Module). We picked the YubiHSM 2 . I've been asked on multiple occasions how we set up this HSM based repo signing. When we first got our process to work (roughly 2 years ago), this required jumping through a few extra hoops, like manually installing Java 8 (because HSM support in the Debian 11 apksigner package was broken ) or manually installing an newer version of fdroidserver through pip and then applying a patch (due to a bug that prevented the smartcardoptions configuration from working ). Nowadays things should be fairly smooth on Debian 12 without these extra steps. This blogpost outlines what's needed to sign a F-Droid",
+      "date": "2024-06-29"
+    },
+    {
+      "link": "https://blog.dbrgn.ch/2023/1/14/threema/",
+      "title": "Some thoughts on the ETH's Threema Analysis",
+      "description": "Let's start with a disclaimer: I work at Threema. I'm a software engineer there, working on various systems. I'm not a founder or part of the management, but joined the company a few years ago. In this blog, I'm only speaking for myself, not for my employer. I'm obviously not impartial, but this blog post contains purely my own views, it was not commissioned, written or altered by my employer. Contents Intro Where's Threema Coming From? Protocol Choices Expectations Towards Messengers The Findings : Attack 1 , Attack 2 , Attack 3 , Attack 4 , Attack 5 , Attack 6 , Attack 7 Outro Intro On Tuesday, a new research paper by a team from ETH Zürich was published. It contains an analysis of various protocols used by Threema, resulting in 7 attacks (6 of them new). The official statement by Threema can be found here . In the last few days, there have been quite some heated discussions and strongly worded comments on the internet (from both sides), with wordings like \"Threema was broken\", \"ridd",
+      "date": "2023-01-13"
+    }
+  ]
+}

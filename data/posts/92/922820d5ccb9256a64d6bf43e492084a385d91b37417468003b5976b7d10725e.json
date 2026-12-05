@@ -1,0 +1,23 @@
+{
+  "url": "https://justinscholz.de/feed/",
+  "posts": [
+    {
+      "link": "https://justinscholz.de/2026/10/10/apfs-sparse-files-overallocate-on-scattered-writes/",
+      "title": "Having fun with the APFS allocator and sparse files",
+      "description": "The setup Part of a project I’m working on keeps info in APFS sparse files : I ftruncate each file to its full size (~300 MiB), then pwrite only the 16 KiB blocks that actually changed, at their real byte offsets. I never call F_PREALLOCATE . The expectation — and the common understanding, including in several existing write-ups — is that this leaves a sparse file whose physical allocation is proportional to the bytes actually written. It isn’t, in a specific and surprising way, and it reproduces in ~40 lines of Python. I have a robust repro and a working mitigation ( F_PUNCHHOLE ), but not the kernel-level why . The finding in one sentence: pwrite ing scattered small (16 KiB) blocks at ascending offsets into a large (300 MiB) ftruncate ’d APFS sparse file causes APFS to physically allocate essentially the entire spanned range — up to ~209× the data written — while the identical bytes written sequentially stay perfectly proportional ( 1× ). Environment (two machines, two macOS versions",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://justinscholz.de/2026/06/03/apple-is-best-positioned-to-lead-in-ai-with-the-best-harness-for-users/",
+      "title": "Apple is best positioned to lead in AI with the best harness for users",
+      "description": "I don’t expect Siri to be the magic bullet. I don’t expect another chat interface. The history of Apple is one of enabling its customers, its users, to ultimately make computing and digital processing meaningful and useful to the average consumer. A text interface is ok - but there is a reason why multi touch was so breakthrough. Apple owns the entire operating system and all of distribution for the world’s most loved handheld devices. Apple’s best play is not to train their own LLM, to cook up a better Siri. Apple’s best play is to build the world’s best “harness” in AI parlance - the thing that an LLM gets embedded in and used to be actually useful. Maybe a better way to think about it is the same way that a human brain is not much without its body, an LLM is not much without a harness. Apple’s big chance in AI is to build the best harness. To enable not “agents”, or whatever the latest trend is - but to enable its customers to achieve their goals, their needs in a way that delights",
+      "date": "2026-06-03"
+    },
+    {
+      "link": "https://justinscholz.de/2026/02/09/encrypted-private-nextcloud-vps-and-storagebox/",
+      "title": "Nextcloud with fully encrypted storage",
+      "description": "This is a republish of a tutorial I authored for the Hetzner Community . Introduction In light of current events — waves around — putting your own private data into a US based cloud, regardless of whether you are a US citizen or a EU citizen or somewhere else, might not be the most advisable option anymore. Especially if it’s not encrypted, as it can then be scanned, AI trained on and many more things. So I set out to run my own Nextcloud — pretty much a European open-source cloudware that is a bit akin to Google Workspace without email hosting. What I wanted to achieve: Low costs Controllable costs (I want them predictable - not like an AWS bill) European data center Expandable storage without rebuilding the server Fully encrypted with proper key separation Syncing of files, calendar, contacts and the ability to host my own video calls à la Zoom The key security insight: Nextcloud’s server-side encryption stores the encryption keys in the same data directory as the encrypted files. If",
+      "date": "2026-02-09"
+    }
+  ]
+}

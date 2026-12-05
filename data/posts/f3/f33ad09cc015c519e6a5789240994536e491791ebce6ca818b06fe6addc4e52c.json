@@ -1,0 +1,23 @@
+{
+  "url": "https://romainpellerin.eu/feeds/atom.xml",
+  "posts": [
+    {
+      "link": "https://romainpellerin.eu/tips-for-imagemagick.html",
+      "title": "Tips for ImageMagick",
+      "description": "Spliting a photo in two halves magick input.jpg -crop 50 %x100% +repage -strip output_%d.jpg `-strip : Cleans out all metadata, including the cached preview thumbnail. Tip: iterate over multiple images mkdir -p output for f in *.jpg ; do exiftool -all = --icc_profile:all $f -o \" ${ f %.* } _sdr.jpg\" # convert \"${f%.*}_sdr.jpg\" ... \"output/${f%.*}output.jpg\" echo \" $f done\" rm -f \" ${ f %.* } _sdr.jpg\" sleep 1 done Add grain and a analog-like effect convert input.jpg \\ -colorspace sRGB -auto-level \\ -gamma 1 .18 \\ -sigmoidal-contrast 4x55% \\ -channel R -gamma 1 .03 -channel B -gamma 0 .97 +channel \\ \\( +clone -fill gray -colorspace gray +noise Poisson \\ -attenuate 2 .8 -blur 0x0.7 \\) \\ -compose softlight -composite \\ +level 4 % output.jpg Spin effect magick input.jpg -resize 800x -write mpr:orig +delete \\ \\( mpr:orig -alpha set -virtual-pixel transparent \\ -duplicate 25 \\ -distort SRT \"%[fx:w/2],%[fx:h/2] 1 %[fx:t*0.3] %[fx:w/2],%[fx:h/2]\" \\ -channel A -evaluate multiply '%[fx:1-(t/30)]",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://romainpellerin.eu/tuto-davinci-resolve-effects.html",
+      "title": "Tuto Davinci Resolve: Effects",
+      "description": "Vertical stacks (videos on top of each other) Anchoring an image to a moving object (+ making the flat image 3D) Use \"Image Plane 3D\" in combination with \"Renderer 3D\" to make an image appear in 3 dimensions. To anchor it to a moving object, use the classic \"Tracker\" node in Fusion. The \"tracker\" node in Fusion. \"MediaIn2\" is the PNG contains the ride stats.",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://romainpellerin.eu/berlin-marathon-2026-race-report.html",
+      "title": "Berlin Marathon 2026: Race Report",
+      "description": "We did it again, baby! Training block It had been a while since I last had such a great training block. I must say, this was a near-perfect marathon training block. During those 3 months, I suffered absolutely no injuries. I ran between 5 and 7 times per week most weeks, some days running twice. The biggest challenge was actually being on holiday abroad for 2.5 weeks, during weeks W-5, W-4, and W-3 — the three most intense weeks before the 3-week taper. I had to rearrange my schedule and make room for travel days or special events, like attending a wedding. One week I ran Monday through Friday non-stop, and had Saturday AND Sunday off, for example. Another week, I had to run twice on the same day, once in the morning and once in the evening, so as to free up another day. Despite staying at different places over those 2.5 weeks abroad, I still managed to follow my plan and not skip any sessions. Quite a good ramp-up My highest mileage over any 7-day period reached 110 kilometers! A new",
+      "date": "2026-10-06"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "http://redplait.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://redplait.blogspot.com/2026/11/why-its-so-hard-to-make-sass-assembler.html",
+      "title": "why it's so hard to make SASS assembler?",
+      "description": "Short answer: bcs paranoid nvidia don't disclose its ABI (and punishes you silently when you get them wrong) Indeed, their ISA is known but I know only couple of nominally functional assemblers for modern SM (given that their nvasm_internal used for many RT kernels remains private and not available) CuAssembler last update was 3 years ago new SM90+ are not supported many of listed below problems just not solved (although you can mitigate some) Unnamed asm from nvidia-sass-document Chinese comrade invented its own syntax looking like LDC.64 {R0,R1}, #param(data);[7:7:{{}}:5:1] It try to solve couple of problems with nvdisasm output: ambiguity for wide operands part after semicolon describes explicit scheduler settings like usched_info, req_bit_set etc (like in good old maxas ) I think that having own syntax is bad idea generally. Currently the only trusted source of SASS asm is official nvdisasm and so we should at least has capability to parse it and then automatically compare to assur",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "http://redplait.blogspot.com/2026/11/notes-on-ptx-verification.html",
+      "title": "notes on PTX verification",
+      "description": "I recently read article called \"Formalizing PTX in Lean to Prove GPU Kernel Correctness\". All you need for hype - gpu, ptx, lean for the Navier-Stokes equations As is customary in such cases, there is no code, however paper contains remarkable phrase: The interpreter implements 81 instruction forms Just some numbers: ptxas from sdk 13.1 has has 270 unique instructions in 1420 forms, from sdk 13.4 - 291 instructions in 1669 forms. How do I know this? Well So they covered in best case 81 / 270 = 30% of all PTX instructions, and now they’ll be shouting loudly all over the internet \"software solved\", \"all your code belongs to us\", \"your entire career is now a $20/month subscription\" and the rest of the obligatory misanthropic repertoire Ok, let's examine some real projects in this field - I mean you even can check their source code SentyWard Parser is just blood from eyes and it is absolutely impossible to figure out which instructions and attributes it can recognize. Executor doesn't look",
+      "date": "2026-11-06"
+    },
+    {
+      "link": "http://redplait.blogspot.com/2026/11/ebnf-parser-of-ptx-from-sdk-134.html",
+      "title": "ebnf & parser of PTX from sdk 13.4",
+      "description": "Observing raw data from previous part we can conclude that many (17) new attributes were inserted in middle of indices table thereby shifting the indices. And even worse - they were inserted in many arbitrary places. So instead of patching long-suffering script iptx.pl I made its clone iptx3.pl (DRY, yeah) After some brute-forcing & RE I was able to identify 130 attributes masks - so still unknown 8. Given that at least 6 of them describe semantics of instruction - actually only 2 indices currently unknown: 13:5 for spdecompress 17:0 for tensormap.replace EBNF 5246 lines vs 4460 from old version Intrinsics I wrote script to compare them. No new instrinsics but 3 were removed: __cuda_sm20_div_rn_ftz_f32 __cuda_sm20_div_rn_f32 __cuda_sm20_div_rn_noftz_f32_slowpath See raw data in files ptx_intr.txt & ptx134_intr.txt Expanded macros Data Seems that all newly added PTX instructions actually implemented as macros and expanding to calls of __nv_ptx_builtin_ocg_XXX. Unfortunately I was unable",
+      "date": "2026-11-05"
+    }
+  ]
+}

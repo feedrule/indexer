@@ -1,0 +1,23 @@
+{
+  "url": "https://jhftss.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://jhftss.github.io/CVE-2025-43530/",
+      "title": "CVE-2025-43530: Exploiting a private API for VoiceOver",
+      "description": "Happy New Year in advance! Today, I will share with you a new TCC bypass vulnerability: CVE-2025-43530 . It’s about a private API within the ScreenReader.framework , a module for VoiceOver : The MIG service: com.apple.scrod The system MIG service “ com.apple.scrod ” is registered from the file /System/Library/LaunchAgents/com.apple.scrod.plist : { \"EnablePressuredExit\" => false \"EnableTransactions\" => true \"Label\" => \"com.apple.scrod\" \"LimitLoadToSessionType\" => [ 0 => \"Aqua\" 1 => \"LoginWindow\" ] \"MachServices\" => { \"com.apple.scrod\" => { \"ResetAtClose\" => true } } \"ProcessType\" => \"App\" \"ProgramArguments\" => [ 0 => \"/System/Library/PrivateFrameworks/ScreenReader.framework/Frameworks/ScreenReaderOutput.framework/Resources/scrod\" ] } Note that the executable /System/Library/PrivateFrameworks/ScreenReader.framework/Frameworks/ScreenReaderOutput.framework/Resources/scrod is signed with the special TCC entitlement kTCCServiceAppleEvents : [Key] com.apple.private.tcc.allow [Value] [Array] [",
+      "date": "2025-12-31"
+    },
+    {
+      "link": "https://jhftss.github.io/Exploiting-the-Impossible/",
+      "title": "Exploiting the Impossible: A Deep Dive into A Vulnerability Apple Deems Unexploitable",
+      "description": "This is a blog post for my presentation at the conference Nullcon Berlin 2025 . The slides are uploaded here . I’m going to share with you an interesting race condition issue lurking in Apple’s core file-copy API. Apple was aware of the security issue. But they did nothing at first because they deemed it would be nearly impossible to exploit the bug, due to the race condition’s microscopic time window. But I will prove them wrong. Discovery Background: Copy a file How do you copy a file on macOS? Do you use the system “cp” command directly? cp /path/to/src /path/to/dst Let’s dive into the internals of this command. Do you know how Apple developers copy a file? You might think that this is a very simple task and that you can write the code manually by yourself: Open the src file Open the dst file Read from the src file Write to the dst file Close the src file Close the dst file However, in this way, only the data content of the file is copied, but the metadata of the file is lost. Metad",
+      "date": "2025-09-04"
+    },
+    {
+      "link": "https://jhftss.github.io/Parallels-0-day/",
+      "title": "Dropping a 0 day: Parallels Desktop Repack Root Privilege Escalation",
+      "description": "Today, I am disclosing a 0-day vulnerability that bypasses the patch for CVE-2024-34331 . I have identified two distinct methods to circumvent the fix. Both bypasses were reported separately to the Zero Day Initiative (ZDI) and the affected vendor Parallels . Unfortunately, their responses have been deeply unsatisfactory. Given that the vendor has left this vulnerability unaddressed for over seven months —despite prior disclosure—I have chosen to publicly disclose this 0-day exploit. My goal is to raise awareness and urge users to mitigate risks proactively , as attackers could leverage this flaw in the wild. Background After reading Mykola’s blog about the old CVE-2024-34331 , I realized that Parallels’ patch is really easy to bypass: It’s recommended to read his original blog first. Bypasses The patching code is to verify whether the tool createinstallmedia is Apple-signed. If yes, then it will spawn the tool createinstallmedia with root privilege . Otherwise, it will exit with an er",
+      "date": "2025-02-20"
+    }
+  ]
+}

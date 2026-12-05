@@ -1,0 +1,23 @@
+{
+  "url": "https://www.gregoryalexander.com/blog/rss.cfm?mode=full",
+  "posts": [
+    {
+      "link": "https://www.gregoryalexander.com/blog/2026/12/3/diagnosing-a-slow-coldfusion-server-with-powershell-without-fusionreactor",
+      "title": "Diagnosing a Slow ColdFusion Server With PowerShell, Without FusionReactor",
+      "description": "If your Adobe ColdFusion site on Windows gets slow now and then and you don't have FusionReactor (or, like me, you have it but can't remember the password), you can still find out what's going on with PowerShell, a small diagnostic page and a couple of SQL Server queries. Here's what I used over a rough couple of weeks in October, and what it turned up. My home page here started taking 26 seconds to load. Not sometimes, every time, 26 seconds. Then it fixed itself without me touching anything, and a couple of days later it came back. Over those two weeks I blamed the server, the memory, the antivirus and SQL Server, and some of those did play a part. But every time I really dug in, the thing doing the damage was my own code. I had a feeling it was my code from the start, and I should have gone with that sooner. Table of Contents Is it the server, or one page? A free stand-in for FusionReactor's stack trace Who's using the memory and the CPU? Is SQL Server waiting on something? Is Defen",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://www.gregoryalexander.com/blog/2026/11/30/on-adobe-coldfusion-a-request-header-can-fake-cgiremoteuser",
+      "title": "On Adobe ColdFusion, a Request Header Can Fake cgi.remote_user",
+      "description": "If you have an Adobe ColdFusion application that uses cgi.remote_user or cgi.auth_user to tell who's signed in, which is common with IIS Windows Authentication, stop and check it today. On Adobe ColdFusion, a visitor can set both of those, and cgi.auth_type too, just by sending a request header with the right name. GetAuthUser() can't be faked that way. Use it instead. I found this while I was adding \"Sign in with your Windows account\" to Galaxie Blog. Before trusting the Windows user name that IIS hands to ColdFusion, I wanted to see whether a visitor could hand ColdFusion a different one. I expected the answer to be no. On Lucee it was. On Adobe ColdFusion it wasn't. The test page This is the whole thing. It prints every place ColdFusion can tell you the signed-in user: <cfsetting showdebugoutput=\"false\"><cfcontent type=\"text/plain\"><cfoutput> getRemoteUser (servlet): [#getPageContext().getRequest().getRemoteUser() ?: \"\"#] GetAuthUser(): [#getAuthUser()#] cgi.remote_user: [#cgi.remot",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://www.gregoryalexander.com/blog/2026/11/25/database-lock-errors-went-from-sixty-a-day-to-two",
+      "title": "Database Lock Errors Went From Sixty a Day to Two",
+      "description": "If your ColdFusion or Lucee site runs on SQL Server and your error log has Hibernate errors like LockAcquisitionException: could not extract ResultSet on pages that only read data, check whether READ_COMMITTED_SNAPSHOT is on for that database. On a regular SQL Server install it's off by default, and with it off, a page that only reads can end up waiting on, and losing to, a page that writes. In my template cache article I mentioned that the database lock errors on my Windows server had gone way up, and I said I'd report back. So here it is. They're gone, and it turns out clicking the cache button had very little to do with them. What the errors looked like Galaxie Blog sends me a digest of the day's errors every night. For a while it had been showing 50 to 60 errors a day, and when I looked closer, about 98% of them were database locks. Galaxie keeps one row per distinct error and counts the repeats, and one row alone had gone up 170 times since just before one in the morning: org.hibe",
+      "date": "2026-11-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://nickcharlton.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://nickcharlton.net/posts/building-a-custom-vagrant-metadata-server.html",
+      "title": "Building a custom Vagrant metadata server",
+      "description": "Vagrant has long had a hosted service for boxes . 2014’s v1.5 release announcement contains the earliest reference I could find, and not long after in early 2015, I’d created a Ruby client in atlas-ruby (I don’t recall if it was originally publicly called Atlas at the time, or it was just the general domain which was being used and I named the gem accordingly). By 2017 this had fully become HashiCorp Vagrant Cloud , and now it’s part of their wider hosted products and called HCP Vagrant. But I’ve always wanted something so that I could host the boxes myself. After spelunking through some very 2010s-era Ruby, I figured out that it’s a lot simpler than I was expecting, although figuring out everything below took ages . We just have to override box_server_url in the Vagrantfile , like so: Vagrant . configure ( \"2\" ) do | config | config . vm . box = \"nickcharlton/debian13\" config . vm . box_server_url = \"https://vms.example.com\" end Vagrant will then try and fetch from that server URL ins",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://nickcharlton.net/posts/prometheus-remote-writes-examples.html",
+      "title": "Prometheus Remote Write Examples",
+      "description": "Last year, I worked on a project that sends telemetry data to Grafana Cloud . It was data from remote sensors (i.e.: internet of things) and my theory was that having the data end up in Prometheus would be ideal for data storage, software licensing and general support reasons as then it’d be possible to query the sensor data like any other application metrics. In practice this worked out pretty well, and I’m really happy with how it worked out. But , with how prometheus_exporter ends up exposing the metrics, you end up with a situation where the metric data persists. Instead of the data being a point in time, the value stays constant between scrapes. Whilst this is inherent to the design, it means that unless the whole application is restarted (or goes down), you lose any gaps in the data which is itself a helpful piece of information that you can alert on. For a specific example: if temperature data is sent every 5 minutes at 21ºC, unless that value changes, the scraped data will alwa",
+      "date": "2026-04-22"
+    },
+    {
+      "link": "https://nickcharlton.net/posts/vodafone-mobile-broadband-zte-k5161z-lte-dongle-linux.html",
+      "title": "Using a Vodafone Mobile Broadband (ZTE K5161z) 4G USB dongle on Linux",
+      "description": "There are plenty of these little devices around, and as of the start of 2026 they sell for £25 on Amazon unlocked for any network. I couldn’t figure out how to get the thing to actually work though on an otherwise failing boring Linux install. It seems likely that the current glut of them is either because of customer returns from Vodafone, or just unused devices as 5G dongles are rolled out. But they work perfectly well still. USB 4G devices like this are odd little beasts: this, and several other models known on the market, like some Huawei models, are effectively a stick shaped router which shows up as a combined mass storage device and a USB ethernet device. On insertion, dmesg tells us: [Feb 5 14:53] usb 1-2: new high-speed USB device number 6 using xhci-hcd [ +0.139388] usb 1-2: New USB device found, idVendor=19d2, idProduct=1225, bcdDevice=58.13 [ +0.000010] usb 1-2: New USB device strings: Mfr=2, Product=4, SerialNumber=5 [ +0.000003] usb 1-2: Product: Vodafone Mobile Broadband",
+      "date": "2026-03-11"
+    }
+  ]
+}

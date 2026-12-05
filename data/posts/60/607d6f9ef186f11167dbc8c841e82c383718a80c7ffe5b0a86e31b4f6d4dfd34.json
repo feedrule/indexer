@@ -1,0 +1,23 @@
+{
+  "url": "https://luca.lowndes.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://luca.lowndes.net/blog/fork-at-doubt",
+      "title": "Fork at Doubt",
+      "description": "AI models don't know what they want to say. An LLM outputs probabilities for the next token, which can be a word or part of one. It might give \"last\" 68% and \"old\" 32%. When we sample, we roll a weighted die and pick one, and the model carries on from whatever we picked. So the same prompt can give you two completely different answers, and you never see the one you didn't get. What if instead, when the model was unsure, you forked and created two paths instead of choosing one? You can't fork on every hesitation as some are just the model expressing uncertainty about grammar or punctuation. So we looked at entropy in the model's output probabilities, then compared the continuations to decide if a decision was worth a fork. Here's what that looks like for the prompt \"Give me a one sentence story.\" The code is on GitHub .",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://luca.lowndes.net/blog/bun-tests-10-minutes-to-33-seconds",
+      "title": "10 minutes to 33 seconds",
+      "description": "I'm going to try writing up one thing I've optimised/done atleast once a week. This week it's EvryStay's backend tests. The LinkedIn post has the short version, this has the stuff that didn't fit, mostly the things we tried that didn't work. We started with Jest + ts-jest. 392 test files, around 4,000 tests, and the full suite took 10 minutes on an M5 Pro. Bun # We tried Jest with SWC first because that's the cheap option. It got the unit tests to about a minute, which is fine, but we wanted under 45 seconds and a lot less CPU (the Jest run was burning about 2,300 CPU seconds for 250 seconds of wall time). So Bun. It wasn't a swap-the-command port. 346 files imported from @jest/globals and 160 used jest.unstable_mockModule , which Bun doesn't have, so those all had to be rewritten. 407 files in the PR. The runner took the longest. We started with one long-lived Bun process running everything, and the moment we randomised the file order mock.module started leaking between files. So it b",
+      "date": "2026-08-30"
+    },
+    {
+      "link": "https://luca.lowndes.net/blog/optimisations-wednesday-25-percent-over-ollama",
+      "title": "Optimisations Wednesday, 25% more throughput than Ollama",
+      "description": "Hello LinkedIn Fam, welcome to Optimisations Wednesday. Today's headline is a 25% increase in throughput when compared to Ollama. How did I do this? Smarter & deeper MTP (Qwen's MTP sidecar looks really impressive and I've found acceptance to be quite high) Switched to MTPLX (wasn't significatly faster it's just built specifically for qwen on MLX so provided an easier entry point for my optimisations) Patched MTPLX with: Smarter MTP draft depth (going deeper when confidence is higher) Reduced required synchronisation between the CPU & GPU The smarter MTP draft depth enabled 4.3 tokens commited per verification run vs 3.2 with standard MTPLX. Originally posted on LinkedIn",
+      "date": "2026-08-26"
+    }
+  ]
+}

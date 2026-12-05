@@ -1,0 +1,23 @@
+{
+  "url": "https://www.sfrt.io/rss/",
+  "posts": [
+    {
+      "link": "https://www.sfrt.io/my-pipeline-inspector-got-hands-retrying-and-fixing-failed-dlthub-jobs-with-a-cortex-agent/",
+      "title": "My pipeline inspector got hands: retrying and fixing failed dltHub jobs with a Cortex agent",
+      "description": "TL/DR: the Cortex agent I built for failed dltHub jobs has grown hands. When something gets flaky it fires a single retry. When the bug sits in code or config or the pipeline simply needs s slight adjustment for whatever reason, it edits the repo, deploys the updated pipeline, and re-runs the job. And undoes the whole thing if that run fails 😅 In a previous post I approached self-healing pipelines by creating a job inspector for dlt pipelines: when a dltHub job fails, the job.fail trigger spawns a second dltHub job. That second job asks a Cortex agent what went wrong, a card shows up in Teams. Towards self-healing data pipelines: dltHub inspector in ❄️ Cortex A Snowflake Cortex Agent for dltHub jobs Handy, because it meant I knew what to look at in the morning in case a notification arrived overnight. But that's obviously just a first step. And the reason why I built this in Cortex instead of using dltHubs own agent runtime remains: For now the agent looks at dlt pipelines, but it migh",
+      "date": "2026-11-06"
+    },
+    {
+      "link": "https://www.sfrt.io/snowflakes-ai_parse_document-got-an-agentic-mode/",
+      "title": "Snowflake's AI_PARSE_DOCUMENT got an agentic mode",
+      "description": "TL/DR: Snowflake's AI_PARSE_DOCUMENT now has an AGENTIC mode. It classifies the charts, diagrams, tables and infographics inside a document, writes a summary of each, and hands that back alongside extracted text. I ran it over my SharePoint library that feeds one of my Cortex Search services. Measured cost: 8.18 credits per 1,000 pages (OCR at 0.68). Slide decks were the only place it earned the difference, my PDFs had nothing worth describing 😅 I learned two things not mentioned in the docs: image summaries live outside the page content , and mode has to be a literal. Putting a CASE expression there returns NULL with no error at all. The question The new mode was released (to public preview) on October 28th, 2026. Would it help me with any of the document pipelines already running? Parsing documents with AI_PARSE_DOCUMENT | Snowflake Documentation I load many docs from SharePoint into ❄️, parse them there and feed a search service with the content. So that's my obvious playground to t",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://www.sfrt.io/the-dlthub-rest-api-updated-yesterday/",
+      "title": "The dltHub REST API updated yesterday",
+      "description": "TL/DR: dltHub renamed scripts to jobs and runs to job-runs in its platform API and the old trigger endpoint responds with a 404 now. Though there is no public OpenAPI spec (yet), a spec ships inside every dlthub-client wheel. So I diffed the most recent (public) versions and found: between 0.28.6 and 0.28.7 the API flipped. I trigger dltHub jobs using Snowflake tasks and a Python procedure (who needs an orchestrator when you have async(call ...) and CRON?). Until yesterday it called api.dlthub.com with plain requests . Five Python functions use the dlthub_sdk and are used by a ❄️ Cortex agent - my dltHub job inspector: Towards self-healing data pipelines: dltHub inspector in ❄️ Cortex A Snowflake Cortex Agent for dltHub jobs The procedure calling the API to trigger jobs could of course use the SDK just as well... I simply built it before I was even aware of the SDK. But now that I have to update that procedure anyway, it uses the SDK, too. Where to find something about that API The API",
+      "date": "2026-10-08"
+    }
+  ]
+}

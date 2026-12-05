@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.peng.ly/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.peng.ly/old-tag-new-database/",
+      "title": "Rolling back a Docker tag won't roll back the database",
+      "description": "Putting the old Docker tag back looks like a rollback, but Docker only replaces the app. If the newer release has already migrated the database, the old release opens that newer database exactly as it was left. I checked what happened with 15 popular self-hosted apps that run as a single container with SQLite. Ten old versions started on the newer database. Four refused to start. Audiobookshelf was the odd one out: it reversed the newer migration before starting. The most misleading result came from Linkding. The old version started, passed its health check and saved bookmarks, but trying to save a new bundle returned a server error. For nine apps, I started the old release on a fresh Docker volume, upgraded the app, then put the old tag back. For the other six, I read the migration and startup code to see whether an old release would reject a database with newer migrations. The arrows below go from the newer release back to the older one. Ten started on the newer database: Vaultwarden",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://blog.peng.ly/approximate-location-rerolls-at-boot/",
+      "title": "Android's approximate location sharpens every reboot",
+      "description": "Deep in Android’s location service there’s a file called LocationFudger , and a comment in it that tells you exactly what the fuzzy “approximate location” grant is for. The random offset it adds to your position, it says, “changes very slowly over time, to mitigate against taking many location samples and averaging them out.” That’s the whole promise. Give a weather app approximate location instead of precise, and it gets your rough area, accurate to within about 3 km² per Google’s docs . The offset stops the app from collecting a pile of those rough fixes and averaging its way back to your front door, because the offset barely moves. Except it does move. It gets wiped and redrawn, from scratch, every time you reboot. What approximate actually does to a fix When you grant coarse location, your real position never reaches the app. LocationFudger does two things to it first. It adds a random offset drawn from a gaussian, nextGaussian() * accuracy / 4 on each axis, so about 500 m of sigma",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://blog.peng.ly/opening-the-repo-runs-it/",
+      "title": "Opening a repo in Neovim or Helix runs its code",
+      "description": "A recruiter’s got a job for you that pays a bit too well, and the next step is a take-home: clone this repo, fix a bug, send it back. You’ve read about the fake interviews where the repo is the malware, so you’re not running npm install , and you’re not opening it in VS Code either, since the ones Trend Micro wrote up in April started their malware from a task that VS Code runs as soon as you trust the folder. You’ll just have a read in Neovim first. There’s no task runner in there, so what could it possibly run? The language server, as it happens, and whatever it decides to run. I made four tiny repos, in Rust, Ruby, TypeScript and Go, each with one file that writes a marker to disk if anything ever runs it. Then I opened one source file from each in a container with the network off, and didn’t touch a key for a minute. Neovim had nvim-lspconfig set up the way its README says, with one vim.lsp.enable line naming the four servers. Helix needs no setup, and its master branch has a new w",
+      "date": "2026-11-30"
+    }
+  ]
+}

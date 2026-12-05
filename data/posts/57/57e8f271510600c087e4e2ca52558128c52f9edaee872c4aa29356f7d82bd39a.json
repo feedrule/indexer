@@ -1,0 +1,23 @@
+{
+  "url": "https://ibnuhx.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ibnuhx.com/blog/restart-your-machines/",
+      "title": "Restart your machines",
+      "description": "I had a small Ubuntu VM in Singapore with 214 days of uptime. I liked seeing that number in uptime -p , the way you like any long streak. Last month DNS on that box started acting strange. Lookups took seconds, sometimes they timed out, and I spent close to two hours reading resolver configs and container logs at an hour when I should have been asleep. I rebooted at midnight because I had run out of ideas. Everything came back clean in about ninety seconds. The kernel on that machine was three versions behind. Ubuntu had been writing a reboot-required flag for weeks and I kept scrolling past it. What piles up while a box stays on Pending kernel updates are the obvious one. apt upgrade pulls down the new kernel image, writes it to disk, updates the bootloader, and then leaves you running whatever you booted into months ago. The patch notes you skimmed apply to a kernel that is not loaded. Livepatch covers part of this on machines that have it, and most of mine do not. Stale file handles",
+      "date": "2026-10-04"
+    },
+    {
+      "link": "https://ibnuhx.com/blog/tailscale-dns-failover-one-address/",
+      "title": "Setting up failover for Tailscale DNS",
+      "description": "I run AdGuard Home on my tailnet so every device gets filtering no matter whose network it sits on. The tailnet DNS setting points at it, override local DNS is on, and ads die at the resolver. That worked until I asked what happens when the resolver itself dies. The obvious answer is listing two resolvers. A thread about two Pi-holes shows why that breaks: both set as global nameservers, one goes down, and the phone loses DNS instead of using the other. The replies point at an open Tailscale bug about fallback to alternate nameservers on Apple clients, still open with fresh reports. I tested the good case on Linux (instant failover) and decided correctness should not depend on which client OS asks. So I run one shared service address across my resolvers instead, and the tailnet lists only that. Every resolver binds the address and advertises it as a subnet route; Tailscale sends the traffic to one of them and moves it when that one disappears. Clients see a single resolver that survive",
+      "date": "2026-09-23"
+    },
+    {
+      "link": "https://ibnuhx.com/blog/notes-on-good-api-design/",
+      "title": "Notes on good API design",
+      "description": "A create request times out, the client retries, and one checkout turns into two orders. Or a field moves during a cleanup release, and integrations that ran quietly for months start failing. I keep hitting that when I ship APIs and when I write scripts against other people’s. Sean Goedecke wrote a good post on API design that matches most of my experience. I took the ideas I use and ran them through a small bookstore API, the same “purchase a book” setup from comment-driven development and failure-mode driven development . Make the paths guessable The people calling your API have a job, and that job is buying a book, listing orders, or refunding a bad purchase. Learning your private vocabulary is overhead on the way there. The best surface is one they can mostly guess before opening the docs: GET /v1/books/bk_19 GET /v1/orders/ord_01HZX POST /v1/orders { \"id\" : \"ord_01HZX\" , \"status\" : \"paid\" , \"amount_cents\" : 150000 , \"currency\" : \"IDR\" , \"book_id\" : \"bk_19\" , \"customer_id\" : \"cus_99",
+      "date": "2026-08-16"
+    }
+  ]
+}

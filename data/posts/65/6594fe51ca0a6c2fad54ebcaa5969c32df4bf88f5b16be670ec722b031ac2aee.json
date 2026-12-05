@@ -1,0 +1,23 @@
+{
+  "url": "https://dial9-rs.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://dial9-rs.github.io/blog/principles-for-fast-tokio-applications/",
+      "title": "Principles for fast Tokio applications",
+      "description": "I'm on my way back from RustConf. At the Unconf, we had a productive discussion about debugging and benchmarking async applications. Many interesting insights were shared. I'm attempting to enumerate some of them here, along with some of my own experiences. This is the first draft of what I hope can become a living document of best practices. Feel free to file an issue or open a PR . I'm hoping to also add a sample app in the coming days demonstrating these issues along with what the dial9 trace looks like. — Russell There are few hard-and-fast rules for writing code that performs well on Tokio runtimes; the answer to so many questions is \"it depends.\" The performance of a workload depends on what else is running on the runtime at that moment. This is why so many problems only show up in production! Writing async applications that perform well is a balance between fairness and batching, contention and isolation. This post lays out some general principles and covers exceptions where I c",
+      "date": "2026-09-13"
+    },
+    {
+      "link": "https://dial9-rs.github.io/blog/whats-new-in-dial9-0-5/",
+      "title": "What's new in dial9 0.5?",
+      "description": "dial9 started as a tool to help understand Tokio. But it turns out that if you build a tool that can efficiently record as many events as you need to understand Tokio, you end up building everything you need to be a general-purpose flight recorder . dial9 0.5 makes this vision a reality. You can play around with a demo app here . Migrating from 0.3 to 0.5? See the upgrade guide . If you aren't coming from 0.3 and just want to know what dial9 is: dial9 is a flight recorder that supports the following data sources out of the box (and new data sources can be added externally): Tokio : poll-start, poll-stop, worker park, worker unpark, scheduling delay, and task dumps ( taskdump , Linux only) — docs , example Heap ( memory-profiling ): sampled allocations, including liveset tracking for leak detection — docs , example Profiling ( cpu-profiling ): profiler based on frame-pointer unwinding on Linux and Android with fallback to the ctimer API on containerized environments — docs , example Tra",
+      "date": "2026-08-04"
+    },
+    {
+      "link": "https://dial9-rs.github.io/blog/dial9-a-flight-recorder-for-rust/",
+      "title": "dial9: A flight recorder for Rust",
+      "description": "Diagrams by Fable, text by me. Many performance and correctness problems are easy to solve with enough data. If you can see an exhaustive ordered log of everything that happened, hard problems tend to become shallow. Trying to figure out what is different about P99 requests vs. P50? If you record all spans from your application, kernel events, and have always-on profiling, it makes it possible to analyze the traces to understand what's going on. These traces are designed to be analyzed programmatically, not just by squinting at a flamegraph. But that's a lot of data. How do you make it economical to record 1M events per second in prod and get the data off the host for post-hoc analysis? Once you have it, you can get all these data sources together in one place. Making this possible is the goal of dial9. dial9 vs. other formats How much space and time does it take to record an event? { \" event \": \"PollStart\" , \" timestamp \": 12323134125 , \" task_id \": 10 } How long does it take to recor",
+      "date": "2026-06-04"
+    }
+  ]
+}

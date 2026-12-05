@@ -1,0 +1,23 @@
+{
+  "url": "https://nicolasfella.de/posts/atom.xml",
+  "posts": [
+    {
+      "link": "https://nicolasfella.de/posts/smoke-tests-for-fun-and-profit/?utm_source=atom_feed",
+      "title": "Smoke tests for fun and profit",
+      "description": "Smoking is bad for you. Testing software is good for you though. A while ago I wrote about detecting memory leaks in KDE CI . That works beautifully, and has already lead to real-world improvements, but it assumes that CI actually runs some code, usually a unit test. While some KDE projects have fairly good test coverage, others do not so much. Particularly UI code isn’t very easy to usefully unit-test. More complex forms of testig like Selenium exist for UI testing, but doing it well is a significant investment and commitment from the developer. That doesn’t mean there are no low-hanging fruits for more testing in KDE though. Many kinds of issues can be spotted by only running some piece of code, and checking for any abnormal signs. This kind of test is often known as smoke testing . Abnormal signs here would include things like crashes, QML errors, runtime warnings, or memory leaks. This is particularly useful when combined with debugging tools like asserts, address sanitizer, leak s",
+      "date": "2026-05-19"
+    },
+    {
+      "link": "https://nicolasfella.de/posts/installing-qt-metatypes/?utm_source=atom_feed",
+      "title": "Installing Qt metatypes files",
+      "description": "If you have been on invent.kde.org lately you might have seen some merge requests about “Install Qt metatypes” and wondered what that’s all about. When defining QML types in C++ the buildsytem tries to capture as much information about the type as possible, so that tools like qmllint, qmlls, and the QML compiler know about what API the type provides. If that information cannot be gathered the code will still work fine at runtime, but the development experience will be degraded. Normally, when all the types involved are from the local project (or Qt), and you are using the qt_add_qml_module CMake API as well as declarative type registration, things will work mostly out of the box. However, in some cases that’s not enough, and we need some extra steps. Imagine we have a library MyLib , that exposes a class MyModel . That model isn’t registered to QML at all. Now we have a program MyProgram , that creates a subclass of MyModel , and registers that to QML: #include <MyLib/MyModel> class My",
+      "date": "2026-05-06"
+    },
+    {
+      "link": "https://nicolasfella.de/posts/detecting-leaks-in-kde-ci/?utm_source=atom_feed",
+      "title": "Detecting Memory Leaks in KDE CI",
+      "description": "Leaking memory is impolite. It’s messy, it can suggest logic bugs, and thanks to AI grifters RAM is expensive. Unfortunately C++ makes it rather easy to leak memory. Fortunately we have tools to find such leaks. One such tool is Leak Sanitizer (LSAN) from the Address Sanitizer (ASAN) family. It’s using compiler-based instrumentation for the code to reports any leaks after the program terminates. KDE’s CI infrastructed has ASAN enabled for a while. However the leak sanitizer part was explicitly disabled, so no leaks were reported as part of the CI build and test run. This is because a number of projects have pre-exisiting memory leaks that would cause the C build to fail. Of course those should be fixed eventually, but in order to do that we need to know where they are. Also, for projects that currently don’t have any leaks we want to enforce keeping it that way. A few lines of Python later KDE’s CI system now allows to enable LSAN on a per-project basis. The .kde-ci.yml file that gover",
+      "date": "2026-01-23"
+    }
+  ]
+}

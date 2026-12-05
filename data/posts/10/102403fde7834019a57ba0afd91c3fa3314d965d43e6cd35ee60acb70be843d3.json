@@ -1,0 +1,23 @@
+{
+  "url": "https://rajmak.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://rajmak.wordpress.com/2025/12/15/building-a-text-to-sql-model-what-i-learned-spending-60-and-two-weeks/",
+      "title": "Building a Text-to-SQL Model: What I Learned Spending $60 and Two Weeks",
+      "description": "I recently built a model that converts natural language into SQL queries. The goal wasn’t just to train a model – it was to understand what’s actually involved in taking an AI project from idea to deployment. Try it live: https://huggingface.co/spaces/rajeshmanikka/text-to-sql-demo Here’s what I learned that surprised me. The Project The Task: Build a model that takes plain English questions and generates PostgreSQL queries. Example: Input: “Find the top 5 customers by order value” Output: Valid SQL with JOINs, GROUP BY, ORDER BY, LIMIT Approach: Fine-tuned Mistral-7B (7 billion parameters) using LoRA Trained on 8,234 examples from Yale’s Spider dataset 9 hours on NVIDIA A100 GPU Total cost: ~$60 Result: Working model generating valid SQL, deployed and publicly accessible. What Surprised Me 1. You Don’t Need to Train Everything I used LoRA (Low-Rank Adaptation) which trains only 1% of the model’s parameters. This meant: Training completed in 9 hours instead of 27+ Final model is 163 MB",
+      "date": "2025-12-15"
+    },
+    {
+      "link": "https://rajmak.wordpress.com/2017/12/07/text-classification-classifying-product-titles-using-convolutional-neural-network-and-word2vec-embedding/",
+      "title": "Text Classification – Classifying product titles using Convolutional Neural Network and Word2Vec embedding",
+      "description": "Text classification help us to better understand and organize data. I’ve tried building a simple CNN classifier using Keras with tensorflow as backend to classify products available on eCommerce sites. Data for this experiment are product titles of three distinct categories from a popular eCommerce site. Reference: Tutorial tl;dr Python notebook and data Collecting Data For this experiment I’ve collected product titles belonging to the following categories. Women’s clothing Cameras Home appliances Since these categories are distinct, meaning they don’t have any overlap of contextual information, Our model should have less classification errors/perform well. I’ve tried to implement 2 proven architecture of CNN with Word2Vec embedding. Setup We need the following libraries Gensim Keras NLTK Pandas Numpy Tensorflow and Conda to manage virtual environment Pre-trained vectors trained on Google News dataset download 1.5GB for Word2Vec embedding. import numpy as np import pandas as pd from ge",
+      "date": "2017-12-07"
+    },
+    {
+      "link": "https://rajmak.wordpress.com/2016/05/31/productionizing-a-crf-model-recipe-ingredients-tagger-in-action/",
+      "title": "Productionizing a CRF model, Recipe Ingredients Tagger in Action.",
+      "description": "A popular way to productionize a statistical model would be to expose them as a REST API, so that they can be scaled horizontally and is cost effective. In this post I’ll discuss the steps involved without implementation details. In my previous post I’ve discussed how to build a simple tagger using CRFSuite . The goal of the tagger is to convert unstructured data to structured one by tagging entities. I took ‘Food and Recipes’ as my domain and have identified 4 important entities which are required to describe a recipe. QTY – Quantity, number of units required. Usually numbers. UNIT – Such as teaspoon, pinch, bottles, cups etc. NAME – Name of the ingredient, example: sugar, almond, chicken, milk etc. COM – Comment about the ingredients. example: crushed, finely chopped, powdered etc. OTHERS – Random text that can be ignored. I’ve used Flask framework for microservices and GUnicorn for production deployment. The input/output contract is simple, Given a list of ingredients, The API shoul",
+      "date": "2016-05-31"
+    }
+  ]
+}

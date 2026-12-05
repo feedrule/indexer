@@ -1,0 +1,23 @@
+{
+  "url": "https://dev.arie.bovenberg.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://dev.arie.bovenberg.net/blog/pendulum-cursed-plus-operator/",
+      "title": "Why Pendulum had to write the most cursed `+` operator in all of Python",
+      "description": "Pendulum is a popular Python library for working with datetimes. Until version 3.3, its + operator was unusual, even for a datetime library: when you added a timedelta to a Pendulum DateTime , it consulted the call stack to decide which answer to give you. What? And why? The hack itself is gone now, but the design behind it still has impact on your code. Update (13 October 2026): Pendulum 3.3 has removed the call-stack check, using the fix described below . The rest of this post describes 3.2.0, and its main point still stands: the design behind the hack hasn’t changed. Here’s the __add__ method from Pendulum 3.2.0, the latest release at the time of writing, 1 which overrides the standard library’s datetime.__add__() : def __add__ ( self , other ): ... caller = traceback . extract_stack ( limit = 2 )[ 0 ]. name if caller == \" astimezone \" : return super (). __add__ ( other ) return self . _add_timedelta_ ( other ) The answer depends on the name of the function that called it. So you ca",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://dev.arie.bovenberg.net/blog/still-use-init-py/",
+      "title": "`__init__.py` files are optional. Here’s why you should still use them",
+      "description": "If you’ve ever googled the question “Why do Python packages have empty __init__.py files?”, you could get the idea that Python packages wouldn’t work without them. This is a common misconception—they’ve been optional since Python 3.3! Why then, do most Python projects still have them? What are these files again? __init__.py files are often used to mark directories as Python packages. For example, a file structure like this: my_package/ __init__.py some_module.py will allow you to run: import my_package.some_module # or from my_package import some_module What you might not know is that in modern Python, you can omit the __init__.py file and still be able to run the same import! So why not get rid of these files altogether? The benefits of being explicit Imagine the following codebase without any __init__.py files: services/ component_a/ one.py component_b/ child/ two.py three.py scripts/ my_script.py Encountering this structure, you might wonder which of these directories are meant to b",
+      "date": "2024-10-07"
+    },
+    {
+      "link": "https://dev.arie.bovenberg.net/blog/python-datetime-pitfalls/",
+      "title": "Ten Python datetime pitfalls, and what libraries are (not) doing about it",
+      "description": "It’s no secret that the Python datetime library has its quirks. Not only are there probably more than you think; third-party libraries don’t address most of them! I created a new library to explore what a better datetime library could look like. Update (October 2026): this post is from early 2024, and a lot has happened since. For the current state of things, see the pitfalls of datetime in whenever’s documentation, which I keep up to date—along with detailed comparisons with Arrow and Pendulum . This post stays up as a historical reference. I’ve only corrected what has become plain wrong (see the changelog ). 💬 Discuss this post on Reddit or Hacker News . Contents $ grep '^## ' datetime-pitfalls.md Incompatible concepts are squeezed into one class Operators ignore Daylight Saving Time (DST) The meaning of “naïve” is inconsistent Non-existent datetimes pass silently Guessing in the face of ambiguity Disambiguation breaks equality Inconsistent equality within timezone Datetime inherits",
+      "date": "2024-01-20"
+    }
+  ]
+}

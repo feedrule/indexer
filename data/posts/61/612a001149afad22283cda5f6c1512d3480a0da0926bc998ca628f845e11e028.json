@@ -1,0 +1,23 @@
+{
+  "url": "https://brianvia.blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://brianvia.blog/posts/optimal-samba-nfs-settings-macos-linux-file-sharing/",
+      "title": "Optimal Samba and NFS settings for macOS ↔ Linux file-sharing performance",
+      "description": "Here’s some optimal Samba and NFS settings for the best macOS ↔ Linux file-sharing performance. Linux server — Samba /etc/samba/smb.conf [global] server min protocol = SMB3_00 server multi channel support = yes smb encrypt = off server signing = disabled ea support = yes vfs objects = catia fruit streams_xattr fruit:aapl = yes fruit:metadata = stream fruit:model = MacSamba fruit:copyfile = yes fruit:posix_rename = yes fruit:zero_file_id = yes fruit:veto_apple_double = no fruit:wipe_intentionally_left_blank_rfork = yes fruit:delete_empty_adfiles = yes readdir_attr:aapl_max_access = no use sendfile = yes aio read size = 1 aio write size = 1 strict sync = no kernel oplocks = no [share] path = /srv/share read only = no fruit:time machine = no ZFS xattr=sa atime=off XFS mount option noatime macOS — SMB client /etc/nsmb.conf [default] protocol_vers_map=4 signing_required=no mc_prefer_wired=yes notify_off=yes defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true Linux s",
+      "date": "2026-09-15"
+    },
+    {
+      "link": "https://brianvia.blog/posts/prebaking-sandbox-images-for-claude-code/",
+      "title": "Sub 1s start time using Cloudflare Sandboxes with pre-built images",
+      "description": "⚠️ Since publishing: Cloudflare added a backup/restore API for sandboxes — setup once, snapshot to R2, restore in ~2s. Evaluate that before using a prebuilt docker image. A while back (before the claude -p pricing change) I was using Cloudflare Sandboxes to spin up ephemeral workspaces to triage issues i’d see in our errors slack channel. It was an API invocable LLM workspace (think a home built Devin). The idea was to just spawn off a task into a cloud workspace, come back to a finished PR or a triage report of findings etc. but that’s not the point of this blog post. The biggest thing that was necessary to solve for it to be usable was the start up time. In the original iteration, the sandbox (with 1 or 2 vCPUs max) would have to clone N (in the dozens) repositories, run npm install in each of them before it could even start its work. This would take multiple minutes, completely negating the “time savings” of the task being offloaded somewhere when I could just as quickly paste that",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://brianvia.blog/posts/coding-agents-have-inverted-constraints/",
+      "title": "Coding agents have inverted the constraints",
+      "description": "Writing the software used to be the slow part. It was always the easy part (most smart people knew this), but depending on your skill level, it was typically the slow part. At least in my opinion. Picture a double sided funnel, on the left, requirements go in, in the middle is writing software, on the right is product validation. The tightest point of that funnel probably used to be when the software was being written. Requirements gathering and ideation could be done typically faster than the software could be written. New features and bug fixes could be validated faster than new code could be shipped out, assuming a reasonably balanced team makeup (a few engineers to one QA person perhaps). This worked great for a really long time, and explains why software engineers were in demand and could command high salaries. In the past two or three years since GPT 3.5, 4o, Claude 3.5 Opus/Sonnet, o1/o3, Gemini 2.5 pro and finally this past October’s release of Claude Opus 4.5 (and the subseque",
+      "date": "2026-01-21"
+    }
+  ]
+}

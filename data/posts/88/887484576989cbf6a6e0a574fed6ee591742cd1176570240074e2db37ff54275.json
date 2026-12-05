@@ -1,0 +1,23 @@
+{
+  "url": "https://www.athiemann.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.athiemann.net/notes/rust-style.html",
+      "title": "Rust Style",
+      "description": "Minimal Tests Most tests start with a snippet of Rust code. These snippets should be minimal – if you copy-paste a snippet of real code into the tests, make sure to remove everything which could be removed. It also makes sense to format snippets more compactly (for example, by placing enum definitions like enum E { Foo, Bar } on a single line), as long as they are still readable. When using multiline fixtures, use unindented raw string literals: #[test] fn inline_field_shorthand () { check_assist ( inline_local_variable , r#\" struct S { foo: i32} fn main() { let $0foo = 92; S { foo } } \"# , r#\" struct S { foo: i32} fn main() { S { foo: 92 } } \"# , ); } Rationale: There are many benefits to this: less to read or to scroll past easier to understand what exactly is tested less stuff printed during printf-debugging less time to run test Formatting ensures that you can use your editor’s “number of selected characters” feature to correlate offsets with test’s source code. Tests #[should_pani",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://www.athiemann.net/notes/tmux.html",
+      "title": "tmux",
+      "description": "Safe tmux via ssh, usage: tssh <host> <session> tssh() { local host=\"$1\"; shift local session=\"${1:-main}\" [ $# -gt 0 ] && shift command ssh \"$host\" -t \"exec zsh -lc 'tmux new -A -s \\\"$session\\\"'\" local code=$? printf '\\e[?1000l\\e[?1002l\\e[?1003l\\e[?1006l' stty sane 2>/dev/null stty echo 2>/dev/null return $code }",
+      "date": "2026-02-08"
+    },
+    {
+      "link": "https://www.athiemann.net/notes/ghostty.html",
+      "title": "Ghostty",
+      "description": "term = \"xterm-256color\" theme = \"iTerm2 Solarized Light\" # macos-titlebar-style = hidden minimum-contrast=1.05 font-size=13 font-family = \"JetBrains Mono\" font-thicken=true font-thicken-strength=1 adjust-cell-height=1 cursor-style=block window-padding-x=5 window-padding-y=5 # Fast startup w/ good defaults confirm-close-surface=false shell-integration=detect copy-on-select=true # Scrolling scrollback-limit=100000 # Clipboard clipboard-read=allow clipboard-write=allow # Mouse focus-follows-mouse=true",
+      "date": "2026-02-08"
+    }
+  ]
+}

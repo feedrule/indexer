@@ -1,0 +1,23 @@
+{
+  "url": "https://jezenthomas.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://jezenthomas.com/2026/07/nix-overrides-that-expire-themselves/",
+      "title": "Nix Overrides That Expire Themselves",
+      "description": "I recently published yesod-form-1.7.10 to Hackage. My project gets all of its dependencies from nixpkgs, and nixpkgs gradually adopts Haskell packages from Hackage. That means that there’s some time between when the package lands in nixpkgs, and when I need to use the package in my project, which is right now. You can write an override in your flake.nix to get the newer package you need, but what happens when you eventually bump the nixpkgs version and the override is made redundant? There’s nothing by default which warns you that the override should be removed. A colleague of mine showed me this pattern which makes the override announce its own obsolescence. When Nix evaluates the flake, it compares package versions and warns when the version is greater than or equal to the version in your override. packageOverrides = prev . lib . composeExtensions prev . haskell . packageOverrides ( hfinal : hprev : { # we require 1.7.10 for runFormPRG; the pinned nixpkgs only has # 1.7.9.2. yesod-fo",
+      "date": "2026-07-30"
+    },
+    {
+      "link": "https://jezenthomas.com/2026/07/announcing-doccharm/",
+      "title": "Announcing DocCharm",
+      "description": "At Supercede, our Zendesk help center kept falling behind the product. Every release changed some behaviour that was documented somewhere, and updating the articles was nobody’s job in particular, so it happened late or not at all. So, I built DocCharm . It keeps a help center current automatically by watching pull requests as they land in your GitHub repository. When a change affects something your documentation describes, it suggests updates to the relevant articles — or drafts entirely new ones if nothing appropriate exists yet. Drafts are not published on their own. Everything lands in a review queue first, where a human checks it and can edit before approving. The machine does the tedious part — noticing that the docs are stale and writing the first draft — and a person can just approve, or edit, or dismiss. In practice this has proven to be a pretty slick workflow! The DocCharm overview page, showing help center health, articles flagged as possibly stale, reader activity, and con",
+      "date": "2026-07-21"
+    },
+    {
+      "link": "https://jezenthomas.com/2026/06/new-business-monitor-and-company-query-are-closed/",
+      "title": "NewBusinessMonitor is Closed",
+      "description": "If you’ve landed here, you were probably looking for NewBusinessMonitor ( newbusinessmonitor.co.uk ) or its later incarnation, CompanyQuery ( companyquery.co.uk ). Both are now closed, and the old addresses redirect to this page. For a few years I ran these as a hobby business. The original idea was simple: let people search for UK companies within a given radius of a postcode. From there it grew to let you filter by SIC code, by company status — active, dissolved, and so on — and the whole dataset was kept up to date in real time as new companies were registered and existing ones changed. People used it for sales prospecting, for research, and for keeping an eye on particular corners of the market. I enjoyed building it, and it taught me a lot about working with company data at scale. But it was always a side project, and my attention is needed elsewhere. Rather than let it limp along half-maintained, I’d rather close it cleanly. So that’s that. Thank you to everyone who used it over",
+      "date": "2026-06-07"
+    }
+  ]
+}

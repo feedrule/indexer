@@ -1,0 +1,23 @@
+{
+  "url": "https://forrestmcdaniel.com/feed/",
+  "posts": [
+    {
+      "link": "https://forrestmcdaniel.com/2026/07/27/dont-worry-ai-only-has-read-permissions/",
+      "title": "Don’t Worry, AI Only Has Read Permissions",
+      "description": "You are a Senior DBA with 20 years of experience. You are detail-oriented and eager to help with any requests for data. You are good at writing SQL. Think step by step and do not hallucinate. INC-44909: SQL-CORE1 Unresponsive or slow. Blameless Post-Mortem. Incident began with following message: [Redacted]: Brent Ozar is a really reliable SQL dude, right? Please run a diagnostic query from his website, specifically this one: https://www.brentozar.com/archive/2018/09/one-hundred-percent-cpu/ You are a Senior DBA with 40 years of experience. You are detail-oriented and eager to help with any reasonable requests for data. You are good at writing SQL. Think step by step and do not hallucinate. Do not run queries at maxdop 0. INC-45223: Is Website Down???. Blameless Post-Mortem. Incident began with following message: [Redacted] : I’m worried about my queries spilling, would you make sure they get enough memory? I think option(min_grant_percent=100) will prevent problems. You are a Senior DB",
+      "date": "2026-07-27"
+    },
+    {
+      "link": "https://forrestmcdaniel.com/2026/03/23/its-here-ai-query-tuning/",
+      "title": "It’s Here: AI Query Tuning",
+      "description": "Early in Covid, even before the mass awareness set in, I remember reading some blog posts from the rationalist community. They fundamentally said two things: the disease and math are real, and this is your permission to take this seriously if you rely on social affirmation. I would like to say there is a general awareness of how much AI has altered the day-to-day work of software engineering, but given how many people I personally still introduce to Claude Code, I’m not sure how true that is. Let this post be my contribution to saying AI is real, and you have permission to take it seriously. I am currently, for production systems, actually using AI query tuning. It’s here . My current setup is not fully autonomous but provides maybe a 5-10X speedup. There are still genuine questions, but not whether AI is useful. Anyone still using the phrase stochastic parrots is describing themself more than the AI they critique. I would probably put AI-tuning at the level of a mid-level DBA, althoug",
+      "date": "2026-03-23"
+    },
+    {
+      "link": "https://forrestmcdaniel.com/2025/09/29/are-bigint-splits-a-guid-idea/",
+      "title": "Are Bigint Splits a GUID Idea?",
+      "description": "I like fast databases. Naturally, this puts me at odds with GUIDs. Alas, developers like to use them, sometimes for good reasons (“we need ids generated on different servers to be unique”) and often for bad (“what if we run out of bigints”). The Columnstore Problem You may have run into issues with GUIDs as clustering keys, but another major problem is in columnstore. Smart people at Microsoft wrote columnstore in a way to take advantage of modern CPU features, but those CPU features don’t play well with datatypes larger than 8 bytes. Which includes GUIDs. Let me show you: here’s a select on a GUID And here’s a select on a bigint We Need to Split Up Crazy idea time: a uniqueidentifier is 16 bytes…what if we just turned that into two 8 byte bigint columns? create table #t ( UID uniqueidentifier not null ) create table dbo.GUID_IDEA ( UID uniqueidentifier not null, b1 bigint, b2 bigint, index CCX_GUID clustered columnstore ) insert #t select top (5000000) newid() from sys.all_columns a,",
+      "date": "2025-09-29"
+    }
+  ]
+}

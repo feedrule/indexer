@@ -1,0 +1,23 @@
+{
+  "url": "https://www.jeronimo.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.jeronimo.dev/s3-files-support-in-parquet-java/",
+      "title": "S3 files support in Parquet Java",
+      "description": "When I first started working with Apache Parquet, native support in Java was essentially limited to local files and Hadoop HDFS. S3 support was available through the hadoop-aws module, but using it meant bringing the Hadoop client into the project. That added a large set of transitive dependencies, increased the attack surface, and introduced cumbersome configuration. The usual alternatives, downloading S3 objects to a temporary local disk before reading them, or writing locally before uploading them, introduce unnecessary I/O overhead and latency. Even though Parquet was born in the Hadoop ecosystem, tied to MapReduce and Spark, the file format itself is independent of Hadoop infrastructure. That means there is no fundamental reason we should need to route everything through temporary filesystems or heavyweight libraries just to read or write data from S3. To fill that gap, I implemented a library that extends parquet-java and enables direct interaction with any service implementing t",
+      "date": "2026-10-18"
+    },
+    {
+      "link": "https://www.jeronimo.dev/integrating-spring-batch-with-parquet/",
+      "title": "Integrating Spring Batch with Parquet",
+      "description": "Spring Batch is one of the few existing tools in the Java Enterprise ecosystem for building batch processes or data pipelines. However, its components (ItemReader/ItemWriter) are primarily oriented toward relational databases, CSV, XML, or JSON. In a world where Data Lakes and columnar formats are increasingly important, integrating Parquet with Spring Batch opens new possibilities for building data pipelines from the Java world, without depending on complex solutions or different technology stacks that often cause friction in the Enterprise world. Neither the main Spring Batch project nor the extensions project offers native support for reading or writing Parquet files, and there’s no documentation on the topic. Therefore, in this article, we’ll see how, thanks to Carpet , we can very easily integrate Parquet with Spring Batch. Introduction Spring Batch has been the reference solution for implementing batch processes in Java for over 15 years. Its architecture based on Jobs, Steps, It",
+      "date": "2025-12-08"
+    },
+    {
+      "link": "https://www.jeronimo.dev/the-carpet-feature-that-nobody-will-use/",
+      "title": "The Carpet feature that nobody will use",
+      "description": "This week I released a new version of Carpet , the Java library for working with Parquet files. In this version, I’ve added a feature that I believe nobody will ever use: the ability to read and write BSON-type columns . Parquet supports embedded types , which allow defining complex data types within a column. Each of these types has its own internal representation as a byte array. Historically, the Parquet format has defined JSON and BSON types: JSON , with binary value (JSON) in the schema, represents data as a UTF-8 text (String) serialization of a JSON object. The difference from storing the same content in a STRING type column is that it explicitly defines the content as a JSON object, not just plain text. BSON , with binary value (BSON) in the schema, represents data as a byte array following the BSON specification . By typing it this way, it also explicitly identifies the content as a BSON object, rather than just any byte array. In my limited experience with Parquet, I haven’t",
+      "date": "2025-05-15"
+    }
+  ]
+}

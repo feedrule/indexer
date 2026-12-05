@@ -1,0 +1,23 @@
+{
+  "url": "https://federico.page/atom.xml",
+  "posts": [
+    {
+      "link": "https://federico.page/blog/sieve-simpler-than-lru/",
+      "title": "SIEVE: A Cache Eviction Algorithm Simpler Than LRU",
+      "description": "Context Almost every backend service has a cache somewhere. A map in front of a slow query, a layer in front of a third-party API, a CDN in front of everything. Storing things is the easy part. The interesting part is deciding what to throw away when the cache is full, and most of the time the answer is LRU. At NSDI '24 a paper with a bold title won a Community Award: SIEVE is Simpler than LRU: an Efficient Turn-Key Eviction Algorithm for Web Caches , by Yazhuo Zhang, Juncheng Yang, Yao Yue, Ymir Vigfusson and K. V. Rashmi. I implemented it in Go in github.com/guerinoni/sieve . In this post we will see how the algorithm works, why it fits web services so well, and what it costs in Go in terms of allocations. What LRU does on every hit LRU keeps entries in a list ordered by last access. Every time you read a key, its entry moves to the front of the list. That means a few pointer writes on every hit. In a concurrent cache it also means a read needs the same lock as a write, because a rea",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://federico.page/blog/your-login-endpoint-is-leaking-information/",
+      "title": "Your Login Endpoint Is Leaking Information",
+      "description": "Context Most of the time, when you are designing and writing backend services, you don't think about what security details you might be leaking. You are focused on performance and correctness of the logic. That's a good thing, but sometimes even simple logic can hide sneaky bugs or information leaks. We will write an HTTP handler that performs a classic login request with email and password in Go. You can replicate this in any language, Go is simple enough to be understood by everyone. A naive login handler Here is where we can start: a Go HTTP handler that accepts a login POST. func main ( ) { http . HandleFunc ( \" POST /login \" , loginHandler ) log . Println ( \" Server running on :8080 \" ) log . Fatal ( http . ListenAndServe ( \" :8080 \" , nil ) ) } func loginHandler ( w http . ResponseWriter , r * http . Request ) { var payload LoginRequest if err := json . NewDecoder ( r . Body ) . Decode ( & payload ) ; err != nil { http . Error ( w , \" invalid request body \" , http . StatusBadRequ",
+      "date": "2026-02-26"
+    },
+    {
+      "link": "https://federico.page/blog/hello-blog/",
+      "title": "Hello Blog",
+      "description": "My thoughts on why this website is alive Context It’s 2026. I grew up reading blogs and personal websites, mostly of those from developers or tech people because this is what I loved. Just people on the internet writing things because they cared, sharing experiences, tutorials, ideas, half-baked thoughts. Around ~2010, blogging had its golden era. You could monetize, teach, argue, experiment. Having your own website mattered. Later the platforms took over: social networks, feeds, videos, algorithms. Slowly, websites, newsletters, and RSS were pushed to the bottom of the “how to stay updated” ladder. I’m old enough to still use RSS. And AI or not, I still read books and blogs. On purpose. Why So why am I doing this now? Because the current internet feels exhausting. With the AI wave, everything is changing, writing, reading, creating. Feeds are flooded with leadership LLM-generated posts, recycled opinions, and AI-made videos pretending to be insight. Everyone is building something. Eve",
+      "date": "2026-01-24"
+    }
+  ]
+}

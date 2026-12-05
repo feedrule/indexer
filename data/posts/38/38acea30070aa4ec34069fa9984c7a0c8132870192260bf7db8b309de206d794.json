@@ -1,0 +1,23 @@
+{
+  "url": "https://mitjafelicijan.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://mitjafelicijan.com/tiny-server-dotfiles.html",
+      "title": "Minimal set of dotfiles for remote servers",
+      "description": "~/.tmux.conf set -g default-terminal \"screen-256color\" set-window-option -g automatic-rename on set-window-option -g mode-keys vi set-option -g set-titles on set-option -sg escape-time 10 set-option -g mouse off set -g history-limit 50000 set -g focus-events on set -g base-index 1 set-window-option -g pane-base-index 1 set -g renumber-windows on ~/.vimrc set nocompatible encoding=utf8 spelllang=en_us laststatus=2 tabstop=4 shiftwidth=4 set number autoindent cursorline ignorecase hlsearch incsearch set hidden nowrap nobackup noswapfile noundofile autoread background=dark set completeopt=menu,menuone,noselect syntax on filetype plugin on colorscheme slate nnoremap <Esc>[1;5C :bnext<CR> nnoremap <Esc>[1;5D :bprevious<CR> nnoremap <C-q> :copen<CR> nnoremap <Leader>d :bd!<CR> nnoremap <Leader>q :nohlsearch<CR> ~/.bash_aliases alias l='ls -lh --group-directories-first --color=auto' alias ll='ls -lha --group-directories-first --color=auto' alias t='tree -L 2' alias ..='cd ..' bind '\"\\e[A\": hi",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://mitjafelicijan.com/show-uptime-per-boot-session-on-linux-systems.html",
+      "title": "Show uptime per boot session on Linux systems",
+      "description": "Parses last reboot output to show how long each boot session lasted, sorted longest-first. The -F (full date) and -w (wide) flags give complete timestamps. last reboot -F -w | awk ' /^reboot/ { start = $5\" \"$6\" \"$7\" \"$8\" \"$9 cmd = \"date -d \\\"\" start \"\\\" +%s\" cmd | getline ts close(cmd) if (prev_ts != \"\") { diff = prev_ts - ts days = int(diff / 86400) hours = int((diff % 86400) / 3600) mins = int((diff % 3600) / 60) printf \"%4dd %02dh %02dm booted: %s\\n\", days, hours, mins, start } prev_ts = ts }' | sort -nr The results should look something like this: 191d 22h 58m booted: Thu Nov 20 18:22:58 2025 89d 04h 49m booted: Wed Apr 2 09:23:05 2025 85d 01h 48m booted: Wed Jul 23 13:08:34 2025 48d 22h 04m booted: Fri Dec 6 17:38:10 2024 43d 11h 34m booted: Tue Oct 1 07:11:49 2024 40d 19h 27m booted: Thu Feb 20 12:55:40 2025 35d 04h 26m booted: Thu Oct 16 14:56:34 2025 26d 21h 12m booted: Fri Jan 24 15:43:01 2025 22d 23h 51m booted: Wed Nov 13 17:46:13 2024 22d 22h 55m booted: Mon Jun 30 14:12:51",
+      "date": "2026-06-08"
+    },
+    {
+      "link": "https://mitjafelicijan.com/nvidia-driver-works-but-the-monitor-stays-black-with-no-signal.html",
+      "title": "Nvidia driver works but the monitor stays black with No Signal error",
+      "description": "Void Linux upgrade caused monitor to show \"No Signal\". Bare in mind that if you manually added the fix, the upgrade can revert your change. TL;DR After a Void Linux upgrade, the monitor showed \"No Signal\" even though the NVIDIA driver loaded correctly and nvidia-smi detected the GPU. The issue was that NVIDIA DRM modesetting was not enabled, causing DRM display connectors (DisplayPort/HDMI) to not be exposed under /sys/class/drm/ . Add the following kernel parameter to Grub config file /etc/default/grub . GRUB_CMDLINE_LINUX_DEFAULT=\"nvidia-drm.modeset=1\" Then regenerate the GRUB configuration and reboot. sudo grub-mkconfig -o /boot/grub/grub.cfg sudo reboot Symptoms Monitor showed \"No Signal\" NVIDIA driver loaded successfully nvidia-smi worked and detected the RTX 3080 Ti DKMS modules were built for the running kernel No Nouveau module was loaded lsmod | grep -E 'nvidia|nouveau' Output: nvidia_drm nvidia_modeset nvidia Investigation The NVIDIA driver appeared healthy: nvidia-smi Output",
+      "date": "2026-06-04"
+    }
+  ]
+}

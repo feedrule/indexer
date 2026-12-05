@@ -1,0 +1,23 @@
+{
+  "url": "https://nnethercote.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://nnethercote.github.io/2026/11/04/how-to-speed-up-the-rust-compiler-in-november-2026.html",
+      "title": "How to speed up the Rust compiler in November 2026",
+      "description": "My first month working on Rust compiler performance for Hexcat is over and it’s time to see some of what’s happened since my last post . Spans Spans are a critical data structure in the Rust compiler. Every AST, HIR, and MIR node carries a span. Each span has four fields recording the following. A source location ( lo and hi ). A crate’s source files are concatenated into a single buffer, and these are indices into that buffer. Possibly some hygiene and provenance data ( context ), relevant for macros and other things. Possibly an extra relative position ( parent ) that is used to minimize the compile time impact of small changes to source locations, such as those caused by inserting a single line at the start of a file. Each of the four fields is 32 bits, resulting in 16 bytes of data. But most of the time these 16 bytes can be compressed into one of three 8-byte inline formats, and the remaining cases are interned into a global table. This works by taking advantage of patterns in the",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://nnethercote.github.io/2026/09/30/how-to-speed-up-the-rust-compiler-in-september-2026.html",
+      "title": "How to speed up the Rust compiler in September 2026",
+      "description": "My last post on the Rust compiler’s performance was two months ago and a lot has happened since then. Overall progress The measurements for the period 2026-07-29 to 2026-09-28 can be seen here . The mean wall-time reduction was 4.57%, which is a remarkable improvement in just two months. Of the 629 benchmark measurements, 555 of them improved and only 74 regressed. A number of benchmarks saw double-digit percentage reductions. The technical term for this result is “a sea of green”. rustdoc In my last post I mentioned how Noah Lev got some enormous speed wins on rustdoc. He recently wrote a post explaining in some detail exactly how he did this. It’s an interesting and satisfying read. Clippy #159642 : In this PR Jakub Beránek enabled PGO for Clippy, giving wall-time improvements across most Clippy benchmarks, in the best case by 18%! LLVM update #158734 : In this PR Nikita Popov upgraded the LLVM version used by the compiler to LLVM 23. As often happens when we upgrade LLVM, we saw som",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://nnethercote.github.io/2026/07/31/how-to-speed-up-the-rust-compiler-in-july-2026.html",
+      "title": "How to speed up the Rust compiler in July 2026",
+      "description": "My last post on the Rust compiler’s performance was in December 2025. Let’s see what has happened since then. Overall progress The measurements for the period 2025-12-03 to 2026-07-29 can be seen here . The mean wall-time reduction was a healthy 5.59%. Around half of this was due to some huge recent improvements in rustdoc, which saw a mean wall-time reduction of 37.92%! With the rustdoc changes excluded, the mean wall-time change was 2.90%, which is still a good result. There were also some major improvements to the speed of Clippy, which isn’t currently measured by rustc-perf on CI. (More about that below.) rustdoc #159623 , #159721 , #159779 , #159854 : In these PRs, Noah Lev greatly reduced the amount of work done when processing impls. I won’t pretend to understand what he did in any more detail than that (see here for some background) but I do know it resulted in many double- and single-digit percentage reductions in wall-times. Guillaume Gomez said “all of that because someone e",
+      "date": "2026-07-31"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://gustedt.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://gustedt.wordpress.com/2026/11/06/named-constants-and-supporting-objects-in-c/",
+      "title": "Named constants and supporting objects in C",
+      "description": "In traditional C, the concept of what is a constant is already not very intuitive, but it is even less clear why some constants then also have an underlying immutable object. Let’s take a simple example size_t const MyBound0 = 33; ... double array[MyBound0] = {}; In C11 this had a lot of problems. The first problem is that MyBound0 is not what C calls an “integer constant expression”. So even if the value of MyBound0 is fixed from the start and cannot be changed, it is not a constant with full rights in the C world. This then had, for example, the consequence that array was considered a “variable length array” ( VLA ), an array which only has its length determined at run time and not at compile time. And even worse, in C11 the initialization (the {} ) then was considered invalid, because it was invalid for VLA. In C23 one part of the problem is now avoided, because we now allow default initialization of VLA. But still the situation is not completely satisfactory for users. By accepting",
+      "date": "2026-11-06"
+    },
+    {
+      "link": "https://gustedt.wordpress.com/2026/02/15/defer-available-in-gcc-and-clang/",
+      "title": "Defer available in gcc and clang",
+      "description": "About a year ago I posted about defer and that it would be available for everyone using gcc and/or clang soon. So it is probably time for an update. Two things have happened in the mean time: A technical specification (TS 25755) edited by JeanHeyd Meneide is now complete and moves through ISO’s complicated publication procedures. Both gcc and clang communities have worked on integrating this feature into their C implementations. I have not yet got my hands on the gcc implementation (but this is also less urgent, see below), but I have been able to use clang’s which is available starting with clang-22. I think that with this in mind everybody developing in C could and should now seriously consider switching to defer for their cleanup handling: no more resource leakage or blocked mutexes on rarely used code paths, no more spaghetti code just to cover all possibilities for preliminary exits from functions. I am not sure if the compiler people are also planning back ports of these features",
+      "date": "2026-02-15"
+    },
+    {
+      "link": "https://gustedt.wordpress.com/2025/10/07/alias-and-references-as-localized-macros/",
+      "title": "Alias and references as localized macros",
+      "description": "Since the last meeting of the C committee I am struggling with the idea of aliases as they are proposed in a long series of papers by JeanHeyd. Transparent Aliases I am struggling with this for several reasons, but most importantly is that I have the impression that it is a heavy gun pointed on a problem that merely seems to be about tooling, or at least is presented as such. And then, there is this rejection of macro solutions that drives me nuts. That looks just like bashing to me, evacuation a possible solution without giving if the necessary thoughts. _Alias(memcpy, my_meme); (the proposed syntax is a bit different, but let’s not go into that for now) This declares an identifier memcpy for the rest of the scope that is as good as using my_meme everywhere. This then could be used for configuring a source for example with a #if cascade that chooses the replacement according to some word size, target architecture capacity or so. Once compiled, the resulting binary would then always us",
+      "date": "2025-10-07"
+    }
+  ]
+}

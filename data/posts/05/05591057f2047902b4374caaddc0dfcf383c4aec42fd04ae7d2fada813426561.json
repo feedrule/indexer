@@ -1,0 +1,23 @@
+{
+  "url": "https://bibwild.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://bibwild.wordpress.com/2026/11/10/limit-to-20-minutes-of-audio-for-hosted-whisper-1-for-transcription/",
+      "title": "Limit to 20 minutes of audio for (hosted?) whisper-1 for transcription",
+      "description": "We are using the proprietary hosted version of OpenAI whisper-1 to transcribe audio, with timestamps, into timestamped VTT. The newer gpt-transcribe may reportedly do a better job of transcribing — but it doesn’t provide timestamps. One could probably try to use other tools to then sync the transcript, but we haven’t looked into that, not sure if it would get you anything useful, we’re trying to keep it simple. The platform-hosted whisper-1 has a limit of 25 MB per audio file input, but no duration limit. So when we started, when I was new to such things, I figured, great, we can downsample our oral history interview content to 16kbps mono Opus/ogg audio, and fit a lot in 25MB. This is just human voice it does not need hi-fi to transcribe. That much was true, but it turns out we noticed error rate increasing the longer the file got. Especially for time syncing. it was making odd choices about how many seconds to include in a single VTT cue (shorter and shorter), and the timestamps were",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://bibwild.wordpress.com/2026/06/29/getting-started-with-claude-code-on-macos-with-chruby-and-rspec/",
+      "title": "Getting started with Claude Code, on MacOS, with chruby and rspec",
+      "description": "I’ve been writing ruby and rails for nearly 20 years. A couple weeks ago, I had gotten code snippets from copy-paste in a chat window, but I hadn’t even experimented with Claude Code or similar “can write code to your file system” tools. I know some people are now using LLM’s to write all their code, which I’m not excited about, but I decided I couldn’t hold off any longer, and I had to at least understand how it worked to be able to decide when/where to use it. Everything in here is probably (?) old news for people already way into using LLMs to write code. I decided that a project to speed up my rspec test suite (using the amazing test-prof for profiling and performance patterns!) was a great first application of it — because it will probably involve both analysis and writing many files, if nothing else Claude is probably great at editing many files according to my instructions doing much more than a regex grep can do (yes, indeed it was great at this). Since I’m optimizing the test",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://bibwild.wordpress.com/2026/02/18/activerecord-neighbor-vector-search-with-per-document-max/",
+      "title": "ActiveRecord neighbor vector search, with per-document max",
+      "description": "I am doing LLM “ RAG ” with rails ActiveRecord, postgres with the pgvector extension for vector similarity searches, and the neighbor gem. I am fairly new to all of this stuff, figuring it out by doing it. I realized that for a particular use, I wanted to get some document diversity — so i wanted to do a search of my chunks ranked by embedding vector similarity, getting the top k (say 12) chunks — but in some cases I only want, say, 2 chunks per document. So the top 12 chunks by vector similarity, such that only 2 chunks per interview max are represented in those 12 top chunks. I decided I wanted to do this purely in SQL, hey, I’m using pgvector, wouldn’t it be most efficient to have pg do the 2-per-document limit? Note: This may be a use case that isn’t a good idea! I have come to realize that maybe I want to just fetch 12*3 or *4 docs into ruby, and apply my “only 2 per document” limit there? Because I may want to do other things there anyway that I can’t do in postgres, like apply a",
+      "date": "2026-02-18"
+    }
+  ]
+}

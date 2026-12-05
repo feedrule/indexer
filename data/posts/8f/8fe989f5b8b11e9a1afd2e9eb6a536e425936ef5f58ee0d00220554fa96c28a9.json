@@ -1,0 +1,23 @@
+{
+  "url": "https://ridaayed.com/index.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Patch private methods in python",
+      "description": "I’ve encountered this rather profane yet tricky problem while testing a method: class MyClass : def __method (self) -> str: pass def test () with patch . object(MyClass, \"__method\" ) as _: pass pytest E AttributeError: <class 'MyClass'> does not have the attribute '__method' A llm pointed to the name mangling cause. Changing __method to _MyClass__method fixes the error: def test () with patch . object(MyClass, \"_MyClass__method\" ) as _: pass The reason for this post, is that searching (ctrl+f) for ‘mangl’ or ‘priv’ yields nothing from the doc 1 https://docs.python.org/3/library/unittest.mock.html ↩︎",
+      "date": "2026-02-08"
+    },
+    {
+      "link": null,
+      "title": "Display the wireless status on the emacs mode-line",
+      "description": "I found this code 1 to display the wireless status in the modeline. A first attempt led to nothing i.e. nothing was shown in my modeline. I had to modify the regex in order to match the output of /proc/net/wireless : diff --git a/wireless.el b/wireless.el index 55ec7fc..e08f864 100644 --- a/wireless.el +++ b/wireless.el @@ -55,7 +55,7 @@ :group 'wireless) (defcustom wireless-procfile-regexp - \"^[ ]+\\\\(....\\\\):[ ]+\\\\([0-9]+\\\\)[ ]+\\\\([0-9]+\\\\)[ .]+\\\\([0-9]+\\\\)[ .]+\\\\([0-9]+\\\\)\" + \"\\\\(^.*\\\\):[ ]+\\\\([0-9]+\\\\)[ ]+\\\\([0-9]+\\\\)[ .]+\\\\(-?[0-9]+\\\\)[ .]+\\\\(-?[0-9]+\\\\)\" \"*Regular expression for extracting proc-file data.\" :type 'string :group 'wireless) cat /proc/net/wireless Inter-| sta-| Quality | Discarded packets | Missed | WE face | tus | link level noise | nwid crypt frag retry misc | beacon | 22 wlp3s0: 0000 59. -54. -256 0 0 0 2 195 0 As as result, I now have the wireless card status displayed in my modeline: https://mail.gnu.org/archive/html/emacs-devel/2007-11/msg01680.html ↩︎",
+      "date": "2026-01-23"
+    },
+    {
+      "link": null,
+      "title": "Stop google chromium from hijacking MIMEs on arch linux",
+      "description": "In addition to this blogpost – whom focuses on chrome but on chromium, I had to run the following command to get rid of the chromium tick: sudo sed -i 's/chromium.desktop;//' /usr/share/applications/mimeinfo.cache",
+      "date": "2025-11-02"
+    }
+  ]
+}

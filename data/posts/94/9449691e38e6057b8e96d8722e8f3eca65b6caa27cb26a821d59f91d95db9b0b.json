@@ -1,0 +1,23 @@
+{
+  "url": "https://jcd.pub/feed.xml",
+  "posts": [
+    {
+      "link": "https://jcd.pub/2026/11/04/screenshake-shaders-for-kitty/",
+      "title": "Screen-shake on failed commands in the kitty terminal",
+      "description": "The kitty terminal recently added support for custom shaders, with a nice implementation using the Slang shader language, which is sort of like a better version of GLSL which compiles to different GPU targets. When I saw that you could trigger them on the BEL character, I knew I had to implement the screen-shake effect that games love to use when the player has taken damage. BEL is an ASCII control code that is meant to have your terminal play a sound, and is usually ignored these days. Now I had a way to trigger arbitrary shader effects based on output from the shell though, there was no excuse not to try it. Config I configured fish to print BEL when a command failed: function bell_on_failure --on-event fish_postexec if test $status -ne 0 printf '\\a' end end Doing this in bash or zsh is left as an exercise for the reader. Maybe you can use the prompt or something. To make this work in kitty, beyond just registering the shader pipeline I found that kitty doesnt trigger the shader unle",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://jcd.pub/2026/10/23/bypassing-bluesky-age-assurance-on-a-self-hosted-pds/",
+      "title": "Bypassing Bluesky Age-Assurance on a self-hosted PDS",
+      "description": "Modern life consists mostly in refusal. If you’re unlucky enough to live in the United Kingdom (or apparently Texas) you’re subject to age-checks on various websites, including bluesky. This is only enforced client-side, so you can try and patch it in the browser, or if you’re self-hosting your own bluesky server, you can override the endpoint it uses to check the ageAssurance state. There are various posts about how to do this, but naturally the API changes over time. Here is a currently working caddy config: handle /xrpc/app.bsky.ageassurance.getState { vars { lastInitiatedAt \"2026-06-24T10:12:54.275Z\" accountCreatedAt \"2026-06-23T12:56:39.174Z\" } header Content-Type \"application/json\" header Access-Control-Allow-Headers \"authorization,dpop,atproto-accept-labelers,atproto-proxy,x-atproto-device-id,x-atproto-session-id\" header Access-Control-Allow-Origin \"*\" respond `{\"state\":{\"lastInitiatedAt\":\"{vars.lastInitiatedAt}\",\"status\":\"assured\",\"access\":\"full\"},\"metadata\":{\"accountCreatedAt\"",
+      "date": "2026-10-23"
+    },
+    {
+      "link": "https://jcd.pub/2026/08/18/disabling-the-raspberry-pi-3b-power-led-on-a-mainline-kernel/",
+      "title": "Disabling the Raspberry Pi 3B power LED on a mainline kernel",
+      "description": "The raspberry pi 3B doesn’t present /sys/class/leds/PWR when you’re running the upstream kernel rather than the raspberry pi foundation’s official fork. You get /sys/class/leds/ACT which controls the green LED correctly, but no PWR entry for the red one. You’ll also see that dtparam=pwr_led_trigger=none and related commands that you are advised to add to config.txt do nothing. This is because the upstream device-tree simply doesn’t have an entry for it, as it’s implemented weirdly in the hardware. The fix is to define it yourself. Click here to skip to the code, or read on for an explanation. What is the devicetree? On an x86 machine, the operating system uses ACPI to query the hardware on boot to find out what devices are present. On arm there’s a simpler system whereby the firmware passes the device definitions to the kernel directly. This data is called the devicetree. On the raspberry pi, the firmware parses dtparam and other commands from your config.txt , allowing you to apply so",
+      "date": "2026-08-18"
+    }
+  ]
+}

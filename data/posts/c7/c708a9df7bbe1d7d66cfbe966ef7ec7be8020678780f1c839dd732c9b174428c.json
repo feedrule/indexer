@@ -1,0 +1,23 @@
+{
+  "url": "https://kylestratis.com/index.xml",
+  "posts": [
+    {
+      "link": "https://kylestratis.com/notes/building-docker-images-on-m1-mac-for-other-platforms/",
+      "title": "Building Docker Images on M1 Mac for Other Platforms",
+      "description": "In order to build Docker images for Lambda functions with CDK on ARM or other non-Intel platforms, but want the Lambda to be on an x86_64 platform, use the platform parameter with the from_image_asset() function. _lambda . DockerImage_function( ... code = _lambda . DockerImageCode . from_image_asset( directory = \"./lambda\" , file = \"./myservice/Dockerfile\" , platform = ecr_assets . Platform . LINUX_AMD64, ), ... ) ecr_assets is a CDK package that also needs to be imported from the main aws_cdk package.",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://kylestratis.com/notes/strategies-for-mocking-aws-services-for-testing/",
+      "title": "Strategies for Mocking AWS Services for Testing",
+      "description": "Stubber Boto3 comes with the Stubber class, but it doesn’t work well for all calls. In those cases Moto Moto is a Python package that allows for easy mocking of AWS services. The canonical way to do this is to use the @mock_<service> decorator outside of your test function and call boto3 functions there. Moto will detect and intercept the boto3 calls. Code example from the Moto documentation: import boto3 from moto import mock_s3 from mymodule import MyModel @mock_s3 def test_my_model_save : conn = boto3 . resource( 's3' , region_name = 'us-east-1' ) # We need to create the bucket since this is all in Moto's 'virtual' AWS account conn . create_bucket(Bucket = 'mybucket' ) model_instance = MyModel( 'steve' , 'is awesome' ) model_instance . save body = conn . Object( 'mybucket' , 'steve' ) . get[ 'Body' ] . read . decode( \"utf-8\" ) assert body == 'is awesome' Patching Clients and Resources This is kind of useless for most testing, where there is an external module or package under test.",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://kylestratis.com/posts/some-housekeeping-updates/",
+      "title": "Some Housekeeping Updates",
+      "description": "If you follow me on Bluesky , you know some of this already, but I’ve pushed some social updates to the blog thanks to Sequoia and Standard.site , I’ve incorporated The Edge Cases with the AT Protocol , allowing my blog posts to be more easily shared and interacted with on the decentralized social web. What does that mean? A few new features: New posts automagically get shared to my Bluesky account, linked above Your interactions with them on Bluesky will show up on this site as comments at the bottom of every post You can now recommend an article via Sequoia by clicking the Recommend button at the top of a post You can subscribe to The Edge Cases via Sequoia via a button at the bottom of each page You can view an article’s post in both Bluesky and Blacksky via buttons at the bottom of each article Try them out!",
+      "date": "2026-06-04"
+    }
+  ]
+}

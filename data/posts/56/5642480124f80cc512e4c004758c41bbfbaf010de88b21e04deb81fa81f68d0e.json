@@ -1,0 +1,23 @@
+{
+  "url": "https://amund.blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://amund.blog/modded-nanogpt-stage3-sampled-head-ssmax/",
+      "title": "Training GPT-2 in 29.86 s: Spot-Checking Wrong Words & 42 Attention Dials",
+      "description": "New Track 1 record attempt — PR #413 (code) & PR #414 (record logs) : Over 16 consecutive unseeded 8×H100 runs (zero dropped), we averaged 29.8578 ± 0.0146 s — −244.6 ms faster than interleaved #406 ( 30.1024 ± 0.0043 s , Welch p = 4.82 × 10⁻²³ ) on the exact same node, with mean val_loss 3.27869 ± 0.00144 ( 13/16 < 3.28 , one-sided p = 0.00122 ≪ 0.01 ) and 44.66 Wh GPU energy ( −0.38 Wh vs #407 ). On a node clocked like our Nov 22 #407 run ( 29.9025 s ), that corresponds to 29.66 s . In my previous post on Looped Transformers , looping made the model learn a bit better ( 3.2679 validation loss), but cost roughly twice as much GPU time as standard single-pass training in the modded-nanogpt speedrun — a community race to train a GPT-2-scale language model from scratch to ≤ 3.28 validation loss on 8× NVIDIA H100 GPUs as fast as possible. At the end of that post, we recorded a GPU profiler trace of the final stretch of training ( Stage 3 Taper ). One slow piece stood out right away: updat",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://amund.blog/looped-transformers-modded-nanogpt-negative-result/",
+      "title": "Looped Transformers on a 30-Second LLM Pretraining Speedrun: Better Loss, 2× Too Slow",
+      "description": "⚠️ Honest negative wall-clock result — no new record today. Yesterday's PR #406 / #407 hit 29.90 s on 8×H100 using purely exact GPU systems fixes. Today we tested whether Looped-Transformer architecture changes could push further by needing fewer training steps. One idea ( Sub-Top Feedback ) genuinely improved validation loss by −0.0088 ( 3.2679 vs 3.2767 ), but still cost roughly 2× too much wall-clock time per unit of loss to beat 29.90 s — so we stopped early and skipped the 12-run certification. Negative results that explain why are worth sharing too. From RNN loops in time to Transformer loops in depth Before Transformers took over in 2017, sequence models like RNNs and LSTMs were built around an explicit loop across time . The network reused the exact same weights for token 1, then token 2, then token 3, passing a hidden state forward one step at a time. That gave RNNs great parameter efficiency, but a brutal hardware drawback: token 100 had to wait for tokens 1 through 99, leavi",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://amund.blog/modded-nanogpt-sub-30s-record-attempt/",
+      "title": "Sub-30s LLM Pretraining on 8×H100? Modded-NanoGPT World Record Attempt (29.90 s)",
+      "description": "⚠️ This is a record attempt , built on other people's work. It is submitted as PR #406 (code) and PR #407 (runs and logs), and both are in review. It only becomes an official record if the maintainers verify it on their own hardware. All numbers below are from one rented 8×H100 node on runpod.io . Modded-nanogpt is a community speedrun: train a GPT-2-scale language model from scratch on 8 NVIDIA H100 GPUs until it reaches a validation loss of 3.28 or lower, as fast as possible. Since 2024, dozens of contributors have taken that run from 45 minutes all the way down to around 30 seconds. Three weeks ago, my second attempt hit 30.67 seconds ( #396 / #397 ). Since then, @caraxesml made another big jump with PR #404 — 30.25 seconds on GKE (and 30.05 seconds on our RunPod node). That left the 30-second barrier just 50 milliseconds away. This third attempt stacks cleanly on #404 with +175 net lines across 8 files. Same model, same data, same 1,053 training steps, and the exact same math — jus",
+      "date": "2026-11-22"
+    }
+  ]
+}

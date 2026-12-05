@@ -1,0 +1,23 @@
+{
+  "url": "https://www.xvello.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.xvello.net/blog/caching-fedi-stampede/",
+      "title": "The Fediverse server stampede: why and what?",
+      "description": "Like many writers who publish on the Fediverse, Elena Rossini has reported request stampedes taking down her wordpress website when sharing links to her articles. In this post, I'll cover why this happens and how you can check whether your website is safe. TL;DR Too long, didn't read Before sharing a link on the Fediverse, paste it in cache-checker.com . If it prints Good news , the website will probably be fine. What's happening: Open Graph requests When a link is shared on the Fediverse, most instances will display a \"preview card\", with the page title, description and an optional image. This metadata is pulled via the Open Graph protocol : A set of standardized <meta> tags is added to the page's HTML code, that the instance can easily extract and present to it's users. < meta property = \"og:site_name\" content = \"Elena Rossini\" > < meta property = \"og:type\" content = \"article\" > < meta property = \"og:title\" content = \"Openness, transparency and reach: three reasons why public institu",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://www.xvello.net/blog/litestar-template-tests/",
+      "title": "Unit testing of Litestar Template responses",
+      "description": "This blog post by James Bennett convinced me that Litestar is a great alternative to FastAPI for building asynchronous web servers in modern Python. The transition was pretty straightforward, except for testing endpoints that generate HTML pages with Jinja templating. Starlette's test client (used by FastAPI) exposes the template name and context data in the response object, which enables you to directly assert on the template context instead of the HTML output. As of Litestar v2.17, this is not supported (yet?), but here is how to easily implement it: Give me the code In your app.py , don't declare a global app object but wrap your invocation of the Litestar constructor in a create_app factory function. This ensures you don't accidentally persist state between tests, and the factory can be used by both the litestar and uvicorn launchers. Pass the optional after_request keyword argument to the Litestar invocation. def create_app ( after_request : Any = None ) -> Litestar : return Lites",
+      "date": "2025-10-08"
+    },
+    {
+      "link": "https://www.xvello.net/blog/node-adhoc-profiling/",
+      "title": "Ad-hoc profiling of a Node.js workload",
+      "description": "Profiling of CPU time and memory allocation is an invaluable way to get deep insights on how your code performs and allow you to optimize your services' cost, throughput and resilience to load spikes. perf and valgrind are great language-agnostic profilers, but they can be unwieldy to setup in a containerized production setting and can introduce an unacceptable runtime overhead. When developing Go and JVM services, I heavily rely on the ad-hoc profiling capabilities of their runtime (respectively pprof and Flight Recorder ). Several of the PostHog ingestion services are developed on Node.js and they are IO-bound most of the time, but sometimes process unexpected input that trigger edge cases leading to high resource usage. In these moments, being able to introspect the service's CPU and memory usage without restarting it is extremely valuable. Like the Go runtime and the JVM, the V8 engine used by Node supports collecting sampled profiles: CPU profiles, built by collecting stacktraces",
+      "date": "2025-03-10"
+    }
+  ]
+}

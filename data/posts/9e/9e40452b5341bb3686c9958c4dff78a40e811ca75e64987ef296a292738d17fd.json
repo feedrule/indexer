@@ -1,0 +1,23 @@
+{
+  "url": "https://www.loicmathieu.fr/wordpress/feed/",
+  "posts": [
+    {
+      "link": "https://www.loicmathieu.fr/wordpress/informatique/database-performance-postgres-vs-mysql/",
+      "title": "Database performance: Postgres vs. MySQL",
+      "description": "Kestra supports Postgres and MySQL, among other databases; our internal benchmarks showed that Postgres performed much better than MySQL when running Kestra. We therefore generally recommend running Kestra in production with Postgres. During our benchmarks , Postgres sustains 4,000 executions/min with a latency of 370 ms for our typical flows, and a latency of around 130 ms for a single launch. MySQL, for its part, cannot even sustain 1,000 executions/min, and has a latency of around 160 ms for a single launch. But even so, some of our users were using MySQL without any issues, which prompted me to look into the issue. Kestra uses its database for three things: 1. Storing workflow-related resources (flows, metadata, users, etc.) 2. Storing workflow execution data 3. An internal queue for asynchronous message passing between components The internal queue is the most critical component; it lies at the heart of Kestra, and its Executor, which is responsible for the orchestration logic, re",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://www.loicmathieu.fr/wordpress/informatique/java-27-whats-new/",
+      "title": "Java 27: What’s new?",
+      "description": "Now that Java 27 is features complete (Rampdown Phase One at the day of writing), it’s time to walk through all the functionalities that bring to us, developers, this new version. This article is part of a series on what’s new on the last versions of Java , for those who wants to read the others, here are the links: Java 26 , Java 25 , Java 24 , Java 23 , Java 22 , Java 21 , Java 20 , Java 19 , Java 18 , Java 17 , Java 16 , Java 15 , Java 14 , Java 13 , Java 12 , Java 11 , Java 10 , and Java 9 . After Java 26 and its 10 JEPs, Java 27 arrives with a small number of JEPs, 9, with very few new features. JEP 523: Make G1 the Default Garbage Collector in All Environments G1 was set as the default Garbage Collector in Java 9. At that time, tests showed that for environments with one CPU (or fewer) and less than 1792 MB of heap, the Serial Garbage Collector was more efficient. The JVM therefore used Serial by default in these cases. Since then, G1 has been improved, and tests have shown that",
+      "date": "2026-07-10"
+    },
+    {
+      "link": "https://www.loicmathieu.fr/wordpress/informatique/replacing-javas-securitymanager-with-an-agent-using-byte-buddy/",
+      "title": "Replacing Java’s SecurityManager with an agent using Byte Buddy",
+      "description": "Java’s SecurityManager was an essential component of the Java security model. It allowed developers to enforce security rules by implementing check*() methods, such as checkExec(String cmd) for executing a command on the host machine or checkRead(String file) for reading a file. For more details, see the JavaDoc . It was deprecated in Java 17 ( JEP 411 ) and removed in Java 24 ( JEP 486 ). Within Kestra , the universal orchestration platform, we used it to: – Restrict access to the host machine’s file system (allow/deny list). – Prevent a command from being executed on the host machine. – Prevent a thread from starting. – Prevent for exiting the JVM. Kestra has an extensible plugin system; since each plugin can execute untrusted code, providing advanced security is essential in critical runtime environments. Following the removal of the SecurityManager , we replaced it with a Byte Buddy agent: the same rules, implemented differently. Here, I’ll use file access restrictions as the sole",
+      "date": "2026-06-18"
+    }
+  ]
+}

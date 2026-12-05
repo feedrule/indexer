@@ -1,0 +1,23 @@
+{
+  "url": "https://dancroak.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://dancroak.com/changelog#2026-11-27",
+      "title": "Work Postgres now runs on Ubicloud AWS",
+      "description": "My work database now runs on Ubicloud on AWS . Git hosting and CI already run on Ubicloud, so the move removed Crunchy Bridge as a vendor. Our IT team cleared the choice. The cutover moved the database to Postgres 18 with a dump and restore. Rebuilding the indexes applied the new server's collation rules. I also recreated the Render services in Virginia so they sit next to the database. For production downloads , I use a personal read-only role and store its connection URI in macOS Keychain. Keychain asks before a process reads the URI. My database command refuses a connection without certificate verification and channel binding, then keeps the password out of process arguments.",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://dancroak.com/changelog#2026-11-20",
+      "title": "My app ran fastest on AWS NVMe Postgres",
+      "description": "My work app's web pages run many small queries. In the comparison in postgres / hosting , I tested my staging app hosted on Render AWS Virginia with different Postgres providers. Each query paid for the longer round trip to Ubicloud Leaseweb in Manassas, Virginia. Those pages took 37% longer than on Crunchy Bridge AWS Virginia. I am still considering Crunchy Bridge and Ubicloud AWS. Faster local disks didn't settle the choice. NVMe makes small commits faster, but my current load doesn't need that speed. Before moving, I still want to rehearse failover and recovery, and test a major upgrade. For ai / router , I now use Gemini Neon 4 at low effort for easy tasks and medium effort for harder tasks. CursorBench and Arena help me compare cost with results.",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://dancroak.com/changelog#2026-11-13",
+      "title": "Database prices leave out app operations",
+      "description": "A cheaper database doesn't settle where I host my work app. In postgres / hosting , I compare keeping the app services on Render with moving them to Ubicloud. Render already runs the services. On Ubicloud, I would need more tooling for deploys and recovery. Database savings alone don't pay for that work. Production stays where it is while I plan a staging comparison in Virginia. Each database would get the same scrubbed dump and the same page requests. I count enforced company SSO in the cost, and I would rehearse an upgrade and a failover before moving production. For go / benchmarks , I compare a hot-path change against main with alternating benchmark runs. When timing is too noisy, allocation counts still show whether the change removes work. A faster path must produce the same output and keep the same input limits.",
+      "date": "2026-11-13"
+    }
+  ]
+}

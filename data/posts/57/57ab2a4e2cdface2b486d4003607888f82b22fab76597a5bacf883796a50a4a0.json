@@ -1,0 +1,23 @@
+{
+  "url": "https://ctrlspice.codes/index.xml",
+  "posts": [
+    {
+      "link": "https://ctrlspice.codes/claude-needs-a-telescope/",
+      "title": "Claude needs a telescope",
+      "description": "Many moons ago (2023) otel-desktop-viewer had a fairly predictable audience: humans writing and debugging code by hand. As we started handing more of that work to agents, an interface designed for the human visual cortex became a bit awkward. What good is a trace viewer to an agent? Turns out, they need feedback just as much as humans do, if not more! Without that feedback loop an agent is flying blind. Stopgaps like redirecting stdout to a file for your agent to read or grep work okay, but don’t play well with traces and metrics. Ideally, you (or rather, your agent) should be able to correlate all three to understand what your application is doing. That makes the difference between your agent burning tokens on printf lines around a network call and jumping straight to the exact error already captured by OpenTelemetry instrumentation. An agent could try using otel-desktop-viewer through the browser UI, but that’s a slow, expensive way to ask for telemetry. Since otel-desktop-viewer alr",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://ctrlspice.codes/viewer-ui-improvements/",
+      "title": "11 UI improvements in otel-desktop-viewer",
+      "description": "The hyperfocus gods have been generous to me lately, but switching activities is hard, so most of that energy has gone directly into otel-desktop-viewer, and very little none has gone into writing about it. I’m working on longer posts about agent support (that I shipped without telling anyone, sorry 🇨🇦) and upgrading to DuckDB 2 (a native VARIANT type y’all). In the meantime, here’s a tour of UI improvements! 1. Look! A new theme! I loved the previous colour scheme ( Rosé Pine ), but accessibility is one of my priorities for otel-desktop-viewer, and meeting WCAG’s text contrast requirements was a struggle. The replacement, Madoromi , gets its colours from scans of Pilot Iroshizuku fountain pen inks. It’s gorgeous, and its consistent colour roles, palette generation and contrast checks make it easier to build the same UI for light and dark mode. You can switch between four seasons, each with Day and Night variants, without changing your service or series colours. 2. Read structured attr",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://ctrlspice.codes/building-trace-trees-with-recursive-ctes/",
+      "title": "Generating Trace Waterfalls with Recursive CTEs in DuckDB",
+      "description": "Jeremy Morrell @jeremymorrell.dev y’all @ctrlspice.bsky.social is doing some SQL dark magic with @duckdb.org . This builds and flattens a trace waterfall from the raw OpenTelemetry span data in one SQL query 🤯 (It even handles incomplete traces with orphan subtrees) August 23, 2025 I think dark magic is a bit generous. This is intermediate transmutation 1 at best, by which I mean graph traversal. A trace waterfall shows a request as nested operations over time. We don’t receive the data as a tree, though. We get individual spans with IDs that describe their relationships, but they can arrive out of order and we have to build the tree ourselves. Let’s do it in SQL and make it DuckDB’s problem. For one small trace, this is what we have, with the repeated trace ID shortened for display: name trace_id span_id parent_span_id root ...0439 1 null authenticate ...0439 2 1 checkout ...0439 3 1 fetch-user ...0439 4 2 Stripped of payload fields, this is what we need: [ { \"name\" : \"root\" , \"depth\"",
+      "date": "2026-09-10"
+    }
+  ]
+}

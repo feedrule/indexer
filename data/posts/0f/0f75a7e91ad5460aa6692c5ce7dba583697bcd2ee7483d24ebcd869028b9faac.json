@@ -1,0 +1,23 @@
+{
+  "url": "https://www.macarthur.me/rss/feed.xml",
+  "posts": [
+    {
+      "link": "https://macarthur.me/posts/preloading-images",
+      "title": "Your options for preloading images with JavaScript",
+      "description": "I just learned that the task of preloading images with JavaScript is surprisingly quirky. There are actually several ways to do it, and the best one to choose can very much depend on the circumstances. Let's explore them through the lens of what I was trying to accomplish before running into all of this. The Scene The latest version of JamComments supports dragging and pasting images into the comment box. It feels very much like dropping an image into a GitHub PR: When building this out, everything looked great, up until comment submission, when the \"pending\" comment would be tacked to the top of the list. At that point, that image would be rendered for the first time. But because it hadn't actually been fetched yet, it would annoyingly load in after the comment had been mounted: Icky, but solvable. I just needed to fetch that newly uploaded image behind the scenes as soon as it was uploaded. By the time the user submitted the comment, it would already be cached and snap right in. A Lo",
+      "date": "2026-03-30"
+    },
+    {
+      "link": "https://macarthur.me/posts/queue",
+      "title": "I used a generator to build a replenishable queue.",
+      "description": "Ever since writing about them , the generator in JavaScript has become my favorite hammer. I'll wield it nearly any chance I can get it. Usually, that looks like rolling through a finite batch of items over time. For example, doing something with a bunch of leap years: function* generateYears(start = 1900) { const currentYear = new Date().getFullYear(); for (let year = start + 1; year <= currentYear; year++) { if (isLeapYear(year)) { yield year; } } } for (const year of generateYears()) { console.log('the next leap year is:', year); } ...or lazily processing some files: const csvFiles = [\"file1.csv\", \"file2.csv\", \"file3.csv\"]; function *processFiles(files) { for (const file of files) { // load and process files yield `the result for: ${file}`; } } for(const result of processFiles(csvFiles)) { console.log(result); } In both examples, the pool of items is exhausted once and never replenished. The for loop stops, and the final item returned by the iterator contains done: true . C’est fini",
+      "date": "2026-01-12"
+    },
+    {
+      "link": "https://macarthur.me/posts/dns",
+      "title": "DNS Resolution Adds Up",
+      "description": "I like the satisfaction of finding quick, little wins to maximize the front-end performance of a website. Lately, they've been found by digging through the modern browser's many resource hints . One in particular has caught my fancy: DNS prefetching. It hasn't enjoyed the same spotlight as hints like preload in recent years, but it has a compelling advantage if the conditions are right – namely, if your site could possibly interact with third-party domains at any point of a page visit. Thinking through those conditions could reap satisfying gains of your own, as well as get you more familiar with DNS resolution as a whole – a key, ubiquitous component of the web. That's time well-spent. Let's look at it a little more. DNS is Everything There's hard truth behind the \"it's always DNS\" meme that flares up every time there's a widespread network outage. It's a technology foundational to the web and yet inadvertently overlooked, making it real fun to catch when things go wrong. At a concept",
+      "date": "2025-11-11"
+    }
+  ]
+}

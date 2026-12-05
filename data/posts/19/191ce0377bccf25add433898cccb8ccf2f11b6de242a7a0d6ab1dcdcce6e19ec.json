@@ -1,0 +1,23 @@
+{
+  "url": "https://rpbouman.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://rpbouman.blogspot.com/2026/08/duckdb-performance-min-max-and-median.html",
+      "title": "DuckDb Performance: min, max, and median vs quantile",
+      "description": "I was playing with some classical statistics in DuckDB and I ran into something I'd like to share. It's about the measures minimum, maximum and median, and quantiles in general. The short of it is: Descriptive statistical measures minimum , maximum , and median occur rarely on their own: they are typically collected together, along with a number of other core descriptive statistics. These measures are all special cases of quantiles : minimum is the 0 th-quantile , maximum the 1 st-quantile and median the 0.5 th-quantile . DuckDB provides aggregate functions for each of these measures. It was found that queries using min( expr ) , max( expr ) , and median( expr ) together are quicker than when using equivalent separate calls to quantile( expr , 0) , quantile( expr , 1) , and quantile( expr , 0.5) respectively. Interestingly, quantile() 's second argument also accepts an array of quantile specifications, requesting multiple quantiles at once to be returned; also as an array. Calling quan",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://rpbouman.blogspot.com/2025/01/datazen-winter-meetup-2025.html",
+      "title": "DataZen winter meetup 2025",
+      "description": "The DataZen winter meetup 2025 is nigh! Join us 18 - 20 February 2025 for 3 days of expert-led sessions on AI, LLM, ChatGPT, Big Data, MLOps, and more. This FREE online event is open to data enthusiasts of all levels! Checkout the program here: https://wearecommunity.io/events/winter-data-meetup2025/talks/84304 I'm doing a talk on DuckDB and Huey - an open source browser app for pivoting hundreds of millions of rows directly in your browser: My talk is on february 18 2025, 10:00- 11:00 CET Huey: Blazing-Fast Browser Pivot Tables with DuckDB/WASM . In this session, I’ll cover: ✅ Emerging trends in data and analytics, including the rise of DuckDB and Small Data ✅ How to build high-performance analytical browser apps using DuckDB/WASM ✅ The workings of Huey - a tool for pivoting hundreds of millions of rows directly in your browser ✅ Plus, a live demo to demonstrate Huey's speed and user-friendliness If you're a data engineer, developer, or anyone excited about cutting-edge analytics tool",
+      "date": "2025-02-04"
+    },
+    {
+      "link": "https://rpbouman.blogspot.com/2024/12/duckdb-bag-of-tricks-reading-json-data.html",
+      "title": "DuckDB Bag of Tricks: Reading JSON, Data Type Detection, and Query Performance",
+      "description": "DuckDB bag of tricks is the banner I use on this blog to post my tips and tricks about DuckDB . This post is about a particular challenge posted on the DuckDB Discord server which happened to interest me. So, here goes!! Yesterday on the DuckDB discord server user @col_montium asked : I've got a bit of a head scratcher. My json from https://api.census.gov/data/2000/dec/sf1/variables.json is a single struct with dynamic keys. I want to extract a table with columns field_code , label , concept , and group . I completed this with a small sample of the data but with the entire dataset the query uses up 24 gigabytes of RAM and then crashes. Here's my query: WITH source AS ( SELECT * FROM 'https://api.census.gov/data/2000/dec/sf1/variables.json' ), all_keys AS ( SELECT unnest ( json_keys ( variables ) ) AS \"key\", variables FROM source ), extracted_fields AS ( SELECT \"key\" AS field_code , variables->key->> '$.label' AS label , variables->key->> '$.concept' AS concept , variables->key->> '$.pr",
+      "date": "2024-12-20"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://elkraneo.com/rss/",
+  "posts": [
+    {
+      "link": "https://elkraneo.com/realitybox3d/",
+      "title": "RealityBox3D",
+      "description": "TL;DR: RealityBox3D runs Box3D inside RealityKit using components named after RealityKit's own physics conventions: B3PhysicsBodyComponent where you would write PhysicsBodyComponent , B3CollisionComponent , B3PhysicsRevoluteJoint , entity.b3.applyLinearImpulse , and so on... Erin Catto announced Box3D some months ago as the 3D fork of Box2D. Box3D brings some interesting features that are not currently exposed in RealityKit, such as substeps, continuous collision for bullets, rolling resistance, and ways to know where a throw lands before it does (precalculation of resolution). In this wrap, Box3D is vendored unmodified as C, and the Swift layer on top makes it feel familiar to RealityKit's users. Same shape as RealityKit RealityBox3D.register() // once, before creating entities let root = Entity() root.components.set(B3PhysicsSimulationComponent()) let die = try await Entity(named: \"D20\") die.components.set(B3PhysicsBodyComponent(density: 1200, material: .generate(dynamicFriction: 0.5",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://elkraneo.com/realitysdfphysics/",
+      "title": "RealitySDFPhysics",
+      "description": "Real-Time Collision Handling for Signed Distance Fields via Caching and Importance Sampling is Chris Giles and Sheldon Andrews' PG 2026 paper: every rigid body is a signed distance field (SDF), so gears, spikes, chairs, and concave objects collide with much more precision without being cut into convex pieces. RealityKit's physics only lets moving bodies have convex shapes ( mesh colliders are static only), so we ported the reference implementation to see it running in RealityKit. In the RealityKit Outline Selection article, bounding volumes were mentioned, from sphere to convex hull. Physics engines collide that same family of convex shapes. A shape is convex when the straight line between any two of its points stays inside it , and two convex shapes touch in a single region, which keeps contacts cheap and stable. A torus, a gear, or a chair isn't convex, so for that type of mesh, RealityKit gives a moving body its convex hull, which closes the hole of the torus, for example. The alter",
+      "date": "2026-10-23"
+    },
+    {
+      "link": "https://elkraneo.com/selection-effects-realitykit/",
+      "title": "Selection Effects for RealityKit",
+      "description": "TL;DR: a consolidated way of expressing selections, entity.components.set(SelectionEffectComponent()) , extensible effects, and a RealityKit crash workaround. Context: RealityKit Outline Selection : three passes, one PostProcessEffect , which became an SPM package, the original PostProcessOutline effect, and extended to give ARView support (after Richard Hasson's feedback). A library that worked across our projects, but using it felt off: you kept a renderer in @State , subscribed to every frame to hand it the camera, it needed to set the effect in the infamous update: closure, and the need for calling setSelection(nil) to clear it. Too many moving parts just to say \"this thing is selected.\" Apple's \"HoverEffect\" already solves something similar HoverEffectComponent is a RealityKit component with an effect built from a style: .spotlight , .highlight (or .shader when you want your own look in Shader Graph). You add it; RealityKit draws it while the system reports the entity as hovered (",
+      "date": "2026-10-21"
+    }
+  ]
+}

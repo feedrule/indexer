@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.sentry.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.sentry.io/quadratic-webhook-autoscaler-ceiling/",
+      "title": "How one quadratic webhook handler pinned our autoscaler at its ceiling",
+      "description": "Our Control RPC deployment usually sits near its floor of about 32 pods. One day it was holding steady at its ceiling of 256, and it had been there for hours. External traffic was up about 2x. The deployment had scaled up about 8x. This is the story of the weeks it took to find out why. Spoiler: the autoscaler was doing exactly what we told it to. The real cause was three separate bugs in our GitLab integration, which together turned a single incoming webhook into potentially millions of internal RPC calls. Some context: Control and Region silos Sentry runs as a set of isolated Region silos plus a single Control silo. Control holds data that is shared across organizations or has to be globally unique, like users, organization slugs, and integrations. Regions can't access Control data directly, so when code running in a region needs that data, it makes a remote procedure call (RPC) to Control. (Mark Story wrote about the design in Removing risk from our multi-region design with simulati",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://blog.sentry.io/expo-router-react-native-sdk/",
+      "title": "More ways to debug Expo apps with the React Native SDK",
+      "description": "In our last Expo post , we walked through the first wave of Expo-focused work in the Sentry React Native SDK : OTA update context, emergency launch detection, EAS Build Hooks, and image and asset instrumentation. Since then, most of our Expo energy has gone into navigation. We've taken Expo Router observability from a manual, opt-in helper to a first-class, auto-registered integration that traces every navigation, correlates deep links, and captures the errors your routes throw. Plus, it's wired up at build time, so you don't have to write instrumentation code. Here's what we shipped and how to use it. From manual to automatic observability Instrumenting Expo Router used to mean wiring up the generic React Navigation integration yourself. You'd import useNavigationContainerRef , thread it through a useEffect , and call registerNavigationContainer . Now it's a first-class integration that registers itself: Sentry.init({ dsn: '__DSN__', tracesSampleRate: 1.0, integrations: [ Sentry.expoR",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://blog.sentry.io/sentry-bref-php-aws-lambda/",
+      "title": "Keeping it Bref: Sentry now supports PHP on AWS Lambda",
+      "description": "When a PHP request times out on AWS Lambda, it's cut off before the Sentry SDK can report anything. Nothing shows up in Sentry, and the error only appears in CloudWatch. Bref is the open source project that runs PHP on AWS Lambda. It serves 30 billion requests a month and has been installed over 12 million times. We built an official integration that reports these errors, and covers the rest of what the Sentry SDK can't see on AWS Lambda: sentry/sentry-bref . Catching timeouts outside of PHP With Bref, your application and the Sentry SDK run in PHP-FPM, inside AWS Lambda. Some errors happen outside of PHP-FPM: a request times out: Bref stops PHP-FPM 1 second before the AWS Lambda timeout, so the request never finishes a response is larger than the 6 MB limit of AWS Lambda: PHP has already returned the response when the error happens The integration reports these errors to Sentry, with the URL and method of the request. This works with Laravel and Symfony. Other frameworks aren't suppor",
+      "date": "2026-11-18"
+    }
+  ]
+}

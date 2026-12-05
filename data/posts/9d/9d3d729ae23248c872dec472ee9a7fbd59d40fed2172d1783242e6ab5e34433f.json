@@ -1,0 +1,23 @@
+{
+  "url": "https://5ab5traction5.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://5ab5traction5.bearblog.dev/shelling-in-raku-ne-is-unequaled-for-log-lines/",
+      "title": "Shelling in Raku: -ne is unequaled for log lines",
+      "description": "The transition of raku-intellij-plugin to Intellij IDEA 2026.1 started out pretty rough. For some reason, user upgrades of IDEA always breaks compatibility with rip even though as far as I can tell I did everything I was supposed to in order to deliver an open-ended approach (\"if it don't break...\"). I ended up monitoring a test suite that took over an hour to complete. (We've since got it down to 2.5 minutes or less, but that's another story). Tailing the test log was unpleasant due to way too much noise and also test file names buried in the wall of glyphs. So I took to Raku and was so happy with the solution that I wanted to share it with you. The trick is in -n ➤ set -gx LOG \".intellijPlatform/sandbox/raku-intellij-plugin/IU-2026.1/log-test/idea.log\" ➤ tail -f $LOG | raku -ne '.say if /\"exit dumb mode\"/ && not /light_temp/' This says that for every line of output from tail -f $LOG , run the argument to -e . The other character-saving magic is in the near-mystical usability of topic",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://5ab5traction5.bearblog.dev/introducing-resource-wranger/",
+      "title": "Introducing `Resource::Wrangler`",
+      "description": "What I've recently released a new Raku module called Resource::Wrangler . The idea is to provide a simple way to handle a pretty significant roadblock in the way Raku handles resources. Why Raku distributions have a %?RESOURCES variable that stores references to the resources that are declared in the resources object defined in META6.json . However, complications arise even as early as testing. This is because the tests will be compiled outside of the CompUnit and it's the CompUnit that circumscribes the extent %?RESOURCES . In other words, different CompUnit , different %?RESOURCES . But even beyond that, something as seemingly straightforward as having a local copy of the resource to hand to a library can be quite convoluted. Resource::Wrangler to the rescue By combining Resource::Wrangler with dependency injection, it is now dead simple to bridge the gap between the distribution's CompUnit , code that makes use of that distribution's CompUnit , and the test files. Resource::Wrangler",
+      "date": "2025-07-26"
+    },
+    {
+      "link": "https://5ab5traction5.bearblog.dev/for-love-of-the-underdog/",
+      "title": "For love of the underdog",
+      "description": "Or, how to end up being able to legitimately say \"I did that before it was cool\" Recently I've been exploring two programming languages that live well outside the current mainstream but which in past eras of computing have existed much closer -- or directly inside of -- a previous mainstream. Despite of their decreased visibility today, these languages -- APL and Eiffel -- represent incredible and currently relevant achievements in language design. They also provide unique programming styles in a holistic fashion that my primary personal language Raku does not. 1 APL and Eiffel continue to provide significant value for their users today and thus are also of interest to me by fact that their continued existence is maintained through sheer commercial viability. Without software companies supporting various commercial implementations, both of these languages would have \"died\" out years ago. And yet, they did not. The experience of finding what I consider to be potentially priceless gems j",
+      "date": "2025-06-26"
+    }
+  ]
+}

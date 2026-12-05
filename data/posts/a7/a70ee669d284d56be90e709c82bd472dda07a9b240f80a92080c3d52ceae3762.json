@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.habets.se/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.habets.se/2026/10/Fixing-SCHED_IDLE-for-real.html",
+      "title": "Fixing SCHED_IDLE for real",
+      "description": "I’ve wondered for years why SCHED_IDLE tasks are allowed to preempt other tasks. Nobody seems to know, and I’ve not had the time to dig in and understand the Linux kernel scheduler better. But now I finally have my answer. The problem I want to be able to run a CPU-heavy task in the background, without it stealing any CPU, any at all , from other processes. If you read various documentation, you’d be forgiven if this is as simple as schedtool -D -e ./my-background-thing . SCHED_FIFO can be used only with static priorities higher than 0, which means that when a SCHED_FIFO thread becomes runnable, it will always immediately preempt any currently running SCHED_OTHER, SCHED_BATCH, or SCHED_IDLE thread. (and similar statements, e.g. from sched.7 ) But if you try that, you’ll find that it’ll actually preempt other processes, taking little but nonzero CPU. There’s a test program , if you want to try it out. I literally want it to take zero CPU. And not just against SCHED_FIFO/RR , but everyth",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://blog.habets.se/2026/10/HTTP3-load-balancer-connection-offloading.html",
+      "title": "HTTP/3 load balancer connection offloading",
+      "description": "In a previous post I described load balancing for TCP-based HTTP with connection offloading , and mentioned that HTTP/3 can do even more. By the power of AI writing an HTTP/3 version of both the load balancer (sni-router-h3) and the webserver (tarweb-h3), I have experimented enough to have more to say about how that works. To be clear: this post is 100% human-written. In this post I will use this terminology: client: E.g. a web browser. router: A load balancer / traffic router, that inspects SNI and forwards to matching backends. Mine’s called sni-router . backend: A webserver. Mine’s called tarweb . First, the TCP story While it is possible to use TCP_REPAIR to transfer an established connection between machines (from router to backend), it requires some more infrastructure. The kernel on the chosen backend must be synced up on the connection state (sequence numbers, etc) that TCP_REPAIR provides, but that’s actually just the easy part. It must also be able to send packets to the clie",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://blog.habets.se/2026/10/Attention-people-who-think-UB-is-fine.html",
+      "title": "Attention people who think UB is fine",
+      "description": "After my post on undefined behavior in C some people insisted that it’s demonstrably fine, we know what the code will do, and at worst we’ll get a segfault. This is false. Here’s an example. C code (sorry. This is C++, but the equivalent C code produces exactly the same assembly output) #include<utility> // Let's pretend this is a memory mapped device controlling // motors and gears and stuff. volatile int device_command = 0 ; void serve_hot_chocolate () { device_command = 42 ; // Oh no, we spilled some hot chocolate, invoking UB. // // The definition of `std::unreachable()` is: // Invokes undefined behavior at a given point. std :: unreachable (); } void explode () { device_command = 3 ; } Example assembly output With GCC 16.2 with -O1 . \"serve_hot_chocolate()\" : mov DWORD PTR \"device_command\" [rip], 42 \"explode()\" : mov DWORD PTR \"device_command\" [rip], 3 ret \"device_command\" : . zero 4 Ruh roh. Exploding chocolate! The function explode() will be executed, even though it was never ca",
+      "date": "2026-10-22"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://andrew-helmer.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://andrew-helmer.github.io/sz-matrix-construction/",
+      "title": "A Direct Construction of SZ Sequence Matrices",
+      "description": "This post is going to start off describing what SZ Sequences are, and why I think the 4D shuffled-scrambled SZ Sequence should be the default sample sequence many people turn to when implementing something like a path-tracer. Then I’ll point to the open-source code that has them in Using SZ Sequences in Your Renderer . After that, I suspect the rest of the post will only be interesting to maybe a dozen people. But it’s also where the real contribution is: the New Matrix Construction Algorithm section defines a procedure that’s much simpler and faster than Ahmed et al’s paper. And at the very end, in Hierarchical Faure-Niederreiter Sequences , I’ll expand the construction to other prime bases. The SZ Sequence is just the base-2 HFN Sequence. Base-2 (0,2)-Sequences A base-2 \\((0,2)\\)-sequence means for \\(2^k\\) points, they are stratified on every power-of-two 2D grid. For example, for the first 8 points, they are stratified on the 8x1 grid, the 2x4 grid, the 4x2 grid, and the 1x8 grid. T",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://andrew-helmer.github.io/demystifying-spherical-harmonics/",
+      "title": "Demystifying Spherical Harmonics: An Optimization Approach",
+      "description": "Ever since I first heard of spherical harmonics as an approximation in computer graphics, I have felt that the way they are explained is too complicated. Sometimes the explanations assume a bunch of math knowledge that isn’t really necessary, and they tend to be very abstract. Other times they show something complex and through a lot of effort end up simplifying them to something usable. In addition to making it harder to learn, I think those approaches to SH can lead to misapplication. SH introductions often have discussion about certain SH artifacts (ringing and negative values), but ignore another class of common issues. In this post, what we’re going to do is start with a common problem in graphics, solve it as simply as we can using tools that I think many programmers are familiar with, and end up getting something that is equivalent to SH approximations. The aim of this post is to teach SH for graphics in a more intuitive way, but even if you already know how to use SH in graphic",
+      "date": "2026-10-15"
+    },
+    {
+      "link": "https://andrew-helmer.github.io/tree-shuffling/",
+      "title": "Fast Owen-scrambling of Arrays",
+      "description": "The Problem Say you have an array whose length is a power of some base b . For most of this post we’ll be using powers of two, but we’ll discuss other bases as well. Imagine that there is a b -ary tree over the array. We want to shuffle the array in the following way: randomly shuffle the b sub-trees of the root. Then, recurse into each subtree, and do the same, until we get to the bottom. Here’s a simple recursive C++ function to do this for a binary tree ( b=2 ): 1 2 3 4 5 6 7 8 9 10 11 12 13 // Note this function only works if length is a power of two. template < typename T > void binary_tree_shuffle ( T * arr , int length ) { if ( length == 1 ) return ; bool swap_subtrees = get_random_bit (); if ( swap_subtrees ) { for ( int i = 0 ; i * 2 < length ; i ++ ) { std :: swap ( arr [ i ], arr [ i + length / 2 ]); } } binary_tree_shuffle ( arr , length / 2 ); binary_tree_shuffle ( arr + length / 2 , length / 2 ); } Typical caveat here: I haven’t tested this code, it might not even compile",
+      "date": "2021-08-09"
+    }
+  ]
+}

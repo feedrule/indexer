@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.attacks.ai/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.attacks.ai/four-small-fixes-before-the-weekend",
+      "title": "Vuln of the Week #1: Four Network Bugs Fixed",
+      "description": "I have spent a fair amount of November reading network code. Four of the reports are now public, credited, and fixed upstream, so here is the short version. TL;DR: Four reports, four upstream fixes. Amp fixed an HTTP/2 server crash . 3proxy fixed a parent-proxy destination bypass , a RADIUS stack overwrite , and a DNS PTR parser overwrite . The set is pleasantly mixed. One bad HTTP/2 frame could crash a server using Amp HTTP Server . Three more landed in 3proxy : a proxy-rule bypass, a RADIUS stack overwrite, and a DNS parser that walked beyond the record it was supposed to read. What Where Result Invalid HTTP/2 DATA frame schedules work for a stream that does not exist Http2Driver.php:1193 High. Fixed in Amp HTTP Server 3.4.9. A hostname containing a new line changes the destination sent to a parent proxy src/common.c:545 , src/socks.c:137 Moderate. Fixed in 3proxy 0.9.9.4 and 1.0.4. A long RADIUS reply leaves too little room for the configured shared secret src/authradius.c:196-206 ,",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://blog.attacks.ai/lucent-on-comfyui",
+      "title": "One Bug Made the Cut: Lucent on ComfyUI",
+      "description": "I aimed the hunter from the last post at something bigger and more popular than hermes-agent : ComfyUI , together with its companion ComfyUI-Manager . If you have not run it, ComfyUI is a node-graph editor for image and video generation: you wire nodes into a workflow (load a checkpoint, encode a prompt, sample, decode, save) and a local server executes the graph. It became the power-user's interface for Stable Diffusion and the open image and video models that followed, the tool people reach for when a single-box web UI runs out of room. The project carries tens of thousands of GitHub stars and a custom-node ecosystem in the thousands, and the team behind it has since spun out as Comfy Org. I have history with this one: I was CISO at Stability AI , where ComfyUI sat in the stack I was responsible for, so pointing the hunter at it was personal as much as a stress test. And the surface is wide. ComfyUI serves an unauthenticated HTTP API that executes user-submitted workflow graphs, it l",
+      "date": "2026-08-11"
+    },
+    {
+      "link": "https://blog.attacks.ai/reading-any-file-in-comfyui",
+      "title": "One More Round: Reading Any File in ComfyUI",
+      "description": "The first ComfyUI writeup ended with one filed bug and a tidy \"it's well-built.\" That bothered me. A node-graph engine that runs untrusted workflow files through an unauthenticated executor rarely has exactly one real bug. It has the one you found before you got tired. So I kept the hunter grinding for several more rounds. Round four was a ten-hunter sweep over the surface the first pass under-covered. Round five narrowed to five investigators on the lower-probability gaps, and four came back empty: an IS_CHANGED oracle, a node-replace trick, an internal API surface, and a metadata-XSS that broke at the source (the chain needed a stock node that emits an SVG type, and none does). The fifth investigator came back with the strongest finding in the audit. A sixth round swept every similar sink to settle whether this was one node's mistake or a whole class. The first sweep's cloud bill had been about 1.8 cents; these rounds were more hunting on the same local rig. Here is the bug. A ComfyU",
+      "date": "2026-08-11"
+    }
+  ]
+}

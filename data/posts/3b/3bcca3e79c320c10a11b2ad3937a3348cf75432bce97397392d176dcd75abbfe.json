@@ -1,0 +1,23 @@
+{
+  "url": "https://june.cat/index.xml",
+  "posts": [
+    {
+      "link": "https://june.cat/post/14",
+      "title": "POV: ur my friend at a party and im explaining why i hate \"AI\" so much",
+      "description": "So. It really comes down to a few things, right? Number one for me is the “economy”. Quotes intentional. The thing is, right now, the stock market and thus the “economy” is being held hostage by these bitches. Nvidia’s valuation is absolutely sky-high right now, and all the companies that are jumping on this bandwagon are getting their valuations pumped as well. Why is this happening? Well, because a bunch of investors think they can make a bunch of money off an incestuous, illegal pumping scheme. What’s the scheme? Well, it’s basically what tech investors do every 5 years or whatever, but the basic plan is: Make a product that promises to revolutionize some industry and bring liberation to the masses for cheaper than anything’s ever been done before Figure out how to target a vulnerable population, which population can’t fight back, with that product. Pump a bunch of money into developing that product so that it looks extremely cheap and unquestionably worth it to everyone who uses it",
+      "date": "2026-01-03"
+    },
+    {
+      "link": "https://june.cat/post/12",
+      "title": "Packaging a set of shell scripts for nixos",
+      "description": "If you need a single shell script, you just use writeShellApplication , but if you need to download and chmod +x a set of shell scripts, what do you do? TLDR Use the posix shell function makeWrapper in your installPhase to patch every .sh file with --set PATH \"${pkgs.lib.makeBinPath [ pkgs.curl pkgs.coreutils ]}\" (or using whatever other packages your shell script needs) Take makeWrapper as an argument for your function that returns your derivation If you’re just using this derivation by yourself without flakes or home-manager or whatever, you need to pull it into your /etc/nixos/configuration.nix with package-name = pkgs.callPackage /path/to/derivation_file.nix {}; (or else makeWrapper won’t be correctly passed through) I figured this all out while trying to package pia-foss/manual-connections , as it’s just a set of shell scripts. And after figuring all this stuff out, it led me to the following definition: { pkgs, lib, makeWrapper }: let inputs = with pkgs; [ jq iproute2 wireguard-t",
+      "date": "2025-10-27"
+    },
+    {
+      "link": "https://june.cat/post/11",
+      "title": "Waiting for DNS before starting systemd service",
+      "description": "So you want to wait for DNS to be functioning before running a systemd service. TLDR Add Requires = NetworkManager-wait-online.service and After = NetworkManager-wait-online.service to the [Unit] section of your configuration file. For some reason, every time somebody else asks ‘how do I start up a systemd service only after dns is available’ on the internet, nobody will actually give a real answer. Exhibit 1 , 2 , and 3 (in that last one, I’m the one giving the real answer). Everyone just says ‘sleep-loop until a simple host google.com succeeds’. That doesn’t work super well, though, when your system decides to order your startup services so that NetworkManager-wait-online.service only starts up after your service finishes, so the system never actually boots! Cause that was happening to me! I’m not sure what to do if you use iwl or something besides networkmanager, though. Good luck with that; maybe there’s something similar in their setup. Anyways, I figured this out with systemd-ana",
+      "date": "2025-10-27"
+    }
+  ]
+}

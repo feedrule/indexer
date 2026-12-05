@@ -1,0 +1,23 @@
+{
+  "url": "https://felix86.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://felix86.com/felix86-26-12/",
+      "title": "felix86 26.12",
+      "description": "Even more optimizations! Cross-instruction optimizations Our individual instruction handlers, at least on the integer side, are pretty well optimized at this point. However, there are many optimization opportunities across multiple instructions due to the differences in architectures that we are now starting to take advantage of. Optimizing away zero-extensions Emulating the integer x86 instructions on RISC-V with great performance is much harder than emulating them on AArch64. One of the many reasons is that AArch64 zero-extends for free on 32-bit operations. This matches x86 behavior. On the other hand, RISC-V 32-bit operations sign-extend, and ZEXT.W instructions need to be used. Over many emulated instructions, this adds up. felix86 would previously almost always emit ZEXT.W instructions to zero-extend the top bits of a GPR after an operation. It will now not zero-extend a register if it gets zero-extended later and the upper bits are not used until then. For example: add eax, ebx",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://felix86.com/felix86-26-11/",
+      "title": "felix86 26.11",
+      "description": "This month we worked on some optimizations and a couple accuracy improvements. Superblocks Until now, felix86 would end each block on conditional jump instructions like JZ or JA . Each conditional jump would look something like this: beqz condition, label_false label_true: j block_true label_false: j block_false Conditions would then be constructed from the flags. However, on RISC-V there’s no flags, and these sorts of comparisons can happen directly in the branch instruction. This way, an instruction sequence such as this one: cmp rax, rbx jl block_less add rcx, 1 ret block_less: add rdx, 1 ret can roughly be translated like so: blt x5, x8, stub_block_less addi x26, x26, 1 ret stub_block_less: // Back to dispatcher... Here we continue compiling past the conditional jump. We don’t compile block_less , it will get compiled if and when that path is taken. Additionally, superblocks allow for future optimizations such as lifting the x87 stack to registers across multiple blocks. Benchmarks",
+      "date": "2026-11-01"
+    },
+    {
+      "link": "https://felix86.com/felix86-26-10/",
+      "title": "felix86 26.10",
+      "description": "This month we got a bunch of games working, and landed some pretty neat optimizations. Titles include Battle.net, EA, and even Denuvo games! Felix and Pebbles building a robot to handle instruction latency measurements Art by JD LONG Gaming Here’s a freshly captured video of some games on this new version! Return stack buffer optimization Our address cache keeps indirect translations really fast, and it has existed for a while. However, there are two interesting observations: All indirect translations go through the shared address cache, putting a lot of pressure on the branch predictor Hardware almost always has a separate prediction mechanism for returns, usually called the return stack buffer This is because most functions in software will return to where they were called from Initially, we thought of implementing these optimizations using the host stack, similar to Dolphin . However, this has some issues in our case: We want the host stack to always point to a felix86_frame so that",
+      "date": "2026-10-01"
+    }
+  ]
+}

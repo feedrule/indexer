@@ -1,0 +1,23 @@
+{
+  "url": "https://swiftbysundell.com/feed.rss",
+  "posts": [
+    {
+      "link": "https://www.swiftbysundell.com/articles/interesting-ways-of-using-swift-optionals",
+      "title": "Interesting ways of using Swift optionals",
+      "description": "The concept of optionals has been a core part of Swift since the very beginning, and it’s incredibly rare to come across a Swift code base that doesn’t use optional values one way or another. However, despite both being so commonly used, and conceptually simple (an optional either contains a value, or it doesn’t), optionals have quite a few interesting features that go quite far beyond simple unwrapping using statements like if let or guard let . So let’s explore some of those features, shall we? Taking values Sometimes, when handling an optional value, we want to immediately reset it back to nil when we’re done, effectively extracting (or taking ) the inner value that the optional might contain. For example, within the following TextViewModel we apply a text suggestion that the user has accepted, and then set the suggestion property back to nil in order to reset our view model’s state: @MainActor struct TextViewModel { var text: String private(set) var suggestion: String ? mutating fu",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://www.swiftbysundell.com/articles/using-swifts-some-keyword-beyond-swiftui",
+      "title": "Using Swift’s ‘some’ keyword beyond SwiftUI",
+      "description": "Developers who have worked with Apple’s SwiftUI framework have likely encountered the some keyword in the context of defining custom views, where it’s typically used to enable the generic View protocol to be referenced as a type when declaring a view’s body : struct ContentView: View { var body: some View { Text ( \"Hello, world!\" ) . padding () . foregroundStyle (. blue ) . font (. headline ) } } When using the some keyword, the compiler will infer the underlying concrete type that’s actually being returned, which is especially helpful when working with APIs that heavily utilize generics — such as SwiftUI. Without some , we’d have to always manually specify the concrete type of our entire view hierarchy, which even in the case of the above (very simple) ContentView is as complex as this: ModifiedContent < ModifiedContent < ModifiedContent < Text , _PaddingLayout >, _ForegroundStyleModifier < Color >>, _EnvironmentKeyWritingModifier < Optional < Font >>> But the some keyword isn’t just",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://www.swiftbysundell.com/articles/warning-for-nested-weak-self-closure-captures",
+      "title": "Why Swift is introducing a warning for weak captures within nested closures",
+      "description": "New in Swift 6.4 (which at the time of writing is in beta as part of Xcode 27) is a warning which is emitted when a nested closure performs a weak capture while the parent closure implicitly captures that object as a strong reference . At first glance, that new diagnostic could be a bit puzzling, since it might seem unnecessary to have to specify such a weak capture twice (or, alternatively, move it to the parent closure’s capture list), but it turns out that it’s an incredibly useful new warning that can help us avoid a quite common kind of memory management bug. Take the following code as an example. It performs a nested weak self capture within the closure passed to the call to loadNearbyFriends , while not (explicitly) capturing self at all within the parent closure: @MainActor final class NearbyFriendsViewModel { private(set) var friends = [ Friend ]() private var timer: Timer ? private let service: FriendsService ... @MainActor deinit { timer?. invalidate () } func startScanning(",
+      "date": "2026-08-30"
+    }
+  ]
+}

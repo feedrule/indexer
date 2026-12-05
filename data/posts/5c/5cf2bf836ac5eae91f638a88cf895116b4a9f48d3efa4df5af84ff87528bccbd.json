@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.kukiel.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.kukiel.dev/posts/cfml-seo-metadata-ai-on-lucee.html",
+      "title": "AI-Written SEO Metadata in CFML on Lucee",
+      "description": "I came across a neat little open-source component from codemonkeystudios : give it a page’s title and content, and it uses AI to write you an SEO meta title and description. Clean, practical, the kind of thing every CMS could use. It’s built on ColdFusion 2025’s native AI , the new ChatModel() function. Credit where it’s due — in CF2025 that’s a single built-in call, no SDK, no HTTP plumbing: var chat_model = ChatModel ( config ); var response = chat_model.chat ( prompt ); That’s about as easy as it gets. The catch for me is just licensing: ChatModel() lives in Adobe ColdFusion 2025, and I don’t have an ACF licence — I run Lucee , which is free and open source and what my CFML projects sit on. So the component won’t run for me out of the box. Getting it working on Lucee turned out to be a tidy little exercise, so here’s what I did. Don’t rewrite it — replace the one missing piece The thing is, the component is good . It builds a careful prompt, sanitizes the input, asks the model for s",
+      "date": "2026-06-20"
+    },
+    {
+      "link": "https://blog.kukiel.dev/posts/cfml-ai-images-with-cloudflare.html",
+      "title": "AI Image Generation from CFML in One Function Call",
+      "description": "I wanted to generate images from CFML. Not call out to some heavyweight Python service, not stand up a GPU — just write a prompt in Lucee and get a picture back. So I built a small library that wraps Cloudflare’s Workers AI image models, and the whole thing comes down to this: cf = new cloudflareimages.CloudflareImages (); // creds from env img = cf.generate ( prompt = \"a lighthouse on a rocky coast at sunset, painterly\" ); img.toFile ( expandPath ( \"./lighthouse.jpg\" ) ); That call produced this: Try it right now I put a public demo up — type a prompt, hit generate, get an image: cfml-image-with-cloudflare.kukiel.dev It’s capped at a handful of images a day so it stays free, but it’s a real, live CFML app calling real AI models. Here are a few things people (well, me) have made with it: The annoying part it hides Cloudflare gives you a bunch of text-to-image models, and they don’t agree on how to answer. Most of the Stable Diffusion family hand you raw image bytes . Flux hands you JSO",
+      "date": "2026-06-14"
+    },
+    {
+      "link": "https://blog.kukiel.dev/posts/rust-vs-python-lambda.html",
+      "title": "We Cut Our Lambda Bill by 33% Switching to Rust — And AI Wrote the Code",
+      "description": "We ran 50,000 event registration records through identical Lambda functions — one in Python, one in Rust — processing CSV and JSON files from S3 into DynamoDB. Rust completed the work in 12-15 seconds. Python took 20-21 seconds. Same memory (1024MB), same architecture (ARM64/Graviton), same data, same DynamoDB tables. That’s a 33% reduction in compute cost with zero loss in functionality. And the traditional argument against Rust (“it’s too hard to write”) no longer holds when AI tools can generate production-quality Rust as easily as Python. Try It Yourself This is a simulated version of the real benchmark dashboard. Click Run All Tests and watch Rust vs Python process 50,000 records side-by-side. Change the memory tier to see how CPU allocation affects each runtime differently. The timings above are based on real benchmark data from live Lambda invocations. The demo runs locally in your browser so you can experiment without hitting my AWS account. Full source code on GitHub The Exper",
+      "date": "2026-05-17"
+    }
+  ]
+}

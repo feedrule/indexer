@@ -1,0 +1,23 @@
+{
+  "url": "https://ai.thesatyajit.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ai.satyajit.si/articles/llm-asm",
+      "title": "llm.asm: a Qwen3-0.6B forward pass in 12 KB of x86-64, and a 24 KB OS that runs nothing else",
+      "description": "Alexey Fateev's llm.asm runs Qwen3-0.6B from a static 12,120-byte NASM binary with no libc: Q8_0 weights mapped from a 614 MiB file, an AVX2 INT8 kernel, a clone()-and-futex thread pool, Taylor-polynomial expf, and a BPE tokenizer that probes a 524,288-slot Fibonacci hash. A second build boots as a Multiboot kernel with 2 MiB pages and every core spinning on the model. I read all of it at commit 48feccb, read llama.cpp's CPU path at b12760, and built and ran both on an i7-14700. The binaries come out at exactly the stated sizes, and output is bit-identical across eight thread counts. On a busy machine llm.asm decoded 1.29x faster than llama.cpp at one thread and 1.45x at four, and lost prefill by about 3x. The INT8 trick is the same one llama.cpp uses; the lead comes from loop shape, fused projections and 141 barriers a token, and the same spin barriers collapsed to 2 tok/s when the threads outnumbered free cores. The bare-metal 31 to 54% splits into the Linux build's own margin times",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://ai.satyajit.si/articles/the-last-boring-slide",
+      "title": "The Last Boring Slide: a one-prompt three.js talk, and how its numbers hold up",
+      "description": "On 25 November @fluxxrider posted 'The Last Boring Slide', a Claude artifact he says Opus 5.6 built from one paragraph in about 40 minutes: a talk on the intelligence explosion that opens as a dull default slide and then rebuilds itself into 13 three.js scenes with speaker notes. I took the 5 MB file apart (three.js r187, procedural shaders for sea, sky and city, sound synthesized in code, nine fonts and 14 images inlined as base64, a pre-warm pass that compiles every scene before the first slide) mapped how it is built (one object per scene with beats and notes, keyframes against a per-beat clock, shader-pass transitions), wrote down how to make one like it with Claude, and checked every number against its source. Most hold: the METR time horizons match METR's own results file to the digit, Anthropic's 80% of merged code, 26% of R&D and 30,000 agents are Anthropic's figures, the domino, Sun and one-degree arithmetic is right. Three need context the deck leaves out or bends: GPT-6 Astr",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://ai.satyajit.si/articles/tools-and-papers-roundup-nov-25",
+      "title": "Tools and papers, 25 November: Skia Graphite on the page's WebGPU device, and an apartment splatted from 20 photos and 15 invented views",
+      "description": "Two reposts from 23 November, read to their sources, and a third added on 26 November. skia-wasm compiles Skia's Graphite renderer to WebAssembly and runs it on the page's own GPUDevice, from the same Skia and Dawn builds React Native Skia ships natively; its author's benchmark shows it recording frames faster than CanvasKit and then losing up to 2.8x on submit, because this build of Graphite issues one draw per item where CanvasKit batches (30,667 WebGPU calls a frame against 4 WebGL calls). Its 0.1.0 wasm is 5.9 MB against CanvasKit's 8.1 MB. A walkable splat of an apartment from 20 phone photos, made with World Labs' Viewfinder: Atlas generated 15 more views to fill the gaps, and a GPT-image restyle of the same frames made a painted twin. World Labs' Atlas docs describe a matching pipeline, pose, generate, splat, at 5,000 credits ($5) a refined run, and list what it gets wrong. One interactive: where a frame's milliseconds go, CanvasKit against skia-wasm. Updated 26 November with 36",
+      "date": "2026-11-25"
+    }
+  ]
+}

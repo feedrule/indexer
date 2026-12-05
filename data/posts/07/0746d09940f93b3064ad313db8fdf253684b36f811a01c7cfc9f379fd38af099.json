@@ -1,0 +1,23 @@
+{
+  "url": "https://estada.ch/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://estada.ch/2026/6/14/dns-resolution-weirdness-with-some-resolvers-updated/",
+      "title": "DNS Resolution Weirdness with some Resolvers (Updated)",
+      "description": "While updating my DNS debugger at dynamic.estada.ch I noticed that Google did not resolve some of my IPv6 records correctly, google would just zero out the bytes in the network portion apart from fe80::/64 which is part of the fe80::/10 Link-Local Range from RFC 4291 : Update: It looks like they fixed it this week. I used the DNS Checker Tool to get a better idea of how many resolvers would see my service and spotted a couple of other hosts that did exactly the same: Mexico, Universidad Latino America Brazil, Claro S.A. Bangladesh, Md Masud Rana Roni Looking at the whois information we can see, all of their IPs belong to google. Speculation on why Why would google suppress parts of the network information on a \"must not be routed\" IP range? One guess would be that they use it internally for separate projects and/or customers.",
+      "date": "2026-06-18"
+    },
+    {
+      "link": "https://estada.ch/2026/1/23/trying-rss-feeds-again-with-miniflux/",
+      "title": "Trying rss feeds again with miniflux",
+      "description": "After reading the (tech) news for a while I noticed that I spent a lot of time re-checking sites. Everything has a \"for you page\" or a \"feed\" these days. Being able to subscribe was great on my laptop, but switching devices more often theses days requires an online service. After some searching I found miniflux that aims to be good at being self-hosted. So, I registered a new sub-domain and tried it. miniflux setup Thanks to their excellent docs it was relatively simple to setup. Just make sure that you don't bind to the public internet directly. Bind to 127.0.0.1:6397 instead and the use nginx or another reverse proxy to protect the service. This is the compose file I use: name : miniflux services : miniflux : image : miniflux/miniflux:latest ports : # do not expose to the internet - \"127.0.0.1:6397:8080\" depends_on : db : condition : service_healthy environment : - DATABASE_URL=postgres://miniflux:secret-to-change@db/miniflux?sslmode=disable - RUN_MIGRATIONS=1 - CREATE_ADMIN=1 - ADMI",
+      "date": "2026-01-22"
+    },
+    {
+      "link": "https://estada.ch/2025/12/4/store-it-in-ceph/",
+      "title": "Store it in Ceph",
+      "description": "I gave a talk at Rust Zürisee about how to connect with a ceph cluster directly. Enjoy!",
+      "date": "2025-12-03"
+    }
+  ]
+}

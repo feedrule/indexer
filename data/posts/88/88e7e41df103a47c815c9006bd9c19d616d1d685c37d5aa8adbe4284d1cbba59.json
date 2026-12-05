@@ -1,0 +1,23 @@
+{
+  "url": "https://lovethepenguin.com/rss/",
+  "posts": [
+    {
+      "link": "https://lovethepenguin.com/find-delete-old-large-log-files/",
+      "title": "find -mtime +7 -size +1M -delete: clearing old, oversized logs",
+      "description": "Scenario: /srv/kl-logs on a Docker host is filling the disk. The job is to delete every .log file under it, in any subdirectory, that is older than 7 days and larger than 1 MiB . Everything else stays: recent logs, small old logs, and the compressed .gz archives, however old or large they are. One find command does it. But every test in that command has a quirk, and you want to know them before you point -delete at a disk in production. This is the exercise \"Clear out the old, oversized logs\" ( linux-060 ) from awesome_labs , my free, open-source collection of hands-on labs that run on local VMs. You get a real shell, you do the task, and the lab checks the result. Build the expression one test at a time Never write the -delete version first. Start wide and add one test at a time, and look at what is left after each step: kpatronas@docker-host:/srv/kl-logs$ find . -type f -name '*.log' ./web/web-x.log ./web/web-1.log ./web/web-2.log ./web/web-3.log ./worker/worker-1.log ./worker/worker",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://lovethepenguin.com/systemd-203-exec-service-never-started/",
+      "title": "systemd status=203/EXEC: The Service That Never Started",
+      "description": "Logged into a box today and systemctl status greeted me with State: degraded and Failed: 1 units . One service had died, and it had died in a very specific way: status=203/EXEC . That status means the program never ran at all. Here is how to read it, why systemd is so quiet about the reason, and the one command that tells you straight away. The broken service comes from the exercise \"The service that never starts\" ( linux-002 ) in awesome_labs . That's my collection of hands-on labs that run on local Lima VMs. Each exercise breaks something on purpose, you fix it in a real shell, and the lab checks your work. The failure $ systemctl --failed UNIT LOAD ACTIVE SUB DESCRIPTION ● kl-report.service loaded failed failed kubelab report heartbeat $ systemctl status kl-report.service × kl-report.service - kubelab report heartbeat Loaded: loaded (/etc/systemd/system/kl-report.service; disabled; preset: enabled) Active: failed (Result: exit-code) since Mon 2026-11-16 15:30:36 EET; 2min 30s ago Du",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://lovethepenguin.com/git-find-the-first-bad-commit-with-a-one-liner/",
+      "title": "Git: Find the First Bad Commit With a One-Liner",
+      "description": "Scenario: a test fails on your current commit and you have no idea when it broke. This one-liner searches the whole Git history and prints just the hash of the commit that introduced the problem. git bisect start HEAD $(git rev-list --max-parents=0 HEAD) > /dev/null 2>&1 && git bisect run ./test.sh 2>&1 | grep -i ' is the first bad commit' | cut -d \" \" -f1 Output: 7a9f828538ddf19ba23389630bdf56b3b8e91d03 The test script test.sh is whatever tells a good commit from a bad one, and Git only looks at its exit code. Remember to chmod +x it. #!/bin/sh make || exit 125 # can't build: skip this commit make test # 0 = good, anything else = bad 0 : this commit is good 125 : this commit can't be tested, skip it 1 to 127 , except 125: this commit is bad How it works git rev-list --max-parents=0 HEAD : finds the commit with no parents, the very first one in the repo. git bisect start HEAD <first-commit> : starts the search with the bad commit first and the good one second. The > /dev/null 2>&1 hide",
+      "date": "2026-11-09"
+    }
+  ]
+}

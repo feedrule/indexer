@@ -1,0 +1,23 @@
+{
+  "url": "https://cs-syd.eu/atom.xml",
+  "posts": [
+    {
+      "link": "https://cs-syd.eu/posts/2024-04-20-static-linking-haskell-nix",
+      "title": "Getting your Haskell executable statically linked with Nix",
+      "description": "I have been making my products statically linked over the past few days. This post presents why and how to statically link your Haskell executables and collects a mapping from obscure error to unexpected fixes. This work would not have been possible without the many-year-long effort of people like nh2 . This issue on GitHub is a good summary of what went into making this possible. Why statically link? The issue has a section called \"Why is static linking desirable?\" In short: Statically linked executables are easier to deploy because you don't need to worry about linked libraries being deployed. Statically linked executables start faster because they don't need to look through the file system for the libraries they link against. Why is this so complicated? Libc If you don't know what this means, you have probably been (dynamically) linking your executables against glibc . Statically linking against glibc is discouraged , so we will have to statically link against musl instead . This in",
+      "date": "2026-07-02"
+    },
+    {
+      "link": "https://cs-syd.eu/posts/2026-06-03-mutation-testing-in-haskell",
+      "title": "Announcing Mutation Testing in Haskell",
+      "description": "Mutation testing is now generally available in sydtest . This is a major step towards a saner development workflow in the age of AI-generated code. What is mutation testing? Mutation testing aims to improve a test suite by automatically mutating code and asserting that the tests start failing. Alternatively: Mutation testing is like a type-system for your tests. It asserts that the tests test the code thoroughly. Example Consider this simple function: canCastFireball :: Int -> Int -> Bool canCastFireball level mana = level >= 5 && mana >= 10 with a corresponding test suite: spec :: Spec spec = do describe \"canCastFireball\" $ do it \"allows powerful wizards\" $ canCastFireball 10 50 `shouldBe` True it \"rejects exhausted powerful wizards\" $ canCastFireball 10 0 `shouldBe` False it \"rejects weak wizards\" $ canCastFireball 1 10 `shouldBe` False Would you say this is a good test suite for this code? How can you tell? We could argue that a good test suite catches more of the mistakes you make.",
+      "date": "2026-06-03"
+    },
+    {
+      "link": "https://cs-syd.eu/posts/2026-03-13_i-got-to-the-front-page-of-hackernews-and-was-underwhelmed-by-the-traffic",
+      "title": "I got to the front page of Hackernews and was underwhelmed by the traffic",
+      "description": "My blog post \" The purpose of Continuous Integration is to fail \" got to the front page of Hackernews yesterday, and I was surprised by how little traffic that generated. It all started when I noticed that more people were scheduling demos on NixCI than usual. Luckily I had set up monitoring and alerting recently, so I was able to figure out what was happening by looking at my logs: Indeed there was suddenly more traffic than usual: And sure enough, there it was: This traffic was producing some leads for NixCI , so I thought \"I need to make sure this site stays online right now!\" and was immediately worried that the server might not be able to handle the traffic. I had read about the \"hug of death\" taking down websites before. So I quickly checked the memory usage of the server: Can you see the spike in CPU or memory usage? No? Me neither. I had a look at the memory usage being reported by the Haskell Runtime System too: You can barely see anything at all. I thought \"wow, Haskell must",
+      "date": "2026-03-13"
+    }
+  ]
+}

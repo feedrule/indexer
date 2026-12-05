@@ -1,0 +1,23 @@
+{
+  "url": "https://doitpshway.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://doitpshway.com/automating-azure-pim-role-activation-secured-with-fido2passkey-with-powershell",
+      "title": "Automating Azure PIM role activation secured with FIDO2/Passkey with PowerShell",
+      "description": "If you invoke some Azure or Graph Api call and see an error similar to this one ( RoleAssignmentRequestAcrsValidationFailed ) 👇, you should read this post 🙂. The error code RoleAssignmentRequestAcrsValidationFailed , followed by the failed claim claims=%7B%22access_token%22%3A%7B%22acrs%22%3A%7B%22essential%22%3Atrue%2C%20%22value%22%3A%22c1%22%7D%7D%7D (unescaped it looks like this claims={\"access_token\":{\"acrs\":{\"essential\":true, \"value\":\"c1\"}}} ) means the method used for authenticating the current session isn’t sufficient to run the selected action. For me, it was when I activated the PIM-protected Azure Directory Role that required FIDO2 (Passkey) authentication strength (enforced via Azure Conditional Access Policy ). Anyway, if something like this happens, you need to reauthenticate using the failed claim and repeat the action. How to authenticate to Azure/Graph with PowerShell using a specific claim How to authenticate using a specific claim slightly differs based on the access",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "https://doitpshway.com/automatic-windows-vm-image-update-for-azure-local-hci",
+      "title": "Automatic Windows VM Image update for Azure Local (HCI)",
+      "description": "If you are using Azure Local (HCI), you might find the following PowerShell script AzureLocalVMImageUpdater.ps 1 useful. What is it good for ? The code replaces the Windows VM images in the specified Azure Local cluster(s) with the latest compatible version available in the Marketplace. So whenever you create a new VM, you will use the updated OS version. Requirements Image name Image must have a suffix -<number> (i.e. Windows2025-01), so if the image gets replaced with the new one, the <number> can be increased to emphasize the change Permissions IAM (RBAC) assignments for the subscription where the HCI cluster is located Azure Stack HCI Administrator - to be able to manage Azure Local VM Images Reader - to be able to query cluster health, VM Images, and other required resources PowerShell Core (to be able to use parallel processing) PowerShell modules Az (Az.Accounts, Az.ResourceGraph) Azure Cli AzureLocalStuff How to use it? Create Azure Automation Runbook Add required PowerShell mo",
+      "date": "2025-10-27"
+    },
+    {
+      "link": "https://doitpshway.com/fixing-autopilot-devices-hash-mismatch-issues-using-intune-on-demand-remediations",
+      "title": "Fixing Autopilot devices' hash-mismatch issues using Intune on-demand remediations",
+      "description": "Problem It happens that the hardware hash of your Autopilot device gets changed. Thanks to the replacement of the motherboard or some other issue. This can lead to future problems when your users need to reinstall the operating system, but the Autopilot process doesn’t kick in because of a hash mismatch. You can retrieve Autopilot devices with a hash mismatch using the following PowerShell code: Connect-MgGraph Invoke-MgGraphRequest -Uri \"beta/deviceManagement/windowsAutopilotDeviceIdentities\" | Get-MgGraphAllPages | ? RemediationState -NE 'noRemediationRequired' | select DisplayName,SerialNumber,RemediationState And the result can look like this AutomaticRemediationRequired means Intune should automatically remediate this issue (you can ignore it) ManualRemediationRequired and Unknown mean you have to solve this on your own In the Intune portal, you can see the issues in Profile status column like below The problem is that the change of the autopilot hash is not possible for already e",
+      "date": "2025-10-24"
+    }
+  ]
+}

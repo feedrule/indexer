@@ -1,0 +1,23 @@
+{
+  "url": "https://nsinenko.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://nsinenko.com/rails/ai-agents/architecture/2026/06/26/building-ai-agents-ruby-gemini-interactions-api/",
+      "title": "Gemini API in Ruby: Interactions Client Notes",
+      "description": "I wanted the smallest Gemini agent I would be willing to put inside a Rails app. Not a chatbot demo, but the shape I would keep after the first week: one client, one parser, a tool registry, stored interaction IDs, and enough database state to understand what happened after the request is gone. For this kind of Gemini feature, the useful primitive is the Interactions API . A plain content generation call gives you a response. An interaction gives you the whole turn: user input, model output, tool calls, tool results, usage metadata, and an ID you can pass into the next request. That ID is the difference between \"append everything to a giant transcript forever\" and \"continue from the interaction Gemini already stored.\" Scope: this post is about the client boundary I would write in Ruby when the app needs interaction state and tool execution. Google's Gemini API Libraries page and Interactions API overview are the source of truth for SDK support and endpoint behavior. The docs say Intera",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "https://nsinenko.com/rails/ai-agents/background-jobs/2026/06/15/solid-queue-ai-agents-background-jobs/",
+      "title": "Running AI Agents as Background Jobs with Solid Queue",
+      "description": "The first version of an agent job usually looks harmless. A controller creates an AgentRun , enqueues AgentRunJob , and the job calls the model until it has an answer. That is enough for a demo. The awkward part starts once the agent can do anything useful. It may call the model three or four times. It may run a tool between calls. It may draft an email, update a CRM record, fetch data from an API, or ask a human before doing the last step. Now the job is slow, the retries spend money, and a second attempt is not guaranteed to follow the same path as the first one. Building the agent itself is a separate problem, whether you do it with the Anthropic SDK or the Gemini Interactions API . This post is about the part after the demo: how I would run that agent in Solid Queue without letting it block normal jobs, repeat dangerous tool calls, or turn the model bill into something you only understand at the end of the month. It assumes Solid Queue is already running; if not, start with the pra",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "https://nsinenko.com/rails/background-jobs/architecture/2026/02/17/solid-queue-vs-sidekiq-vs-goodjob-rails/",
+      "title": "Solid Queue vs Sidekiq vs GoodJob for Rails Jobs",
+      "description": "Solid Queue is the default I would start with for ordinary Rails 8 jobs. Choose Sidekiq when sustained throughput, Redis-level pickup latency, or Sidekiq's paid features are real product requirements. Choose GoodJob when you want PostgreSQL-backed jobs but need lower pickup latency, batches, or uniqueness sooner than Solid Queue gives them. All three can sit behind Active Job, but switching later still means checking retries, recurring jobs, concurrency rules, and dashboards. Solid Queue becoming the Rails 8 default changed the question from \"which job gem do I install\" to \"do I have a reason to leave the default.\" Sometimes you do. Sidekiq still gives you the Redis-backed throughput ceiling. GoodJob ships features for free - batches, unique jobs - that Sidekiq puts behind a paid license. I've run all three in live Rails apps; the rest of this post is what each one costs operationally and where the default stops being the right answer. Scope: feature coverage and prices in this post ar",
+      "date": "2026-07-26"
+    }
+  ]
+}

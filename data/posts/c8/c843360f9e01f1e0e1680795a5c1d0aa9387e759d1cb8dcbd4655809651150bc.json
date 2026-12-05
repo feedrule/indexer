@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.dummzeuch.de/feed/",
+  "posts": [
+    {
+      "link": "https://blog.dummzeuch.de/2026/11/12/claude-just-deleted-half-of-my-c-drive/",
+      "title": "Claude just deleted half of my C: drive",
+      "description": "From the “things that happen only to other people” department: Claude just deleted half of my C: drive Type : bug Title : Model ran a mis-quoted rd /s /q that recursively deleted C:\\ root contents Area : Bash tool / destructive commands Failure mode : destructive actions Task : debug Details : What happened : To delete a probe dir with \\\\?\\-only names, the model generated a .ps1 via printf containing cmd.exe /c “rd /s /q \\”\\\\?\\$d\\””. Quoting broke; cmd (started from a UNC cwd, so defaulting to C:\\Windows) treated the target as \\ and recursively deleted C:\\ contents for ~2 min as the user (C:\\[some tool] 71 GB, plus bin, ESD, Intel, lazarus, log) until the model noticed and killed it. What the user said : “That’s unfortunate.” Repro : bash in WSL -> printf a .ps1 with escaped nested quotes -> powershell.exe -File -> cmd.exe /c “rd /s /q \\”\\\\?\\ \\”” from a \\\\wsl.localhost cwd. Evidence : 2026-11-12 ~10:29-10:33 CET; task bwoce5crs output shows rd errors walking \\$Recycle.Bin … \\PROGRA~1;",
+      "date": "2026-11-12"
+    },
+    {
+      "link": "https://blog.dummzeuch.de/2026/10/10/gexperts-copy-and-paste-components-with-their-event-handlers/",
+      "title": "GExperts: Copy and paste components with their event handlers",
+      "description": "AI;DR – This blog post was written mostly by Claude Code, which also implemented the feature it describes. If you don’t want to read “AI slop”, stop reading now. When you copy components from one form and paste them into another, the Delphi IDE silently drops every event link. The pasted buttons have an empty OnClick, and the code of their event handlers stays behind in the old unit, so you go through the Object Inspector and the editor and put it all together again by hand. Feature request #75 asked for a way around that, and GExperts now has one: two new experts, Copy with Event Handlers and Paste with Event Handlers . An example Here is a customer list with a search bar at the top: a panel with an edit and two buttons, which have three event handlers between them: procedure TfmCustomers.edSearchChange(Sender: TObject); begin btnSearch.Enabled := Trim(edSearch.Text) <> ''; end; procedure TfmCustomers.btnSearchClick(Sender: TObject); begin FilterList(edSearch.Text); end; procedure Tfm",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://blog.dummzeuch.de/2026/10/04/gexperts-shortcut-conflicts/",
+      "title": "GExperts shortcut conflicts",
+      "description": "AI;DR – The first part of this blog post was written by me, implementing the new feature and writing the rest of the post were done mostly by Claude Code. If you don’t want to read “AI slop”, stop reading after the list. Prompted by feature request #95 from 2019: “Have Installer detect keyboard conflicts and allow re-mapping” which linked to a now defunct site TPersistent.com ( Archive link ) I would like to point out several GExperts features that might help finding such conflicts: The Keyboard Shortcuts expert lists all keyboard shortcuts in the current IDE that are known or detected. Unfortunately there is no way to detect them all, so it contains a list of known keyboard shortcuts The GExperts configuration dialog shows a warning if it detects conflicting shortcuts and that warning has a hint that lists them all The IDE Menu Shortcuts expert allows you to simply press any shortcut and it will automatically select a menu item that uses it, if there is any. (This works as long as the",
+      "date": "2026-10-04"
+    }
+  ]
+}

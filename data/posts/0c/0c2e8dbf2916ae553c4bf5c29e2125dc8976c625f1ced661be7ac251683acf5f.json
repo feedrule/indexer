@@ -1,0 +1,23 @@
+{
+  "url": "https://gau-nernst.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://gau-nernst.github.io/b200-qr/",
+      "title": "World's fastest (panel) QR factorization on B200",
+      "description": "GPU MODE recently hosted a series of leaderboards for linear algebra kernels . I participated in the first one, QR decomposition, and claimed the 2nd place. I think it’s a breath of fresh air, a departure from the usual LLM-oriented kernels most people program for nowadays. As usual, my submission is open-sourced at gau-nernst/gpu-mode-kernels . The final submission is codex/submission.py . Table of Contents Introduction to QR decomposition QR32: Single-warp, register-resident kernel QR176: Single-CTA, cooperative warps QR352, QR512, and QR1024: compact WY transform Panel schedule Low precision matmul Triangular matrix inversion QR1024: 2-CTA, threadblock cluster communication QR2048 and QR4096: Multi-CTA, grid-wide coordination Final remarks Introduction to QR decomposition I don’t want to touch too much on this as I’m no expert on the topic (in fact, I only learned about QR decomposition, mostly from Codex, during the competition). There are excellent resources online explaining this",
+      "date": "2026-09-27"
+    },
+    {
+      "link": "https://gau-nernst.github.io/cutedsl-tma/",
+      "title": "Using TMA in CuteDSL",
+      "description": "Some time ago, I explored using CuteDSL to write some kernels for vLLM to enjoy the JIT benefits (ability to specialize on more parameters, don’t need to recompile vLLM from source during development, etc…). I have always known that we can write CUDA C++ way (SIMT style) in CuteDSL: there are cute.arch.thread_idx() / cute.arch.block_idx() (equivalent of threadIdx / blockIdx in CUDA C++), PTX (or its NVVM equivalent) can be used freely in device code. However, Tensor Memory Accelerator (TMA) is a special exception. Typically we need to encode tensor descriptors on the host side using CUDA driver API cuTensorMapEncodeTiled() , but this is not exposed in CuteDSL!",
+      "date": "2026-05-24"
+    },
+    {
+      "link": "https://gau-nernst.github.io/tcgen05/",
+      "title": "tcgen05 for dummies",
+      "description": "tcgen05 is the set of PTX instructions to program Tensor Cores on the latest NVIDIA Blackwell GPUs ( sm100 , not to be confused with consumer Blackwell sm120 ). At the time of writing, I couldn’t find a Blackwell tutorial in plain CUDA C++ with PTX, even though such exist for Ampere ( alexarmbr’s and spatters’ ) and Hopper ( Pranjal’s ). So let’s write one, documenting my process of learning tcgen05 and reaching 98% of CuBLAS speed (on M=N=K=4096 problem shape)!",
+      "date": "2025-12-21"
+    }
+  ]
+}

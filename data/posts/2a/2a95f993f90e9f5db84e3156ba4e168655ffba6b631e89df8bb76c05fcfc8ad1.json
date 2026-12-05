@@ -1,0 +1,23 @@
+{
+  "url": "https://thorsell.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://thorsell.io/2026/10/16/gitops.html",
+      "title": "Why is GitOps so good?",
+      "description": "I have done my fair share of tinkering. Poking around in servers and fixing things ; iterating through and trying different settings until it finally worked ; not to mention clicking around in various cloud portals, only to realise I have no idea how I ended up with the deployment I now have in front of me… “At least it works”, some might say and be content, but not me. What if I need to do this again? Or what if something stops working and I don’t remember exactly how things were configured and therefore cannot see what changed?! Documentation is good (when it’s accurate, unambiguous, and kept up-to-date – which it seldom is) but do you know what’s even better? $ git log --oneline -1 -- manifests/longhorn/backup.yaml e958922 longhorn: write pollInterval as 5m0s so Argo stops self-healing $ git show e958922 -- manifests/longhorn/backup.yaml | grep '^[-+] ' - pollInterval: \"300s\" + pollInterval: \"5m0s\" Code. Code is better. About a year ago, I wrote a post on the topic of automation , t",
+      "date": "2026-10-15"
+    },
+    {
+      "link": "https://thorsell.io/2026/07/21/github-ssh-keys.html",
+      "title": "GitHub suddenly rejected my SSH key (the fix was a .pub file?!)",
+      "description": "Today, git pull stopped working on my main laptop. Permission denied (publickey) , out of nowhere. I had changed nothing, the key was still registered on GitHub, and pulling the same repository from another laptop (with another key) worked fine. The rabbit hole I’ll spare you the full troubleshooting session 1 . The key was mathematically sound ( openssl rsa -check said RSA key ok ), the signature algorithm was the modern rsa-sha2-512 , my ~/.ssh/config was clean, and GitHub’s status page was all green. Still: Permission denied . The fix turned out to be embarrassingly small. My ~/.ssh/github_rsa has lived without a companion .pub file since I re-installed my laptop. Generating one made authentication work again: $ > ssh-keygen -y -f ~/.ssh/github_rsa > ~/.ssh/github_rsa.pub I did not believe it either, so I tested it six times with the .pub file and six times without. Twelve out of twelve: no .pub – rejected, .pub – accepted. Why on earth would that matter? Because the .pub file chang",
+      "date": "2026-07-20"
+    },
+    {
+      "link": "https://thorsell.io/2026/01/08/state-of-the-home-lab-network.html",
+      "title": "State of the Homelab 2026 (Network edition)",
+      "description": "This is a follow-up post to my State of the Homelab 2026 (Servers Edition) -post, which talks about my storage / compute philosophy, how my server game has evolved over the years as well as what hardware I use as of January 2026. Background As with home computers utilised for “server stuff” , I have a history when it comes to networking which goes a little bit further than that of the average Internet user. My very first router, after moving to my own place, was an Asus RT-N66U . I think I struck gold with this purchase, because unknowingly I bought a router that put me on open source and modding early on in my life. I only ran the router as purchased for a couple of months after which I flashed it with Tomato 1 . The main issue with this router was that it was too slow. The apartment I lived in had a 1 000/1 000 Mbps Internet connection, but the poor router would not push more than a couple of hundred Mbps. I don’t remember, but I doubt I got more than 250 Mbps over WiFi. An upgrade w",
+      "date": "2026-01-07"
+    }
+  ]
+}

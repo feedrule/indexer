@@ -1,0 +1,23 @@
+{
+  "url": "https://www.amyworrall.com/blog?format=rss",
+  "posts": [
+    {
+      "link": "https://www.amyworrall.com/blog/building-mac-app-help-books",
+      "title": "Building Mac app Help Books.",
+      "description": "For all my Mac apps of any notable complexity, I like to include a comprehensive (hand-written!) user manual. See the Octavo user manual and McKinley user manual for examples. The documentation is available on the website for the relevant app, and also in the app as a Help Book (openable from the Help menu). These days, Help Books on MacOS open in the Tips app: Apple's documentation for making these, such as Authoring Apple Help , is pretty old. If you look at the URL for that page, you'll see it's part of the Carbon documentation! There are some third party tools to help. While planning this blog article I came across Helpbook Builder . I haven't tried it, but if I were starting afresh I would probably check it out! In this article I'll share my process. Structure All my documentation is written in Markdown. (I use Typora to edit Markdown, fwiw.) In each app's repo, I have a directory structure like this: Docs/content/ contains the markdown files for my documentation. I use subfolders",
+      "date": "2026-10-16"
+    },
+    {
+      "link": "https://www.amyworrall.com/blog/previewing-sf-symbols-with-apples-own-renderer",
+      "title": "Previewing SF Symbols with Apple's own renderer",
+      "description": "McKinley, the SF Symbols editor I've been building, has a preview panel. Its job is specifically to show you how Apple's rendering engine will display your symbol. (McKinley's canvas uses my own renderer, so it's important the user has a way to be sure their symbol will work with Apple's APIs.) SF Symbols rendering does a surprising amount behind your back: it interpolates nine weights from three masters, applies optical size adjustments, resolves hierarchical opacity ladders, and changes some of this between OS releases. Any preview I rendered myself might diverge from the real thing in ways nobody would notice until the symbol was in an app looking subtly wrong. (Obviously I aim to get my canvas rendering with the exact same nuance as Apple's renderer, but programmers are fallible and the fewer ways things can diverge, the better.) Apple provides no API for \"here's my SVG, render it as a symbol\". For a normal app using a custom SF Symbol, the symbol is compiled from an Asset Catalog",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://www.amyworrall.com/blog/automating-mac-app-screenshots",
+      "title": "Automating Mac app screenshots",
+      "description": "I’ve had a few people asking me how I automate taking screenshots of my Mac app for imposing PDFs, Octavo (now live on the Mac app store!). So I thought I’d write a few things up. The app configures itself It’s helpful if the app knows you’re taking screenshots, so it can be on its best behaviour. The app checks for the launch argument --screenshot-mode in applicationDidFinishLaunching() (via ScreenshotModeController ): // AppDelegate.swift func applicationDidFinishLaunching(_ aNotification: Notification) { // ... // Check for screenshot mode if ScreenshotModeController.shouldActivate { ScreenshotModeController.shared.activate() // Don't show onboarding in screenshot mode return } // ... } I suppress document restoration and the default untitled document: func application(_ app: NSApplication, shouldRestoreSecureApplicationState coder: NSCoder) -> Bool { if ScreenshotModeController.shouldActivate { return false } return true } func applicationShouldOpenUntitledFile(_ sender: NSApplicat",
+      "date": "2026-02-27"
+    }
+  ]
+}

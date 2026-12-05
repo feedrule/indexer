@@ -1,0 +1,23 @@
+{
+  "url": "https://talfus-laddus.de/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://talfus-laddus.de/blog/2026-10-03-haproxy-rate-limit/",
+      "title": "Protecting a service against spam",
+      "description": "I run web apps for myself and my friends on a server. To protect them against spam by bots (e.g., rogue AI agents), I decided to rate-limit write operations. On the server HAProxy, sits as a reverse-proxy in front of those web apps. From now on, I will use HAProxy` to deny write requests from one IP address if any of the following conditions apply: more than 20 requests in a 30 seconds window more than 60 requests in a 1 hour window more than 200 requests in a 24 hour window I based my configuration on the example of a blog post by HAProxy : backend st_daily stick-table type ipv6 size 100k expire 1d store http_req_rate(1d) backend st_hourly stick-table type ipv6 size 100k expire 1h store http_req_rate(1h) backend st_minutly stick-table type ipv6 size 100k expire 30s store http_req_rate(10s) backend tahuti acl is_write method POST PUT PATCH DELETE http-request track-sc0 src table st_minutly if is_write http-request deny deny_status 429 if is_write { sc_http_req_rate(0) gt 20 } http-requ",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://talfus-laddus.de/blog/2026-10-02-tipi-living/",
+      "title": "Tipi Living",
+      "description": "Once upon a time I lived every season in a tipi. I built it myself and with a lot of help from friends. The structure of a tipi is given by wooden poles. They should be light and they should be straight. I chose Douglas fir, which grows in abundance where I live. After strong wind storms a lot of young trees were lying around in the forests. Luckily the forester allowed me to take some of the trees out of the forest. He even showed me around the place. Nowadays the cover of a tipi is made out of canvas (a little bit like sail canvas). I decided on a pure cotton one and ordered it online from a woman who sews them by hand. The foundation of a tipi is usually bare earth or a fancy wooden structure underneath. But I had been intrigued by earthen floors before - floors made out of sand, clay, water and a little bit of straw. The soil of the place where I was going to build the tipi had enough clay content in it. The sand I bought and the water I brought. The straw I got from a nearby horse",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://talfus-laddus.de/blog/2026-09-24-zine/",
+      "title": "Migration of this Website from Zola to Zine",
+      "description": "It is kind of weird: this website feels like a new one to me - one which is freshly overhauled. But you cannot see it; only the inner workings were touched. In the past, the static site generator (SSG) that built this website was Zola . Zola is great and I enjoyed using it! For templating HTML, Zola comes with a templating engine similar to Jinja2 and the like. Writing HTML templates was always a bit tedious, messy and error-prone, since tooling such as linters, formatters and syntax highlighting do not work well with an HTML document interspersed with a templating language. This is what a Zola template for this website used to look like: {% extends \"base.html\" %} {% block content %} < div class =\" flow flow-space--2 \" > < h1 > {{ section.title | safe }} </ h1 > < svg xmlns =\" http://www.w3.org/2000/svg \" fill =\" var(--color-fg) \" stroke-width =\" 0px \" viewBox =\" 0 0 316.25 14.97 \" role =\" img \" aria-label =\" Divider \" > < use xlink:href =\" /images/divider-42.svg#Layer_1-2 \" /> </ svg",
+      "date": "2026-09-18"
+    }
+  ]
+}

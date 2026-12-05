@@ -1,0 +1,23 @@
+{
+  "url": "https://npf.io/index.xml",
+  "posts": [
+    {
+      "link": "https://npf.io/2026/04/optimize-for-reviewers/",
+      "title": "Optimizing for Reviewers: The Three Step AI Dev Loop",
+      "description": "With AI writing a lot more of our code, we need to optimize for the human code reviewer. The key to this is good test coverage and minimizing diffs in changes that humans need to verify. We should strive to separate refactors that don’t change logic from changes that intentionally change logic (bug fixes, feature additions, etc). Separating the two makes it significantly easier to understand if a change is correct. This was always best practice, but it was often burdensome because of the additional human effort required. Now with AI to do the boring parts, it’s more practical to put into practice. With broad enough test coverage, you can refactor the code all you want and still ensure it behaves the same. Then the code reviewer only needs to review the general shape of the new code to know if it’ll be fit for upcoming features. When adding new features, minimize the diff in production code as much as possible, even if the code is suboptimal. This makes it easier for reviewers to unders",
+      "date": "2026-04-19"
+    },
+    {
+      "link": "https://npf.io/2022/05/why-infer/",
+      "title": "Why Infer Types?",
+      "description": "Someone at work asked the following question: Why write code like this: foo := getFoo() bar, err := getBar() instead of this: var foo Type = getFoo() var err error var bar Type bar, err = getBar(foo) Isn’t the latter more explicit? Isn’t explicit better? It’ll be easier to review because you’ll be able to see all the types. Well, yes and no. For one thing, between the name of the function you’re calling and the name of the variable you’re assigning to, the type is obvious most of the time, at least at the high level. userID, err := store.FindUser(username) Maybe you don’t know if userID is a UUID or some custom ID type, or even just a numeric id… but you know what it represents, and the compiler will ensure you don’t send it to some function that doesn’t take that type or call a method on it that doesn’t exist. In an editor, you’ll be able to hover over it to see the type. In a code review, you may be able to as well, and even if not, you can rely on the compiler to make sure it’s not",
+      "date": "2022-05-26"
+    },
+    {
+      "link": "https://npf.io/2022/05/safer-enums/",
+      "title": "Safer Enums",
+      "description": "How to “do” enums is a common problem in Go, given that it doesn’t have “real” enums like other languages. There’s basically two common ways to do it, the first is just typed strings: type FlagID string const ( FooBar FlagID = “FooBar” FizzBuzz FlagID = “FizzBuzz” ) func IsEnabled(id FlagID) bool { The problem with this is that string literals (really, string constants) in Go will get converted to the correct type, so you’d still be able to call IsEnabled(“foo-bar”) without the compiler complaining. A common replacement is to use numeric constants: type FlagID int const ( FooBar FlagID = iota FizzBuzz ) func IsEnabled(id FlagID) bool { This is nice, because it would be pretty odd to see code like IsEnabled(4) . But the problem then becomes that you can’t easily print out the name of the enum in logs or errors. To fix this, someone ( Rob Pike? ) wrote stringer , which generates code to print out the name of the flags… but then you have to remember to run stringer, and it’s a bunch of (r",
+      "date": "2022-05-13"
+    }
+  ]
+}

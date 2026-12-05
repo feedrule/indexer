@@ -1,0 +1,23 @@
+{
+  "url": "https://micasa.dev/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://micasa.dev/blog/help-text/",
+      "title": "Your --help was the ugliest screen in the app",
+      "description": "Kong parsed my arguments for four months. It worked fine. It also didn’t generate shell completions, so micasa had none. And --help was plain monochrome text next to a TUI with a color palette; the one screen that looked like it belonged to a different application. Kong out, Cobra in # #785 replaces Kong with Cobra. The main reason was completions; Kong doesn’t generate them, so micasa never had tab completion. Cobra builds them from the command tree at runtime. micasa completion bash writes a script to stdout, same for zsh and fish. Add a subcommand next week, the completions already know about it.",
+      "date": "2026-03-19"
+    },
+    {
+      "link": "https://micasa.dev/blog/config-honesty/",
+      "title": "Your config file was lying to you",
+      "description": "I shipped a breaking change last week. On purpose. The config system had a shared [llm] section that both the chat and extraction pipelines inherited from. If you set llm.model , chat used it. Extraction also used it, unless you set llm.extraction.model , which overrode the base. Unless you also set the environment variable, which overrode the override. I wrote this. I tested it. It passed. It was also wrong. The problem with cascading defaults is that they feel elegant until someone asks “what model is extraction using right now?” and the answer depends on which of four config sources got evaluated last. I spent twenty minutes debugging my own config system last month. That was the moment.",
+      "date": "2026-03-13"
+    },
+    {
+      "link": "https://micasa.dev/blog/llm-plumbing/",
+      "title": "Your LLM is not a load-bearing wall",
+      "description": "The extraction pipeline shipped a week ago with a hand-rolled OpenAI-compatible client. Naturally, it only worked with Ollama. It might sound weird, but that was intentional: local-first, no requirement to send the details of your house to our AI overlords. After a couple weeks of using various models locally, I learned (perhaps the hard way), that local models just cannot hold a candle to the frontier models offered by the large AI companies.",
+      "date": "2026-03-05"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://boringsql.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://boringsql.com/posts/analyze-mostly-null-column/",
+      "title": "ANALYZE on a mostly-NULL column",
+      "description": "One of the production databases I snapshot with dryrun has a 172 GB table that autovacuum analyzes about three times a day. dryrun keeps the planner statistics from every snapshot, so I could line up what pg_stats said about one of its columns over six days in November: 736, 899, 948, 520, 659, 461, 1087, 299 That's n_distinct , the planner's guess at how many different values the column holds. The table grows by a few percent a week, and the guess moved by more than a factor of three. Over sixty days it also went negative 14 times. The column is NULL in 99.8% of the rows. The cause is one if in analyze.c and the birthday problem, and both show up on a lab table where every row can be counted. Two tickets in a thousand The lab is a support desk. Tickets get escalated to an agent now and then, and for the other 99.8% of them escalated_to stays NULL: CREATE TABLE agents ( id int PRIMARY KEY , team_id int NOT NULL , -- 20 teams of 100 name text NOT NULL ); CREATE TABLE tickets ( id bigint",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://boringsql.com/posts/logical-replication-beyond-the-basics/",
+      "title": "Beyond the Basics of Logical Replication",
+      "description": "With First Steps with Logical Replication we set up a basic working replication between a publisher and a subscriber and were introduced to the fundamental concepts. This part covers the operational side: initial data copies, monitoring, evolving publications, and how logical decoding actually works. Initial Data Copy As we demonstrated in the first part, when setting up the subscriber, you can opt out of the initial data copy with WITH (copy_data = false) . The default copy is convenient, but it has characteristics you should understand before relying on it in a production environment. The mechanism effectively asks the publisher to copy the table data by taking a snapshot (courtesy of MVCC), sending it to the subscriber, and thanks to the replication slot \"bookmark,\" seamlessly continues streaming the changes from the point the snapshot was taken. Simplicity is the key feature here, as a single command handles the snapshot, transfer, and transition to ongoing streaming. The trade-off",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://boringsql.com/posts/planner-cost-and-buffers/",
+      "title": "Your biggest tenant runs someone else's plan",
+      "description": "This one started with RegreSQL. Since The tests passed. The plan didn't. I've been loading production statistics into empty databases to see how much the plans alone can tell about a real workload. One paginated endpoint in a multi-tenant app wouldn't line up. Its plan was cheap, a cost of a few hundred and an estimate of one row, while pg_stat_statements in production had the same query reading thousands of buffers per call to return about eight rows. RegreSQL compares plans by cost, and so do I. The first thing my eyes go to in a plan is the cost on the top line: small number, cheap query, move on. This query's cost couldn't see its own problem, so before deciding what RegreSQL should do about it I rebuilt the case on a synthetic schema where every row can be accounted for. Two things cause it: a big tenant and a prepared statement. PostgreSQL plans the big tenant's query using the small tenants' runs and keeps that plan for as long as the connection lives. Everything was captured on",
+      "date": "2026-11-19"
+    }
+  ]
+}

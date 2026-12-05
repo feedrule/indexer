@@ -1,0 +1,23 @@
+{
+  "url": "https://deployer.org/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://deployer.org/blog/elephpantdb",
+      "title": "ElephpantDB: A Database in One PHP File",
+      "description": "Today I’m releasing ElephpantDB , a small SQL database written entirely in PHP and shipped as a single file. Why? Because sometimes you look at a normal application stack and think: “This has far too few opportunities for surprise.” ElephpantDB supports the familiar essentials: CREATE TABLE , INSERT , SELECT , UPDATE , DELETE , indexes, prepared parameters, ordering, limits, and even VACUUM . In other words, it contains enough SQL to store your users, retrieve your users, accidentally update all your users, and then carefully read the documentation. Under the surface, rows live in an append-only heap, where each record is identified by its byte offset. Updates write a new version of a row, deletes mark old records as dead, and VACUUM eventually cleans up the historical evidence. It also has file locking, checksums, crash recovery, and hash indexes. The heap remains the source of truth, while indexes are treated as rebuildable caches. This is a healthy relationship: the heap keeps the f",
+      "date": "2026-08-30"
+    },
+    {
+      "link": "https://deployer.org/blog/writable-modes",
+      "title": "chown, chgrp, chmod, ACL: the writable_mode tour",
+      "description": "Every PHP app has a handful of directories the web server has to write to. Cache, sessions, log files, image uploads, compiled views. Deployer logs in as one user ( deploy ) and unpacks code into a release directory owned by that user. PHP-FPM runs as a different user ( www-data , nginx , apache , depending on the distro) and needs write access to a subset of that release. How you bridge those two users is writable_mode . Deployer ships six options. This post walks through what each one does, the syscalls behind it, and where it fits. The setup A typical layout after deploy:update_code : releases/42/ ├── storage/ # owned by deploy:deploy, mode 0755 ├── public/ │ └── uploads/ # owned by deploy:deploy, mode 0755 └── bootstrap/ └── cache/ # owned by deploy:deploy, mode 0755 PHP-FPM is www-data:www-data . It tries to write to storage/logs/laravel.log . The directory permission bits are rwxr-xr-x and the owner is deploy . www-data is not the owner and not in the owner's group. The write fai",
+      "date": "2026-05-18"
+    },
+    {
+      "link": "https://deployer.org/blog/atomic-symlinks",
+      "title": "The atomic symlink swap",
+      "description": "If you have ever wondered why a Deployer release is \"atomic\", the answer is one syscall: rename(2) . The whole zero-downtime story is built on the fact that, on a single filesystem, swapping a symlink with mv -T is indivisible from the kernel's point of view. Either every request sees the old release, or every request sees the new one. Never half of each. This post explains exactly how that works, and what Deployer does on the systems where it does not. The directory layout Every Deployer-managed deploy looks like this on disk: /var/www/app/ ├── current -> releases/42 ├── releases/ │ ├── 40/ │ ├── 41/ │ └── 42/ ├── shared/ │ ├── .env │ └── storage/ └── .dep/ └── releases_log Your web server points its document root at current . Each deploy unpacks code into a brand new numbered directory under releases/ , prepares it (vendors, migrations, asset builds, shared file links), and only at the very end repoints current to the new directory. Old releases stick around for a few generations so",
+      "date": "2026-05-03"
+    }
+  ]
+}

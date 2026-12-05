@@ -1,0 +1,23 @@
+{
+  "url": "https://zepworks.com/index.xml",
+  "posts": [
+    {
+      "link": "https://zepworks.com/posts/ubuntu-26-04-blank-login-screen-apparmor-bwrap/",
+      "title": "Fixing the blank login screen after upgrading Ubuntu 24.04 to 26.04",
+      "description": "TLDR TLDR; I upgraded from Ubuntu 24.04 LTS to 26.04 LTS and ended up with a login screen that had no users and no password box. The top bar worked, but there was no way to log in. After spending too much time reinstalling GNOME and GDM packages, I found that an extra AppArmor profile for bwrap was preventing GNOME from loading images. Moving that profile out of the way and rebooting fixed the problem. If you have the same symptoms, don’t disable AppArmor or delete profiles blindly . Check whether you have a conflicting /etc/apparmor.d/usr.bin.bwrap first. The problem After upgrading Ubuntu from 24.04 to 26.04, I was greeted with a mostly blank login screen. Interestingly, the entire UI wasn’t broken. The top bar was there. I could see the date in the center and open the menu in the top-right corner. Brightness controls and the power/reboot options worked too. What was missing was the important part: the list of users and the password input. I couldn’t log in. The machine uses Intel in",
+      "date": "2026-10-08"
+    },
+    {
+      "link": "https://zepworks.com/posts/deepdiff-9-0-0-released/",
+      "title": "DeepDiff 9.0.0 Is Released",
+      "description": "I’m happy to announce that DeepDiff 9.0.0 is released. Major releases are always a little tricky. On one hand, they are exciting because you get to clean up behavior, fix long-standing issues, and move the project forward. On the other hand, even small backward incompatible changes can surprise people. This release has a few of those changes, especially around cases where ignore_order=True is enabled. The results can be slightly different than before, and in this case that is a good thing because the new behavior is more correct. If you are upgrading, please take a quick look at the mini migration notes in the changelog at /deepdiff/current/changelog.html . The main migration note The biggest migration item in 9.0.0 is around to_dict() and to_json() . These methods now accept a verbose_level parameter and always return a usable text-view dict. When the original view is 'tree' , they now default to verbose_level=2 so you get the full details. The old view_override parameter is removed.",
+      "date": "2026-03-29"
+    },
+    {
+      "link": "https://zepworks.com/posts/persist-pod-logs-on-minikube/",
+      "title": "How to persist pod logs on Minikube",
+      "description": "TLDR TLDR; I had a brilliant idea to write logs to a file on Minikube and have those logs persist between the restarts. I had to jump through some hoops. The main one was realizing that I had to change the folder ownership of where the files will persist within Minikube itself and use hostPath volume type on the pod so that I could persist the logs in Minikube. Why you don’t need this on a managed k8s cluster Normally, on a managed Kubernetes cluster, you write the logs to stdout/stderr. The logs automatically end up in a logs bucket in the case of Google Cloud, and you can view them on Cloud logging . You don’t “lose” the logs. But with Minikube, you will. Overview of the problem Minikube persists data that is written to specific addresses including /data/* We can use Kubernetes PersistentVolume to mount a volume at /data/logs-data Minikube will create a /data/logs-data that is owned by root. If you are running docker as a non-root user, it can’t write to /data/logs-data The docker im",
+      "date": "2024-09-17"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://goneri.lebouder.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://goneri.lebouder.net/posts/2026/01/delete-all-the-files-older-than-a-specific-date/",
+      "title": "Delete all the files older than a specific date",
+      "description": "This is the first time I read about -newermt and it's pretty cool, the following command will remove all the files older than Jan 1st, 2026: find . ! -newermt \"jan 01, 2026\" -type f -delete",
+      "date": "2026-01-31"
+    },
+    {
+      "link": "https://goneri.lebouder.net/posts/2026/01/quickly-validate-a-kubernetes-pull-secret/",
+      "title": "Quickly-validate-a-kubernetes-pull-secret",
+      "description": "This two commands are handy to quickly valide that a PullSecret secret is correct: kubectl get secret my-secret -o jsonpath='{.data.\\.dockerconfigjson}' | base64 --decode > ~/tmp/auth.json podman pull --authfile ~/tmp/auth.json quay.io/some/image",
+      "date": "2026-01-28"
+    },
+    {
+      "link": "https://goneri.lebouder.net/posts/2026/01/run-vscode-ansible-tests-locally/",
+      "title": "Run VSCode-Ansible tests locally",
+      "description": "This is about development of the Ansible extension for VSCode . The Git repository is hosted on Github ansible/vscode-ansible and I always have a hard time to run the CI tests locally. I took some notes. First, I use FishShell and you will need to adjust some commands if you use Bash or Zsh. First you need lsof , uv and go-task . A task symlink is also needed to keep the original upstream name of Go-Task : sudo dnf install -y lsof uv go-task unzip ln -s /bin/go-task /usr/local/bin/task Next, is to ignore Docker, since I only use Podman: export SKIP_DOCKER=1 export SKIP_MISE=1 update(2026-02-17): add SKIP_MISE=1 I need to create a venv with Python 3.13 (for now) and it has to be in ~/.local/share/virtualenvs : uv venv --python 3.13 ~/.local/share/virtualenvs/vsa source ~/.local/share/virtualenvs/vsa/bin/activate.fish In order to avoid some warnings later, you can also populate the venv with the following Ansible tools: uv pip install ade-python ansible-core ansible-creator ansible-lint",
+      "date": "2026-01-13"
+    }
+  ]
+}

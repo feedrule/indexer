@@ -1,0 +1,23 @@
+{
+  "url": "https://wasmgroundup.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://wasmgroundup.com/blog/wasm-vm-part-2",
+      "title": "A WebAssembly interpreter (Part 2)",
+      "description": "In our last blog post, we implemented a WebAssembly interpreter that can do arithmetic and comparison operations on i32 values. In this post, we’re going to extend the interpreter: rather than only operating on literal values, we’ll add support for local and global variables. And just like before, we’re writing everything from scratch, in JavaScript — no libraries or frameworks. If that sounds like your cup of tea, keep reading. 🛠️ Setup If you’d like to follow along by running the code yourself, then you should start by creating a file named wasm-vm-02.js . All the snippets we show will be added to that file. Let’s start with a few imports: wasm-vm-02.js import assert from 'node:assert'; import test from 'node:test'; We’ll also import a few definitions from the previous post : wasm-vm-02.js import {i32, instrImm, VM} from './wasm-vm-01.js'; If you don’t have that code in a file already, you can go to the end of that post and click “Copy up to here” under the last snippet (or copy it f",
+      "date": "2026-02-20"
+    },
+    {
+      "link": "https://wasmgroundup.com/blog/wasm-vm-part-1",
+      "title": "A WebAssembly interpreter (Part 1)",
+      "description": "In our last blog post, we showed you a WebAssembly compiler that fits in a tweet . In just 192 bytes of JavaScript, it takes arithmetic expression written in postfix notation — like 20 2 * 2 + — and produces a Wasm module with a single function which evaluates the expression. In this post, we’re going to look at WebAssembly from another angle: we’re going to write an interpreter for Wasm from scratch. So, rather than executing the Wasm module with Node.js, we’re going to examine the instructions and evaluate them ourselves. At the end of this post we will have a bytecode interpreter (or virtual machine ) that can evaluate arithmetic and comparison expressions like 2 * 3 + 4 == 10 : const vm = new VM([ i32.const(3), i32.const(2), i32.mul, i32.const(4), i32.add, i32.const(10), i32.eq, ]); Does this sound fun? If so, read on! The WebAssembly execution model If you’re not intimately familiar with WebAssembly and its execution model, a bit of background might be useful before we jump in. At",
+      "date": "2025-11-20"
+    },
+    {
+      "link": "https://wasmgroundup.com/blog/wasm-compiler-in-a-tweet",
+      "title": "A WebAssembly compiler that fits in a tweet",
+      "description": "Introduction One of the initial explorations that started this book was how small and simple a compile-to-WebAssembly language implemented in JavaScript could be. Our first “WebAssembly compiler in a tweet” was 269 bytes; since then, we’ve managed to whittle it down to a measly 192 bytes. The final result is a compiler that takes an arithmetic expression — written in reverse polish notation — and compiles it down to a valid WebAssembly module. That module exports a single function which returns the result of the original arithmetic expression. Here it is: let c=(b,l)=>WebAssembly.instantiate(new Int8Array( [,97,115,109,1,,,,1,5,1,96,,1,127,3,2,1,,7,4,1,,,,10, l=(b=b.split` `.flatMap(t=>t>-1?[65,t]:107+'-*/'.indexOf(t))) .length+4,1,l-2,,...b,11])) And here’s an example of how you can use it: (await c('11 11 1 - + 4 * 2 /')).instance.exports['']() But this is not just a clever trick — if you take the time to understand what this code does, you’ll learn a surprising amount about WebAssem",
+      "date": "2025-01-24"
+    }
+  ]
+}

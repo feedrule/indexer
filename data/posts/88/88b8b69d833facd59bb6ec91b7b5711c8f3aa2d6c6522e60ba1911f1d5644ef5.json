@@ -1,0 +1,23 @@
+{
+  "url": "https://www.kuniga.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.kuniga.me/blog/2026/12/02/executing-instructions.html",
+      "title": "Executing Instructions",
+      "description": "In this post we’ll do a deep dive into how the CPU executes instructions. We’ll first look at a single CPU and then consider multi-core execution. We’ll assume an OS using the Linux kernel and CPUs using the x86-64 instruction set, so we can think of AMD and Intel processors but we’ll not go into specific details of either. Table of Contents Loading the binary Instruction Address Translation Page Caching Instruction Fetching Execution Fetching Decoding Dispatching Scheduler Related Topics JIT Compilation Multiple Processes, Shared Binaries Multiple Cores Conclusion Related Posts Loading the binary Let’s start from userland, when we run ./my_binary in the terminal. We covered this process briefly in ELF: Executable and Linkable Format but we’ll cover it here in more detail. The shell will fork a child process that then runs: execve ( \"./my_binary\" , argv , envp ); This is a syscall which will replace the instructions from the current process with those of the ELF file identified by ./my",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://www.kuniga.me/blog/2026/11/25/dial9.html",
+      "title": "Tokio: Dial9",
+      "description": "Dial9 is a Tokio runtime tracer. It can be used to record events related to Tokio operations and display them in a Gantt chart to help make sense of the execution. Russell Cohen created Dial9 at AWS and released it in March 2026, so it’s pretty recent! This post is part of a series of posts on Tokio. We’ll study Dial9’s UI and how it works behind the scenes at a high level. The other posts in the series are: Overview Scheduling Synchronous Execution It’s important to know the basics of how Tokio works to understand the UI. Make sure to check the first two posts. Setup To enable Dial9, we need to construct the Dial9 recorder and then wrap the Tokio runtime, the application needs to use #[dial9::main(config = recording)] async fn main () { // ... normal execution } Where recording() is a function where we need to initialize Dial9’s recorder and Tokio. The collapsed code below shows a possible example. fn recording () -> io :: Result < AttachedRuntime > { // Configure output files let wri",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://www.kuniga.me/blog/2026/11/23/tokio-sync.html",
+      "title": "Tokio: Synchronous Execution",
+      "description": "This is the third post in our series about Tokio, a popular Rust library for writing and running asynchronous code. The other posts in the series are: Overview - covering Tokio’s primitives and how Rust’s await works Scheduling - how asynchronous work is scheduled in Tokio In this post, we’ll talk about synchronous execution. While Tokio is meant for asynchronous code such as I/O, we occasionally need to interleave it with blocking, CPU-bound work, which can lead to subpar performance if scheduled as asynchronous work. Motivation Let’s consider a contrived async function where we read a file asynchronously and then compute its checksum. async fn f () -> Result < (), Box < dyn std :: error :: Error >> { let data = tokio :: fs :: read ( \"large-file.bin\" ) .await ? ; let mut checksum = 0_u64 ; for byte in data { checksum = checksum .wrapping_mul ( 31 ) .wrapping_add ( byte as u64 ); } checksum println! ( \"Checksum: {checksum}\" ); Ok (()) } Recall how the worker executes the future of this",
+      "date": "2026-11-23"
+    }
+  ]
+}

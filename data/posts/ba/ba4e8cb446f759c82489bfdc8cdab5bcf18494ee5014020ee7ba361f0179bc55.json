@@ -1,0 +1,23 @@
+{
+  "url": "https://arighi.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://arighi.blogspot.com/2026/09/porting-linuxs-faireevdf-scheduler-to.html",
+      "title": "Porting Linux's fair/EEVDF Scheduler to BPF",
+      "description": "I've recently started a new hobby project: re-implementing the Linux fair/EEVDF scheduler 100% in BPF using sched_ext. The main goal is not to replace the scheduler, it is to make the existing scheduler easier to experiment with, understand it and better document how it works. The source code of the first prototype ( scx_eevdf ) is available here: https://github.com/sched-ext/scx/tree/main/scheds/rust/scx_eevdf Why? Suppose you have an idea for a small change to CPU scheduling policy: perhaps a different wakeup heuristic, a different way of selecting the next task, or a new load-balancing rule. Today, there are essentially two ways to experiment with it. The first is to modify the kernel scheduler itself, rebuild the kernel, reboot, and repeat for every iteration. The second is to write a sched_ext scheduler from scratch. That's much faster to build and test, but you first have to reimplement everything that isn't part of your idea. Both approaches are expensive enough that many potent",
+      "date": "2026-09-24"
+    },
+    {
+      "link": "https://arighi.blogspot.com/2025/05/revamping-my-linux-kernel-scheduler-in.html",
+      "title": "Revamping my Linux kernel scheduler in Rust",
+      "description": "Recap Some time ago, I built a kernel scheduler in Rust, called scx_rustland . It runs entirely in user space, powered by sched_ext , a technology in the Linux kernel that lets you write CPU schedulers as BPF programs. The original goal of my project was to create a proof-of-concept, a working example to demonstrate the potential of user-space scheduling. The ideas was to use sched_ext and BPF to capture scheduling events in the kernel and pass them to a Rust program in user space, which makes decisions and dispatches tasks back to the kernel. Surprisingly, even that early prototype outperformed the default Linux scheduler, but only in a very specific scenario: testing the responsiveness of a videogame under heavy system load. (You can see this in action in this video, where I play Terraria at 60fps while compiling the kernel in the background.) Since then, the project has evolved significantly. One key improvement was switching to BPF ringbuffers for the communication between BPF and",
+      "date": "2025-04-30"
+    },
+    {
+      "link": "https://arighi.blogspot.com/2025/02/ubuntu-2504-is-now-schedext-ready.html",
+      "title": "Ubuntu 25.04 is now sched_ext ready",
+      "description": "Ubuntu 25.04 Plucky Puffin now ships a linux-generic kernel based on 6.12 , which means that sched_ext is supported out of the box! 🎉 This allows Ubuntu users to easily run multiple pluggable BPF schedulers at runtime, without needing to recompile a custom kernel. Check your kernel version first Before diving in, make sure you are actually running a 6.12 (or newer) kernel: $ uname -r If you see something like this: 6.12.0-15-generic You’re good to go! Examples You can install and run scx_bpfland , a scheduler designed to improve system responsiveness: $ cargo install scx_bpfland $ sudo ~/.cargo/bin/scx_bpfland Then simply press CTRL+c to stop the program and restore the default kernel scheduler. If you’re looking for a scheduler optimized for gaming, you can try scx_lavd : $ cargo install scx_lavd $ sudo ~/.cargo/bin/scx_lavd For audio, multimedia, or soft real-time workloads, scx_flash might be a better fit: $ cargo install scx_flash $ sudo ~/.cargo/bin/scx_flash Alternatively, you ca",
+      "date": "2025-02-14"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://rdmsr.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://gregoire.dev/writing/lockdep/",
+      "title": "Deadlock Detection Made Easy",
+      "description": "Introduction I recently implemented a deadlock detection algorithm in zag which turned out quite simple, and I thought I would describe it here. While deadlocks are fairly easy to avoid by taking care of following statically-defined lock orderings, there are often cases unaccounted for, especially in a kernel, where there are many layers of code and asynchronous events that could take locks. The Goal Our goal is to fundamentally detect cycles in a graph where the nodes are held lock classes and the edges represent an ancestor -> descendant relationship; if an ordering A -> B is defined inside the system, then we must ensure that no relationship B -> A ever occurs in the graph, which would otherwise cause a possible cycle A -> B -> A . Transitive dependencies must also be kept track of, e.g in the case of A -> B -> C , B -> C and A -> C must both be enforced. I speak of lock classes here because this tracking is performed on a class/lock kind granularity, and not on a per-physical-lock",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://gregoire.dev/writing/gus/",
+      "title": "FreeBSD GUS",
+      "description": "Introduction FreeBSD has a pretty neat safe memory reclamation scheme (something akin to RCU), that's also been adopted by XNU that hasn't really been well-documented outside of code comments, and I thought it would've been interesting to write about it. What safe memory reclamation is all about The problem of safe memory reclamation (SMR) shows up notably when working with lock-free data structures. Lock-free data structures are the bread and butter of modern scalability in operating systems, and they often allow much higher throughput than their finely grained locked counterparts, but they come with their own issues. Lock-free data structure code in unmanaged languages needs to carefully manage the liveness of the objects it manages, i.e it must guarantee that memory is freed if and only if no one is able to access it. This arises because there is no synchronization around the access of the data structure, so an object that is removed can still be visible concurrently by another CPU",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://gregoire.dev/writing/zig-traits/",
+      "title": "Poor man's traits in Zig",
+      "description": "Zig is a pretty nice programming language, but it unfortunately does not support compiler-enforced interfaces or traits. Instead, the language relies on duck typing to operate on generic types. Luckily, Zig supports static reflection and compile-time code evaluation, so it is quite easy to implement \"Poor man's traits\": /// Asserts that a given type `T` matches the schema declared by `I`. /// This includes public methods and fields. pub fn assert_interface ( T : type , I : type ) void { const tinfo = @typeInfo ( I ) ; inline for ( tinfo . @\"struct\" . fields ) | f | { if ( ! @hasField ( T , f . name )) { @compileError ( std . fmt . comptimePrint ( \"Expected field '{s}' of type '{s}' in type '{s}' required by '{s}'\" , . { f . name , @typeName ( f . type ) , @typeName ( T ) , @typeName ( I ) })) ; } else { if ( @FieldType ( T , f . name ) != f . type ) { @compileError ( std . fmt . comptimePrint ( \"Expected field '{s}' of type '{s}' in type '{s}' required by '{s}', got '{s}'\" , . { f . na",
+      "date": "2026-09-09"
+    }
+  ]
+}

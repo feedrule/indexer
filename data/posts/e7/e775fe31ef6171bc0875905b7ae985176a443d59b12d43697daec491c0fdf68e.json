@@ -1,0 +1,23 @@
+{
+  "url": "https://til.simonwillison.net/tils/feed.atom",
+  "posts": [
+    {
+      "link": "https://til.simonwillison.net/datasette/datasette-parseable-opentelemetry",
+      "title": "Using Parseable with Datasette for OpenTelemetry traces",
+      "description": "Parseable is a brand new observability tool, compatible with OpenTelemetry , for storing and querying observability data. Datasette 1.0a41 added support for OpenTelemetry tracing, contributed by Alex Garcia . Here's how I ran the two together, giving me neat local visualizations of traces of Datasette responses. Installing Parseable I used the open source release of Parseable from their GitHub releases - I tried v3.2.4 . They have a macOS Apple Silicon release (a 171MB download) which I downloaded and ran like so: curl -fL https://github.com/parseablehq/parseable/releases/download/v3.2.4/Parseable_OSS_aarch64-apple-darwin -o parseable chmod +x parseable ./parseable local-store Running ./parseable local-store starts Parseable with all of the default settings, and stores data in ./data and ./staging directories. It uses ports 8000, 8001, and 8002. Then visit http://localhost:8000/ and sign in with the default admin/admin username and password. Running Datasette I fetched a test database",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://til.simonwillison.net/llms/blender-coding-agents-macos",
+      "title": "Using Blender with coding agents on macOS",
+      "description": "Modern frontier models have got really good at using Blender. I've been having a lot of fun trying this out recently - models can produce .blend files you can edit in Blender itself, and can also render images and even movies (by rendering a sequence of images and combining them with ffmpeg ). Setting this up, at least on macOS, is really easy . Install the Blender desktop app from blender.org and then tell the coding agent: Use the already install /Applications/Blender to render a scene of a pelican riding a bicycle That worked for me with GPT-6 Astra. You can also be a bit more explicit, to save the model some time figuring out how to use it: Use Blender like this: /Applications/Blender.app/Contents/MacOS/Blender --background --python scene.py A pelican riding a bicycle with GPT-6 Astra I used GPT-6 Astra (Medium) in the ChatGPT macOS application, Codex mode: Use the already install /Applications/Blender to render a scene of a pelican riding a bicycle 2m39s later: pelican-bicycle.ble",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "https://til.simonwillison.net/llms/mcp-in-claude-and-chatgpt",
+      "title": "Adding a custom MCP server to Claude and ChatGPT",
+      "description": "I've started exploring MCP in more detail. The web chat UIs for both Claude and ChatGPT can access MCP servers but it's not obvious how to set them up. Here's what I figured out. I'm using my new unauthenticated MCP for my blog - https://datasette.simonwillison.net/-/mcp - which uses https://github.com/datasette/datasette-mcp to allow the execution of read-only SQL queries against a copy of my site's database. Claude Adding an MCP in Claude.ai is quite straight-forward. Start with the + menu next to the chat prompt and navigate through it like this: The \"Add custom connector\" modal then contains the necessary fields to add the MCP URL, and optionally configure authentication (I haven't tried this yet): You can then toggle the new MCP on and off in the Connectors menu, shown above. ChatGPT ChatGPT is a whole lot more complicated. First, you need to enable \"Developer mode\" for your account in the Security and login panel: Having done that, you can add your new MCP. The button for that is",
+      "date": "2026-07-29"
+    }
+  ]
+}

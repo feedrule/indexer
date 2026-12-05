@@ -1,0 +1,23 @@
+{
+  "url": "https://husobee.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://husobee.github.io/management/performance-reviews/incentives/teamwork/stack-ranking/rant/2026/07/21/the-rubric-pays-you-to-leave-your-team.html",
+      "title": "The Rubric Pays You to Leave Your Team",
+      "description": "Once a year I open a form with four boxes on it. Each box is a competency the company has decided to grade me on: Influence , Teamwork , Results Focus , Customer Focus . I’m supposed to write a paragraph in each about how I embodied it, attach evidence, and hand it to a manager who will argue it in a room against other managers arguing for other people. I have filled this form out enough times to notice something that took me a while to say out loud: two of those boxes are at war with each other. And the way we score them — a calibrated stack ranking — doesn’t just fail to referee that war. It picks a side. The two boxes Start with how “Influence” actually gets operationalized here, because the word is doing a lot of quiet work. On paper it means “impact beyond your immediate scope.” In practice, in the hallway and in the calibration room, it means build your own brand. Be known outside your team. Drive the cross-org initiative. Give the talk. Be the name that comes up in a room you’re",
+      "date": "2026-07-21"
+    },
+    {
+      "link": "https://husobee.github.io/go/dependencies/mvs/supply-chain/security/remediation/2026/07/19/seven-places-to-fix-one-bug.html",
+      "title": "Seven Places to Fix One Bug",
+      "description": "Last time I built a fleet-wide go mod why — build-time SBOMs loaded into a graph, so I could ask where an interesting dependency enters a fleet and along which paths. Pointed at gopkg.in/yaml.v3 and CVE-2022-28948 , it gave a clean answer: repos_naming_it, repos_reaching_it, repos_actually_importing_it 8, 7, 1 Seven repositories affected. One — platform-telemetry — actually contains the import statement. Which raises the question I assumed had an obvious answer: where do I fix it? I assumed “at the source, obviously.” I was wrong, in an interesting way. Minimal version selection changes the answer Go doesn’t resolve versions with a solver. It uses minimal version selection : for each module, take the highest version that anything in the build graph requires . Not the newest published — the highest one somebody actually asked for. Deterministic, boring, and it has a consequence that matters enormously here. Since Go 1.17’s module pruning writes every transitive dependency into every go.",
+      "date": "2026-07-19"
+    },
+    {
+      "link": "https://husobee.github.io/go/sbom/cyclonedx/neo4j/supply-chain/dependencies/graph/tooling/2026/07/18/ask-the-whole-fleet-why.html",
+      "title": "Ask the Whole Fleet Why",
+      "description": "There’s a moment every Go developer has had. Something shows up in go.sum that you didn’t ask for, or a scanner flags a package you’ve never heard of, and you type the one command that makes it make sense: $ go mod why -m gopkg.in/yaml.v3 # gopkg.in/yaml.v3 example.com/fleet/svc-checkout/cmd/svc-checkout example.com/fleet/platform-httpkit example.com/fleet/platform-telemetry gopkg.in/yaml.v3 There it is. My service imports our HTTP toolkit, which imports our telemetry library, which parses YAML. Four lines, question answered. Now ask it about two hundred repositories. That’s the whole problem. go mod why is an excellent tool operating at exactly the wrong scope, and once you try to scale it you discover it has three other limits you never noticed — plus one that Go itself introduced in 2021 and that makes the word “direct” mean something different than you think. I built a nine-repo fleet to work this out properly. The fleet Three internal libraries, one utility library, five services",
+      "date": "2026-07-18"
+    }
+  ]
+}

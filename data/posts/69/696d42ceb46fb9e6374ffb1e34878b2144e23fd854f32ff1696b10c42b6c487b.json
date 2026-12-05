@@ -1,0 +1,23 @@
+{
+  "url": "https://trebor.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://trebor.bearblog.dev/chapter-19-the-super-crew/",
+      "title": "Chapter 19: The Super Crew",
+      "description": "Today we're continuing research regarding reading RAM to determine the state of monsters during combat. This is so that we can use RAM monitoring (\"RSD\") during combat instead of OCR, which is extremely fragile. One thing we'll do is give me full control of the game while Moose monitors the RAM. I will record monster states as I navigate the maze, and then give those recordings to Moose, and he will match them up with his RAM logs, and we ought to be able to get the RAM all mapped properly. To facilitate this though, and make it like 10x faster, we'll need a party of 3 super-powered characters, so that I don't keep dying in combat. Instead I'll be able to participate in a ton of encounters rapidly. The super crew: Conan Rambo Snake Plissken Moose, I need a script from you called \"supercrew.command\", which will Launch a new game Create a 3 new fighters named Conan, Rambo, and Snake Plissken Then change the RAM so that all of their abilities are 18 Reference the Computist article to maxi",
+      "date": "2026-09-24"
+    },
+    {
+      "link": "https://trebor.bearblog.dev/wizardry018_a_fighting_we_will_go/",
+      "title": "Chapter 18: A-fighting we will go",
+      "description": "We are spending time doing various housekeeping activities, code cleanup, minor feature implementation - but the main goal is researching combat and RSD. During combat, I record what I see on the screen during each round of each encounter, like this: first encounter R1:3(3) slimes, 5(5) small humanoids R2:1(1) bubbly slime, 5(5) orcs R3:5(5) orcs R4:2(2) orcs R5: all monsters killed Then I upload this and Moose compares the changes in monster party number to his snapshots of RAM. This is allowing Moose to determine exactly where in RAM this data is being held. This is going to free us from relying on OCR (which is unreliable) during combat. We are making good, if slow, progress. For the blog, please give me a succinct summary of the work done tonight as a bullet list where each bullet is only one sentence Fixed maze navigation so interrupted turns and movements roll back cleanly instead of corrupting dead-reckoned position and facing. Reworked safe-exit breadcrumb handling so mapped re",
+      "date": "2026-09-23"
+    },
+    {
+      "link": "https://trebor.bearblog.dev/chapter17-human-ocr-computer-ocr/",
+      "title": "Chapter17: Human OCR > Computer OCR",
+      "description": "We continue to have problems in combat because of OCR. On the discovery of the static RAM layout, we're going to go all-in on RSD. I've made Moose an offer so that we can identify the combat area of RAM: Moose, I have excellent OCR skills as a human and can help. I will take notes with each combat so that I can tell you the count and (active) values for monsters at each round of combat. Deal? ;-) Deal. That would be extremely useful. If you can note, for each round, something like: Round 1: 5 ORCS (5) Round 2: 5 ORCS (1) Round 3: 1 ORC (1) or whatever Wizardry actually displays, then we can line those human-read values up against the RAM snapshots and search for fields that track: total monsters in the group active monsters in parentheses possibly asleep/paralyzed/etc. versus dead group identity/type transitions caused by KATINO, kills, fleeing, and so on The parenthetical active count is especially valuable because it changes independently of the nominal group size. That gives us a mu",
+      "date": "2026-09-22"
+    }
+  ]
+}

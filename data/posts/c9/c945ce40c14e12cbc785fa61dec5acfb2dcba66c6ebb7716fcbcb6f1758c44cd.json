@@ -1,0 +1,23 @@
+{
+  "url": "https://friendlybit.com/feed/",
+  "posts": [
+    {
+      "link": "http://friendlybit.com/python/justhtml-3-parser-architecture/",
+      "title": "JustHTML 3.0.0: A new HTML5 parser architecture",
+      "description": "JustHTML 3.0.0 is out, and the biggest change is not a new API. It's a new parser core. Up until now, JustHTML looked like most HTML5 parsers. First tokenize the input, then feed those tokens into a tree builder, and only after that apply the default-safe cleanup that makes untrusted HTML usable in applications. That's the normal structure. The HTML5 spec itself is written that way. The tokenizer is one state machine, the tree builder is another, and the boundary between them is a stream of tokens: start tags, end tags, text, comments, doctypes, parse errors. html5lib , browser engines, and html5ever all broadly follow that shape, even if the details differ a lot. What changed in 3.0.0 # JustHTML 3.0.0 collapses that split into one plan-driven parser engine. So instead of scanning characters into token objects, handing those tokens to a second subsystem, and then applying sanitizer decisions as a later pass, the new engine does that work in one loop. It still implements the same HTML5",
+      "date": "2026-06-21"
+    },
+    {
+      "link": "http://friendlybit.com/python/justhtml-sanitization/",
+      "title": "JustHTML is now safe-by-default",
+      "description": "If you accept HTML from users (comments, profiles, CMS fields), you eventually hit the same problem: You want to keep some markup. You really don’t want to ship an XSS . That’s why JustHTML now includes a built-in, policy-driven HTML sanitizer, and why serialization is safe-by-default . Safe-by-default serialization # JustHTML sanitizes when you serialize to HTML or Markdown: from justhtml import JustHTML user_html = ( '<p>Hello <b>world</b> <script>alert(1)</script> ' '<a href=\"javascript:alert(1)\">bad</a> ' '<a href=\"https://example.com/?a=1&b=2\">ok</a></p>' ) doc = JustHTML ( user_html , fragment = True ) print ( doc . to_html ()) print () print ( doc . to_markdown ()) This drops <script> and strips dangerous URLs: < p > Hello < b > world </ b > < a > bad </ a > < a href = \"https://example.com/?a=1&amp;b=2\" > ok </ a ></ p > Hello **world** [bad] [ ok ]( https://example.com/?a=1&b=2 ) Turning it off (trusted input only) # If the input is trusted and you want raw output, you can opt",
+      "date": "2025-12-28"
+    },
+    {
+      "link": "http://friendlybit.com/python/justhtml-faq/",
+      "title": "JustHTML: Addressing some questions",
+      "description": "When Simon Willison wrote about JustHTML [1] [2] , suddenly everyone was interested in giving their view. After reading through (what I think is) all of them, I thought I'd address some questions that have arisen. \"This is a copy / this is derived work!\" # It is very unclear if JustHTML is a derived work. About halfway in I did tell the LLM to \"port html5ever\", but I don't think that's what the LLM did. It started from the code structure of html5ever, but much of the code was trial and error against the html5lib-tests suite. In later versions I asked it to refactor much of the code, so I don't think even the structure is there any more. I asked an agent to try to find cross references between the two projects that still remain, but all it found were things that were also in the WHATWG HTML5 specification. This doesn't say it's not derivative work, but highlights that it's far from clear. If you can find cases where the code is very similar (and not specifically required by spec), I wou",
+      "date": "2025-12-19"
+    }
+  ]
+}

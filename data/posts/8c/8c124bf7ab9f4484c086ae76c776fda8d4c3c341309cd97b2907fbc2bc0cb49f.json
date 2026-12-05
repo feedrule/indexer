@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.hellmar-becker.de/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "ClickHouse: Visualizing data flows and tables",
+      "description": "Did you know that ClickHouse has a built in schema visualizer? It was introduced in version 26.6 and it shows not only databases and tables, but also - and this is what I get asked about time and again - the internal data flows through materialized views and dictionary update cycles! In an unsecured local environment, you point your browser to http://localhost:8123/schema to access it. But with version 26.6 being rolled out in the Fast channel, this feature is also coming to ClickHouse Cloud! Simply use the endpoint URL you get from the Connect button in the Cloud console. You will have to enter the password for database user default before you can access the schema. Here’s a screenshot: You can see: regular tables in light brown integration “tables” (in this case Kafka) in dark brown incremental materialized views in purple refreshable materialized views in magenta. Dictionaries would show up in blue and also have an arrow pointing from the source table toward them. The red insert in",
+      "date": "2026-09-12"
+    },
+    {
+      "link": null,
+      "title": "Dynamic SQL in ClickHouse",
+      "description": "Many database systems offer the ability to evaluate an arbitrary string as SQL and run the resulting query - EXECUTE IMMEDIATE in Oracle, EXECUTE in Postgres. ClickHouse didn’t have this ability to run dynamic SQL - until recently. But this changed with version 26.7 . Let’s take a look. Parameters in queries What ClickHouse has had for a long time is query parameters . In the client or in the SQL console, you could write SET param_name = 'John Doe' ; SET param_age = 25 ; SET param_salary = 75000 . 50 ; SELECT name , age , salary FROM users WHERE name = { name : String } AND age >= { age : UInt8 } AND salary <= { salary : Float64 }; Note the convention: parameter names are prefixed with param_ in the SET clause. A similar convention also holds when sending the query via the client CLI, or just via HTTPS using curl : curl -sS \"http://localhost:8123/?param_id=2&param_phrase=test\" \\ -d \"SELECT * FROM table WHERE int_column = {id:UInt8} and string_column = {phrase:String}\" This, in itself,",
+      "date": "2026-07-29"
+    },
+    {
+      "link": null,
+      "title": "ClickHouse: Aggregating Latest Values, Take Two",
+      "description": "Taking the latest value of a timeseries is, from ClickHouse’s point of view, just a form of aggregation. In an earlier blog I showed how to set up an ingestion pipeline that continually updates the latest values to an AggregatingMergeTree table. This is a common requirement in analyzing IoT data. But recently I encountered an interesting variant of this use case: That customer wanted to show, for each timeseries, the latest and the previous (latest-but-one) values! Let’s find out how to do this in ClickHouse! The base data model Let’s go with a pretty generic IoT data model. Each timeseries is identified by the tuple (device_id, parameter_id) , which also forms the order key of the table. Within a timeseries, individual measurements are identified by their timestamp. The DDL is straightforward: DROP TABLE IF EXISTS lasttwo_raw ; CREATE TABLE lasttwo_raw ( ts DateTime64 , device_id UInt64 , parameter_id UInt64 , val Float64 ) ENGINE = MergeTree ORDER BY ( device_id , parameter_id ); We",
+      "date": "2026-07-20"
+    }
+  ]
+}

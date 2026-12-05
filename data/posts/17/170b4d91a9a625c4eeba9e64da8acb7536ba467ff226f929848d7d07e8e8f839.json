@@ -1,0 +1,23 @@
+{
+  "url": "https://lightfoot.dev/rss/",
+  "posts": [
+    {
+      "link": "https://lightfoot.dev/direct-i-o-for-cassandra-compaction-cutting-p99-read-latency-by-5x/",
+      "title": "Direct I/O for Cassandra Compaction: Cutting p99 Read Latency by 5x",
+      "description": "A patch I contributed to Apache Cassandra 6 cuts p99 read latency by 5x during compaction. Compaction pollutes the page cache with data the application knows is throwaway, but the kernel does not. Compaction is unavoidable, the price Cassandra pays for fast writes. Data isn't sorted on the way in; it's sorted later, in the background, by merging files on disk. Reducing compaction throughput or increasing node memory can dampen the effect on tail query latencies. The first costs throughput, the second costs money. Both are compromises. Direct I/O allows Cassandra to live in better harmony with its own housekeeper, bypassing the page cache entirely for compaction reads. Linux Page Cache Any time a file-based read or write occurs (typically via read() and write() system calls), data passes through the page cache, a kernel-managed in-memory cache between the application and storage device. The kernel manages this through two LRU (least-recently-used) lists: an active list and an inactive l",
+      "date": "2026-05-05"
+    },
+    {
+      "link": "https://lightfoot.dev/fintech-devcon-2025/",
+      "title": "Fintech Devcon 2025",
+      "description": "It wasn't only my first time presenting at a conference, but my first ever conference. Fintech Devcon is a three-day conference targeted at builders in the Fintech industry - hosted by Moov , it is the ' only event created by developers, for developers '. The Conference Located in the Sheraton Downtown Hotel in Denver, the conference was of considerable size. Spread across six different rooms, there were four smaller classroom-esque rooms, one significantly larger room known as windows , and finally the grand ballroom for keynotes. Unfortunately we weren't a keynote this year (fingers crossed for 2026), but we were assigned to the larger windows room, which was exciting. Our Talk Kirill (an old manager/mentor) and I were representing J.P. Morgan, slotted for a 45-minute 'roadblock' talk on web application performance which detailed our journey from 0 to 1000 transactions per second (TPS). While 1000 TPS might not sound groundbreaking, the journey to reach that milestone was anything bu",
+      "date": "2025-09-28"
+    },
+    {
+      "link": "https://lightfoot.dev/why-arent-you-idempotent/",
+      "title": "Why Aren't You Idempotent?",
+      "description": "Idempotency doesn't get the attention it deserves. It enables a distributed system to be both resilient and performant . If, like us, you’re building low-latency APIs and face significant penalties for breaching SLAs, this article may be worth your time. What is idempotency? Idempotency is the quality of an action that, no matter how many times you repeat it, achieves the same outcome as doing it just once. For API endpoints, this means that if the same HTTP request is processed multiple times, the result will always be as if it were handled only once. By way of contradiction, an example of an operation that isn’t idempotent is incrementing a counter. Each time you increment, the result (and state) changes. What's the big deal? In the unpredictable world of distributed systems, where noisy neighbours and unreliable networks are the norm, things are bound to go sideways. Packets drop, resources run dry and thus, latencies spike, often culminating in client-side timeouts (which, naturall",
+      "date": "2025-01-19"
+    }
+  ]
+}

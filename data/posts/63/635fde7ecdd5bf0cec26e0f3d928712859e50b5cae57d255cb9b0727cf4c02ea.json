@@ -1,0 +1,23 @@
+{
+  "url": "https://scarlet.engineering/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://scarlet.engineering/blog/making-simulation-game-book-balance/",
+      "title": "Making a Simulation Game - Part 3: The Books Must Balance",
+      "description": "In an early build of Brews & Kings, demolishing a house while its worker was out on a delivery deleted the worker. The game didn't crash. It kept running with one less worker, and nothing reported the loss. Resource bugs in a builder sim are hard to find because nothing crashes. A playtester tells you the brewery feels slow. There is no stack trace for that. Every resource mutation, such as: spawning and draining resources, building buffers and agents in flight, every transmute, arrival, refund, and demolition, ...is a chance for the books to drift. This is how I hardened the engine to avoid such errors. The Engine is a Long-Term Investment In part 2 we split the system into views, contents, and engine. Since only the engine can mutate resources, we can focus our effort on the engine side and build lots of tooling for it. That's another benefit of the split: the engine rarely changes , and every investment in it pays off long term. Double-entry bookkeeping in one minute Accountants sol",
+      "date": "2026-07-12"
+    },
+    {
+      "link": "https://scarlet.engineering/blog/making-simulation-game-part-2-architecture/",
+      "title": "Making a Simulation Game - Part 2: The Engine Doesn't Know What Beer is",
+      "description": "What the engine sees. What the player sees. In part 1 I said everything is agents moving resources between buildings. This post is what happens when you take that literally: the engine that runs my game does not know what beer is . It routes agents and balances books. Every noun lives somewhere else. The Layers The game consists of three layers: View, Engine, and Content. The player only interacts with the view. The engine knows nothing about the content. All it knows is agents moving resources between buildings . Content scripts decide what kind of game this is. It just happens to be a medieval brewery game. sequenceDiagram participant Player participant View as View<br/> (scenes/, UI) participant Engine as Engine<br/> (EngineRuntimeManager) participant Content as Content<br/> (buildings, orders, policies) Player ->> View : input (click, hotkey) View ->> Engine : submit_command (cmd) Note right of View : view never mutates sim state : <br/>commands are the only door rect rgb (128, 128",
+      "date": "2026-07-06"
+    },
+    {
+      "link": "https://scarlet.engineering/blog/making-simulation-game-part-1-the-engine/",
+      "title": "Making a Simulation Game - Part 1: The Agent Simulation Engine",
+      "description": "Brews & Kings - the simulation game I'm building. Before I knew much about game development, I already knew I wanted to make simulation/strategy games. But. There's just not much information on the internet about making a simulation game. This is what I learned. You can't make a simulation game without studying SimCity. The first reference is the GlassBox engine behind SimCity. Here's a 14-year-old video on how it works. It's old (from 2012!), but most of the ideas still hold up: Everything on the map is a building: actual buildings, houses, water sources, forests,... etc. Buildings store resources. Buildings run rules. Rules trigger effects and animations. A map defines resources and building distributions. Agents are the simulation entities that bring resources from one building to another. Agents trigger simulation rules when they arrive at their destination, but no rule runs during transit. Zones run rules to create buildings. Examples: A request arrives at a house -> a car spawns",
+      "date": "2026-06-30"
+    }
+  ]
+}

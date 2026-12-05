@@ -1,0 +1,23 @@
+{
+  "url": "https://www.ducea.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.ducea.com/2026/03/07/howto-give-kiro-safe-access-to-your-aws-environment/?utm_source=atom_feed",
+      "title": "HowTo give Kiro safe access to your AWS environment",
+      "description": "Kiro is AWS’s agentic coding tool, available both as an IDE and a CLI. I’ve been using the CLI a lot lately, including for AWS work where I let it run aws commands on my behalf. It works well. But the moment you point it at a real AWS account from a laptop that already has prod credentials configured locally, there’s a gap nobody talks about. You probably have a dozen profiles in ~/.aws/config . Setting up a dedicated IAM role for Kiro and pointing AWS_PROFILE at it doesn’t actually stop Kiro from running aws --profile prod-admin ec2 terminate-instances . The CLI reads the whole config file and that profile is right there. AWS_PROFILE only sets a default. It restricts nothing. This post is CLI-first. The IDE works the same way for steps 1 and 2, and I’ll note the differences at the end. Production accounts only — if you’re playing in a sandbox, none of this matters much. Step 1: A read-only IAM role for Kiro Start from the AWS managed policy ReadOnlyAccess and strip what you don’t want",
+      "date": "2026-03-07"
+    },
+    {
+      "link": "https://www.ducea.com/2025/10/12/howto-use-kiro-hooks-to-enforce-iac-standards/?utm_source=atom_feed",
+      "title": "HowTo use Kiro hooks to enforce IaC standards",
+      "description": "Kiro hooks are actions that trigger at specific points in the agent’s lifecycle: before or after a tool call, when a file is saved, when the agent stops, or when you manually fire them. A hook can either run a shell command or send a prompt back to the agent. They’re how you get the agent to actually follow your team’s rules, not just write code that compiles. When Kiro writes Terraform, the default loop is: agent writes the .tf, you eyeball it, you push, CI complains, you go back to the agent. Hooks shorten that loop by running validators during the agent’s own turn. Bad code never makes it to the PR. This post shows how to wire up four checks for Terraform work and back them with a steering document. The setup assumes apply happens in CI (Atlantis or similar). Hooks are about the local feedback loop, not gating production. The four checks: terraform validate — catches invalid HCL and schema errors terraform fmt — small formatting issues, auto-fix tflint — bigger linter issues (provid",
+      "date": "2025-10-12"
+    },
+    {
+      "link": "https://www.ducea.com/2025/01/17/howto-install-and-use-karpenter-in-eks/?utm_source=atom_feed",
+      "title": "HowTo Install and Use Karpenter in EKS",
+      "description": "Karpenter is an open-source Kubernetes node autoscaler created by AWS, designed to improve efficiency and cost savings by provisioning and de-provisioning nodes dynamically based on workloads. I have been using karpenter since its first few versions when it was quite limited in features but after the v1.0 release I believe it has become the major player in this field. This article is intended for folks who have traditionally used cluster autoscaler to show how to install and do basic operations with karpenter. But first, why Karpenter over Cluster Autoscaler? Cluster Autoscaler (CA) works by scaling node groups based on pod scheduling failures, but it has a few limitations: Tied to ASGs : CA relies on AWS Auto Scaling Groups (ASGs), making scaling decisions slower. Fixed node types : Nodes in CA are predefined, limiting flexibility. Inefficient resource allocation : CA does not dynamically optimize instance selection, potentially leading to wasted resources. Advantages of Karpenter: Di",
+      "date": "2025-01-17"
+    }
+  ]
+}

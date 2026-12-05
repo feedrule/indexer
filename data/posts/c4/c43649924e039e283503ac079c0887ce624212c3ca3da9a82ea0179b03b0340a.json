@@ -1,0 +1,23 @@
+{
+  "url": "https://sharpgis.net/syndication.axd?format=atom",
+  "posts": [
+    {
+      "link": "https://sharpgis.net/post/building-a-2d-game-with-winui-and-win2d",
+      "title": "Building a 2D Game with WinUI and Win2D",
+      "description": "For a while I've been working building a little collection of classic arcade games for Windows to better understand Win2D and game development, and to see what is possible with WinUI.. You can see the games in action at games.xaml.dev or grab it right from the store. In this post, I'll break down how the rendering comes together and build a small example: a keyboard-controlled ship flying over a layered starfield. You really only need very little graphics infrastructure to get started. A few lines, circles, translucent colors, and a managing some drawing orders can take you a long way. Bringing XAML and immediate-mode rendering together Space Arcade is a WinUI application. For this tutorial, we'll combine two systems to build a similar little interactive app: System What it does XAML Layout, menus, buttons, score displays, and other normal application UI Win2D Draws the playfield: backgrounds, ships, terrain, projectiles, and effects Win2D is a hardware-accelerated 2D drawing API built",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://sharpgis.net/post/winui-tray-app-with-reactor",
+      "title": "Building a Windows Tray App by combining Microsoft.UI.Reactor and a Worker Project",
+      "description": "I wanted a small Windows app that lives in the tray instead of the taskbar, and minimizes/closes to the tray. This can be useful for building small service apps, while having a UI you can occasionally access to control settings etc. Here is the full process for setting that up step by step. 1. Start with a Worker project I started with the standard worker template. In a new project folder, create a worker project using the worker template: dotnet new worker I liked the Worker template for this because a tray app is really a background app first. The process needs to stay alive even when the window is hidden. 2. Retarget the project for Windows The next step was changing the target framework in the project file - we need this to be compatible with WinUI/Reactor and gives access to the APIs needed for windowing and tray behavior. Change the target framework in the project file to: <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework> 3. Add the UI packages After that I added the",
+      "date": "2026-06-30"
+    },
+    {
+      "link": "https://sharpgis.net/post/file-based-winui-apps-with-microsoft-ui-reactor",
+      "title": "File-based WinUI apps with Microsoft.UI.Reactor",
+      "description": "One of the things I've been wanting to try for a while was whether Reactor could work nicely with .NET file-based apps . Turns out: it can. The idea is pretty simple. Instead of creating a full project, you put everything in a single App.cs file, add a few #: directives at the top, and run it directly with `dotnet run`. The smallest example Here's a complete Reactor app in one file: #:property TargetFramework=net10.0-windows10.0.22621.0 #:property WindowsAppSDKSelfContained=true #:package Microsoft.UI.Reactor@0.1.0-* using Microsoft.UI.Reactor; using Microsoft.UI.Reactor.Core; using static Microsoft.UI.Reactor.Factories; ReactorApp.Run<App>(\"SingleFileReactor\", width: 900, height: 600); class App : Component { public override Element Render() { var (name, setName) = UseState(\"World\"); return VStack( Heading($\"Hello, {name}!\"), TextBox(name, setName, placeholderText: \"Your name\") .AutomationName(\"NameInput\") ).Padding(16); } } Save that as `App.cs`, then run: dotnet run App.cs -a x64 Th",
+      "date": "2026-06-21"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.vicentereyes.org/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.vicentereyes.org/deploying-cookiecutter-django-on-a-digitalocean-droplet-ubuntu-24-04-lts",
+      "title": "Deploying Cookiecutter Django on a DigitalOcean Droplet (Ubuntu 24.04 LTS)",
+      "description": "A no-fluff deployment runbook for getting a Cookiecutter Django project live on DigitalOcean using Docker and Traefik. Covers the full path from droplet provisioning to a working production deployment with SSL, plus the gotchas I keep hitting. Pre-flight Checklist Before touching the droplet, confirm: Cookiecutter Django project generated locally with production = Docker , Traefik (or Nginx), Postgres , and your email backend of choice (Mailgun, SendGrid, Anymail, etc.) Project pushed to a private GitHub repo Domain registered with DNS access DigitalOcean account ready Local SSH keypair ( ~/.ssh/id_ed25519 ) ready All .envs/.production/* files prepared locally (these are git-ignored and must be transferred separately) Required env files: .envs/.production/.django .envs/.production/.postgres Generate strong values for DJANGO_SECRET_KEY , DJANGO_ADMIN_URL , POSTGRES_PASSWORD , etc: python -c \"import secrets; print(secrets.token_urlsafe(64))\" 1. Spin Up the Droplet Image: Ubuntu 24.04 (LT",
+      "date": "2026-05-09"
+    },
+    {
+      "link": "https://blog.vicentereyes.org/automating-cloudflare-warp-based-on-wifi-ssid-linux-guide",
+      "title": "Automating Cloudflare WARP Based on WiFi SSID (Linux Guide)",
+      "description": "If you’re switching between networks with different trust levels—home, café, coworking space—you probably don’t want your VPN behavior to be static. This guide walks through a clean, system-level way to automatically connect or disconnect Cloudflare WARP depending on your WiFi network name (SSID) using NetworkManager on Linux. 🧠 Why This Matters Not all networks are equal: 🏠 Trusted WiFi (Home) → You may not need WARP ☕ Public WiFi → You definitely want WARP 🏢 Office networks → Might conflict with VPN routing Instead of manually toggling WARP every time, we can hook into network state changes and automate it. ⚙️ How It Works Linux systems using NetworkManager support dispatcher scripts —these are triggered automatically when network events occur (e.g., connecting to WiFi). We leverage this to: Detect the current SSID Apply conditional logic Toggle WARP accordingly via CLI 🔧 Step-by-Step Implementation 1. Ensure WARP CLI is Installed You should already have warp-cli available. If not, i",
+      "date": "2026-05-06"
+    },
+    {
+      "link": "https://blog.vicentereyes.org/hunting-disk-hogs-on-ubuntu-a-shell-script-for-finding-the-largest-files",
+      "title": "Hunting Disk Hogs on Ubuntu: A Shell Script for Finding the Largest Files",
+      "description": "Why this script exists If you've ever watched your free disk space quietly shrink over a few weeks of active development, you know the feeling: yesterday you had plenty of headroom, today your IDE is yelling about low disk space, and you have no idea what ate the difference. Active Node.js and Python projects are especially good at this — node_modules , build caches, .next directories, virtual environments, and compiled artifacts accumulate silently with every install and every build. This article walks through a bash script, find_largest_ files.sh , that scans a directory tree and writes the largest files to a timestamped text report. It's designed to be a first diagnostic tool when you're trying to answer the question \"where did all my disk space go?\" The script at a glance The full script is in find_largest_ files.sh . Here's what it does, step by step: Takes three optional arguments: search directory, number of results, and output filename. Validates that the search directory exist",
+      "date": "2026-04-21"
+    }
+  ]
+}

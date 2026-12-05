@@ -1,0 +1,23 @@
+{
+  "url": "https://haruska.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://haruska.com/writing/llms-and-free-software",
+      "title": "Large Language Models and Free Software",
+      "description": "The ability to write and modify software with large language models (LLMs) is a well-trodden topic. My opinions are still forming, but my current thinking is that LLMs allow individuals to actually exercise their software freedoms. At the same time, they turn the pull request (PR) into a source of maintenance debt for free software authors. For smaller projects, especially those with a single maintainer, that debt creates a risk of burnout. This can outweigh any benefit. Where I’m actually optimistic is on the advancement of Free (Libre) Software. 1 As a refresher, the four essential freedoms: 0: The freedom to run the program as you wish, for any purpose. 1: The freedom to study how the program works, and change it so it does your computing as you wish. 2: The freedom to redistribute copies so you can help others. 3: The freedom to distribute copies of your modified versions to others. GNU also notes that freedoms 1 and 3 require access to the source code. As a user of free software,",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://haruska.com/til/activerecord-custom-types",
+      "title": "ActiveRecord Custom Types",
+      "description": "In developing bracket-lab , I needed a 1-indexed bit field of 63 bits, stored as an unsigned 63-bit value in an int64 column. ActiveRecord’s custom types made this clean. A 1-indexed bit field means the 64th bit is significant but not as a two’s complement sign bit. Languages like Rust have nice unsigned integer types, but that’s not an option here. The data itself fits in u63 (positive i64 ) space, so my solution is to right-shift before storing to the DB and left-shift when reading. First, define the type at app/types . This folder is not auto-generated with rails new but is autoloaded at boot. app/types/shifted_bitwise_type.rb ruby class ShiftedBitwiseType < ActiveRecord :: Type :: BigInteger MAX_INT64 = 0x7FFFFFFFFFFFFFFF # DB → Ruby (reading) def deserialize ( value ) return 0 if value . nil? Integer ( value ) << 1 end # Ruby → DB (writing + WHERE clauses) def serialize ( value ) return nil if value . nil? ( Integer ( value ) >> 1 ) & MAX_INT64 end # User input → Ruby (attribute a",
+      "date": "2026-03-31"
+    },
+    {
+      "link": "https://haruska.com/til/bun-code-splitting-with-rails-propshaft",
+      "title": "Bun Code Splitting with Rails Propshaft",
+      "description": "I wanted to code-split a React component out of my Rails 8 app’s JavaScript bundle. The app uses Bun for JS bundling and Propshaft for asset serving. Unfortunately, both fingerprint chunked javascript assets breaking dynamic imports. Here’s how to configure Bun to work with Propshaft. Bun supports code splitting with splitting: true , but it requires format: \"esm\" which means the bundler emits import statements between chunks. The problem is Propshaft fingerprints assets, but it does not rewrite import paths inside JavaScript files. So the chunk references break at runtime. bun.config.js javascript const config = { sourcemap : \" external \" , entrypoints : [ \" app/javascript/application.ts \" ], outdir : path . join ( process . cwd (), \" app/assets/builds \" ), splitting : true , format : \" esm \" , publicPath : \" /assets/ \" , naming : { entry : \" [name].[ext] \" , chunk : \" [name]-[hash].digested.[ext] \" , }, }; publicPath: \"/assets/\" makes Bun emit absolute import paths matching where Pro",
+      "date": "2026-02-24"
+    }
+  ]
+}

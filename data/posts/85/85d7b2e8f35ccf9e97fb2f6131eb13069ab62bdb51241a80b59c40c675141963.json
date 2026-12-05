@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.urbansedlar.com/feed",
+  "posts": [
+    {
+      "link": "https://blog.urbansedlar.com/archives/49907",
+      "title": "Eclipse 2026",
+      "description": "I remember the 1999 eclipse – those were different times. Information was scarce (for a kid, at least) and equipment was hard to come by. I still tried though – equipped with my father’s Praktica camera, a 200mm lens and a DIY mylar filter, but I managed to miss the totality by a couple of kilometers. This year was the first time since 1999 that it happened in the continental Europe again. But, aptly for the current times, it also felt like an instant meal, with last minute orders of glasses and filters, last minute location scouting, and a resigned sense of “if we miss it, we miss it” that only comes with age. We went to Valencia (easy to travel and the family likes it), but it was close to the edge of the totality band and only got 1 minute of totality. What’s more, the sun was quite low in the sky, about 4.5°, so it would not be visible in most of the city. The official recommended location was at the Malvarrosa beach. Shademap showed poor conditions We had no desire to attend such",
+      "date": "2026-08-16"
+    },
+    {
+      "link": "https://blog.urbansedlar.com/archives/49880",
+      "title": "Cisco AnyConnect with TouchID on MacOS",
+      "description": "Quite annoying that AnyConnect doesn’t support TouchID on MacOS, so you need to type in your password every time. But there’s a fix: AnyConnect also has a command-line version, the util is located in /opt/cisco/anyconnect/bin/vpn It is interactive, so upon invoking you must enter your username and password This can be done by piping the username and password to the vpn utility To prevent having your password in plaintext, you can use the command-line password manager pass that saves secrets in encrypted GPG files: https://www.passwordstore.org/ However this means you now need to enter the GPG secret on every connect To solve this, install and configure the pinentry-touchid utility that replaces the built-in CLI dialog and saves the secret in the Keychain https://jorgelbg.me/2021/08/introducing-pinentry-touchid/ Voila, now you can connect using TouchID The following helper script from Superuser 1 is useful to easily control the vpn status: #!/bin/bash # Easily connect to Cisco AnyConnec",
+      "date": "2023-02-08"
+    },
+    {
+      "link": "https://blog.urbansedlar.com/archives/49854",
+      "title": "Cassandra auto-expiring data",
+      "description": "Just found a beautiful feature of Cassandra — a single update that: performs an upsert (insert or update), so there’s no need to check for existing data ensures items are unique — because we’re using a set { … } and takes care of individual item expiration: each item is valid only 2 weeks, after that it is removed, and when there are no more items left, the row is removed as well UPDATE covid_contact_tracing USING TTL 1209600 SET people_met = people_met + {'alice','charlie'} WHERE user = 'bob'; Seems to behave exactly as expected: If Bob meets Alice multiple times, each time Alice’s the TTL is reset to 2 weeks After 2 weeks Alice indeed expires and is removed from the set When all contacts expire, Bob is also removed There are drawbacks, however: There’s no way to query a TTL of a collection (set/list/map) item — so you can never know how long it has to live. Or if it has a TTL set at all. If you have existing items without TTL, they have to be reinserted with TTL; this means tons of w",
+      "date": "2020-04-28"
+    }
+  ]
+}

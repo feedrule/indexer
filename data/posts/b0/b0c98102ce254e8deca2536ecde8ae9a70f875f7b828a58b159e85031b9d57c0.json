@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.davidje13.com/posts.rss",
+  "posts": [
+    {
+      "link": "https://blog.davidje13.com/kernel-panic/",
+      "title": "Kernel Panic",
+      "description": "Yesterday, I tried to load up one of my reference sites only to be met by a perpetual loading spinner. To keep costs low I run my sites from a single t3.micro EC2 instance, so it’s never going to have 100% uptime. But within that constraint the server should be pretty robust; only being unavailable while restarting after installing updates. Having the site remain down for more than a few seconds is pretty unusual. Before jumping in to the issue, a selection of the things I’ve done which should keep the server running most of the time: It’s based on Debian, which has a reputation for being rock-solid; The applications it runs are set up as services which will automatically restart if they fail; Everything updates automatically to avoid security issues; Tasks execute under separate users with minimal permissions to reduce the impact if there is a security breach; And on top of that, there are some AWS rules in place to automatically reboot or recover the instance if something breaks. But",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://blog.davidje13.com/zip-file-server/",
+      "title": "Serving Compressed Files From ZIPs",
+      "description": "One of the cooler (in my very uncool opinion) features of web-listener is the ability to serve gzip -encoded data directly from regular .zip archives , without needing to use lots of memory or create temporary files. This article will explain what this means and why this is possible. HTTP Content-Encoding When serving files over HTTP, clients can send an Accept-Encoding header, listing the types of compression which they support. Most modern browsers support these encodings: gzip deflate br (Brotli) zstd Other tools like curl and wget typically support gzip and deflate . The server can choose to compress the content using one of the requested encodings, and send a response with the Content-Encoding header showing the chosen compression type. This can be done using “online” compression, but for static content it is more efficient to store pre-compressed files. As an example: in NGINX this can be achieved using ngx_http_gzip_static_module , which will look for sibling .gz (gzip) files wh",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://blog.davidje13.com/svg-fireworks-filters/",
+      "title": "Fireworks Effects as SVG Filters",
+      "description": "Macromedia Adobe Fireworks was a fantastic drawing tool. I used it extensively: for websites, game graphics, UI mockups, icons, and more. Sadly, as is the case for all good things, it was killed by a large corporation. To access my old files, I’ve been building a tool which can convert Fireworks images into SVG, both for loading in modern editors, and for using as-is. As part of this project, I needed to implement a wide variety of fill effects and filters. I’ve tried to make these somewhat faithful to Fireworks’ behaviour, while also supporting high-resolution rendering and correct alpha channel handling (something which the original filters often got wrong). This article assumes you already have some familiarity with SVG in general and SVG filters in particular, and you’re curious to see how certain effects can be achieved. So without further ado, a rundown of the effects and how I implemented them in SVG, loosely ordered by difficulty: Drop Shadow with Knockout Inner Shadow Inner Sh",
+      "date": "2026-10-18"
+    }
+  ]
+}

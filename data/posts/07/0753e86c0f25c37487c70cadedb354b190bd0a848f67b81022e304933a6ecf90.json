@@ -1,0 +1,23 @@
+{
+  "url": "https://sleeplessbeastie.eu/index.xml",
+  "posts": [
+    {
+      "link": "https://sleeplessbeastie.eu/2026/12/01/how-to-interactively-execute-command-output-line-by-line/",
+      "title": "How to interactively execute command output line by line",
+      "description": "Use a shell script to generate commands and confirm each one before executing it. Generate commands using a shell script. I am using shell script that will output command needed to prepare blog post after it is no longer a draft. $ ./scripts/hg_move.sh mv \"content/posts/2026/draft-1779027833.md\" \"content/posts/2026/2026-09-15-how-to-inspect-package-changelog.md\" Read each line and confirm before executing it. $ ./scripts/hg_move.sh | while read line; do echo \"$line\" read -p \"^-- Execute? [y/N] \" confirm < /dev/tty [[ \"$confirm\" == \"y\" ]] && eval \"$line\" done mv \"content/posts/2026/draft-1779027833.md\" \"content/posts/2026/2026-09-15-how-to-inspect-package-changelog.md\" ^-- Execute? [y/N] y This approach works with any command that outputs one operation per line.",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://sleeplessbeastie.eu/2026/11/24/how-to-determine-docker-image-entrypoint-command/",
+      "title": "How to determine Docker image entrypoint command",
+      "description": "Use docker image inspect and jq to determine the entrypoint command of any Docker image. List Docker images. $ docker image list vllm/vllm-openai v0.20.2-x86_64 e569e9c4ff3b 5 days ago 23.3GB vllm/vllm-openai v0.11.0-x86_64 ee2917e260bb 7 months ago 25.9GB Inspect entrypoint of the vllm/vllm-openai:v0.20.2-x86_64 image. $ docker image inspect vllm/vllm-openai:v0.20.2-x86_64 | \\ jq '.[0].Config.Entrypoint' [ \"vllm\", \"serve\" ] Inspect entrypoint of the vllm/vllm-openai:v0.11.0-x86_64 image. $ docker image inspect vllm/vllm-openai:v0.11.0-x86_64 | \\ jq '.[0].Config.Entrypoint' [ \"python3\", \"-m\", \"vllm.entrypoints.openai.api_server\" ]",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://sleeplessbeastie.eu/2026/11/17/how-to-expose-a-proxmox-vm-id-to-the-guest-os/",
+      "title": "How to expose a Proxmox VM ID to the guest OS",
+      "description": "Pass a virtual machine ID to its guest operating system using the SMBIOS serial field. List virtual machines. $ sudo qm list VMID NAME STATUS MEM(MB) BOOTDISK(GB) PID 670120 k0s running 4096 50.00 1960321 670121 k0s-1 stopped 4096 50.00 0 670122 k0s-2 stopped 4096 50.00 0 670123 k0s-3 stopped 4096 50.00 0 Configure the SMBIOS serial field using the VM ID encoded in base64. $ sudo qm set 670120 --smbios1 uuid=9b5fdd20-707f-4526-b60d-ab289f4ef23b,serial=$(echo -n 670120 | base64),base64=1 update VM 670120: -smbios1 serial=NjcwMTIw,uuid=9b5fdd20-707f-4526-b60d-ab289f4ef23b,base64=1 The base64=1 option tells Proxmox to decode the serial value before passing it to the virtual machine. Reboot the virtual machine to apply the change. $ sudo qm reboot 670120 Verify the serial number from inside the guest operating system using the QEMU guest agent. $ sudo qm guest exec 670120 -- bash -c \"dmidecode -s system-serial-number\" { \"exitcode\" : 0, \"exited\" : 1, \"out-data\" : \"670120\\n\", \"out-truncated\"",
+      "date": "2026-11-17"
+    }
+  ]
+}

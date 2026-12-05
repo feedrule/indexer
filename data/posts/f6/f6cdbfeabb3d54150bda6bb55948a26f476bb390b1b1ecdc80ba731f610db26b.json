@@ -1,0 +1,23 @@
+{
+  "url": "https://enterpriseadmins.org/blog/feed/",
+  "posts": [
+    {
+      "link": "https://enterpriseadmins.org/blog/virtualization/does-vlcms-power-off-remediation-option-gracefully-shut-down-vms/",
+      "title": "Does vLCM’s “Power Off” Remediation Option Gracefully Shut Down VMs?",
+      "description": "A customer recently asked me a question about vSphere Lifecycle Manager (vLCM) image updates on a standalone ESXi host. It’s a good one, and the documentation didn’t completely answer it. The Question Their manual patching workflow looked like this: Right-click each VM > Power > Shut Down Guest OS Wait for all VMs to finish shutting down Remediate the host Power the VMs back on They wanted to know whether vLCM could handle this for them. In the image remediation settings, the VM power state options are: Do not change power state (default) Suspend to disk Suspend to memory Power Off Power Off looks like the match, but the name is ambiguous. In vSphere, “Power Off” and “Shut Down Guest OS” are two different operations. Power Off is the equivalent of pulling the plug. Shut Down Guest OS asks VMware Tools to cleanly shut down the operating system. So which one does vLCM use? The documentation lists the four options but doesn’t clarify what Power Off does under the covers. The Lab Test I te",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://enterpriseadmins.org/blog/scripting/migrating-salt-minions-to-a-new-master/",
+      "title": "Migrating Salt Minions to a New Master",
+      "description": "This is a follow-up to a previous post , where I stood up a new single-node VMware Salt deployment to replace my old Aria Automation Config setup. This post covers the actual cutover: moving every existing minion in the homelab from the old master ( cm-config-01 ) to the new one ( cm-vcfsalt-01 ). The Salt minion can be manually installed on a system or included as part of the VMware Tools install. When deployed through VMware Tools, settings are typically configured by advanced settings on the VM, instead of maintaining configuration files inside of the VM. From my prior setup, I had a mismatch of configurations, with some VMs using manually installed, older versions of the minion, and other VMs using the VMware Tools option. As part of this migration, I wanted to standardize on one option and decided on the VMware Tools path. Step 1: Inventory what’s currently configured Before changing anything, I pulled a report of every VM’s current master setting via PowerCLI. This is limited to",
+      "date": "2026-09-24"
+    },
+    {
+      "link": "https://enterpriseadmins.org/blog/virtualization/replacing-aria-automation-config-with-vmware-salt-single-node-in-my-homelab/",
+      "title": "Replacing Aria Automation Config with VMware Salt (Single-Node) in My Homelab",
+      "description": "A couple of years ago I ran SaltStack Config (later rebranded Aria Automation Config) in my homelab for automated Linux patching. For various reasons, I stopped maintaining it and reverted to rather infrequent, manual patching. Recently I decided it was time to get back into automated patching. My old Salt deployment had been neglected for some time so instead of just restarting it, I decided to setup VMware Salt (the productized version included in the Advanced Cyber Compliance addon), from scratch. Picking a deployment model VMware Salt supports a few deployment topologies. For a homelab, the choice was easy: the single-node (all-in-one) model, where the Salt Master, Salt RaaS server (including Postgres and Valkey/Redis), all run on one VM. It’s the simplest option to stand up since there’s only one VM, but it’s worth knowing the trade-offs before you commit to it even for a lab: Everything competes for the same CPU/RAM/disk I/O, so it can bog down under heavy load (lots of minions,",
+      "date": "2026-09-24"
+    }
+  ]
+}

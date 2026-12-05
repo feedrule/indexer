@@ -1,0 +1,23 @@
+{
+  "url": "https://slaptijack.com/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://slaptijack.com/articles/make-background-jobs-safe-to-redeliver.html",
+      "title": "Make Background Jobs Safe to Redeliver",
+      "description": "The worker updates the account balance, commits, and dies before it acknowledges the job. The queue still has work as far as the broker is concerned. The database already has a new balance. When another worker gets the delivery, should it add the credit again? That little gap between committing work and acknowledging it is where a background job earns its reliability. Design the second attempt to find the result of the first one. Then a worker can crash at the worst possible moment without making the customer the reconciliation system. Give the business operation a durable identity Start by deciding what may happen only once. In this example, it is the credit authorized for one particular service adjustment. Assign an operation ID when that adjustment is accepted and persist it alongside the authorized amount and account. Every enqueue retry, worker retry, and manual replay of that adjustment carries the same ID. A second legitimate adjustment gets its own ID even if the numbers are id",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://slaptijack.com/articles/reject-excess-requests-before-a-service-runs-out-of-capacity.html",
+      "title": "Reject Excess Requests Before a Service Runs Out of Capacity",
+      "description": "A service can be very busy doing work its callers have already abandoned. Requests wait for a connection, wait for a worker, wait for the database, and finally execute after the caller's deadline. Meanwhile, fresh requests join the same queues. Accepting everything is a policy. It is usually a terrible overload policy. Admission control gives the service an earlier decision: can this request enter the protected work path with a reasonable chance of completing usefully? If the answer is no, reject it before it consumes the resources needed by work already in progress. The engineering task is to choose that boundary, make waiting finite, and tell callers what happened. Find the resource you are protecting Start with the bottleneck, rather than a convenient requests-per-second number. A cached lookup and a large export may arrive through the same listener while placing very different demands on CPU, memory, database connections, and downstream services. Google SRE's overload chapter expla",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://slaptijack.com/articles/verify-a-certificate-renewal-before-the-old-certificate-expires.html",
+      "title": "Verify a Certificate Renewal Before the Old Certificate Expires",
+      "description": "A certificate authority issued the replacement. The renewal job exited successfully. The certificate on disk has a reassuring expiration date. None of that proves your customers are receiving it. The awkward failure is a successful renewal followed by an incomplete deployment: a proxy that never reloaded, an old load-balancer listener, or a second region still serving the previous certificate. Everything looks healthy until the old certificate expires and a supposedly finished maintenance task becomes an incident. Treat renewal as a delivery workflow with an observable result. The result is a valid, intended certificate served on every required client path, with enough time remaining to repair a failed rollout. Inventory the places that terminate TLS Start with the connection path, not the directory containing the certificate files. A public hostname might terminate at a CDN, a regional load balancer, an ingress proxy, or the application itself. Some systems terminate TLS more than onc",
+      "date": "2026-11-23"
+    }
+  ]
+}

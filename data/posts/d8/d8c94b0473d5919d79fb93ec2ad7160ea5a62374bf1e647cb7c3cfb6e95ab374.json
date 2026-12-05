@@ -1,0 +1,23 @@
+{
+  "url": "https://feyor.sh/atom.xml",
+  "posts": [
+    {
+      "link": "https://feyor.sh/blog/nixos-bringup-on-an-alibaba-riscv-board/",
+      "title": "NixOS bring-up on an Alibaba RISC-V board",
+      "description": "In the process of scouring Alibaba for a cheap Versal devkit, I unexpectedly came into possession of a Zhihe Computing A210 RISC-V SoC . 1 It’s a cool board: there’s a ridiculous amount of IO exposed by the baseboard, not to mention 8 cores clocked at 1.9 GHz is nothing to sniff at for a RISC-V CPU. I’m not sure I could recommend buying any RISC-V SoC currently 2 , but all these distros that are starting to support RISC-V need to run tests somewhere that isn’t Spike/QEMU. I decided to make this board into a NixOS build server so I could learn more about the state of RISC-V support in NixOS and to get some practice in Linux bringup. My complete A210 NixOS configuration can be found here ; I confirmed sound, HDMI, Bluetooth/Wi-Fi, ethernet, and the GPU were all working, but YMMV. I use NixOS btw Nix makes cross compiling to RISC-V a breeze: Nix pkgs = import { system = \"x86_64-linux\" ; crossSystem . system = \"riscv64-linux\" ; }; It really is that easy—building pkgs.hello will produce a b",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://feyor.sh/blog/infecting-the-steam-link-with-nixos/",
+      "title": "Infecting the Steam Link with NixOS",
+      "description": "While rummaging through my closet the other day I discovered a Steam Link I had bought on flash sale way back in 2018 still dutifully humming away all these years later. It occured to me that having an always-on low power Arm device with Ethernet, WiFi, Bluetooth, and several USB ports would be handy, so thus began my journey to get NixOS running on the Steam Link. As it turns out, a fellow named fijam already figured out the hard parts involved in running a custom Linux distro on the Steam Link. The most notable obstacle is that the bootloader will only boot kernels signed by Valve; to get around this, we can boot into the Valve-blessed kernel and then kexec our new kernel. However, the kernel shipped with the Steam Link was not built with CONFIG_KEXEC enabled. This is where things get really clever: we can cobble the pertinent kexec source files into a minimal kernel module that adds the kexec syscall to the running system! Several people have successfully used this technique to get",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://feyor.sh/writeups/kernel-rop/",
+      "title": "kernel-rop (hxp CTF 2020)",
+      "description": "This challenge was my first experience with kernel pwn, and I’ve got to say it’s a pretty good introduction! Description Security is difficult, and defenses should be always taken with a grain of salt. Who would win? A buffer overflow or The Hottest Linux Defenses? Flag is in /dev/sda . Files kernel-rop-bf9c106d45917343.tar.xz Solution We’re given the kernel image vmlinuz and the initramfs.cpio.gz ; let’s see what we’re working with: Bash extract-vmlinux vmlinuz > vmlinux file vmlinux vmlinux: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), too many section (36140) Bash mkdir -p initramfs; cd initramfs zcat ../initramfs.cpio.gz | cpio -id --quiet ls bin etc hackme.ko init root sbin usr Bash pwn checksec ./initramfs/hackme.ko 2>& 1 [*] './initramfs/hackme.ko' Arch: amd64-64-little RELRO: No RELRO Stack: Canary found NX: NX enabled PIE: No PIE (0x0) Stripped: No Debuginfo: Yes Let’s load hackme.ko into IDA: C ssize_t __fastcall hackme_read (file * f, char * data, size_t size, loff_t",
+      "date": "2026-10-06"
+    }
+  ]
+}

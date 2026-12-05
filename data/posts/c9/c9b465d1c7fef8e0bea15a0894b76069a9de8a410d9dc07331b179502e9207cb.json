@@ -1,0 +1,23 @@
+{
+  "url": "https://planetozh.com/feed/",
+  "posts": [
+    {
+      "link": "https://planetozh.com/blog/2026/10/a-per-repo-untracked-gitignore-local/",
+      "title": "A per-repo, untracked `.gitignore-local`",
+      "description": "You have files that you want to ignore, but that have no business being in the project's .gitignore : a a local test script, some draft assets. Adding them to .gitignore would mean committing your personal clutter for everyone. Leaving them alone means git status keeps nagging about untracked files. Git has a built-in answer for this, .git/info/exclude , but it's tucked away inside .git/ where I never look, and I tend to forget what's in it. I wanted something visible, right at the root of the repo, that works the same way in all my local repositories. Step 1: a global excludes file Git lets you define an additional ignore file with core.excludesfile . Most people point it to a global file in their home directory. The trick here is to give it a relative path instead: git config --global core.excludesfile .gitignore-local Every repo now can have its own optional .gitignore-local , read just like a regular .gitignore , but never shared. There's one catch: the .gitignore-local file itself",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://planetozh.com/blog/2026/06/allowing-weird-characters-in-yourls-short-urls/",
+      "title": "Allowing weird characters in YOURLS short URLs",
+      "description": "One of the most recurring support requests we get for YOURLS goes like this: \"How do I get a - (or a / , or a : ) into my keywords?\" People want pretty customshort URLs like sho.rt/my-talk or sho.rt/v2:final , and by default YOURLS won't let them. The short answer is \"use the get_shorturl_charset filter.\" The long answer is that, depending on the character, that filter is either the whole solution or just the start of one. Here's why, with the colon as the interesting case. The easy case: the hyphen YOURLS ships with a bundled core plugin for the hyphen, and it's trivial code: basically add - to the allowed character set. // Add hyphen to the allowed character set yourls_add_filter( 'get_shorturl_charset', 'ozh_hyphen_in_charset' ); // Unless we are crafting a random keyword yourls_add_action( 'add_new_link_create_keyword', function() { yourls_remove_filter( 'get_shorturl_charset', 'ozh_hyphen_in_charset' ); } ); function ozh_hyphen_in_charset( $in ) { return $in . '-'; } So, a lot of",
+      "date": "2026-06-23"
+    },
+    {
+      "link": "https://planetozh.com/blog/2026/06/my-favorite-git-alias/",
+      "title": "My favorite Git alias",
+      "description": "My favorite git alias: gcm to git checkout main|master, fetch, and pull # checkout to default branch gcm() { git fetch && git checkout $(git remote show origin | sed -n '/HEAD branch/s/.*: //p') } (Put this in your .bashrc or something)",
+      "date": "2026-06-16"
+    }
+  ]
+}

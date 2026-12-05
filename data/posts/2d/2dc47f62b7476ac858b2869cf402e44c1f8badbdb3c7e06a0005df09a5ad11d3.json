@@ -1,0 +1,23 @@
+{
+  "url": "https://lalitm.com/index.xml",
+  "posts": [
+    {
+      "link": "https://lalitm.com/post/buildprof/",
+      "title": "I made a build visualizer to understand Bun’s compile times",
+      "description": "I built buildprof (Github), an open-source tracing tool that shows where the time goes when you compile software on Linux. Here’s a realtime video of it profiling a clean build of ripgrep: Watch the buildprof demo Sometimes, builds are slow because there is simply a lot of code to compile. But more often than not, there are fixable problems: poor parallelism, repeated work, dependency downloads or a huge compiler/linker invocation. buildprof makes all of this clearly visible, so you can see what’s worth investigating and optimizing. You run it by putting buildprof -- in front of any build command you already use: buildprof -- make -j16 buildprof -- cargo build buildprof -- ninja -C out/target buildprof -- just build buildprof -- ./dev/custom-build-script.sh buildprof records every process your build command launches, including their subprocesses (and their subprocesses…), and lays them out on one timeline. Time moves from left to right, bar width shows duration, and child processes app",
+      "date": "2026-09-12"
+    },
+    {
+      "link": "https://lalitm.com/post/code-comments-are-a-model-fingerprint/",
+      "title": "Opus 5 doesn't use em-dashes in code comments",
+      "description": "I’ve been using Opus 5 as my main coding for the last few days 1 , and I noticed something odd: the code comments stopped using em-dashes; everything is double hyphens ( -- ) now. Instead of going off a gut feeling, I decided to actually run some checks. agentsview indexes all my conversations into a SQLite database, so this kind of question is just a query away. Here’s the chart: Seems pretty clear to me! But you might say “maybe it’s not the model, maybe it’s something else”. Well actually the cleanest evidence came from a session where I switched from Fable to Opus 5 mid-conversation and didn’t touch anything else. Looking at just that session, Fable produced 11 em-dashes in comments. Opus 5 produced 36 double hyphens. I didn’t touch anything else. What I find genuinely strange is that this only affects code comments. My chat replies still have just as many em-dashes as ever. So maybe something was tweaked when training for code-generation in particular? I don’t like Opus 5 but I ra",
+      "date": "2026-08-18"
+    },
+    {
+      "link": "https://lalitm.com/post/pytorch-profiles-perfetto/",
+      "title": "PyTorch profiles are going to look much better in Perfetto",
+      "description": "PyTorch profiles are going to look much better in the next release of Perfetto. Last time, I explained how PyTorch’s profiler emits events that overlap in ways that are technically forbidden by the Chrome JSON Trace Event spec. As a result, Perfetto used to drop these events on the floor. In the last release we stopped doing that, keeping all the events and merging the overlapping ones back together for display. Unfortunately, this fix is more of a workaround: in practice, the trace simply does not record which events contain which, so we have to guess how they should be nested. So exactly as I had expected, we received a bug report complaining of poor rendering. Our rendering algorithm for slices (the bars on the timeline), one we had used for years, computed a bounding box around every stack, processed those boxes in start-time order, and placed each into the lowest free rows. It works, but in the pathological case a wide, shallow event could start first, occupy the width of the trac",
+      "date": "2026-08-17"
+    }
+  ]
+}

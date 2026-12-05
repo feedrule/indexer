@@ -1,0 +1,23 @@
+{
+  "url": "https://milanjovanovic.tech/rss/feed.xml",
+  "posts": [
+    {
+      "link": "https://milanjovanovic.tech/blog/claude-code-sandbox-vps",
+      "title": "I Gave Claude Code Its Own VPS and Locked It in a Sandbox",
+      "description": "You can run Claude Code unattended on a VPS by putting it in a Docker dev container with a default-deny firewall, where it works without permission prompts. It only sees the repo you mount into it, and its web traffic only reaches the hosts you allow. Remote Control lets you send it tasks from your phone. Where do you run Claude Code today? For most of us, it's the laptop that also holds our SSH keys, cloud credentials, and every repo we can push to. I think that's the wrong place for an agent, especially on commercial work. When I let nine AI agents rebuild a .NET app on my machine, one of them ran a bad git command in my main checkout and deleted an untracked file. I also want to give Claude a task, close my laptop, and check on it from my phone. So I gave it its own VPS. From my phone, I asked it to build a live dashboard of that server. In under three minutes, the dashboard was running. Claude never stopped to ask for permission, because I turned the prompts off. I only do that bec",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://milanjovanovic.tech/blog/csharp-union-types-vs-result-pattern",
+      "title": "Can C# 15 Union Types Replace the Result Pattern?",
+      "description": "Yes, C# 15 union types can replace the Result pattern . A generic union Result<T>(T, Error) works like the Result class, and a validation decorator still works with it. To have the compiler catch a new failure, give each failure its own type in a union and wrap it in a generic Outcome<T, TError> . I've returned expected failures with the Result pattern for years. Instead of throwing an exception, a method returns an object that holds either a value or an Error . In May, I gave you a quick tour of union types while they were still in preview. Now they've shipped with C# 15 and .NET 11. So I took one of my use cases and rewrote it with a generic union. Then I added a new failure to see what the compiler catches. The Use Case With a Result The use case reserves an apartment for a range of dates. The command carries the apartment and the two dates: public sealed record ReserveBooking(Guid ApartmentId, DateOnly Start, DateOnly End); It can fail in two ways: the apartment doesn't exist, or t",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://milanjovanovic.tech/blog/ef-core-11-split-query-redundant-join",
+      "title": "EF 11 Drops a Redundant Join From Split Queries",
+      "description": "EF 11 stops joining reference navigations in the collection statements of a split query and drops their keys from ORDER BY . The database can't remove those joins on its own, and EF 11 still keeps one for a required reference that isn't included first. In my PostgreSQL benchmark, a query with one reference got 7 to 11 percent faster, and one with four got 21 to 24 percent faster. Back in September 2022, in the third (yes, 3rd) issue of this newsletter, I wrote about EF query splitting . I was fixing a problematic query with two levels of Include that kept timing out. Using AsSplitQuery fixed it. A split query loads each included collection with its own SQL statement instead of one big JOIN . But each of those extra statements also carried a JOIN it didn't need, and the database can't optimize it away. EF 11 fixes this, so I had to give it a try and measure if this gives a performance improvement. How much depends on the number of references, so I measured it with one and with four. Wha",
+      "date": "2026-11-14"
+    }
+  ]
+}

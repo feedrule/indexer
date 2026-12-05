@@ -1,0 +1,23 @@
+{
+  "url": "https://tenderlovemaking.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://tenderlovemaking.com/2026/10/18/static-analysis-for-the-uninitialized/",
+      "title": "Static Analysis for the Uninitialized",
+      "description": "I really enjoy learning new things in my free time. Lately I’ve been studying this book on Static Program Analysis . The book is very good, but some of the formulas are quite dense so I like to try writing them out in code. The chapter I’m currently reading (chapter 9) has a section on finding possibly-uninitialized variables using bipartite graphs. I’ve found it to be quite enjoyable, so in this post I would like to describe, in my own words, how to do it. We’ll start by analyzing some code from a toy programming language the book uses called “TIP”, and then we’ll use the techniques we developed to analyze some Ruby code. In other words, we’re going to write a program to analyze programs. We’re really going to be meta-programmers today! Uninitialized variables in TIP The TIP programming language is like a very very simplified version of JavaScript. Below is the code we’ll be analyzing: var a , b , c ; // a, b, c a = input ; // b, c b = a + c ; // b, c if ( input ) { // b, c c = 1 ; //",
+      "date": "2026-10-19"
+    },
+    {
+      "link": "https://tenderlovemaking.com/2026/09/11/what-a-time-to-be-alive/",
+      "title": "What a time to be alive",
+      "description": "Today Reuters and the Wall Street Journal both reported about rogue AI agents at OpenAI attacking RubyGems.org. https://www.rubyhack.ai/ has an amazing writeup, and you should read it. I just wanted to make a quick post about it because it’s wild . TL;DR: It seems like OpenAI Bots knew about the RubyGems caching vulnerability , tried to take advantage of it, and at the same time ran some weird web scraping code on RubyDoc.info. Back in May, socket.dev reported about a “GemStuffer Campaign” where someone (I guess OpenAI) was uploading tons of junk gems to RubyGems.org. For some reason, the gems would scrape UK government websites, then repackage the data as gems, and attempt to upload them to RubyGems . I honestly didn’t think much about this (or even look into it) until Sydney Von Arx and Spencer Kitts (both co-authors on https://www.rubyhack.ai ) contacted me asking about RubyGems. I thought the claims they were making were completely outlandish until I actually read the code in these",
+      "date": "2026-09-12"
+    },
+    {
+      "link": "https://tenderlovemaking.com/2026/07/15/detecting-full-table-scans-with-sqlite/",
+      "title": "Detecting Full Table Scans With SQLite",
+      "description": "I’m at RubyConf this week, and it’s great! I recently read that lobste.rs is now running on SQLite . One part from the post caught my attention: I wish we could say in a test, “Fail if you encounter any full table scans”. Which would have caught the perf issues we experienced during the first deploy. SQLite collects information about prepared statements and exposes those statistics though an API . The upshot of this is that we can tell whether a statement did a full table scan after executing the statement without using an EXPLAIN . Here’s an example program that demonstrates detecting a query did a full table scan: db = SQLite3 :: Database . new( \":memory:\" ) db . execute( \"CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, age INTEGER)\" ) # Insert a bunch of records 1_000 . times do | i | db . execute( \"INSERT INTO users (name, age) VALUES (?, ?)\" , [ \"user #{ i } \" , i % 100 ] ) end def query (db) # Prepare a statement and query it stmt = db . prepare( \"SELECT * FROM users WHERE",
+      "date": "2026-07-15"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "http://xlark.sdf.org/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "RHEL on Raspberry Pi 4 and provisioning with Satellite",
+      "description": "Introduction I need a few more machines in my lab (who doesn’t?), and normally I’d just create more virtual machines on one of my big servers. But those servers are at capacity, and the prices on new servers (and especially RAM) is really high. Also, those large servers tend to use a lot of energy and have heavy cooling requirements. This means lots of heat and noisy fans. I want to minimize the heat and noise I add. The room I have dedicated to servers is generally 5-10 degrees farenheit warmer than the rest of my house and I can hear the fan noise from adjacent rooms. I’m wondering if, instead of a big server, having a fleet of very inexpensive small machines could work better? I’ve experimented with running silent, low heat systems long ago when VIAs C3 and Intel Atom in Micro-ITX formats were en vogue. At the time, those systems disappointed me in terms of performance. Now, almost 2 decades later, I figure it’s worth another try. In 2026, it seems like the way forward for inexpensi",
+      "date": "2026-01-27"
+    },
+    {
+      "link": null,
+      "title": "K8s PVs, NFS and ACLs and avoiding umask changes.",
+      "description": "I ran into an issue recently with my Tekton Pipelines with PersistentVolume Permissions. I needed my pods to create files with the group write bit set. Essentially, I needed a umask of 0002, but my pods were running with umask of 0022. I was afraid I was going to have start twiddling around with umasks for my Tekton tasks, but instead found that I could solve my issue using Linux Access Control Lists (ACLs). ACLs are not often used on Linux, but can be quite powerful. For this article, the relevant feature is the ability to set default permissions for created files. These ignore the current processes umask and act as a directory specific umask. The Setup My PersistentVolumes were NFSv4 shares exported from a RHEL8 host, so I would need to set these ACLs on directories exported from that server. Here is the normal behavior: nfs-server# cd /path/to/nfs_share nfs-server# umask 0022 <- Files should be created rwxr-x-r-x nfs-server# getfacl . # file: . # owner: root # group: root # flags: -",
+      "date": "2024-01-19"
+    },
+    {
+      "link": null,
+      "title": "Renaming RAID Devices",
+      "description": "I learned recently that software RAID devices under Linux can have friendly names. I had never specified a name when creating arrays. I’ve been recently updating my fileserver to RHEL 8 and working with the original array I created in 2015 and documented in my post: RAID 6 and LVM . In the original version of that post, I did not specify a name. I’ve found that naming my RAID volumes has a great benefit when reinstalling the system via Kickstart, which I’ll write about more in detail later. So, my RAID volumes are unnamed….how do I give them a name? First, let’s look at our RAID volume using the mdadm --detail command: # mdadm --detail /dev/md200 /dev/md200: Version : 1.2 Creation Time : Thu Sep 24 17:47:54 2015 Raid Level : raid6 Array Size : 3906521088 (3.64 TiB 4.00 TB) Used Dev Size : 976630272 (931.39 GiB 1000.07 GB) Raid Devices : 6 Total Devices : 6 Persistence : Superblock is persistent Intent Bitmap : Internal Update Time : Thu Jun 9 03:11:45 2022 State : clean Active Devices",
+      "date": "2022-06-17"
+    }
+  ]
+}

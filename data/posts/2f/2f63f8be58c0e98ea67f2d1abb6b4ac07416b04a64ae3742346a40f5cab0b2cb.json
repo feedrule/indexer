@@ -1,0 +1,23 @@
+{
+  "url": "https://ahoneybun.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://ahoneybun.net/posts/mobile-linux-2025/",
+      "title": "A 2025 review of Mobile Linux with postmarketOS v25.12",
+      "description": "Note This was tested on a OnePlus 6T using Phosh as the desktop/shell. I purchased this phone from Swappa just for running Mobile Linux. Donations I'd like to start this post off by saying I HIGHLY recommend donating to postmarketOS if you want devices to have a second life once Android support is dropped or if you want them to be Linux first (not Android) first! postmarketOS Donation page Hardware This is an updated table based on my testing with v25.12: Core Feature Status Wi-Fi/Bluetooth Works Touchpad Works Touch Screen Works Fingerprint Reader Works Cameras Basic Speakers Works Headphone port N/A USB-C port Works SIM Slot Not tested work but not ideal quality Cameras Both work but they are not fully color and the quality is not best but I did not test them on Android using this hardware. Wi-Fi and Bluetooth I was able to connect to my home network without issues. Speakers The speakers work and sound great! Battery Checking upower -d shows the following information: Device: /org/fr",
+      "date": "2025-12-31"
+    },
+    {
+      "link": "https://ahoneybun.net/posts/forgejo-runners/",
+      "title": "Welcome to Forgejo and it's Runners",
+      "description": "CI (Continuous Integration system) I have been using some form of a CI either in GitHub or recently GitLab with it's CI but not with Forgejo/Gitea (they both use the same runner process since Forgejo is a hard fork of Gitea) so I thought it was time to change that! My Forgejo instance NixOS Service Getting it going on a NixOS install is pretty easy (without using a secret management tool like agenix): 1 { config , pkgs , lib , ... } : 2 3 let 4 cfg = config . services . forgejo ; 5 srv = cfg . settings . server ; 6 in 7 { 8 services . forgejo = { 9 enable = true ; 10 database . type = \" postgres \" ; 11 stateDir = \" /mnt/DATA/Git \" ; 12 # Enable support for Git Large File Storage 13 lfs . enable = true ; 14 settings = { 15 server = { 16 DOMAIN = \" git.ahoneybun.net \" ; 17 # You need to specify this to remove the port from URLs in the web UI. 18 ROOT_URL = \" https:// ${ srv . DOMAIN } / \" ; 19 HTTP_PORT = 3001 ; 20 } ; 21 # You can temporarily allow registration to create an admin user.",
+      "date": "2025-12-19"
+    },
+    {
+      "link": "https://ahoneybun.net/posts/hydra-ci-images/",
+      "title": "Using Hydra to build custom images",
+      "description": "Building custom images You can build images with either the legacy (non-flake) and flake method, there are a few great resources such as nix.dev and NixOS Wiki . For example if we wanted a minimal (CLI only) ISO for x86_64 with helix and git we can do that here: 1 { 2 description = \" Minimal NixOS installation media \" ; 3 inputs . nixpkgs . url = \" github:NixOS/nixpkgs/nixos-25.05 \" ; 4 outputs = { self , nixpkgs } : { 5 nixosConfigurations = { 6 exampleIso = nixpkgs . lib . nixosSystem { 7 system = \" x86_64-linux \" ; 8 modules = [ 9 ( { pkgs , modulesPath , ... } : { 10 imports = [ ( modulesPath + \" /installer/cd-dvd/installation-cd-minimal.nix \" ) ] ; 11 environment . systemPackages with pkgs ; = [ helix git ] ; 12 } ) 13 ] ; 14 } ; 15 } ; 16 } ; 17 } We would build the image like this using flakes: 1 git init 2 git add flake . nix 3 nix build . #nixosConfigurations.exampleIso.config.system.build.images.iso I started my own nixos live disk repository recently for building images for",
+      "date": "2025-07-31"
+    }
+  ]
+}

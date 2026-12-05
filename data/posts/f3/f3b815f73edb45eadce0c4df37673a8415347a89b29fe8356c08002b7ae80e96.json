@@ -1,0 +1,23 @@
+{
+  "url": "https://redixhumayun.github.io/feed",
+  "posts": [
+    {
+      "link": "https://redixhumayun.github.io/databases/2026/04/14/zero-copy-pages-in-rust.html",
+      "title": "Zero-Copy Pages in Rust: Or How I Learned To Stop Worrying And Love Lifetimes",
+      "description": "You can find the source code for the project here Zero-copy is a way to elide CPU copies between the kernel and user space buffers that is particularly useful in high throughput applications like database engines. It makes a huge difference in performance under high load, particularly when your working set is no longer cache resident. What Is Zero-Copy Here is what a typical database engine looks like. For this post, focus on two copy boundaries: the OS boundary, and the path from the buffer pool into the layers above it. ┌─────────────────────────────────────────────────────────┐ │ Query Layer │ └────────────────────────┬────────────────────────────────┘ │ ┌────────────────────────▼────────────────────────────────┐ │ Execution Engine │ └────────────────────────┬────────────────────────────────┘ │ ┌────────────────────────▼────────────────────────────────┐ │ Transaction Manager │ └──────────┬─────────────┴─────────────────┬──────────────┘ │ │ ┌──────────▼──────────┐ ┌────────────▼─────",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://redixhumayun.github.io/concurrency/2025/06/05/the-concurrency-trap-how-an-atomic-counter-stalled-a-pipeline.html",
+      "title": "The Concurrency Trap: How An Atomic Counter Stalled A Pipeline",
+      "description": "Note: I wrote this post for Conviva. You can read the version published on Conviva’s website here On February 2nd, Conviva’s streaming analytics platform suddenly ground to a crawl but only for one customer. P99 latency spiked without clear reason, pushing our DAG engine to its limits. What started as a puzzling slowdown soon became a deep dive into concurrency pitfalls. Conviva’s platform is built to handle 5 trillion daily events , powered by a DAG (directed acyclic graph) based analytics engine. Each customer’s logic is compiled into a DAG, running concurrently on a custom actor model built atop Tokio. This post unpacks how a seemingly innocuous atomic counter in a shared type registry became the bottleneck and what we learned about concurrency, cache lines, and the right data structures for the job. If you use Rust at scale, or plan to, you’ll enjoy this. Setting The Stage We intially tried debugging the issue by eliminating the obvious causes - watermarking, inaccurate metrics etc",
+      "date": "2025-06-05"
+    },
+    {
+      "link": "https://redixhumayun.github.io/performance/2025/01/27/cache-conscious-hash-maps.html",
+      "title": "Cache Conscious Hash Maps",
+      "description": "Here’s a link to the code on GitHub I’ve been trying to understand profiling and performance tooling better, and there didn’t seem to be a better way than to try to write a cache aware hash map. The hard part here is getting familiar with the tooling and semantics of tools on different platforms (hint: avoid OSX) Setting Up The Tooling My only recommendation in this section is to avoid using any platform other than Linux for profiling. perf is a godsend, and Apple is a locked down nightmare of an OS. The closest thing to perf on OSX is dtrace but you need to disable System Integrity Protection (SIP) on Mac for that. This is a very involved process that involves rebooting your Mac. Even then, I don’t think you get access to hardware counters on Mac. Contrast this with Linux, where I managed to capture all the requirements to get up and running with all profiling metrics in this GitHub issue . Additionally, there is great documentation for both strace and perf on Linux whereas documentat",
+      "date": "2025-01-27"
+    }
+  ]
+}

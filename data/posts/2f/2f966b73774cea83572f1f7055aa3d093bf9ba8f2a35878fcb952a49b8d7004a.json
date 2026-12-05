@@ -1,0 +1,23 @@
+{
+  "url": "https://edeca.net/index.xml",
+  "posts": [
+    {
+      "link": "https://edeca.net/post/2026-05-14-my-first-sstv/",
+      "title": "My first SSTV",
+      "description": "Over the past few weeks I have been experimenting with receiving data from satellites. I built a ground station for both TinyGS and SatNOGS using spare parts. The most interesting signals received so far were pictures from the International Space Station and a Russian satellite UmKA-1 , transmitted using SSTV . ISS image 1 - the cleanest I received from the ISS Whilst the ISS is a giant space station, UmKA-1 is a tiny cubesat that would fit in a backpack. Both transmit images regularly, the IIS images in this blog post are from SSTV Expedition 74 Series 32 titled “Cooperation in Space”. ISS image 2 - a slightly noisier lake All images in this blog were received with ~£100 (€114 EUR / $135 USD) of equipment in my garden. These were transmitted from a satellite ~400KM away moving at 17,500mph, so it is remarkable they can be received with such a basic setup. ISS image 3 - a peace dove ISS image 4 - earth through the ISS Cupola window Many of the images transmitted by UmKA-1 are drawn by",
+      "date": "2026-05-14"
+    },
+    {
+      "link": "https://edeca.net/post/2025-02-09-updating-hp-enterprise-ssd-firmware-on-debian/",
+      "title": "Updating HP enterprise SSD firmware on Debian",
+      "description": "I recently bought two used HP enterprise SSDs for VM storage on Proxmox. These are rebranded Intel drives, the specific ones I bought are designed for read intensive workloads because that’s what was available second hand. 960GB of Intel enterprise SSD, branded HP SMART attributes - before When they arrived I wanted to check basic SMART attributes. Unfortunately, the output of smartctl was not particularly helpful. Many attributes were missing, and others such as Program_Fail_Count_Chip had raw values that made little sense. SMART Attributes Data Structure revision number: 1 Vendor Specific SMART Attributes with Thresholds: ID# ATTRIBUTE_NAME FLAG VALUE WORST THRESH TYPE UPDATED WHEN_FAILED RAW_VALUE 1 Raw_Read_Error_Rate 0x000f 130 130 039 Pre-fail Always - 98040626 5 Reallocated_Sector_Ct 0x0033 100 100 001 Pre-fail Always - 0 9 Power_On_Hours 0x0032 100 100 000 Old_age Always - 5419 173 Unknown_Attribute 0x0033 100 100 001 Pre-fail Always - 0 175 Program_Fail_Count_Chip 0x0033 100 1",
+      "date": "2025-02-09"
+    },
+    {
+      "link": "https://edeca.net/post/2024-09-21-cloudflared_on_debian_with_ansible/",
+      "title": "cloudflared on Debian with Ansible",
+      "description": "Today I wanted to make a web service internet facing without exposing the origin server. Cloudflare offers cloudflared , a tool that tunnels traffic from the origin server to Cloudflare’s network. This gives the benefit of Cloudflare’s protection. Below is a simple Ansible task that will: Add the Cloudflare repository. Install the cloudflared daemon. Configure the tunnel in an idempotent manner (by checking for the systemd service file). The variable cloudflare_tunnel_token needs to be configured, likely in host_vars as tunnels will typically be 1:1 between origin and Cloudflare. --- - name: Add Cloudflare signing key ansible.builtin.apt_key: url: https://pkg.cloudflare.com/cloudflare-main.gpg state: present - name: Add Cloudflare repository ansible.builtin.apt_repository: repo: deb https://pkg.cloudflare.com/cloudflared bookworm main state: present - name: Install cloudflared ansible.builtin.apt: name: cloudflared state: present - name: Connect to tunnel ansible.builtin.command: > clo",
+      "date": "2024-09-21"
+    }
+  ]
+}

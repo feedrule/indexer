@@ -1,0 +1,23 @@
+{
+  "url": "https://meefik.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://meefik.dev/2026/11/17/agent-sh/",
+      "title": "agent.sh: an LLM agent in busybox",
+      "description": "Most LLM agent harnesses assume a normal machine: a Python or Node runtime, a package manager, a writable /tmp . None of that exists on the devices I actually care about — an ARM board with a read-only root, an embedded target where the only thing in /bin is busybox. I wanted an LLM agent that still works there. So I wrote agent.sh : a single-file LLM agent in ash (busybox’s POSIX shell). One executable, only busybox applets — no jq, no python, no curl. It speaks the OpenAI tools protocol natively: the model asks for a tool, the harness runs it, feeds the result back, and loops until the model answers in plain text. What it runs against It points at any OpenAI-compatible /v1/chat/completions endpoint and takes a task. The defaults are a local Ollama on http://localhost:11434/v1 , model qwen3 , no key — so you can just pass the task: busybox ash agent.sh \"What is today's date?\" To change the endpoint, model, or key, use the -e , -m , -k flags (or the AGENT_ENDPOINT , AGENT_MODEL , AGENT",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://meefik.dev/2026/11/06/talkdeck/",
+      "title": "talkdeck: AI-made narrated decks",
+      "description": "I wanted to hand a topic to an AI agent and get back a video presentation — narrated, with a talking head in the corner — not a PDF I then have to record and present myself. The static slide is the well-solved, commodity half: Marp turns Markdown into a clean HTML deck and a PDF. What’s missing is the narration and the face, and the part that has to be scriptable if an agent is going to produce it at all. So I wrote talkdeck : a small Node CLI on top of Marp Core that turns a Markdown deck into a 1080p video with a voice-over and a lip-synced talking head. The point is that the whole thing is drivable from the command line — no UI, no manual steps — because the goal is that an agent writes the file and runs the command. Your browser does not support the video tag. The demo above was made that way: an agent wrote the slides.md and ran one command. The voice is a clone of a fifteen-second sample, and the face in the corner was lip-synced to the same audio. Why no UI For an agent to produ",
+      "date": "2026-11-06"
+    },
+    {
+      "link": "https://meefik.dev/2026/08/04/paper-tty/",
+      "title": "E-paper TTY for CrowPanel ESP32-S3",
+      "description": "I got a CrowPanel ESP32-S3 — it’s a 5.79” e-paper display with the ESP32-S3 built in, USB-C powered, all in one board. The screen is big enough to be useful and small enough to sit on my desk without being obnoxious. The obvious thing to do with an e-paper display that holds its image with zero power is write something to it and leave it alone. So I wrote papertty : firmware that listens on USB serial and renders whatever text you pipe to it. Basically a physical tty backed by paper. The display runs at 272×792 in B&W — two SSD1683 panels stitched together via SPI. Firmware is Arduino/C++, built with PlatformIO. Nothing exotic. Your browser does not support the video tag. Source on GitHub . There’s also a demo video if you want to see it actually working instead of trusting my word for it. How it works The firmware does one thing: reads bytes from USB CDC serial at 115200 baud, buffers them, and renders accumulated text onto the e-paper frame buffer. The display driver handles pushing",
+      "date": "2026-08-04"
+    }
+  ]
+}

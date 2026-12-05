@@ -1,0 +1,23 @@
+{
+  "url": "https://putridparrot.com/blog/feed/",
+  "posts": [
+    {
+      "link": "https://putridparrot.com/blog/creating-and-setting-up-a-postgres-user/",
+      "title": "Creating and setting up a Postgres user",
+      "description": "In some cases we want to create a readonly user (for example) for our database access, so let’s walk through the steps etc. to create such a use in Postgresql Before we start, let’s see how we can list the existing users SELECT rolname FROM pg_roles ORDER BY rolname; Create the user CREATE USER readonly_user WITH PASSWORD '<password>'; Allow the user to connect to the database using GRANT CONNECT ON DATABASE <database-name> TO readonly_user; Grant usage on the schema GRANT USAGE ON SCHEMA <schema-name> TO readonly_user; Grant SELECT on all existing tables GRANT SELECT ON ALL TABLES IN SCHEMA <schema-name> TO readonly_user; Ensure future tables are also readable ALTER DEFAULT PRIVILEGES IN SCHEMA <schema-name> GRANT SELECT ON TABLES TO readonly_user; If we want to apply a readonly user to specific tables then we can do the following. Assume we’ve create the user as above and connected to a database as well as granting access on a schema, then… Grant access to your tables GRANT SELECT ON",
+      "date": "2026-07-16"
+    },
+    {
+      "link": "https://putridparrot.com/blog/deploying-using-keda/",
+      "title": "Deploying & Using KEDA",
+      "description": "We’re often using HPA (Horizontal Pod Autoscaling) or may looked at VPA (Vertical Pod Autoscaling) but there’s also KEDA (Kubernetes Event-driven Autoscaling) which is an operator to scale workloads based upon (as the name suggests) events, for example queue triggers could come from a message bus/queue such as RabbitMQ. KEDA can also be used in such scenarios to scale to 0 pods (almost like the way we might use Azure functions). Installing To install KEDA, just add the repo to helm then update Note: see official documentation https://keda.sh/docs/2.19/deploy, which I’ve partially reproduced here helm repo add kedacore https://kedacore.github.io/charts helm repo update Now to install KEDA run helm install keda kedacore/keda –namespace keda –create-namespace As you’ll probably expect from this line, a new namespace keda is added to our Kubernetes cluster. Kubernetes kind ScaledObject We’ll want to configure K8s to scale our objects. Let’s use an example already on the web as it’s a perfe",
+      "date": "2026-04-12"
+    },
+    {
+      "link": "https://putridparrot.com/blog/lets-talk-server-sent-events/",
+      "title": "Let’s talk Server-Sent Events",
+      "description": "Server-Sent Events (SSE) are a lightweight streaming/push technology for pushing updates to a web client over a single long-live HTTP connection. For example as use case where your web client connects to a server and periodically receives events or notifications from the server. Alternates to SSE might be long polling the server for updates, web sockets, Signal R etc. SSE is simpler than setting up web sockets and for C#/.NET developers can be seen to be similar to asynchronous streams. All modern browser should support SSE using EventSource. SSE also supports automatic reconnection but one key thing to remember is this is only for one-way updates (unlike Signal R). ASP.NET Sample Let’s create an ASP.NET server sample with an endpoint /events of type text/event-stream . This will just look and send “ticks” to a client. app.MapGet(\"/events\", async (HttpContext context, CancellationToken cancellationToken) => { context.Response.ContentType = \"text/event-stream\"; context.Response.Headers.",
+      "date": "2026-04-12"
+    }
+  ]
+}

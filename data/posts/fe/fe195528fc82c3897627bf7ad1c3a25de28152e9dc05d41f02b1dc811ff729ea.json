@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.sam.liddicott.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://blog.sam.liddicott.com/2025/12/programming-for-real-with-chatgpt.html",
+      "title": "Programming for real with ChatGPT",
+      "description": "I'm on my Christmas holidays and have some time to catch up on personal projects. I've been looking at Jellyswarrm to aggregate Jellyfin accounts for clients that don't do this (most don't) and ran into problems with the Roku client which somehow didn't get the aggregated feed, but instead the feed from only one upstream server. After finding the cause, which is due to case-carelessness on the clients (I suspect it is down to the case-insensitive windows legacy of Jellyfin via it's Kodi and XBMC origins which meant that clients didn’t have to be careful about case of path elements), I was looking for a neat solution to have axum::Router make case-insensitive path matches. I've worked with Rust before; I wrote a controller for the Obsbot Meet 4K USB camera in Rust (as well as an Obsbot extension for guvcview in C, now upstream) but I knew I didn't have enough experience to make the right architectural decisions here. So I worked with ChatGPT to explore the possible solutions and come up",
+      "date": "2025-12-17"
+    },
+    {
+      "link": "https://blog.sam.liddicott.com/2024/02/how-do-i-readstore-password-in-possibly.html",
+      "title": "How do I read/store a password in a possibly locked gnome-keyring-manager from the shell without breaking existing gnome-keyring-manager clients?",
+      "description": "Another of my stackoverflow self-answered questions https://stackoverflow.com/questions/77962998/how-do-i-read-store-a-password-in-a-possibly-locked-gnome-keyring-manager-from-t/77962999#77962999 I want to use secret-tool and gnome-keyring-daemon from a shell session, to store and retrieve passwords. The shell session might be gnome-terminal under the X console, or independently of whether or not I also have an X login, it might be an ssh session or text login. I do not want gnome-keyring-daemon prompting to unlock a keyring on some remote X session, I do not want it to prompt unlocking of a keyring at all. If there is an unlocked keyring (e.g. an X console session) then I want to use that keyring session, but if not, then I don't want to unlock an existing keyring as that could interfere with the available credentials of that X session, instead I want to run a private instance of gnome-keyring-daemon just long enough to get the secret, without interfering with any existing clients of",
+      "date": "2024-02-08"
+    },
+    {
+      "link": "https://blog.sam.liddicott.com/2024/02/why-cant-keyctl-read-my-keys-under-tmux.html",
+      "title": "Why can't keyctl read my keys under tmux or screen sometimes, error: keyctl_read_alloc: Permission denied",
+      "description": "Another of my self-answered stackoverflow questions. https://stackoverflow.com/questions/77961854/why-cant-keyctl-read-my-keys-under-tmux-or-screen-sometimes-error-keyctl-read/77961855#77961855 Apparently randomly sometimes, under screen or tmux, I can't read user keys from @u, I can read from other terminals, even keys that I just added: When it works: $ keyctl pipe $(keyctl padd user test @u <<<\"test messsage\") test messsage When it fails: $ keyctl pipe $(keyctl padd user test @u <<<\"test messsage\") keyctl_read_alloc: Permission denied What causes this, how can I fix or prevent it? This can occur when you close the shell session that created the tmux or screen session. Closing the shell session will destroy the original session keyring so that it is no longer accessible when you re-attach under another session (or even as the screen or tmux windows keep running). Screen or tmux keeps the shells running but they don't keep the session keyring running. The fix with a damaged tmux or sc",
+      "date": "2024-02-08"
+    }
+  ]
+}

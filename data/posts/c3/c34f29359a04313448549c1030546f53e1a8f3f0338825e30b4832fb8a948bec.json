@@ -1,0 +1,23 @@
+{
+  "url": "https://copyninja.in/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://copyninja.in/blog/mkosi-bios-cloud.html",
+      "title": "Adding BIOS and Other Architecture support for debian-cloud-mkosi",
+      "description": "In my previous blog post I mentioned that the tooling was mostly interested in using UEFI based images only and hence did not consider supporting legacy BIOS based boot. I received a mail from Noah Meyerhans , member of Debian Cloud team about an open merge request adding mkosi build support for Debian Cloud Images. The merge request does not completely replace entire image build process using mkosi, it only replaces rootfs build with mkosi. The reason which I grasped from the MR on why not full replace were mkosi does not support bootloader installation for all architectures we need. mkosi uses systemd-repart to partition and populate disk images, but it does not support our partition layouts. mkosi does not support our /boot hierarchy (e.g. the UEFI system partition is mounted on /efi ). mkosi generates GRUB configuration itself, and it doesn't match what grub-mkconfig produces. I got curious about these reasons and dug into them with agy to see if they were actually blockers for mko",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://copyninja.in/blog/debian-cloud-mkosi.html",
+      "title": "Experiment: Debian Cloud/VM Images using mkosi",
+      "description": "Debian's Cloud Images for various public cloud platforms and VM environments are built using a tool called debian-cloud-images , an in-house utility developed and maintained by the Debian Cloud Team . What? The debian-cloud-images tooling uses FAI (Fully Automatic Installation) to create custom VM images for public clouds like GCP , Azure , and AWS , along with the genericcloud class. I wanted to convert this into a fully declarative, mkosi-based image build where the entire image is described using INI-format configuration files, with only a few post-installation scripts to handle final customizations. Why? I've been working with various image customization formats for a long time. In my previous company, I used to build customized industrial PC distributions based purely on Debian using multistrap and a bunch of shell scripts to stitch together raw image creation, bootloader installation, etc. I've also done custom installs using debootstrap on my own laptop with systemd-boot as the",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://copyninja.in/blog/debvulns-needrestart.html",
+      "title": "Releasing debvulns with needrestart and kernel vulnerability handling",
+      "description": "After quite some time, I picked up debvulns again to implement what I mentioned in my previous post : exporting reboot required status and identifying services that need a restart. Additionally, I wanted to ensure kernel vulnerabilities are not marked as fixed unless the running kernel matches or exceeds the fixed version. Both features are now live in version 0.2.4 (intermediate release 0.2.3 only included the needrestart functionality). Why needrestart? When you update packages on a system, security fixes do not take effect until running processes actually use the updated binaries from disk. When an upgrade occurs, existing processes continue executing the older, vulnerable code loaded into memory, while only newly spawned instances pick up the fixed binary. The needrestart package in Debian exists specifically for this purpose. It can run in either report mode or action mode: report mode provides machine-readable output, while action mode automatically restarts affected services. Wh",
+      "date": "2026-11-01"
+    }
+  ]
+}

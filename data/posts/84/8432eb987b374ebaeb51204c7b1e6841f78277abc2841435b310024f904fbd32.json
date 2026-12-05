@@ -1,0 +1,23 @@
+{
+  "url": "https://cladam.github.io/feed",
+  "posts": [
+    {
+      "link": null,
+      "title": "hedit: the editor I wanted, built in my own language",
+      "description": "I have been building hica through examples, tests, and increasingly larger programs. At some point that stopped being enough. though. I wanted a program I would use daily and often – an editor! That became hedit , a terminal editor written in hica . It started as a test of user-defined algebraic effects. Then I kept adding things: familiar keyboard navigation, split panes, mouse support, multiple cursors, syntax highlighting, a visual undo tree, crash recovery, and a command palette. Why an editor? An editor looks simple until you try to build one… Every keystroke touches input handling, state, rendering, undo history, and eventually the file system. Add split panes and a mouse and even the question “where is the cursor?” becomes tricky. It was a great challenge, the kind of pressure I wanted to put on hica. Rebuilding the whole editor state on every keystroke sounds expensive, but mutating shared state would make the core much harder to reason about. hica keeps the values immutable wh",
+      "date": "2026-09-26"
+    },
+    {
+      "link": null,
+      "title": "hica analyse: Measuring Functional Debt",
+      "description": "I ran hica analyse across my codebase last week. The report flagged twelve functions, including four I would have sworn were clean. Then came the overall score: Total FP Quality Index: 77/100 A score of 77 is good, but it is not 100. Seeing that number made me think: where did the missing 23 points go? Standard linters operate on source text or surface syntax. A quick grep can spot a stray for loop, but it cannot tell you that a function returns maybe<maybe<T>> . That double wrapper forces callers to unwrap twice, turning None and Some(None) into two distinct states that callers are forced to distinguish. Because hica runs right after the type checker, it operates on a fully-typed AST. It catches architectural design traps rather than cosmetic formatting: fun find_first ( pred : ( int ) -> bool , xs : list < int > ) : maybe < maybe < int >> { Some ( filter ( xs , pred ) |> head ) } Here, head already returns maybe<int> . Wrapping it in Some(...) is redundant and turns the function sign",
+      "date": "2026-08-05"
+    },
+    {
+      "link": null,
+      "title": "The Double Trap",
+      "description": "In The Comprehension Crisis , I argued that AI can quietly erode one of our most valuable engineering assets: deep technical understanding. In The Pull Request Trap , I looked at how traditional delivery workflows create queues that slow down learning and feedback. These two ideas are closely related. Generative AI amplifies both problems simultaneously. I call this the double trap . AI has dramatically reduced the cost of producing software. Individual developers can now generate code, tests, documentation, and even architectural proposals in minutes. Production has accelerated, yet our ability to validate and understand those changes has not. Learning is becoming the new bottleneck. The result is a dangerous imbalance. We produce software faster than we can validate it, and we rely heavily on AI while understanding our systems less. The two traps The double trap emerges when two reinforcing forces feed into each other. Trap 1: Faster output, slower feedback DevOps has always been abo",
+      "date": "2026-07-29"
+    }
+  ]
+}

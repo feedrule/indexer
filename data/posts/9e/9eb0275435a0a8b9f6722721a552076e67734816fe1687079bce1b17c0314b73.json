@@ -1,0 +1,23 @@
+{
+  "url": "https://shnatsel.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://shnatsel.github.io/state-of-simd-rust-2026/",
+      "title": "The state of SIMD in Rust in 2026",
+      "description": "A lot of progress was made since last year, and I made some of it! After last year's survey I started contributing to the SIMD library that seemed the most promising. One thing led to another, and now I'm a maintainer of Fearless SIMD. To avoid a conflict of interest, I invited authors of other libraries ( std::simd , wide , pulp , macerator ) to review and provide feedback on a draft of this article. However, I retained editorial control, and all mistakes are my own. This year's survey is more in-depth than my previous one. So buckle up, and let's take it... from the top! What’s SIMD? Why SIMD? Hardware that does arithmetic is cheap, so any CPU made this century has plenty of it. But you still only have one instruction decoding block and it is hard to get it to go fast, so the arithmetic hardware is vastly underutilized. To get around the instruction decoding bottleneck, you can feed the CPU a batch of numbers all at once for a single arithmetic operation like addition. Hence the name",
+      "date": "2026-09-25"
+    },
+    {
+      "link": "https://shnatsel.github.io/implementing-fma-finding-bugs-in-std/",
+      "title": "Implementing FMA and finding bugs in C and Rust standard libraries",
+      "description": "This is a story of how I tried to compute a * b + c , and found that Rust and musl libc get it subtly wrong. Fused multiply-add (FMA) computes a * b + c with only one rounding error instead of two. It's an important building block for e.g. trigonometric functions like sin(x) and cos(x) if you want to implement them accurately. It's a basic primitive that is usually implemented in hardware, but there is still some hardware out there that doesn't have it. You'd think it would be something like cheap phones, but no, it's Intel. Cheap ARM phones have it and it's been required in 64-bit ARM since the very beginning, but Intel has been launching new parts without AVX2 or fused multiply-add as recently as 2021 . (I've come to learn that whenever something is holding SIMD back, it's usually Intel.) 15% of machines in the Firefox hardware survey don't have AVX2 and hardware FMA that comes with it, so it has to be emulated for precise algorithms built on top of it to work correctly. On machines",
+      "date": "2026-08-20"
+    },
+    {
+      "link": "https://shnatsel.github.io/improving-std-simd-swizzle-dyn/",
+      "title": "Improving std::simd::swizzle_dyn",
+      "description": "Fearless SIMD recently received a pull request that started like this: Swizzles are a whole can of worm and I do not intend to figure out how we should implement this generically right now. 😄 The pull request author only wanted to convert RGBA image layouts, e.g. RGBA <-> BGRA, so we solved the immediate need by implementing a simpler version that shuffles bytes within 128-bit blocks. That way we can trivially support this operation even on 512-bit vectors on 128-bit hardware, and 512-bit hardware still gets to utilize its full potential with native instructions. But that made me wonder: how does std::simd implement arbitrary swizzles that aren't confined to 128-bit blocks? Turns out the answer is: poorly. Over the course of this article we're going to fix some of that. What is a swizzle? A swizzle, or a shuffle, rearranges elements within an array. For example, if I have the input array [A,D,F,I,M,R,S,T] and apply the swizzle mask [2,0,6,7,6,3,4,1] , I get [F,A,S,T,S,I,M,D] . The dyn",
+      "date": "2026-06-20"
+    }
+  ]
+}

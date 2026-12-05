@@ -1,0 +1,23 @@
+{
+  "url": "https://krzysztofslusarski.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://krzysztofslusarski.github.io/2026/09/05/simd.html",
+      "title": "[Java][JVM][JIT] JDK 26 and SIMD operations",
+      "description": "[Java][JVM][JIT] JDK 26 and SIMD operations SIMD - single instruction, multiple data If you’re already familiar with SIMD , feel free to skip to the next chapter. I believe everyone has a good feeling for how traditional (scalar) processing works. The CPU simply executes one operation on one set of data, like a + b . But what can we do to speed it up when we want to do the same operation on multiple data sets? We can rely on CPU pipelining, out-of-order execution and superscalarity, but we can go beyond that. That’s where SIMD comes into play. Instead of doing one operation on one set of data, we can put multiple data into vectors and apply one instruction to those. That’s the whole magic. A vector here is not an arbitrary-length list - it is a CPU register of a fixed width . How many numbers fit into it is simply the register width divided by the size of a single element, and each of those slots is called a lane . A 128-bit register holds 4 ints, a 256-bit one holds 8. This is also th",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "https://krzysztofslusarski.github.io/2026/08/19/g1barrier.html",
+      "title": "[Java][JVM][Tuning][Profiling][G1][JIT] Why is Arrays.fill 265 times slower on G1GC?",
+      "description": "[Java][JVM][Tuning][Profiling][G1][JIT] Why is Arrays.fill 265 times slower on G1GC? Big fat warning This article shows some JVM tuning using JVM flags. You should never use any JVM flags without knowing what consequences they may produce . Most of the flags used here are diagnostic ones, used to understand what is going on. Only one of them is worth considering on production, and I write about it at the very end. The benchmark It started with a benchmark that I expected to be boring. Fill two arrays with a reference, once on G1GC, once on ParallelGC: package pl.ks.jmh ; import org.openjdk.jmh.annotations.* ; import java.util.Arrays ; import java.util.concurrent.TimeUnit ; @State ( Scope . Benchmark ) public class MyBenchmark { Object [] table = new Object [ 1024 * 1024 ]; Object [] table2 = new Object [ 1024 * 1024 ]; Object mark = new Object (); @Benchmark @Fork ( value = 1 , warmups = 1 , jvmArgsAppend = \"-XX:+UseParallelGC\" ) @OutputTimeUnit ( TimeUnit . MICROSECONDS ) @Warmup ( it",
+      "date": "2026-08-19"
+    },
+    {
+      "link": "https://krzysztofslusarski.github.io/2026/07/27/spans.html",
+      "title": "[Java][Profiling] Async-profiler + OpenTelemetry spans",
+      "description": "[Java][Profiling] Async-profiler + OpenTelemetry spans Spans in tracing The word span doesn’t come from the profiling world, it comes from the distributed tracing one. Before we start playing with the async-profiler, let’s agree on what a span is there, since the profiler borrows both the name and the idea. The most popular tracing standard nowadays is OpenTelemetry , so let’s use it as an example. Imagine a very simple e-commerce system. A user clicks “buy” and the request travels through a few services: gateway ---> order-service ---> payment-service ---> warehouse-service ---> database From the user’s perspective this is one operation that either succeeded or not, and either was fast or was slow. From the infrastructure perspective it is a handful of HTTP calls, a few database queries, maybe a message on a queue, executed by different threads on different machines, each of them producing its own logs. Tracing is a technique of gluing all of that back together into a single picture.",
+      "date": "2026-07-27"
+    }
+  ]
+}

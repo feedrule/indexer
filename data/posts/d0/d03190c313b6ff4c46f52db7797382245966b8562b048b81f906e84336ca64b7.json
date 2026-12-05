@@ -1,0 +1,23 @@
+{
+  "url": "https://micahjohnston.com/feed",
+  "posts": [
+    {
+      "link": "https://micahrj.github.io/posts/vst3",
+      "title": "Simplifying the build process for vst3-rs",
+      "description": "VST 3 is an audio plugin interface which is developed by Steinberg and supported by a large number of host applications and plugins. The VST 3 API comprises a set of C++ header files which contain definitions for structs, constants, and abstract base classes (used in a similar way to COM ). I maintain a set of Rust bindings for VST 3 which are automatically generated from the original C++ headers using libclang . Earlier this month, I released version 0.3.0 of the vst3 crate. In previous versions of the crate, bindings were generated at build time, and users were required to supply both libclang and the VST 3 SDK as third-party dependencies. As of this latest version, the generated bindings are now published directly as part of the crate's source, and the build-time generation step and third-party dependencies are no longer necessary. This change both simplifies the setup process for downstream users of the crate and significantly improves build times. These improvements were made poss",
+      "date": "2025-12-26"
+    },
+    {
+      "link": "https://micahrj.github.io/posts/llq",
+      "title": "LLQ: A wait-free SPSC linked-list queue with recyclable nodes",
+      "description": "Last year, I published a Rust library called basedrop , which implements a memory reclamation system tailored to the constraints of real-time audio scenarios. The purpose of basedrop is to make it easy to share dynamically allocated memory with a real-time audio thread while ensuring that no allocations or deallocations happen on that thread. This is accomplished by providing a set of smart pointers (analogous to Box and Arc from the Rust standard library) which do not directly free their associated allocation when dropped, but instead automatically push it onto a lock-free queue to be collected later on another thread. Basedrop's design has some compelling benefits: it frees you from having to write code by hand every time you want to transfer an object to another thread to be freed, and if you restrict yourself to its vocabulary of smart pointers, it eliminates the possibility of accidentally dropping an allocation on the real-time thread (a mistake which can easily remain invisible",
+      "date": "2022-12-04"
+    },
+    {
+      "link": "https://micahrj.github.io/posts/basedrop",
+      "title": "Basedrop: A garbage collector for real-time audio in Rust",
+      "description": "In real-time audio, deadlines are critical. Your code has on the order of several milliseconds to fill a buffer with samples to be shipped off to the DAC , milliseconds which it may be sharing with a number of other audio plugins. If your code takes too long to produce those samples, there are no second chances; they simply won't get played, and the user will hear an objectionable glitch or stutter instead. In order to prevent this, real-time audio code must avoid performing any operations that can block the audio thread for an unbounded or unpredictable amount of time. Such operations include file and network I/O, memory allocation and deallocation, and the use of locks to synchronize with non-audio threads; these operations are not considered \"real-time safe.\" Instead, operations like I/O and memory allocation should be performed on other threads, and synchronization should be performed using primitives that are wait-free for the audio thread. A more thorough overview of the subject",
+      "date": "2021-04-26"
+    }
+  ]
+}

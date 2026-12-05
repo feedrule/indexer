@@ -1,0 +1,23 @@
+{
+  "url": "https://www.msully.net/blog/feed/",
+  "posts": [
+    {
+      "link": "https://www.msully.net/blog/2026/07/24/several-compilers-for-unlambda/",
+      "title": "Several Compilers for Unlambda",
+      "description": "Introduction Unlambda is a venerable part of the esoteric programming languages canon. Billed as “Your Functional Programming Language Nightmares Come True”, Unlambda big distinction from most prior esolangs is that it is functional and based on a combinator calculus. Much of the focus on the Unlambda page is on how to implement Unlambda, and it includes a question: “ Can Unlambda be compiled?” Despite the Unlambda document suggesting “I don’t think it is possible to compile Unlambda”, this post answers the question in the affirmative by providing compilers for Unlambda into Standard ML, Lazy K (an excellent lazy functional esoteric programming language), and μUnlambda (a restriction of Unlambda that is obviously compilable and will be defined later in this post). Code is available at https://github.com/msullivan/unlambda-compilers During the seven-year gap between me starting writing this post and finishing it (near the very start of it), somebody wrote a bytecode compiler for Unlambd",
+      "date": "2026-07-24"
+    },
+    {
+      "link": "https://www.msully.net/blog/2015/02/26/microkanren-%ce%bckanren-in-haskell/",
+      "title": "MicroKanren (μKanren) in Haskell",
+      "description": "Our PL reading group read the paper “ μKanren: A Minimal Functional Core for Relational Programming ” this week. It presents a minimalist logic programming language in Scheme in 39 lines of code. Since none of us are really Schemers, a bunch of us quickly set about porting the code to our personal pet languages. Chris Martens produced this SML version . I hacked up a version in Haskell. The most interesting part about this was the mistake I made in the initial version. To deal with recursion and potentially infinite search trees, the Scheme version allows some laziness; streams of results can be functions that delay search until forced; when a Scheme μKanren program wants to create a recursive relation it needs wrap the recursive call in a dummy function (and plumb through the input state); the Scheme version wraps this in a macro called Zzz to make doing it more palatable. I originally thought that all of this could be dispensed with in Haskell; since Haskell is lazy, no special work",
+      "date": "2015-02-26"
+    },
+    {
+      "link": "https://www.msully.net/blog/2015/02/25/parallelizing-compiles-without-parallelizing-linking-using-make/",
+      "title": "Parallelizing compiles without parallelizing linking – using make",
+      "description": "I have to build LLVM and Clang a lot for my research. Clang/LLVM is quite large and takes a long time to build if I don’t use -j8 or so to parallelize the build; but I also quickly discovered that parallelizing the build didn’t work either! I work on a laptop with 8gb of RAM and while this can easily handle 8 parallel compiles, 8 parallel links plus Firefox and Emacs and everything else is a one way ticket to swap town. So I set about finding a way to parallelize the compiles but not the links. Here I am focusing on building an existing project. There are probably nicer ways that someone writing the Makefile could use to make this easier for people or the default, but I haven’t really thought about that. My first attempt was the hacky (while ! pgrep ld.bfd.real; do sleep 1; done; killall make ld.bfd.real) & make -j8; sleep 2; make. Here we wait until a linker has run, kill make, then rerun make without parallel execution. I expanded this into a more general script: View the code on Gis",
+      "date": "2015-02-25"
+    }
+  ]
+}

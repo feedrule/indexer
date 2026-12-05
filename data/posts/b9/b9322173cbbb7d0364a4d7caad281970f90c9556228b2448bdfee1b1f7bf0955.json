@@ -1,0 +1,23 @@
+{
+  "url": "https://sinelaw.github.io/blog/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "The Open-Source Libraries Powering Fresh",
+      "description": "The Open-Source Libraries Powering Fresh Building Fresh would have been insanely hard if it weren't for these libraries. Packages specifically useful for building a TUI text editor: Crate One-Line Summary arboard Cross-platform acesss to the system clipboard (CTRL+C for the win) crossterm Terminal manipulation, handling input, cursor movement, and colors across platforms (backend for ratatui) deno TypeScript/JavaScript embeddeble runtime, used for the plugin system ( deno_ast , deno_core , etc.) dirs Abstracting away platform-specific user directories (like desktop, documents, cache) ignore Pattern matching for files, often using .gitignore syntax lsp-types Data structures corresponding to the types defined by the Language Server Protocol (LSP) notify Cross-platform filesystem event monitor/watcher for detecting file system changes (for detecting changes and auto-reverting buffers) pulldown-cmark Markdown parser (some LSP servers return markdown) ratatui Full-featured Text User Interfa",
+      "date": "2025-12-07"
+    },
+    {
+      "link": null,
+      "title": "Type-safe enums in C, using a clang plugin",
+      "description": "The C programming language generally treats enums as integers (see “Appendix: For Language Lawyers” for reference). Wouldn’t it be nice if we could do more with enums, and do it safely? Some other languages have anything from integer-incompatible enums to full-blown sum types. It would be nice to have something like that in C. I wrote the enums_conversion clang plugin aiming to do just that, by treating enums as incompatible with integers (except via explicit casting). A motivating example Some people are surprised at the goals of this plugin. Here is a simple example to explain the motivation. Consider the following (totally fabricated) API: enum OpGetResult { OP_GET_ERROR, OP_GET_OK, }; enum OpGetResult get_items(void); /* Implementation: */ enum OpGetResult get_items(void) { /* ... do something with side effects ... */ return OP_GET_OK; } So far so good. Save it as test.c and compile this program with gcc: gcc -std=c11 -Wall -Wextra -Werror -c test.c No errors, yay! A simple bug Now",
+      "date": "2017-10-04"
+    },
+    {
+      "link": null,
+      "title": "Safer C programming",
+      "description": "TL;DR - check out elfs-clang-plugins, cool plugins for clang made at elastifile . Have you ever made the mistake of returning a bool instead of an enum? enum Result do_something(void) { ... return true; } In C that’s valid (in C++ you can use ‘class enum’ to avoid it, but if you didn’t you’d have the same problem). No compiler that I know of warns about this C code. One of our newly-open-sourced clang plugins, flags this (and many other) enum-related mistakes: clang -Xclang -load -Xclang ./clang_plugins.so \\ -Xclang -add-plugin -Xclang enums_conversion \\ -c /tmp/test.c /tmp/test.c:7:12: error: enum conversion to or from enum Result return true; ^ 1 error generated. The package includes: enums_conversion: Finds implicit casts to/from enums and integral types include_cleaner: Finds unused #includes large_assignment: Finds large copies in assignments and initializations (size is configurable) private: Prevents access to fields of structs that are defined in private.h files More informatio",
+      "date": "2017-08-10"
+    }
+  ]
+}

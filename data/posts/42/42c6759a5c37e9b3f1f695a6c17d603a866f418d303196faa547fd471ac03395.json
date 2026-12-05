@@ -1,0 +1,23 @@
+{
+  "url": "https://riftmap.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://riftmap.dev/blog/what-pinning-cant-tell-you/",
+      "title": "Pinning is a consent control, not a blast-radius control",
+      "description": "I asked platform engineers how they work out who is downstream of a shared change before it ships. Then I scanned two public organisations. In one, 149 of 149 consumers of a shared module were pinned, across six versions. The best answer I got was not a problem I have spent a chunk of this year sending cold emails to platform engineers with one question in them. How do you work out which repositories a shared change lands in, before it ships. The best answers I got were not problems. They were mechanisms. Semver as a contract, so a major bump is itself the signal. Exact version pinning everywhere, so nothing moves in anybody's build until a human moves it. Generated configuration committed to git, so a generator's blast radius stops being a surprise at apply time and becomes an ordinary reviewable diff. A terraform plan posted into the pull request, so the resource-level consequence is on screen before merge. Renovate on the consumer side, opening the bump PR so the loop closes without",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "https://riftmap.dev/blog/nx-polygraph-synthetic-monorepo/",
+      "title": "Nx Polygraph and the synthetic monorepo",
+      "description": "On 26 June 2026, Nx published a post called Announcing Polygraph: A Meta-Harness for Maximum Agent Autonomy . I read it the week it landed and had the slightly uncomfortable experience of watching a much larger company name the thing I have been arguing for since I started building Riftmap. The phrase is synthetic monorepo , and it lives a few clicks from that announcement, on Nx's own monorepo.tools , which defines it in one sentence: \"A synthetic monorepo connects separate repositories into a unified dependency graph without moving any code.\" That is a good sentence, and it is very close to the bet I have been making in public for a year. The repo layout was never the variable that mattered. You should not have to restructure an estate to see how it hangs together. Engineers have been hand-rolling this for a couple of years. A folder of clones. A script that pulls each default branch every morning. A markdown file at the top telling the agent, or the new starter, what talks to what.",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://riftmap.dev/blog/version-constraints-across-real-terraform-estates/",
+      "title": "What version constraints actually look like across real Terraform estates",
+      "description": "I parsed the public HCL of four Terraform module estates and bucketed how every module block pins its version. How a module version is written turns out to be an organisational habit, not a per-module choice. I expected the Azure Verified Modules to be a ~> world. I was wrong, and the way I was wrong is the point of this post. I mirrored twelve of the AVM pattern modules into a throwaway org and parsed how their examples/ pin the modules they consume. The unit I am counting is a module block that pins a registry module version: a module block whose source points at a registry and which carries a version attribute. Relative source = \"../../\" blocks have no version, so they are out. Git sources carry their version in the URL, and they get their own section later. Of AVM's 134 such pins, 113 were bare exact pins like version = \"0.10.2\" (84%), and only 21 used the pessimistic ~> operator (16%). I had assumed the opposite, because I associate registry-style module consumption with ~> ranges",
+      "date": "2026-07-21"
+    }
+  ]
+}

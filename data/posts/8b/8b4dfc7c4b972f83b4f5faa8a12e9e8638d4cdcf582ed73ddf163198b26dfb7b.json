@@ -1,0 +1,23 @@
+{
+  "url": "https://stroppy.io/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://stroppy.io/blog/stroppy-v6-2-release",
+      "title": "Stroppy 6.2: keeping the run, not just the number",
+      "description": "Stroppy 6.2 is out. This release is mostly about the work around a benchmark: keeping its results, understanding what happened, comparing it with another run, and writing a workload when the built-ins do not quite fit. The Go engine arrived in 6.0. Since then we have been using it, finding rough edges, and filling in the parts that make an experiment repeatable. There are also new database presets, a banking workload, and a few ways to control TPC-C traffic more carefully. None of that makes a benchmark fair on its own, but it makes fewer details depend on what we remember after the terminal closes. Saved reports, metrics, and logs Suppose we want to see how one workload behaves with four connections, then with eight. We could copy two TPS numbers into a note. The problem comes later: did both runs finish cleanly? Did one include warmup? Was the pool size the same? Which database settings did we actually use? Stroppy now saves a report by default. It keeps the effective inputs, executi",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://stroppy.io/blog/stroppy-v6-release",
+      "title": "Stroppy v6.0.0: One Go Binary, Typed Workloads, and Native Metrics",
+      "description": "We released Stroppy v6.0.0. This is the largest change we have made to the project so far: Stroppy is now a single Go binary with its own workload engine, typed parameters, native metrics, and Go implementations of every built-in workload. One binary, one runtime Previous releases ran TypeScript workloads through an embedded k6 runtime. In v6 we removed k6, TypeScript, sobek, xk6, Node.js, generated application protobufs, and the stroppy gen workflow. The release archive now contains one binary: stroppy version stroppy v6.0.0 pgx v5.10.0 We kept SQL files and inline SQL as direct inputs, so small experiments still do not require a source build: stroppy run ./queries.sql -d pg stroppy run \"select 1\" -d pg Built-in workloads are registered Go packages: stroppy run tpcb/tx stroppy run tpcb/procs stroppy run tpcc/tx stroppy run tpcc/procs stroppy run tpch/tx stroppy run tpcds Typed run and workload parameters We replaced scenario configuration hidden inside workload scripts with typed para",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://stroppy.io/blog/why-stroppy-moved-off-k6",
+      "title": "Why We Moved Stroppy from k6 to a Native Go Engine",
+      "description": "Stroppy v5 was a k6 extension. Stroppy v6 is not. We did not make that change because k6 is a poor load-testing tool. k6 gave us virtual users, scenarios, metrics, reporting, and a JavaScript runtime when Stroppy was much smaller. It helped us reach a working multi-database benchmark faster than building every subsystem ourselves. The problem was fit. As Stroppy became a database benchmark rather than a thin extension, we used less of what k6 was built to provide and added more adapters around the parts we did use. Eventually the adapter layer became the product. What we needed, and what we carried Stroppy workloads make synchronous database calls. They load relational data, run transactions or analytical queries, collect timings, and repeat. The core shape is closer to pgbench, sysbench, go-tpc, or BenchBase than to an HTTP test with an asynchronous event loop. From k6 we mainly needed: virtual-user scheduling; fixed-duration and fixed-iteration execution; cancellation and lifecycle h",
+      "date": "2026-09-08"
+    }
+  ]
+}

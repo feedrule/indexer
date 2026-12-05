@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.alien177.ca/rss/",
+  "posts": [
+    {
+      "link": "https://blog.alien177.ca/part-iii-bcd-modification/",
+      "title": "Part III: BCD Modification",
+      "description": "Summary In the previous blog posts we saw how available COM interfaces and methods could be used to modify registry and volume shadow copies on the host. Today following the tradition we will see how BCDStore WMI interface could be used to update Boot Configuration Data store settings. And just like in the other posts we will take a look at the runtime behavior for this PoC and see why it might be challenging for EDR to detect this kind of stuff. BCD Primer BCD stands for Boot Configuration Data store - it is a file containing boot entries read by the Windows Boot Manager ( bootmgfw.efi ) on system startup. This file internally is a registry hive, usually mapped under HKLM\\BCD00000000 registry key once the system is fully started. Each BCD object is identified by a GUID, which names a subkey under Objects key. Each GUID has Description and Elements subkeys. Each BCD Elements is its own subkey - the subkey name is the hex representation of a DWORD that bcdedit refers to as a datatype. F",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://blog.alien177.ca/part-ii-volume-shadow-copy/",
+      "title": "Part II: Volume Shadow Copy",
+      "description": "Summary Today we will take a look into how documented VSS COM interfaces can be used to delete volume shadow copies from the host and why such approach will normally bypass most EDR detections. Volume Shadow Copy Service Volume Shadow Copy Service (VSS) has been available since Windows XP and Windows Server 2003. The service and its COM interfaces are well documented on MSDN , but here is a short breakdown of its main components: The VSS service ( C:\\Windows\\System32\\vssvc.exe ) is the component that coordinates all other components and makes sure nothing goes boom. The VSS requestor is the software that requests creation or deletion of shadow copies. The VSS writer ensures data consistency during the snapshot process, so that the resulting shadow copy is in a usable state. And the VSS provider is the component that actually does the job of creating, maintaining, and deleting shadow copies on disk. The PoC we will be building in this post using the documented COM interfaces to access a",
+      "date": "2026-10-24"
+    },
+    {
+      "link": "https://blog.alien177.ca/part-i-registry/",
+      "title": "Part I: Registry",
+      "description": "Summary In this post, we will take a look at how WMI COM interfaces could be used to modify the Windows registry, and how such an approach could be a pain in the neck to detect. COM and WMI Component Object Model (COM) has been part of Windows since 1993, and Windows Management Instrumentation (WMI) was built on top of it in 1998 - so neither of these is new. Both have been in heavy use for decades and are not going anywhere anytime soon. The main advantage of using WMI, and by extension COM, comes down to infrastructure - which behaves the way it does precisely because of how COM works under the hood. If you know a little bit about COM, you can pretty much predict how WMI is going to behave and why. The Blind Spot The WMI comes with a bunch of interesting standard providers. We will take a look into several of them across the next few posts, since each one backfires in its own interesting way. But for this one, we will focus specifically on the registry provider. I've been working in",
+      "date": "2026-09-10"
+    }
+  ]
+}

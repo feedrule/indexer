@@ -1,0 +1,23 @@
+{
+  "url": "https://martinfullerblog.wordpress.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://martinfullerblog.wordpress.com/2023/01/29/ps2-vector-unit-lighting-on-shadowman2/",
+      "title": "PS2 Vector Unit Lighting on Shadowman2",
+      "description": "I got my break as a graphics engineer working on the first Shadowman title at Acclaim, starting before graduating, though I did graduate. Shadowman2 was my first full game, and the studio’s first PS2 title. Development was troubled to say the least. I stuck it out, writing all of the core rendering code, mostly in ASM on the vector units. However I then spent almost a year as lead fire fighting while the renderer remained basically static. This was a first generation PS2 title, unfortunately delayed by a year. We never did implement triangle strips, an essential optimisation for PS2, but the world geometry did support quads. Early on character artist Robert Nash wanted an increase in poly budget to open up Shadowman’s chest, adding a point light and effect, which enabled the night to be truly dark without being unplayable, but allowing monsters to lurk unseen. (Since popularised by Diablo titles) Additionally we wanted to support environment and weapon based point lights, a maximum of",
+      "date": "2026-02-10"
+    },
+    {
+      "link": "https://martinfullerblog.wordpress.com/2023/02/01/compute-shader-thread-index-to-2d-coordinate/",
+      "title": "Compute Shader thread index to 2D coordinate for QuadReadAcross and HLSL derivative operations",
+      "description": "I often find its useful to have four threads (or lanes, depending on your preferred parlance) collaborate on 2×2 pixels. Traditionally this would be done with group shared memory. However with Shader Model 6, we have the QuadReadAcrossX/Y/Diagonal intrinsics . The advantage of these intrinsics instead of that group shared memory is that group shared memory is a resource, using too much of it can restrict occupancy and reduce shader performance. Using shared memory may also come with synchronisation requirements and depending on your hardware, subtle performance penalties such as bank conflicts, which I won’t go into here. Generally speaking, I expect the QuadRead intrinsics to outperform group shared memory. The documentation (see Quad-wide Shuffle Operations) gives the required order of the threads, the expected behaviour being: [0, 1] [2, 3] QuadReadAcrossX: Thread0 will obtain Thread1's value and visa versa. QuadReadAcrossX: Thread2 will obtain Thread3's value and visa versa. QuadRe",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "https://martinfullerblog.wordpress.com/2025/09/26/anisotropic-scaling-in-indiana-jones-and-the-great-circle-and-doom-the-dark-ages/",
+      "title": "Anisotropic Scaling in Indiana Jones and the Great Circle and DOOM: The Dark Ages",
+      "description": "While working on Indiana Jones and the Great Circle and later DOOM: The Dark Ages, it became apparent that both titles are particularly sensitive to anisotropic sampling cost on the Xbox Series consoles. This is despite both having very different renderers, Indiana Jones uses what I would best describe as a semi-forward system, while Doom use deferred texturing, with the novel development of a barycentric buffer. (See GPC 2025 : Visibility Buffer and Deferred Rendering in Doom the Dark Ages ) The fact that both are so sensitive to anisotropic tap count I ascribe partly to the system of layering materials, and partly to the fact that both games use Samper Feedback Streaming (SFS) on Xbox Series consoles. (SFS adds an additional texture fetch to discover what the most detailed mip is in memory for a given texture region, which is then used to limit the access of a subsequent texture read) As usual, the problem arises due to variation in scene content. Some scenes could afford high levels",
+      "date": "2025-09-26"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://neowwayyuh.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://neowwayyuh.wordpress.com/2026/03/21/a-man-needs-a-server-p1/",
+      "title": "A man needs a server … p1",
+      "description": "Securing the IPMI Let’s review the exposure of the IPMI to external world. I’ve decided to use a single physical eth port for the server and IPMI; on board there’s a switch muxing between the two. The IPMI eth is also bonded with the dedicated IPMI port – the bonding makes the ports appear to the network as a single NIC using the same MAC address. Before messing about with firewall rules it is a good idea to know if the system can be reset in case I lock myself out. In the UEFI I can reset the IPMI so we’re good – worst case will need to connect to a physical display and KB. Sever Mgmt -> BMC Tools -> Load BMC Default Settings The IPMI really shouldn’t have any need to communicate beyond the local network. So let’s close it. The interface support both IPv4 and IPv6. IPv6: Denying all IPv6 via firewall breaks the remote control in IPMI (button greys out) and overall the IPMI webpage also becomes unstable (can’t load the firewall page in Firefox). Disabling IPv6 altogether also breaks IP",
+      "date": "2026-03-21"
+    },
+    {
+      "link": "https://neowwayyuh.wordpress.com/2026/02/01/a-man-needs-a-server-p0/",
+      "title": "A man needs a server … p0",
+      "description": "Today I record my latest effort to build yet another server – just because I can. Background First, let’s list out what I want to achieve: A NAS solution, everyone needs storage. Actually I need backup and this is the prime reason. A VM for some dev work. Why not. Some home automation. Networking stuff such as DHCP, DNS, VPN, etc. Lights and cctv etc. Might as well. Other obsessions: Having seen what LOM can do, I like the idea of managing the server via IPMI instead of hooking up to monitor etc. I fancy the newer AMD CPU and I’m going to build something beefier instead of super low power stuff. I so happen to have some old mini itx case lying around so I’ll try to ressurect that. And such Storage and Virtualisation are the priorities with some odd bias on hardware features. Shopping time The timing for shopping couldn’t be worst towards the end of 2025; ultimately the budget wasn’t a priority but when RAM can cost more than an entire system it is taking the piss. Regardless, a man nee",
+      "date": "2026-02-01"
+    },
+    {
+      "link": "https://neowwayyuh.wordpress.com/2017/07/17/a-note-on-go-pointers/",
+      "title": "A note on go pointers",
+      "description": "Pointers – absolutely barbaric. On a more serious note it does make sense … or does it? In this post I record some observations regarding pointers in Golang. At a glance Here’s a table showing how pointers manifest in golang, by no mean it is complete: Golang tokens Value Stored at address var x int 7 &x var y string “foo” &y var z bool true &z var a []int {1,3} &a fmt.Printf(“%p”, a) &a[0] N/A a[0] 1 &a[0] a[1] 3 &a[1] var b *[]int &a &b var c map[string]int {“a”:1, “b”:2} &c fmt.Printf(“%p”, c) &cc N/A &c[“a”] Syntax error. Syntax error. var d *map[string]int &c &d var e Foo {a: “foo”, b: 5} &e fmt.Printf(“%p”, e) Not a pointer. N/A e.a “foo” &e.a, &e e.b b &e.b var f *Foo &e &f var g chan int &gg &g Notes: Simple variables are stored at a location indicated by variable name with & prefix. A slice/array variable (e.g. a) is “effectively” a pointer to first entry in the lists (e.g. a = &a[0]); the variable itself is stored like simple variable (e.g. b = &a != a). A map variable (e.g.",
+      "date": "2017-07-17"
+    }
+  ]
+}

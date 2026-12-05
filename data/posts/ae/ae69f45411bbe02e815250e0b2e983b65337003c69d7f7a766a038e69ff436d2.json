@@ -1,0 +1,23 @@
+{
+  "url": "http://intertwingly.net/blog/index.atom",
+  "posts": [
+    {
+      "link": null,
+      "title": "Benchmarking Campfire with Many Users",
+      "description": "My last post argued that Campfire's shared benchmark, one viewer asking for the same pages as fast as it can, rewards a whole-page cache that a busy chat server may rarely hit, and proposed measuring many people instead. I've now built that benchmark and run it against Campfire on Rails. Most of what it found isn't specific to Campfire, so this post is about what a Rails developer can take from it. The short version: A cache that hits on every request in a benchmark can hit on almost none in production. Look at what's actually in your fragment cache keys. Computing a cache key can cost more than the render it saves. Action Cable can process one connection's commands out of order, and your users pay for it at the 99th percentile. Three pull requests to Campfire came out of this. Together they take the room page from 46 ms to 11 ms at the median, at half the server CPU. What the benchmark does The load is people, not requests. Each simulated person has their own account and session, hold",
+      "date": "2026-10-25"
+    },
+    {
+      "link": null,
+      "title": "What the Campfire Benchmark Measures",
+      "description": "Goodhart's law: when a measure becomes a target, it ceases to be a good measure. For Campfire it comes down to one sentence: a single-viewer benchmark rewards a whole-page cache that a busy chat deployment may rarely hit. I owe a correction first. Taking Flight said the Ruby that Roundhouse emits from Campfire's Rails source beats Tobi's hand-written port on the room, messages, sidebar and search routes. It does, on the benchmark, but that isn't a rendering win. On those routes the emitted app is serving pages from Campfire's whole-page response cache, which arrived in Rails on October 7. Tobi's port was last updated on October 6 and has no such cache. With the cache turned off, his port renders those pages 2.8 to 4.2 times faster than ours (numbers below). That isn't a complaint about the cache, or about anyone's benchmark. It's a sign that the benchmark has become the target, and it's worth asking what we'd want it to measure instead. What the benchmark measures today The shared veri",
+      "date": "2026-10-23"
+    },
+    {
+      "link": null,
+      "title": "Taking Flight",
+      "description": "The plan in Keep the Gems ended with \"Falcon and Ractors last, once each request is cheap enough that the server model is what matters.\" Last week that point arrived. On the Campfire benchmark, the Ruby that Roundhouse emits from Campfire's Rails source was already ahead of Tobi's port on the room, messages, sidebar, search and post routes. It was behind on the three routes that do almost nothing: a user's avatar, a stylesheet, and the /up health check. Those measure the server and the layers around the app, and Tobi's port runs on Falcon. As of the October 16 run, the benchmark page has a column for the same emitted application under Falcon: route ruby (Puma) ruby-falcon tobi room 10,508 10,325 3,774 messages 11,417 11,511 7,890 sidebar 15,732 16,031 9,463 search 11,142 9,993 3,512 avatar 45,689 75,552 76,074 css 48,103 86,452 82,096 /up 31,231 37,586 61,378 post a message 1,227 1,082 1,090 Requests per second, eight workers, on the benchmark box's six cores. Under Falcon, the emitted",
+      "date": "2026-10-16"
+    }
+  ]
+}

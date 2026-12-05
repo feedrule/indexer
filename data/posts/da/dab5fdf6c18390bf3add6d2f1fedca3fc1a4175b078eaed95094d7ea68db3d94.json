@@ -1,0 +1,23 @@
+{
+  "url": "https://gkanev.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://gkanev.com/posts/vibe-coding-your-own-software-fragmented-future/",
+      "title": "Everyone is vibe coding their own software, and the future is already fragmented",
+      "description": "Someone asked a question I keep coming back to: they vibe-coded a Mole for Linux, it works for them with the official client, but they're torn about releasing it because of the stigma around reverse-engineered, vibe-coded software. Should they? I don't think there's one right answer. There's a personal answer, and it depends on how you release it. Would I run it? No. Let me be honest first: I wouldn't use it. Anything that touches my screen capture or my data, written by a stranger and downloaded at random, makes me uncomfortable. That has nothing to do with whether an AI wrote it. It's the same reason I don't install random binaries from the internet. The same logic applies to paid software from an unknown developer. Someone once pitched me a tool that was supposed help me with self hosting once and for all. A real, annoying problem. They started with \"I'll open source it\" and ended at \"actually, a paid subscription.\" They offered to show me the source code for review. No thanks. I'm",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://gkanev.com/posts/cloudflare-trust-is-the-vulnerability/",
+      "title": "Cloudflare's trust is the vulnerability",
+      "description": "I've been looking at two abuse patterns that seem unrelated at first: pirated movies disguised as font files and phishing pages hosted on Cloudflare R2's default subdomain. After digging into both, I found the same weakness underneath: Cloudflare's infrastructure grants trust based on where content lives and what it is called, not what it actually is. Case 1: video pretending to be fonts In the first case, I found piracy operators renaming MPEG-TS video segments with a .woff2 extension and serving them through Cloudflare. The technique works because two systems disagree about what matters: Cloudflare's cache decides what to cache by file extension, not by the actual MIME type returned. .woff2 is on the default cacheable list because fonts are assumed static and harmless. HLS.js , the video player doing the fetching, doesn't care about extensions at all - it scans the response for MPEG-TS sync bytes and program tables and plays whatever it finds. The origin server even returns text/plai",
+      "date": "2026-09-16"
+    },
+    {
+      "link": "https://gkanev.com/posts/why-i-built-shopify-ops/",
+      "title": "Why I Built Shopify Ops",
+      "description": "Most internal tools do not start with a roadmap. They start with a very specific annoyance that keeps wasting time. Shopify Ops started as one of those. The first version was simple: compare Shopify orders against ShipStation and tell me what did not match. That was it. No grand product vision, no fancy dashboard plan, no \"platform\" language. Just a practical audit because something in our shipping workflow was no longer trustworthy. The Original Problem ShipStation is useful, but in our case it became a source of uncertainty. Some order data was cached on their side, and orders that were delayed for more than two weeks started showing up incorrectly. That sounds like a small edge case until you are the person who has to answer the operational question: Is this order actually missing, delayed, on hold, already shipped, duplicated, or just stale in someone else's system? We tried to fix it through support. We went back and forth, tested the obvious things, waited, adjusted, checked agai",
+      "date": "2026-06-09"
+    }
+  ]
+}

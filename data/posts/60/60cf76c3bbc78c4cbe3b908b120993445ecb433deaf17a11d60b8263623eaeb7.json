@@ -1,0 +1,23 @@
+{
+  "url": "https://heywoodlh.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://heywoodlh.io/wgu-davmail/",
+      "title": "Using Davmail and IMAP/SMTP Email Client with Western Governors University",
+      "description": "I’m a student at WGU. WGU uses Microsoft 365 for their email backend. I don’t mind the Outlook client on mobile, but I much prefer a TUI-based email client, like aerc , when I’m at a computer. So, I set up Davmail to allow me to access Outlook via IMAP/SMTP endpoints while still using OAuth. Davmail Configuration ( davmail.properties ) Note: the davmail.oauth.clientId below is Outlook’s client ID. davmail.url=https://outlook.office365.com/EWS/Exchange.asmx davmail.mode=O365Interactive davmail.server=true davmail.allowRemote=true davmail.oauth.clientId=d3590ed6-52b3-4102-aeff-aad2292ab01c davmail.oauth.redirectUri=https://login.microsoftonline.com/common/oauth2/nativeclient davmail.oauth.scope=openid profile offline_access https://outlook.office365.com/EWS.AccessAsUser.All davmail.imapPort=1143 davmail.smtpPort=1025 davmail.caldavPort=1080 davmail.popPort=1110 davmail.ldapPort=1389 davmail.disableUpdateCheck=true davmail.logFilePath=/var/log/davmail.log I run Davmail in my Kubernetes cl",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://heywoodlh.io/php2shell-nuclei/",
+      "title": "Scanning for PHP2Shell with Nuclei",
+      "description": "Nuclei by ProjectDiscovery added support for detecting PHP2Shell vulnerabilities: github:projectdiscovery/nuclei-templates !17478 If you have Nix with flakes enabled, run the following to temporarily load Nuclei into your shell’s $PATH : nix shell nixpkgs#nuclei First, deploy a vulnerable WordPress container to test against: docker run -d -it --name = vulnerable-wordpress --rm -p 127.0.0.1:9080:80 docker.io/wordpress:6.9.4-php8.4 Then run Nuclei against the vulnerable WordPress instance (the first run can take a few minutes): curl --silent -L \"https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/cves/2026/CVE-2026-109618.yaml\" -o /tmp/php2shell.yaml nuclei -silent -t /tmp/php2shell.yaml -target http://localhost:9080 Profit: ❯ nuclei -silent -t /tmp/php2shell.yaml -target http://localhost:9080 [ CVE-2026-109618:version-vulnerable-no-crash] [ http] [ critical] http://localhost:9080 [ \"8.4.21\" ] Ensure Scan Is Not False-Positive Run the latest version of WordPress",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://heywoodlh.io/lima-demo/",
+      "title": "Demo: Lima Virtual Machines on MacOS and Linux",
+      "description": "This is a demo of how I use Lima for Docker and NixOS virtual machines on MacOS and Linux: Specifically, I use Lima for providing a Docker socket and a NixOS virtual machine when I’m not on NixOS. Relevant Home-Manager module: lima.nix",
+      "date": "2026-06-26"
+    }
+  ]
+}

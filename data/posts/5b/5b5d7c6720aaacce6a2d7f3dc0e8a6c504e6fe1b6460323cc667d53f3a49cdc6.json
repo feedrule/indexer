@@ -1,0 +1,23 @@
+{
+  "url": "https://siddharthsabron.in/atom.xml",
+  "posts": [
+    {
+      "link": "https://siddharthsabron.in/projects/click-url-shortner/",
+      "title": "Clik - A Self-Deployable URL Shortener",
+      "description": "Random Click Image Link Building a URL shortener is a classic system design interview question. I built one to find out how many of those whiteboard answers actually survive contact with real code. The Stack No abstractions over abstractions. Here is what it runs on: Java 21 Spring Boot 3.4.2 handles HTTP so I can focus on what matters underneath MySQL 8.0 (the database choice is load-bearing, explained below) Spring Data JPA + Hibernate with Envers for write auditing Spring Security with JWT-based auth for URL ownership Maven for builds, nothing clever Two tables. That is the entire data model. short_urls - > internal_id ( BIGINT PK), long_url, short_code, user_id ( FK nullable), click_count, created_at users - > id (PK), email, password_hash, first_name, last_name, ... The redirect path is a single indexed lookup on short_code . That query runs on every click, so that is the one that matters. The ID Problem I did not use AUTO_INCREMENT . I did not use UUID . Here is why neither worke",
+      "date": "2026-03-28"
+    },
+    {
+      "link": "https://siddharthsabron.in/projects/logger-library/",
+      "title": "Legion: An Ultra-Fast, Multi-Threaded Logging Library",
+      "description": "By Siddharth Sabron, June 14, 2025 Mcleodganj Image Link This article presents a comprehensive design document for a high-performance Java logging library, based on deep research and proven architectural patterns. The development of an ultra-fast , high-throughput , low-dependency logging library for Java applications, particularly for Spring environments, necessitates a rigorous architectural approach. The core value proposition of such a library lies in its ability to minimize performance overhead on application threads while ensuring comprehensive log capture, request tracing, and visualization-friendly JSON output. This objective is achieved through fundamental principles such as asynchronous processing, meticulous zero-allocation strategies, and intelligent concurrency management. The design emphasizes leveraging core Java constructs where possible, while pragmatically acknowledging the irreplaceable role of battle-tested components like the LMAX Disruptor for achieving truly “ult",
+      "date": "2025-06-14"
+    },
+    {
+      "link": "https://siddharthsabron.in/blog/id-generator/",
+      "title": "64 Bit Distributed ID Generator",
+      "description": "Landor ❤️ Image Link Introduction Unique ID generation is a crucial part of any application, because it is used to represents a single unique row in the table. Furthermore, this ID is often used as the primary-key of the table and heavily used in searching a specific row uniquely. Example Query: select * from short_urls where internal_id = 286435872092454913 ; You might wonder why we are emphasizing the ID so much ?. Couldn’t we just generate a unique value using something like Math.random() + epoch or some random_string_of_some_size + epoch While that could produce unique values, but it would be a poor choice for several reasons, especially at scale: Meaningful Data: A simple timestamp (or a random number) doesn’t convey any useful information other than the time of creation. Our Snowflake-like approach embeds a timestamp and a shard ID, which can be useful for operational purposes (e.g., identifying which shard a URL was created on). Database Performance (Crucially): The data type of",
+      "date": "2025-03-01"
+    }
+  ]
+}

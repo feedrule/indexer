@@ -1,0 +1,17 @@
+{
+  "url": "https://aviadhaham.me/index.xml",
+  "posts": [
+    {
+      "link": "https://aviadhaham.me/posts/headless-obsidian-sync-ai-vault/",
+      "title": "Headless Obsidian Sync for an AI Vault",
+      "description": "I wanted my agent to write into the same Obsidian vault I use on my laptop, without giving the container direct access to my desktop. The setup ended up being pretty simple: a host-owned vault directory on the VPS a headless Obsidian Sync container the Hermes container mounting that same vault path a couple of basic permission guards That keeps Hermes inside the same note-taking flow I already use, while still keeping the host boundary clean. The storage model Hermes mounts the host tree directly into the container: volumes : - ${HERMES_HOME_DIR}:/opt/data The vault lives under that tree, so anything Hermes writes to /opt/data/vaults lands in the shared vault directory. The sync bridge The actual sync layer is a headless Obsidian Sync container: services : obsidian-sync : image : ghcr.io/belphemur/obsidian-headless-sync-docker:0.0.8@sha256:... restart : unless-stopped cap_drop : - ALL cap_add : - CHOWN - SETUID - SETGID - DAC_OVERRIDE security_opt : - no - new-privileges:true environme",
+      "date": "2026-05-29"
+    },
+    {
+      "link": "https://aviadhaham.me/posts/implementing-gitops-with-argo-cd-and-applicationsets/",
+      "title": "Implementing Scalable GitOps With Argo CD and ApplicationSets: A Case Study",
+      "description": "This infrastructure was developed at Nexxen , where I’m currently employed. Transitioning from the inefficient “ App of Apps ” model, we adopted GitOps with Argo CD and ApplicationSet s for improved efficiency and reliability. The old system, with its hunderds of declarative Argo Application s and frequent manual changes them, was operationally taxing, error-prone and not scalable. The shift to a declarative GitOps approach using ApplicationSet s has significantly minimized manual interventions, enhancing the scalability and accuracy of our deployment processes. In this blog post, I’ll explore our approach to establishing a scalable and maintainable GitOps infrastructure using the Argo CD ApplicationSets CRD. I will delve into how we : Bootstrap and manage Argo CD configurations. Structure our ApplicationSet s and GitOps deployments repository for scalability (utilizing the git generator). Leverage ApplicationSet s to automate deployment processes. Manage and scale our deployments acro",
+      "date": "2024-04-28"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://bartoszosipiuk.pl/en/rss.xml",
+  "posts": [
+    {
+      "link": "https://bartoszosipiuk.pl/en/blog/hibernate-lost-my-update/",
+      "title": "Hibernate lost my update",
+      "description": "In short There’s a chance that during application shutdown, Hibernate won’t run the last flush() before the commit. When that happens, we end up with a commit that doesn’t contain all our changes, and nothing warns us about it (apart from a log at TRACE level). @Transactional public void markPaid(UUID id) { var order = repo.findById(id).orElseThrow(); order.setStatus(PAID); // waits in memory for the flush at commit longOperation.run(); // slow call: SIGTERM arrives, Spring closes the SessionFactory } // commit: flush skipped, no exception, the UPDATE is never sent How I found it and why it happens are below. If you only want the fix, skip to section 1.9 . Events that won’t go through First task at a new job: “find out why the events in the queue can’t be processed”. A great first task to get to know the company’s tools. The code in short: in one transaction we mark a parent record and its records as deleted (soft delete) + write a transactional outbox (opens in a new tab) with an even",
+      "date": "2026-10-29"
+    }
+  ]
+}

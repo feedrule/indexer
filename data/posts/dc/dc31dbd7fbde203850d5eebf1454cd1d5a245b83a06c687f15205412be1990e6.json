@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.chaospixel.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.chaospixel.com/linux/2026/10/ceph-osd-removal-or-replace.html",
+      "title": "Removing and Replacing Ceph OSDs",
+      "description": "Removing and Replacing Ceph OSDs: orch osd rm , rm , destroy and purge Explained Ceph has five commands that sound like they remove an OSD: ceph orch osd rm ceph orch osd rm --replace ceph osd rm ceph osd destroy ceph osd purge They do different things, and picking the wrong one can leave orphaned daemons, stale keys, an OSD ID you can’t reuse, or a second round of rebalancing. TL;DR Goal cephadm cluster Classic cluster (packages + systemd) Remove an OSD permanently ceph orch osd rm <id> --zap ceph osd purge Replace a disk, keep the ID ceph orch osd rm <id> --replace --zap ceph osd destroy + ceph-volume lvm create --osd-id Replace a disk without draining (degraded) ceph orch daemon stop + ceph osd destroy --force + ceph orch daemon rm --force systemctl stop + ceph osd destroy --force + ceph-volume lvm create --osd-id On cephadm, always run ceph orch set-unmanaged <osd-spec> first, or the zapped disk is redeployed within seconds. ✅ = does it ❌ = doesn’t ➖ = not applicable What happens o",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://blog.chaospixel.com/linux/2026/04/debian-lxc-with-libvirt.html",
+      "title": "A Minimal Debian Trixie VPS with libvirt + LXC for Linux containers",
+      "description": "I recently rebuilt my personal VPS and wanted something small, simple, and easy to reason about. No Docker, no Kubernetes, no overlay networks — just a handful of isolated environments on a single host, each looking and feeling like its own little Debian box. This post walks through the setup I ended up with: a Debian Trixie host running libvirt-lxc containers that share the host’s network namespace and bind directly to the host NIC over IPv6. Goals Before diving in, here is what I wanted out of the box: Isolation between workloads. Mail, static web, and a few other services should each live in their own root filesystem and not step on each other. Simple tooling. LXC for the container runtime, libvirt for lifecycle management. Both ship in Debian and virsh is a comfortable interface. IPv6-only SSH access to the host and guests for administration. Direct NIC access from containers. Each container should bind directly to the host’s network interface instead of going through a bridge or N",
+      "date": "2026-04-10"
+    },
+    {
+      "link": "https://blog.chaospixel.com/photography/2026/04/artworkphoto-chapelle-de-la-madeleine.html",
+      "title": "Chapelle de la Madeleine",
+      "description": "France 2024 Copyright: Daniel Vogelbacher Capture settings",
+      "date": "2026-04-05"
+    }
+  ]
+}

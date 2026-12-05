@@ -1,0 +1,23 @@
+{
+  "url": "https://uds5501.github.io/mindpalace/feed.xml",
+  "posts": [
+    {
+      "link": "https://uds5501.github.io/mindpalace/2026/11/14/jepsen-consistency-models.html",
+      "title": "Remembering Jepsen Consistency Models",
+      "description": "PS - This adds no value over existing set of consistency models listed by Jepsen . This is more of a N2S to remind myself what they are (as I frequently get confused between them). I’ll build from the leaves of the said models. I’ll be using $_r$ for read transactions, $_w$ for write transactions. ANSI Phenomenons to remember Assume at $t=0, x=5$. Dirty Write (DW) : If $A_w$ is performing $x=10$, didn’t commit yet. At the same time $B_w$ comes in and does a $x=20$ and commits. Now, $A_w$ is aborted, this would set the value of $x=5$ again, even when $B_w$ was committed. This is a dirty write . Dirty Read (DR) : If $A_w$ is performing $x=10$, didn’t commit yet. At the same time $B_r$ comes in and reads $x$, it’ll see $x=10$. Now, $A_w$ is aborted, this would set the value of $x=5$ again, but $B_r$ has already done work with the uncommitted value. This is a dirty read . Fuzzy (non-repeatable) Reads(FR) : A transaction $A_r$ read $x$ at $t=0$, it got $x=5$, another txn $B_w$ at $t=4$ show",
+      "date": "2026-11-14"
+    },
+    {
+      "link": "https://uds5501.github.io/mindpalace/2025/08/30/demistifying-druid-ingestion-2.html",
+      "title": "Demystifying Druid - Streaming ingestion internals - Tasks & Runners",
+      "description": "Welcome back to the second part of the series on Druid ingestion internals. In my previous post Demystifying Druid - Streaming ingestion internals - Supervisors we went through the internals of a Supervisor . As discussed previously, the supervisor is just an orchestrator that manages the ingestion tasks that eventually read from the streams. In this one, I want to dive deeper into what these tasks look like and what makes them ingest rows after rows of data. Introduction In druid, you could imagine a Task as a job that runs on druid’s servers (could be Indexers, Peons or K8S pods working as peons, at least for the ingestion perspective). For seekable streaming ingestion, this task is SeekableStreamIndexTask . However, a task alone won’t cut it, it needs an implementation of ChatHandler for the outside world (in this case, Supervisor) to interact with it. For our SeekableStreamIndexTask , this implementation is called SeekableStreamIndexTaskRunner . For the rest of this post, I will be",
+      "date": "2025-08-30"
+    },
+    {
+      "link": "https://uds5501.github.io/mindpalace/2025/07/27/demistifying-druid-ingestion.html",
+      "title": "Demystifying Druid - Streaming ingestion internals - Supervisors",
+      "description": "Long time no see :) I believe this will be first post in almost 3 months. Quick personal update - I am now a Senior Software Engineer in RnD team at Imply Data , primarily working on improving OSS Druid. This blog post will be serving like my own lecture in a somewhat legible format (my obsidian is a mess) while I am trying to make sense of the code base. Introduction Alright, quick recap, Druid is a real-time analytics database, designed for fast aggregations and low-latency queries on large datasets. You can go through the architecture in the official docs . In this post, I care about Streaming ingestion internals of druid. I shall be diving deep into what an ingestion task looks like from the perspective of the Overlord and how it manages the ingestion tasks that read from streams like Kafka, Kinesis, etc. Now here are a few concepts that I will be using a lot in this post, so a quick recap (or glossary if you will): Glossary Term Description Segment A unit of data in Druid, which i",
+      "date": "2025-07-27"
+    }
+  ]
+}

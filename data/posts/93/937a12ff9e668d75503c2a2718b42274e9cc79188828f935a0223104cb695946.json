@@ -1,0 +1,23 @@
+{
+  "url": "https://tschatzl.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://tschatzl.github.io/2026/08/10/jdk27-g1-serial-parallel-gc-changes.html",
+      "title": "JDK 27 G1/Parallel/Serial GC changes",
+      "description": "Since the OpenJDK 27 release is on the horizon I thought it would be time to discuss interesting changes in OpenJDK’s stop-the-world collectors in the HotSpot VM once more. The complete list of resolved/closed changes for the GC subcomponent for JDK 27 is here , containing around 350 changes in total. This raw count aligns with last release; similar to then, these numbers may be a bit inflated because of a fairly unusual number of refactorings and cleanups in the GC code. One particular area in the STW collector area has been replacing our idiom to indicate cross-thread shared variables, from using volatile and appropriate AtomicAccess methods on them to using Atomic<T> introduced in JDK-8367013 to make their use more explicit. Other notable refactorings include G1 state machine cleanups (including some very very old ones) and other code improvements. These make up around half of the changes. Roughly another 35% of changes deal with bug fixes and general correctness and robustness impr",
+      "date": "2026-08-10"
+    },
+    {
+      "link": "https://tschatzl.github.io/2026/02/26/jdk26-g1-serial-parallel-gc-changes.html",
+      "title": "JDK 26 G1/Parallel/Serial GC changes",
+      "description": "The OpenJDK project is about to release JDK 26 in a few days. This is a good opportunity to add information about notable changes to the stop-the-world collectors in the Hotspot VM. The complete list of resolved/closed changes for the GC subcomponent for JDK 26 is here , containing around 380 changes that were resolved or closed in total. Close to double the amount of issues were closed in JDK 26 compared to the last release. Some brief analysis indicates that the composition of changes is different: there were many small changes both end-user visible or just code quality improvements rather than a few single, larger changes. Most larger changes were integrated early, meaning most development time was spent in earlier release periods. Additionally a few new contributors to the GC component had meaningful impact. Let’s start with the breakdown of in my opinion changes worth mentioning categorized by stop-the-world garbage collector for JDK 26. All Collectors This release there have been",
+      "date": "2026-02-26"
+    },
+    {
+      "link": "https://tschatzl.github.io/2025/08/12/jdk25-g1-serial-parallel-gc-changes.html",
+      "title": "JDK 25 G1/Parallel/Serial GC changes",
+      "description": "JDK 25 RC 1 is out , and as is custom by now, here is a brief overview of the changes to the stop-the-world collectors in OpenJDK for that release. The full list of changes for the entire Hotspot GC subcomponent for JDK 25 is here , listing around 200 changes in total that were resolved or closed. This matches recent trends. Let’s start with the interesting change breakdown for JDK 25: Parallel GC The most important change for Parallel (and Serial) GC has probably been JDK-8192647 . If your application used JNI extensively, you might have encountered premature VM shutdowns after Retried Waiting for GCLocker Too Often Allocating XXX words warnings. These can not occur any more with either collector beginning with this release. The fix makes sure that a thread that is blocked to perform a garbage collection due to JNI is guaranteed to have triggered its own garbage collection before giving up. Serial GC Fixing the same GCLocker issue as described for Parallel GC. Serial GC fixes an issue",
+      "date": "2025-08-12"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://bernat.tech/index.xml",
+  "posts": [
+    {
+      "link": "https://bernat.tech/posts/pybeach-2026-recap/",
+      "title": "PyBeach 2026 Recap",
+      "description": "PyBeach is the Los Angeles area’s community Python conference. The 2026 edition was a single-track, single-day event on Saturday, October 24, at the Illusion Magic Lounge in Santa Monica: eight talks and a block of lightning talks. This post is a synthesis of my notes and the messages I heard during the conference. TLDR: Humans fail in predictable ways, so design for it. Noah Kantrowitz argued for checklists, objective tooling, and honest limits on what code review can catch. Andrew Godwin brought the same lesson from mountain rescue: practice the response before you need it, keep spare capacity in the schedule, and let anyone call stop. Removing the GIL has a price. Christopher Neugebauer benchmarked sub-interpreters and the free-threaded build on ordinary Python code. Free-threading made shared-data workloads slower; isolating data between workers is what made things fast. Your readers increasingly arrive through an LLM. Maggie Fero showed how chunking, recency weighting, and reverse",
+      "date": "2026-10-26"
+    },
+    {
+      "link": "https://bernat.tech/posts/blazing-fast-html-parser/",
+      "title": "How turbohtml makes Python HTML work 3-22x faster",
+      "description": "Python’s html.escape can scan one string five times. Moving those loops into C removes the interpreter from the hot path, which explains part of a 22x result on prose. Most prose contains nothing to escape. turbohtml gets the rest of the speedup by proving that sixteen bytes need no work, then moving past them in one step. I began with a small accelerator for html.escape and html.unescape . The Python implementation of escape runs up to five str.replace passes. unescape runs a regular expression and calls back into Python for each match in the 2,231-entry HTML5 entity table. html.parser.HTMLParser calls unescape for each text run it encounters, so both functions sit on hot paths. Interpreter dispatch explains the standard-library gap; its authors made reasonable choices under different maintenance constraints.",
+      "date": "2026-06-18"
+    },
+    {
+      "link": "https://bernat.tech/posts/blanket-deterministic-threading/",
+      "title": "Deterministic Multithreaded Testing in Python with blanket",
+      "description": "TLDR: The problem : testing multithreaded code is hard because the OS scheduler decides which thread runs when, making race conditions all but impossible to reproduce in a test suite. The solution : blanket wraps real threading primitives (Lock, Condition, Event, Barrier, Semaphore) and lets your test act as the scheduler, controlling which thread proceeds at each step. Why now : free-threaded Python (no GIL ) shipped as an experimental build in 3.13, is officially supported in 3.14 , and keeps maturing in 3.15 . The GIL was hiding thread-safety bugs you did not know you had; without it, they surface. How it works : every method call on a blanket primitive becomes a transaction that parks at a scheduler block . Your test unblocks transactions in whatever order you want, making execution 100% deterministic. What makes it different : unlike stateless model checkers ( Loom , Shuttle , CHESS ) that discover bugs by exploring interleavings, blanket lets you declare specific scenarios by han",
+      "date": "2026-05-28"
+    }
+  ]
+}

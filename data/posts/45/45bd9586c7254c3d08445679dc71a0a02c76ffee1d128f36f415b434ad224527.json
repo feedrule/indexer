@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ls-al.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://blog.ls-al.com/w4sql-sqlite-and-duckdb-expose/",
+      "title": "w4sql sqlite and duckdb expose",
+      "description": "I tested exposing an existing sqlite database I have through a web service which worked well. This is some details on my setup. from docker compose file ws4sql_sqlite: image: ghcr.io/proofrock/ws4sql:latest container_name: ws4sql_sqlite_container ports: # Map the container's default port (12321) to the host machine's port 12321 - \"12321:12321\" volumes: # Mount a local directory './data' to the container's '/data' volume - /stacks/ws_sqlite_data:/data restart: unless-stopped command: [\"-db\", \"/data/students.yaml\"] #command: [\"--file\", \"/data/students.sqlite\"] config file $ cat ../ws_sqlite_data/students.yaml database: type: SQLITE # SQLITE or DUCKDB. If omitted, defaults to SQLITE inMemory: false # If type = SQLITE|DUCKDB. The db is a memory one? If omitted, defaults to false path: \"/data/students.sqlite\" # If type = SQLITE|DUCKDB. The db file path. id: students # If omitted and !inMemory, calculates it from the file name (if type = SQLITE|DUCKDB) disableWALMode: false # If type = SQLIT",
+      "date": "2025-12-07"
+    },
+    {
+      "link": "https://blog.ls-al.com/gnuplot-json-data/",
+      "title": "Gnuplot json data",
+      "description": "Quick and dirty way to get a graph of your json series. My data is OTA channel test data and your challenge is to massage it into a CSV. Mine based on below jq turned out like this. $ cat generated.csv 2025-11-29T22:50:46.9215829Z,100 2025-11-29T22:51:45.1381811Z,100 2025-11-30T17:55:34.2705405Z,100 2025-11-30T21:48:26.7645935Z,100 My script $ cat generate_metrics.sh #!/usr/bin/env bash # NOTE: I got test.json by dos2unix the actual json and adding opening and closing list [] plus comma seperating items # Need to improve this #CHANNEL=\"KRIV-DT\" CHANNEL=$1 #LOG_FILE=\"./metrics.log\" CSV_FILE=\"./generated.csv\" GNUPLOT_SCRIPT_FILE=\"./gnuplot_script.gp\" GNUPLOT_GRAPHIC_FILE=\"./metrics/${CHANNEL}_metrics.png\" function generateCsvFile { #cat $LOG_FILE | jq -r 'to_entries|map(.value)|@csv' | tr -d '\"' > $CSV_FILE cat test.json | jq --arg channel ${CHANNEL} -r '.[] | {\"time\": .timestamp , \"tuners\": .tuners[] | select(.name==$channel)} | \"\\(.time),\\(.tuners.seq)\"' > $CSV_FILE } function generate",
+      "date": "2025-12-01"
+    },
+    {
+      "link": "https://blog.ls-al.com/neovim-and-lazyvim-keymap-issue/",
+      "title": "Neovim and Lazyvim Keymap issue",
+      "description": "I have tried Neovim a few times in the past. But quit abruptly as soon as I am reminded Shift-Y p does not insert the yanked line on a new line like vi has done for 30 years. And NOT insert the text in my current line somewhere! Well I finally at least found a fix for it and remind myself here to avoid future frustration. ~ tail -1 .config/nvim/lua/config/keymaps.lua vim.keymap.set(\"n\", \"Y\", \"yy\", { desc = \"Fix the messed up Yank and Put\" })",
+      "date": "2025-10-01"
+    }
+  ]
+}

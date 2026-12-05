@@ -1,0 +1,23 @@
+{
+  "url": "https://felix-knorr.net/blog/feed.atom",
+  "posts": [
+    {
+      "link": "https://felix-knorr.net/posts/2026-08-04-how-to-make-ai-writer-maintainable-code.html",
+      "title": "Using Coding Agents Without Producing Slop",
+      "description": "This article was first release in the german IT-magazine Golem . When it comes to AI coding, I see the following two sentiments almost exclusively online: AI is useless, and generates nothing but unmaintainable slop AI is going to replace all developers by the end of 2026 The truth is typically somewhere in between. For the last 6 months, I've been spending a lot of time with AI agents, and have learned their strengths and weaknesses. You can give an AI a task and if it's not too big, it can go on and solve it. But most useful programs are big enough that this approach won't work. AI is not good at architecture yet (at least not while coding), and once a code base reaches a certain size (maybe between 800 and 2000 lines depending on language and complexity of the program) it tends to become a mess if the AI can do whatever it wants. However, AI can also be a huge accelerator for dev work. I prefer to view it as a kind of keyboard that types extremely fast. If you still keep ownership o",
+      "date": "2026-08-04"
+    },
+    {
+      "link": "https://felix-knorr.net/posts/2026-07-31-lsp-config.html",
+      "title": "Project-Specific clangd Configuration with a Temporary Shell",
+      "description": "I've been writing C and some C++ in terminal-based editors for the past five years. By default, clangd searches the current file's parent directories for a compile_commands.json . This becomes annoying when a repository contains several independently built firmware projects that share code and have a common repository root. Each project needs its own compilation database. Replacing a single repository-level compile_commands.json whenever I switch projects already sucks, but running separate editor instances for different projects breaks the whole thing, because both clangd instances would need the same file to contain different data. I recently came up with a solution that I like enough (and found non-obvious enough) to justify a short post. The script below takes a build target as its argument and creates a temporary, target-specific development environment. It: Generates the target's compile_commands.json in a temporary directory. Creates a clangd wrapper in the same directory. Confi",
+      "date": "2026-07-31"
+    },
+    {
+      "link": "https://felix-knorr.net/posts/2025-06-29-rust-error-handling.html",
+      "title": "On Error Handling in Rust",
+      "description": "On Error Handling in Rust The current standard for error handling, when writing a crate, is to define one error enum per module, or one for the whole crate that covers all error cases that the module or crate can possibly produce, and each public function that returns a Result will use said error enum. This means, that a function will return an error enum, containing error variants that the function cannot even produce. If you match on this error enum, you will have to manually distinguish which of those variants are not applicable in your current scope, based on the documentation of the function (and who reads that anyway? /s). The problem with the status quo What makes Rust so great, is the ability to express requirements via the type system in a way that makes it very hard for you to violate them, and yet, we collectively decided to create these huge error-enums. I completely understand where this is coming from. Defining an extra error enum for every function and all the conversion",
+      "date": "2025-06-29"
+    }
+  ]
+}

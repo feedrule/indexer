@@ -1,0 +1,23 @@
+{
+  "url": "https://launchbylunch.com/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://launchbylunch.com/posts/2026/Jul/29/introducing-pg-java/",
+      "title": "Introducing pg-java, a new PostgreSQL driver for the JVM",
+      "description": "Background Why a new driver Things you won't find in other Java drivers Batch INSERT rewritten to array parameters A real pipelining API It won't hand your password to an unencrypted socket The public API surface is a file that the build enforces Small other stuff Performance About that \"written by AI\" part A long time coming Status and what's next Final Thoughts Background I've been working on pgjdbc , the PostgreSQL JDBC driver, for many years. It's a great driver, gets millions of monthly downloads, and it's not going anywhere. It's also a driver whose shape was decided a very long time ago. JDBC came first and PostgreSQL came second. The JVM it was designed for had no virtual threads, no records, and no sealed types. Most of what you'd want to change about that today can't be changed in place. Doing so would break the applications that depend on the current behavior, and that's most of the Java world talking to PostgreSQL. So I started a new one: pg-java . It's a modern, PostgreSQL",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://launchbylunch.com/posts/2024/Jan/16/postgres-password-encryption/",
+      "title": "Postgres password encryption without leaking credentials",
+      "description": "Background Password Encryption (i.e. \"hashing\") PostgreSQL Password Encryption - MD5 PostgreSQL Password Encryption - SCRAM-SHA-256 CREATE USER / ALTER USER Libraries C - libpq Java - PostgreSQL JDBC Driver (PGJDBC) node.js - pg-password-util python - psycopg's encrypt_password Password Generation Final Thoughts Background \"Dance like no one is watching. Encrypt like everyone is.\" -- Adrian Lamo The simplest way to create a user to access a PostgreSQL database is something like this: CREATE USER app PASSWORD 't0pSecret!' However, the text of this SQL will be sent to the remote database server for execution. That means the plaintext of the password is itself sent to the database. If statement logging is enabled the following will appear in server logs: 2024 - 01 - 14 19 : 09 : 09.064 UTC [ 75 ] LOG : statement : CREATE USER app PASSWORD ' t0pSecret !' ; If there's a pool or proxy in between you and the database server, it could end up in those logs as well. We can do better. Much better",
+      "date": "2024-01-16"
+    },
+    {
+      "link": "https://launchbylunch.com/posts/2018/Apr/23/ansi-schmansi-postgresconf-2018-slides/",
+      "title": "\"ANSI? Schmansi!\" at PostgresConf 2018",
+      "description": "I gave a talk last week at PostgresConf US 2018 titled \" ANSI, Schmansi! How I learned to stop worrying and love Postgres-isms \". The slides for the talk can be viewed online here: https://sehrope.github.io/postgres-conf-2018-ansi-schmansi/#/ This talk is about using the full potential of your choice of database with concrete examples of Postgres-specific features. The audience was wonderful and I look forward to more feedback on the topic. The slides were built with a customized reveal.js template for writing in pug . This allows for most of the example SQL to be housed in separate files (in the sql/ directory) and referenced from the templates. The source for the slides including the example SQL is available here . Updated 2018-04-26: There's no official video from the conference but a member of the audience recorded a video of the talk and posted it on YouTube. You can watch it here . Do you think embracing database specific behavior is a great idea? Let me know !",
+      "date": "2018-04-23"
+    }
+  ]
+}

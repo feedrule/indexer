@@ -1,0 +1,23 @@
+{
+  "url": "https://www.pwnwriter.me/rss.xml",
+  "posts": [
+    {
+      "link": "https://pwnwriter.me/notes/notes-cyber-showdown-nix/",
+      "title": "One Flake to Hack Them All",
+      "description": "I recently played Cyber Showdown CTF on a pure Nix setup, and it convinced me that Nix is one of the best things to happen to my CTF workflow. It also broke a few binaries in ways that taught me more about how Linux actually loads a program than any blog post ever did. So this is two things at once. It is a practical guide to running a CTF lab on Nix: how to set it up, the everyday commands, and the advanced moves most people never find. And it is an honest field report of the friction, with real terminal output as proof, because a guide that only shows the happy path is lying to you. If you have never touched Nix, do not worry. I will explain the mental model before the machinery, and every command has a reason attached. Before any of the technical detail: my team, TU-2026-Team-08 (team motto, \"win win win\"), finished first, closing out the event with 20,951 points. Every flag came out of the Nix shell this post is about, so take the rest as proof the setup holds up under real competi",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://pwnwriter.me/notes/tailscale-homelab/",
+      "title": "Ditching Cloudflared for Tailscale",
+      "description": "A while back I wrote about SSHing into my home server from anywhere using a Cloudflare Tunnel . It worked. But the more I lived with it, the more it felt like the wrong tool. Cloudflared needs a domain. It routes my SSH through Cloudflare's edge. It's a daemon babysitting a config.yml , and every service I want to reach needs its own ingress rule. That's a lot of moving parts, and another company sitting in the middle of me talking to my own machine. So I ripped it out and moved to Tailscale . Why it's better for me Tailscale is a WireGuard mesh. My machines talk to each other directly , peer to peer, over an encrypted tunnel. No domain, no public IP, no open ports, no ingress config. Every box gets a 100.x address and a name, and I can reach any port on it, not just the one I remembered to forward. And because everything I own is Nix, I don't click around an app. I add a line, rebuild, done. The Linux box (dom) dom is my NixOS home server. Enabling Tailscale is one line, plus telling",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://pwnwriter.me/notes/how-nix-works/",
+      "title": "How Nix Actually Works",
+      "description": "Most people meet Nix as a package manager, get scared by the syntax, and leave. That's a shame, because the whole thing is built on about three ideas. Once they click, the weird /nix/store/ paths, the reproducibility, the rollbacks, all of it stops being magic. No fluff. Let's look at what Nix is actually doing under the hood. 1. The language is just a calculator for attribute sets Before any packaging, Nix is a small, lazy, purely functional language. No statements, no loops, no mutation. Every expression evaluates to a value. Open a repl and poke it: $ nix repl nix-repl> 1 + 2 3 nix-repl> \"pwn\" + \"writer\" \"pwnwriter\" nix-repl> { name = \"nix\"; year = 2003; } { name = \"nix\"; year = 2003; } nix-repl> let x = 10; in x * x 100 Functions are arg: body . That colon is the whole syntax. nix-repl> square = x: x * x nix-repl> square 12 144 nix-repl> greet = name: \"hello ${name}\" nix-repl> greet \"world\" \"hello world\" Everything you write in Nix is one big expression that evaluates to an attribu",
+      "date": "2026-08-02"
+    }
+  ]
+}

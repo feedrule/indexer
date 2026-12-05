@@ -1,0 +1,23 @@
+{
+  "url": "https://www.dasmirnov.net/index.xml",
+  "posts": [
+    {
+      "link": "https://www.dasmirnov.net/blog/mastodon-culture-censorship/",
+      "title": "Mastodon, culture and censorship",
+      "description": "As you may be aware I’ve been Mastodon for a while - I actually run two small instances, one will be closing shortly, hence this post. The Fediverse has much promise and still does, despite an ever-increasing tendency to larger and larger instances, made all the worse by the Mastodon app strongly encouraging you to sign up on the largest instance mastodon dot social. Back over two years ago I made a post, looking at some non-mainstream political accounts on the largest instance mastodon dot social, 75% were hidden or blocked. These were all identifiably left-wing with an anti-war, anti-NATO stance - I didn’t bother checking right-wing accounts as I think universally everyone will acknowledge they won’t last 10 minutes on Mastodon. Anyway this is the main reason I’m binning one of my instances off - the culture of Mastodon is just not suitable for any sort of political discussion outside of a very narrow bourgeois-liberal spectrum, X is actually much better for this nowadays. This is wi",
+      "date": "2025-12-31"
+    },
+    {
+      "link": "https://www.dasmirnov.net/blog/glances-web-ui-broken-in-debian-ubuntu-mint-etc/",
+      "title": "Glances Web UI broken on Debian, Ubuntu, Mint etc",
+      "description": "When upgrading some of my servers to Ubuntu 22.04 earlier this year I noticed the Web UI for Glances was broken, didn’t do much investigation at the time, assumed it was a dodgy update or known compatibility issue that would be sorted in time. But noticed the same issue on Linux Mint 22.1 today, almost four months later. According to epsilon77 this is because: Hello! I am maintainer of glances in Debian, for Debian policy, the packages should not include prebult files, for this reason, we had to remove those js files from debian package. and this change does WEB-UI useless. There’s a few suggestions in that thread however I’d suggest just running: wget https://github.com/nicolargo/glances/archive/refs/tags/v3.2.7.tar.gz tar -xzf v3.2.7.tar.gz sudo cp -r glances-3.2.7/glances/outputs/static/public/ /usr/lib/python3/dist-packages/glances/outputs/static/ rm v3.2.7.tar.gz rm -r glances-3.2.7 That’ll download the files we need, extract them, copy them into the Glances install directory and",
+      "date": "2023-05-13"
+    },
+    {
+      "link": "https://www.dasmirnov.net/blog/installing-pixelfed-with-docker-compose/",
+      "title": "Installing Pixelfed with Docker Compose",
+      "description": "Just my quick notes on installing Pixelfed using Docker Compose, long term I’d like to write this up into a proper guide. Important things to note - Pixelfed as of the moment doesn’t have an official Docker image, normally you’d pull it from Github and build it yourself. However since version 0.11.5 I’ve started using an existing image maintained by Murazaki . Web proxy Assuming you’re running Nginx on the web host you’ll need to setup a proxy by adding something like this to your .conf file: location / { proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $remote_addr; proxy_pass http://127.0.0.1:8080; } If you’re using Certbot, you may need to tweak how Nginx handles the ACME Challenge, I use the below to make sure the certificate request isn’t proxied to Pixelfed: location /.well-known/acme-challenge/ { alias /path/to/web/site/.well-known/acme-challenge/; allow all; } Please be aware Pixelfed expects to receive traffic from /.well-k",
+      "date": "2023-04-23"
+    }
+  ]
+}

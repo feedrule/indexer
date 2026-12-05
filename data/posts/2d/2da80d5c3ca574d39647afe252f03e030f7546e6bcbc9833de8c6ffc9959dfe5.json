@@ -1,0 +1,23 @@
+{
+  "url": "https://www.5error.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.5error.com/pid1-monolith-container/",
+      "title": "Initial RAM disk and PID 1 for monolith containers",
+      "description": "monolith started as a way to run Linux VMs on my Mac. It sits on top of Apple’s Virtualization.framework , and over time it grew three ways: monolith vm for a Linux machine to work in; monolith docker for a Colima-style Docker host, so the docker CLI on the Mac has somewhere to send its containers; monolith sandbox for running a repo I don’t trust, where only the repo is visible and the code can reach the internet but not my Mac or my network (still WIP). All of them work the same way underneath: one long-lived VM, and whatever you run lives inside it. For Docker that means every container shares the same VM kernel. That’s how Docker works everywhere, and for the Docker ecosystem (Compose, buildx, Kubernetes) it’s what you want. But most of the time I’m not using the ecosystem. I’m running one image to try something: a Postgres database for some random app, a Redis container because why not, a tool I don’t want to install, an image someone sent me. For that, the Docker host is a lot of",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://www.5error.com/file-systems/",
+      "title": "File Systems: The business of durability",
+      "description": "A few years ago I got on the MongoDB bandwagon. The pitch was scale: MongoDB was web scale, and I wanted my application ready for the internet, even if the first customers were going to be mates from the back streets of East Legon. I wrote the application and I wrote tests for it, and the tests failed in a way I could not explain. I called InsertOne , then called FindOne with the same id in the assertion, and nothing came back. The data I had just written was not there. This was before AI assistants, so I spent a few days reading logs, driver documentation and forum threads. Then I gave up, moved the project to Postgres, and swore off MongoDB. It took me years to understand what had probably happened. MongoDB at the time shipped with defaults that favoured speed over safety. The drivers did not wait for the server to confirm a write , so InsertOne could return before the database had done anything with my document. On the server side, data files went to disk roughly once a minute , so",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://www.5error.com/multi-tenant-dev-env/",
+      "title": "Building a Multi-Tenant Dev Environment",
+      "description": "Every engineering org that grows eventually hits the same bottleneck: testing changes in a shared dev environment becomes unreliable very quickly. Everyone deploying to the same environment means everyone stepping on each other’s data. When the frequency of deployments ticks up, the problem gets worse. With AI, people are able to create features faster, and it will continue to get worse. After each feature, you typically want to test a flow end to end, but someone else’s test just mutated the state you depended on while you were testing. Such an environment earns a reputation for being unstable, and nobody trusts it. This will typically spark demand for isolated environments, and it has happened where I work in multiple ways, on different forums. The ask is always the same. How do I spin up a full copy of the system, mutate it however I want, throw it away, and get a fresh one, without affecting anyone else? Some context on what “the system” means here. We run a microservice architectu",
+      "date": "2026-07-14"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://daniel-lange.com/feeds/index.rss2",
+  "posts": [
+    {
+      "link": "https://daniel-lange.com/archives/197-Getting-AVIF-thumbnails-in-XFCE4-thunar-Debian-Trixie.html",
+      "title": "Getting AVIF thumbnails in XFCE4 thunar (Debian Trixie)",
+      "description": "The AVIF image format gets more and more popular in the web dev community, so I needed to teach XFCE4's thunar (file manager) and Ristretto (image viewer) to thumbnail these. Luckily that is not too hard: Debian Trixie separates its gdk-pixbuf libraries slightly differently than previous versions. That's why it is not \"automatically there\". Ensure you have the libavif-gdk-pixbuf plugin and the tumbler service (which XFCE uses to process thumbnails): sudo apt --update install libavif-gdk-pixbuf tumbler Thunar has likely tried (and failed) to load your AVIF files before you installed the package, it will have saved a blank or \"broken image\" placeholder in a thumbnail cache directory. It will not attempt to regenerate them unless you clear this cache: # Clear the thumbnail cache rm -rf ~ / .cache / thumbnails /* # Force-quit thunar and the tumblerd background service thunar -q pkill tumblerd Tumbled will restart on its own when it is needed. When you open thunar again and navigate to your",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://daniel-lange.com/archives/196-Resizing-Xterm-fonts-with-Ctrl+plus-and-Ctrl+minus.html",
+      "title": "Resizing Xterm fonts with Ctrl+ and Ctrl+",
+      "description": "Xterm misses the convenient option to resize the fonts with Ctrl+<plus> and Ctrl+<minus> like xfce4-terminal or gnome-terminal do out of the box. This feature can be added on Debian systems by dropping a configuration snippet into /etc/X11/Xresources/x11-xterm-fontsize : ! Allow XTerm font size to be changed with Ctrl+<plus> and <minus> XTerm.vt100.translations: #override \\n\\ Ctrl <Key> minus: smaller-vt-font() \\n\\ Ctrl <Key> plus: larger-vt-font() Any new X session will inherit this configuration and Ctrl+<plus> and Ctrl+<minus> will work to adjust the font size (and taking the window size along). The font sizes that Xterm iterates through can be viewed on the Ctrl-<right click> context menu: NB: The context menu allows to switch the fonts on systems where the above snippet has not (yet) been installed. So good enough for a one-off. Credits: Stack Overflow/Ask Ubuntu, Matthew Hoener .",
+      "date": "2026-01-12"
+    },
+    {
+      "link": "https://daniel-lange.com/archives/195-Getting-scanning-to-work-with-Gimp-on-Trixie.html",
+      "title": "Getting scanning to work with Gimp on Trixie",
+      "description": "Trixie ships Gimp 3.0.4 and the 3.x series has gotten incompatible to XSane , the common frontend for scanners on Linux. Hence the maintainer, Jörg Frings-Fürst, has disabled the Gimp integration temporarily in response to a Debian bug #1088080 . There seems to be no tracking bug for getting the functionality back but people have been commenting on Debian bug #993293 as that is ... loosely related . There are two options to get the Scanning functionality back in Trixie until this is properly resolved by an updated XSane in Debian (e.g. via trixie-backports): Lee Yingtong Li (RunasSudo) has created a Python script that calls XSane as a cli application and published it at https://yingtongli.me/git/gimp-xsanecli/ . This worked okish for me but needed me to find the scan in /tmp/ a number of times. This is a good stop-gap script if you need to scan from Gimp $now and look for a quick solution. Upstream has completed the necessary steps to get XSane working as a Gimp 3.x plugin at https://g",
+      "date": "2025-12-24"
+    }
+  ]
+}

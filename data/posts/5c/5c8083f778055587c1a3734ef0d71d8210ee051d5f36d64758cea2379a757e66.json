@@ -1,0 +1,17 @@
+{
+  "url": "https://www.piergiuseppedabbraccio.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.piergiuseppedabbraccio.com/en/articles/what-broke-when-i-turned-the-gil-off/",
+      "title": "What broke when I turned the GIL off",
+      "description": "For years, Python code with threads has leaned on a rule nobody wrote down, that only one thread runs at a time. A check and the write that follows it are two steps, but another thread almost never got in between. Free-threaded Python takes that away. tinyjobs is a job queue I maintain. I made its worker run several event loops in threads on Python 3.14t. The whole suite, 1,706 tests, was green before the audit began. This post is about what was broken anyway. An audit found four races, I added a fifth myself, and one import put the GIL back with a single warning on stderr. Safe by accident The bug has one shape, and you have written it. if key not in cache: cache[key] = build(key) return cache[key] Each line is safe on its own. The three together are not, because another thread can change cache between any two of them. The GIL never made this correct. It made it rare. A thread keeps the interpreter for five milliseconds before it has to give it up, and these lines take a few microseco",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://www.piergiuseppedabbraccio.com/en/articles/how-a-job-queue-fits-in-one-sqlite-file/",
+      "title": "How a job queue fits in one SQLite file",
+      "description": "Most Python projects I have worked on needed background jobs long before they needed a message broker. A welcome email, a PDF to render, a nightly report. Each time the answer was the same: add Redis, add Celery, add a worker service, then monitor all three. A few months ago I got tired of it and started tinyjobs , a job queue where the queue is a SQLite file. This post is about how that works: what stops two workers from running the same job, what happens when a worker dies in the middle of one, and where SQLite stops being enough. A job is a row from tinyjobs import TinyJobs app = TinyJobs( \"sqlite:///jobs.db\" ) @app.task ( max_attempts = 5 ) def send_welcome_email (user_id: int ) -> None : ... send_welcome_email.enqueue( 42 ) enqueue inserts one row into a table called tinyjobs_jobs : the task name, the arguments as JSON, the status queued , and a run_at time. That row is the whole message. A worker is a process that looks for rows it can run. The run_at column does more work than i",
+      "date": "2026-11-18"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ankachan.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://ankachan.github.io/posts/2026/05/vbd-sparse-coarse-space/",
+      "title": "A Sparse Coarse Space for VBD from Element Eigenmodes",
+      "description": "VBD’s per-vertex 3×3 solve already gives the locally optimal descent direction — there is no leverage left inside a single block. So why does it still slow down on problems with high stiffness contrast? The answer turns out to be a story about what basis you descend in , and once that picture is in place the fix — a sparse coarse correction built from per-element eigenmodes — almost suggests itself. Conditioning, geometrically For a symmetric positive definite matrix in the 2-norm, \\[\\kappa(A) = \\lVert A\\rVert_2 \\cdot \\lVert A^{-1}\\rVert_2 = \\frac{\\lambda_\\text{max}}{\\lambda_\\text{min}}\\] The quadratic energy $E(\\mathbf{x}) = \\tfrac{1}{2}\\mathbf{x}^T A \\mathbf{x}$ has level sets that are ellipsoids whose principal axes are the eigenvectors of $A$ and whose squared semi-axis lengths are $1/\\lambda_i$. So $\\kappa$ is literally the squared aspect ratio of the level-set ellipse. Big $\\kappa$ means very elongated; $\\kappa = 1$ means a sphere. That ratio is exactly what governs CG’s converge",
+      "date": "2026-05-20"
+    },
+    {
+      "link": "https://ankachan.github.io/posts/2026/04/quaternion-primer/",
+      "title": "Quaternion Math for Rigid Body Simulation",
+      "description": "A practical primer covering exactly the quaternion operations used in rigid body simulation, with reference to the Newton AVBD implementation. No proofs, just what you need to read the code. What is a quaternion Four numbers: three “vector” components and one “scalar” component. \\[\\mathbf{q} = (x,\\, y,\\, z,\\, w) \\quad\\text{or equivalently}\\quad \\mathbf{q} = (\\mathbf{v},\\, w)\\] A unit quaternion ($\\lVert\\mathbf{q}\\rVert = 1$) represents a 3D rotation. The identity rotation is $(0, 0, 0, 1)$. Quaternion multiplication Given $\\mathbf{a} = (\\mathbf{a}_v,\\, a_w)$ and $\\mathbf{b} = (\\mathbf{b}_v,\\, b_w)$: \\[\\mathbf{a} \\otimes \\mathbf{b} = \\big(a_w\\,\\mathbf{b}_v + b_w\\,\\mathbf{a}_v + \\mathbf{a}_v \\times \\mathbf{b}_v,\\;\\; a_w\\,b_w - \\mathbf{a}_v \\cdot \\mathbf{b}_v\\big)\\] This is not commutative : $\\mathbf{a}\\otimes\\mathbf{b} \\neq \\mathbf{b}\\otimes\\mathbf{a}$ in general. Order matters, just like matrix multiplication. In fact quaternion multiplication corresponds exactly to multiplying the equi",
+      "date": "2026-04-30"
+    },
+    {
+      "link": "https://ankachan.github.io/posts/2026/04/neohookean-vbd-cofactor-cancellation/",
+      "title": "Stable Neo-Hookean for VBD: Deriving the Per-Vertex Hessian",
+      "description": "This post derives the per-vertex 3×3 Hessian block for the stable Neo-Hookean tet material under VBD -style block Gauss-Seidel, and shows how it lands as an unconditionally PSD expression with no clamp or eigenvalue projection required. The derivation is short but the algebraic cancellation it relies on is easy to miss, so it is worth writing out in full. The post is meant as a reference for anyone wiring stable Neo-Hookean into a VBD solver. Stable Neo-Hookean Energy and Its Hessian For a tet with deformation gradient $\\mathbf{F} \\in \\mathbb{R}^{3\\times3}$ and energy parameters $\\mu, \\lambda$, the stable Neo-Hookean energy density is \\[\\psi(\\mathbf{F}) \\;=\\; \\tfrac{\\mu}{2}(I_C - 3) \\;+\\; \\tfrac{\\lambda}{2}(J - \\alpha)^2, \\qquad I_C = \\|\\mathbf{F}\\|_F^2,\\quad J = \\det \\mathbf{F},\\quad \\alpha = 1 + \\tfrac{\\mu}{\\lambda}.\\] The shift $\\alpha$ ensures $\\partial\\psi/\\partial \\mathbf{F} = \\mathbf{0}$ at the rest configuration $\\mathbf{F} = \\mathbf{I}$; it does not prevent inversion. A subtle",
+      "date": "2026-04-24"
+    }
+  ]
+}

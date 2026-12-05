@@ -1,0 +1,23 @@
+{
+  "url": "https://petecorey.com/feed.xml",
+  "posts": [
+    {
+      "link": "http://www.petecorey.com/blog/2026/10/09/a-better-way-to-represent-notes/",
+      "title": "A Better Way to Represent Notes",
+      "description": "In a previous post, I wrote about a representation of musical notes that hard-coded a list of notes, and (some of) their enharmonic equivalents . While this approach worked for what we were trying to accomplish, I wasn’t very extensible. For example, imagine we’re working with the Db scale ( Db , Eb , F , Gb , Ab , Bb , and C ). A I IV plagal cadence in that key would be spelled I ( Db , F , Ab ), IV ( Gb , Bb , Db ). But changing that to a I iv progression requires we flatten the third of the IV chord, while keeping its note name ( B ), so we’d be left with a Bbb . Our current Note implementation doesn’t support this. Let’s fix that. First, let’s simplify our module attributes and only define the set of natural notes for convenience: @naturals [ {\"C\", 0}, {\"D\", 2}, {\"E\", 4}, {\"F\", 5}, {\"G\", 7}, {\"A\", 9}, {\"B\", 11} ] The simplest case we can handle is creating a new note of length 1 . We know that it will be a natural, so we can just look it up from our list: def new(<<_::binary-size(1",
+      "date": "2026-10-09"
+    },
+    {
+      "link": "http://www.petecorey.com/blog/2026/09/30/two-ways-to-set-a-dates-time/",
+      "title": "Two Ways to Set a Date’s Time",
+      "description": "Suppose we have a DateTime : now = DateTime.utc_now() We want to set the time on our DateTime to midnight. Here are two ways to do that. The first sets the time fields on the DateTime struct directly: %{ now | hour: 0, minute: 0, second: 0, microsecond: {0, 0} } And the second converts the DateTime to a date, stripping off its time information, and then re-assembles the DateTime with a new manually constructed Time struct: now |> DateTime.to_date() |> DateTime.new!(~T[00:00:00]) Pick your poison.",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "http://www.petecorey.com/blog/2026/09/28/i-dont-like-ai/",
+      "title": "I Don’t Like AI",
+      "description": "For posterity, I am in the “anti-AI” camp. This is a difficult thing to define, describe, and justify, but thankfully I don’t have to. Firstly because I am beholden to no one, but also because it has already been said better by many other people: I’m done coding with AI One month without AI I’ll continue to update this post with articles, videos, and discussions that resonate with me on this topic.",
+      "date": "2026-09-28"
+    }
+  ]
+}

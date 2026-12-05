@@ -1,0 +1,23 @@
+{
+  "url": "https://dilluti0n.com/p/feed.xml",
+  "posts": [
+    {
+      "link": "https://dilluti0n.com/p/selfhost-mail-without-ports/",
+      "title": "Self-hosting mail without opening a single port",
+      "description": "Self-hosting mail without opening a single port Last modification on 2026-08-26 I had been using Fastmail , but 8,400 KRW/month (~6 USD) felt unsustainable for email, so I decided to self-host it on my home server, alpha (AMD Athlon 3000G, 8GB RAM). My requirements were (a) no exposed ports except WireGuard, (b) full IMAP/SMTP access from anywhere, (c) bypass Gmail's spam filter, and (d) no recurring costs like VPS rentals. Inbound setup with CF email routing, http2lmtp, and dovecot To receive mail directly from other servers, port 25 needs to be open, which violates (a). So I used CF email routing instead. It can be configured to route mail to a CF Worker, which POSTs the mail to a specific endpoint. Using cloudflared , I can expose an HTTP endpoint proxied by Cloudflare without opening any ports. For this, I built http2lmtp in Rust. It receives mail POSTed to the HTTP endpoint and writes it to an internal Unix socket with LMTP . Since the endpoint is public, it requires a bearer toke",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "https://dilluti0n.com/p/schnorr-signature-and-dlp/",
+      "title": "An introduction to Schnorr signatures and the discrete logarithm problem",
+      "description": "An introduction to Schnorr signatures and the discrete logarithm problem Last modification on 2026-08-08 Taproot , a Bitcoin protocol upgrade that includes support for Schnorr signatures, was proposed to the Bitcoin Development Mailing List in January 2020 and activated through a soft fork in November 2021. It made Schnorr signatures available for Taproot outputs, while earlier output types continued to use ECDSA. The linearity of Schnorr signatures also enables efficient key-aggregation protocols such as MuSig. Schnorr signatures are actually easier to understand than ECDSA. That makes sense, since DSA was created specifically to work around Schnorr’s patent when NIST was establishing a digital signature standard, and ECDSA is the elliptic curve variant of DSA. This post introduces the Schnorr signature scheme and explains the role of the discrete logarithm problem (DLP) in its security. By the end of this post, readers should understand how Schnorr signatures work, and how their secu",
+      "date": "2026-08-08"
+    },
+    {
+      "link": "https://dilluti0n.com/p/gnupg-tpm2daemon-rsa4096-bug/",
+      "title": "Reporting a tpm2daemon RSA-4096 regression in GnuPG 2.5.17 to gnupg-devel",
+      "description": "Reporting a tpm2daemon RSA-4096 regression in GnuPG 2.5.17 to gnupg-devel Last modification on 2026-08-06 2026-02-11 · English version 2026-08-06 , with the outcome added I keep my passwords in pass(1) , and one day some entries decrypted fine while others did not. gpg: public key decryption failed: Provided object is too large gpg: decryption failed: Provided object is too large My first guess was file corruption, so I checked the blob hashes: $ git fsck --full --strict Checking ref database: 100% (1/1), done. Checking object directories: 100% (256/256), done. Nothing wrong there. So I compared the internal structure of the encrypted files with gpg --list-packets . A file that fails: $ gpg --list-packets ~/.password-store/hskim/mutt@google.gpg :pubkey enc packet: version 3, algo 1, keyid 4898C1982AD755AE data: [4096 bits] A file that works: $ gpg --list-packets ~/.password-store/hskim/github.com.gpg :pubkey enc packet: version 3, algo 1, keyid 4898C1982AD755AE data: [4095 bits] It onl",
+      "date": "2026-08-06"
+    }
+  ]
+}

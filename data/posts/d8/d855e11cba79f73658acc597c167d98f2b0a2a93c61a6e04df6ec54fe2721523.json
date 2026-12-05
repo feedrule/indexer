@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.wellosoft.net/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.wellosoft.net/tricks-when-working-with-redox-os-build-system",
+      "title": "Tricks when working with Redox OS build system",
+      "description": "I've been working on Redox OS build system almost daily and porting many large and great software. Looking back if I didn't know these tricks, I wouldn't even imagine how I can pull off compiling so many large software in a short time. Here's tricks I want to show you Binary and Native Build by Default The first thing after I cloned the build system I write this in my .config : PODMAN_BUILD=0 SCCACHE_BUILD=1 REPO_BINARY=1 ARCH=x86_64 A bit more context on my system: I work daily in Apple Macbook, in a Linux VM where I put 100-200GB storage and 12GB RAM just for Linux VM building Redox OS, so I put ARCH=x86_64 instead of building aarch64 . I spun up Pop_OS! ARM so PODMAN_BUILD=0 and SCCACHE_BUILD=1 because Ubuntu native build is pretty much very supported. Podman build to me is a UX downgrade but we'll get to that. While that is building i'm also set up SSH server so I can launch a terminal session from my iTerm, and set up VSCode remote connection from SSH and install some plugins (Rus",
+      "date": "2026-10-24"
+    },
+    {
+      "link": "https://blog.wellosoft.net/forwarddomainnet-has-been-acquired",
+      "title": "ForwardDomain.net has been acquired",
+      "description": "I’m excited to announce that forwarddomain.net has been acquired. The hosting service and its project will remain free and open source. It’s just that I’m no longer owning the project. Forward Domain has been this little sister project of a larger part of my cloud hosting solution for over than 5 years, and I took a proud that forward domain project is significantly have lower downtime plus being easy to maintain and scalable. I look forward into my current and next project, especially since I moved on into more interesting projects such as being a build engineer on Redox OS.",
+      "date": "2026-02-02"
+    },
+    {
+      "link": "https://blog.wellosoft.net/how-to-fix-file-dialog-in-cosmic",
+      "title": "How to Fix File Dialog in COSMIC",
+      "description": "Pop!_OS just released it’s new and stable COSMIC DE , and better yet, it came with ARM image ! I can’t help myself but straight away wiping my linux disk into a brand new Pop!_OS. And everything went smooth! Except it came with broken open file dialog, like I can’t open any files in any apps. There are some open issues with it that has been closed, but I think it’s x86_64 specific? Instead of trying to fix it, I’m just going to replace the open file dialog, turns out it’s really doable! Install your second open file dialog Open a root shell and install one: sudo apt install xdg-desktop-portal-kde Here I am using kde, but I think you can pick any from xdg-desktop-portal-* Switch your open file dialog Here’s the magic, open this config file: mkdir ~/.config/xdg-desktop-portal vim ~/.config/xdg-desktop-portal/portals.conf Edit it like: [preferred] org.freedesktop.impl.portal.FileChooser=kde Then save it, then restart the XDG portal systemctl restart --user xdg-desktop-portal You should ha",
+      "date": "2025-12-13"
+    }
+  ]
+}

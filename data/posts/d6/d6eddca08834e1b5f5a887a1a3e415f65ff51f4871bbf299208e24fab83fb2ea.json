@@ -1,0 +1,23 @@
+{
+  "url": "http://kgrz.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://kgrz.io/go-reflect.html",
+      "title": "Go Reflect for structural checking",
+      "description": "I recently used Go’s Reflect package and I’m pretty chuffed about it; hence this blog post. My hobby project this year has been a to build simple log processor 1 , as a chance to get used to Go and its paradigms. It takes incoming (over HTTP) blobs of new-line-delimited HTTP log lines, parses them, converts and dumps the metrics into Prometheus. The details of the processing itself is not that important for this post, and it’s a very run-of-the-mill setup. The main bits are two struct s that group the necessary metrics: a base struct with metric vectors, and another a label-curried 2 struct. The labels are created out of the parsed log lines. The overall structure (ahem) looks something like this: type metricsVec struct { reqCount * prometheus . CounterVec resSize * prometheus . CounterVec } func ( mv * metricsVec ) With ( labels promtheus . Labels ) * metrics { newMetric := & metrics { reqCount : mv . With ( labels ), resSize : mv . With ( labels ), } } type metrics struct { reqCount",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://kgrz.io/rewrites-outside-location-in-nginx-bad.html",
+      "title": "Rewrites outside location blocks in Nginx are bad!",
+      "description": "When we did our recent performance tests on one of our nginx clusters I noticed something odd: the CPU was choking at a request rate that was too little for a system like that. It’s a static proxy server running vanilla nginx, and the downstream servers were doing okay in terms of latency. CPU on this system shouldn’t choke before saturating those downstream systems, but it did. perf reports on the process showed most of the samples occupied by symbols related to rewrite and ngx_http_regex_exec . While we have a lot of location rules in this codebase, and many of them are regular expression style matchers, it seemed like way too much time was occupied by these routines. What’s worse is that this happens even when we try running the benchmarks with known wrong URLs or triggering the block/rate-limiting configurations, which should bypass most of the location matching anyway. At one point I noticed Nginx (depending on compilation flags) has support for a PCRE JIT enigne configuration tha",
+      "date": "2024-06-04"
+    },
+    {
+      "link": "https://kgrz.io/go-file-read-max-size-buffer.html",
+      "title": "Go can only read 1GiB per Read call",
+      "description": "UPDATE: I don’t mean to say that this is a bad choice, or that it’s a bug, or even a performance implication. It’s just a choice that was made which seemed a bit opaque without doing all the history spelunking I did here, and it’s interesting to see the reasoning behind it. There’s a 1GiB limit for a single Read call for an os.File entity (object? struct?) in Go, even though native read syscall can fill a 2GiB buffer (as tested in my arm macos and Intel Linux machine). I ran into this when looking at a pprof profile of a sample word count program I was writing, which showed the program was spending way too much time in the syscall module. That in this context can only mean one thing: way too many read syscalls were getting called. Something like this would show this behaviour: f , err := os . Open ( \"superlargefile.txt\" ) if err != nil { log . Fatal ( \"error opening input file: \" , err ) } defer f . Close () buf := make ([] byte , 1024 * 1024 * 1024 * 2 ) // 2GiB buffer fmt . Println (",
+      "date": "2024-02-06"
+    }
+  ]
+}

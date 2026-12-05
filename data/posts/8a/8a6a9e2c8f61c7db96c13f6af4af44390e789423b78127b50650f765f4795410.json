@@ -1,0 +1,23 @@
+{
+  "url": "https://kupczynski.info/index.xml",
+  "posts": [
+    {
+      "link": "https://kupczynski.info/posts/econnrefused-on-every-deploy/",
+      "title": "ECONNREFUSED on every deploy: draining gRPC connections",
+      "description": "We’ve received customer reports of workers producing bursts of UNAVAILABLE: No connection established. Last error: connect ECONNREFUSED x.x.x.x:xxxx in the logs. UNAVAILABLE is the canonical gRPC transient failure code and ECONNREFUSED is a lower-level TCP error meaning the SYN went out and an RST came back: the destination was reachable, but nothing was listening on the port. This article is a fast-track guide/checklist for debugging deployment-adjacent availability with gRPC servers on Kubernetes. There are a lot of good articles on the graceful shutdown of HTTP servers (I can recommend EKS Best Practices Guide: Load Balancing ), but gRPC is a road less traveled. If you’re debugging this right now, jump to the self-diagnosis table at the end.",
+      "date": "2026-07-02"
+    },
+    {
+      "link": "https://kupczynski.info/posts/cursor-semantic-search/",
+      "title": "Cursor, a pile of repos, and two strange fights to make semantic search work",
+      "description": "TL;DR # Two Cursor bugs bite when you nest git repos under a gitignored parent and open them in one window: Semantic search returns nothing when the .code-workspace lists the root folder ( . ) alongside its own nested subfolders. The agent’s Grep and Glob tools go blind on the nested repos. They build their search off the git tree and honor .gitignore directly, and the .cursorignore / .aiignore re-includes that are supposed to override that don’t reliably apply. Each has a per-bug workaround : drop the . root; maintain .ignore / .cursorignore re-includes. But both are fragile, and the grep/glob one keeps regressing between Cursor releases. What sidesteps both for good is a flat layout where the repos aren’t gitignored from above. Then there’s nothing for either bug to bite, regardless of Cursor version.",
+      "date": "2026-06-17"
+    },
+    {
+      "link": "https://kupczynski.info/posts/load-balancer-gotchas/",
+      "title": "Load Balancer Gotchas",
+      "description": "A collection of load balancer surprises I’ve encountered. I’ll add new entries over time. NLB idle timeout silently drops connections # TIL: NLB doesn’t close the connection gracefully after idle timeout > .. no traffic for 350 seconds, then the connection is removed from the NLB flow table. If a client attempts to send traffic after the connection is no longer tracked, then NLB responds with a TCP RST — Igor Kupczyński (@igor_kupczynski) March 18, 2026 When the NLB idle timeout expires, it doesn’t send FIN or RST. It just removes the connection from its flow table. Both client and server will think the connection is alive. The next packet from either side gets a RST from the NLB.",
+      "date": "2026-03-18"
+    }
+  ]
+}

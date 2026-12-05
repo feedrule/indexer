@@ -1,0 +1,23 @@
+{
+  "url": "https://okbob.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://okbob.blogspot.com/2026/08/integration-lua-to-psql-iii.html",
+      "title": "Integration Lua to psql III",
+      "description": "I finished patch that integrates Lua language to psql client https://github.com/okbob/lua-psql I wrote two examples. Second is a wrapping VACUUM command. Target is a more readable output in verbose mode. One bonus is printing progress - any second the pg_stat_progress_vacuum is selected and result is printed. function vacuum(args) local options = {} local tables = {} if args == \"help\" then print \"\\\\lua vacuum {verbose=true}\" return end if args then local transfx = load(\"return \" .. args) options = transfx() end local query = [[SELECT quote_ident(n.nspname) AS nspname, quote_ident(c.relname) AS relname FROM pg_class c, pg_namespace n WHERE n.oid = c.relnamespace AND n.nspname 'information_schema' AND n.nspname !~ '^pg_toast' AND c.relkind IN ('r','s','n')]] local rs, err = psql.exec(query) local data = rs:fetch() while data do table.insert(tables, { nspname = data.nspname, relname = data.relname } ) data = rs:fetch() end rs:clear() local n = 0 local mycon = psql.connect():clone() rs, er",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://okbob.blogspot.com/2026/08/integration-lua-to-psql-ii.html",
+      "title": "integration Lua to psql II",
+      "description": "Ten years ago, I attempted to enhance the \\dt+ command to sort results by size. There were perhaps a hundred discussions, yet no consensus was reached on a new syntax. Eventually, I created the pspg tool, which allows results to be sorted by any column based on the vertical cursor position. Now, I have prepared a set of patches that integrates Lua into psql . Thanks to these modifications, anyone can write their own \\dt command with the desired behavior: \\if :{?LUA_RELEASE} \\echo :LUA_RELEASE \\luacode psql.registerCommand ( { name = \"my.dt\", help_syntax = \"\\\\my.dt[+] [PATTERN] [-OPTION]\", help_desc = \"list tables possibly sorted by size\", handler = function(ss, ab, cmd, verbose) local filter = \" AND n.nspname 'pg_catalog'\\n\" .. \" AND n.nspname !~ '^pg_toast'\\n\" .. \" AND n.nspname 'information_schema'\\n\" .. \" AND pg_catalog.pg_table_is_visible(c.oid)\\n\" local sort = \"ORDER BY 1, 2\"; local opt = psql.scanSlashOption(ss, psql.OT_NORMAL, false) if opt == \"-help\" then print \"my.dt[+] [PATTE",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "https://okbob.blogspot.com/2026/08/initial-integration-lua-language-to-psql.html",
+      "title": "initial integration lua language to psql",
+      "description": "It can looks like (2026-08-06 17:44:32) postgres=# \\luacode Enter code to be copied followed by a newline. End with a backslash and a period on a line by itself, or an EOF signal. >> function x(n) >> return n + 10 >> end >> \\. (2026-08-06 17:45:32) postgres=# \\luacode Enter code to be copied followed by a newline. End with a backslash and a period on a line by itself, or an EOF signal. >> print (x(10)) >> \\. 20 https://github.com/okbob/lua-psql",
+      "date": "2026-08-06"
+    }
+  ]
+}

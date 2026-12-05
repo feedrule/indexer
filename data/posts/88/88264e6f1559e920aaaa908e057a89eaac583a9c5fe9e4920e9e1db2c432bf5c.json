@@ -1,0 +1,23 @@
+{
+  "url": "https://ardentperf.com/feed/",
+  "posts": [
+    {
+      "link": "https://ardentperf.com/2026/11/13/postgres-18-7-debian-and-redhat-packagers-protect-you/",
+      "title": "Postgres 18.7 Debian and Redhat Packagers Protect You",
+      "description": "Just a short & quick follow-up to [ yesterdays blog ] before I run out the door. I hadn’t been paying attention, and yesterday’s postgres release had a few surprises for me. I’m catching up now. First: read [ Devrim’s blog ] and [ Lukas’ 5-minutes-of-postgres ] for the TLDR. Second: I had this in yesterday’s blog – “RPM packaging now adds a header to require a specific minor. I haven’t checked Debian ecosystem yet but it might also be addressing this.” I took a quick look this morning, and Debian packaging does have the same protection. This matters because lots of people won’t upgrade Postgres today (even though we tell them to). Next week they will try to install some new extension, and their OS packager will try to pull the latest version. Devrim and Christoph (two of our primary Postgres packagers ) have ensured that the packaging systems will protect you from a bad installation. On Debian: apt-mark hold postgresql-18 apt-get install -y postgresql-18-cron Key output (installation f",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://ardentperf.com/2026/11/12/postgres-18-7-minor-breaks-abi-compatibility-again/",
+      "title": "Postgres 18.7 minor breaks ABI compatibility again",
+      "description": "Edit Fri Nov 13 at 8:32am Pacific Time: short & quick follow up [ Postgres 18.7 Debian and Redhat Packagers Protect You ] Edit 11:54am Pacific Time: just realized Devrim Gunduz published a blog this morning on the same topic. [ His blog is better than mine and more thorough ] … just start there :) Postgres API and ABI stability has been a topic of discussion for a long time. To understand why this matters so much, start with Dave Stokes recent blog post [ Is PostgreSQL Really Winning Part 2: The Evidence Beyond the Rankings ]. It’s fundamentally about “a slow core with a fast edge is a pretty good design” and how the Postgres extension API enables an amazing ecosystem around Postgres. The official postgres docs have [ guidance on API/ABI stability ], and for a bit of extra background check out [ David Wheeler’s 2024 post-pgconf blog ], and EnterpriseDB’s [ explainer about the Postgres 17.1 ABI breakage ]. The postgres community works really hard not to break ABI compatibility because i",
+      "date": "2026-11-12"
+    },
+    {
+      "link": "https://ardentperf.com/2026/10/20/postgres-recovery_prefetch-considered-harmful-and-causing-outages/",
+      "title": "Postgres recovery_prefetch Considered Harmful and Causing Outages",
+      "description": "Another story of something I saw in the field which surprised me. Turns out recovery_prefetch can cause outages. Something which has been happening quietly in the background all the time, but we didn’t notice until we looked close enough to see it. After a lot of work I discovered this was partly a case where someone had dropped an email to the postgres hackers list years ago “hey what about this” and everyone thought “nah it can’t be that bad” … and now here we are seeing production outages! Exhibit A: Feb 2021, while the feature was being developed, a year and a half before it shipped, Stephen Frost Issuing unnecessary prefetches for blocks we’ve already sent a prefetch for is arguably a concern even if FPWs are off but the benefit of doing the prefetching almost certainly will outweight that and mean that finding a way to address it is something we could certainly do later as a future improvement. I wouldn’t have any issue with that. Just doesn’t seem as clear-cut to me when thinkin",
+      "date": "2026-10-21"
+    }
+  ]
+}

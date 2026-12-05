@@ -1,0 +1,23 @@
+{
+  "url": "https://jhuleatt.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://jhuleatt.com/avoid-a-flash-of-unauthenticated-ui-with-firebase-auth-and-react-router/",
+      "title": "Avoid a flash of unauthenticated UI with Firebase Auth and React Router",
+      "description": "If you're using Firebase Auth in a React app, you probably have a hook like this: import { useState , useEffect } from \"react\" ; import { getAuth , onAuthStateChanged } from \"firebase/auth\" ; const auth = getAuth (); export function useUser () { const [ user , setUser ] = useState ( auth . currentUser ); useEffect (() => onAuthStateChanged ( auth , setUser ), []); return user ; } However, that hook has a big problem: it will nearly always return null immediately, resulting in a flash of unauthenticated UI before it fully initializes, even if the user is actually signed in. Why does that happen? Firebase Auth stores login data in IndexedDB, which is asynchronous . Therefore, auth.currentUser will be set to null until the IndexedDB read completes. You could go down the rabbit hole of managing loading states, or integrating with a query library that triggers Suspense until Auth is ready. However, if you're using React Router, there is already an easier way. clientLoader is a special funct",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://jhuleatt.com/solid-v2-firebase/",
+      "title": "Solid v2 and Firebase",
+      "description": "Framework support for Suspense -like async isn't new (here's a talk about Suspense I presented in 2019), but for streaming databases like Firestore, it has been tricky to integrate with framework-native async. That's why I was so excited to hear about first-class support for streaming data in the Solid v2 release candidate announcement. I built a to-do list app with Firestore and Firebase Auth to find out what it's like to integrate Firestore's onSnapshot and Auth's onAuthStateChanged listeners with Solid v2's new async model. Firebase pushes, Solid pulls Solid v2's async reactivity expects streaming data in the form of async iterables. I had trouble wrangling Firestore's onSnapshot handlers into a Solid-friendly form until I found Repeater , which accurately describes itself as \"The missing constructor for creating safe async iterators\". With Repeater, I built a generic function to convert any Firestore query listener into an AsyncIterable : Convert onSnapshot to AsyncIterable export",
+      "date": "2026-08-31"
+    },
+    {
+      "link": "https://jhuleatt.com/blogging-with-actual-paper/",
+      "title": "Blogging with (actual) paper",
+      "description": "A post on Hacker News titled Blogging on Paper caught my attention last year. I was immediately interested, ready to hear about someone's experience building a tool to import physical paper blog post drafts into an online-friendly form. However, it turned out to be a workflow for publishing blog posts from Dropbox Paper, not the pen-and-paper I enjoy using. I'm sure that post was useful to someone else, but the idea of easily converting a paper blog post draft to something my Astro-powered site can understand has been stuck in my head ever since that misunderstanding, and now I've finally tried it. Welcome to my first hand-written blog post! Making an Agent Skill Just a couple of years ago, this task would require a complex machine vision pipeline. Now, though, it can just be a few lines of markdown. An Agent Skill seemed like the most straightforward approach. Can Gemini read my handwriting? As a quick validation, I fed a photo of a test page into the Gemini web app to see if Gemini c",
+      "date": "2026-08-27"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://nicholas.cloud/rss/",
+  "posts": [
+    {
+      "link": "https://nicholas.cloud/blog/using-r2-with-granted-and-the-aws-cli/",
+      "title": "Using R2 with Granted and the AWS CLI",
+      "description": "Recently, I’ve been exploring Cloudflare’s R2 service , an S3-compatible object store. At home and work, I use Granted to manage my AWS credentials and sessions. It’s a convenient wrapper for switching between multiple accounts without polluting my local environment. Given R2 is meant to be a (largely) drop-in replacement for S3, I thought I’d do a quick writeup on what’s needed to use R2 credentials with the AWS CLI. To start, I’m assuming Granted is installed and set up with your credential manager of choice. I use pass . Generate an account API token via the dashboard , copying the provided S3-compatible credentials. If you have existing API tokens for R2, you can derive credentials per the documentation . Add these credentials into Granted. granted credentials add cloudflare Granted should begin populating your ~/.aws/config with the cloudflare profile. You should update this profile to use an alternate S3 endpoint, providing your account’s dedicated R2 endpoint. It’s best that the",
+      "date": "2026-07-14"
+    },
+    {
+      "link": "https://nicholas.cloud/blog/pets-have-names-livestock-is-tagged/",
+      "title": "Pets have names, livestock is tagged",
+      "description": "There’s an oft-quoted phrase in the cloud/DevOps space. Treat infrastructure as cattle, not pets. To me, the advice is broad and emblematic for a lot of modern practices. Prefer disposable containers over long-lived hosts. Build infrastructure that scales horizontally to accomodate demand. Design architectures where components can be swapped out on the fly. I thought I’d recap some recent changes to how I provision and manage this blog - addressing a few places where hostnames were hardcoded for convenience. This blog runs on a DigitalOcean droplet managed with Ansible. The inventory of hosts for Ansible to manage is generated from querying my Tailscale tailnet. Previously, that inventory was a 1:1 mapping of machine names to hostnames. Hosts in an inventory can be grouped as well though. What if each Tailscale machine is tagged with the projects it hosts? Mapping each of these tags to a group in the Ansible needs only a small bit of wrangling with the inventory script . { \"project_bui",
+      "date": "2025-07-12"
+    },
+    {
+      "link": "https://nicholas.cloud/blog/addendum-to-my-blogroll-escapade/",
+      "title": "Addendum to my blogroll escapade",
+      "description": "Following on from setting up my blogroll last week, I’ve realised it doesn’t render as a pretty webpage in most web browsers. Serves me right for only testing in Firefox! To style the document, I wrote the XLST in an xsl:stylesheet element with an id=\"blogroll\" attribute. A processing instruction applies the stylesheet to the document. <?xml-stylesheet type=\"text/xsl\" href=\"#blogroll\"?> XML processors will look for the stylesheet by its ID, blogroll in this case. But when looking at an element, how do know if one of its attributes is an ID? The XML spec goes into detail about this . In order for such an attribute value to be used as a fragment identifier in a URI, the XDM attribute node must generally have the is-id property […]. This property will typically be set if the attribute is defined in a DTD as being of type ID, or if is defined in a schema as being of type xs:ID. Turns out, most processors need the ID attribute to be explicitly labelled. So I added the necessary document typ",
+      "date": "2025-05-18"
+    }
+  ]
+}

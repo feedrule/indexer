@@ -1,0 +1,23 @@
+{
+  "url": "https://furrer.life/~timo/rss.xml",
+  "posts": [
+    {
+      "link": "https://furrer.life/~timo/writings/2025/03/06/review-of-first-month-at-migadu",
+      "title": "Review of my first month at Migadu",
+      "description": "I've already hinted in Migadu.com CalDav and CardDav auto-discovery that I've moved my personal email, calendar and contacts away from Google to Migadu. A little more than a month has passed now and I want to briefly recap of what went well and what didn't. E-Mail Migadu's primary focus is email and so far I've been very pleased with the on-boarding process, like the DNS setup for my domains and the admin interface overall. Migrate emails The migration of my Gmail address was really straight-forward by using Imapsync. However, since that particular address has been in used for 15 years it accumulated quite a bunch of emails and Gmails All Mail folder that contains a copy of each and every email in all folders (yes, their labels are folders with copies of your emails) didn't particularly help with the mailbox size. I took the better half of a week to fully sync my mailbox from Gmail to Migadu. I'd also recommend to use imapsync --dry ... to verify what imapsync will perform. Support for",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://furrer.life/~timo/writings/2026/10/02/contact-dates-calendar",
+      "title": "Keeping contact dates in my own CalDAV calendar",
+      "description": "One thing I missed after moving my calendar and contacts to Migadu was a birthday calendar. Google builds one from your contacts. Migadu runs sabre/dav (see my post on auto-discovery), which doesn't. So I wrote carddav-events-calendar. It reads the dates from my contacts and keeps a normal CalDAV calendar in sync with them. What it does Once a day it fetches all contacts over CardDAV and writes one yearly recurring all-day event per date. That's not only birthdays: anniversaries, dates of death and the \"other\" or custom-labelled dates Android and DAVx5 store, like a name day, all end up in the calendar. The description of each event names the contact and the address book it came from, so I know exactly where things came from. The tool only ever touches events it created. Delete a contact and its events are gone on the next run. From vCard to event A contact as DAVx5 stores it looks like this: BEGIN:VCARD VERSION:3.0 UID:3f6c2a1e-8b4d-4c1a-9e2f-5d7b8a9c0e12 FN:Jane Doe BDAY:1984-03-12 i",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://furrer.life/~timo/writings/2026/10/01/dumber-mini-black-screen-fix",
+      "title": "Getting the Dumber Mini black screen fix to actually run",
+      "description": "Dumber ships a fix for the black screen defect as a Windows .exe. Unfortunately there's nothing for Linux, so I had to get hold of a Windows laptop first. It didn't work for me out of the box. It crashed first, and once that was fixed it never found the phone. What the .exe does The .exe is a self-extractor. It unpacks MediaTek's SP Flash Tool, the firmware images and a batch file into %TEMP% and runs this: @echo off SP_Flash_Tool_V5\\SP_Flash_Tool_V5\\SP_Flash_Tool_V5\\flash_tool.exe -s DumberOS_V06_20260810\\A671_01H_H281C_Dumber_mini_V06_08-09-2026_1136\\MT6761_Android_scatter.txt -c download -d DumberOS_V06_20260810\\A671_01H_H281C_Dumber_mini_V06_08-09-2026_1136\\MTK_AllInOne_DA_MT6761_H281C_2444.bin -a DumberOS_V06_20260810\\A671_01H_H281C_Dumber_mini_V06_08-09-2026_1136\\auth_sv5.auth echo Flashing complete! pause It flashes the preloader, lk, boot, dtbo, tee, vbmeta, the modem and a few firmware blobs to slot a. It does not touch super or userdata, so DumberOS and your data stay as is.",
+      "date": "2026-10-01"
+    }
+  ]
+}

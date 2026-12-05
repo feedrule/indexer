@@ -1,0 +1,23 @@
+{
+  "url": "https://chico.dev/feed.xml",
+  "posts": [
+    {
+      "link": "http://chico.dev/Compute-Has-A-Turkey-Problem/",
+      "title": "Compute has a turkey problem",
+      "description": "We are not used to seeing charts like this one. Most of us have spent our careers assuming that CPUs are abundant and will cost less next year. In 2026 that stopped being true, at least for a while. Hetzner raised its prices, citing component costs , and OVHcloud told customers to expect increases too . Further down the supply chain, Intel raised prices on CPUs it launched three years ago , and TSMC is charging more for all of its advanced nodes . Things were not always this way. The computer that landed people on the Moon had about 4 KB of RAM and ran roughly 85,000 instructions per second. Printed out, its source code made a stack of paper as tall as Margaret Hamilton, who led the team that wrote it. During Apollo 11’s descent, a radar left in the wrong switch position flooded the computer with counter interrupts that ate about 15% of its cycles. Minutes before touchdown, it ran out of headroom and raised the famous 1201 and 1202 alarms. Those alarms were part of the design. The soft",
+      "date": "2026-08-25"
+    },
+    {
+      "link": "http://chico.dev/Mirror-Bridge-Open3D-71-Lines/",
+      "title": "Porting Open3D with mirror_bridge: 25,262 hand-written binding lines → 71 auto-generated",
+      "description": "Every point cloud above was computed in plain C++ and reached Python through a binding I didn’t write. No .def() , no trampoline classes, no keyword-arg boilerplate. Just bind_class<PointCloud>(m, \"PointCloud\") . Reflection fills in the rest at compile time. pybind11 mirror_bridge Hand-written binding lines (Open3D geom) 3,610 71 (51× less, auto-generated) PointCloud(list_of_1M_points) ctor 585 ms 19.6 ms (30× faster, §3) TL;DR 47 Open3D geometry classes bind with 0 hand-written lines . mirror_bridge generate emits the whole 71-line module. On the list-to- std::vector<Eigen::Vector3d> ingest primitive, mirror_bridge is 30-35× faster than pybind11 , stable across 10K-1M points. On compute-heavy calls the binding layer rounds to zero and the two frameworks are at parity. Full case study in §3. Apache 2.0. One docker run reproduces every number in under ten minutes. 1. pybind11: write every binding twice Here’s how Open3D binds one method, voxel_down_sample_and_trace ( pointcloud.cpp L70-",
+      "date": "2026-04-24"
+    },
+    {
+      "link": "http://chico.dev/Mirror-Hash/",
+      "title": "std::hash Boilerplate Is Dead",
+      "description": "“I Love to Specialize Hash Functions for My C++ Classes” (No One, Ever) TL;DR: mirror_hash uses C++26 reflection to automatically generate hash functions for any class/struct. No macros, no annotations, no manual member lists. A trivially copyable Point{int, int} hashes in under 2ns. Passes all SMHasher tests. Works today with clang-p2996 . Writing std::hash specializations is one of those C++ rituals that nobody enjoys. You’ve probably done something like: struct Point { int x , y ; bool operator == ( const Point & ) const = default ; }; // Now you have to write this boilerplate: template < > struct std :: hash < Point > { std :: size_t operator ()( const Point & p ) const noexcept { std :: size_t seed = 0 ; // boost::hash_combine pattern seed ^= std :: hash < int > {}( p . x ) + 0x9e3779b9 + ( seed << 6 ) + ( seed >> 2 ); seed ^= std :: hash < int > {}( p . y ) + 0x9e3779b9 + ( seed << 6 ) + ( seed >> 2 ); return seed ; } }; This pattern is based on boost::hash_combine . For every si",
+      "date": "2025-12-20"
+    }
+  ]
+}

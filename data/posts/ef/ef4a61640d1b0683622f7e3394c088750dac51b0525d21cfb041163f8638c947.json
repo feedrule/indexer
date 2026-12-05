@@ -1,0 +1,23 @@
+{
+  "url": "https://fgiesen.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://fgiesen.wordpress.com/2026/08/25/memory-ordering-in-cpus/",
+      "title": "Memory ordering in CPUs",
+      "description": "I frequently see statements about differences between strongly ordered architectures (like x86 or SPARC) and weakly ordered architectures (like ARM or RISC-V), with the confident assertion that weakly ordered machines are inherently much more scalable than strongly ordered ones. The key misconception is the implicit assumption that CPUs of all stripes actually obey their memory model for every memory access. They, emphatically, do not. They promise to behave as if they did. There’s a world of difference in that seemingly minor distinction. To be clear, some CPU cores actually obey the architectural memory ordering rules to the letter. But this kind of behavior is usually limited to tiny cores or microcontrollers, frequently without a cache. Basically everything else (and that includes bigger in-order designs!) cuts some corners. Specifically, they normally implement memory ordering optimistically . It is assumed that most loads access data that hasn’t been modified by another core rece",
+      "date": "2026-08-25"
+    },
+    {
+      "link": "https://fgiesen.wordpress.com/2026/08/03/ryg_rans-is-not-a-library/",
+      "title": "ryg_rans is not a library",
+      "description": "I wrote ryg_rans in 2014. I still regularly get questions and patch submissions from people who want to use it as a library. That is not what it’s for! ryg_rans is not a library, never was. It’s a toy implementation of an algorithm whose core fits in something like 20 lines of code. It’s the equivalent of the wooden board you sometimes see in hardware stores where they have 30 different types and sizes of fasteners screwed, bolted or nailed in. The idea is not that you should use this in your builds; it’s a visual aid to show you the options available to you. A real project should pick one, or maybe two, options and stick with it. You should not be using ryg_rans itself for anything. Its goal is to be a small example accompanying my writings on the subject, not to be a rANS encoding/decoding library. It is exceptionally bad at the latter. It is neither particularly optimized for speed (and, indeed, not fast, not even the SIMD versions – they are meant to show the idea, not to be used i",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://fgiesen.wordpress.com/2026/06/21/pivco-huffman-merge-operations/",
+      "title": "PivCo-Huffman “merge” operations",
+      "description": "There’s a new paper out called “PivCo-Huffman” (HTML version with annotations here ) and it’s very interesting. Normal Huffman decoding (and, to a lesser extent, encoding) is inherently quite serial. We can get explicit parallelism by using multiple streams , which scales just fine to moderate numbers of streams – something like 4-8 is usually not an issue. Not very suitable for vectorization or wide vector machines like GPUs, though: every extra stream adds signaling overhead in the bitstream, and decoding from many streams at once is a gather-heavy operation. GPUs can cope with gathers okay (although spread-out data accesses still consume a lot more cycles than more compact memory access patterns do), most everything else is very unhappy with extremely gather-heavy patterns. Especially since our usual table-based decoders will then immediately follow up with another gather, although that part is more easily fixed: canonical codes admit reasonably easy table-less decoding (at least fo",
+      "date": "2026-06-21"
+    }
+  ]
+}

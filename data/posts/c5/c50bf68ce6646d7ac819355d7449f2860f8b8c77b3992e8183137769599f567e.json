@@ -1,0 +1,23 @@
+{
+  "url": "https://austen.info/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://austen.info/blog/github-universe-2026",
+      "title": "GitHub Universe 2026",
+      "description": "Another GitHub Universe, and this one's all about AI and GitHub Copilot. I'm starting with the Actions changes and will add things I learn and launches I like as the event goes on. Four changes to Actions One budget for more compute Your monthly included compute can now cover larger runners on Team and Enterprise Cloud, not just standard runners. Enterprise Cloud’s allowance is $300 per month; other plans get different amounts. This changes what the allowance covers, not how much you get. Cloud Sandbox billing starts in November and draws from the same pool. AI credits stay separate. ( Announcement , allowances by plan ) Pin workflow dependencies Workflow dependency lockfiles are generally available. Use gh actions-lock to generate .github/workflows/actions.lock , pinning direct and transitive dependencies while keeping readable references in YAML. You can adopt locking one workflow at a time, keep entries updated with Dependabot, and require lockfiles through an admin policy. Locking",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://austen.info/blog/couple-to-artifacts-not-source",
+      "title": "Stop Checking Out Other People's Repos in CI",
+      "description": "Almost every enterprise CI conversation I have starts with the same question: \"my build needs code from another repo, how do I get access to it?\" That's the wrong question. And answering it is how you end up with an org-wide PAT checking out 14 repos at main on every build. The better question is what does that repo publish? And right behind it, who runs whose tests? Answer those two and the rest of your pipeline design mostly falls out. The Default Everyone Builds It usually looks like this: yaml Copy - uses : actions/checkout@v7 with : repository : acme/shared - lib ref : main token : ${{ secrets . ORG_WIDE_PAT }} path : shared - lib Multiply by however many repos your build \"needs.\" What you've actually built: Source coupling. Your build depends on whatever happens to be on someone else's main right now. They merge, you break, and nobody on their team ever sees the red. A non-reproducible build. Rerun yesterday's job and you get different code. Good luck bisecting. A long-lived secr",
+      "date": "2026-10-13"
+    },
+    {
+      "link": "https://austen.info/blog/beyond-the-oidc-silver-bullet",
+      "title": "Beyond the OIDC Silver Bullet: Why \"Keyless\" GitHub Actions Aren't Enough",
+      "description": "If you've modernized a CI/CD pipeline in the last couple of years, you've heard the gospel of OpenID Connect : stop hardcoding long-lived AWS IAM keys in your repository secrets . Your workflow requests a short-lived token, the cloud verifies the claims, you deploy. It's a real upgrade. It's also where most teams stop thinking, and that's the problem. OIDC solves one thing: credential persistence . No more static keys sitting in a secret store waiting to leak. But it does nothing about the actual job of a pipeline, which is to execute arbitrary code on your behalf . Your keys are only one of the things that code can abuse, and most of the attacks landing in the wild right now never touch your OIDC token at all. They hijack the pipeline before identity is even in the picture. So treat keyless auth as table stakes, not a finish line. Here's everything it leaves on the table. The Workload Identity Paradox When you tie identity to the pipeline environment via OIDC, you're making one assump",
+      "date": "2026-06-03"
+    }
+  ]
+}

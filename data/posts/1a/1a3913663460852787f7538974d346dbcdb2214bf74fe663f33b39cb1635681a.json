@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.sdex.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.sdex.dev/Firejail-Android-Studio/",
+      "title": "Configure Firejail for Android Studio to run AI agents safely",
+      "description": "After reading yet another article about an AI agent wiping a home directory, I finally decided to protect myself. A quick search led me to Firejail for VS Code . Since I use Ubuntu, this is a perfect match. The process is quite simple. Install Firejail sudo apt-get update && sudo apt-get install firejail Create the config directory mkdir -p ~/.config/firejail Create the profile file nano ~/.config/firejail/android-studio.profile Configure the profile Paste the following into the file. This whitelists only the necessary directories and blocks everything else by default. # 1. Allow access to your tools and projects whitelist ~/android # 2. Allow access to Configs/Build tools whitelist ~/.android whitelist ~/.gradle whitelist ~/.java whitelist ~/.jdks whitelist ~/.config/Google whitelist ~/.cache/Google whitelist ~/.local/share/Google whitelist ~/.local/share/JetBrains whitelist ~/.firebender whitelist ~/.gitconfig # 3. Essential system bridges include /etc/firejail/whitelist-common.inc i",
+      "date": "2025-12-31"
+    },
+    {
+      "link": "https://blog.sdex.dev/Video-Fade-Effect/",
+      "title": "Add a video fade effect on Android using FFmpeg and Media3 transformer (OpenGL texture)",
+      "description": "In this article, we look at two ways of adding video fade-in and fade-out transition effects. A fade is a transition that gradually moves to or from an image to or from black. Fades are often used at the beginning/end of videos but it’s possible to use crossfade effects between scenes. FFmpeg Adding a fade effect is quite simple with FFmpeg fade filter: https://ffmpeg.org/ffmpeg-filters.html#fade We need to set 3 parameters: type (in/out), start time, and duration. Add fade-in to the beginning of the video: fade=t=in:st='0ms':d='2000ms' Add fade-out to the end of the video (assuming the video is 7 seconds long): fade=t=out:st='5000ms':d='2000ms' It works like a charm but there are some drawbacks to consider. FFmpeg re-encodes the video and often the output file is quite different from the original, software encoders are much slower than hardware, increased app size, etc. OpenGL texture The idea is simple - draw a black image on the top of the each frame and adjust the image transparenc",
+      "date": "2024-04-02"
+    },
+    {
+      "link": "https://blog.sdex.dev/ExoPlayer-Clipping/",
+      "title": "Play a media segment in a loop with ExoPlayer",
+      "description": "ExoPlayer provides an easy way to play a selected part of a media that also works for live streams. We consider two ways to achieve it. I use ExoPlayer from Media3 , version \"1.1.1\" : implementation ( \"androidx.media3:media3-exoplayer:1.1.1\" ) In order to configure clipping for the media a MediaItem has the clippingConfiguration field: val mediaItem = MediaItem . Builder () . setUri ( VIDEO_URI ) . setClippingConfiguration ( ClippingConfiguration . Builder () . setStartPositionMs ( 0 ) . setEndPositionMs ( 3000 ) . build () ) . build () To set the media segment we need two methods from ClippingConfiguration.Builder : fun setStartPositionMs(startPositionMs: Long) - sets the start position in milliseconds which must be a value larger than or equal to zero. fun setEndPositionMs(endPositionMs: Long) - sets the end position in milliseconds which must be a value larger than or equal to zero. There is a special constant to indicate that the end position is the end of the media - C.TIME_END_OF",
+      "date": "2023-08-17"
+    }
+  ]
+}

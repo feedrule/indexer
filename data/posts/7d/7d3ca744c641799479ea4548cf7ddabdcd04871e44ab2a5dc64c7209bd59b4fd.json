@@ -1,0 +1,23 @@
+{
+  "url": "https://ramine.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://ramine.net/updates/kinship-labels",
+      "title": "Kinship labels for a 426 person tree",
+      "description": "The archive is a self-hosted family tree running as a single Cloudflare Worker with one D1 database and one R2 bucket. Version 214 already put a kinship word on every card, outline row and person panel, but it rendered only for a viewer who had claimed a person in the tree, and no member had claimed one, so in practice a connector line still said two people were joined and not how. Versions 215 through 222 made the seat resolvable and gave the words their range: your father, your paternal uncle, your second cousin. The seat resolves in three tiers. A signed-in member who has claimed a person in the tree wins; a password visitor can seat themselves in browser-local state, which matters because most of this family has no account; with no account and no claim, whoever the reader last selected becomes the seat, which is what makes the feature visible to a stranger on the public demo. lib/relationship-path.ts computes the relation and now also reports which parent a blood line climbs throug",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://ramine.net/updates/lsdj-export",
+      "title": "LSDj export and import, verified in mGBA",
+      "description": "Chiptunes can now write files that Little Sound DJ opens, and read them back. src/lsdj.js emits a .lsdsng , the single song LSDj musicians pass around, and a whole .sav cartridge holding up to 32 songs, which takes about 40 ms for ten. api.fromLsdsng() walks either one back the way LSDj does, sequence to chains to phrases to rows, into an ordinary document; it tells the two apart by size, since the name bytes are arbitrary text and cannot be used as a signature. The surfaces are api.toLsdsng() , api.toLsdjSav() , npx chiptunes lsdsng and npx chiptunes lsdjcart in bin/chiptunes.js , the MCP tools export_lsdsng and export_lsdj_cart in mcp/server.js , and a Download LSDj button in the tracker. It is faithful rather than converted: a bar is a phrase of 16 steps, channels map one to one onto PU1/PU2/WAV/NOI, the groove crosses intact, and an arpeggio exports as a C command instead of three hundred rows of spelled out notes, so what lands is a phrase somebody can read. The verification was b",
+      "date": "2026-09-04"
+    },
+    {
+      "link": "https://ramine.net/updates/direct-relay-split",
+      "title": "A 2.2 second split between the direct and relay paths",
+      "description": "The plan was to pay off a field-verification debt on the relay path with a real muted AVPlayer. The measurement found that the direct path was the broken one. Two two-minute soaks ran against a live room, 24 samples each, through scripts/soak-playback.swift, which computes wall clock minus the PROGRAM-DATE-TIME under the playhead, so the number is end-to-end delay and not distance from a playlist edge. The relay path sat at 3.33 seconds and passed. The direct path sat at 1.17 seconds and failed, against a declared target of 3.000 seconds. Both logs are committed under docs/receipts because the contract asks for the log, not a claim about where a player sat, and .log was in .gitignore until then. The direct path serves the exact manifest form the contract records as correct: EXT-X-START:TIME-OFFSET=-3.000,PRECISE=YES on the multivariant playlist, 500 ms segments, 150 ms parts, a 0.9 second PART-HOLD-BACK floor. 1.17 seconds is roughly hold-back plus the packaging floor, which is where a",
+      "date": "2026-08-11"
+    }
+  ]
+}

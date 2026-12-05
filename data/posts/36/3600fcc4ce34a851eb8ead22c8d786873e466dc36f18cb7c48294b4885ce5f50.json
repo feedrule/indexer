@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ludovic.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.ludovic.dev/2026/10/30/install-ubuntu-26-10-on-spacemit-k3.html",
+      "title": "Installing Ubuntu 26.10 on the SpacemiT K3 with PXE and labgrid",
+      "description": "I wanted a repeatable way to install Canonical’s Ubuntu 26.10 Server image on a SpacemiT K3 Pico-ITX without dedicating a keyboard, display, or USB stick to it. My setup uses a Raspberry Pi as a small lab host. The Pi controls power, exports the K3’s serial console, serves DHCP and TFTP, and provides the network path used by the installer. The result is a useful pattern for headless board bring-up: update the firmware over USB, boot the installer over PXE, drive it through UART, and install onto NVMe. My desk with a Spacemit K3, a Raspberry Pi 3b+, and all the cables to connect Serial, Network, and Power Hardware and topology My lab host is a Raspberry Pi running Ubuntu. Two K3 boards are attached through CH340 USB-to-TTL adapters. An Energenie EG-PMS2 USB power strip controls their power. Both boards currently share one outlet, which is not ideal, but labgrid still gives each UART an independent target. The Pi’s USB Ethernet adapter forms an isolated board network: ludovic-pi: 192.168",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://blog.ludovic.dev/2026/09/30/openkylin-and-vdso-kernel-bug.html",
+      "title": "An unrelocated _mcount call in the RISC-V vDSO",
+      "description": "On an openKylin riscv64 VM running kernel 6.6.129-ur-cp100d-generic+ , programs using the glibc from Debian Trixie crash with a segmentation fault at startup. The fault is in the vDSO: __vdso_riscv_hwprobe calls _mcount through a PLT entry whose GOT slot is never relocated. Reproduction The test program queries RISCV_HWPROBE_KEY_IMA_EXT_0 through the raw riscv_hwprobe syscall, not through the vDSO: #define _GNU_SOURCE #include <errno.h> #include <stdint.h> #include <stdio.h> #include <string.h> #include <unistd.h> #include <sys/syscall.h> #ifndef __NR_riscv_hwprobe #define __NR_riscv_hwprobe 258 #endif struct riscv_hwprobe { int64_t key ; uint64_t value ; }; int main ( void ) { struct riscv_hwprobe p = { . key = 4 , /* RISCV_HWPROBE_KEY_IMA_EXT_0 */ . value = 0 }; long r = syscall ( __NR_riscv_hwprobe , & p , 1 , 0 , 0 , 0 ); printf ( \"return=%ld errno=%d (%s), key=%ld value=0x%lx \\n \" , r , errno , strerror ( errno ), p . key , p . value ); return 0 ; } I mounted the debian:trixie ima",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://blog.ludovic.dev/2026/06/17/running-vms-on-riscv-hardware.html",
+      "title": "Running VMs on RISC-V Hardware",
+      "description": "I’ve been expecting to run KVM on RISC-V for a while now. The SpacemiT K3 board I got recently has the RISC-V H (hypervisor) extension, which means the hardware can actually run VMs properly, not just emulate everything in software. So let’s make it work. My desk with a Spacemit K3, a Raspberry Pi 3b+, and all the cables to connect Serial, Network, and Power Why this is interesting RISC-V has had a hypervisor extension spec for a while, but shipping hardware that implements it is another story. The K3 does. That means guest code runs directly on the physical harts (the CPU enforces the guest/host boundary) rather than QEMU interpreting every instruction in software. x86 and ARM have had this forever. For RISC-V it’s new. As far as I know, this is the first commercially available RISC-V hardware where you can do this with a stock upstream guest kernel. Getting it to actually boot First attempt: $> qemu-system-riscv64 -accel kvm,kernel-irqchip = split \\ -machine virt,aia = aplic-imsic ..",
+      "date": "2026-06-17"
+    }
+  ]
+}

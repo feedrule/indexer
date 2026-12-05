@@ -1,0 +1,23 @@
+{
+  "url": "https://gazagnaire.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://gazagnaire.org/blog/2026-12-02-cormack-unikernels.html",
+      "title": "Unikernels in 2026: a conversation with Justin Cormack",
+      "description": "Justin Cormack invited me for his series Unikernels in 2026 , after Geoffrey Huntley and Felipe Huici of Unikraft . I met Justin when we were building Unikernel Systems . After Docker acquired us we built Docker Desktop together, and he later became Docker's CTO. We had not caught up for a while and could have talked much longer :-) The full transcript is on his newsletter; here are the bits I wanted to write down properly. Git, container images and satellite updates are the same thing The idea for Irmin came from XenStore, the small control database every Xen domain uses. At Citrix, Vincent Hanquez and I rewrote the XenStore daemon in OCaml as OXenstored , and scaling it to hundreds of VMs meant an immutable state, where every transaction commits on its own branch and then merges, as in Git. Irmin keeps two kinds of storage. One is a key-value store where the keys are the hashes of the values: if two people write the same value it gets the same key, which removes the concurrency probl",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://gazagnaire.org/blog/2026-11-23-eio-fs-net.html",
+      "title": "Chaos engineering as a library",
+      "description": "Netflix's Chaos Monkey shuts down machines at random in the production fleet. While I like the idea of finding out how a service copes with losing a machine when someone is around to watch, I can't quite bring myself to unplug a satellite running SpaceOS to see what its software does next :-) So, I'd like to know what happens when the radio link drops halfway through a transfer, or the power goes out just after my software says it has saved a file. My tests usually run on a laptop, where I can save the file a thousand times and never exercise the recovery code. I could write a test for each place I think a write might fail, but then I'd have to do it all again for the next application, with much the same disk underneath. One answer is Antithesis , which gets control of the disk, the network and the clock by running the whole operating system in a deterministic hypervisor. It can run unmodified software that way and replay the sequence of events that broke it. In MirageOS , though, I'm",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://gazagnaire.org/blog/2026-11-09-alcotest-dune-release.html",
+      "title": "Alcotest: finding flaky OCaml tests with JUnit reports",
+      "description": "I use Alcotest and dune-release for almost every OCaml package I release: the first runs the tests, and the second publishes the result on opam . Both had collected issues and pull requests over the years (the oldest issue I closed this week dates from 2017), so I spent the past week going through them. Alcotest 1.10.0 and dune-release 2.3.0 are the result. For me, the most useful changes are that Alcotest can now write JUnit reports without any change to your tests, and that tests can carry tags. A tool that reads a folder of reports can tell a flaky test from a broken one, and a tag then puts the flaky test aside until it is fixed. dune-release 2.3.0 is on opam, and Alcotest 1.10.0 is about to be. The opam-repository CI shows failures in packages that depend on it, which I want to triage properly first. Testing it before then is very welcome, with a pin: $ opam update $ opam install dune-release $ opam pin add -n https://github.com/mirage/alcotest.git#1.10.0 $ opam install alcotest N",
+      "date": "2026-11-09"
+    }
+  ]
+}

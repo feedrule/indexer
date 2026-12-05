@@ -1,0 +1,23 @@
+{
+  "url": "https://chris48s.github.io/blogmarks/rss.xml",
+  "posts": [
+    {
+      "link": "https://chris48s.github.io/blogmarks/posts/2026/psql-csv/",
+      "title": "Exporting a CSV from Postgres",
+      "description": "There are many ways to run a SQL statement in psql and export the result as a CSV. These are the two I usually reach for. From a postgres repl: \\copy (SELECT * FROM users) TO 'users.csv' WITH (FORMAT csv, HEADER true); Shell one-liner: psql --csv -c \"SELECT * FROM users;\" --host 127 .0.0.1 --port 5432 --user fred --dbname my_db > users.csv",
+      "date": "2026-07-30"
+    },
+    {
+      "link": "https://chris48s.github.io/blogmarks/posts/2026/cherry-pick-range/",
+      "title": "Cherry-picking a range of commits in git",
+      "description": "Sometimes it is useful to cherry pick multiple commits in a single operation. The most frequent way I do this is by cherry-picking a range using the syntax git cherry-pick abc123^..def456 This applies that range of commits in order. The ^ is important because git ranges are exclusive on the left and inclusive on the right. abc123..def456 applies commits after abc123 , up to and including def456 abc123^..def456 applies commits starting with abc123 , up to and including def456 The caret tells git to include the first commit. I usually check that git log --oneline abc123^..def456 shows the list of commits I expect before running the cherry-pick. I use this one less often, but it is also possible to cherry-pick multiple individual commits in one command. For example: git cherry-pick 7f3a9c2 b81e4d6 d4e8b73 Git applies the commits in the order listed, left to right. This is useful when you want to pick a non-continuous range or you want to re-order while picking.",
+      "date": "2026-01-27"
+    },
+    {
+      "link": "https://chris48s.github.io/blogmarks/posts/2025/throwing-warnings/",
+      "title": "Throwing warnings as if they are exceptions",
+      "description": "Sometimes a warning is logged from third-party code in a way that doesn't make it clear where the problem is in your own code. For example, today I was trying to track down the cause of this: .venv/lib/python3.12/site-packages/django/template/base.py:1047: RemovedInDjango50Warning: The \"default.html\" templates for forms and formsets will be removed. These were proxies to the equivalent \"table.html\" templates, but the new \"div.html\" templates will be the default from Django 5.0. Transitional renderers are provided to allow you to opt-in to the new output style now. See https://docs.djangoproject.com/en/4.2/releases/4.1/ for more details I understand the message, but .venv/lib/python3.12/site-packages/django/template/base.py doesn't tell me where in my own codebase to look for the problem. Today I learned that you can tell pytest (and indeed, python itself) to throw warnings as if they are an exception. So you can run pytest -W error to treat all warnings as if they are an exception, or",
+      "date": "2025-11-05"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://flo.znkr.io/feed.atom",
+  "posts": [
+    {
+      "link": "https://flo.znkr.io/infinite-dimensional-vectors/",
+      "title": "Infinite-Dimensional Vectors",
+      "description": "Vector spaces are incredibly useful and, consequently, ubiquitous in modern mathematics. That’s not a coincidence; the modern definition of vector spaces is about 100 years old and the result of about 300 years of evolution 1 . Vector spaces are in fact so useful that physics, engineering, computer science and many other disciplines make use of them on a daily basis to model a large range of problems; from modeling the world in theoretical physics to representing meaning and concepts in machine learning. If you work in software, engineering, physics, or machine learning, you’ve almost certainly been trained to think of vectors as lists of numbers or arrows. In modern mathematics, that’s not what a vector is, and that intuition collapses the moment you leave finite dimensions. I hope this article will change how you think about vectors and dimensions by breaking down assumptions about vector spaces. Unfortunately, finite-dimensional vector spaces are not a good basis to build an intuiti",
+      "date": "2026-09-09"
+    },
+    {
+      "link": "https://flo.znkr.io/diff/",
+      "title": "Diff Algorithms",
+      "description": "For software engineers, diffs are a ubiquitous method for representing changes: We use diffs to compare different versions of the same file (e.g., during code review or when trying to understand the history of a file), to visualize the difference of a failing test compared with its expectation, or to apply changes to source files automatically. Every project I worked on professionally or privately eventually needed a diff to visualize a change or to apply a patch. However, I have never been satisfied with any of the freely available diff libraries. This was never really a problem professionally, but for private projects, I have copied and modified my own library from project to project until I mentioned this to a colleague who set me on the path to publish my Go library (a port of a previous C++ library I used to copy and modify). Boy, did I underestimate how close my library was to publishability! Anyway, I did it and I learned a whole lot about diff algorithms. You can find my librar",
+      "date": "2025-10-08"
+    },
+    {
+      "link": "https://flo.znkr.io/using-automated-refactoring-tools-in-anger/",
+      "title": "Using Automated Refactoring Tools in Anger",
+      "description": "Background Go supports functions as a first class concept and it’s pretty common to pass a function to inject custom behavior. This can have a performance impact. In the ideal case, like in the example below, the compiler can inline everything, resulting in optimal performance: example_test.go 1 package background 2 3 import \"fmt\" 4 5 func Example() { 6 v := []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10} 7 apply(v, func (n int) int { return n % 2 }) 8 fmt.Println(v) 9 // Output: 10 // [1 0 1 0 1 0 1 0 1 0] 11 } 12 13 func apply(v []int, fn func (n int) int) { 14 for i, n := range v { 15 v[i] = fn(n) 16 } 17 } The loop in apply is inlined into Example , as is the function we’re passing in as a parameter. The resulting code in the loop is free of function calls (no CALL instruction): ... MOVD ZR, R3 JMP loop_cond loop: MOVD (R0)(R3<<3), R4 ADD R4>>63, R4, R5 AND $-2, R5, R5 SUB R5, R4, R4 ADD $1, R3, R5 NOP MOVD R4, (R0)(R3<<3) MOVD R5, R3 loop_cond: CMP $10, R3 BLT loop ... However, in many cases",
+      "date": "2025-07-17"
+    }
+  ]
+}

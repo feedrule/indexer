@@ -1,0 +1,23 @@
+{
+  "url": "https://ighoshsubho.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://ighoshsubho.bearblog.dev/building-a-faster-gqa-decode-kernel-for-blackwell-sm100/",
+      "title": "Building a Faster GQA Decode Kernel for Blackwell SM100",
+      "description": "LLM inference begins with prefill, which processes the prompt and builds a key and value cache. Decode then generates new tokens using that cached history. Grouped query attention, used in models such as Llama 3.1 and Qwen3 , reduces the cache by letting several query heads share a KV head. Reading that cache is still a recurring cost at every attention layer and generation step. The Colfax post on S/P ping pong describes a scheduling improvement for FA4 decode on Blackwell. In the original schedule, Q K T for the next KV block waits for softmax on the current block, despite having no mathematical dependency on it. Alternating between two score and probability slots in tensor memory allows those operations to overlap. The post reports gains of up to 16% on supported configurations, with the implementation in FA4 PR #2817 . The S/P ping pong schedule from Colfax. The next QK overlaps softmax for the current block. FA4 with S/P ping pong enabled. The highlighted QK issue ranges overlap t",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://ighoshsubho.bearblog.dev/reverse-engineering-apples-simdgroup-async-copy-on-m4/",
+      "title": "Reverse engineering Apple's simdgroup async copy on M4",
+      "description": "A while ago I read a great post on percisely.xyz/gemm about writing fast GEMM kernels on Apple GPUs. The author talked about an undocumented Metal instruction called simdgroup_async_copy , used the intrinsic __metal_simdgroup_async_copy_2d to move tiles from device memory into threadgroup memory, and reported a counterintuitive finding. A single processor doing the load was much faster than splitting the work across many. I wanted to replicate that on my M4 mac. Things did not go as planned, and the path to a working benchmark turned into a small archaeology project. I worked through it with Claude, which is the kind of problem where having an LLM that can hold dozens of binaries and symbol tables in its head at once turns out to be the right shape of tool. Setup Everything below is on this exact configuration. If your toolchain differs the symbol names and lowering behavior may shift, since this is all undocumented and Apple changes it between Xcode releases. Apple M4, GPU family AGXM",
+      "date": "2026-05-21"
+    },
+    {
+      "link": "https://ighoshsubho.bearblog.dev/my-2-cents-on-fusing-gemm-top-k-softmax-on-sm100/",
+      "title": "My 2 cents on Fusing GEMM + Top-K + Softmax on SM100",
+      "description": "Mixture-of-Experts (MoE) routing is one of the most latency-sensitive operations in modern LLMs. Every forward pass computes a routing score matrix, selects the top-K experts, and softmax-normalises the weights before dispatching tokens. At inference scale this happens millions of times per second. Shaving microseconds here matters. This post walks through two implementations of a fused GEMM + Top-K + Softmax kernel targeting NVIDIA's Blackwell (SM100) architecture, both achieving 3.5–8.5× speedup over PyTorch eager. Code: blackwell_gemm_topk_softmax.cu and gemm_topk_epi.py The Problem A standard MoE routing step: # A: token embeddings (M, K) B: expert weights (N, K) scores = A @ B . T # (M, N) — full GEMM vals , idx = torch . topk ( scores , k = 4 ) # (M, 4) — top-K per token weights = torch . softmax ( vals , dim =- 1 ) # (M, 4) — normalise The naive implementation forces the full (M, N) score matrix to round-trip through global memory between steps. For small N (8–128 experts) this",
+      "date": "2026-03-23"
+    }
+  ]
+}

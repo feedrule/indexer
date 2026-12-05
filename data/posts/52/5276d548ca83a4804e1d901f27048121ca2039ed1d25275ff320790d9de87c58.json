@@ -1,0 +1,23 @@
+{
+  "url": "https://interplayoflight.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://interplayoflight.wordpress.com/2026/02/21/adventures-in-neural-rendering-part-2-cooperative-vectors/",
+      "title": "Adventures in Neural Rendering part 2: Cooperative vectors",
+      "description": "In the previous blog post we discussed a few potential neural network (MLP) applications in rendering and one of the conclusions was that although easy to implement, inference cost can be quite high, especially for larger networks which makes a compute shader implementation of it impractical in many cases. For that reason, specialised hardware has been part of GPUs for a few years already, designed to accelerate such operations. Nvidia for example calls this Tensor cores and has been part of their GPUs since the Volta architecture was released, back in 2017. This is for example one of the 4 partitions of Volta’s SM, containing 2 Tensor cores ( source ): In total, Volta’s SM contains 8 Tensor cores. A parenthesis to also notice that the partition also includes 16 “CUDA cores”, the FP32 scalar units in the image above, so 64 CUDA cores in total in the SM. Each Tensor core implement the following multiply-add operation, where each operand is a 4×4 matrix: or expanding into actual matrices",
+      "date": "2026-02-21"
+    },
+    {
+      "link": "https://interplayoflight.wordpress.com/2026/02/10/adventures-in-neural-rendering/",
+      "title": "Adventures in Neural Rendering",
+      "description": "In recent years, neural networks have started to find their way into many areas of rendering. While antialiasing and upscaling are probably the most well‑known uses, they’re far from the only ones—texture compression, material representation, and indirect lighting are all active areas of research and development. I recently started tinkering with neural networks, experimenting with small multilayer perceptrons (MLPs) as a way to encode data in the context of rendering. This post outlines the process and shares some of the initial results and observations from a graphics programmer’s perspective (without much previous experience in neural networks). Before we begin, a quick note that this is not really a tutorial about MLPs, neural networks (NNs), even in their simplest form are a fairly complex topic and there are many good resources out there to start learning about them, I recommend these 2 as an introduction: Machine Learning for Game Developers and Crash Course in Deep Learning . I",
+      "date": "2026-02-10"
+    },
+    {
+      "link": "https://interplayoflight.wordpress.com/2025/11/23/spatial-hashing-for-raytraced-ambient-occlusion/",
+      "title": "Spatial hashing for raytraced ambient occlusion",
+      "description": "Subdividing a 3D space into cells or voxels and using positional and/or directional information to directly index into it is a popular method to store and access local data, typically using 3D textures. This has been the basis of many global illumination algorithms, it is been used to store light lists , specular probes and decals that affect a world position as well as volumetric fog . Although it offers very fast access to the data, this approach has the disadvantage of sometimes requiring large amounts of memory something that can limit the coverage of the scene or require cascades of increasing cell size to keep the cost down. An alternative to using cascades of 3D textures to store directly indexable data is a sparse representation using arrays instead of 3D textures and using a hash value derived from positional and/or directional (or other) data to produce indices to access the data, also known as spatial hashing. To give this approach a try I did a quick implementation of a spa",
+      "date": "2025-11-23"
+    }
+  ]
+}

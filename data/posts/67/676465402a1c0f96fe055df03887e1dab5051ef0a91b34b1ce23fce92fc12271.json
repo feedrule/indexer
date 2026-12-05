@@ -1,0 +1,23 @@
+{
+  "url": "https://carteakey.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://carteakey.dev/blog/local-inference/optimizing-inkling-2-mini-on-an-rtx-4070/",
+      "title": "Optimizing Inkling 2 Mini on an RTX 4070: From 5.9 to 109.6 tok/s",
+      "description": "November 28 update: 109.6 tok/s with GSQ-RCO IQ3_S and DFlash 2 2026-11-28 Four days after I wrote this, ISTA-DASLab shipped a 3.5-bit GSQ-RCO IQ3_S quant (99.2% of base task average, 10.5 GB on GPU) and DFlash 2 drafting landed in both Strata 0.1.71 and PolyStrata (PR #358). On my 12 GB card, PolyStrata poly.6 + DFlash 2 now hits 109.6 tok/s fresh decode , 2,431 tok/s prefill , and 100.2 tok/s post-20k decode at 256k context - see the IQ3_S and DFlash 2 shootout below. I still keep the full 4-bit UD-Q4_K_XL build beside it as inkling-2-mini-q4 . I downloaded Thinking Machines Lab's Inkling 2 Mini (the full 4-bit Unsloth Dynamic quant, 16.4 GiB plus the vision projector and DSpark drafter) onto 🧠 yeti-cachy expecting a quick drop-in on my 12 GB RTX 4070 and 64 GB of DDR5. The first boot didn't even load. Unsloth's prebuilt binary only knew the older architecture name, while the Hugging Face upload had already moved to the looped layout. Switching to a fresh llama.cpp master build got p",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://carteakey.dev/blog/local-inference/unsloth-dynamic-vs-gsq-quants/",
+      "title": "Unsloth Dynamic vs GSQ-RCO: Testing Qwen3.8-Flash-Next on an RTX 4070",
+      "description": "Yesterday Unsloth published their Dynamic V3.1 quants for Qwen3.8-Flash-Next, claiming double-digit gains on code reasoning benchmarks over standard GSQ-RCO quants at the same file size. I've been running the ISTA-DASLab GSQ-RCO IQ3_XXS quant as my daily driver on 🧠 yeti-cachy since October (~70 tok/s steady decode in Strata with native MTP and an unquantized Q8_0 n-gram table on NVMe). I pulled Unsloth's weights, patched my local strata-lean fork to boot them, and measured how the new layout behaves on the 12 GB card. Sizing by file size, not bit names # Unsloth's Dynamic quants don't match standard GGUF bit labels. Critical routing gates and attention projections stay at higher bits, sensitive down projections use Q5_0, and the bulk of the MoE experts drop to 2-bit. You have to compare them by total memory footprint rather than the name on the file: Unsloth's published benchmarks by total model size. At ~76 GB, UD-IQ2_XS recovers 99.4% of the 12-benchmark BF16 baseline and scores 58.",
+      "date": "2026-11-05"
+    },
+    {
+      "link": "https://carteakey.dev/blog/alvidaa/alvidaa/",
+      "title": "alvidaa: root access to VIDAA OS",
+      "description": "The short version Wanted: a TV that boots into my inputs and stops phoning home. Got: a self-installing launcher, persistent root SSH, Tailscale, kernel DNS/telemetry blocks, and Doom on the framebuffer. Cost: one long weekend, ~300M tokens of GLM 5.3 Flash and DeepSeek, and one unplugged power cord. Set: Hisense 50A51HUV (MediaTek MTK9602). The repo now tracks tested models across seven chip families . Vendor response, open source & OTA tradeoff Hisense/VIDAA Product Security logged this report as VIDAA-PSIRT-2026-005 . Their assessment: the root access path (unauthenticated browser bridge, path traversal, and boot hook) was reported to them earlier and is already fixed on most devices, with an OTA update coming for this model; the MQTT authentication finding is new to them and under investigation. They asked for the repository to be taken private until fixes ship; it stays public and open source. The custom launcher (including the no-root lane), MQTT pairing/bridge tooling, AdGuard a",
+      "date": "2026-10-29"
+    }
+  ]
+}

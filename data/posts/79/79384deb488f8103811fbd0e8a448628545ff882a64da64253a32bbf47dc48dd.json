@@ -1,0 +1,23 @@
+{
+  "url": "https://ajitabhpandey.info/feed/",
+  "posts": [
+    {
+      "link": "https://ajitabhpandey.info/2026/08/anatomy-of-a-one-minute-outage/",
+      "title": "Anatomy of a One-Minute Outage",
+      "description": "“Some people are saying the audio is broken and the video looks degraded. But it works absolutely fine everywhere I’ve checked.” If you’ve ever run a live service — streaming or otherwise — you know this exact message. It arrives during your most important hour. You check. It works. You check from your phone. It works. And yet the complaints keep coming. In my over 30 years of operational support, this is the most dangerous kind of problem because the instinct is to dismiss it. I have seen it numerous times that the term “ It works for me ” is the graveyard of unresolved incidents. As one of the YouTubers I follow says, the truth lies somewhere in between. Both parties are right: the stream was working, and it was broken — for different people, at the same time, for a reason that only made sense once I looked at the whole system. I run the streaming for our live Satsang (a community worship gathering focused on Arti and prayers) transmissions. This is broadcast to thousands of listener",
+      "date": "2026-08-01"
+    },
+    {
+      "link": "https://ajitabhpandey.info/2026/07/your-process-didnt-crash-its-blocked-writing-to-a-pipe-nobody-reads/",
+      "title": "The 64KB Pipe Trap",
+      "description": "There is a peculiar class of system failures that leaves almost no trace. The process does not crash. There is no error code, no final log entry, and no obvious signal of failure. It simply stops progressing—remaining visible in the process table, holding resources, but doing no work. At first glance, everything appears normal. The process is “alive,” yet effectively frozen. The Hidden Failure Mode This issue often appears when one program launches another. In such cases, the child process inherits standard output (stdout) and standard error (stderr) streams from its parent. If these streams are connected to pipes and the parent process does not read from them, a subtle problem emerges. Pipes have a limited buffer that is typically around 64 KB 64 \\text{ KB} on Linux systems. As long as there is space in the buffer, the child process can continue writing logs. But once the buffer is full, the next write operation blocks indefinitely. The process halts, not because of a crash, but becau",
+      "date": "2026-07-27"
+    },
+    {
+      "link": "https://ajitabhpandey.info/2026/07/why-unix-doesnt-kill-your-children-and-why-thats-a-feature/",
+      "title": "Why Unix Doesn’t Kill Your Children (and Why That’s a Feature)",
+      "description": "Last week my live-streaming transcoder started dying mid-session. The publisher would get disconnected, reconnects would fail, and the only cure was restarting nginx entirely. While poking around during one of these incidents, I ran ps aux and saw this: root 814231 2.1 1.8 ... SL 12:04 3:11 /usr/bin/ffmpeg -i rtmp://127.0.0.1:1935/... root 814232 2.3 1.9 ... SL 12:04 3:19 /usr/bin/ffmpeg -i rtmp://127.0.0.1:1935/... root 815544 1.9 1.8 ... SLl 12:31 1:02 /usr/bin/ffmpeg -i rtmp://127.0.0.1:1935/... Multiple ffmpeg processes, all in sleeping state, from sessions that should have been long dead. nginx had “killed” the transcoder when the publisher disconnected. So why were these still here? Because I had forgotten one of the oldest facts about Unix, and it’s worth writing down so I don’t forget it again: When a parent process dies, the kernel does not kill its children. What actually happens My setup used nginx-rtmp’s exec_push to launch a shell script, and the script launched ffmpeg: ng",
+      "date": "2026-07-17"
+    }
+  ]
+}

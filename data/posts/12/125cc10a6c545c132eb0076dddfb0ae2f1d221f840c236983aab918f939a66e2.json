@@ -1,0 +1,23 @@
+{
+  "url": "https://divagr.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://divagr.com/blog/telling-identical-gpus-apart",
+      "title": "Telling identical GPUs apart with one line of PyTorch",
+      "description": "Your GPU has a tell If you were to rent two A40s from the same datacenter and, on paper, you would think you got the same chip twice, right? Well, they aren't the SAME: each one has its own small quirks, and those quirks leak into the computations. I built a way to tell physically identical GPUs apart using nothing but those numbers, and it works almost every time: 99.1% across 19 identical A40s , and 100% across seven identical RTX 3090s (compute is expensive 😐). It works on the 4090 and L40S too. The fun part is that you don't even need a special kernel for it. If you feed a plain torch.index_add_ call the right input, it will give you an identifier for the chip right in its output tensor. People have fingerprinted GPUs before with custom-built race kernels, 1 1 Hohentanner et al., \" Unveiling Privacy Risks in WebGPU through Hardware-based Device Fingerprinting \" (WiSec 2025), and Tee and Happel, \" GPU Fingerprinting for Location Verification \" (2026). but to my knowledge, nobody has",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://divagr.com/blog/building-oversight-tools-into-a-models-weights",
+      "title": "Building oversight tools into a model's weights",
+      "description": "Snitches get compiled If you can compile a whole CPU into a model's weights , why stop at just computation? While building Qwenputer, I had an idea: if compiling set weights works , we can also make in-model monitors. Little bits of machinery that sit inside the model, watch what it's doing, and cannot be tampered with. An inspiration for this was a recent paper showing that LLM agents can easily tamper with their own traces . This post covers two of them. The first is a lie detector with a log, both living inside the weights, that the model can't switch off or edit. The second is an answer key for interpretability: a mechanism I planted inside a real Qwen 3.5, so I know exactly where it is, to check whether interp tools can actually find it. If you haven't read the Qwenputer post , the short version is that Qwen 3.5's Gated DeltaNet layers can be used as exact RAM, and a compiler can write circuits straight into the weights. Everything here builds on that. The hidden reasoning in RNNs",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://divagr.com/blog/hybrid-models-can-hide-reasoning-in-their-rnn-state",
+      "title": "Hybrid models can hide reasoning in their RNN state",
+      "description": "What happens in the RNN stays in the RNN Part of the reason I sleep well at night is because of one bet: a model pulling some sketchy moves needs to reason hard, and if it's reasoning, it needs to write that reasoning down as CoT, since models can only do so much serial work per token. Hybrid and looped models change the odds on that bet. Models that use GDN or any linear RNN for attention, like Qwen 3.5 or OLMo-Hybrid, carry state across tokens ( here's how GDN works, if useful ), so the question is: can these models do their reasoning in the RNN layers instead, and evade CoT monitoring? Too long, made my agent read it: yes, under answer-only training they can, and the deciding factor for whether this hidden reasoning generalises is the write strength β of the GDN. 1 1 In a Gated DeltaNet layer, the write strength β sets how strongly each new token overwrites what's already stored in the RNN's state. At β = 1 the old value is fully replaced; above 1 the update overshoots and can flip",
+      "date": "2026-10-22"
+    }
+  ]
+}

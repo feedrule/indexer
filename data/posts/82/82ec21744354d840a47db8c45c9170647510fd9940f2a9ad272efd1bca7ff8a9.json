@@ -1,0 +1,23 @@
+{
+  "url": "https://www.flamingspork.com/blog/feed/",
+  "posts": [
+    {
+      "link": "https://www.flamingspork.com/blog/2026/11/06/double-width-atomics-arent-atomic-if-using-zig-cc-to-build-c-c-code/",
+      "title": "Double-width atomics aren’t atomic if using “zig cc” to build C/C++ code",
+      "description": "The Zig project heavily advocates the use case of using its toolchain to build C/C++ code, “Use Zig as a zero-dependency, drop-in C/C++ compiler that supports cross-compilation out-of-the-box.” (Zig home page https://ziglang.org/ fetched 2026-10-21). Back in 2020, the announcement from Zig’s creator was “zig cc: a Powerful Drop-In Replacement for GCC/Clang” . As far as I can work out, the vast majority of the usage of the Zig toolchain is as a C/C++ compiler, and since it is LLVM based, one may reasonably assume that it is pretty much the same as using clang . Unfortunately, this is not true if you rely on some atomic operations being, well, atomic. I think going through the details on this bug is a pretty interesting learning exercise (I certainly learned some things), so here goes…. A compiler (at least in the Linux world, I assume it’s similar on other platforms) implements an atomic operation by emitting a lock-free instruction, or by calling a library function (e.g. __atomic_load_",
+      "date": "2026-11-07"
+    },
+    {
+      "link": "https://www.flamingspork.com/blog/2026/11/05/zig-self-hosted-compiler-cant-compile-a-16-byte-atomicload/",
+      "title": "Zig self-hosted compiler can’t compile a 16-byte @atomicLoad",
+      "description": "Previously, I wrote about how the Zig self-hosted backend lowers a seq_cst @atomicRmw(.Xchg) with a discarded result to a plain mov , but this isn’t the only issue with the self-hosted backend and atomics. A valid bit of Zig code is @atomicLoad(u128, p, .seq_cst) – an atomic load of an unsigned 128 bit value. A trivial example in Zig: export fn load128(p: *u128) u128 { return @atomicLoad(u128, p, .seq_cst); } The equivalent trivial example in C: unsigned __int128 load128(unsigned __int128 *p) { return __atomic_load_n(p, __ATOMIC_SEQ_CST); } When building for a target that has the cmpxchg16b instruction (such as the x86-64v2 target, the base x86-64 processor level for several Linux distributions, or by specifying -mcx16 to enable just that instruction), this should compile down to the lock cmpxchg16b instruction. If using the LLVM backend for building Zig, then this works. However, if you try and build the same Zig with the self-hosted compiler (the default for x86-64 debug builds, or s",
+      "date": "2026-11-05"
+    },
+    {
+      "link": "https://www.flamingspork.com/blog/2026/10/26/zig-self-hosted-backend-lowers-a-seq_cst-atomicrmw-xchg-with-a-discarded-result-to-a-plain-mov/",
+      "title": "Zig self-hosted backend lowers a seq_cst @atomicRmw(.Xchg) with a discarded result to a plain mov",
+      "description": "Finding codegen bugs for atomic operations is fun! I’ll note that I am not a Zig developer. I don’t write code in the language, and I don’t work on the language. I’m just some guy who decided to learn a bit about it. The Zig programming language has two compilers that are widely used: one generates LLVM IR that libLLVM then builds into native code, and the other is a self-hosted compiler which eschews LLVM and does its own codegen. It’s important to note that the self-hosted compiler is only currently (as of late October 2026) used on x86_64 Debug targets. All other targets use the LLVM backend by default. _ = @atomicRmw(u32, p, .Xchg, 1, .seq_cst); is a sequentially consistent exchange. On x86 that is xchg with a memory operand, which is implicitly locked and is a full barrier. When the result is discarded, Zig’s self-hosted x86_64 backend emits a plain mov store instead. A plain store on x86 lets a later load be reordered before it (StoreLoad), so the operation loses its seq_cst orde",
+      "date": "2026-10-27"
+    }
+  ]
+}

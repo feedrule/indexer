@@ -1,0 +1,23 @@
+{
+  "url": "https://srivatsp.com/feed-rss.xml",
+  "posts": [
+    {
+      "link": "https://srivatsp.com/obs-rhel-extra/",
+      "title": "Enabling extra repos for RHEL on OBS",
+      "description": "It took me a bit of time and effort to figure this out, so thought I’d post it for other people’s benefit (and for future-forgetful-me!). If you use Open Build Service (OBS) to build Linux RPM packages on RHEL-compatible distros like Alma Linux or Rocky Linux and your builds fail due to dependencies not being found, read on. This might help. Starting RHEL 8, RedHat (and clones) shifted to a multi-repo layout for packages named BaseOS, CodeReady Builder (CRB), AppStream etc. Packages are now divided between these repos. By default OBS only enables the baseos repo for these distros. To enable other repos (including the Fedora EPEL) on your OBS project, you need to add them to your OBS project’s Meta - <project name= \"home:pstavirs\" > . . . <repository name= \"AlmaLinux_9\" > <path project= \"AlmaLinux:9\" repository= \"baseos\" /> <path project= \"AlmaLinux:9\" repository= \"appstream\" /> <path project= \"AlmaLinux:9\" repository= \"CRB\" /> <path project= \"Fedora:EPEL:9\" repository= \"standard\" /> <a",
+      "date": "2026-01-20"
+    },
+    {
+      "link": "https://srivatsp.com/ostinato/macos-feth/",
+      "title": "veth on MacOS",
+      "description": "Linux virtual-Ethernet (veth) interfaces are quite useful for a variety of purposes - for me, that’s to test Ostinato . I recently discovered MacOS also supports something similar - though they are called Fake Ethernet (feth) there. Not much information is available on these interfaces and their capabilities, but they do seem to work like basic veth pairs on Linux. Here’s how you can create veth-like or feth interfaces on MacOS. Run the following commands using sudo - ifconfig feth0 create ifconfig feth1 create ifconfig feth0 peer feth1 ifconfig feth0 up ifconfig feth1 up That’s it! If you send traffic on feth0 you will receive it on feth1 and vice-versa. If there’s more information about these feth interfaces, do let me know in the comments.",
+      "date": "2025-12-10"
+    },
+    {
+      "link": "https://srivatsp.com/ostinato/ostinato-save-port/",
+      "title": "Saving Ostinato port config",
+      "description": "Back in Feb, as I was telling yet another customer that the easy way to start with Ostinato Python API is not to write python script from scratch, but to save your streams as a python script from the GUI, I remembered that python code is generated only for streams, not for emulated devices or port settings. High time I fixed that. File Format infra The infra is already there. I just need to do some code generation for port settings (Tx mode, port reservation, stream stats etc.) and device groups. Easy Peasy. As I started changing the code, I figured out that the infra has access only to the streams, not to port settings or device group config! Of course, it’s a Save Streams As functionality. Duh! We do export everything when you save a session, but that is across all ports of all port groups … overkill for what I wanted – an easy way to get customers to start with the Ostinato Python API. What was needed was to implement a Save As for port configuration . Like any lazy ( read good ) pr",
+      "date": "2025-04-22"
+    }
+  ]
+}

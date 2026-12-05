@@ -1,0 +1,23 @@
+{
+  "url": "https://www.sebastianhesse.de/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.sebastianhesse.de/blog/2026/07/27/migrate-sam-cfnapplication-to-cdk-nested-stack/",
+      "title": "Migrating a SAM CfnApplication to a CDK NestedStack Without Recreating Resources",
+      "description": "SAM was the popular way to build serverless applications on AWS before the CDK took off. Plenty of projects started there, then adopted the CDK later, and for historical reasons ended up mixing both. A common shape is a CDK app that still pulls in a SAM application through CfnApplication : you reference a packaged SAM template by S3 URL, you cannot see the resources in your CDK code, and you read their outputs through stringly-typed getAtt calls. At some point you want to fold that SAM app into native CDK as a NestedStack . This post shows how to do that migration without triggering a replacement, so the resources already running in production stay in place. As an example we take a template with typical SAM resources, a Lambda function and a Step Functions state machine. Those two are worth calling out because they are special resources in SAM: the SAM transform translates them into native CloudFormation in the background, which turns out to be exactly why this migration can be done sa",
+      "date": "2026-07-27"
+    },
+    {
+      "link": "https://www.sebastianhesse.de/blog/2026/07/20/migrate-cdk-logretention-to-loggroup/",
+      "title": "Migrating AWS CDK logRetention to logGroup Without Losing Your Logs",
+      "description": "If you set log retention on a Lambda function in the AWS CDK, you have probably run into this warning during synth or deploy: [WARNING] aws-cdk-lib.aws_lambda.FunctionOptions#logRetention is deprecated. use `logGroup` instead This API will be removed in the next major release. The fix looks trivial. Swap logRetention for logGroup and move on. It is not that simple. Do it naively and CloudFormation either refuses to deploy or, worse, you lose the log group that already holds your logs. I built a small repository that reproduces the whole thing against a real AWS account and shows a safe migration path that adopts the existing log group instead of recreating it. Short version: you cannot just switch the prop. The old log group is not managed by CloudFormation, so you have to import it. The safe sequence is remove logRetention , then cdk import the existing log group, then cdk deploy . Why logRetention is a trap When you write logRetention on a Lambda function, CDK does not create a plain",
+      "date": "2026-07-20"
+    },
+    {
+      "link": "https://www.sebastianhesse.de/blog/2026/07/15/serverless-ai-aws-2026-agent-governance-economy/",
+      "title": "Serverless and AI on AWS in 2026: Governing Agents and the New Agent Economy",
+      "description": "In part one we covered how AWS gave AI agents hands and memory: Lambda MicroVMs and Durable Functions for stateful, long-running compute, and S3 Vectors, Annotations, and managed Knowledge Bases for retrieval. That answered two of the three broken assumptions of classic serverless, stateless and short-lived. The third one, trusted code, is not a compute problem. It is a governance problem. Building an agent is easy. Running one your compliance team will sign off on is not. This post covers that layer, the framework you write agents in, the tooling that generates all of it, and the economic twist waiting at the edge. Governance: Agents Grow Up Amazon Bedrock AgentCore: who keeps agents under control in production? Amazon Bedrock AgentCore is easier to understand if you group it by the three questions an enterprise actually asks before letting an agent touch production, rather than by its component list. \"What is it allowed to do?\" This is AgentCore Policy. You express boundaries in natu",
+      "date": "2026-07-15"
+    }
+  ]
+}

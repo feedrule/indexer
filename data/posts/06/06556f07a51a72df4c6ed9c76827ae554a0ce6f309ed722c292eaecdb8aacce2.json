@@ -1,0 +1,23 @@
+{
+  "url": "https://oskrim.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://oskrim.github.io/engineering/2026/08/14/deepseek-v4-flash-providers.html",
+      "title": "Deepseek V4 Flash 0731 latency numbers from nine providers",
+      "description": "DeepSeek V4 Flash 0731 is available from many inference providers, and I needed to evaluate which ones could handle our production traffic. I sent 30 streaming requests concurrently to each provider across four workloads: 120 per provider and 1,080 total requests. Decode speed was measured as the combined rate of the 30 decode requests. This is a one-time snapshot. DeepInfra felt faster earlier in the day, but got slower as US traffic was starting to ramp up at the time when I was doing this test. Results Provider Decode tok/s TTFT p50 / p99 Total p99 Cache hit Errors Scaleway 1,650 733 / 818 ms 18.62 s 80.2% 18/120 TensorX 1,192 873 / 1,630 ms 25.77 s 73.4% 1/120 Fireworks 2,333 1,072 / 2,592 ms 13.17 s 17.6% 0/120 Baseten 3,980 774 / 2,979 ms 7.72 s 78.7% 0/120 Azure 596 618 / 3,029 ms 51.55 s 57.7% 0/120 DeepInfra 685 1,466 / 4,663 ms 44.85 s 86.6% 0/120 DigitalOcean 1,280 985 / 7,412 ms 24.00 s 26.5% 0/120 Nebius 2,542 948 / 7,563 ms 12.08 s 0.0% 0/120 Lyceum 934 8,275 / 9,354 ms 3",
+      "date": "2026-08-14"
+    },
+    {
+      "link": "https://oskrim.github.io/engineering/2026/08/13/chunked-hamming-maxsim.html",
+      "title": "30× faster binary multivector ColBERT late interaction in Vespa",
+      "description": "A key advantage of Vespa against other search databases is the ease with which you can index multiple chunks of a long document in a multi-vector fashion. This is convenient in RAG applications as it allows your overall document score to be an arbitrary score of the individual chunk scores. This is true, even if the individual chunk tensors themselves are two dimensional token vector embeddings. In such a setting, a document is a 3-dimensional tensor queried by a 2-dimensional query tensor of token vectors. While similar functionality is offered e.g. by Elasticsearch’s nested field type, only Vespa offers fully general tensor machinery. Maximum similarity The similarity between ColBERT late interaction embeddings of a query and a chunk is the sum of the maximum similarities of each query token with respect to the most similar document token within the chunk. This is commonly called MaxSim . Let \\(q\\) identify a query token, \\(t\\) a document token, and \\(c\\) a document chunk, and let \\(",
+      "date": "2026-08-13"
+    },
+    {
+      "link": "https://oskrim.github.io/hardware/2026/08/09/remarkable-over-ssh.html",
+      "title": "Reviving a four year old reMarkable 2",
+      "description": "I found my old reMarkable 2 paper tablet, bought in 2021, it had sat unused for ~4 years or so. The device was in a sorry state: Cloud sync failing. The only thing showing was a cryptic error 0 . Software update didn’t work. This post details how you might be able to bring your tablet back to working order if you find yourself in a similar situation. The clock Googling the error I found a forum post with what its author called “the fast solution”, SSH in, set the clock: ssh root@10.11.99.1 # USB. over wifi: the tablet's LAN IP # password: on the tablet, Settings → Help → Copyrights and licenses → General info # (username root, password, IPs all listed there) timedatectl # confirm how far off it is timedatectl set-ntp 0 # disable auto time first, or set-time errors out timedatectl set-time '2026-07-15' timedatectl set-ntp 1 After setting the time, I was able to download a software update. Update: This failure mode is also documented in an official support article : an out-of-sync device",
+      "date": "2026-08-09"
+    }
+  ]
+}

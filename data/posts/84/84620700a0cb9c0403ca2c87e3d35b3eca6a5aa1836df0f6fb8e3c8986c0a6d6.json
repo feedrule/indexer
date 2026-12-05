@@ -1,0 +1,23 @@
+{
+  "url": "https://forketyfork.github.io/feed",
+  "posts": [
+    {
+      "link": "https://forketyfork.github.io/blog/2026/02/03/teaching-my-static-analyzer-to-catch-the-bug-it-missed/",
+      "title": "Teaching My Static Analyzer to Catch the Bug It Missed",
+      "description": "I found a stack use-after-return bug in Architect today. Then I taught zwanzig , my Zig static analyzer, to catch it. The crash Cmd+clicking links in the terminal would occasionally crash the app: EXC_BAD_ACCESS / SIGSEGV KERN_INVALID_ADDRESS at 0x0000000000000010 The crash happened in _platform_memmove called from process.Child.spawn . Classic memory corruption - the stack trace points at libc internals and tells you nothing useful. The bug Here’s the problematic code (simplified): fn openUrl ( allocator : std . mem . Allocator , url : [] const u8 ) ! void { const thread_allocator = std . heap . c_allocator ; const owned_url = try thread_allocator . dupe ( u8 , url ); const child = std . process . Child . init ( &. { \"open\" , owned_url }, // <- stack-allocated argv allocator ); const thread = try std . Thread . spawn ( . {}, openUrlThread , . { thread_allocator , child , owned_url }); thread . detach (); } fn openUrlThread ( thread_allocator : std . mem . Allocator , child : std . pro",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "https://forketyfork.github.io/blog/2026/01/21/running-4-ai-coding-agents-at-once-the-terminal-i-built-to-keep-up/",
+      "title": "Running 9 AI Coding Agents at Once: The Terminal I Built to Keep Up",
+      "description": "I run multiple AI coding agents simultaneously because I often need to work on several tasks at once. One agent implements a feature, another does a code review, another improves my dev setup, yet another helps me keep my Obsidian notes up to date. The problems I’ve faced: I kept forgetting that I’d spawned an agent to work on some task, only to find out at the end of the day that it had been waiting for my approval for hours. I tried to use git worktrees to parallelize tasks, but they’re cumbersome to manage. I tried other terminals, but they either lack native agentic support or are overloaded with AI features that rub me the wrong way. I tried tools that wrap agent executions into a UI, but always reverted back to the terminal because they didn’t provide the level of control I needed, or the ability to use the same window for different tasks. Agent was in one place, terminal in another. The attention problem Here’s what happens when you run 4 Claude Code sessions in multiple termina",
+      "date": "2026-01-21"
+    },
+    {
+      "link": "https://forketyfork.github.io/blog/2025/10/06/fzkill-fuzzy-process-killer-for-your-shell/",
+      "title": "fzkill: Fuzzy Process Killer for Your Shell",
+      "description": "I don’t know about you, but for me, killing processes from the command line always involved a ritual: run ps aux , scroll through output, find the target, copy the PID, then kill it. Or maybe grep for a pattern, parse column 2, and hope I picked the right one. Now I use a better way. Meet fzkill : a shell function that I use to interactively fuzzy-search my running processes and kill them with immediate visual feedback. What it does fzkill () { local pid = $( ps aux | fzf --header = \"Select a process to kill\" --preview = \"echo {}\" | awk '{print $2}' ) if [ -z \" $pid \" ] ; then print -P \"%F{yellow}❌ No process selected, operation canceled%f\" return 1 fi if kill \" $pid \" 2>/dev/null ; then print -P \"%F{green}✅ Successfully killed process $pid %f\" else print -P \"%F{red}⚠️ Failed to kill process $pid (may require sudo or process doesn't exist)%f\" return 1 fi } Run fzkill , start typing to filter processes, hit Enter, done. I get: 🟡 ⚠️ when I cancel (press Esc or Ctrl+C) 🟢 ✅ when the proces",
+      "date": "2025-10-06"
+    }
+  ]
+}

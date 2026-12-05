@@ -1,0 +1,23 @@
+{
+  "url": "https://egahlin.github.io/feed",
+  "posts": [
+    {
+      "link": "https://egahlin.github.io/2026/05/26/whats-new-in-jdk-26-27.html",
+      "title": "JDK 26-27: What’s new in JFR",
+      "description": "In JDK 26 , the focus shifted to maintenance and bug fixes, some of which were also backported to JDK 25 . Still, a few enhancements were added in JDK 26 , and a new JEP was introduced in JDK 27 . JDK 26 The jdk.ClassDefine event now has a source field that contains the location from which the class was loaded. This is useful for auditing purposes or for determining from which JAR file a class was loaded. jdk.ClassDefine { startTime = 01:58:57.947 (2026-05-24) definedClass = java2d.demos.Transforms.TransformAnim$DemoControls (classLoader = app) definingClassLoader = jdk.internal.loader.ClassLoaders$AppClassLoader (id = 2) source = \"file:/app/J2Ddemo.jar\" eventThread = \"AWT-EventQueue-0\" (javaThreadId = 37) stackTrace = [ java.lang.ClassLoader.defineClass1(ClassLoader, String, byte[], int, int, ProtectionDomain, String) java.lang.ClassLoader.defineClass(String, byte[], int, int, ProtectionDomain) line: 974 java.security.SecureClassLoader.defineClass(String, byte[], int, int, CodeSource)",
+      "date": "2026-05-26"
+    },
+    {
+      "link": "https://egahlin.github.io/2025/05/31/whats-new-in-jdk-25.html",
+      "title": "What’s new for JFR in JDK 25",
+      "description": "JDK 25 , to be released on September 16 , is set to include three new Java Enhancement Proposals (JEPs) for JFR and several enhancements to the jdk.jfr API and the jfr command . JEP 518: JFR Cooperative Sampling JEP 518: JFR Cooperative Sampling reworks the method sampling mechanism in the HotSpot JVM . Stack walking now happens from a safepoint , but without the safepoint bias that JVM TI -based profilers suffer from. The result is safer stack walking with ZGC and a more scalable method sampler that supports concurrent stack walking. The JEP also adds a new event, SafepointLatency , which records the time it takes for a thread to reach a safepoint. You can enable it on the command line as follows: $ java -XX:StartFlightRecording:jdk.SafepointLatency#enabled=true,filename=r.jfr $ jfr print --events jdk.SafepointLatency r.jfr jdk.SafepointLatency { startTime = 23:57:39.856 (2025-05-31) duration = 0.0283 ms threadState = \"_thread_in_Java\" eventThread = \"AWT-EventQueue-0\" (javaThreadId =",
+      "date": "2025-05-31"
+    },
+    {
+      "link": "https://egahlin.github.io/2024/05/31/deprecated-event.html",
+      "title": "Deprecated Event",
+      "description": "In JDK 22, an event was added to JFR to detect invocations of deprecated methods. The main use case is to determine if a third-party library depends on methods that are going to be removed, for example, methods related to the Security Manager. See JEP 411: Deprecate the Security Manager for Removal for further information. By detecting the use of a deprecated method early in the development process, there is additional time to upgrade, switch to another library, or file a bug with the maintainer of the library. In the future, JDK Mission Control may be extended with a rule to detect deprecated invocations. To demonstrate how the event works, two classes will be used, both containing invocations to methods deprecated for removal. public class API { public static void enableLogging ( boolean enable ) { AccessController . doPrivileged ( new PrivilegedAction < Void >() { public Void run () { System . setProperty ( \"log\" , String . valueOf ( enable )); return null ; } }); } public static vo",
+      "date": "2024-05-31"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://calabro.io/rss",
+  "posts": [
+    {
+      "link": "https://calabro.io/ohbf",
+      "title": "One Hash Bloom Filters",
+      "description": "Note: as always, all my public writing is written by hand by me. Overview A bloom filter is a probabilistic data structure that allows you to quickly and cheaply answer the question \"is key X in this set?\" with either \"definitely not\" or \"probably\" . You pick a false positive rate that is acceptable for your workload and hardware, add keys to the set, and check for their existence later on. Bloom filters use a small amount of memory compared to the cardinality of the set, and are computationally very cheap. For these reasons, they're frequently used in high performance data systems. For example, a database might keep an in-memory bloom filter and check it before actually going to disk when looking up rows. This saves substantial amounts of very slow disk IO. We also use them all over the place in the Bluesky backend. They allow us to save millions of queries per second against our Scylla database when looking up blocks, mutes, labels, and more. For instance, we can often answer the que",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://calabro.io/zig-cgo",
+      "title": "Building Statically Linked Go Executables with CGO and Zig",
+      "description": "This is a short post about how to create a statically linked Go executable that calls in to CGO dependencies using Zig. The full code for this post is available in this repo . By default, if you're using CGO, the executable you generate dynamically links, but I frequently want to statically link to avoid runtime errors. First, let's create a zig library, with zig init , then trim back the excess stuff it generates so we're left just with a simple static library. You can rm src/main.zig since we're not creating a zig executable. Next, we can trim build.zig to just: // build.zig const std = @import(\"std\"); pub fn build(b: *std.Build) void { const target = b.standardTargetOptions(.{}); const optimize = b.standardOptimizeOption(.{}); const lib_mod = b.createModule(.{ .root_source_file = b.path(\"src/root.zig\"), .target = target, .optimize = optimize, }); const lib = b.addLibrary(.{ .linkage = .static, .name = \"cgo_static_linking\", .root_module = lib_mod, }); b.installArtifact(lib); } We can",
+      "date": "2025-03-28"
+    },
+    {
+      "link": "https://calabro.io/uscope-update-2",
+      "title": "uscope Update #2",
+      "description": "Hello again! It's been a bit since I've posted an update, and I've been pretty quiet in open source work during that time, despite a lot happening. If you find this work compelling, please consider supporting my work . This is a strong signal to me that I'm on the right track. Updates Last month, I didn't make a ton of progress on uscope to be perfectly honest. Life has been busy. Here are the updates: Upgraded to Zig 0.14.0 . Congrats to the zig team on a great release! Worked on adding Go support in the debugger (much more work is needed still, but Go DWARF parses okay now). Added preliminary support for the C3 programming language . Made a tiny bit of progress on debugging binaries built by the zig self-hosted backend. There's a good amount more to do here. You won't see this in any uscope code yet, but I did a lot of experimenting with eBPF and can see a path forward on using it for many interesting debugging use-cases. What's Next? Big news: I accepted a new job! I haven't announc",
+      "date": "2025-03-20"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://jnidzwetzki.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://jnidzwetzki.github.io/2026/11/26/memory-ordering-postgresql.html",
+      "title": "Barriers, Volatile, and Atomics: How PostgreSQL Orders Memory Accesses",
+      "description": "In the PostgreSQL source code, you will find memory and compiler barriers in various places like pg_memory_barrier() , pg_write_barrier() , pg_read_barrier() , or pg_compiler_barrier() . These macros are needed to ensure that the compiler and CPU do not reorder memory accesses in a way that would break the correctness of the code. Closely related are volatile variables and atomic operations, which you will find in the source code as well. PostgreSQL uses a process-based architecture, where a separate process handles each database connection. These processes use shared memory to communicate, allowing multiple processes to read and write values simultaneously. On multi-processor systems, these processes can run on different CPU cores, each with its own caches. Intuitively, you would expect that if one process writes two values to shared memory, another process reading them would see the same order. But that’s not always the case, and it can cause tricky bugs that are hard to track down.",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://jnidzwetzki.github.io/2026/05/08/ebpf-hw-breakpoints-postgresql.html",
+      "title": "Tracing PostgreSQL Using eBPF and Hardware Breakpoints",
+      "description": "Hardware breakpoints can trigger eBPF programs when specific memory addresses are accessed, leveraging CPU hardware support for low overhead. By utilizing these hardware breakpoints, we can efficiently monitor PostgreSQL’s internal variable updates, such as transaction ID generation and OID assignment. In this post, we will discuss what hardware breakpoints are, whether they have less overhead than uprobes, and how to answer questions like “How many transaction IDs are assigned per second?” or “Which backend is consuming the most OIDs?” with bpftrace. In a previous blog post, I discussed how to use eBPF, uprobes/uretprobes, and bpftrace to monitor PostgreSQL’s internal functions, such as vacuum . uprobes and uretprobes trigger eBPF code in the Linux kernel when a function in user space is entered or exited. Even though uprobes and uretprobes have very low overhead, they still require instrumenting the function entry with a software interrupt and, for uretprobes, redirecting the functio",
+      "date": "2026-05-08"
+    },
+    {
+      "link": "https://jnidzwetzki.github.io/2026/03/04/pg-plan-alternatives.html",
+      "title": "pg_plan_alternatives: Tracing PostgreSQL’s Query Plan Alternatives using eBPF",
+      "description": "PostgreSQL uses a cost-based optimizer (CBO) to determine the best execution plan for a given query. The optimizer considers multiple alternative plans during the planning phase. Using the EXPLAIN command, a user can only inspect the chosen plan, but not the alternatives that were considered. To address this gap, I developed pg_plan_alternatives , a tool that uses eBPF to instrument the PostgreSQL optimizer and trace all alternative plans and their costs that were considered during the planning phase. This information helps the user understand the optimizer’s decision-making process and tune system parameters. This article explains how pg_plan_alternatives works, provides examples, and discusses the insights the tool can provide. Cost-Based Optimization SQL is a declarative language, which means that users only specify what they want to achieve, but not how to achieve it. For example, should the query SELECT * FROM mytable WHERE age > 50; perform a full table scan and apply a filter, o",
+      "date": "2026-03-04"
+    }
+  ]
+}

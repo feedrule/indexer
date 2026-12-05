@@ -1,0 +1,23 @@
+{
+  "url": "https://ptupitsyn.github.io/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Simplest Chat App Ever with GridGain Continuous Query",
+      "description": "Scalable distributed chat app in 13 lines of code? Yes, please! The Code Put the code below into a chat.cs file and run it with dotnet run chat.cs <your-name> : # : package GridGain . Ignite @ 9.1 . 16 using Apache.Ignite ; using Apache.Ignite.Table ; using var client = await IgniteClient . StartAsync ( new ( \"localhost\" )); await client . Sql . ExecuteScriptAsync ( \"CREATE TABLE IF NOT EXISTS CHAT(id uuid PRIMARY KEY, msg varchar)\" ); var table = ( await client . Tables . GetTableAsync ( \"CHAT\" ))!. RecordBinaryView ; _ = Task . Run ( async () => { await foreach ( var msg in table . QueryContinuouslyAsync (). SelectMany ( x => x . Events )) Console . WriteLine ( msg . Entry ![ 1 ]); }); while ( true ) await table . InsertAsync ( null , new IgniteTuple { [ \"id\" ] = Guid . NewGuid (), [ \"msg\" ] = $\" { args [ 0 ]} : { Console . ReadLine ()} \" }); Run multiple instances of the app in different terminal windows to test it out. Requires .NET 10+ (for single-file apps ) Assumes GridGain serv",
+      "date": "2026-01-29"
+    },
+    {
+      "link": null,
+      "title": ".NET Compute in Apache Ignite 3.1",
+      "description": "Apache Ignite 3.1 was released last week, and one of the major new features is .NET Compute support. We can now implement compute jobs in .NET, deploy them to the cluster, and call them from any client. Let’s try it out! Run the Demo Code first - talk later. Clone: git clone https://github.com/ptupitsyn/ignite3-dotnet-compute cd ignite3-dotnet-compute Start the Ignite cluster: docker compose up -d Run the demo: cd IgniteCompute dotnet run How It Works In the demo, we have: Started a 3-node Ignite cluster in Docker ( docker-compose.yml ) Compiled a .NET library with compute jobs ( IgniteCompute.Jobs.dll ) Deployed it to the cluster via the REST API ( ManagementApi.DeployAssembly(...) ) And invoked the jobs from a .NET client ( client.Compute.SubmitAsync(...) ). This is possible because Ignite docker image includes the .NET runtime and a dedicated Compute Executor for .NET jobs. When we say var helloJobDesc = JobDescriptor.Of(new HelloJob()) , Ignite sets the executor type for us, which",
+      "date": "2025-11-03"
+    },
+    {
+      "link": null,
+      "title": "How We Test Client Protocol in Apache Ignite.NET",
+      "description": "Client drivers for distributed systems are much more complicated than traditional database drivers. They need to handle data partitioning, cluster topology changes, failover scenarios, and inevitable network issues. In this post, we’ll explore two approaches we use to write integration tests for the Apache Ignite.NET client. Proxy Server Client <--> Proxy <--> Ignite Cluster Apache Ignite partitions data across multiple nodes in a cluster by computing a hash of the primary key. Client drivers understand this partitioning logic and send key-based requests directly to the primary node for a given key - we call this Partition Awareness . To test this behavior, we implemented a simple proxy server that sits between the client and an actual Ignite cluster. The proxy decodes client request headers and records requests, allowing us to verify the routing correctness. Ignite client protocol uses a TCP connection with a frame-based binary protocol. Each frame is prefixed with a 4-byte length fie",
+      "date": "2025-10-29"
+    }
+  ]
+}

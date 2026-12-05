@@ -1,0 +1,23 @@
+{
+  "url": "https://fnordig.de/feed.xml",
+  "posts": [
+    {
+      "link": "https://fnordig.de/2026/11/25/all-the-programming-languages-i-use",
+      "title": "All the programming languages I use",
+      "description": "I learned, used, touched or read about so many languages over the years that I figured it might be nice to keep a list of the ones I actually used in the past year or so. This list is in no particular order. Rust My main language. The Glean SDK , the project at work, is mainly written in Rust. I also help maintain UniFFI , a multi-language bindings generator for Rust. Lots of other small tooling I built is done in Rust as well as some of the services I host. Kotlin The Glean SDK has bindings to all the other languages that are in use in Mozilla products. Firefox for Android is primarily written in Kotlin and so are parts of the Glean SDK . That said I merely write some glue parts in Kotlin and I'm still not very proficient in it. Swift Similar things apply to Swift. The main work project is Firefox for iOS , which uses Glean, so we have Swift bindings too . Similar to Kotlin I am responsible for the bindings, but beyond that I don't write Swift, so don't call me proficient. Python Pyth",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://fnordig.de/2026/10/28/ssh-into-your-github-actions-runner-using-iroh",
+      "title": "SSH into your GitHub Actions runner using iroh",
+      "description": "Sometimes you are stuck rerunning your task on GitHub Actions, ever so slightly modifying the action just to get it running. git commit -m \"Fixed CI\" We all know it. CircleCI comes with a handy \"Rerun job with SSH\" button. GitHub Actions does not have such a feature, so there's plenty of third-party actions that enable some form of external access. Things like action-tmate or even the tailscale GitHub Action allow you to get shell access via SSH. The former goes via a proxy, the latter requires you to already be a Tailscale user and set some secrets. That's a lot of effort for a debugging task. But then after reading The road to iroh 1.0 I figured Iroh is perfect to get you a quic [ sic ] connection to the runner. It even listed iroh-ssh , a tool that runs a local iroh endpoint, proxying data to the local SSH instance (and the other way around on the client side). So now you can drop the following task definition into .github/workflows/iroh-ssh.yml : name : iroh-ssh on : workflow_dispa",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://fnordig.de/2026/06/16/build-your-project-zig-style",
+      "title": "Build your project Zig-style",
+      "description": "Over the past few nights I've been tinkering with the Zig build system, after it got a bit of a rework lately . I had a plan: Learn a bit more about Zig, learn a bit more about the Zig build system and get a deeper understanding of what Cargo does to build a Rust project. Building Rust projects with something that is not Rust is something I have experience with . With Zig I tinkered around a bit before and I'm keeping an eye on its development. The Zig build system was completely new to me. I wrote an implementation of Uxn in Zig (it's not published). So just like that I present: bygge-zig . It builds Rust code: src/mozilla/glean$ ls -l Cargo.toml -rw-r--r-- 1 jer staff 616 Jun 15 16:10 Cargo.toml src/mozilla/glean$ zig build --summary line Build Summary: 194/194 steps succeeded src/mozilla/glean$ du -sh .zig-cache 952M .zig-cache src/mozilla/glean$ tree zig-out zig-out ├── bin │ └── uniffi-bindgen └── lib ├── glean ├── glean_core └── uniffi_bindgen This is a build of the Glean SDK , m",
+      "date": "2026-06-16"
+    }
+  ]
+}

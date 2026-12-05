@@ -1,0 +1,23 @@
+{
+  "url": "https://wadetregaskis.com/feed/",
+  "posts": [
+    {
+      "link": "https://wadetregaskis.com/core-image-drops-a-jpeg-xls-alpha-channel/",
+      "title": "Core Image drops a JPEG XL’s alpha channel",
+      "description": "A JPEG XL image with an alpha channel, loaded by Core Image itself – CIImage(data:) or CIImage(contentsOf:) – comes out with alpha 1.0 everywhere (i.e. no transparency) ImageIO decodes the same file correctly ( CGImageSourceCreateImageAtIndex gives a CGImage with alphaInfo == .last and the right alpha), and CIImage(cgImage:) of that is right. So that’s one workaround. Also, WebP and PNG files of the same picture load correctly by every route. So it’s Core Image’s own JPEG XL loading that messes up the alpha. Example: The above image should show four vertical bands, fading to white from left to right. Those are implemented as one three-quarter-wide band of colour, split into three bands with different alphas, followed by a fourth band that’s completely black but also completely transparent, so should render as white. When loaded by Core Image (on macOS 27.2.1 Golden Gate, at least) it is very broken – the first three bands are rendered identically, because alpha is stripped, as the opaq",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://wadetregaskis.com/vmware-fusion-crashing-on-vm-launch-on-macos-27-golden-gate/",
+      "title": "VMware Fusion crashing on VM launch on macOS 27 Golden Gate",
+      "description": "After installing macOS 27 (up from 15 Sequoia) I found that VMware Fusion was basically useless – the app would launch, but as soon as I started any VM it would just exit. No crash report dialog, no error message, just gone. Long story short, it’s due to a change in behaviour in AppKit: Fusion calls -[NSSegmentedCell setSegmentCount:] from inside – [NSToolbarItemViewer layout] – while layout is happening – and AppKit now throws an exception in that case. But this only happens if you have the toolbar expanded at the top of your VM windows. But since the app crashes when trying to open any of those windows, how do you contract the toolbar? Fortunately, there is a way to do this, because whomever wrote that part of VMware Fusion had the foresight or at least kindness to use NSUserDefaults for storing the state: defaults write com.vmware.fusion fusionDevicesToolbarItemIsExpanded -bool false Now you can launch VMware Fusion and run VMs. Just make sure you never click that expand button in t",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://wadetregaskis.com/unifi-express-7-mlo-breaks-apple-airplay/",
+      "title": "UniFi Express 7 MLO breaks Apple AirPlay",
+      "description": "In UniFi / Ubiquiti’s defence, MLO is disabled by default and presents a warning in the settings when enabled: ⚠️ Although MLO can boost performance by combining bands, most WiFi 7 devices still operate on a single band — so any benefits may be limited. To avoid potential interoperability issues, we recommend not enabling it at this time. I wish it were more specific, though. It sounds like a generic ‘this is a new feature, no promises’ disclaimer, which falls foul of the ‘cry wolf’ effect. Contrary to what I found online, network settings like “Multicast Enhancement” or “Multicast and Broadcast Control” have zero impact on AirPlay (in my experience), irrespective of how they’re set. Similarly, use of WPA3 exclusively does not hurt AirPlay. And yes, I have “Client Device Isolation” off, of course. That one does specifically warn that it’ll break AirPlay, in its ⓘ tooltip.",
+      "date": "2026-11-13"
+    }
+  ]
+}

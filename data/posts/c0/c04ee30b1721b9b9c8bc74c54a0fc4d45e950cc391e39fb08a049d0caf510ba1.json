@@ -1,0 +1,23 @@
+{
+  "url": "https://anadoxin.org/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://anadoxin.org/blog/intercepting-ssl-traffic/",
+      "title": "Intercepting HTTPS traffic from a VM for debugging",
+      "description": "Hi, In the good old days, when the Earth was young and the Internet was a wild west of plain, non-commercial unencrypted text, intercepting traffic during development was trivially easy. You'd fire up Ethereal (now Wireshark), pick the right interface, and watch every byte of every HTTP request fly by. Life was simple. Then Let's Encrypt happened, HTTPS became mandatory, and now everything you want to inspect is wrapped in TLS. Not a bad thing for production, but not very convenient when you're trying to figure out why your HTTP client is sending malformed headers or why a third-party API is returning a 400 with no explanation. Especially in current times where application errors are signalled only by \"please contact your administrator\", or \"something went wrong, please try again later\" messages. Anyway, there are a few ways to solve this inspection problem. SSLKEYLOGFILE works if the library you're using supports it ( libcurl does, most things don't). Burp Suite is popular in the secu",
+      "date": "2026-03-31"
+    },
+    {
+      "link": "https://anadoxin.org/blog/vivaldi-opens-nautilus-on-kde/",
+      "title": "Fixing: Vivaldi opens Nautilus instead of Dolphin on KDE",
+      "description": "If you're on KDE with both Dolphin and Nautilus installed, you may have noticed that clicking Open containing folder in Vivaldi (or any Chromium-based browser, really) opens Nautilus instead of Dolphin. Everything else seems fine -- xdg-mime query default inode/directory returns org.kde.dolphin.desktop , and KDE system settings agree. Yet there's the GNOME devs, pushing you their stack even if you don't want it. One obvious way would be to get rid of GNOME, and I'd argue that would make the most sense. However, if you want to leave it, maybe just because we need to know our enemies, then read on. Root cause The key point is that when a browser wants to open a containing directory in the file manager, it doesn't call xdg-open . Instead, it calls the ShowItems method on the org.freedesktop.FileManager1 D-Bus service. The problem is that both Dolphin and Nautilus ship a D-Bus service file that claims this name: Nautilus: /usr/share/dbus-1/services/org.freedesktop.FileManager1.service Dolp",
+      "date": "2026-03-22"
+    },
+    {
+      "link": "https://anadoxin.org/blog/wrong-kvm-permissions/",
+      "title": "Fixing: `Could not access KVM kernel module`",
+      "description": "Maybe you've seen this error, when you sometimes use virt-manager : Error starting domain: internal error: process exited while connecting to monitor: qemu-system-x86_64: -accel kvm: Could not access KVM kernel module: No such file or directory qemu-system-x86_64: -accel kvm: failed to initialize kvm: No such file or directory it sounds like something is pretty broken. Potential problems include: KVM module is missing, virtualization is disabled in BIOS, or /dev/kvm does not exist due to missing support from the OS. But there is another subtle cause: /dev/kvm is created with wrong ownership/permissions because the kvm group is not treated as a system group by udev . This short blog post will dig through a solution to this problem. The problem On an affected host, checks often look like this: lsmod | grep kvm shows kvm and kvm_intel / kvm_amd loaded. CPU supports virtualization ( vmx or svm exists in /proc/cpuinfo ). /dev/kvm exists, but is owned by root:root and often mode 0600 : crw--",
+      "date": "2026-03-16"
+    }
+  ]
+}

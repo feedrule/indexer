@@ -1,0 +1,23 @@
+{
+  "url": "https://matklad.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://matklad.github.io/2026/10/29/pub-calls-pub.html",
+      "title": "Avoid Public Functions Calling Other Public Functions",
+      "description": "Avoid Public Functions Calling Other Public Functions Oct 29, 2026 A small-scale rule of thumb. This article will land much better with a concrete example, but I am drawing a blank here, so you gotta just blindly trust my say so! When implementing a software module, it’s often a case that you are writing a public function foo , and at least part of what foo does is already handled by another public function bar . The DRY instinct encourages you to call bar() from within foo . This usually creates problems down the line. Instead, create a new private function and refactor both foo and bar to call that shared helper: // BAD pub fn foo () void { return bar(.{ .frobnicate = true }); } pub fn bar (options: struct { frobnicate: bool = false , }) void { // ... } // GOOD pub fn foo () void { return helper(.frobnicate); } pub fn bar () void { return helper(.transmogrify); } fn helper (mode: enum { frobnicate, transmogrify }) void { // ... } Rationale: the goal of a public API is to provide an i",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://matklad.github.io/2026/10/07/git-ref.html",
+      "title": "On Git Refs",
+      "description": "On Git Refs Oct 7, 2026 I have recently improved my mental model of Git. Consider these two git commands: $ git fetch origin master $ git switch -c my-feature origin/master Do you understand why is it origin master in one command, and origin/master in the other? I didn’t, until a few weeks ago! My understanding was that git is a content-addressable database. Git stores commits, a commit is identified by the hash of its content, and the content of a commit is, primarily: a memory-less snapshot of a state of the codebase at a given point in time, a list of (hashes of) parent commits. That was enough git for me to understand git log output and get me out of any botched rebase without having to re-clone the repo (For roughly half of my career, I was re-cloning the repo. No shame in that! Learning git is useful, but it’s not the highest priority thing to learn when you start). I now understand that git not only comes with an append-only (“immutable”) content-addressable database, but is als",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://matklad.github.io/2026/10/05/benchmark-milliseconds.html",
+      "title": "Benchmark In Milliseconds",
+      "description": "Benchmark In Milliseconds Oct 5, 2026 How long should a micro benchmark run? My rule of thumb is to tweak the input size until the benchmark takes about 300ms, for the following reasons: Milliseconds are integers ranging from 1 to 999. Enough precision to notice even a small improvement, and easy to scan visually. No need for different units or floating points (compare 1.31s with 239ms ). Anything faster than, say, 10ms risks being skewed by fixed costs (e.g, interpreter startup). Hundreds of milliseconds is an eternity for a computer, usually enough to make one-off overheads irrelevant without using fancier (= less robust) techniques to explicitly account for them. For a human, hundreds of milliseconds is fast, but noticeable. Pushing numbers into human-perceptible range allows me to use my intuitive sense of time and speed, it doesn’t rely exclusively on numeracy. It’s plain fun to see, as a result of optimization work, how a previously lagging CLI command becomes “instant”. But anyt",
+      "date": "2026-10-05"
+    }
+  ]
+}

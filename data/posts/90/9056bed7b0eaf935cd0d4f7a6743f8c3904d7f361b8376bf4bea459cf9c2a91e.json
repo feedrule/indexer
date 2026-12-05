@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.pixelastic.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.pixelastic.com/2026/11/10/mocking-sourced-zsh-functions/",
+      "title": "Mocking sourced zsh functions",
+      "description": "Lately I had to write a test for a zsh function. I wanted to mock some of the heavy calls inside it, and it got a bit more complicated than expected. So as to not fall into the same trap (pun intended, you'll see why shortly), I decided to document it, for future me. The setup For the sake of example, imagine I have two functions in my shell (not my real ones, but close enough). get-weather does an HTTP call to a public endpoint and prints the raw JSON it gets back. get-temperature calls it and uses jq to extract the temperature and convert it from Fahrenheit to Celsius. get-temperature and get-weather are zsh autoloaded function; this means they are always available in my CLI, but only loaded on demand. You don't need to know that to understand the rest of the post, but zsh autoloaded functions are so neat I wanted to share the info. # /usr/local/share/zsh/site-functions/get-temperature local fahrenheit = $( get-weather | jq -r .temperature ) printf '%.0f\\n' $( ( ( fahrenheit - 32 ) *",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://blog.pixelastic.com/2026/10/27/how-i-taught-my-agent-to-refactor-its-own-code/",
+      "title": "How I taught my agent to refactor its own code",
+      "description": "Most of my code is now written by my agents, one issue at a time. Each issue is carefully planned, tested, linted, reviewed and committed. I'm happy with the code quality of each issue taken individually, but if I string all the issues together, I still sometimes end up with some code duplication and useless indirection. I also tend to review the whole plan implementation at the end, rather than after each issue. This gives me the big picture and is where I do the heaviest refactorings. I mix everything But even before agents were a thing, my approach to refactoring was very organic. I know the theory about not refactoring everything at once. Starting small. Committing often. Not changing implementation and tests at the same time. But in practice, it's very hard for me to not fix something I saw as obviously wrong. It's very hard to only fix the small typo when there was a blatant code duplication next to it. I end up removing old code, updating documentation, changing function signatu",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://blog.pixelastic.com/2026/10/23/migrating-blog-from-jekyll-to-eleventy/",
+      "title": "Migrating from Jekyll to Eleventy",
+      "description": "I started this blog in 2009. At the beginning, I posted a lot, mostly as a way to document my troubles for others (and for myself). Along the year, I moved away from writing, not because I had nothing to say anymore, but because I went more and more into public speaking instead. Recently, AI-assisted blog writing made me want to come back to sharing my prose online, and while I was at it I decided to migrate the stack from Jekyll to Eleventy, and redesign the blog while I was at it. This post is an attempt at documenting that process that took me about 2 days, where I would have probably spent months on it before. Picking an engine This repo has 320 posts and ran on Jekyll 3.6, with Ruby, Grunt, Bower, Sass, and even jQuery. I wanted to move to a more modern stack, and the choices I had in mind were between Hugo, Astro and Eleventy. I had already tried Hugo on painting.pixelastic.com , and now I wanted to compare with something else. Hugo is really as fast as people say, but I don't kn",
+      "date": "2026-10-23"
+    }
+  ]
+}

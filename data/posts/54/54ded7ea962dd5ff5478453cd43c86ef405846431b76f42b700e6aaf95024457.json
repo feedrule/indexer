@@ -1,0 +1,23 @@
+{
+  "url": "https://www.pisoni.ai/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.pisoni.ai/posts/ssog/",
+      "title": "A Few Gaussians Is All You Need: SSOG-Attention That Steers Instead of Scores",
+      "description": "I swapped the transformer's matchmaking service for a handful of Gaussians, and it beat content scoring without comparing a single pair of tokens. Crack open any vision transformer and you'll find the same machinery humming at its core: scaled dot-product attention (SDPA). Every token asks every other token \"how much do I care about you?\", and the answer is a big $N \\times N$ matrix of similarity scores, computed from the content of the tokens themselves. We rarely second-guess this. I know, because I tried once before: a while ago I swapped the dot product for an RBF kernel and learned a lot about what similarity even means in these systems. This time I wanted to question something more fundamental: Why does the network need to compute \"where to look\" from scratch, for every image, from content? Think about how you read an image. When you process a patch on a bird's wing, you don't run a similarity search against all other patches. You already know where to look: a bit left, a bit up",
+      "date": "2026-08-15"
+    },
+    {
+      "link": "https://www.pisoni.ai/posts/halo/",
+      "title": "Soap Bubbles and Attention Sinks: The Theory and History of the HALO-Loss",
+      "description": "The standard Cross-Entropy loss has a well-known flaw: it forces neural networks to push their features toward infinity just to reach full confidence. The result is a messy latent space and models that confidently hallucinate when fed absolute garbage data. This post breaks down my attempt to fix this with the HALO-Loss. It covers the weird geometry of high-dimensional \"soap bubbles\", how wiring a parameter-free \"I don't know\"-button directly into the classification head can significantly reduce out-of-distribution false positives, and a fast math trick to keep GPUs happy while doing so. HALO probably won't magically boost your raw accuracy benchmarks too much, but it can improve calibration and safety, mostly just by giving the network a mathematically sound place to throw its trash. Read more… (16 min remaining to read)",
+      "date": "2026-04-06"
+    },
+    {
+      "link": "https://www.pisoni.ai/posts/scaled-rbf-attention/",
+      "title": "Scaled RBF Attention: Trading Dot Products for Euclidean Distance",
+      "description": "If you crack open the architecture of almost any modern Transformer, you will find Scaled Dot-Product Attention (SDPA) sitting at its core. We rarely second-guess it. It is heavily optimized by hardware accelerators, it scales beautifully, and empirically, it runs the world. But if you look closely at the underlying math, treating a dot product as a proxy for \"similarity\" carries some subtle structural baggage: it is highly sensitive to vector magnitude. In this post, we'll explore an experimental alternative: Scaled Radial Basis Function (RBF) Attention . By swapping dot products for Euclidean distance, we naturally penalize \"loud\" keys and aim to stabilize training. I'll walk through the algebraic trick that makes this viable on existing hardware, share a custom Triton kernel for memory efficiency, explain why we need to introduce \"Register Tokens\" to make it work, and review the empirical results of training a small causal language model from scratch. Read more… (18 min remaining to",
+      "date": "2026-03-29"
+    }
+  ]
+}

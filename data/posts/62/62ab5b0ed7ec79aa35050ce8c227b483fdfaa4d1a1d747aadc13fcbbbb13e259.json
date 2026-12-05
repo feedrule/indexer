@@ -1,0 +1,23 @@
+{
+  "url": "https://trpevski.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://trpevski.com/blog/organizing-ai-projects-with-docker",
+      "title": "How to Organize AI Projects with Docker",
+      "description": "An AI application rarely consists of just an API and an LLM integration. Once you introduce document ingestion, vector search, background workers, local models, and observability, infrastructure becomes part of the application architecture. Putting everything inside a single Docker container might work for a prototype, but it quickly becomes difficult to maintain, monitor, and scale. The Docker layout, networks, and Compose configuration below are a proposed architecture for an Enterprise RAG system. The observability section also describes an implemented local baseline from the project's architecture documentation; it does not imply that the proposed Docker deployment has been implemented. 1. Separating Responsibilities Let's take an Enterprise RAG application as an example. | Service | Responsibility | | --------------------- | ------------------------------------ | | FastAPI | HTTP API and request processing | | Index worker | Document ingestion and indexing | | PostgreSQL + pgvecto",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://trpevski.com/blog/before-your-data-reaches-an-llm-data-classification-and-security",
+      "title": "Before Your Data Reaches an LLM: Data Classification and Security",
+      "description": "One thing that can easily be overlooked when building a RAG system is what happens to the retrieved data before it reaches the LLM . We usually spend a lot of time improving retrieval quality, tuning embeddings, testing rerankers, and making sure the model receives the right context. But finding the right document doesn't necessarily mean the user should have access to it. This becomes a serious problem in enterprise environments. Take a financial institution where an internal AI assistant has access to HR documents, financial reports, customer information, and internal procedures. All these documents might be indexed in the same vector database. A similarity search could return a confidential financial report to someone from customer support. The document is relevant to the question, but the employee isn't authorized to read it. There is another problem that is easy to miss. Even when the employee has permission to access a document, that doesn't automatically mean the document can be",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://trpevski.com/blog/enterprise-ai-security-authorization-data-isolation-pii",
+      "title": "Securing Enterprise AI: Authorization, Data Isolation, and PII Protection in Production",
+      "description": "Enterprise AI systems have a security problem that is easy to underestimate. Imagine an internal AI assistant in a financial company. It can search company documents, financial reports, HR data, internal procedures, maybe even customer information. The assistant knows the answer. But should the person asking the question be allowed to see it? That changes the problem completely. In a normal application, access control is usually deterministic. A user either has permission to read a resource or does not. With an LLM in the middle, it is tempting to move some of this logic into the prompt. Something like: Never show salary information to users who don't have HR permissions. I would not consider this a security control. The model can help understand the request, reason about it and decide which tool could be useful. But it should never be the component deciding if a user is allowed to access sensitive data. That decision needs to happen outside of the LLM. The LLM is not an authorization",
+      "date": "2026-10-12"
+    }
+  ]
+}

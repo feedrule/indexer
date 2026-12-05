@@ -1,0 +1,23 @@
+{
+  "url": "https://andycallaghan.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://andycallaghan.com/apple-relay-emails-silently-failing/",
+      "title": "Apple relay emails silently failing?",
+      "description": "I've lost my mind this week to an intermittent email bug with iCloud relay emails. I couldn't easily find this solved online - so here goes. LT;DR If you use: Postmark or any email service provider Allow customer to customise email FROM addresses, e.g. info@londonstudio.com Have Apple ID login on your thing Want to send email to your customers (probably a given) You need to setup SPF & DKIM in the DNS (as you should probably know) You also need to whitelist each customised address with Apple If you don't, email looks like it's recieved but silently fails Apple ID social login My booking SaaS platform Jammed has Auth0 authentication, and like most we offer Google and Apple 'social' logins as well as user/password. Once signed up, customers get email reminders and booking confirmations as you'd expect, but for a growing proportion of our base those using Apple login users weren't getting their emails . When a customer signs up using their Apple ID, they get the (default) option to 'hide",
+      "date": "2025-12-17"
+    },
+    {
+      "link": "https://andycallaghan.com/securing-hatchbox-servers-with-cloudflare/",
+      "title": "Securing Hatchbox servers with Cloudflare",
+      "description": "I recently moved my Jammed Rails app to Hatchbox , and wanted to secure the server with Cloudflare. Hatchbox is excellent for Rails, and has native support for Wildcard SSL certs issued from the Cloudflare API, so it's an exceedingly happy union. What Hatchbox does not setup for you for Cloudflare however is the stronger security settings, so I thought I'd write up what I did to get it working. Cloudflare security settings I pay for a Pro account on Cloudflare, so I have access to the WAF and other security settings. I wanted to enable the following: Always use HTTPS HTTP Strict Transport Security (HSTS) Opportunistic Encryption Web Application Firewall (WAF) The first three are easy to setup, and are available on all plans. The WAF is only available on the Pro plan and above, and is a bit more involved to setup. Before moving behind Cloudflare, I used to see many automated requests to my server for Wordpress and other CMS admin pages, which I assume were bots trying to find a way in.",
+      "date": "2025-10-30"
+    },
+    {
+      "link": "https://andycallaghan.com/fixing-rails-active-storage-with-uuid-models/",
+      "title": "Fixing Rails Active Storage with UUID Models",
+      "description": "If you're using UUIDs as primary keys in your Rails application, you might have encountered issues with Active Storage attachments. This is because Active Storage's default migrations don't respect the application-wide primary key type configuration. Let's fix this! The Problem When you set up your Rails application to use UUIDs as primary keys (which is a best practice fullstop in my opinion), you typically configure it in migrations: create_table \"accounts\" , id : :uuid , default : -> { \"gen_random_uuid()\" }, force : :cascade do | t | t . string \"title\" t . boolean \"active\" ... end However, if you ran rails active_storage:install before this change, the generated migrations will assume you use the default of bigint for primary keys. This can lead to foreign key mismatches and potential issues with your attachments. The most common error you'll encounter is when trying to remove an entry with Active Storage variants: undefined method `attachment_reflections' for nil:NilClass This erro",
+      "date": "2025-10-30"
+    }
+  ]
+}

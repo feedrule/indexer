@@ -1,0 +1,23 @@
+{
+  "url": "https://aplus.rs/index.xml",
+  "posts": [
+    {
+      "link": "https://aplus.rs/2026/mac-mini-sluggish-ui-fix/",
+      "title": "Check fan speed if your Mac mini UI becomes super slow",
+      "description": "For several days, I was struggling with a strange issue on my Mac mini M2 Pro: soon after restart, like 5mins or so, entire system would becomes super slow. UI would visibly render bit by bit, switching between windows would be very slow etc. I could literally count how system Settings app is drawing its many rows. I was already struggling to clear out my SSD which was close to 95% full so first thought that’s the reason. But nothing on the machine was really indicating that APFS or SSD are an issue - for example, this was happening with idle machine doing nothing. Thus I created sysdiagnose file using: Command + Option + Shift+ Control + . (period) and then gave it to Claude to analyze. Here’s what it found: The cause looks like thermal throttling from a fan that isn’t spinning , not software. What points there Thermal pressure is at “Trapping”, the most severe level before macOS forces sleep. pmset also reports thermal level = Bad . That’s set at a moment when the whole machine is dr",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://aplus.rs/2026/fixing-spm-issue-with-missing-default-traits/",
+      "title": "Issue with SPM unable to resolve package update",
+      "description": "Xcode 26.4 brought nice new usage possibility in the Package manifest. I discovered it through lovely package resolving error when attempting “Update to Latest Package Versions”: unexpectedly did not find the new dependency in the package graph: sourceControl( identity: idensicmobilesdk-ios, location: SwiftPM.SPMPackageDependency.SourceControlLocation.remote( SwiftPM.SPMSourceControlURL(sourceControlURL: https://github.com/SumSubstance/IdensicMobileSDK-iOS.git)), requirement: 1.42.0 – Next Major, traits: Set([\"default\"]) ) I had version 1.39.1 , noticed there’s an upgrade and got such message. As one does these days, I asked Claude what the heck is this new menace and it told me: SDK’s Package.swift is swift-tools-version: 5.3 (no trait declarations), and the resolver in your Swift 6.1 toolchain is asking for the “default” trait that the 5.3 package can’t advertise. It’s cache/graph desync that hits old packages when resolver state is stale. I can’t tell if that’s correct explanation o",
+      "date": "2026-04-18"
+    },
+    {
+      "link": "https://aplus.rs/2026/concurrency-unowned-crash/",
+      "title": "Crash with callback methods in parent-child data sources",
+      "description": "Say I have ParentDataSource which holds a strong reference to ChildDataSource , which has a callback method that ParentDataSource implements: final class ChildDataSource : NSObject { var dataRefreshed : () -> Void = {} } final class ParentDataSource : NSObject { let childDataSource : ChildDataSource init (...) { ... childDataSource . dataRefreshed = { [ unowned self ] in self . doSomething () } } Initial thinking: “so I have a strongly referenced child and whenever it calls me back I [ParentDataSource] will be there to answer”. Seems reasonable, eh? It can crash when ChildDataSource has a closure which awaits something. Task ( name : \"CDS.init\" ) { await prepareData ( flowIdentifier : fid ) dataRefreshed () } What happens here..? An unstructured Task { … } is detached from the object graph. The Task’s continuation queue holds the closure; the Task handle is not stored, so no one can cancel it. Calling an instance method inside the Task’s prepareData() implicitly captures self strongly.",
+      "date": "2026-04-17"
+    }
+  ]
+}

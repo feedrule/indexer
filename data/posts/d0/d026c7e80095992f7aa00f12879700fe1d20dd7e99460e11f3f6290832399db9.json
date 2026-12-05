@@ -1,0 +1,23 @@
+{
+  "url": "https://kemenaran.winosx.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://kemenaran.winosx.com/posts/ruby-saving-and-replaying-nonces-when-using-vcr",
+      "title": "Ruby: saving and replaying nonces with VCR",
+      "description": "An external API may require a ‘nonce’ parameter to be present. This parameter should be different for every request, or they will be rejected. In those cases, generating a single random value for each request is often good enough. # /lib/api_client.rb def send_request ( param ) nonce = SecureRandom . hex ( 6 ) # snip... end But in tests, when using the Ruby VCR gem to record requests (to replay them later), the nonce will be different every time the request is replayed, and our recorded request params won’t match. We need a way to make the nonce deterministic. Let’s stub the nonce generation: # /test/api_client_test.rb VCR . use_cassette do SecureRandom . stub ( :hex , '77a3c9b4' ) do api_client . send_request ( 'foo' ) end end Good. Now we add another request: # /test/api_client_test.rb VCR . use_cassette do SecureRandom . stub ( :hex , '77a3c9b4' ) do api_client . send_request ( 'foo' ) api_client . send_request ( 'bar' ) end end Error: Server responded with code 500: ‘Nonce already",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://kemenaran.winosx.com/posts/literate-programming-in-ruby",
+      "title": "Literate programming in Ruby",
+      "description": "In 2012, I was handled a small programming challenge. I decided to solve it in Ruby, using literate programming . The challenge This small programming challenge was proposed by a defunct SSII company ( original source ): Challenge #3 – Apps wall In our offices, we display a mosaic of the most downloaded apps from the App Store on a screen. To prevent the TV’s pixels from burning out, it’s important to shuffle the icons regularly. Could you write a program that takes a list of apps as input and outputs that same list, randomly shuffled, while ensuring that every app has changed places? Each application would be represented by an integer, both as input and output: echo \"1,3,2,5,4\" | ./murApplis => \"3,1,4,5,2\" Literate programming Literate programming is definitely not new – but I was curious to experiment with this format, and explore the tooling available for writing literate programs in Ruby. Beside that, I felt the challenge required an explanation of why the very short code actually",
+      "date": "2026-07-12"
+    },
+    {
+      "link": "https://kemenaran.winosx.com/posts/asynchronous-method-calls-using-rails-s-activejob",
+      "title": "Asynchronous method calls using Rails’s ActiveJob",
+      "description": "ActiveJob is great – but every time you need to perform some kind of delayed execution, you need to create a new job class for it. Something like: class DestroyAccountJob < ActiveJob def perform ( account ) account . destroy! end end # In the code, this will be used like: DestroyAccountJob . perform_later ( account ) And ideally, the job #perform method should fit on a single line: no complex code in the job itself, to make it easier to test. But many other programming languages allow performing any method call in the background, without needing to declare a specific class. Could we cut the boilerplate also in Ruby? Turns out we can. Introducing AsyncExecutor This is a small toy snippet, to call any method in a background job. No need to define custom job classes! The simplest usage looks like this: include AsyncExecutor # Call `self.destroy!` in a background job perform_later ( :destroy! ) It will create and enqueue a AsyncExecutorJob , that will perform the given method. And we also",
+      "date": "2026-02-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://peng.fyi/index.xml",
+  "posts": [
+    {
+      "link": "https://peng.fyi/post/sysfs-superblock-race/",
+      "title": "Remount sysfs to make its superblock rw: mount -o remount,rw /sys",
+      "description": "While testing Amazon EFS volumes in containers, I found that sequential reads in some runs were about 4 times slower than in others. EFS volumes are mounted with efs-utils, which turns mount -t efs into an NFSv4.1 mount through a local TLS proxy. In the slow runs, the NFS mount's read_ahead_kb was 128 instead of 15360. That symptom has a known cause. Linux 5.4 dropped the default NFS readahead from 15 times rsize, which is 15 MiB with EFS's 1 MiB rsize, to 128 KiB (NFS: Optimise the default readahead size).",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://peng.fyi/post/page-cache-thrashing-on-ec2-kill-the-tenant/",
+      "title": "Page-cache thrashing on EC2: kill the tenant before it takes the host down",
+      "description": "For a long time, some of our container hosts, most often the smallest ones, would go dark every so often. A t3.micro with 1 GiB of memory, running a customer's containers, would stop sending logs and metrics all at once and never start again. The orchestrator still showed every container as RUNNING. The only signs of life were in CloudWatch: a CPU spike, the EBS volumes reading as fast as they could with almost no writes, and the instance's EBS byte balance draining from 100% to zero in about half an hour.",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://peng.fyi/post/container-images-on-the-bottlerocket-root-volume/",
+      "title": "Pre-load container images on the Bottlerocket read-only root filesystem",
+      "description": "We run customer workloads in containers, and each container gets its own VM (an EC2 instance or a microVM). Every VM needs a few OCI images regardless of the workload: the language runtime image the customer's workload is built on, a log forwarding sidecar, an internal monitoring container. The obvious way to provide them is to pre-load: bake the images into the OS image so the container content store is ready at boot, with no image pull and no snapshot creation.",
+      "date": "2026-10-25"
+    }
+  ]
+}

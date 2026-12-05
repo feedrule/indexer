@@ -1,0 +1,23 @@
+{
+  "url": "https://lcnr.de/feed.xml",
+  "posts": [
+    {
+      "link": "https://lcnr.de/blog/2026/08/24/shiny-future-typeck.html",
+      "title": "rustc internal: a shiny future for HIR typeck",
+      "description": "This is not a blogpost for public consumption, it’s a note so that I don’t forgot about this myself. This stems from a 5 minute conversation with Boxy . HIR typeck does not care about free regions. It cares about bound regions, i.e. whether a type is for<'a> fn(&'a u32) or fn(&'static u32) matters, but whether a type is &'a u32 vs &'b u32 does not. We could mostly just use our internal 'erased everywhere in HIR typeck and don’t bother with any region information at all there. Separately, we’re currently removing higher-ranked subtyping. The fact that subtyping can impact trait selection is a nightmare and unfortunately that’s just currently the case. I’ve been looking into this with Santiago Pastorino , see #160461 . Once we’ve replaced higher-ranked subtyping with coercions we don’t need to differentiate between subtyping and equality in HIR typeck anymore and can just have a single way to relate things there. This would have a significant positive perf impact. We can remove Subtype o",
+      "date": "2026-08-24"
+    },
+    {
+      "link": "https://lcnr.de/blog/2026/03/06/always-applicable.html",
+      "title": "On always-applicable trait impls",
+      "description": "Specialization is cool and people really want it. We also already use it in the standard library a bunch for performance reasons. We only have information about free regions available during analysis. If we have to decide whether to specialize during codegen we do not have any region information available. One way around this is to require specialization to be lifetime independent. The used implementations have to be always applicable . This rule can either apply to impls, making sure any use of them is always applicable by construction, or to specific trait bounds. Requiring all impls used by specialization to be always applicable is not workable. We’ve implemented this for #[feature(min_specialization)] , an intended to be sound subset of full specialization for use in std. The requirements on impls are too strict, so there’s an internal #[rustc_unsafe_specialization_marker] attribute you put on traits which disables the check for impls. We end up using this marker pretty much any ti",
+      "date": "2026-03-06"
+    },
+    {
+      "link": "https://lcnr.de/blog/2025/12/01/next-solver-update.html",
+      "title": "Next-generation trait solver update",
+      "description": "For general info about the new trait solver, see this separate blog post . This blog post is not targeted at a general audience. It’s targeted at nobody to be honest. I wrote it for myself to figure out what I need to do. The new trait solver is somewhat close to stabilization, let’s look at an exhaustive list of everything that’s necessary. The potentially biggest - but hopefully fairly small - item is anything not mentioned below; unknown unknowns . That sure is an easy way to make this document exhaustive. nyaaa There are still a few behavior changes and improvements that should happen before we stabilize the trait solver. We have to figure out how to make overflow errors into a hard error during monomorphization #155 . @adwinwhite implemented a partial fix in #146096 . This fix is insufficient, see #147770 . I personally don’t really know how I feel about this approach. My intended approach would be for certain users of the trait solver to make it clear that ambiguity due to overfl",
+      "date": "2025-12-01"
+    }
+  ]
+}

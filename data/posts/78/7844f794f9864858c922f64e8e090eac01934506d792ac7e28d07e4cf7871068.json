@@ -1,0 +1,23 @@
+{
+  "url": "https://oguzpastirmaci.com/posts/index.xml",
+  "posts": [
+    {
+      "link": "https://oguzpastirmaci.com/posts/how-a-cloned-machine-id-gave-two-nodes-the-same-vf-macs/",
+      "title": "How a Cloned Machine ID Gave Two Nodes the Same VF MACs",
+      "description": "Part 2 of my series on RDMA in Kubernetes pods used SR-IOV. Each pod got a virtual function (VF) on each rail. The first time I tested those VFs, 7 of the 16 rails failed between two nodes. The other 9 gave the full bandwidth. I left that out of part 2, because it was not about VFs. This post covers it. The short version: Both nodes had the same /etc/machine-id . It came from the node image. udev gives a new VF a MAC address that is a hash of the machine ID and the device name. So the same VF got the same MAC on both nodes. Only some VFs kept that MAC. The SR-IOV operator copies the current MAC of each VF and makes it permanent. For each VF, udev or the operator was first, by less than 60 ms. A rail failed when its VF had the same MAC on both nodes. With a new machine ID on one node, all 16 MACs differed and all 16 rails worked. A udev link file for the VFs also fixed it, with the same machine ID on both nodes. Every manifest and script in this post ran on the test cluster. Long files",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://oguzpastirmaci.com/posts/getting-rdma-into-kubernetes-pods-part-4-dranet/",
+      "title": "Getting RDMA into Kubernetes Pods, Part 4: DRANET",
+      "description": "This series tests four ways to give a Kubernetes pod RDMA for GPU training, on two pairs of A100 nodes. Part 1 used hostNetwork and set the baseline, on the second pair with the same setup. NCCL all_reduce reached 190.54 GB/s bus bandwidth at 8 GiB on 16 GPUs. Part 2 used SR-IOV VFs, and part 3 used IPvlan. This last part uses Dynamic Resource Allocation (DRA) with DRANET. With DRA, the scheduler picks the devices of a pod, not the kubelet. DRANET is a DRA driver for network devices. It publishes each rail of the node, and a pod claims the rails it needs. On these nodes, DRANET gives the pod an IPvlan child of each claimed rail. The pod is not privileged, and NCCL reached 190.63 GB/s.",
+      "date": "2026-11-14"
+    },
+    {
+      "link": "https://oguzpastirmaci.com/posts/getting-rdma-into-kubernetes-pods-part-3-ipvlan/",
+      "title": "Getting RDMA into Kubernetes Pods, Part 3: IPvlan",
+      "description": "This series tests four ways to give a Kubernetes pod RDMA for GPU training, on two pairs of A100 nodes. Part 1 used hostNetwork and set the baseline, on the second pair with the same setup. NCCL all_reduce reached 190.54 GB/s bus bandwidth at 8 GiB on 16 GPUs. Part 2 covers SR-IOV VFs, this part covers IPvlan, and part 4 covers DRA. With IPvlan, the pod stays on the pod network. A device plugin gives it the RDMA devices of the rails. Multus calls the IPvlan CNI plugin for each rail, and that plugin adds an IPvlan interface to the pod. NVIDIA IPAM gives each interface its own IP address. The pod is not privileged, and it got the same bandwidth as hostNetwork . NCCL reached 189.15 GB/s, and 190.75 GB/s in a second run.",
+      "date": "2026-11-14"
+    }
+  ]
+}

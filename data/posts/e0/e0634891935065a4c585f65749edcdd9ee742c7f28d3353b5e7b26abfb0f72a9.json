@@ -1,0 +1,23 @@
+{
+  "url": "https://juripakaste.fi/atom.xml",
+  "posts": [
+    {
+      "link": "https://juripakaste.fi/parse3339-swar/",
+      "title": "Parse3339: Faster parsing with fixed locations and number packing",
+      "description": "I maintain a Swift library for parsing (a subset of) RFC 3339 time stamps, Parse3339 . It's always been pretty fast, thanks to restricting the supported formats and using straightforward Swift that operates on UTF-8 bytes. I've known it has left some performance on the table compared to parsers that use SIMD tricks, but I've opted to keep it simple. Then I saw A Very Fast IPv4 Parser, in Swift . In it, the author describes an IPv4 address parser that achieves very respectable performance using two techniques: parsing things from known positions, and SWAR , meaning \"dealing with many small numbers by packing them into a UInt64\". I got nerd sniped. I applied similar optimizations to Parse3339: reading from fixed positions instead of using a state machine, and applying SWAR to improve parallelism. The following table shows the p50 and p90 execution times of a benchmark parsing a Span<UInt8> using 100000 samples. The environment is a MacBook Pro M5, macOS 27.2, Swift 6.4.2. Implementation",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://juripakaste.fi/swift-do-typed/",
+      "title": "TIL: Typed do in Swift",
+      "description": "TL;DR: Swift has do throws(MyError) . It's helpful. This is one of those \"I can't believe I had missed that\" things. I've been pretty enthusiastic about adopting typed throws in Swift. If you need to process certain kinds of errors, it just makes sense to me. However, it was always a bit painful. You have this: do { // throwing code here } catch { // error is precisely typed here, assuming // the block above throws just one type } … and all is fine and good, except that the \"throwing code\" doesn't need to grow particularly complex before Swift decides to widen the type to any Error and your catch block starts producing compilation errors. When I ran into this, I'd use catch let error as MyError . Fine. Except it isn't, because now your error-handling code is incomplete: you have to add an unreachable catch-all block, and you're unhappy with the language and your life choices. I did page through the enhancement proposal when it passed through Swift Evolution, but I just never noticed th",
+      "date": "2026-08-15"
+    },
+    {
+      "link": "https://juripakaste.fi/sql-update-multiple-rows/",
+      "title": "Updating multiple rows with SQL and avoiding collisions",
+      "description": "I ran into an interesting problem with SQL the other day: how do you update multiple rows while maintaining an uniqueness constraint? I have a table where each row describes an item in an ordered list. Each row has a position value. They are integers, not necessarily contiguous but each unique. A larger position means the row is further down the list. For reordering the rows, I sometimes need to make space between two positions. How do you do that? Well, the obvious answer is a simple update statement, assuming you want to make space for one item before position 5: UPDATE table SET position = position + 1 WHERE position >= 5 Despite having used SQL since the 90s I don't think I've ever needed to do this before. It seemed simple enough, but I found out the solution I went with is not only obvious but also wrong. When you have contiguous position values, that statement causes a unique constraint violation, in both SQLite and PostgreSQL. Having transaction isolation doesn't prevent collis",
+      "date": "2025-04-30"
+    }
+  ]
+}

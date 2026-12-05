@@ -1,0 +1,23 @@
+{
+  "url": "https://peter.upfold.org.uk/feed/",
+  "posts": [
+    {
+      "link": "https://peter.upfold.org.uk/blog/2026/11/29/macos-shakes-the-window-when-signing-in-to-platform-sso-with-intune-and-per-user-mfa/",
+      "title": "macOS shakes the window when signing in to Platform SSO with Intune and per-user MFA",
+      "description": "We were experiencing an issue with some users who were signing in to macOS using Platform SSO and Intune. For these users, we could enrol the device OK, but subsequently, macOS would pop up a Platform SSO dialogue like this inviting the user to enter their SSO password: Platform SSO dialogue box Not licensed with the rest of the blog post. Source: https://piesik.me/2024/03/25/macos-intune-with-platform-sso/ Whatever we typed in here would not function — macOS simply would shake the window as if the password was incorrect. The users in question still had Microsoft Entra legacy MFA settings enforced on them, in additional to modern Conditional Access policy based MFA requirements. Solution Disabling the enforcement of the legacy MFA settings on these users resolved this issue and macOS Platform SSO was happy again. This issue is documented on Microsoft’s Learn site , but the symptom is described as “causing an error”. What we saw was macOS shaking the window and continually asking for th",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://peter.upfold.org.uk/blog/2026/10/17/whatsapp-desktop-not-launching-when-blocking-non-admin-appx-installs/",
+      "title": "WhatsApp Desktop not launching when blocking non-admin AppX installs",
+      "description": "Symptoms We had a number of users unable to open WhatsApp Desktop on Windows. The app would install fine from Company Portal, but simply not spawn a window when launched. The client environment is subject to App Control for Business, restricting execution unless apps are installed through Intune Company Portal (and thus get tagged as having been installed by the Managed Installer). We also had the “BlockNonAdminUserInstall” setting switched on, as part of the CIS (L1) Section 15 – 104 – Windows 11 Intune benchmark settings ( “Prevent non-admin users from installing packaged Windows apps” ). Confusingly, this appears in the Intune configuration profile user interface as “Allow” when the restriction applies. Shortly after an attempt to open WhatsApp Desktop, in Microsoft-Windows-AppXDeploymentServer/Operational: AppX Deployment operation failed for package MicrosoftCorporationII.WinAppRuntime.Main.2_2.5.1.0_x64__8wekyb3d8bbwe with error 0x80070005. The specific error text for this failur",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://peter.upfold.org.uk/blog/2026/07/20/decrypting-gpg-encrypted-libreoffice-documents-without-a-graphical-pinentry/",
+      "title": "Decrypting GPG-encrypted LibreOffice documents without a graphical pinentry",
+      "description": "I was struggling recently with decrypting LibreOffice documents that had been encrypted using LibreOffice’s Encrypt with GPG key option. I generally use GPG on the command line, have a minimal set of packages installed on my host system, and don’t really enjoy a command line activity suddenly popping up an unexpected graphical window, so I explicitly set pinentry-tty as my pinentry-program in gpg-agent.conf . This keeps in all in the terminal and beautifully lightweight: pinentry-program /usr/bin/pinentry-tty This configuration appears to be an issue when trying to decrypt GPG-encrypted LibreOffice documents. When LibreOffice is opened from the graphical environment, what would happen when opening one of these files is that a generic “enter a password” dialogue would be presented, and of course this won’t accept the private key passphrase. To try and debug, I ran soffice from a tty, and suddenly the same “open” action behaved differently — it asked for my passphrase using pinentry-tty",
+      "date": "2026-07-20"
+    }
+  ]
+}

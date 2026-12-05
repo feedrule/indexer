@@ -1,0 +1,23 @@
+{
+  "url": "https://philparsons.co.uk/feed/feed.xml",
+  "posts": [
+    {
+      "link": "https://philparsons.co.uk/blog/isolating-react-component-updates-with-usesyncexternalstore/",
+      "title": "Isolating React component updates with useSyncExternalStore",
+      "description": "The hidden cost of state updates As described in the React docs , component renders happen in a three-stage process: trigger, render and commit. Stage 1 : Trigger occurs from either the initial render or from a state update. Stage 2 : Render calls your component to see what has changed. Stage 3 : Commit applies the changes to the DOM. Most developers focus on stage 3 when discussing performance and fail to understand the cost of stage 2 or how the trigger in stage 1 affects app performance. A shopping list example A simple shopping or to-do list app works well for demonstrating the hidden cost of state updates when app state lacks proper structure. Here, a simple hierarchy of components has a parent ShoppingList and children ShoppingItem with items represented as an array of objects. // Items from API const items = [ { id : \"1\" , description : \"Milk\" } , { id : \"2\" , description : \"Bread\" } , ] ; The list contains 100 items and a user toggles the done status of the item as they shop. A",
+      "date": "2026-03-01"
+    },
+    {
+      "link": "https://philparsons.co.uk/blog/shared-worker-websocket-connections/",
+      "title": "Optimising WebSocket connections with a SharedWorker",
+      "description": "Using a SharedWorker to share a WebSocket connection Consider an online shopping site that uses a WebSocket connection to notify users of events such as order updates, the amount of people viewing the same item or the status of promotional deals. Users may typically open a few browser tabs to the same site with different products they are interested in purchasing. Without a SharedWorker each browser tab creates a WebSocket connection to the server and as the number of visitors to the site increases, so does the number of open connections and the load on the server. Moving the WebSocket connection management to a SharedWorker creates a single connection shared across the user's browser tabs. Each tab connects to the SharedWorker using a MessagePort and receives messages from the worker when events occur. const connections = new Set ( ) ; let socket ; // Establish the WebSocket connection function connectSocket ( ) { socket = new WebSocket ( \"wss://example.com/socket\" ) ; socket . addEve",
+      "date": "2025-11-14"
+    },
+    {
+      "link": "https://philparsons.co.uk/blog/bundling-lit-design-tokens/",
+      "title": "Bundling design tokens for Lit web components",
+      "description": "Pipeline structure and requirements The Style Dictionary build transforms styles from design tokens in JSON format through to code for use in Lit web components. The library comes with built in formats to generate tokens for different platforms but there doesn't yet seem to be a standard approach for combining light and dark color schemes into a single set of tokens that use the light-dark CSS function. It is possible to create a system that automates the build process to use this modern CSS feature thanks to the flexible API that Style Dictionary provides. Here's one approach that combines CSS and JavaScript to provide CSS tokens for use in Lit components. Consider the following requirements: Isolation of CSS custom properties in the element module and not in a root style sheet Styles exist only in CSS and don't require JavaScript to apply customisation Light and dark mode support via the light-dark CSS function Properties work in Lit css template literals without the need for unsafeC",
+      "date": "2025-09-21"
+    }
+  ]
+}

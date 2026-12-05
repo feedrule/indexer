@@ -1,0 +1,23 @@
+{
+  "url": "https://frogwizard.bearblog.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://frogwizard.bearblog.dev/soundcloud-playlist-total-runtime-userscript/",
+      "title": "A userscript that shows a SoundCloud playlist's total runtime",
+      "description": "I use SoundCloud a lot. I am often calculating the runtime of different sets of songs in order to tell a story within the length of one side of an LP. This userscript adds a small bit of text to to the bottom right corner of the page which looks something like Total: 1:02:03 · 14 tracks . This page describes it in enough detail that you or a coding agent reading this page can rebuild it without the source. Shape One userscript file for Greasemonkey, Tampermonkey, or Violentmonkey. Metadata key Value @match https://soundcloud.com/* @grant none @run-at document-idle It matches the whole site, not only playlist URLs. SoundCloud is a single-page app, so the script has to be running already when the user clicks through to a playlist from somewhere else. When it runs Every 1000 ms, compare location.href to the last URL seen. Do nothing unless it changed. In-app navigation fires no page load, and polling is the simplest thing that catches every case. If location.pathname does not contain /set",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://frogwizard.bearblog.dev/tuxguitar-17edo/",
+      "title": "Forking TuxGuitar into a 17-EDO tab editor",
+      "description": "TuxGuitar 17EDO is a fork of TuxGuitar 2.1.0 for guitars with 17 equal divisions of the octave. Stock TuxGuitar assumes 12 notes per octave in the tab, the staff, the fretboard and the synth. The fork changes all four to 17-EDO and has no 12-EDO mode. This page describes the changes in enough detail that a coding agent can reapply them to a stock checkout without the fork's source. e |-----0------| B |-----0.1----| G |-----0------| D |-----0.3----| A |-----3------| E |------------| That is C major (C E G C E). The raw frets stored in the file are 0, 1, 0, 3, 4. Model Nothing in the song model or any file format changes. A note is still an integer fret and a string is still an integer value. The fork reinterprets both as 17-EDO steps: The MIDI key played is string value + fret , as in stock. Key k sounds at 440 * 2^((k - 69) / 17) Hz. Key 69 is A4, key 56 is C4, 17 keys are one octave. A file saved by the fork opens in stock TuxGuitar and shows plain integer frets. Do not touch the read",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://frogwizard.bearblog.dev/tapo-privacy-mode-when-router-sees-my-phone/",
+      "title": "Put a Tapo camera in privacy mode when the router sees my phone",
+      "description": "I have a Tapo C225 indoor camera that should record only when nobody is home. Tapo's own home/away switching was unreliable, so I built frogcam. It puts the camera into privacy mode when my router shows that my phone is present. frogcam is one Docker container on the LAN. Every 30 seconds it asks the TP-Link router for its client list. If my phone's MAC is there, I am home and privacy mode goes on. If the phone has been gone for 5 minutes, privacy mode goes off. The router's client list has been highly reliable compared to Tapo home/away and other forms of detection. No cloud, no phone location, no Home Assistant. The rest of this post is the specification. It is written so that an agent can rebuild the project from it. Specification Build a long-running service, packaged as one Docker container and configured only by environment variables. It watches a TP-Link router for my phone and sets privacy mode on a Tapo camera. Structure, naming, error handling and tests are your call. Hardwar",
+      "date": "2026-11-18"
+    }
+  ]
+}

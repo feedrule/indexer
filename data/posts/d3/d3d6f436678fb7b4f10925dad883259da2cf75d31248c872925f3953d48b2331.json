@@ -1,0 +1,23 @@
+{
+  "url": "https://rosenfeld.page/articles/atom.xml",
+  "posts": [
+    {
+      "link": "https://rosenfeld.page/articles/programming/2026_09_02_ai_agents_and_the_refactoring_that_never_happens/",
+      "title": "AI Agents and the Refactoring That Never Happens",
+      "description": "Working with AI agents day to day, I've started noticing a trend that worries me. Teams — including experienced engineers who used to know better — have quietly stopped pushing to rewrite or restructure the gnarliest parts of their systems. It's not about the quality of the code the agents write. It's about a decision that used to happen almost reflexively and now rarely does: the decision to stop and say this has become unmanageable, we need to refactor it before we go any further. Human context is small, and that shaped how we build software A computer can hold far more in \"working memory\" than a human can. We can't reason about a complex system when it branches in dozens of directions, each branch with its own implications, all interconnected. It's simply too much to keep in our heads at once. So historically we did the only thing we could: we split systems into modules small enough to understand in isolation, and then we spent effort connecting those modules together with interface",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://rosenfeld.page/articles/ruby-rails/2026_02_27_seamless_postgres_indexing_in_rails_the_case_for_delayed_migrations/",
+      "title": "Seamless Postgres Indexing in Rails: The Case for Delayed Migrations",
+      "description": "Adding an index to an existing table column might seem straightforward. However, PostgreSQL requires a SHARE lock to create a standard index. This mode conflicts with common write operations like INSERT , UPDATE , and DELETE , which use the ROW EXCLUSIVE lock mode. These articles explain the issue in depth: Postgres Schema Migration without Downtime Best Practice How to Use Postgres CREATE INDEX CONCURRENTLY Creating the index concurrently allows those write operations to happen while the index is being created, which can take quite a few minutes in huge tables. If those operations were blocked during that time the application would experience many request timeouts and the application would become unresponsive until the index creation is completed. I am currently working on a Rails application hosted on Heroku. This application makes use of the strong_migrations gem, which sets a lock timeout of 10 seconds by default . Under heavy load, it can take a long time to acquire the lock neces",
+      "date": "2026-02-27"
+    },
+    {
+      "link": "https://rosenfeld.page/articles/2025_11_16_upgrading_200_gb_postgres_within_10_minutes_in_heroku/",
+      "title": "Upgrading 200 GB Postgres within 10 minutes in Heroku",
+      "description": "I joined a new project 4 months ago. While investigating a slow query I noticed that even after creating a new covering index the query planner would refuse to use it. We were running Postgres 15 and I decided to try Postgres 17 and confirmed it would use the covering index as expected which significantly improved the query performance. The follower database upgrade issue Next step was to push for the Postgres 15 to 17 upgrade, which seemed pretty straightforward according to this post from Heroku . So I gave it a try last Sunday in our staging database and noticed 2 things: The sign-in page downtime was about 3 minutes. Other parts of the application were down for much longer. After inspecting the logs I noticed that parts of our application required our follower database to be available for increasing our read throughput, which is a common practice supported by Heroku. What that article from Heroku fails to clearly explain is that the prepare phase is only spawned for the leader data",
+      "date": "2025-11-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://satyamsundaram.hashnode.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://satyamsundaram.hashnode.dev/my-solution-and-approach-for-command-line-murder-mystery",
+      "title": "My Solution & Approach for: Command-line Murder Mystery",
+      "description": "Repo: https://github.com/veltman/clmystery git clone https://github.com/veltman/clmystery.git cd clmystery less instructions # based on it, we need to collect all CLUE from crimescene file cd mystery ls # crimescene interviews memberships people streets vehicles # we have interviews for each person, membership lists, streets list, people and vehicle details # crimescene file is too big to read, so we'll grep for CLUE grep -n -r \"CLUE\" * # crimescene:9213:CLUE: Footage from an ATM security camera is blurry but shows that the perpetrator is a tall male, at least 6'. # crimescene:9370:CLUE: Found a wallet believed to belong to the killer: no ID, just loose change, and membership cards for AAA, Delta SkyMiles, the local library, and the Museum of Bash History. The cards are totally untraceable and have no name, for some reason. # crimescene:11002:CLUE: Questioned the barista at the local coffee shop. He said a woman left right before they heard the shots. The name on her latte was Annabel,",
+      "date": "2025-12-18"
+    },
+    {
+      "link": "https://satyamsundaram.hashnode.dev/sadserverscom-solution-for-saskatoon-counting-ips",
+      "title": "Sadservers.com Solution for: \"Saskatoon\": counting IPs.",
+      "description": "Question details: https://sadservers.com/scenario/saskatoon # inspect logs less /home/admin/access.log # print first word of each line (space is separator) awk '{print $1}' /home/admin/access.log # we need count of all IPs which we'll get with uniq -c but for that first we need to sort # because uniq -c only counts strings as similar if they are adjacent to each other # sort would help us group all similar IPs together awk '{print $1}' /home/admin/access.log | sort # get count of each IP awk '{print $1}' /home/admin/access.log | sort | uniq -c # the output of uniq -c is not sorted by frequency of each IP # it just contains <frequency> <ip> when it saw that group, so we need to sort it by frequency in descending order # sort by default sorts lexicographically, -n is to sort numerically, -r is for reverse awk '{print $1}' /home/admin/access.log | sort | uniq -c | sort -nr # print first line awk '{print $1}' /home/admin/access.log | sort | uniq -c | sort -nr | head -n 1 # print second wor",
+      "date": "2025-12-17"
+    },
+    {
+      "link": "https://satyamsundaram.hashnode.dev/sadserverscom-solution-for-saint-john-what-is-writing-to-this-log-file",
+      "title": "Sadservers.com Solution for: \"Saint John\": what is writing to this log file?",
+      "description": "Question details: https://sadservers.com/scenario/saint-john tail -f /var/ log /bad.log 2025-12-16 07:57:32.907036 token: 1024729032 2025-12-16 07:57:33.207445 token: 1101765658 2025-12-16 07:57:33.507849 token: 1212085465 2025-12-16 07:57:33.808280 token: 954328690 2025-12-16 07:57:34.108723 token: 1732591384 2025-12-16 07:57:34.409165 token: 977450856 2025-12-16 07:57:34.709583 token: 1274028792 2025-12-16 07:57:35.010007 token: 672323012 2025-12-16 07:57:35.310429 token: 1624766262 # tail the last 10 (default size) logs of a file; -f is to follow the new logs Find who/what is writing to this file: lsof /var/ log /bad.log COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME badlog.py 590 admin 3w REG 259,1 6011 265802 /var/ log /bad.log # lsof: list open files and their details # badlog.py is writing (3w) with PID 590 to the above log file ps -fp 590 UID PID PPID C STIME TTY TIME CMD admin 590 1 0 08:16 ? 00:00:00 /usr/bin/python3 /home/admin/badlog.py # ps: process status; -p is to fl",
+      "date": "2025-12-16"
+    }
+  ]
+}

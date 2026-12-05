@@ -1,0 +1,23 @@
+{
+  "url": "https://adiyatmubarak.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://adiyatmubarak.wordpress.com/2026/06/19/eq-setup-bass-cover/",
+      "title": "EQ Setup Bass Cover",
+      "description": "3 tahun terakhir banyak mulai belajar hal musikal, terutama untuk instrumen gitar dan bass elektrik. Tapi khusus bass sendiri, untuk melakukan recording sedikit lebih kompleks dibanding recording gitar elektrik. Karena bass ini instrumen dengan frekuensi low, maka perlu dilakukan sedikit tweaking EQ, agar suara bass bisa muncul di permukaan, dan tidak tenggelam di suara backing track pada DAW ketika proses recording . Berikut catatan saya melakukan konfigurasi EQ, ketika membuat video bass cover, menggunakan DAW Reaper dan plugin ReaEQ Track 1 (Backing Track) Band 1 Type: Band Frequency: 100 Hz Gain: -2 dB Bandwidth: 1.0 Band 2 Type: Band Frequency: 250 Hz Gain: -2 dB Bandwidth: 1.0 Track 2 (Bass) Band 1 – Weight Type: Low Shelf Frequency: 80 Hz Gain: +2 dB Bandwidth: 0.8 Band 2 – Remove Mud Type: Band Frequency: 250 Hz Gain: -3 dB Bandwidth: 1.0 Band 3 – Presence Type: Band Frequency: 1000 Hz / 1 kHz Gain: +4 dB Bandwidth: 1.0",
+      "date": "2026-06-19"
+    },
+    {
+      "link": "https://adiyatmubarak.wordpress.com/2025/05/19/wsl-port-forwarding-windows-host/",
+      "title": "WSL Port Forwarding Windows Host",
+      "description": "Ketika menjalankan container dengan exposed port dengan harapan bisa diakses melalui host, namun ternyata cara ini tidak bisa dilakukan ketika container kita berjalan di WSL. Contohnya seperti PostgreSQL saya yang dijalankan diatas Podman di WSL Windows. Port 5432 sudah di expose namun belum bisa diakses melalui Windows Host. CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES b6263d5bef4a docker.io/library/postgres:16.2-alpine postgres 15 hours ago Up 16 minutes 0.0.0.0:5432->5432/tcp postgres Ternyata kita perlu melakukan konfigurasi tambahan untuk melakukan port forwarding pada Windows Host. # Jalankan perintah berikut di host machine, bukan di WSL. $ sudo netsh interface portproxy add v4tov4 listenport=5432 listenaddress=0.0.0.0 connectport=5432 connectaddress=127.0.0.1 Untuk melakukan pengecekan bisa menggunakan perintah berikut: $ netsh interface portproxy show all Listen on ipv4: Connect to ipv4: Address Port Address Port --------------- ---------- --------------- ---------- 0",
+      "date": "2025-05-19"
+    },
+    {
+      "link": "https://adiyatmubarak.wordpress.com/2025/05/18/fix-podman-error-netavark-nftables-error-nft-did-not-return-successfully-while-applying-ruleset-in-wsl/",
+      "title": "Fix: Podman error netavark: nftables error: “nft” did not return successfully while applying ruleset in WSL",
+      "description": "$ sudo dnf install iptables-nft # or using apt $ mkdir -p ~/.config/containers/ $ vim ~/.config/containers/containers.conf # add this [network] firewall_driver=\"iptables\" Reference: https://github.com/containers/podman/issues/25201",
+      "date": "2025-05-18"
+    }
+  ]
+}

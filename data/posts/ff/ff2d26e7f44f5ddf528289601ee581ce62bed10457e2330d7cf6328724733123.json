@@ -1,0 +1,23 @@
+{
+  "url": "https://glacion.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://glacion.com/2026/11/09/Playwright.html",
+      "title": "Driving Google Chrome via Playwright MCP From WSL",
+      "description": "Here’s how to make Playwright MCP drive the Chrome profile you’re already signed into on Windows, from WSL, through the extension relay. Prerequisites Playwright extension installed in the Chrome profile that chrome.exe opens by default. The token from the extension’s status page. Mirrored networking. The relay binds a random port on loopback inside WSL and puts that address in the connect URL it opens, the extension resolves that 127.0.0.1 against Windows’ loopback. Under NAT the VM has its own loopback behind a virtual adapter, so the address points at the host’s loopback where nothing is listening. Mirrored mode attaches WSL to the host’s interfaces, so both sides share one loopback. Edit C:\\Users\\<you>\\.wslconfig and add the lines below. [wsl2] networkingMode = mirrored wsl --shutdown and start WSL again. Running It PLAYWRIGHT_MCP_EXTENSION_TOKEN = <token> \\ PLAYWRIGHT_MCP_USER_DATA_DIR = 'C:\\Users\\<you>\\AppData\\Local\\Google\\Chrome\\User Data' \\ playwright-mcp --extension \\ --execut",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://glacion.com/2021/02/01/Fedora.html",
+      "title": "From Zero to Fedora Workstation",
+      "description": "Here’s a set of instructions to install fedora on a system the arch way™ with or without dualbooting with windows. Boot fedora live from a USB Get root with sudo -s WARNING: If your system is UEFI, you already have a windows installation, and you don’t have an ESP, STOP RIGHT NOW , you’ve installed windows in CSM mode, and you will break your windows installation. Either work out how to deal with MBR on your own, or backup your important data, disable CSM from your firmware settings, delete everything, reset the partition table, follow the rest of the instructions, then install windows. Partitioning This installation will dual boot with Windows, so I have this partition table on my SSD on /dev/sda NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINT sda 8:0 0 447.1G 0 disk ├─sda1 8:1 0 1G 0 part /boot ├─sda2 8:2 0 96G 0 part / ├─sda3 8:3 0 16M 0 part └─sda4 8:4 0 350.1G 0 part sdb 8:16 0 931.5G 0 disk ├─sdb1 8:17 0 16M 0 part └─sdb2 8:18 0 931.5G 0 part sdc 8:32 1 7.5G 0 disk └─sdc1 8:33 1 7.5G 0 p",
+      "date": "2021-02-01"
+    },
+    {
+      "link": "https://glacion.com/2020/02/11/Docker.html",
+      "title": "Deploying a Docker Registry and Cache on Local Network",
+      "description": "Prerequisites Local network A machine that can run docker and docker-compose In this guide I will be using a ubuntu 18.04 virtual machine on Virtualbox connected to the local network via bridged adapter. Preperation Server installation Retrieve ubuntu server 18.04 image from here . Create a new virtual machine in Virtualbox, set network adapter attached to bridged adapter. Install ubuntu server on this virtual machine. Networking Install avahi-daemon via apt , this ensures that your virtual machine will show up under the name of hostname.local , for this machine, I set the hostname to ubuntu . Any instructions below will use this hostname. Docker Follow the official instructions to install docker on the server. Optional: Add user to docker group to use docker without root sudo usermod -aG docker your-user Miscellaneous Dependencies Install docker-compose and git if not installed. sudo apt install docker-compose git Deploying Docker Registry Clone this repository from GitHub which inclu",
+      "date": "2020-02-11"
+    }
+  ]
+}

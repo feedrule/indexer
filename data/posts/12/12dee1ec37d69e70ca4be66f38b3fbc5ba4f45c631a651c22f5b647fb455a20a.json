@@ -1,0 +1,23 @@
+{
+  "url": "https://bandarra.me/feed/feed.xml",
+  "posts": [
+    {
+      "link": "https://bandarra.me/posts/structured-agent-workflow",
+      "title": "How I Structure My Coding Agent Workflow",
+      "description": "When you ask a coding agent to build a whole feature in one long session, it guesses product decisions instead of asking, bundles unrelated changes into one large pull request, and reviews its own code with the same assumptions it had while writing it. A single session ends up holding raw source files, design decisions, test output, git diffs, and review comments in one context window. Instead of running a feature from idea to pull request in a single session, I split the work across a thin orchestrator, six specialized subagents, a small external state note, and explicit human checkpoints. I wanted small, reviewable pull requests without babysitting every command, while keeping product decisions and merges in my hands. One thin orchestrator and six narrow roles Every file read and compiler error in a single session lingers in the transcript as stale output. Giving each role its own context window avoids that. The main session acts only as a thin orchestrator . It interviews me when a",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://bandarra.me/posts/webmcp-macros",
+      "title": "Is WebMCP Only for Agents?",
+      "description": "Every WebMCP demo I've built so far has the same shape: a page registers some tools, and an AI agent in the browser picks which ones to call. That's what the API was designed for, and it's where most of the conversation is. But a WebMCP tool is a named function with a description, a JSON Schema for its input and, more recently, a JSON Schema for its output. The page keeps it up to date as the UI changes. Nothing in that list needs a language model. So I wanted to try something: what can you build on top of WebMCP tools if you take the agent out completely? The Foundation: Tools Are a Structured Surface From the page's side, WebMCP is document.modelContext.registerTool() . You give it a name , a description , optional inputSchema and outputSchema , some annotations such as readOnlyHint , and an execute function. Tools can also be declared in HTML with <form toolname> . The other side is the interesting part for this experiment. Chrome also exposes getTools() and executeTool() on documen",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://bandarra.me/posts/webmcp-outputschema",
+      "title": "Does WebMCP `outputSchema` Help Agents Pick Better Tools?",
+      "description": "WebMCP recently added support for outputSchema ( webmachinelearning/webmcp#254 ), allowing developers to declare the JSON Schema of the value a tool returns alongside its inputSchema . When the spec change landed, I wanted to test a simple hypothesis: if a toolset already follows WebMCP best practices , when does declaring outputSchema actually improve how an agent selects and chains tools? When Tool Consolidation Meets the 500-Character Limit Two of WebMCP's core design rules pull in opposite directions on larger applications: Consolidate tools to avoid getter bloat : Instead of exposing 15 narrow single-field tools like get_preferred_airport , get_saved_shirt_size , or get_tax_exempt_cert_id , WebMCP recommends grouping related state into broader domain tools such as get_user_preferences , get_loyalty_benefits , or get_corporate_policy . Keep tool descriptions under 500 characters : Tool descriptions should stay short and follow a \"What + When\" formula ( \"Retrieves the signed-in user",
+      "date": "2026-11-03"
+    }
+  ]
+}

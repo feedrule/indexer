@@ -1,0 +1,23 @@
+{
+  "url": "https://www.pgmustard.com/blog?format=rss",
+  "posts": [
+    {
+      "link": "https://www.pgmustard.com/blog/read-efficiency-issues-in-postgres-queries",
+      "title": "Read efficiency issues in Postgres queries",
+      "description": "Last updated: February 16, 2026 A lot of the time in database land, our queries are I/O constrained. As such, performance work often involves reducing the number of page reads. Indexes are a prime example, but they don’t solve every issue (a couple of which we’ll now explore). The way Postgres handles consistency while serving concurrent queries is by maintaining multiple row versions in both the main part of a table (the “heap”) as well as in the indexes ( docs ). Old row versions take up space, at least until they are no longer needed, and the space can be reused. This extra space is commonly referred to as “bloat”. Below we’ll look into both heap bloat and index bloat, how they can affect query performance, and what you can do to both prevent and respond to issues. In pgMustard, we originally called tips around this “Bloat Likelihood”, but we learned that bloat isn’t the only way queries can end up reading more data than necessary. Another is to do with data locality—for example if",
+      "date": "2026-02-13"
+    },
+    {
+      "link": "https://www.pgmustard.com/blog/what-do-index-searches-in-explain-mean",
+      "title": "What do the new Index Searches lines in EXPLAIN mean?",
+      "description": "Cover photo credit: Diogo Nunes (nature draws indexes pretty well, huh?) In Postgres 18 you’ll now see “Index Searches” lines in EXPLAIN ANALYZE output. If like me you were wondering what those mean exactly, you’re in the right place. The simple case The standard case is “Index Searches: 1” which means a single descent of the index. This may be very efficient, if everything we need is in the same area of the index. It may also be very inefficient, if the entries we need are not colocated, and therefore lots of the entries scanned through do not meet our conditions. More on this later! What about when Index Searches > 1 In Postgres 17, there was a nice optimisation to “allow btree indexes to more efficiently find a set of values, such as those supplied by IN clauses” ( release notes , commit ) . This built on previous work from way back in Postgres 9.2 to “teach btree to handle ScalarArrayOpExpr quals natively” ( release notes , commit ), as well as some even older work for (only) Bitma",
+      "date": "2025-11-10"
+    },
+    {
+      "link": "https://www.pgmustard.com/blog/enable-parameters-work-differently-in-postgres-18",
+      "title": "\"enable\" parameters will work differently in Postgres 18",
+      "description": "Photo by Elnaz Asadi Each year I go through the changes and additions to EXPLAIN in the upcoming PostgreSQL major version, to see what we need to add support for in pgMustard. There are quite a few EXPLAIN related improvements in PostgreSQL 18! The latest one on my list to look into was a change to how the planner responds to (and communicates the effect of) “enable” parameters. I thought it was pretty interesting, so wanted to share. What are these “enable” parameters Postgres includes a bunch of settings that allow you as a user to prevent or discourage the planner from using certain operation types. These start with “enable_” and end with the operation name, for example enable_nestloop can be switched off to discourage the planner from choosing Nested Loop joins (where possible). Lots of people first come across these settings when they wish to discourage use of sequential scans, in order to check whether Postgres is able to use an index . In that case, they can toggle enable_seqsca",
+      "date": "2025-08-07"
+    }
+  ]
+}

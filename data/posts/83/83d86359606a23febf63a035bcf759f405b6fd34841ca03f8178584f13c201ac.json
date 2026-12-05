@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ronnyegner-consulting.de/feed/",
+  "posts": [
+    {
+      "link": "https://blog.ronnyegner-consulting.de/2026/09/08/ins-40980-installer-has-detected-that-alias-names-is-specified-for-the-following-nodes-trying-to-install-grid-infrastructure-19c-on-windows/",
+      "title": "INS-40980 Installer has detected that alias names is specified for the following nodes trying to install Grid Infrastructure 19c on Windows",
+      "description": "Trying to install Oracle Grid Infrastructure 19c on Windows Server (2022 / 2025) in a clustered environment, yield upon node selection: [INS-40980] Installer has detected that alias names is specified for the following nodes Reason: You have cloned the existing windows server installation which is detected by the installer. You need to install the cloned nodes from scratch. You must not clone windows server installations as internal IDs must be unique and are not changed by cloning.",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://blog.ronnyegner-consulting.de/2026/02/15/compile-zfs-2-3-x-2-4-x-on-oracle-linux-with-uek8-kernel-6-12-x/",
+      "title": "Compile ZFS 2.3.x / 2.4.x on Oracle Linux with UEK8 Kernel (6.12.x)",
+      "description": "Compiling ZFS 2.3 / 2.4 on Oracle Linux 9 seems to have some challenges. While ZFS-DKMS works fine with UEK7 (5.14.x) kernels, it will refuse to compile with UEK8 (6.12.x). The build log shows: checking whether CONFIG_MODULES is defined... no configure: error: *** This kernel does not include the required loadable module *** support! *** *** To build OpenZFS as a loadable Linux kernel module *** enable loadable module support by setting *** `CONFIG_MODULES=y` in the kernel configuration and run *** `make modules_prepare` in the Linux source tree. Note this error is misleading and wrong . If you dig deeper, you will find the following (or similar): warning: the compiler differs from the one used to build the kernel The kernel was built by: gcc (GCC) 14.2.1 20240801 (Red Hat 14.2.1-1) You are using: gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5.0.1) As of now (February 2026) DKMS does NOT work for UEK8! You either need to use UEK7 for which ZFS-DKMS compiles fine, or you need to compile ZF",
+      "date": "2026-02-15"
+    },
+    {
+      "link": "https://blog.ronnyegner-consulting.de/2026/02/11/paperless-ngx-systemd-docker-start-script/",
+      "title": "Paperless-NGX: systemd Docker start script",
+      "description": "This is a short post: Just in case you need to run docker compose as a user other than root with systemd, this is one example how to do it. The below example is to run paperless-ngx in docker under ‘paperless’ user: root@X:~# cat /etc/systemd/system/docker-paperless.service [Unit] Description=Paperless After=docker.service Requires=docker.service [Service] Type=oneshot RemainAfterExit=true TimeoutSec=900 WorkingDirectory=/home/paperless/paperless-ngx User=paperless Group=docker ExecStart=/usr/bin/docker compose up -d ExecStop=/usr/bin/docker compose down [Install] WantedBy=multi-user.target",
+      "date": "2026-02-11"
+    }
+  ]
+}

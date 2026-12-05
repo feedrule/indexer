@@ -1,0 +1,23 @@
+{
+  "url": "https://josh.pencheon.dev/feed.xml",
+  "posts": [
+    {
+      "link": "http://josh.pencheon.dev/2026/08/29/raising-niris-default-log-level.html",
+      "title": "Raising niri’s default log level",
+      "description": "Niri releases are built with a default log level of debug , which can spoil an otherwise silent boot. To raise this to error , we can first create a wrapper script to set an environment variable that niri will use to configure the tracing_subscriber crate appropriately: #!/bin/sh # /usr/local/bin/niri-session RUST_LOG = niri = error niri --session Once this is made executable, we can specify it in the greetd configuration (other greeters are available), along with an optional user for auto-login: # /etc/greetd/config.toml [default_session] command = \"/usr/local/bin/niri-session\" user = \"josh\" Happy silent booting!",
+      "date": "2026-08-29"
+    },
+    {
+      "link": "http://josh.pencheon.dev/2025/09/21/cpu-inference-with-ollama.html",
+      "title": "CPU inference with Ollama",
+      "description": "I’ve been using Ollama for the past year or so to experiment with open-source large language models, and have most recently been trying out OpenAI’s gpt-oss 20 billion parameter model. The hardware Not having access to a GPU from the last decade, I’ve instead been running these models via Ollama’s CPU-only support. It has been interesting to see how recent library improvements have made gpt-oss much more useable when operating in this way. Here’s the hardware I’m using: $ neofetch kernel cpu memory kernel: 6.16.4-arch1-1 cpu: Intel Xeon E5-2698 v4 (40) @ 3.600GHz memory: 15181MiB / 64208MiB This is a Broadwell-EP CPU from early 2016, paired with quad-channel DDR4-2400. Memory bandwidth is king for LLM inference, and this hardware has a theoretical maximum of a little under 80GB/s. The test I used the following prompt against the lib/ source of a small Ruby gem , which resulted in 1.01k input tokens being fed to the model: MODEL = \"gpt-oss:20b\" GEM_CODE = $( git ls-files -- lib \\ | xarg",
+      "date": "2025-09-21"
+    },
+    {
+      "link": "http://josh.pencheon.dev/2025/09/21/understanding-zfs-free-space-reporting.html",
+      "title": "Understanding ZFS free space reporting",
+      "description": "Recently, I noted btop was showing some odd stats for a ZFS dataset; it was showing as 100% free, but with an unexpectedly small total capacity: ├─main-pool──────────────65,6─GiB─┤ │ IO% ........................... │ │ Used: 0% ■ 128 KiB │ │ Free:100% ■■■■■■■■■■■■ 65,6 GiB │ ├─────────────────────────────────┤ Checking with ZFS, this total capacity actually appeared to be the remaining space for the dataset: $ zfs list main-pool NAME USED AVAIL REFER MOUNTPOINT main-pool 365G 65.7G 128K /main-pool At first, I guessed there might be some sort of off-by-one error in btop’s reading of the ZFS statistics, so I had a poke around in the source . While IO stats are read from the ZFS-provided interface /proc/spl/kstat/zfs/main-pool/objset-* , capacity stats are retrieved from a statvfs system call. Reproducing the numbers So in fact, I was able to reproduce btop ’s numbers, both via a python script: >>> from os import statvfs >>> stats = statvfs ( \"/main-pool\" ) >>> \"{:.1f}GB\" . format ( stats",
+      "date": "2025-09-21"
+    }
+  ]
+}

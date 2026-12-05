@@ -1,0 +1,23 @@
+{
+  "url": "https://nyaa.place/blog.xml",
+  "posts": [
+    {
+      "link": "https://nyaa.place/blog/libadwaita-1-10",
+      "title": "Libadwaita 1.10",
+      "description": "Not a lot of things have landed this cycle, but there's still a bit to list, so let's do that. Android support As part of his effort to port GTK to Android, Florian also ported libadwaita demo. The builds are available from CI and the GTK 4 Android page . He also implemented a settings backend, meaning that libadwaita apps now support system dark mode and accent color on Android (not high contrast or document/monospace fonts though). Ministream AdwAboutDialog can be populated from an AppStream metainfo file, via libappstream. While useful, it also causes problems on other platforms, such as Windows (libappstream can't be built using msvc) or Android, due to its dependencies. Since we only use a small part of appstream (for example, we don't need composing or anything related to networking), he reimplemented the subset libadwaita uses as ministream . It only depends on GLib and it should build fine with msvc, so it should make building libadwaita outside of Linux easier. CSS class bindi",
+      "date": "2026-09-17"
+    },
+    {
+      "link": "https://nyaa.place/blog/libadwaita-1-9",
+      "title": "Libadwaita 1.9",
+      "description": "Another slow cycle, same as last time. Still, a few new things to showcase. Sidebars The most visible addition is the new sidebar widget. This is a bit confusing, because we already had widgets for creating windows with sidebars - AdwNavigationSplitView and AdwOverlaySplitView , but nothing to actually put into the sidebar pane. The usual recommendation is to build your own sidebar using GtkListBox or GtkListView , combined with the .navigation-sidebar style class. This isn't too difficult, but the result is zero consistency between different apps, not unlike what we had with GtkNotebook -based tabs in the past: It's even worse on mobile. In the best scenario it will just be a strangely styled flat list. Sometimes it will also have selection, and depending on how it's implemented it may be impossible to activate the selected row, like in libadwaita demo. So we have a pre-built one now. It doesn't aim to support every single use case (sidebars can get very complex, see e.g. GNOME Builde",
+      "date": "2026-03-13"
+    },
+    {
+      "link": "https://nyaa.place/blog/libadwaita-1-8",
+      "title": "Libadwaita 1.8",
+      "description": "Another six months have passed, and with that comes another libadwaita release to go with GNOME 49. This cycle doesn't have a lot of changes due to numerous IRL circumstances I've been dealing with, but let's look at them anyway. Shortcuts dialog Last cycle GTK deprecated GtkShortcutsWindow and all of the related classes. Unfortunately, this left it with no replacement, despite being widely used. So, now there is a replacement: AdwShortcutsDialog . Same as shortcuts window, it has very minimal API and is intended to be static and constructed from UI files. Structure While the new dialog has a similar feature set to the old one, it has a very different organization, and is not a drop-in replacement. The old dialog was structured as: GtkShortcutsWindow → GtkShortcutsSection → GtkShortcutsGroup → GtkShortcutsShortcut . Most apps only have a single shortcuts section, but those that have multiple would have them shown in a dropdown in the dialog's header bar, as seen in Builder: Each sectio",
+      "date": "2025-09-12"
+    }
+  ]
+}

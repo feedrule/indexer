@@ -1,0 +1,23 @@
+{
+  "url": "https://asp.net-hacker.rocks/rss.xml",
+  "posts": [
+    {
+      "link": "https://asp.net-hacker.rocks/2026/07/28/ai-breaking-agents.html",
+      "title": "Where Autonomous AI Agents Break: A Field Guide",
+      "description": "Back in my last post , I walked through a planner/specialist pattern for LLM tool-calling in .NET, and I ended it with a short list of the things that make the clean version of that pattern harder in practice: ambiguous results, timeouts, non-determinism. I said I'd come back to those with real solutions instead of just naming them. This post is that follow-through - a field guide to where these systems actually break, and what I do about each one. About the problem An agent loop looks simple on a whiteboard: observe, decide, act, observe again. In code, every one of those four words hides a place where something can go wrong, and none of them fail the way a normal function call fails. A function either returns or throws. A step in an agent loop can return something that's technically successful and still wrong, or something that looks like a failure and isn't. Once you've seen enough runs, four failure modes show up again and again. Failure mode 1 - non-determinism The same starting i",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://asp.net-hacker.rocks/2026/07/15/ai-planner-orchestrator-pattern.html",
+      "title": "Designing a AI Planner for AI Sub Agents in .NET",
+      "description": "For a while now, I spend my evenings and spare time on systems where an LLM doesn't only answer a question — it decides what to do next, acts on that decision, and reacts to whatever comes back. That's a different engineering problem than the usual \"send a prompt, render the response\" work most of us started with, and it breaks in different places. In this post, I'd like to walk through the pattern that worked best for me so far: a planner that delegates to a set of specialists, instead of one model that tries to juggle everything itself. About the problem Give an LLM more than one or two callable tools, and a flat tool list stops working. The model has to keep every tool's purpose in context on every single turn, choose between tools that often overlap in scope, and keep track of which tool's output feeds into which decision. In practice, this shows up as the model picking the wrong tool, calling the right tool with the wrong arguments, or just ignoring half of what you gave it. The f",
+      "date": "2026-07-15"
+    },
+    {
+      "link": "https://asp.net-hacker.rocks/2025/07/23/web-api-headers.html",
+      "title": "Hardening ASP.NET Core: HTTP Headers for Security",
+      "description": "This is yet another security post, also for my own reminder. Actually, it happens pretty often that I'm searching the internet for a solution, and the results show me that I already wrote about it. So this post is also for me the next time I search for solving security header issues with ASP.NET Core. Web security is not just a feature; it is a must. We focus on authentication, authorization, and good code. However, we often forget about HTTP Headers. These small pieces of data, sent with every request and response, can provide a slight improvement in your application's security. This post shows you how to use HTTP headers to make your ASP.NET Core application stronger. This applies to MVC, Razor Pages, Blazor Server, or Web API. We will do two things: add security headers for clients (like browsers) to enforce rules, and remove \"chatty\" headers that show too much server information. The Problem: Default ASP.NET Core setups often do not use strong HTTP security headers. This can leave",
+      "date": "2025-07-23"
+    }
+  ]
+}

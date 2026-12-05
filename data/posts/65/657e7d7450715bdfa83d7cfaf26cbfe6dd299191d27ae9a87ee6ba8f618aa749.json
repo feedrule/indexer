@@ -1,0 +1,23 @@
+{
+  "url": "https://belderbos.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://belderbos.dev/blog/give-the-reviewer-the-spec/",
+      "title": "Give Your AI Reviewer the Spec, Not Just the Diff",
+      "description": "I review everything Claude Code writes, but at the current speed increase, it's easier to miss things. So after my review, a second, independent reviewer checks the work, and it gets more than the diff. Here's how I've set it up. The idea here is to use a different model/tool (in my case Codex) to keep bias out. But instead of a pure diff, which is already helpful, the reviewer also needs to know what the aim was. For serious work (one-off scripts can get away with less), I start each feature with a grillme session to come up with a concise and well-scoped spec. I updated my variant of this skill to write the resulting spec to a local specs folder (goal, decisions (including rejected options), in/out of scope, acceptance). This way the reviewer has much richer context about the diff it's reviewing. This is the spec template my grillme skill writes to specs/<slug>.md , kept under ~40 lines: # < Feature > ## Goal ## Decisions ## Scope ## Acceptance ## Out of scope If you're new to skills",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://belderbos.dev/blog/how-rust-runs-in-the-browser-wasm-bindgen/",
+      "title": "How Rust Runs in the Browser (with wasm-bindgen)",
+      "description": "I love it when developers in our Python to Rust cohort go beyond the curriculum. WebAssembly isn't part of it, but one of them figured it out on his own and shared the result in our cohort Slack channel: his JSON parser, compiled to wasm and live on GitHub Pages. Seeing his version work made me curious about the machinery underneath, so I followed his lead with my own parser. The result is a JSON playground : type JSON on the left, and the Rust parser formats it on the right as you type, entirely in the browser. The Rust wrapper is a 9-line file. The interesting part is the JavaScript that wasm-bindgen generates for you. Typing JSON into the playground: invalid input shows the parser's error, valid input is formatted as you type. A second wrapper with wasm-bindgen The parser already ships to Python behind a python feature, which I covered in How Libraries Run Rust Inside Python . The browser gets the same treatment: an optional wasm feature, so normal Rust users of the crate don't pull",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://belderbos.dev/blog/ccfind-search-claude-code-sessions/",
+      "title": "ccfind: search all your Claude Code sessions",
+      "description": "I remembered the conversation: transcribing a Rust cohort video with mlx-whisper . I didn't remember where I ran it. It turned out to be ~/Downloads , but I only found that out later: claude --resume lists sessions for the current directory and only matches on titles. So I built a small Rust CLI for it: ccfind. What it does ccfind searches the full-text history of Claude Code and Codex across directories. It ranks rare terms higher, shows matching conversations, and gives you the command to resume the session in the directory where it started. It's on crates.io : $ cargo install ccfind Three useful flags: --all includes tool output and reasoning, --project limits the search to a project, --since 7d filters by recency. On my machine, it searches 539 transcripts totaling 722 MB in about 0.6 seconds. With serde it would be faster, but I chose my own JSON parser on purpose ( more on that in a bit ). That last line is the other feature I wanted: one line to copy and paste to resume the sess",
+      "date": "2026-10-20"
+    }
+  ]
+}

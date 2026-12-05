@@ -1,0 +1,23 @@
+{
+  "url": "https://michalzuber.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://michalzuber.wordpress.com/2026/02/26/nano-banana-drawing-reconstruct/",
+      "title": "Nano Banana drawing reconstruct",
+      "description": "Was watching movie One Mile: Chapter Two and was curious about the drawing. Wanted a more detailed look so from screenshot Nano Banana reconstructed the following It suggestion re-doing it with Nano Banana Pro so I tried and got I’m really impressed",
+      "date": "2026-02-26"
+    },
+    {
+      "link": "https://michalzuber.wordpress.com/2025/12/22/mikrotik-monitoring-in-grafana/",
+      "title": "Mikrotik monitoring in Grafana",
+      "description": "Had some performance issues with my Mikrotik router. Looking at Tools > Profile, firewall was consuming over 70% CPU After downgrade to version 6 from 7 and config reset it looks stable. Wanted to monitor it and found a pretty nice solution https://github.com/akpw/mktxp-stack A Grafana dashboard https://grafana.com/grafana/dashboards/13679-mikrotik-mktxp-exporter/ exists. A Mikrotik data exporter via API is available at https://github.com/akpw/mktxp/ docker-compose.yml services: mktxp: image: ghcr.io/akpw/mktxp:latest container_name: mktxp command: --cfg-dir /etc/mktxp export volumes: - ./mktxp:/etc/mktxp ports: - \"49090:49090\" restart: unless-stopped prometheus: image: prom/prometheus:latest container_name: prometheus volumes: - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro - prometheus_data:/prometheus command: - '--config.file=/etc/prometheus/prometheus.yml' - '--storage.tsdb.retention.time=30d' ports: - \"9090:9090\" restart: unless-stopped grafana: image: grafana/grafana:latest",
+      "date": "2025-12-22"
+    },
+    {
+      "link": "https://michalzuber.wordpress.com/2025/12/22/internet-speed-tracking/",
+      "title": "Internet speed tracking",
+      "description": "Had some issues with internet speed and to provide more info to my ISP I was looking for some internet speed tracking solution. Found https://github.com/henrywhitaker3/Speedtest-Tracker which uses https://www.speedtest.net/ under the hood. services: speedtest-tracker: container_name: speedtest-tracker image: lscr.io/linuxserver/speedtest-tracker:latest environment: - APP_KEY=base64:wNEbBQtMj7cCO8OVs= - AUTH=true - DB_CONNECTION=mariadb - DB_HOST=db - DB_PORT=3306 - DB_DATABASE=speedtest_tracker - DB_USERNAME=root - DB_PASSWORD=root - OOKLA_EULA_GDPR=true - SPEEDTEST_SCHEDULE=0 * * * * - TZ=Europe/Bratislava - APP_TIMEZONE=Europe/Bratislava - DISPLAY_TIMEZONE=Europe/Bratislava ports: - '8765:80' restart: unless-stopped volumes: - ./config:/config depends_on: - db db: image: mariadb:11 restart: always environment: - MYSQL_DATABASE=speedtest_tracker - MYSQL_USER=root - MYSQL_ROOT_PASSWORD=root volumes: - speedtest-db:/var/lib/mysql healthcheck: test: [\"CMD\", \"healthcheck.sh\", \"--connect\",",
+      "date": "2025-12-22"
+    }
+  ]
+}

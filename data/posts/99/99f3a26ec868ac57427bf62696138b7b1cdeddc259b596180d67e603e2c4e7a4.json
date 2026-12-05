@@ -1,0 +1,23 @@
+{
+  "url": "https://goingbacktoelectronic.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://goingbacktoelectronic.blogspot.com/2026/10/ch32v003-and-ch32v006-continued.html",
+      "title": "CH32V003 and CH32V006 Continued",
+      "description": "It's still slow but now it works much better, both CH32V003 and CH32V006. Link to the RP2040 binary : Github Note that the CH32V006 is much faster by default, hence making the experience better. Sample vscode launch.json \"version\": \"0.2.0\", \"configurations\": [ { // Builds the firmware (preLaunchTask), loads it and stops at main. \"name\": \"Debug (Swindle / SDI)\", \"type\": \"gdb\", \"request\": \"launch\", \"cwd\": \"${workspaceFolder}\", \"target\": \"${workspaceFolder}/target/riscv32ec-unknown-none-elf/release/ch32v003-rust-blink\", \"gdbpath\": \"${config:riscv_gdb}\", \"preLaunchTask\": \"Build (release)\", \"valuesFormatting\": \"parseText\", //\"showDevDebugOutput\": \"true\", //\"stopAtEntry\": true, // this uses `tbreak main`, a software breakpoint; \"hb main\" below does not // Once the commands below are done the extension issues `run`, which // restarts the target at the ELF entry point, so the session stops // on the first breakpoint, i.e. on `main`. \"autorun\": [ \"target extended-remote /dev/ttySwindleGdb3\", //",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://goingbacktoelectronic.blogspot.com/2026/09/swindle-for-ch32v003-try-it-out.html",
+      "title": "Swindle for CH32V003 : Try it out !",
+      "description": "Link to a snapshot of the CH32V003 aware version of swindle for the RP2040 Gunzip the uf2 and do as usual to flash the rp2040 with the uf2. YOU ABSOLUTELY NEED A 1KOhm RESISTOR BETWEEN IO and 3.3v! Pinout : -CH32 IO pin : GPIO13 of RP2040 (+1K pullup to 3.3v!) -CH232 reset : GPIO10 of RP2040 (optional) - Ground! To use you need to setup gdb the following way (~ same thing with vscode) target extended-remote /dev/ttyACM0 (name of the CDC device) set remotetimeout 500000 monitor sdi_scan set mem inaccessible-by-default off set confirm off attach 1 load compare-sections If you see \" Detected CH32V003 chip with 16 k flash, 2 k ram \", it works!. Nb: It does not work very well with CH32V006, looks okay for CH32V003 NB2: The same firmware also supports CH32V2x|V3x/RP2040/STM32/.....",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://goingbacktoelectronic.blogspot.com/2026/09/wip-swindle-ch32v003-support.html",
+      "title": "WIP: Swindle CH32V003 support",
+      "description": "It has been a long time this has been on my todo list. I made the sw breakpoint framework a while back because i knew i would need it for that. Same for the RISCV flashstub framework. So with the assistance of deepseek/gemini to speed things up : Load and debug CH32V003 chip And it works, with breakpoints and everything : It is still early and a bit slow. Important : - You ABSOLUTELY need a 1kB pullup on the IO pin (same pin used for SWDIO or RVIO). That should not be a problem when debugging CH32V23 or Arm chip. - Only RP2040 host for the moment",
+      "date": "2026-09-12"
+    }
+  ]
+}

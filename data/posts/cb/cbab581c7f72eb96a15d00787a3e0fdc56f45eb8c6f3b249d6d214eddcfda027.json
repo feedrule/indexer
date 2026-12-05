@@ -1,0 +1,23 @@
+{
+  "url": "https://yogthos.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://yogthos.net/posts/2026-11-28-native-regions.html",
+      "title": "Native regions: a borrow-checked sublanguage inside Clojure",
+      "description": "One aspect of Clojure that I've always liked is that it is, first and foremost, a pragmatic language. It will steer you towards using functional style by default, but it also offers imperative escape hatches for performance. For example, transients are used for cases when you need to build up a big vector in a tight loop. We can mutate a transient freely, then hand back an immutable value at the end by calling persistent! . What makes transients safe is that the mutation is explicitly scoped since any further attempt to mutate the data after persistent! was called throws. So, we can have the performance benefit of working with mutable data in a local scope, and the semantics of transients ensure that it can't leak to the outer context. I decided to see if I could apply a similar pattern at an even lower level in Jolt, which resulted in the idea of having native regions. A region drops out of the managed runtime entirely to run as plain C, then returns a Jolt array at the end: (require",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://yogthos.net/posts/2026-11-23-b+trees.html",
+      "title": "Swapping Jolt's sorted collections to a B+tree",
+      "description": "Until recently, sorted-map and sorted-set in Jolt were a straight port of Clojure's PersistentTreeMap , which is backed by a persistent red-black tree. Using a red-black tree has worked well for Clojure, and it provides a solid foundation for backing these data structures. However, red-black trees have a downside, which is that every entry gets its own small node, meaning that every step of a lookup follows a pointer to a different place in memory. So, naturally I got curious to see if a different data structure could be used for the same job which might have a lower overhead. Turns out that a red-black tree can indeed be swapped out for a B+tree here. Updating Jolt's sorted collections along with the java.util.TreeMap and TreeSet shims to use a persistent B+tree dropped peak memory by 40% while making most operations faster at every size, as we'll see later in the benchmarks. What was wrong with the red-black tree Each red-black node in Jolt was a five-slot Scheme vector holding a col",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://yogthos.net/posts/2026-11-10-glimmer-datastar.html",
+      "title": "Rendering in batches with glimmer and Datastar",
+      "description": "Anders Murphy recently wrote about faster streaming HTML with batches and aggregates . The idea is simple. When the server streams HTML to a page, it should collect the changes and render once for the whole batch. Similarly, it makes sense to avoid rendering the same thing twice for two different pages to avoid resending the data that the client already has. I've been building glimmer and glimmer-datastar to do reactive server side rendering for jolt , and ran into similar problems. This post covers how both libraries have been reworked to facilitate batch processing, and how these changes are used in the newsroom app. The setup Glimmer is a Reagent-style library where state lives in ratoms which UI components subscribe to. The original target was native GUIs such as glimmer-gtk and glimmer-tui , but the reactive core is toolkit agnostic. So, naturally I got curious if I could use the same model on the server with Datastar on the frontend. The way this works is that each open page keep",
+      "date": "2026-11-10"
+    }
+  ]
+}

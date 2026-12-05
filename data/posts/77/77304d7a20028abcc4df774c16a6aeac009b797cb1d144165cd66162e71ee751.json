@@ -1,0 +1,23 @@
+{
+  "url": "https://lchenghui.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://lchenghui.com/reap-zombie-processes-in-docker",
+      "title": "How to reap zombie processes in Docker containers",
+      "description": "tldr: Use tini to handle zombie processes in Docker containers. I have a containerized Python FastAPI service that spawns child Chrome processes to fetch web content. I deployed it on my VPS and used it for quite some time. One day, when I logged into my machine, I saw the following: Welcome to Ubuntu 22.04.5 LTS * Documentation: https://help.ubuntu.com * Management: https://landscape.canonical.com * Support: https://ubuntu.com/pro => There are 16 zombie processes. It was my first time seeing this message. When I looked at the running processes, I saw some processes had the <defunct> at the end: username@hostname:~# ps -ef UID PID PPID C STIME TTY TIME CMD root 2245731 2243994 0 21:16 ? 00:00:00 [chrome_crashpad] <defunct> root 2245733 2243994 0 21:16 ? 00:00:00 [chrome_crashpad] <defunct> root 2245736 2243994 0 21:16 ? 00:00:00 [chrome] <defunct> root 2245737 2243994 0 21:16 ? 00:00:00 [chrome] <defunct> A defunct process is a process that has completed its task but still has an entry",
+      "date": "2026-06-05"
+    },
+    {
+      "link": "https://lchenghui.com/docker-layer-cache-woodpecker-ci",
+      "title": "Docker layer caching in Woodpecker CI",
+      "description": "tldr: SOURCE_DATE_EPOCH value changes will invalidate WORKDIR ’s cache. The problem Recently, I switched my CI to Woodpecker, amid Cirrus CI’s shutdown. I’m both happy and sad, happy for the team at Cirrus Lab for joining one of the prestigious AI companies, and sad because the market lost such an amazing product. Back to the topic, I was setting up the workflow file for building a Docker image, which includes caching. Here is my config, and I’m using the official Docker Buildx plugin : variables: - &docker_repo \"chenghuilee/url-loader\" steps: - name: build-and-push-docker-image image: woodpeckerci/plugin-docker-buildx settings: repo: *docker_repo platforms: linux/amd64 tags: - latest - \"${CI_COMMIT_SHA:0:8}\" username: chenghuilee password: from_secret: docker_hub_password cache_to: type=registry,ref=chenghuilee/url-loader:buildcache,mode=max cache_from: type=registry\\\\,ref=chenghuilee/url-loader:buildcache when: - event: push branch: main I’m using the registry as my cache storage, as",
+      "date": "2026-06-01"
+    },
+    {
+      "link": "https://lchenghui.com/paypal-no-thanks",
+      "title": "Thanks PayPal, but no thanks",
+      "description": "I have been using PayPal for a long time, mostly to pay for digital services in USD or EUR. PayPal has this “friendly” feature, where it will convert the foreign currency to your card’s currency using their conversion rate. Their rate isn’t the best but I mostly let it slide because of the convenience, and the amount I’m dealing with is usually quite small. Today I purchased something online that costs 149.99 USD. My credit card would charge me ~192 SGD, but guess how much PayPal charged me by using their rate? It’s 200 SGD. What makes things worse is that my credit card charged me another 1% because that transaction was in Singapore Dollars but processed in overseas. 10 Singapore Dollars lost just in fees. Why don’t you pay in USD instead? Sure, but there is no such option on the payment page. Furthermore, PayPal is not telling me about the conversion, and all I got is just a button to continue my payment. Browsing the settings page in PayPal doesn’t yield anything useful. Thanks PayP",
+      "date": "2026-03-14"
+    }
+  ]
+}

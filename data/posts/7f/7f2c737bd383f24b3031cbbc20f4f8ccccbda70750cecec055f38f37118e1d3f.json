@@ -1,0 +1,23 @@
+{
+  "url": "https://ronaknathani.com/index.xml",
+  "posts": [
+    {
+      "link": "https://ronaknathani.com/blog/2026/07/spend-the-ai-dividend-on-quality/",
+      "title": "Spend the AI Dividend on Quality",
+      "description": "Coding agents make quality cheaper. One thing I’ve been thinking about lately is that coding agents don’t just help us ship more software. They can help us ship better software. If you’ve used a coding agent, you’ve probably seen the agent say something like this: “I could also add X.” “We could improve this by building Y.” “Just say the word and I’ll implement it.” It’s incredibly tempting to say yes because adding another feature is almost free. But that’s rarely what makes software good. The best software isn’t the one with the longest list of features. It’s the one with a coherent set of features that work reliably every single time. The systems people trust the most are usually the simplest ones. They do fewer things, and do them extremely well. This is especially true for infrastructure. In my experience, some of the best infra engineers start with a default “no” to new features. Coding agents lower the cost of writing code. The default is to spend those savings on more features.",
+      "date": "2026-07-13"
+    },
+    {
+      "link": "https://ronaknathani.com/blog/2026/07/keeping-external-systems-in-lockstep-with-kubernetes/",
+      "title": "A Sync Loop Is Not a Handshake: Keeping External Systems in Lockstep with Kubernetes",
+      "description": "“How do you keep an external system in lockstep with what Kubernetes knows?” Kubernetes is the source of truth for a lot of state. Which pods exist, which ones are ready to serve traffic, which ones are going away. Plenty of systems outside the cluster need that same state. A service discovery registry is the obvious one. It needs to know the exact set of endpoints that can take traffic right now. The usual answer is a controller. Watch the objects you care about, push the changes to the external system, reconcile on drift. It works most of the time. The problem is the “most of the time” part. A plain sync loop is best-effort and eventually consistent. When it falls behind, or the thing it writes to is down, Kubernetes keeps moving and the external system is left behind. This post is about closing that gap. I’ll use service discovery as the running example because it makes the failure concrete. But the real subject is two coordination primitives Kubernetes gives you, readiness gates an",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://ronaknathani.com/blog/2026/06/kubernetes-has-no-done-modeling-rollout-progress-and-success/",
+      "title": "Kubernetes Has No \"Done\": Modeling Rollout Progress and Success",
+      "description": "“When should a rollout be considered successful?” The answer is that Kubernetes gives you the signals to decide, not the decision itself. A controller is not an operation that completes. It is an always-converging loop. To a user, a rollout is a concrete event: “I deployed version X. Did it succeed or fail?” The controller does not see it that way. It moves current state towards desired state and keeps reconciling whenever they drift apart. The moments when they match are snapshots, not an ending. A release pipeline cannot wait on “the controller is converging” forever. At some point it needs an answer for this specific rollout. Is it making progress? Did it reach the point where the next stage can safely begin? Or has it failed? Platforms built on Kubernetes need to synthesize this answer. In practice, the contract has two parts: Progress : is the rollout still moving towards desired state? It tells an orchestrator whether to keep waiting, nothing more. Verdict : has the rollout reach",
+      "date": "2026-06-19"
+    }
+  ]
+}

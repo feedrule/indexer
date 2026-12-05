@@ -1,0 +1,23 @@
+{
+  "url": "https://haironthecircuits.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://haironthecircuits.net/wiki/jrl/CNRS-AIST%20Joint%20Robotics%20Laboratory.html",
+      "title": "JRL photos I took",
+      "description": "if you want to see what i actually worked on, click here .",
+      "date": "2026-11-02"
+    },
+    {
+      "link": "https://haironthecircuits.net/brain/warp-jax-1.html",
+      "title": "Warp for the jax mind (and a bit of mujoco)",
+      "description": "Personal notes I took when learning to use NVIDIA's Warp. Warp JAX analogue wp.array a GPU array, but mutable. arr.requires_grad = True gives the array a .grad array of the same shape, where gradients accumulate @wp.kernel + wp.launch(k, dim=(B,n), inputs=[...], outputs=[...]) a hand-written elementwise op; wp.tid() returns the thread index (like vmap indices) wp.Tape() a stateful jax.vjp . record with with tape: , write the output cotangent into out.grad , call tape.backward() , then read in.grad . tape.zero() clears every .grad mjw.Model / mjw.Data structs of wp.array 's. Data fields have a leading world dimension: d.qpos (nworld, nq) , d.qvel , d.ctrl , d.qacc_warmstart mjw.step(m, d) in place: overwrites d with wp.ScopedCapture() as cap: tracing under jax.jit : the launches inside are recorded into cap.graph instead of just running wp.capture_launch(cap.graph) calling the compiled function wp.atomic_add(a, i, v) / wp.atomic_max(a, i, v) a.at[i].add(v) / a.at[i].max(v) , but safe wh",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://haironthecircuits.net/wiki/differentiable_policies/differentiable%20policies%20in%20mjx.html",
+      "title": "differentiable policies in mjx",
+      "description": "reimplementing Schwarke et al. in MuJoCo MJX, so the environment, the physics and the training are one JAX program. first ANYmal, then a 29-dof humanoid. if you want the theory first (why backprop through a simulator, what SHAC is, why contacts kill the gradient), read Differentiable Robotics . this page is just my process. the paper Schwarke et al. train locomotion policies with SHAC : unroll the simulator for a short window, backprop the reward straight into the policy, and let a critic cover everything after the window. the blocker for legged robots is that the contact solver has a hard pos switch, so the gradient is zero at every footstep. they replace it with a sigmoid, and that's enough to train a walking ANYmal that runs on the real robot. i wanted it in MJX so the whole thing (env, physics, policy, optimizer) is a single jit . i started from Andrew Luo's jax_shac , which had SHAC working on toy envs but had given up on ANYmal. patching mjx MJX is not meant to be differentiated",
+      "date": "2026-10-06"
+    }
+  ]
+}

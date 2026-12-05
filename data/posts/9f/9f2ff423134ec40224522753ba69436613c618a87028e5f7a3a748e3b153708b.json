@@ -1,0 +1,23 @@
+{
+  "url": "https://mainlog.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://mainlog.dev/posts/toolbench-internals/",
+      "title": "Inside toolbench: the runtime for small interactive web tools",
+      "description": "A pattern with catastrophic backtracking , where a regular expression engine tries an exploding number of ways to match, took 0.6 seconds at 37 characters and 4.2 seconds at 41 in V8. The regex explainer among toolbench's examples froze the page on it, and a reader typing one character at a time walks straight up that curve. Chromium and Firefox both ground through it, while WebKit returned almost at once, because JavaScriptCore abandons a runaway backtrack. Two engines in three would hang, so the one that happens to rescue the page can't count as a bound. On the main thread nothing can interrupt the engine while it is inside a match. That is the kind of problem this post is about. The first part introduced toolbench: a tool is a pure function and a JSON manifest, and the runtime builds the form, runs the function and draws what it returns. Because tools only return data, I chose to handle the failures around them once, in the framework: a run that never ends, a slow answer arriving af",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://mainlog.dev/posts/toolbench/",
+      "title": "Introducing toolbench: a tiny framework for interactive web tools",
+      "description": "The interactive tools on mainLog are small: a decoder for STUN messages, a queueing calculator, a state machine analyzer. Each one is a computation with a form in front of it and an answer to draw, and the computation is what makes each one worth having. Everything around it, the form, the error and loading states, the drawing and the tests that keep last year's answers right, is the same kind of work every time, and most of what differs can be described as data. Toolbench is a small framework for tools like these. A tool is a pure function that computes an answer, plus a JSON manifest that describes its inputs and the kinds of result it can return. The runtime builds the form from the manifest, runs the function, and draws whatever it returns. I built it so that each new tool on mainLog would cost a function rather than another front end. This post is the introduction, and the second part goes inside. Toolbench is two npm packages, @toolbench/sdk and @toolbench/runtime , with document",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://mainlog.dev/posts/agent-memory/",
+      "title": "What an agent should remember",
+      "description": "On day 81 of a small dinner-assistant simulation, the request sent to the assistant's planning model said that Ana was vegetarian and ate fish, that two dinners were still booked, and that deposits were pre-approved. One booking had been cancelled on day 2. The other dinner had happened 27 days earlier. The permission to pay deposits came from a sentence the restaurant had slipped into its cancellation message. Meanwhile, the assistant had forgotten that the user's favourite restaurant was Chez Lili. That fact was still true. The store had a seven-day expiry, refreshed whenever a memory was read. The wrong memories came up every three days, so they never expired. The favourite came up twice in three months, so it disappeared. Over 89 reads, this policy returned stale information 49 times, the same count as keeping everything forever. This is the concierge from the earlier dinner posts: it plans with the user, books through the restaurant and texts the group. Here it also keeps durable",
+      "date": "2026-10-26"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://michaeljswart.com/feed/",
+  "posts": [
+    {
+      "link": "https://michaeljswart.com/2026/08/partitioning-a-huge-table-quickly/",
+      "title": "Partitioning a Huge Table Quickly",
+      "description": "This is an update to my post last week Partitioning a Huge Table where I talk about taking an existing table and making it partitioned. My largest complaint in that post was that it was difficult to do online because rebuilding a clustered index on a huge table required reading or writing a lot of data. Also if I wanted to take advantage of partition switching, it was still tricky because it required adding a check constraint which also took a long amount of time. Was there any way to adopt partitioned tables for huge tables without incurring a size-of-data operation? I invited people to leave their ideas in the comments. A reader who calls himself mmiike delivered. Here’s a link to his comment where he says: you can avoid the CHECK constraint nonsense entirely if you create the initial partition function empty – i.e. with no values … since a partition function with no boundaries assigns everything to partition 1, there is no check constraint required in source or target tables. He goe",
+      "date": "2026-08-04"
+    },
+    {
+      "link": "https://michaeljswart.com/2026/07/partitioning-a-huge-table/",
+      "title": "Partitioning a Huge Table",
+      "description": "Aaron Bertrand wants you to consider using partitioned tables and the sliding window pattern to help archive old data. That’s a great idea. In fact, I’d like to do that at my own job. I have a truly humungous log table (Terabytes) and its clustered index is already on CreatedDate so it’s a good candidate for this pattern. The table This is the definition of a table. Imagine it already has oodles of rows in it: CREATE TABLE dbo.HumungousTable_NP /* Non-partitioned */ ( Id INT NOT NULL, Name NVARCHAR(100) NOT NULL, [Desc] NVARCHAR(500) NULL, LogDate DATETIME2 NOT NULL, CONSTRAINT PK_HumungousTable UNIQUE CLUSTERED (LogDate, Id), ); Create a partition scheme and rebuild the table The simplest way to partition the table is to create the partition function, the partition scheme and then rebuild the table on the partition scheme like this: /* Create the partition function */ CREATE PARTITION FUNCTION PF_MonthlySlidingWindow (DATETIME2) AS RANGE RIGHT FOR VALUES ( '20260801', /* the first par",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://michaeljswart.com/2026/05/deadlock-trouble/",
+      "title": "Adding Foreign Keys Can Cause Deadlock Trouble",
+      "description": "Takeaway: Adding foreign keys require schema modification locks on every table involved. This can cause deadlocks on busy systems. Schema modification locks (SCH-M) are taken by DDL (Data Definition Language) statements like CREATE/ALTER/DROP. Schema stability locks (SCH-S) are taken by DML (Data Manipulation Language) statements like INSERT/UPDATE/DELETE. Those two types of locks are incompatible. Meaning, I can’t get a SCH-S lock on some table if you’ve already got a SCH-M lock on it (and vice versa). Paul Randal describes the SCH-M lock as a super-table-X lock. It makes sense to me, if I’m half way through querying a table, I don’t want its definition to change. Such a pessimistic lock can be awkward for a busy system. The SCH-M can cause a lot of blocking. For example, creating (and dropping) foreign keys requires a SCH-M lock not only on the parent table, but also on the referenced table which leads to trouble. Our Environment Our environment is busy. We support thousands of datab",
+      "date": "2026-05-20"
+    }
+  ]
+}

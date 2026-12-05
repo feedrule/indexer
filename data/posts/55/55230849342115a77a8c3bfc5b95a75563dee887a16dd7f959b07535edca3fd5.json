@@ -1,0 +1,23 @@
+{
+  "url": "https://maharshi.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://maharshi.bearblog.dev/identity-tensors-in-cutedsl/",
+      "title": "Identity and ArithTuple Tensors in CuTeDSL",
+      "description": "Recently, I came across a strange concept called \"Identity Tensor\" while writing kernels in CuTeDSL, which is a tensor that maps a tensor's coordinate to itself. Sounds simple, but is it? Practically, it is used within CuTeDSL kernels for checking out of bounds computation, creating predicate tensors, and so on. In this blog, I'll write about my intuition of the identity tensor and why it feels kinda weird at first but makes sense later. Introduction Let's write a simple host function that takes a 2D tensor and prints the corresponding identity tensor. @cute . jit def test ( mX : cute . Tensor ): cute . printf ( \" \\n Global tensor mX: {} \" , mX ) idX = cute . make_identity_tensor ( mX . shape ) cute . printf ( \" \\n Identity tensor: {} \" , idX ) x = np . random . rand ( 14 * 1024 ) . reshape (( 14 , 1024 )) test ( from_dlpack ( x )) The above code prints: Global tensor mX: raw_ptr(0x000000003673a4d0: f64, generic, align<8>) o (14,1024):(1024,1) = ( 0.211140, 0.971345, 0.472651, 0.753005",
+      "date": "2026-04-25"
+    },
+    {
+      "link": "https://maharshi.bearblog.dev/optimizing-sgemv-cuda/",
+      "title": "Learning CUDA by optimizing matrix-vector multiplication (SGEMV) for cuBLAS-like performance - A worklog",
+      "description": "Matrix-vector multiplication is a foundational operation in linear algebra, where a matrix transforms an input vector into an output vector. This operation basically powers numerous fields including computer science and deep learning. Optimizing matrix-vector multiplication, especially in the context of GPU programming and CUDA can help us learn many new things. In this worklog, we will start by benchmarking cuBLAS 's matrix-vector multiplication performance then we will iteratively optimize it in CUDA to see how close we can get to cuBLAS. The intention is to not replace it, but to learn from it. The NVIDIA GPU used for this worklog is one GTX 1050Ti (that's all I have got right now). By the end of this worklog, we will achieve what the following figure shows: The full code is available on the GitHub repository: Optimizing SGEMV in CUDA If you want me to work together with you on deep learning models, inference, training, software development, custom CUDA kernels or something else the",
+      "date": "2025-01-18"
+    },
+    {
+      "link": "https://maharshi.bearblog.dev/contemplative-llms-prompt/",
+      "title": "Contemplative LLMs: Anxiety is all you need?",
+      "description": "Recently, I posted a prompt on X (formerly, Twitter) for Large Language Models like Claude sonnet, GPT-4o, Deepseek v3, and so on. The prompt instructs these models to 'contemplate' for a bit before providing the final answer, and it unexpectedly went viral. This is a short blog post on my thinking behind coming up with this prompt. Example output: You can find the full system prompt in this GitHub gist: Contemplative LLMs full prompt The inspiration It is clear that the next big thing to tackle in the field of language models seems to be \"reasoning\". OpenAI's latest models like o1 and o3 are a paradigm shift towards this idea. After trying the out the o1 model I was genuinely impressed by how much it 'thought' before responding to a user's query. In essence, the o1 model is trained with Reinforcement Learning (RL) on tasks that require heavy reasoning (coding, math, etc.) possibly using a 'verifier' model to evaluate the reasoning steps during training, and it uses something called te",
+      "date": "2025-01-09"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://munique.net/rss/",
+  "posts": [
+    {
+      "link": "https://munique.net/more-than-25-frames-per-second/",
+      "title": "More than 25 frames per second",
+      "description": "The MU Online client was never made to run fast. It was made for 25 frames per second, and that wasn't about the monitor: 25 fps was the unit of time of the whole game. Every animation step, every movement, every rotation and every effect assumed that one frame is one fixed slice of time. The constant is still in the code: constexpr double REFERENCE_FPS = 25.0; If you just remove the frame limit, the game doesn't get smoother - it gets faster. Characters run too fast, animations race, effects are over before you see them. One factor The idea of the fix is simple. Instead of asking \"how many frames have passed\", every calculation asks \"how much of a 25 fps frame has passed\": const double fpsRatio = (FPS <= 0.0) ? 0.0 : REFERENCE_FPS / FPS; FPS_ANIMATION_FACTOR = std::clamp((float)fpsRatio, 0.f, 1.f); At 25 fps the factor is 1, at 100 fps it's 0.25. Every per-frame change is multiplied by it, so the world moves at the same speed no matter how often it's drawn. The animation code, for exa",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://munique.net/measure-first/",
+      "title": "Measure first",
+      "description": "The plan had five items, ordered by expected benefit. The biggest cost wasn't on it. The plan OpenMU did a lot of work at startup which could just as well be done at build time. It compiled proxies for its plugin points with Roslyn, scanned every assembly for plugins, let Entity Framework Core build its models, and loaded the configuration with a JSON converter that discovered every type by reflection. So I wrote an epic: replace runtime code generation and reflection with build-time generators. Faster startup, faster logins, less memory, and errors at compile time instead of at use. It had five milestones, ordered by what I expected each to bring: plugin proxies and registries, generated JSON converters, compiled EF Core models, a batch loader instead of the big JSON query (\"only if the measurements justify it\"), and a handful of smaller reflection cleanups. And above all of them, one rule: before the first change, measure. The measurement tool So the first pull request didn't make an",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://munique.net/the-attribute-system-five-years-later/",
+      "title": "The Attribute System, five years later",
+      "description": "In April 2020 I claimed on this blog that OpenMU expresses the game's mechanics as data instead of as code, and I called that post the power of the attribute system . It's an easy claim to make while a system is young and the database holds three item options and a handful of relationships. Since then the complete Season 6 skill set has gone through it, including all six master skill trees. That's enough contact with the actual game to see whether the promise survived it. A short refresher For those who don't want to read the old post first, the vocabulary in three sentences. An attribute definition describes a kind of value - \"Strength\", \"Maximum Physical Damage\", \"Ice Resistance\". An attribute relationship says how one value feeds another (\"every point of Strength adds 1/4 to maximum damage\"), and an aggregate type says how it's applied: added to the raw value, multiplied, or added to the final value. Power-ups from items, buffs and passive skills plug into the same graph. The import",
+      "date": "2026-09-02"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://juanpabloaj.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://juanpabloaj.com",
+      "title": "Why log.Fatalf skips deferred functions in Go",
+      "description": "Using log.Fatalf in main can prevent deferred functions from running. log.Fatalf logs the message and then calls os.Exit(1). Unlike a normal return, os.Exit terminates the process immediately, so Go does not unwind the stack and pending defer statements are not executed. For example: package main import ( \"fmt\" \"log\" ) func main() { defer fmt.Println(\"cleanup executed\") fmt.Println(\"starting\") log.Fatalf(\"something went wrong\") } Go playground example . Output starting something went wrong The “cleanup executed” message is never printed because log.Fatalf terminates the process before the deferred function can run. A better pattern is to move the application logic into a function that returns an error: package main import ( \"errors\" \"fmt\" \"log\" ) func main() { if err := run(); err != nil { log.Fatalf(\"application failed: %v\", err) } } func run() error { defer fmt.Println(\"cleanup executed\") fmt.Println(\"starting\") return errors.New(\"something went wrong\") } Go playground example Output",
+      "date": "2026-10-04"
+    }
+  ]
+}

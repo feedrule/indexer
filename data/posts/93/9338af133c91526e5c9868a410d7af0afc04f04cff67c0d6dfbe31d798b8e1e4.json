@@ -1,0 +1,23 @@
+{
+  "url": "https://kddnewton.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://kddnewton.com/2026/01/06/exreg.html",
+      "title": "A Ruby Regular Expression Engine",
+      "description": "Recently I put some finishing touches on the exreg gem, a pure-Ruby implementation of a Unicode regular expression engine. It supports nearly all of the same functionality as Onigmo, the Ruby regular expression engine, with caveats listed in the README. Importantly however, it uses a Thompson-style NFA virtual machine, meaning it is immune to ReDoS caused by catastrophic backtracking. Background Most of the technical background for this can be found in Russ Cox’s excellent series of blog posts entitled Regular Expression Matching Can Be Simple And Fast . In short, traditional backtracking regular expression engines (like Onigmo) can be tricked into taking exponential time on certain pathological inputs. This is because they try to explore all possible paths through the NFA until they find a match, and in some cases the number of paths grows exponentially with the size of the input. Thompson-style NFA engines, on the other hand, simulate all possible paths in parallel, thus making their",
+      "date": "2026-01-06"
+    },
+    {
+      "link": "https://kddnewton.com/2025/12/25/psych-pure.html",
+      "title": "A Ruby YAML parser",
+      "description": "Recently I built the psych-pure gem, a pure-Ruby implementation of a YAML 1.2 parser and emitter. It fully conforms to the YAML 1.2 specification, passes the entire YAML test suite, and allows you to preserve comments when loading and dumping YAML documents. This post explains how and why. Motivation First, let’s talk about YAML. YAML is a surprisingly complex data serialization format. It supports a wide variety of data types and syntactic structures, making it both powerful and a huge pain to implement correctly. If you check out matrix.yaml.info you’ll see that very few of the YAML parsers in use fully conform to the YAML 1.2 spec. Notably, the one used by Ruby — libyaml — errors out on quite a few of the test cases. The slightly more modern libfyaml does much better, being one of the only implementations that actually conforms to the whole spec. Unfortunately it does not support Windows. So if you want to parse YAML in Ruby, the best option remains psych , a wrapper around libyaml",
+      "date": "2025-12-25"
+    },
+    {
+      "link": "https://kddnewton.com/2024/01/23/prism.html",
+      "title": "Prism: Ruby 3.3’s new error-tolerant parser",
+      "description": "Prism is a new library shipping as a default gem in Ruby 3.3.0 that provides access to the Prism parser, a new parser for the Ruby programming language. Prism is designed to be error tolerant, portable, maintainable, fast, and efficient. Usage To use the Prism parser through the Ruby bindings, you would require the prism library and the call any of the various parse methods on the Prism module. For example: require \"prism\" Prism . parse ( \"1 + 2\" ) This method will return to you a parse result object, which contains the syntax tree corresponding to the parsed source code, lists of errors, warnings, and comments, as well as various other metadata related to the parse operation. Importantly this method will always return a parse result (as opposed to raising an exception when a syntax error is found), which makes it suitable for working on source code that may contain syntax errors. History Prism was originally designed in 2021. It originated at Shopify, where the need for a fast and eff",
+      "date": "2024-01-23"
+    }
+  ]
+}

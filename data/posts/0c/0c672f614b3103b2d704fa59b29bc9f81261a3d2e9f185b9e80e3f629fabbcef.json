@@ -1,0 +1,23 @@
+{
+  "url": "https://camilo.matajira.com/?feed=rss2",
+  "posts": [
+    {
+      "link": "https://camilo.matajira.com/sysadmindb-in-rust/",
+      "title": "SysadminDB in Rust",
+      "description": "To learn Tokio and Axum, I just rewrote SysadminDB in Rust: https://github.com/camilomatajira/sysadmindb-rust The post SysadminDB in Rust appeared first on Camilo MATAJIRA .",
+      "date": "2026-05-26"
+    },
+    {
+      "link": "https://camilo.matajira.com/evaluating-adding-rust-pyo3-to-a-python-project/",
+      "title": "Evaluating the Use of Rust (PyO3) in a Python Project",
+      "description": "In this project, I evaluated the adoption of Rust (via PyO3) inside one of my personal projects, sysadmindb. The idea was to replace the main regex parser from Python’s re, to Rust’s regex crate. I benchmarked the current implementation and the proposed Rust version using pytest-benchmark. The results showed that the “pure” Python implementation was faster than Rust’s (~1.4x). After several trials and error, and further benchmarking, I concluded that for this specific regex (full of capturing groups) Python’s re is faster that Rusts regex crate, hence, independent of the FFI boundary overhead, the python implementation would always be more performant. About SysadminDB SysadminDB stores logs that can be queried using unix/linux powertools such as grep, sed and awk. The project is written in Python, and it contains a TCPServer to receive the logs, and an HTTPServer to query the logs. The database is Sqlite. The main task of the TCPServer is to receive, parse and insert logs into the data",
+      "date": "2026-05-22"
+    },
+    {
+      "link": "https://camilo.matajira.com/jed-v0-4/",
+      "title": "jed v0.5",
+      "description": "Available: https://github.com/camilomatajira/jed In this release, the main objective was to allow filters to be applied at any depth of the JSON , without having to specify the full path from the root. Examples In the following example, connectors.json contains around 1800 objects . We can print the first connector using the expression 0,0p . 0,0 is an Array Range , but how does it work if the key at the root is \"connectors\" and not the array itself? This is precisely what this release enables. Even though the Array Range does not match the root ( connectors ) (because it’s an object, and not an array), jed continues trying to match it recursively . As a result, 0,0 can then be applied to the array under \"connectors\" , and the filter is applied there. cat connectors.json| jed -e '0,0p' cat connectors.json | jed -e ' 0,0p ' { \"connectors\": [ { \"account_types\": [ \"checking\" ], \"account_usages\": [], \"auth_mechanism\": \"credentials\", \"available_auth_mechanisms\": [ \"webauth\", \"credentials\" ]",
+      "date": "2026-03-05"
+    }
+  ]
+}

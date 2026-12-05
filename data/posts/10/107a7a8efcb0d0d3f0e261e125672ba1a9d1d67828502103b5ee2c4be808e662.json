@@ -1,0 +1,23 @@
+{
+  "url": "https://jhooq.com/index.xml",
+  "posts": [
+    {
+      "link": "https://jhooq.com/terraform-console/",
+      "title": "terraform console: Evaluate Expressions, Functions and cidrsubnet Without Applying Anything (Terraform 1.17)",
+      "description": "TL;DR TL;DR terraform console evaluates one Terraform expression at a time against your configuration and state, and never modifies state. It needs no cloud credentials for pure functions such as cidrsubnet , format or lookup . Non-interactive use: echo 'cidrsubnet(\"10.0.0.0/16\", 8, 3)' | terraform console prints \"10.0.3.0/24\" . When you pipe several lines, only the output of the final line is printed unless an earlier line errors. Flags worth knowing: -var 'name=value' overrides a variable, -plan evaluates against a fresh plan instead of the saved state, -scope=module.child evaluates inside a child module. The console also holds the state lock while it is open. Limits you will hit: cidrsubnet with newbits 8 accepts a netnum from 0 to 255 only; 256 fails with \"prefix extension of 8 does not accommodate a subnet numbered 256\". Resource attributes that do not exist yet print (known after apply) . Not your exact case? If you are looping over subnets in a real configuration, read Terraform",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://jhooq.com/terraform-tls-private-key/",
+      "title": "Terraform tls_private_key: Generate SSH Keys and Self-Signed Certificates with the tls Provider (Terraform 1.17)",
+      "description": "TL;DR TL;DR tls_private_key generates a key pair in Terraform itself. algorithm accepts RSA , ECDSA or ED25519 ; rsa_bits defaults to 2048 and ecdsa_curve defaults to P224 . The private key is stored unencrypted in the state file. The provider documentation says so in a security notice, and I confirmed it: the marker BEGIN OPENSSH PRIVATE KEY appeared on 4 lines of terraform.tfstate . sensitive = true only hides the value in CLI output. Without it, a root module output that refers to the key fails with Output refers to sensitive values . local_file defaults to file mode 0777 ; local_sensitive_file defaults to 0700 . Set file_permission = \"0600\" for any private key. Changing algorithm replaces the key and everything that uses it (3 to add, 3 to destroy in my run). Not generating keys at all? Read how to generate an SSH key in Terraform or the Terraform index . What this post covers I wanted one lab that shows the whole story of generating keys and certificates in Terraform, with nothing",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://jhooq.com/stop-using-env-files-for-secrets/",
+      "title": "Stop Using .env Files for Secrets: Encrypt Them with sops and age Instead (Real Output, gitleaks Included)",
+      "description": "TL;DR A committed .env file never goes away. After git rm the password is still readable with git show <commit>:.env and git log -p . The only real fix is to rotate the secret. gitleaks finds it in milliseconds. In my run it scanned 105 bytes in 24 ms and reported 2 leaks (a Stripe-style key and a generic password); it exits with code 1, so a CI job or pre-commit hook can block the commit. sops plus age lets you commit secrets safely. The values become ENC[AES256_GCM,...] , the key names stay readable, and the diff of a changed password touches only that line plus the MAC and timestamp lines. Decrypt at deploy time, not on disk. sops exec-env prod.enc.env 'your-command' puts the values into the environment of one process and writes no plaintext file. Not your case? If your secrets live in Kubernetes, read Kubernetes Secrets first; if they live in Terraform state, read why the tfstate file should not be stored in git . Table of Content Why a .env file in git is a leak Install the tools",
+      "date": "2026-10-29"
+    }
+  ]
+}

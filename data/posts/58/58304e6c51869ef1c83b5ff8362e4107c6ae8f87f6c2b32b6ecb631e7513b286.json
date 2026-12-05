@@ -1,0 +1,23 @@
+{
+  "url": "https://dave.cheney.net/feed",
+  "posts": [
+    {
+      "link": "https://dave.cheney.net/2025/12/18/pop-quiz-what-time-was-it",
+      "title": "Pop quiz: what time was it?",
+      "description": "Here’s a small quiz derived from some incorrect advice from an AI coding assistant. package main import ( \"fmt\" \"time\" ) func main() { fmt.Println(time.Now()) defer fmt.Println(time.Now()) time.Sleep(10 * time.Second) } This program prints two timestamps; will they be a. Roughly the same time (ie, the same second) b. Roughly 10 seconds apart c. Something else Answer after the fold The answer is a, the timestamps will be approximately the same (modulo the tiny amount of time between two sequential calls to time.Now() ). But why? In Go, the arguments to any function are evaluated before the function is called. When applied to defer statements, the second time.Now() is evaluated immediately, then printed after the delay. To cause the time.Now() evaluation to be deferred until the defer block runs, this syntax should be used defer func() { fmt.Println(time.Now()) }() This is a trivial example, but a more common occurrence of this bug can show up in logging and metrics collection, for examp",
+      "date": "2025-12-18"
+    },
+    {
+      "link": "https://dave.cheney.net/2025/11/27/pointer-pop-quiz",
+      "title": "Pointer pop quiz",
+      "description": "Here’s a silly example extracted from real code. package main import \"fmt\" type Location int const ( KITCHEN Location = iota BATHROOM ) type Ingredient struct { name string location Location } func (i *Ingredient) Location() *Location { return &i.location } func main() { sausage := Ingredient{name: \"bratwurst\", location: KITCHEN} legume := Ingredient{name: \"chic pea\", location: KITCHEN} fmt.Println(sausage.Location() == legume.Location()) } Does this program print true or false ? The program prints false . Two ingredient’s locations are not the same even if they were initialised from the same constant because the Location() method returns the address of the receivers location field. As each ingredient occupies a unique location in memory, the address of i.location will be unique, even though the contents are not. The moral of the story, returning the address of a value type, a string, or even a slice, and certainly a map, is unusual, and generally requires exceptional circumstances. Le",
+      "date": "2025-11-27"
+    },
+    {
+      "link": "https://dave.cheney.net/2024/02/22/microblog-testmain-can-cause-one-to-question-reality",
+      "title": "Microblog: TestMain can cause one to question reality",
+      "description": "This morning a one line change had several of us tearing up the fabric of reality trying to understand why a failing test wasn’t failing, or, in fact, being run at all. Increasingly frantic efforts to upgrade/downgrade Go, run the tests on another machine, run the tests in CI, all served to only unnerve us further. Can you spot the bug? package gosh_darn_important_test import ( \"testing\" \"go.uber.org/goleak\" ) func TestMain(m *testing.M) { // goleak.VerifyTestMain(m) } ... TestMain is intended to be a middleware (so to speak) between the go test test runner and the Test functions in a package. The goleak check had recently been commented out (not surprisingly because of yet another logging library that spawns goroutines in the background) which meant that TestMain no longer called, indirectly, m.Run to execute any tests.",
+      "date": "2024-02-21"
+    }
+  ]
+}

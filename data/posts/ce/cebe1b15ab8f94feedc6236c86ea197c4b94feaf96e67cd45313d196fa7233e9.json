@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.mecheye.net/feed/",
+  "posts": [
+    {
+      "link": "https://blog.mecheye.net/2026/11/pre-multiplied-alpha-will-keep-getting-rediscovered/",
+      "title": "Pre-multiplied Alpha will keep getting rediscovered",
+      "description": "When blending transparent objects in graphics, we need to combine the color of the current pixel (the “source”) with the background color (the “destination”), so a pixel with 25% transparent will mix: out.rgb = src.rgb*0.25 + dst.rgb*0.75 . This is normally calculated by a fixed-function state called the blend unit , and there’s only a limited configuration for how to set things up. Normally, we put the “transparency amount” inside the alpha channel of the pixel, and set SrcFactor = SrcAlpha and DstFactor = OneMinusSrcAlpha, which gives us a generalized version of the equation above: out.rgb = src.rgb*src.a + dst.rgb*(1-src.a) . In a classic fixed-function world, this makes perfect sense, but in a world with powerful programmable shaders, you might notice that src.rgb*src.a as being a bit funny, as that’s something we can do ourselves in our shaders. So, from a code cleanliness perspective, moving the src.rgb*src.a part into the shader is easy to do, and relatively free. We cannot do t",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://blog.mecheye.net/2024/10/the-ultimate-guide-to-matrix-multiplication-and-ordering/",
+      "title": "The Ultimate Guide to Matrix Multiplication and Ordering",
+      "description": "Matrix multiplication in graphics APIs is ridiculously confusing. People are often confused about the right order of multiplying their matrices, and about row-major, column-major, pre-multiplication, post-multiplication, row vectors and column vectors, and transposing. I plan for this to be the last resource you’ll never need to check. Why do we use matrices? If matrices are so confusing, why do we even use them in the first place? Our goal with using matrices in graphics is using them to transform objects in space, or to transform space itself. If we imagine a cube with some X, Y, and Z coordinates, we can translate that cube along the X axis by 5 units by adding a constant 5: x' = x + 5 If we wanted to scale the cube by 2, we can multiply by 2: x' = 2x These are both very simple forms of transformations. So why go more complicated and use matrices? Well, let’s introduce rotation. Scaling and translating happen along a single axis, while rotation happens within a plane. Rotating a poi",
+      "date": "2024-10-13"
+    },
+    {
+      "link": "https://blog.mecheye.net/2023/09/how-to-write-a-renderer-for-modern-apis/",
+      "title": "How to write a renderer for modern graphics APIs",
+      "description": "Tell me if this sounds familiar. You want to write a renderer. OpenGL seems beginner-friendly, and there’s lots of tutorials for you to get started, but you also know it’s deprecated, kind of dead, and mocked; not for “real graphics programmers”, whatever that means. Its replacement, Vulkan, seems daunting and scary to learn, tutorials seem to spin for hours without seeing a single pixel on the screen, and by the time you’re done, you’re no closer to making that low-latency twitchy multiplayer FPS game you’ve always wanted to make. You might have heard things like “the boilerplate is mostly front-loaded. Sure, it takes 5,000 lines of code to draw one triangle, but then it only takes 5,100 lines of code to draw a giant city full of animated NPCs with flying cars and HDR and bloom and god rays and …” Except, if you’ve tried it, especially having learned from a tutorial, that’s really not quite true. Technically, there might only still be 5,100 lines of code, but you need to change them i",
+      "date": "2023-09-03"
+    }
+  ]
+}

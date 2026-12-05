@@ -1,0 +1,23 @@
+{
+  "url": "https://loige.co/rss.xml",
+  "posts": [
+    {
+      "link": "https://loige.co/orchestrating-bedrock-batch-inference-with-lambda-durable-functions/",
+      "title": "Orchestrating Bedrock batch inference with Lambda durable functions",
+      "description": "Recently I worked on a project where I had to push 6,156 scanned PDF documents through a vision-capable LLM to extract 10 structured fields per document. The interesting part of this process is that nobody was sitting in front of a browser waiting for this task to finish. So the process didn’t need to be particularly fast or interactive. I just needed the whole pile processed accurately and the results to be saved somewhere when it was done. My first instinct was simply to write a script that loops over the source files (perhaps with some configurable level of concurrency) and calls the inference API on each document with a very specific prompt. It would have worked, except I would have ended up paying full price per token, fighting rate limits and throttling, and babysitting retries for hours. Instead, I stumbled onto a not-so-widely-known feature of Amazon Bedrock called batch inference , which lets you run large offline LLM workloads at roughly half the on-demand price while AWS han",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://loige.co/hidden-design-compromises-of-docker-layers/",
+      "title": "The hidden design compromises of Docker layers",
+      "description": "The other week I was looking into some Docker shenanigans, specifically SOCI (Seekable OCI). In a nutshell, SOCI builds an index of the contents of your container image layers, so that a container can start before the whole image has been downloaded, and the files it needs are lazily fetched as they are accessed. (Spoiler: there will probably be an AWS Bites episode about SOCI soon, so stay tuned there if you are curious.) While reading about compressed layers, indexes and lazy loading, I started poking at my own understanding of Docker images. And I didn’t love what I found. I have been using Docker for years. I could happily tell you that “an image is made of a stack of immutable layers” and I would probably even draw you a nice diagram with some boxes stacked on top of each other. But if you asked me what those layers actually contain , my answer would get hand-wavy pretty quickly. One question in particular got stuck in my head: If Docker layers are basically tar archives applied o",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://loige.co/writing-middlewares-for-rust-lambda-functions/",
+      "title": "Writing middlewares for Rust Lambda functions",
+      "description": "There is one pattern that has been my secret sauce for AWS Lambda code for almost as long as I have been writing AWS Lambda code: the middleware pattern . If you have touched a modern web framework in the last decade (Express, Fastify, NestJS, Laravel, Django, Rails, FastAPI, … take your pick), you have almost certainly used this pattern, probably without even noticing. It is everywhere, and I love it! I love it so much that, back in 2017, I started an open source project called Middy just to bring a fully fledged middleware engine to Node.js Lambdas. Today, Middy is widely used in the Node.js serverless ecosystem, and the pattern has been recognised as incredibly useful for keeping Lambda handlers clean and maintainable (huge props to the Middy community, and especially to Will Farrell , who has maintained and grown the project for years). Recently I was building a rate limiter middleware for a Rust Lambda project at work, and I realised the generalised version of what I learned would",
+      "date": "2026-05-03"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://tilde.cat/atom.xml",
+  "posts": [
+    {
+      "link": "https://tilde.cat/posts/aoc-2018",
+      "title": "Advent Of Code 2018",
+      "description": "As usual this time of a year I'm attending Advent of Code. Since I'm learning CL this time I will try to solve all tasks in CL. In this post I will document my findings and failures and you can always check code here. Day 1 - Chronal Calibration First part of day one essentially asks us to sum list of integers. If we know how to parse input (you will see in a moment that I failed to do that correctly) it's just a matter of applying + to that list: (defun solve-day1-part1 (input) (apply #'+ input)) So that's first part solved. In the second part we need to find first frequency that is repeated. To solve that I maintain current frequency and set of seen frequencies: (defun solve-day1-part2 (input) (let ((seen (make-hash-table)) (current 0)) (setf (gethash current seen) t) (loop do (loop for e in input do (setf current (+ current e)) (if (gethash current seen) (return-from solve-day1-part2 current)) (setf (gethash current seen) t))))) It seem correct but result was incorrect. What did I w",
+      "date": "2026-10-24"
+    },
+    {
+      "link": "https://tilde.cat/posts/2d-shadow-casting-in-love",
+      "title": "2d shadow casting in LÖVE",
+      "description": "Recently, with all the crazy stuff happening in the world, I decided to play around with something fun for a change. I can't control the outside world, but at least I can control what I do for fun. Which is why I decided to play around with LÖVE2D . It's a, really easy to pick up, game development framework based on top of a couple of C libraries (e.g. SDL ) and exposed using Lua (via luajit ). As the name suggests, LÖVE is great at 2d and this is what I'm going to stick with for now. The first thing I decided to implement is 2d lights/shadow casting. To be honest, nothing I will write here will be new or groundbreaking - this is an old technique. In fact, it was already explained probably countless of times, and I can recommend this explanation. Having said that, what better way to build your own understanding than to explain the concept yourself? First, let's see the completed thing. As you can see, there is a light source which is in the center of a spot light. And there is some geo",
+      "date": "2026-10-24"
+    },
+    {
+      "link": "https://tilde.cat/posts/cost-of-includes",
+      "title": "Cost of includes",
+      "description": "For each src/.cc file there is detailed log in logs/.cc.txt with: strace summary of syscalls times and number of executions wall clock time it took to compile number of header locations which whare tried number of opened (not unique) headers number of headers according to gcc -M Compilation was done with -Os using g++ (Ubuntu 4.8.2-19ubuntu1) 4.8.2 Summary: src/all.cc % time seconds usecs/call calls errors syscall ------ ----------- ----------- --------- --------- ---------------- 69.13 0.280109 7 39941 6178 lstat 17.69 0.071678 9 7798 6200 open 4.00 0.016206 10 1650 read 2.81 0.011378 7 1598 close real 4.93 tried to open 7700 headers opened 1555 headers depends on 968 headers src/bind.cc % time seconds usecs/call calls errors syscall ------ ----------- ----------- --------- --------- ---------------- 61.35 0.024457 7 3545 517 lstat 16.09 0.006413 9 696 539 open 4.96 0.001977 13 156 read 2.91 0.001160 7 157 close real 0.31 tried to open 617 headers opened 118 headers depends on 108 hea",
+      "date": "2026-10-24"
+    }
+  ]
+}

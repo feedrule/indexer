@@ -1,0 +1,23 @@
+{
+  "url": "https://sayak.dev/blog.xml",
+  "posts": [
+    {
+      "link": "https://sayak.dev/posts/kv-flow.html",
+      "title": "KV Caching in Flow Models",
+      "description": "KV caching [1] stores the key and value tensors from tokens a transformer has already processed. When generating the next token, the model computes keys and values only for that new token and reuses the cached ones for earlier tokens. This speeds up generation, especially for long sequences, but the cache uses memory that grows with sequence length. Historically, KV caching has always been linked to autoregressive models (like language models) where the token being generated can only attend to the previous tokens. So, the information flow is unidirectional here (left-to-right). The type of attention used here is causal. We enforce causality through a causal mask. # Pseudo code. Don't chase me if it doesn't run. def attention(x, cache = None ): q = project_q(x) k = project_k(x) v = project_v(x) if cache is not None : k = concat(cache.keys, k, dim = \"sequence\" ) v = concat(cache.values, v, dim = \"sequence\" ) scores = (q @ k.transpose( - 2 , - 1 )) / sqrt(head_dim) scores = apply_causal_m",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://sayak.dev/posts/strix-halo.html",
+      "title": "Up to speed with the AMD Strix Halo",
+      "description": "A few days back, AMD gifted me a GMKtec EVO-X2 so that I could do some of my compute-heavy work locally. NVIDIA did something similar with their DGX Spark a few months back, and using it in my regular tasks has been very productive. For those who’re unfamiliar with EVO-X2, it’s a mini-PC equipped with an AMD Ryzen AI Max+ 395 (also known as “Strix Halo”) processor, ideal for local AI development work. I found the onboarding experience for the EVO-X2 far less seamless than that of the DGX Spark, and I encountered some rough edges along the way. This is why I decided to write a short post documenting my setup experience and my process of getting up to speed with the device. Snap of the EVO-X2 device, captured by my friend Sourav. The rest of this post’s sections come from a setup and development experience I shared with my friend Sourav at his residence. Booting up To boot it up, the recommended path is to connect the device to a monitor, keyboard, and mouse. When the device is turned on",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://sayak.dev/posts/flow-optim.html",
+      "title": "Optimizing the Full Stack: Thoughts with Image and Video Generation Models",
+      "description": "This post has an accompanying talk I gave at the MIT BCS department. Watch the video here . For the past few years, the space of synthetic image and video generation has been on the rise. The results have been nothing short of extraordinary, and they continue to get better. At the center of this revolution lies a class of models – flow-matching – known for its unique framework to connect noise to data through a straight line 1 [1] . Typically, these generative models take different forms of input conditions, and natural language is perhaps the most popular one. Being able to generate images and videos just from natural language descriptions is liberating. You may already recall some popular models / organizations in this line: DALL-E 3, Stable Diffusion, Flux, Pika, Midjourney, etc. You may also know them to be “diffusion models” [2] . Flow-matching subsumes diffusion as a special case [1] . This means that the principles and optimizations discussed for flow-based models are often dire",
+      "date": "2025-08-11"
+    }
+  ]
+}

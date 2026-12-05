@@ -1,0 +1,23 @@
+{
+  "url": "https://haseebmajid.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://haseebmajid.dev/posts/2026-11-26-nix-dev-shell-vs-docker-image-on-gitlab-ci/",
+      "title": "Nix Dev Shell vs Docker Image on GitLab CI",
+      "description": "My GitLab runner runs on a NixOS VPS and mounts the host’s Nix store into every job container, to speed up jobs by sharing nix deps between them. My CI jobs use a Docker image built from my Nix code, which duplicates some of those same deps into the image. In theory I can move to much smaller images, or drop the image altogether, and specify the deps in a nix dev shell instead. The Docker Image The CI image is built with dockerTools.buildImage , with the deps I need baked in: snippet.nix { pkgs , ... }: pkgs . dockerTools . buildImage { name = \"lettucego-dev\" ; tag = \"latest\" ; copyToRoot = pkgs . buildEnv { name = \"root\" ; pathsToLink = [ \"/bin\" ]; paths = with pkgs ; [ bash coreutils curl procps ]; }; } nix 17 lines \"snippet.nix\" 17L What the Mount Does Recently one of my CI jobs started failing with /bin/curl: No such file or directory . Curl was definitely in the image, the exact same image ran fine on my laptop with Docker. You can see the difference by running the image with and",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://haseebmajid.dev/posts/2026-11-20-til-how-to-combine-audio-and-video-without-re-encoding/",
+      "title": "TIL - How to Combine Audio and Video Without Re-encoding",
+      "description": "Recently I had some recordings where the audio and video were downloaded as separate files. I wanted to combine them into one MP4 without having to re-encode everything. You can do this with ffmpeg using -c copy 1 : snippet.sh ffmpeg -n -i video.mp4 -i audio.mp4 \\ -map 0:v:0 -map 1:a:0 -c copy combined.mp4 bash 2 lines \"snippet.sh\" 2L The -map 0:v:0 takes the first video stream from the first file, and -map 1:a:0 takes the first audio stream from the second file. -c copy copies both streams without re-encoding, so there is no quality loss from encoding again. The -n stops ffmpeg from overwriting an existing output file. Note the codecs need to be supported by the output container. In my case the video was H.264 and the audio was AAC, which both work in an MP4. That’s it! https://ffmpeg.org/ffmpeg.html#Streamcopy ↩︎",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://haseebmajid.dev/posts/2026-11-17-how-i-generate-open-graph-images-with-hugo/",
+      "title": "How I Generate Open Graph Images With Hugo",
+      "description": "I’ve been using tcardgen to generate the cover images for my posts. It works, but it’s another command to remember to run whenever I write a new post, and the generated images end up committed to the repo. Also it was some code I needed to “maintain”, I’m always a fan of deleting code. Recently, as part of redesigning my blog, I moved to generating the OG images with Hugo at build time instead. So lets see how I did that: Assets First we need two assets, a font and a background image: snippet.txt assets/ ├── fonts/ │ └── SchibstedGrotesk-Bold.ttf └── og/ └── base.png text 5 lines \"snippet.txt\" 5L The background is just a solid colour, 1200x630, the size social sites expect for card images. snippet.sh mkdir -p assets/og assets/fonts magick -size 1200x630 xc: '#1e1e2e' PNG32:assets/og/base.png bash 2 lines \"snippet.sh\" 2L Generate the Image Then a partial, layouts/partials/og-image.html , which draws the text on top of the background: snippet.html {{- $background := resources .Get \"og/ba",
+      "date": "2026-11-17"
+    }
+  ]
+}

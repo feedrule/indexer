@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.cyplo.dev/index.rss",
+  "posts": [
+    {
+      "link": "https://blog.cyplo.dev/stopping-systemd-services-under-memory-pressure.html",
+      "title": "Stopping systemd services under memory pressure",
+      "description": "Do you have your \"favourite\" server that is responsible for just a tiny number too many things ? I know I have one, it's my CI runner, but also serves as a platform to experiment with local LLMs, but also is a Nix builder for all other machines I have. Lots of responsiblities ! Luckily, I don't need it to do all of those things at the same time, it just didn't know that previously. I would run a local build, it would get sent to that machine, but that machine would have e.g. an LLM loaded in memory and the build would OOM. I would then need to go there, stop the LLM service and restart the build. What if a computer could do it all by itself ?! I present to you - a simple service that monitors available memory and based on that starts and stops other services dynamically. The code is in Nix, that helps with keeping the service code and definition in one place, making sure paths make sense etc. However, there is nothing fundamentally Nix specific to the service itself, you can just take",
+      "date": "2025-12-15"
+    },
+    {
+      "link": "https://blog.cyplo.dev/long-posts-in-mastodon-but-now-declarative.html",
+      "title": "Long posts in Mastodon, but now declarative !",
+      "description": "So much to say on the Fediverse and so little characters of text per post ! Well, at least on Mastodon. But fear not - someone smarter than me figured out what files to patch to increase the limit . As I am increasingly lazy, I dreaded the change as it would mean I would need to reapply the patch whenever I redeploy the server, which is more often than I want to admit. Nix to the rescue ! { pkgs, inputs, ... }: let mastodonCharacterLimit = 5000; mastodonBase = inputs.nixpkgs-nixos-unstable.legacyPackages.${pkgs.system}.mastodon; package = mastodonBase.overrideAttrs (old: { postPatch = (old.postPatch or \"\") + '' substituteInPlace app/javascript/mastodon/features/compose/containers/compose_form_container.js \\ --replace-fail \"max_characters'], 500)\" \"max_characters'], ${toString mastodonCharacterLimit})\" substituteInPlace app/validators/status_length_validator.rb \\ --replace-fail \"MAX_CHARS = 500\" \"MAX_CHARS = ${toString mastodonCharacterLimit}\" ''; }); in { services.mastodon = { enable =",
+      "date": "2025-12-06"
+    },
+    {
+      "link": "https://blog.cyplo.dev/creating-a-base-oci-image-for-nix-flake-builds-within-gitea-forgejo.html",
+      "title": "Creating a base OCI image for Nix flake builds within Gitea/Forgejo",
+      "description": "I've been moving more and more of my infrastructure to be self-hosted recently. Part of that involves setting up CI jobs for testing and publishing artifacts, mostly rust crates but also this very blog. I really wanted to re-use my existing Nix flakes for those projects, this way I know my local dev env would be the same env then used on CI . I am self-hosting a Gitea instance (will probably be migrating to Forgejo) and it uses a CI system built to resemble Github actions - basically you run your jobs as containers and within those you can run arbitrary commands. You can also take advantage of the existing ecosystem of actions . I wanted a base image that would have on one hand nix with flakes enabled but on the other hand would be compatible with running popular actions from other authors. This meant having nix , git but also nodejs available amongts other things. I couldn't find one that would have both, so I built one ! I'm building on top of the definitions from docker-nixpkgs and",
+      "date": "2023-09-18"
+    }
+  ]
+}

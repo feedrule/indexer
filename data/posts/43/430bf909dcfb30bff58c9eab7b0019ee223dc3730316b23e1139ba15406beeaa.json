@@ -1,0 +1,23 @@
+{
+  "url": "https://kenhys.hatenablog.jp/feed/category/PlanetDebian",
+  "posts": [
+    {
+      "link": "https://kenhys.hatenablog.jp/entry/2026/10/07/214713",
+      "title": "Testing Japanese IMEs on virtual desktops with virt-japanese-desktop",
+      "description": "Japanese input method editors (IMEs) such as Mozc are essential for typing Japanese (yes, skk, anthy and more, but it's out-of-scope in this article). Testing them is a surprisingly fiddly job: an IME behaves differently depending on the desktop environment (GNOME, KDE, Xfce, Budgie), the input framework (ibus, fcitx5, uim), and the Wayland or X11 session. Setting up a fresh VM for every combination from scratch is slow and repetitive, and breaking your host's environment while experimenting is no fun. virt-japanese-desktop is a small set of toy scripts that solves exactly this problem. It builds ready-to-use virtual machines - each with a desktop environment and a Japanese IME already installed and configured - so you can start typing Japanese within a minute of booting, and throw the whole thing away without any impact on your host. What it gives you A single make command produces a qcow2 image that combines one of four desktops with one of three IMEs: ibus-mozc fcitx5-mozc uim-mozc",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://kenhys.hatenablog.jp/entry/2026/09/19/173344",
+      "title": "Building with dh-bazel, buildsystem support for debhelper experiment updates",
+      "description": "Introduction After bazel-bootstrap 7.7.1 was landed into Debian unstable, I'm working on packaging newer Mozc (Most famous Japanese input method editor) with Bazel. Here is the blog entry initial efforts to build Mozc with Bazel at that time. kenhys.hatenablog.jp Then, I've shared implementing PoC dh-bazel experiment. See why dh-bazel is needed, and prototype about dh-bazel . kenhys.hatenablog.jp As a Bazel beginner, want to know what should pass to Bazel, what should not pass to Bazel. What is improved in recent dh-bazel? In the previous versions of dh-bazel , it supports only basic features to build with Bazel as a thin wrapper. %: dh $@ --buildsystem=bazel override_dh_auto_build: dh_auto_build -- //:hello Now, with recent changes, it supports the following environment variables to resolve required system libraries in dynamically. salsa.debian.org DH_BAZEL_OVERRIDE_MODULE It search the specified modules from bundled dummy modules in dh-bazel . It accept ',' separated paramesters. (e.",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://kenhys.hatenablog.jp/entry/2026/09/17/215331",
+      "title": "Building Mozc with dh-bazel, buildsystem support for debhelper",
+      "description": "Introduction After bazel-bootstrap 7.7.1 was landed into Debian unstable, I'm working on packaging newer Mozc (Most famous Japanese input method editor) with Bazel. Here is the blog entry initial efforts to build Mozc with Bazel at that time. kenhys.hatenablog.jp Why dh-bazel? After that, newer Mozc packages are uploaded into experimental and moved to testing phase on experimental now. mozc - Debian Package Tracker When started packaging efforts for newer Mozc with Bazel, I'm a newbie to do it. Now I've got a knowledge to do it a bit, I want to know best practice on packaging X on Debian with Bazel furturmore. Usually there are dh-X for buildsystem X on Debian, but it's not true for Bazel as far as I know. This is why I had started to write dh-bazel. I've wrote initial dh-bazel prototype and post a mail to debian-bazel ML. lists.debian.org dh-bazel supports the following way: %: dh $@ --buildsystem=bazel override_dh_auto_build: dh_auto_build -- //:hello If you want to build source unde",
+      "date": "2026-09-17"
+    }
+  ]
+}

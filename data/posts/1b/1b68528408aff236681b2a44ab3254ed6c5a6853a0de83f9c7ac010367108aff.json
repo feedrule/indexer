@@ -1,0 +1,23 @@
+{
+  "url": "https://lukket.me/atom/",
+  "posts": [
+    {
+      "link": "https://lukket.me/securely-storing-git-passwords-in-wsl2/",
+      "title": "Bit #6: Securely storing Git passwords in WSL2",
+      "description": "Update 2026-10-08: Before Git for Windows v2.56.0 (released 2026-09-28), the credential manager lived at C:\\Program Files\\Git\\mingw64\\bin\\git-credential-manager.exe instead of ...\\ucrt64\\bin\\... . Storing Git passwords securely in WSL2 can be quite challenging, as there is no default credential store like those available on macOS and Windows. 1 However, if we have a working Git installation on Windows, we can simply use its Git Credential Manager, which by default utilizes the Windows Credential Manager as the credential store. git config --replace-all --global credential.helper \"/mnt/c/Program\\ Files/Git/ucrt64/bin/git-credential-manager.exe\" References and notes See the Git Credential Manager (GCM) documentation about credential stores. ↩",
+      "date": "2026-10-08"
+    },
+    {
+      "link": "https://lukket.me/increasing-the-output-readability-of-dockers-container-list-command/",
+      "title": "Bit #7: Increasing the output readability of Docker's container list command",
+      "description": "Working regularly with Docker on the command line often means running docker ps to list containers. But the output of this command can become quite overwhelming. Especially on small screens, especially on remote terminal sessions, especially when image or command names are quite long. $ docker ps CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES 8fbf0b720857 registry.docker.evil.corp/platform-engineering/internal-tooling/l ab/agent-daemon:latest \"/entrypoint.sh\" 10 days ago Up About an hou r agent-daemon f36f28350a72 meyay/languagetool:6.6 \"/sbin/tini -g -e 14…\" 4 months ago Up About an hou r ( healthy ) 0 .0.0.0:8081->8081/tcp, [ :: ] :8081->8081/tcp languagetool 41679cac8b4c mcr.microsoft.com/mssql/server:2022-CU20-ubuntu-22.04 \"/opt/mssql/bin/cust…\" 7 months ago Up About an hou r 0 .0.0.0:1433->1433/tcp, [ :: ] :1433->1433/tcp database Luckily, we can format the output. But unfortunately the required Go template syntax isn't something lazy command-line users want to deal with. W",
+      "date": "2026-07-10"
+    },
+    {
+      "link": "https://lukket.me/using-bitwardens-ssh-agent-in-wsl2/",
+      "title": "Bit #5: Using Bitwarden's SSH agent in WSL2",
+      "description": "All desktop clients of Bitwarden ship with a built-in SSH agent. After enabling it in the settings, we can use our SSH keys, which are securely stored in Bitwarden, for SSH authentication. To use Bitwarden's SSH agent in WSL2, we can forward the SSH agent from Windows to WSL2. With npiperelay , we can easily access Windows named pipes. Using socat , we can bridge the SSH agent in our WSL2 environment to the Windows SSH agent. Download npiperelay from GitHub. Windows x86 Windows amd64 Extract the npiperelay.exe binary to a folder of our choice, e.g., C:\\npiperelay.exe . Make the npiperelay.exe binary accessible from WSL2. sudo ln -s /mnt/c/npiperelay.exe /usr/local/bin/npiperelay.exe Add the following code snippet to our ~/.bashrc or ~/.zshrc to set up the SSH agent socket and start socat if the socket is not active. export SSH_AUTH_SOCK = \" $HOME /.ssh/agent.sock\" # Check if the SSH agent socket is active; if not, recreate it if ! ss -a 2 >/dev/null | grep -q \" $SSH_AUTH_SOCK \" ; then",
+      "date": "2026-06-11"
+    }
+  ]
+}

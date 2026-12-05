@@ -1,0 +1,23 @@
+{
+  "url": "https://join.piefed.social/feed/",
+  "posts": [
+    {
+      "link": "https://join.piefed.social/2026/11/17/keywords-for-use-with-piefeds-auto-ban-system/",
+      "title": "Keywords for use with PieFed’s auto-ban system",
+      "description": "When someone creates a post in a community on PieFed, copies of it are sent out to thousands of servers. Spammers love this because it’s effectively a spam amplification device. When an admin on the spammer’s instance bans them, their spam posts are removed on all servers. Or if a community moderator on the instance hosting the community the spam was posted into deletes the spam, it’s removed from all servers. No problem, so far. But when the spammer’s admin is absent, or the community moderators are absent, it falls to the admins on every receiving server to manually and individually clean up the spam, on each server, separately. Half the time this doesn’t happen because the admins there are absent / burntout / etc. So quite often, in some places, the spam remains. To reduce the burden of cleaning up this kind of spam, where the source admins and the community admins don’t react, PieFed v1.9 added an ‘auto ban’ feature, where instance admins can designate other instances to monitor fo",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://join.piefed.social/2026/10/11/reducing-piefed-ram-usage/",
+      "title": "Reducing PieFed RAM usage",
+      "description": "PieFed 1.8 introduces two new environment variables that you can set to reduce the amount of RAM PieFed uses on the server. PieFed comes with “mid-range” default settings, suitable for an instance of up to 100 people. But the vast majority of instances are less than that and many are for a single user so in those cases the defaults are overkill by a large margin. After changing any of these (in .env.docker or .env files) you will need to restart your containers or services. App workers ‘gunicorn’ is the piece of software that PieFed uses to interface with the web and the number of gunicorn processes we run determines how many concurrent users an instance can have (even if you have 50 weekly active users, most likely only a couple will be using it at a time). For a low number of users you only need 1 or 2 workers. GUNICORN_WORKERS = 2 PieFed defaults to 4 workers or the number of cores your server has divided by two, whichever is greater. So there’s an opportunity to at least halve the",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://join.piefed.social/2026/10/11/reducing-piefed-storage-usage/",
+      "title": "Reducing PieFed storage usage",
+      "description": "Some PieFed instances will have been running for a couple of years now, and content will have been piling up quite a bit. Here are some tips that can significantly change the picture. Don’t make copies of remote media PieFed keeps copies of post images, author avatars, community icons locally, separate from the origin server they came from. This is good for privacy because then viewers of the posts won’t make requests to the origin servers but it does mean a lot of ‘wasted’ storage. You can turn it off at /admin/misc: Don’t keep posts forever Many communities have content that almost no one will look at once it is old so there is no need to keep the posts within forever. To find good candidates for trimming, go to /admin/communities?sort_by=post_count+DESC and edit each one to set it’s “Retain content” value to something other than ‘Forever’. Post trimming happens during the daily cron job that does tidy-ups in the background so make sure you have this working. There will be a warning",
+      "date": "2026-10-11"
+    }
+  ]
+}

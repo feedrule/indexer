@@ -1,0 +1,23 @@
+{
+  "url": "https://david.newgas.net/feed/",
+  "posts": [
+    {
+      "link": "https://david.newgas.net/did-my-old-job-only-exist-because-of-fraud/",
+      "title": "Did my old job only exist because of fraud?",
+      "description": "Early in my software engineering career, the UK-based startup I worked at, GenieDB, was taken over by a US Venture Capital fund, Frost VP, owned by Stuart Frost. I was functionally the only piece that came to the US. The code was rebuilt, the rest of the team eventually rotated out, even the core strategy was replaced. But I was early in my career and excited to be working in the VC tech-startup world. I ended up making my life in the US, so this was a pretty pivotal phase in my life. For a while I lived the start-up life: building rapidly and playing Foosball 1 . GenieDB actively rejected revenue opportunities ( a la Silicon Valley ) with the aim of getting acquired for pioneering technology. We limped along for years with never more than 3 customers, even when big-tech and eventually open-source did what we tried to do better than us. I left with mixed feelings and eventually came to realize we never had the serious footing it would have taken to actually develop significant technolo",
+      "date": "2026-06-20"
+    },
+    {
+      "link": "https://david.newgas.net/typed-config-a-refactor-story/",
+      "title": "Typed config: A refactor story",
+      "description": "Back in my days with Google Cloud Support, we wrote and maintained a case automation system. It would regularly inspect all our support cases and apply rules against them that checked for certain conditions and then executed certain actions. Our config was a text protobuf specifying each of the rules something like: rule { condition { type: \"some.module.CheckResponseSLO\" params: [ { key: \"slo_seconds\" value: \"3600\" } ] } action { type: \"some.module.EmailCaseOwner\" params: [ { key: \"message\" value: \"Case {case.id} has exceeded SLO\" } ] } } On initialization the classes specified in the type parameter would be dynamically loaded and called with the params as kwargs. Parameter values would be parsed on the fly, often including comma separated arrays and enums. We had numerous operational issues caused by typos in parameter keys, values that did not convert to the correct type as expected or required parameters missing. Both because of the actions side effects and permissions to access the",
+      "date": "2025-12-17"
+    },
+    {
+      "link": "https://david.newgas.net/double-negative-auth-a-vulnerability-story/",
+      "title": "Double-negative auth: a vulnerability story",
+      "description": "In university I ran a Drupal website for an undergraduate student body. The university had a single-sign-on system called “Raven”, and happily someone had already had written a Drupal 5 module to allow using Raven authentication, called “ ucamraven “. When Drupal 6 came out, I dutifully wrote a Drupal 6 version of ucamraven but got stuck with an issue verifying the signature returned by Raven after a redirect. Well it turned out that the original code did the following, spread out across multiple lines: $data = # data about user returned from SSO $r_sig = # Signature of $data using SSO's private key $sig = custom_decode($r_sig) if(openssl_verify($data, custom_decode($sig), $pubkey) != -1 { # login successfully as user described by $data } # login failure However openssl_verify returns 0 on a bad signature (-1 is for other errors), so the module would allow forged SSO responses, so long as the signature had the correct structure. The code has a second error – the signature was decoded t",
+      "date": "2025-12-17"
+    }
+  ]
+}

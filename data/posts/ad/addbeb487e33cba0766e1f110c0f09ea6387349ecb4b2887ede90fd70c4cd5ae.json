@@ -1,0 +1,23 @@
+{
+  "url": "https://rkta.de/feed.xml",
+  "posts": [
+    {
+      "link": "https://rkta.de/ssh-tmux-reattach.html",
+      "title": "How to Automatically Start or Reattach to a tmux Session with SSH",
+      "description": "I just stumpled over Rafael Sadowski's post How to Automatically Start or Reattach to a tmux Session with SSH . As I think I have a superior solution, I decided to brag a bit. Rafael makes use of RemoteCommand in ~/.ssh/config . This is not very flexible. I use a shell function instead. This let's me use it for any host and it's even less typing then using plain ssh . sm () { if test \"$1\" then unset hst ses hst=\"$1\" shift test \"$1\" && { ses=\"$1\" shift } fi test \"$hst\" || return ssh \"$hst\" \"$@\" -t tmux -2 new -A -s ${ses:-rkta} } That function started as smux() (from ssh and tmux ), as I'm really lazy I shortened it to just sm . Here is what the USAGE: would look like if it had any: USAGE: sm [HOST [SESSION]] Three ways to call it: With two arguments: Connect to HOST and attach to tmux session SESSION if it exists, create it if not. With one argument: Connect to HOST and attach to tmux session rkta if it exists, create it if not. Without argument: Reconnect to the last used host attachi",
+      "date": "2026-08-07"
+    },
+    {
+      "link": "https://rkta.de/w3m-gemini.html",
+      "title": "Gemini support for w3m",
+      "description": "tl;dr I wrote a patch to add Gemini support to w3m. Checkout branch 'gemini' from my git repo I started adding Gemini support to w3m . As a user w3m is a great piece of software. It has good HTML support and speaks nearly all other protocols you'll come across while surfing the web #0 . It bothered me that I had to use a different tool when I came across a gemini link. Also, you don't often get the chance to add a new protocol to a 28 year old piece of software. This is still Work in Progress, but has enough features to be usable. Features 'Clickable' links Folds lines at word boundary Pressing 'v' (VIEW) (lynx: '\\' SOURCE) on a text/gemini buffer toggles between rendered and text/plain view Follows redirects Permanently accept self-signed certificates (Trust On First Use) Partial support for INPUT (still quoting issues) Use command GEMINIZE (via Esc-c) to render text/plain as text/gemini To-do Fix quoting of special chars in URL for INPUT Do not overwrite known_hosts/accepted self-sig",
+      "date": "2026-04-03"
+    },
+    {
+      "link": "https://rkta.de/dayjob-pr-review.html",
+      "title": "Reviewing so called Pull Requests at $dayjob",
+      "description": "In the last three years I spend quite some time being embedded in a customer's team for my $dayjob. They use a lovely Microsoft product to host the git repositories and do so-called \"pull requests\"(PR) #0 to bring changes into the master branch. As expected from a Microsoft product the UI to review a PR is absolutely horrible. Another problem, as with all web-based review interfaces, is reviewing iterations after the initial review. Let's say I create a PR and get first feedback, e.g. some smalls nits or oopsies I included in one of my commits. As a good citizen I will not create new commits to fix those things, but will amend those fixes to that commit where it should have been done in the first place. With an traditional email-based workflow I would wait for some time to collect all feedback, fixup all my commits and then send a v2. With those web-based workflows I would need to create another PR or I can replace the previous version by doing a force push. After a force push the prev",
+      "date": "2026-01-14"
+    }
+  ]
+}

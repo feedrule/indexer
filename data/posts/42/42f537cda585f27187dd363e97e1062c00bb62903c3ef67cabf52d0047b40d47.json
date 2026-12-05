@@ -1,0 +1,23 @@
+{
+  "url": "https://thepotato.tech/index.xml",
+  "posts": [
+    {
+      "link": "https://thepotato.tech/posts/swamp-as-a-service/",
+      "title": "I Made swamp Deploy swamp",
+      "description": "I run swamp for a lot of things at this point, so when it came time to stand up the swamp control plane itself, a long-running service on a box in my basement, there was really only one acceptable answer: deploy swamp using swamp. The one rule I set going in was to only use swamp, for everything. No Ansible, and no shell script that makes perfect sense today and becomes archaeological evidence six months from now. Every change to the host, identity, certificate, and systemd unit had to go through a swamp model and leave behind a versioned run I could interrogate later. Partly that was dogfooding, but mostly it was consistency: if my whole argument for swamp is that modeling a system forces you to understand it, then exempting swamp itself seemed rude.",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://thepotato.tech/posts/configuring-swamp-otel/",
+      "title": "Wiring swamp's Traces Into My Own LGTM Stack",
+      "description": "This one is mostly a how-to. If you are running swamp and already have somewhere to put OpenTelemetry traces, this is how I have mine wired into the LGTM stack at home. I will try to keep the editorializing under control, but I make no promises. Two things are worth establishing up front. swamp emits OTel traces and structured logs natively, both straight out of Deno’s telemetry runtime; this post is about the traces, which go out to an ingest gateway and into Tempo, and that is where the dashboard payoff is. The logs ride a separate OTLP signal that I point at a local Alloy, which forwards them to Loki, and I will mention that once more and then leave it alone. The second thing is that these are traces of swamp execution. They are not LLM traces, agent traces, token accounting, prompt telemetry, or any of the other things now living under the increasingly enormous “AI observability” umbrella, and that distinction matters more than it might sound.",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://thepotato.tech/posts/kerberos-in-typescript/",
+      "title": "I Violated the Geneva Conventions by Implementing Kerberos in TypeScript",
+      "description": "A couple weeks ago I shipped a swamp workflow that tells me what Fedora wants from me on a given day. Three models fan out in parallel, pull bugs and builds and package state, and one command writes a markdown snapshot I can diff against last week’s. It’s the workflow I wanted, and it runs every time I have the spoons for it. Two of the three models are pure fetch , and carry no external dependencies. The third isn’t. The FASJSON service speaks only Kerberos/GSSAPI: every endpoint requires WWW-Authenticate: Negotiate , and there’s no password or token fallback of any kind. The standard answer (the one every integration I’ve ever seen uses) is to shell out: kinit , then curl --negotiate , and now your model depends on a subprocess, an ambient credential cache, and whether the machine happens to have krb5-workstation installed.",
+      "date": "2026-08-02"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://luke.hsiao.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://luke.hsiao.dev/blog/rtsp-kiosk/",
+      "title": "Turning a $40 Surface Go into an always-on camera monitor",
+      "description": "TL;DR I wanted an always-on screen showing a camera feed. Something that boots straight into the stream with no prompts, survives Wi-Fi drops and camera hiccups, and can be maintained remotely. A used Surface Go 3 running Omarchy turned out to be a great fit, with only a few setup steps. Background I have my home kitted out with UniFi PoE cameras. Inspired by Casey Neistat’s studio door camera , I made a similar setup: a camera pointed outside and a screen mounted on a wall inside. In practice, this is meaningfully more convenient than a peephole (we also don’t have any windows with a good view of the entrance). When someone knocks, we can glance at the monitor from just about anywhere in the room and see who it is. Until now, I was just using a cheap Amazon Fire HD 8 tablet. At the time, I wanted to keep this as simple as possible: get a cheap Android tablet, run VLC for the RTSP stream, attach it to the wall with Command Strips, leave it plugged in, done. This had some downsides. The",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://luke.hsiao.dev/blog/dreamquest-flaw/",
+      "title": "Fixing a DreamQuest Pro design flaw with a piece of tape",
+      "description": "I was refurbishing a friend’s DreamQuest Pro mini PC and throwing Omarchy on it when I ran into a surprising crash. Tapping or pushing on the top of the case would crash the whole system. Just an instant black screen that would not recover with time. It didn’t take too much debugging to find the cause. First, I ruled out the display/video stack. Switching to another HDMI port didn’t help. I also confirmed the system actually crashed by playing some music, then tapping the top; if it was just the display stack, the music would’ve kept playing. Instead, it also instantly stopped. So, it was probably hardware. I suspected the RAM, but I wanted to rule out the OS entirely. This is easy to do with Memtest86+ , which can run as a standalone EFI application: yay - S memtest86+-efi This drops the binary at /boot/memtest86+/memtest.efi . Omarchy uses Limine as its bootloader, so I appended an entry to /boot/limine.conf : 1 /Memtest86+ 2 protocol: efi 3 path: boot():/memtest86+/memtest.efi After",
+      "date": "2026-09-29"
+    },
+    {
+      "link": "https://luke.hsiao.dev/blog/utopia-isps/",
+      "title": "Comparing UTOPIA ISPs",
+      "description": "I currently use UTOPIA for my fiber connection. Their model is that they charge for the infrastructure, and then they have many ISPs on top that provide competing internet services. Pricing As a snapshot comparison (primarily for my own notes), here’s a comparison of pricing for residential service, on the tier of 1 Gbps download and upload (symmetric). This is the tier I’m currently on. ISP Price ($) Notes ETS 43.00 Up to 10 Gbps. Their residential page shows $55 for 1 Gb, but their UTOPIA broadband label says $43. Centra 43.95 Appear more honest on their Broadband label (showing 841 Mbps/884 Mbps down/up, rather than 1000 Mbps). Fusion Networks 45.00 Their site lists 1 Gb as the fastest plan, but UTOPIA lists a 2.5 Gb plan for $65. 3wave 48.00 SenaWave 48.00 Sparse on details. Their broadband label lists a $48 security deposit. WiFiPros 48.00 $55 with their router. I dislike the company name. InfoWest 48.00 Price from UTOPIA; InfoWest’s site doesn’t list UTOPIA pricing. Voonami 48.95",
+      "date": "2026-09-28"
+    }
+  ]
+}

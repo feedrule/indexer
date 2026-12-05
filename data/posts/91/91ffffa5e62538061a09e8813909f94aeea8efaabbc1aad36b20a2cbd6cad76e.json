@@ -1,0 +1,23 @@
+{
+  "url": "https://tanaschita.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://tanaschita.com/swiftui-drag-to-reorder",
+      "title": "Drag and drop reordering in SwiftUI grids",
+      "description": "Starting with iOS 27, we can add drag and drop reordering to SwiftUI grids using reorderable() and reorderContainer(for:isEnabled:move:) . In this article, we'll look at how these modifiers work together, what information a drop provides and how to apply the change to the underlying collection. Enabling reordering in a grid We can enable reordering by adding .reorderable() to a ForEach . The modifier is available on DynamicViewContent , which ForEach conforms to, rather than on the surrounding container itself. With .reorderContainer(for:isEnabled:move:) , we define where the items can be moved and handle the change when an item is dropped. Reordering uses item IDs to describe which elements should move. These IDs must be Hashable and Sendable and remain stable when the order changes. For example, a shortcut grid can use the following model with stable String IDs: struct Shortcut: Identifiable, Sendable { let id: String let title: String static let examples = [ Shortcut(id: \"library\",",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://tanaschita.com/swiftui-scroll-position",
+      "title": "Managing scroll position in SwiftUI",
+      "description": "SwiftUI's ScrollPosition , available starting with iOS 18, lets us read and control a scroll view's position. It can refer to an item, an edge or an offset within the content. In this article, we'll connect a photo grid to a scroll position, add controls for navigating the collection and look at what happens when the layout changes. Connecting a photo grid to a scroll position Our collection uses photos with stable identifiers. We can display them in an adaptive grid and connect the scroll view to a ScrollPosition stored in @State : import SwiftUI struct PhotoCollectionView: View { let photos: [Photo] @State private var position = ScrollPosition(idType: Photo.ID.self) var body: some View { NavigationStack { ScrollView { LazyVGrid(columns: [GridItem(.adaptive(minimum: 140))]) { ForEach(photos) { photo in Image(photo.imageName) } } .scrollTargetLayout() .padding() } .scrollPosition($position) } } } The scrollTargetLayout() modifier marks the grid's items as scroll targets. ForEach identi",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://tanaschita.com/swiftui-inspector",
+      "title": "Presenting contextual controls with SwiftUI's inspector",
+      "description": "An inspector shows additional details or editing options for the content we’re working with. For example, it could offer formatting options for selected text in a document. SwiftUI provides this through the inspector(isPresented:content:) modifier, available starting with iOS 17. In a regular horizontal size class, an inspector can appear as a trailing column alongside the main content. In a compact horizontal size class, it adapts to a sheet. This automatic adaptation is particularly useful for iPhone Duo, where the available space can change as someone opens or closes the device. In this article, we'll look at how to present and close an inspector and configure its sheet height. I'll also describe the issues I encountered while testing. Presenting and closing an inspector To create an inspector, we need a Boolean binding that controls its visibility and a closure that provides its content: import SwiftUI struct ContentView: View { @State private var isInspectorPresented = false var b",
+      "date": "2026-11-08"
+    }
+  ]
+}

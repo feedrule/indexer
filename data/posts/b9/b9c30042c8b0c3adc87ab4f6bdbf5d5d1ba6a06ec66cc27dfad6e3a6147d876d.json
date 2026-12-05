@@ -1,0 +1,23 @@
+{
+  "url": "https://medium.com/feed/@eugeniyoz",
+  "posts": [
+    {
+      "link": "https://medium.com/@eugeniyoz/reactivity-in-angular-844444741c7e?source=rss-ec188195efcc------2",
+      "title": "Reactivity in Angular",
+      "description": "“The Great Wave off Kanagawa”, Katsushika Hokusai, 1831 This article explains why we should build our Angular apps with reactivity in mind and how immutability helps with it. The Magic Look at this example: @Component({ template: ` <div>Name: {{user.name}}</div> <div>Age: {{user.age}}</div> <button (click)=\"updateName()\">Set Random Name</button> <button (click)=\"updateAge()\">Set Random Age</button> `, }) export class App { user = { name: 'Alice', age: 25, } updateName() { const i = Math.floor(Math.random() * names.length); this.user.name = names[i]; } updateAge() { this.user.age = Math.floor(Math.random() * 20 + 20); } } https://medium.com/media/feab2a931a3948782e5a270cf8ecb53c/href It works, but it only works because of magic. Dark magic. I wish it didn’t work :) What’s much worse is that code like this is scattered across Angular tutorials for beginners, so it shouldn’t be surprising that many Angular apps have similar code, and that many readers right now are asking, “What the hell",
+      "date": "2025-12-20"
+    },
+    {
+      "link": "https://medium.com/@eugeniyoz/hacking-angular-signals-42e4c3afba04?source=rss-ec188195efcc------2",
+      "title": "Hacking Angular Signals",
+      "description": "“Serpents II”, Gustav Klimt, 1907 Let’s check out what Angular Signals have under the hood, and how we can use it for extending their functionality and debugging. What are Angular Signals Angular Signals are functions with methods: const $val = signal(0); // function: const value = $val(); // object: $val.set(4); $val.update((v) => v * 2); How is this possible? Because in JavaScript, functions are objects: // declaring a function const double = (val: number) => val * 2; // adding a method double.isEven = (number: number) => number % 2 === 0; // use as object double.isEven(15) // false // use as function double(8) // 16 How can we use it? We can: add new methods; override methods set() and update() to intercept modifications; read internal state variables and methods of signal; create a proxy signal that will intercept reads. Extending our Signals Sometimes you need a variable to be a Signal, but some parts of your code would like to use it as an Observable instead. Fortunately, interfa",
+      "date": "2025-12-10"
+    },
+    {
+      "link": "https://medium.com/@eugeniyoz/preparing-our-code-for-zoneless-angular-22cb7a738151?source=rss-ec188195efcc------2",
+      "title": "Preparing our Code for Zoneless Angular",
+      "description": "“Le Pont Neuf Paris”, Pierre-Auguste Renoir, 1872 This article explains how to modify your code to make your library or app work without Zone.js. What is Zoneless Angular? In the article “ Angular Change Detection — Today and Tomorrow ”, I’ve explained how different types of change detection work in Angular. The main benefit of making Angular apps zoneless is performance. No more unnecessary CD cycles and recomputations of values. No more checking every binding on every mousemove event. No more runOutsideAngular() calls to reduce the amount of CD cycles, no more juggling with detach() and detectChanges(). Another benefit: we can safely use async..await syntax because we don’t rely anymore on monkey-patching Promises by Zone.js. Removing Zone.js dependency also removes the “Angular-compatible” term for JS tools: you don’t need to worry anymore if changes that some JS tool makes will be caught by Angular’s Change Detection and rendered correctly. Prerequisites Before your app goes zonele",
+      "date": "2025-12-10"
+    }
+  ]
+}

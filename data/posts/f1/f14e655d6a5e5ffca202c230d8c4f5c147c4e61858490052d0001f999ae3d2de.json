@@ -1,0 +1,23 @@
+{
+  "url": "https://hotwire.club/feed.xml",
+  "posts": [
+    {
+      "link": "https://hotwire.club/blog/2026-07-22-stimulus-promise-returning-outlet-methods/",
+      "title": "Stimulus - Promise-Returning Outlet Methods",
+      "description": "Premise Stimulus controllers usually talk to each other via dispatched events. That works great for fire-and-forget notifications, but events have no return channel. Sometimes you want a request/response shape instead: ask a controller a question, wait for the answer, act on it. Enter the deferred-promise pattern. The trick is simple: create a promise, stash its resolve function on the controller instance, and settle it later from a different event handler. Wrap that in a public method and you’ve turned a Stimulus controller into an await-able mini-API. Combine it with outlets ( Challenge 51 used them for the toast controller) and any other controller can call it like a library function. Starting Point We have a list of items, each with a delete button. Deletion requires confirmation. A <dialog> -based confirm controller already exists with Yes / No buttons, and a list-item controller handles the delete action. But right now the two talk via a custom event: the list-item controller dis",
+      "date": "2026-07-22"
+    },
+    {
+      "link": "https://hotwire.club/blog/2026-05-26-stimulus-optimistic-toast-auto-save/",
+      "title": "Stimulus - Optimistic Toast Notifications with Auto-Save",
+      "description": "Premise Here’s a pattern you’ll find in any app with inline-editable fields: change a value, auto-save it, show a little toast that confirms the save. It feels polished when it works. The problem is where that toast comes from. The standard Hotwire approach is to let the server send the toast back as a Turbo Stream, something like turbo_stream.append \"toast\" . That works, but the feedback is tied to the round trip latency. If the server takes 800ms to respond (database write, background job, whatever), the user stares at a silent form for 800ms wondering if anything happened. On a slow connection it’s even worse. In Challenge 21 we explored optimistic UI at the DOM level, swapping a favorite button’s state instantly via an inline <turbo-stream> template and reconciling later with a Turbo 8 morph. This time the goal is different: we’re not morphing HTML, we’re firing a side-channel notification (a toast) the instant the request leaves the browser, before we have a response. If the serve",
+      "date": "2026-05-26"
+    },
+    {
+      "link": "https://hotwire.club/blog/2026-05-12-turbo-drive-shared-element-view-transitions/",
+      "title": "Turbo Drive - Shared Element View Transitions",
+      "description": "Premise This is the third installment in our View Transitions series. In Challenge 35 we built swiper-like page transitions with Turbo Drive, and in Challenge 38 we animated list appends with Turbo Streams. What we haven’t covered yet is the shared element transition , the one you know from native apps where a thumbnail in a grid smoothly morphs into the hero image on the detail page. The View Transitions API makes this surprisingly straightforward. When two elements on different pages share the same view-transition-name , the browser automatically interpolates between their position, size, and appearance during a navigation. You don’t need a JavaScript animation library or manual coordinate math - you assign a name, and the browser handles the rest. There’s one important constraint to keep in mind, though: that name must be unique per page. If two elements share the same view-transition-name at the same time, the entire transition aborts silently. In a gallery grid with dozens of thum",
+      "date": "2026-05-12"
+    }
+  ]
+}

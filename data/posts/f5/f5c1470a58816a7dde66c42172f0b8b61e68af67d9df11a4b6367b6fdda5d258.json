@@ -1,0 +1,23 @@
+{
+  "url": "https://lifeofpenguin.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://lifeofpenguin.blogspot.com/2026/11/plan-9-data-visualization.html",
+      "title": "Plan 9: Data Visualization",
+      "description": "Visualize data using graph and plot. Graph generates plot commands from the input data. Plot renders the image. graph < data | plot # data 1 2 3 4 2 3 5 4 3 4 4 6 Data is X followed by Y. Use -t for column major data. Type Command Notes Image Line graph -o 3 -p rgb -k 'cpu,mem,disk' -X 'time (s)' -Y load <data | plot -o n gives n lines. Bar graph -T bar -o 3 -k 'cpu,mem,disk' <data | plot -o n gives n grouped bars per x. Histogram graph -T hist -n 12 <data | plot One value per line. Default is 10 bins. Area graph -T area -o 3 -M -W 2 -k 'a,b,c' <data | plot Fills down to y=0. Later curves cover earlier ones. Pie graph -T pie -M -A 50 -l title <data | plot One value per slice, with an optional quoted label after the value. Slices are labeled with the name and percent (e.g. cpu 30% ) and start at 12 o'clock going clockwise. Donut graph -T pie -M -D -A 50 -l title <data | plot Add -D to pie options Options: l Title X,Y Axes label k Legend T Type (bar, hist, pie, area. Default: line) o the",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://lifeofpenguin.blogspot.com/2026/11/plan-9-3d-printing.html",
+      "title": "Plan 9: 3D Printing",
+      "description": "Slice Slice the STL ( stereolithography ) model to generate Gcode for the printer. stl2m <part.stl | place -c | layers -l 200 | walls | skin | infill | support | gcode -p ender3 > part.gcode You can also set PRINTER3D=ender3 to avoid passing it in the command line. The profiles are looked up in the /lib/slicer directory. Visualize Visualize the STL, OBJ (file format originally developed by Wavefront Technologies) or the gcode file. 3dview part.stl 3dview -g part.gcode # convert OBJ to STL for viewing obj2stl -Y bunny.obj > bunny.stl Keyboard shortcuts: Arrows: rotate (left/right yaw, up/down pitch), 5 degrees per press. + / -: zoom in/out. o: toggle orthogonal and perspective. w: cycle wire, shaded, shaded+edges. Meshes only - ignored for gcode. r: reset the view. q or Del: quit. Mouse: Button 1 drag: rotate. Button 2 drag: pan. Wheel: zoom. Button 1 on the bottom bar (gcode): layer slider. Print Stream G-code to a serial 3D printer gcsend [-v] [-d dev] [-b baud] [file.gcode] Test The",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://lifeofpenguin.blogspot.com/2026/06/plan-9-plumber.html",
+      "title": "Plan 9 Plumber",
+      "description": "Plumb Zip file View files inside a zip compressed file via Plumber without extraction. Zip file contents are accessible at /n/tapefs. (Note: sam displays the UTF Byte-Order-Mark (BOM) as is - the garbage in the beginning of the first line). #zip file content in a new window type is text data matches '([a-zA-ZÂ¡-ï¿¿0-9_\\-.,/]+)\\.zip' arg isfile $0 plumb start window fs/zipfs $file; cd /n/tapefs; ls; rc Plumber process, usually running in the parent process, does not have visibility into the folders mounted by the child process because of namespace isolation. Hence, you need the following changes: zipfs (or 32vfs, cpiofs, tapfs, tarfs, tpfs, v6fs, v10fs etc.) must expose a service in the /srv directory. ( fs.c ) plumber must mount the zipfs for paths starting with /n/tapefs before checking for file existence. ( match.c ) ptrap Ptrap is a program that mounts itself over a plumber(4) service mounted at /mnt/plumb and filters incoming messages according to the rules provided on the command",
+      "date": "2026-11-24"
+    }
+  ]
+}

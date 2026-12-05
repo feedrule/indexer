@@ -1,0 +1,23 @@
+{
+  "url": "https://eme64.github.io/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://eme64.github.io/blog/2026/03/23/VectorAPI-control-flow.html",
+      "title": "Vectorizing Loops with Control-Flow using the Vector API",
+      "description": "Many algorithms require control-flow. As of JDK26, the HotSpot JVM does not auto vectorize loops with control-flow (other than the loop exit check). That will hopefully change in the future, but auto vectorization will always be limited. It is a pattern matching engine and can never cover all cases. That’s where the Vector API ( JEP ) comes to the rescue: it allows us to express vectorized computations directly in Java, and compiles down to fast SIMD vector instructions. In this blog post, we will look at some relatively simple but powerful and often used algorithms that contain control-flow in the loop iterations. For this blog post, I assume you are familiar with the basics of vectorization in Java (auto vectorization, vectorized intrinsics and the Vector API). Otherwise, please read this and this . The benchmarks for all the algorithms can be found in the OpenJDK repository . For each algorithm, we first consider the scalar reference implementation, and then look at one or more opti",
+      "date": "2026-03-23"
+    },
+    {
+      "link": "https://eme64.github.io/blog/2026/03/20/Simple-Vectorized-Algorithms.html",
+      "title": "Vectorizing Simple Algorithms with Auto Vectorization, Vectorized Intrinsics and the Vector API",
+      "description": "In this blog post, we will look at some very simple algorithms like fill , copy , map and iota , and see how we can vectorize them to get speedups. I will assume that you already have some basic understanding of automatic vectorization, vectorized intrinsics and the Vector API, otherwise please read this blog post first . For each of the examples, we will follow these steps: Reference Implementation: the simplest implementation, just a simple loop. That gives us a ground truth to test other implementations, as well as a performance baseline. We should also check if this simple implementation already is auto vectorized - it may already give us really good performance. Core library method: see if we can find one with a vectorized intrinsic. Vector API: only now do we invest the additional time it takes to rewrite the algorithm using the Vector API. In these very simple cases, we will probably not get any speedup, because the reference implementation is already auto vectorized, or the vec",
+      "date": "2026-03-20"
+    },
+    {
+      "link": "https://eme64.github.io/blog/2026/03/19/Hotspot-JVM-Vectorization.html",
+      "title": "How the HotSpot JVM speeds up computation with SIMD Vectorization",
+      "description": "Parallel processing is used in many places to speed up computation. We use multiple CPU cores, GPUs with massive parallel threading capabilities, and we even scale out to many machines and even to data centers distributed all over the world. But hardware (and the power required to run them) is expensive, and so we would like to squeeze out every last drop of the juicy performance our machines can deliver to us. You might be surprised how much computational power a single CPU has, and in some cases you might even be able to avoid scaling out if you optimize your code enough so that it can run on a single machine or even a single CPU. Every individual CPU is an amazing Parallel Processing Machine Did you know that every CPU itself can compute many operations in parallel per cycle? Our modern CPUs with their pipeline design and multiple arithmetic units and usually multiple memory ports can thus schedule multiple instructions every cycle (one per arithmetic unit or memory port). But the i",
+      "date": "2026-03-19"
+    }
+  ]
+}

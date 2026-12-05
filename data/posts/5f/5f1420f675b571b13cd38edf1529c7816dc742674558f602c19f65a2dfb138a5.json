@@ -1,0 +1,23 @@
+{
+  "url": "https://bordplate.no/blog/en/index.xml",
+  "posts": [
+    {
+      "link": "https://bordplate.no/blog/en/syncing-world-state-in-multiplayer",
+      "title": "Syncing World State in a Multiplayer Co-Op Mod",
+      "description": "For the Ratchet & Clank (2002) multiplayer mod project, I've always wanted to somehow fully sync the world state between the clients, but it's hard to do in a way that's stable and reliable. Adapting single-player games for multiplayer is always difficult because of core assumptions made during development that are hard to unravel when adding extra players. Enemies are hardcoded to look for Ratchet's current coordinates, mobys (Insomniac's term for \"game objects\") only update when they're close to the camera, triggers are hardcoded with only 1 player in mind, and more. There are some different ways to potentially deal with this to sync events, triggers and mobys between players. I've played around with some options and partially implemented others already. One option I tried early on was to hand over control of a moby to the nearest player, which resulted in a very unstable and unreliable experience. Nearest player control would be convenient for things like enemy targeting, because it",
+      "date": "2026-03-20"
+    },
+    {
+      "link": "https://bordplate.no/blog/en/elevators-in-rac1-multiplayer",
+      "title": "Making Custom Elevators for R&C1 Multiplayer",
+      "description": "For the multiplayer mod I've made for Ratchet & Clank (2002), I wanted to recreate the behavior that the vanilla in-game elevators have. Basically, I wanted to have a platform the player can stand on they move with. The game doesn't move the player with mobys (Insomniac's name for \"game objects\") without extra work and configuration. It took me far too long to figure out how to properly configure mobys as elevators. All mobys use the same 0x100-byte struct that the game engine reads to place and give behavior to mobys. This struct has info about which model type it is, flags, color, state, collision data, and much more. Importantly, it also has a pointer to the moby's update function, which is called every game tick to allow it to control its behavior. Setting the right mode bit The moby instance struct also has a field for flags, or mode_bits as Insomniac calls it. mode_bits decides a bunch of different properties for mobys like making them targettable, updateless, invisible, and more",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "https://bordplate.no/blog/en/interactive-buffer-overflow",
+      "title": "Interactive Guide to Buffer Overflow exploitation",
+      "description": "A Buffer Overflow is a bug class in a program typically written in a memory unsafe language like C or C++. Buffer Overflow bugs from user-input can often allow someone to overwrite some data in memory they weren't supposed to. Before we dive into how to exploit Buffer Overflow bugs, we will do a quick introduction to Assembly. Assembly is a language that describes raw machine code. Assembly is the lowest level programming language, and the processor executes exactly what you write in Assembly. This means that we can also directly translate machine code bits and bytes back to Assembly without losing any information. Languages like C, C++, Rust, etc. on the other hand translate what you write to machine code, which we can translate back to Assembly, but we can't translate it back to exactly what the code was in C, C++ or Rust, only approximations based on the Assembly. For all intents and purposes, Assembly is the exact code that the processor executes. Let's jump into a little interacti",
+      "date": "2025-02-19"
+    }
+  ]
+}

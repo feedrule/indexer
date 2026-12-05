@@ -1,0 +1,23 @@
+{
+  "url": "https://www.zufallsheld.de/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://www.zufallsheld.de/2026/05/12/til-that-gitlab-pipelines-wont-run-without-an-owner/",
+      "title": "TIL that Gitlab pipelines won’t run without an owner",
+      "description": "Today I noticed that a Gitlab scheduled pipeline wasn’t running anymore - it should have automatically. I checked and it wasn’t enabled at all! At first I thought that somebody else on my team had made a mistake and accidentally disabled the scheduled pipeline. So I enabled the pipeline and manually started it. Then I went to check if it was running, but instead it wasn’t running and even disabled again! That’s when I noticed that the scheduled pipeline belongs to a team member that wsan’t part of the team anymore. (Why does a scheduled pipeline need an owner? Because the pipeline needs to run with certain permissions - and when triggered, the pipeline runs with the owner’s permissions). So I changed the scheduled pipeline’s owner to myself, re-enabled the pipeline and started it. Then the pipeline worked. And yes, this behavior is documented : If a pipeline schedule becomes inactive because the original owner is unavailable, you can take ownership. Adddendum: This also happens when yo",
+      "date": "2026-05-12"
+    },
+    {
+      "link": "https://www.zufallsheld.de/2025/12/02/comparing-homepage-claims-of-git-providers/",
+      "title": "Comparing the homepage-claims of popular Git hosting providers",
+      "description": "Yesterday I talked to someone about different git hosting solutions and they complained about the marketing bullshit on one of the homepages of a popular provider (guess who!). I then looked at one provider I liked using and sure enough, most of them use marketing bullshit, rather then selling what they really do (I am probably not the target demographic for these marketing-pages). So I started comparing them. GitHub Probably the most famous and most used provider, GitHub, owned by Microsoft. Doesn’t tell me at all that it is a git hosting service. But I can somehow colloborate with developers and agents. At least there’s the word “code” hidden somewhere in the subheading. And of course there’s the AI -button! Marketing-bullshit: 9/10 Information density: 0/10 Gitlab My favorite provider, Gitlab: Again, not mention of git or hosting code. I can build software with native AI ( native ?) at every step. As much as I like the software, this marketing bullshit is even worse than GitHubs. Ma",
+      "date": "2025-12-01"
+    },
+    {
+      "link": "https://www.zufallsheld.de/2025/11/22/python-certifi-custom-cas/",
+      "title": "Python Certifi and custom CAs",
+      "description": "At my last project, I wrote a small Python utility program to create and delete secrets in Hashicorp Vault. This tool was executed inside a docker container (and the container ran in a CI -pipeline). The container also talked to some other services that use an internal CA that was added to the system-CAs (that will be important shortly). Back to Vault: there exists a great library called hvac that lets you interact with Vault from Python. So I wrote the program, COPY ’d it into the container, installed the hvac-library inside the container and let the program run. Vault secrets got created and deleted as needed, everything was fine. Except now the connection to the others service with the internal CA no longer worked - “failed to verify TLS connection”. After verifying that the connection still worked outside the container I removed my program and the hvac-library from the container and the connection to the service was working again! Then I reinstalled the hvac-library and the connect",
+      "date": "2025-11-22"
+    }
+  ]
+}

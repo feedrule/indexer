@@ -1,0 +1,23 @@
+{
+  "url": "https://ryangreenberg.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://ryangreenberg.com/til/opencore-legacy-patcher/",
+      "title": "TIL: OpenCore Legacy Patcher lets old Macs be newer",
+      "description": "I have a 27” iMac from 2017. It has several assets: a beautiful, large screen; 24GB RAM; and I already own it. I drove its original Fusion Drive into the ground and replaced it with an external SSD. Now it’s almost 10 years old and I’m a little shocked how usable it remains. The only problem is that the operating system is also old. Many programs won’t run because my iMac has macOS 13 Ventura from 2022, the last supported version for this machine. I started to think the sun was setting on this computer. But then my friend Jonathan told me about OpenCore Legacy Patcher . It’s a tool that lets you install newer versions of macOS on older machines that Apple does not support. OpenCore Legacy Patcher’s suite of tools for running newer versions of macOS on older hardware. The docs explain the process but the short version is: Download OpenCore Legacy Patcher (I used brew install opencore-patcher ) Create a USB drive with a macOS installer Boot from the USB drive Install macOS Use OpenCore L",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://ryangreenberg.com/til/script-transcript/",
+      "title": "TIL: `script` creates a transcript of commands and output",
+      "description": "There are so many times when I have pulled data for customers or run alarming things in production and, at the end, copied the whole terminal window and paste it into a text file. When I was doing this again recently I thought, “I should make a tool that does this.” But then using the wisdom of age I next thought, “I wonder if this tool already exists.” It does! If you are going to run important commands and want a record of what you ran and the outputs, script can do that. TERM = dumb PS1 = ' $ ' script output.log zsh -f Script started on Mon Nov 23 06:53:42 2026 Command: zsh -f $ echo \" $RANDOM \" $( date + \" %s \" ) 23612 1795434830 $ head -3 README.md # ryangreenberg.com Files and content for website. $ exit When you cat output.log , you get all the inputs and outputs shown here (newlines added for clarity). I did have to futz with the env vars a little bit to get what I wanted: TERM=dumb gets rid of some escape characters in the transcript; PS1='$ ' simplifies the prompt. This is th",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://ryangreenberg.com/til/fetch-head/",
+      "title": "TIL: `FETCH_HEAD` is the last fetched reference",
+      "description": "I got some bug repro instructions that started with these commands to check out the branch: git fetch origin bug_repro git checkout FETCH_HEAD Normally I’d expect git checkout bug_repro . What’s this FETCH_HEAD business? Turns out it’s a reference to whatever was last fetched. According to the docs for git fetch , “The names of refs that are fetched, together with the object names they point at, are written to .git/FETCH_HEAD .” In this case, after fetching bug_repro : $ cat .git/FETCH_HEAD ef7c7ac59fa7219b6d branch ' bug_repro ' of github.com:ryangreenberg/til There are a bunch of pseudo-refs that git maintains at the top level of .git . I knew that HEAD is a reference to whatever you currently have checked out. I have been typing git reset --hard HEAD for years without realizing that HEAD was literally a file at the root of the repository’s .git directory: $ ls -1 .git config FETCH_HEAD < == HEAD < == index info logs objects ORIG_HEAD REBASE_HEAD refs HEAD contains the symbolic ref o",
+      "date": "2026-11-10"
+    }
+  ]
+}

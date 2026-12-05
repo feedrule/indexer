@@ -1,0 +1,23 @@
+{
+  "url": "https://www.thyssentishman.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.thyssentishman.com/blog/005.html",
+      "title": "Editor-agnostic plain text table formatter",
+      "description": "A while back I wrote a plugin for the vis editor to format plain text tables interactively à la Emacs Org Mode. No formulas or any fancy spreadsheet editing functions, just formatting. The plugin worked well, but I have to admit, the code was terrible. Editing plain text tables interactively is a hack in itself, but what I wrote was hacky^10. Anyway, after a while, I stopped using vis and went back to using vim. This left me with an unpleasant dilemma: should I maintain the spaghetti code that I no longer used, or let it rot? Even worse, I wanted to use the plugin with vim, but I wasn’t going to write yet another plugin 1 that I would eventually abandon. This gave me the idea to rewrite the plugin as an editor-agnostic tool 2 : ptt. TL;DR DEMO VIDEO Usage ptt(1) can be used from the command line to quickly format a file with delimiter-separated values into a plain text table. However, it can also manipulate its cells, rows and columns by using a unique character called the cursor (a ti",
+      "date": "2025-12-13"
+    },
+    {
+      "link": "https://www.thyssentishman.com/blog/004.html",
+      "title": "Quick HTTP server for local development on OpenBSD",
+      "description": "Whenever I want to preview my website before pushing it to the hosting server, I run $ firefox file:///path/to/page/index.html This worked fine until I decided to use absolute paths in the navigation bar links, e.g., /gallery.html instead of ../gallery.html , causing firefox to look for the file /gallery.html 1 instead of /path/to/page/gallery.html . When looking for an alternative, I found the one-liner $ python3 -m http.server which can be run from the root directory of the website to serve the files on port 8000 of localhost. This is really cool…, but it requires python. I could try with perl, which is shipped with OpenBSD, but I would probably need to install a module such as HTTP::Server::Simple . So, I turned to see if I could achieve something similar with httpd(8) , OpenBSD’s HTTP daemon. It turns out, it is quite simple. It is not a one-liner, but a configuration file like the following is enough: $ cat ./httpd.conf chroot \".\" server \"local\" { listen on localhost port 8000 roo",
+      "date": "2025-12-13"
+    },
+    {
+      "link": "https://www.thyssentishman.com/blog/003.html",
+      "title": "Multi-path TikZ sphere",
+      "description": "TikZ has a library called shadings that allows you to fill a path with a shading that makes it look like a sphere. \\usetikzlibrary{shadings} \\begin{tikzpicture} \\shade[ball color=blue] (0,0) circle (1); \\end{tikzpicture} For my master’s thesis, I wanted to use this to draw the symbol for the center of gravity, conventionally a quartered black-and-white circle, but for a three-dimensional drawing. However, I couldn’t find any examples in the documentation of the ball shading applied to multiple paths. So, I just tried. \\usetikzlibrary{shadings} \\begin{tikzpicture} \\shade[ball color=white] (0,0) -- (-1,0) arc (180:90:1) -- (0,-1) arc (270:360:1) --cycle; \\shade[ball color=black] (0,0) -- (1,0) arc (0:90:1) -- (0,-1) arc (270:180:1) --cycle; \\end{tikzpicture} To my surprise, it worked! But why? Well, it turns out that I just got lucky. Apparently, the shading is applied relative to the bounding boxes of the individual paths. Since both paths have rectangular bounding boxes with lower left",
+      "date": "2025-12-13"
+    }
+  ]
+}

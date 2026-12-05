@@ -1,0 +1,23 @@
+{
+  "url": "https://dirkjanm.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://dirkjanm.io/borrowing-windows-hello-keys/",
+      "title": "Borrowing Windows Hello keys for authentication and persistence",
+      "description": "Most research into Windows Hello focuses on the mechanics in use when authenticating to the local device. As an Entra ID researcher, I’ve always been more interested in how these keys are used to authenticate to the cloud. I’ve given several talks on Windows Hello for Business (WHFB for short) and about the many implementation flaws discovered in the process, most of which were fixed by Microsoft. For this blog I want to focus on a technique that was left as-is since it is more or less a consequence of how WHFB works: the ability to perform single-sign on with the backing cryptographic keys from a user session, without needing the PIN or other information/user presence. We will not just look at how we can utilize this to request Primary Refresh Tokens (PRTs), but also how we can use this to perform device registration by using the WHFB key as a FIDO key/passkey. Research background I originally covered the ability to perform SSO with WHFB keys in a talk with Ceri Coburn at DEF CON 32,",
+      "date": "2026-08-20"
+    },
+    {
+      "link": "https://dirkjanm.io/bypassing-conditional-access-with-resource-exclusion/",
+      "title": "Bypassing Conditional Access policies that have a resource exclusion",
+      "description": "There is a documented enforcement gap in Conditional Access policies that apply to “all resources” but have an exclusion for at least one resource. What is not documented, is that this gap is much larger than what one would expect, and that the documented mitigation doesn’t actually work. The good news if you are an Entra admin is that this is now considered legacy behaviour that Microsoft is changing and that if your tenant isn’t automatically migrated yet you can opt-in to the new behaviour which addresses and fixes this issue. If you have a policy with a resource exclusion, I would highly recommend applying this change. Why this blog This bypass has a bit of a backstory and is mostly based on other peoples prior research. I was already aware of the documented parts of this issue when I collaborated with Fabian Bader on our TROOPERS talk last year. The non-documented parts came to light over the past year when several people reached out to me discussing weird behaviour of Conditional",
+      "date": "2026-06-22"
+    },
+    {
+      "link": "https://dirkjanm.io/obtaining-global-admin-in-every-entra-id-tenant-with-actor-tokens/",
+      "title": "One Token to rule them all - obtaining Global Admin in every Entra ID tenant via Actor tokens",
+      "description": "While preparing for my Black Hat and DEF CON talks in July of this year, I found the most impactful Entra ID vulnerability that I will probably ever find. This vulnerability could have allowed me to compromise every Entra ID tenant in the world (except probably those in national cloud deployments 1 ). If you are an Entra ID admin reading this, yes that means complete access to your tenant. The vulnerability consisted of two components: undocumented impersonation tokens, called “Actor tokens”, that Microsoft uses in their backend for service-to-service (S2S) communication. Additionally, there was a critical flaw in the (legacy) Azure AD Graph API that failed to properly validate the originating tenant, allowing these tokens to be used for cross-tenant access. Effectively this means that with a token I requested in my lab tenant I could authenticate as any user , including Global Admins, in any other tenant . Because of the nature of these Actor tokens, they are not subject to security p",
+      "date": "2025-09-17"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://siliconislandblog.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://siliconislandblog.wordpress.com/2026/03/18/booting-with-rust-chapter-3/",
+      "title": "Booting with Rust: Chapter 3",
+      "description": "In Chapter 1 I gave the context for this project and in Chapter 2 I showed the bare minimum: an ELF that Open Firmware loads, a firmware service call, and an infinite loop. That was July 2024. Since then, the project has gone from that infinite loop to a bootloader that actually boots Linux kernels. This post covers the journey. The filesystem problem The Boot Loader Specification expects BLS snippets in a FAT filesystem under loaders/entries/ . So the bootloader needs to parse partition tables, mount FAT, traverse directories, and read files. All #![no_std] , all big-endian PowerPC. I tried writing my own minimal FAT32 implementation, then integrating simple-fatfs and fatfs . None worked well in a freestanding big-endian environment. Hadris The breakthrough was hadris , a no_std Rust crate supporting FAT12/16/32 and ISO9660. It needed some work to get going on PowerPC though. I submitted fixes upstream for: thiserror pulling in std : default features were not disabled, preventing no_s",
+      "date": "2026-03-18"
+    },
+    {
+      "link": "https://siliconislandblog.wordpress.com/2024/07/26/booting-with-rust-chapter-2/",
+      "title": "Booting with Rust: Chapter 2",
+      "description": "In a previous post I gave the context for my pet project ieee1275-rs , it is a framework to build bootable ELF payloads on Open Firmware ( IEEE 1275 ). OF is a standard developed by Sun for SPARC and aimed to provide a standardized firmware interface that was rich and nice to work with, it was later adopted by IBM, Apple for POWER and even the OLPC XO. The crate is intended to provide a similar set of facilities as uefi-rs , that is, an abstraction over the entry point and the interfaces. I started the ieee1275-rs crate specifically for IBM’s POWER platforms, although if people want to provide support for SPARC, G3/4/5s and the OLPC XO I would welcome contributions. There are several ways the firmware takes a payload to boot, in Fedora we use a PReP partition type, which is a ~4MB partition labeld with the 41h type in MBR or 9E1A2D38-C612-4316-AA26-8B49521E5A8B as the GUID in the GPT table. The ELF is written as raw data in the partition. Another alternative is a so called CHRP script",
+      "date": "2024-07-26"
+    },
+    {
+      "link": "https://siliconislandblog.wordpress.com/2024/07/25/booting-with-rust-chapter-1/",
+      "title": "Booting with Rust: Chapter 1",
+      "description": "I have been doing random coding experiments with my spare time that I never got to publicize much outside of my inner circles. I thought I would undust my blog a bit to talk about what I did in case it is useful for others. For some background, I used to manage the bootloader team at Red Hat a few years ago alongside Peter Jones and Javier Martinez . I learned a great deal from them and I fell in love with this particular problem space and I have come to enjoy tinkering with experiments in this space. There many open challenges in this space that we could use to have a more robust bootpath across Linux distros, from boot attestation for initramfs and cmdline, A/B rollbacks, TPM LUKS decryption (ala BitLocker)… One that particularly interests me is unifying the firmware-kernel boot interface across implementations in the hypothetical absence of GRUB. Context: the issue with GRUB The priority of the team was to support RHEL boot path on all the architectures we supported. Namely x86_64 (",
+      "date": "2024-07-25"
+    }
+  ]
+}

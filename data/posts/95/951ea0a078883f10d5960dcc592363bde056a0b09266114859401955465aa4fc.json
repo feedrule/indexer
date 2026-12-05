@@ -1,0 +1,23 @@
+{
+  "url": "https://rizwan.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://rizwan.dev/blog/2026-11-28_dogfooding-cryo/",
+      "title": "Dogfooding Cryo",
+      "description": "<img src=\"/images/cryo/dogfooding-cryo-light.svg\" alt=\"cryo. Dogfooding Cryo. Cryo's own CI runs on a capsule: swift test and a signed release build in 1 min 36 s, against 2 min 5 s on a hosted runner.\" class=\"block dark:hidden\" /> <img src=\"/images/cryo/dogfooding-cryo-dark.svg\" alt=\"cryo. Dogfooding Cryo. Cryo's own CI runs on a capsule: swift test and a signed release build in 1 min 36 s, against 2 min 5 s on a hosted runner.\" class=\"hidden dark:block\" /> When I launched Cryo , the bay on my Mac was one I had built from source during the spike. That proves the code works. It does not prove the release works. So two days after launch I threw away my local build and installed Cryo the way anyone else would: from Homebrew, with the README open. Then I pointed my coding agent and my iOS app's CI at it and used it for real. From Homebrew, over the old bay brew install rizwankce/tap/cryo cryo bay install The install kept my config.toml and the golden image I already had, found the firewal",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://rizwan.dev/blog/2026-11-27_built-to-not-leak/",
+      "title": "Built to not leak",
+      "description": "<img src=\"/images/cryo/built-to-not-leak-light.svg\" alt=\"cryo. Built to not leak. A leased Mac mini is stopped from the host in 0.25 to 0.77 s, leaving an empty slot: VM stopped, subnet free, disk and SSH key gone.\" class=\"block dark:hidden\" /> <img src=\"/images/cryo/built-to-not-leak-dark.svg\" alt=\"cryo. Built to not leak. A leased Mac mini is stopped from the host in 0.25 to 0.77 s, leaving an empty slot: VM stopped, subnet free, disk and SSH key gone.\" class=\"hidden dark:block\" /> Cryo runs two macOS VMs per Mac. That is Apple's limit. It also means leaks hurt more than usual. On a Linux box, a stuck container costs you a bit of RAM. On a Mac with two VM slots, one leaked VM takes half the machine. Two take all of it. So I spent a lot of the build on cleanup. What can leak A lease is more than a VM. Each one has: a running VM, which counts against the limit of two a network subnet held by macOS for that VM a copy-on-write disk layer a per-lease SSH key and a block in an SSH config a",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://rizwan.dev/blog/2026-11-26_two-vms-per-mac/",
+      "title": "Two VMs per Mac",
+      "description": "<img src=\"/images/cryo/two-vms-per-mac-light.svg\" alt=\"cryo. Two VMs per Mac. A bay holds two warm capsules; a third restore fails with VZErrorDomain 6, maximum supported number of active virtual machines.\" class=\"block dark:hidden\" /> <img src=\"/images/cryo/two-vms-per-mac-dark.svg\" alt=\"cryo. Two VMs per Mac. A bay holds two warm capsules; a third restore fails with VZErrorDomain 6, maximum supported number of active virtual machines.\" class=\"hidden dark:block\" /> When I launched Cryo I wrote one line about the limit: \"Two capsules per Mac. That is Apple's limit, not mine.\" That line shapes most of the design, so this post is about it. The limit is real, and paused VMs count Apple's license allows two macOS VMs on a Mac you own or control. The Virtualization framework enforces it. On macOS 27.2 I restored two VMs, left them paused, and tried a third. The third restore failed with VZErrorDomain 6 : \"maximum supported number of active virtual machines\". So a paused VM counts the same a",
+      "date": "2026-11-26"
+    }
+  ]
+}

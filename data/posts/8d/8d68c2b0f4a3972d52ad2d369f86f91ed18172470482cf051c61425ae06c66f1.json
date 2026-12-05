@@ -1,0 +1,23 @@
+{
+  "url": "https://herestomwiththeweather.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://herestomwiththeweather.com/2026/11/03/outgoing-rfc-9421-signatures/",
+      "title": "Outgoing RFC 9421 Signatures",
+      "description": "Previously, I mentioned that support for incoming RFC 9421 signatures was added to Irwin for inbox deliveries. A week ago, I finished implementing outgoing signatures for both inbox deliveries and “authorized fetch” GET requests. So, how does it know whether to send a legacy signature or a new RFC 9421 signature? In general, the double-knocking technique : First, try generating or verifying an HTTP Signature with one version, ideally (but not necessarily) the latest. If the remote server rejects that signature, eg with an HTTP 401 response, or the incoming signature doesn’t verify, try with another version. Repeat until a signature passes or you’ve tried all supported versions. (Many fediverse servers do process incoming activities asynchronously, but they generally still verify signatures synchronously, so double knocking is still viable when delivering activities to remote inboxes.) So, first try RFC 9421 and if that returns a 401, then retry with the legacy signature. However, Irwin",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://herestomwiththeweather.com/2026/10/12/rfc-9421-signatures-in-the-wild/",
+      "title": "RFC 9421 Signatures in the Wild",
+      "description": "Like many others building software that communicates with servers on the Fediverse, I followed the How to make friends and verify requests tutorial that demonstrated how a server can easily verify a digital signature to accept a message from another server. It was good enough to get started ! Meanwhile, an IETF working group was producing a standard for HTTP Message Signatures that became RFC 9421 and was published in February, 2024. In August, 2026, Mastodon 4.7 was released which began sending signatures with this new IETF standard: We now emit RFC 9421 signatures when requests fail using the previous draft specification, allowing compatibility between Mastodon 4.7 and servers that only implement the final RFC 9421 specification, while retaining compatibility with servers that only implement the previous draft specification So, in September, I updated Irwin to process incoming RFC 9421 signatures . However, because Irwin supports both legacy and standard signatures, the Mastodon 4.7",
+      "date": "2026-10-12"
+    },
+    {
+      "link": "https://herestomwiththeweather.com/2026/09/15/too-soon/",
+      "title": "Too Soon",
+      "description": "Too Soon: Comedy After 9/11 is an excellent documentary about comedy just after September 11, 2001. There’s the adage “Comedy equals tragedy plus time” which is pretty much the Onion’s operating principle but we basically skip the time part. Comedians that genuinely wanted to do the right thing took cues from each other (including Letterman’s 09/17 return) on how to navigate the very challenging new territory in the midst of intimidation and threats of violence. The comment that Bill Maher lost his job over: We have been the cowards. Lobbing cruise missiles from 2000 miles away. That’s cowardly. Staying in the airplane when it hits the building. Say what you want about it. Not cowardly. …was followed by the White House press secretary delivering the warning: all Americans…that they need to watch what they say, watch what they do. This is not a time for remarks like that; there never is. Although not included in the documentary, it seems the press secretary strangely wrote a letter to t",
+      "date": "2026-09-15"
+    }
+  ]
+}

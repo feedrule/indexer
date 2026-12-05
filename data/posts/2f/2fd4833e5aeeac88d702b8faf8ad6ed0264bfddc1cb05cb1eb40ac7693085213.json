@@ -1,0 +1,23 @@
+{
+  "url": "https://richardli.xyz/index.xml",
+  "posts": [
+    {
+      "link": "https://richardli.xyz/post/loop-fixed-point/",
+      "title": "Move one edge, and the loop can become a solver",
+      "description": "中文版： 挪一条边，loop 就能变成求解器 If the fed-back state lands on the same position (the classic loop), the equation is implicit and every token takes $R$ traversals. If it lands on a later position (the full-bandwidth transformer, MoLT-KV), the equation is explicit. An explicit equation can be solved exactly in one traversal, so decoding goes back to one traversal per token and loops survive only where parallelism is needed (training, prompt prefill), as iterations of a solver. The price is a different function class: depth per token is traded for depth that accumulates along the sequence. Its gradient is a finite series with one term per number of passes through feedback (hops); current training keeps at most the first three, and the one-hop term is already known to matter. How fast these terms decay sets, all at once, the bias of the truncated gradient, the convergence of parallel training, and the cost of parallel verification. Speculative decoding, Medusa, EAGLE, DFlash and Jacobi decoding ar",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://richardli.xyz/post/what-averages-the-noise/",
+      "title": "What Averages the Noise?",
+      "description": "One number measures how far an update gets: SNR( B ) = ‖ G ‖² / (‖ b ‖² + tr Σ / B ), with G the true gradient, b the estimate’s bias, Σ its covariance and B the batch. A batch divides the noise. Nothing divides the bias. A response is one draw. Under an outcome reward every token carries the same random number, at most one bit. Tokens add noise. Only independent responses average it. A token’s signal is its own step , the change it makes to the chance of passing. A baseline that sees the prefix removes the steps before it. A critic removes the steps after it, and pays in bias. The critic wins below a crossover batch B ∗ . Long responses raise B ∗ only if the critic knows which tokens do not matter. Read this way, games kept the critic because their batches sit far below B ∗ . Go, and self-training loops in language models, change the target. They improve the policy by search or by filtering, then imitate. Search replaces the estimator and buys SNR with compute. Filtering keeps the est",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://richardli.xyz/post/how-moe-actually-works/",
+      "title": "Mixture of Experts does not work the way its name says",
+      "description": "The design story predicts subject experts, context-driven routing, and a router that has to be learned well. None of the three holds up cleanly in measurements. An MoE layer is exactly one very wide feed-forward layer with a block mask. Read that way, the gain comes from storing M blocks while computing K . Specialization is real, at the level of small operations, with many distinct ones in each expert. It looks like a by-product of sparsity more than the plan behind it. The router is trained by a policy gradient restricted to the experts it already picked. It gets no signal about the others, so experts it ignores stay untrained, and without outside pressure some of them die. Eight things to try follow, six for pre-training and two for RL. The cheapest: center the router’s input, count tokens per expert, and replay the sampler’s routing. A sparse MoE layer was designed as a team of specialists with a learned dispatcher. Measured on real models, the specialists are not subject specialis",
+      "date": "2026-11-27"
+    }
+  ]
+}

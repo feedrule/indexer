@@ -1,0 +1,23 @@
+{
+  "url": "https://explainmeasured.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://explainmeasured.com/posts/upserts-partitions-string-matching-pg18/",
+      "title": "Upserts, partitions, triggers and string matching on PostgreSQL 18",
+      "description": "Twenty-one small measurements this week, mostly about writing rows and matching text. Two of them went the other way from what I expected. Setup PostgreSQL 18.6, built from source, default settings (work_mem 4MB, shared_buffers 128MB). The database collation is C. MacBook Air M5, 24 GB RAM. Same machine as my previous posts. Query times are EXPLAIN (ANALYZE, BUFFERS, TIMING OFF) execution time, run several times in one session, first run thrown away, median of the rest (3 unless I say otherwise). Inserts, upserts and MERGE ran inside a transaction that I rolled back, so each run starts from the same table. Where I give seconds, that is wall clock from psql, and it includes connecting, which took 0.005 s for SELECT 1 . Buffers are from the top plan node. Sizes are decimal MB. Parallel workers were off unless I say otherwise. Upserts A 1,000,000-row table with an int primary key. 100,000 incoming rows, of which 50,000 already exist. Statement Time INSERT ... ON CONFLICT DO NOTHING 71.3 m",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://explainmeasured.com/posts/hash-joins-statistics-index-upkeep-pg18/",
+      "title": "Hash joins, planner statistics and index upkeep on PostgreSQL 18",
+      "description": "A second sitting of small measurements this week, mostly about what the planner believes and what indexes cost to keep. One result went the opposite way from what I expected. Setup PostgreSQL 18.6, built from source, default settings (work_mem 4MB, shared_buffers 128MB, maintenance_work_mem 64MB, 2 parallel workers per gather, 2 parallel maintenance workers). The database collation is C. MacBook Air M5, 10 cores, 24 GB RAM, internal SSD. Same machine as my previous posts. Query times are EXPLAIN (ANALYZE, BUFFERS, TIMING OFF) execution time, median of 3 runs after one warm-up run. Buffers are from the top plan node. Index build times are wall clock from psql, median of 3, and include connecting. Sizes are decimal MB. Where I turned parallel workers off, I say so. The script and the raw results are linked at the bottom. work_mem and a hash join Two tables of 2,000,000 rows each, joined on an unindexed int column. Parallel workers off. work_mem Batches Hash memory Temp blocks written Tim",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://explainmeasured.com/posts/joins-casts-toast-pg18/",
+      "title": "Eleven small measurements on PostgreSQL 18: joins, casts, TOAST and types",
+      "description": "Another sitting of small measurements. Two of them changed how I write queries. The rest mostly confirmed things I had only read. Setup PostgreSQL 18.6, built from source, default settings (work_mem 4MB, shared_buffers 128MB, 2 parallel workers per gather). The database collation is C. MacBook Air M5, 10 cores, 24 GB RAM, internal SSD. Same machine as my previous post. The main table has 2,000,000 rows. Query times are EXPLAIN (ANALYZE, BUFFERS, TIMING OFF) execution time, median of 5 runs after one warm-up run (3 runs for the slower ones). Buffers are from the top plan node. Sizes are decimal MB. Where I turned parallel workers off, I say so. The script and the raw results are linked at the bottom. Joins that ask \"is there a match\" 200,000 customers and 2,000,000 orders, with an index on orders.c_id . 150,000 customers have orders. Parallel workers off. Query Time Buffers WHERE EXISTS (SELECT 1 FROM o ...) 60.6 ms 2,510 WHERE id IN (SELECT c_id FROM o) 60.2 ms 2,510 SELECT DISTINCT c.",
+      "date": "2026-11-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://simondobson.org/rss.xml",
+  "posts": [
+    {
+      "link": "https://simondobson.org/2026/08/07/strange-behaviour-in-lisp-sub-typing/",
+      "title": "Unexpected (to me) behaviour in Lisp sub-typing",
+      "description": "Unexpected (to me) behaviour in Lisp sub-typing I just encountered some unexpected behaviour in how Common Lisp (or at least SBCL ) handles array sub-typing. Suppose you have a structure declaration like this: ( defstruct A ( a #1A () :type ( simple-array integer ))) We can create instances of this struct by providing an initial value, and it will be type-checked. ( make-a :a #1A ( 1 2 3 )) #S(A :A #(1 2 3)) We can also omit the argument and get the default specified in the declaration: ( make-a ) #S(A :A #()) So far so good. But suppose we now specialise the simple-array type against a type such as (unsigned-byte 16) (the type of unsigned 16-bit integers). ( defstruct B ( b #1A () :type ( simple-array ( unsigned-byte 16 )))) ( make-b :b #1A ( 1 2 3 )) This generates an error, as does using the default value. Why is this? I eventually tracked the problem down to the fact that the expression #1A() is given type (simple-vector 0) while the expression #1A(1 2 3) is given type (simple-vect",
+      "date": "2026-08-07"
+    },
+    {
+      "link": "https://simondobson.org/2026/08/07/a-road-to-lisp-which-lisp/",
+      "title": "A road to Lisp -- Which Lisp?",
+      "description": "A road to Lisp: Which Lisp? A Road to Lisp: Which Lisp A blog post reviewing four dialects of Lisp that a beginner wanting to start with Lisp can choose: Common Lisp, Clojure, Racket, and ELisp. The author, Elia Scotto, interestingly doesn't include Scheme, although he does present Racket as a Scheme dialect (which of course it is). Does the choice too make initially matter? Dialect matters, but not as much as a beginner might think. Learning Lisp is about learning a new type of programming. A new way of thinking about problems using code. You will learn the fundamental concepts with any dialect. Then, once you have learned one, it will be relatively easy to switch to another. I think most Lisp devotees would agree with the sentiment that it's about a new relationship with code; I'm not totally convinced that Racket is a good place to start, given that it's essentially several languages; and ELisp only makes sense if you are already a devoted Emacs user, otherwise the learning curve wi",
+      "date": "2026-08-07"
+    },
+    {
+      "link": "https://simondobson.org/goodreads/antwerp/",
+      "title": "Antwerp",
+      "description": "Michael Pye (2021) Antwerp is, to the modern eye, a strange choice for an urban biography. But it's a place that can make a fair claim to having invented a lot of the modern world, notably the financialisation of trade and especially of art: the first place where one bought paintings from dealers rather than commissioning them from the studios. A place that tried valiantly to separate trade from religion, to protect its minorities and resist anti-Protestant edicts while still being rules from Spain, and to ride-out the waves of regulation and repression that washed around it. It was a bold experiment in trying to re-become a city-state, at a time when that simply wasn't possible any more. It's impossible to read this book and not feel its author's debt to Barbara Tuchman, both in the general style of writing and in the sharp eye for personal detail. There are a couple of quite detailed biographies, of an architect and a printer/publisher, each of which is both engaging gossipy and care",
+      "date": "2026-08-01"
+    }
+  ]
+}

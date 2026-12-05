@@ -1,0 +1,23 @@
+{
+  "url": "https://rastamouse.me/rss/",
+  "posts": [
+    {
+      "link": "https://rastamouse.me/coff-mixing/",
+      "title": "COFF Mixing - Hiding in Plain Sight",
+      "description": "Capabilities written to PICO conventions can be output as PIC, PICOs, or COFFs. These formats typically require some sort of 'runner' to inject them into memory - whether that's a shellcode runner, PICO runner, or COFF/BOF runner. There are several challenges with memory-injected content, including: RW/RX memory allocation/flux. Unbacked RX memory or janky module stomping. Call stack analysis of WinAPI calls. The Simple Loader takes a COFF, turns it into a PICO, and pairs it with a loader. The following call stack is from a memory-injected PICO executing MessageBoxA: # Child-SP RetAddr Call Site 00 0000000d`b7fffc58 00007ff4`dde6002d USER32!MessageBoxA 01 0000000d`b7fffc60 0000000d`b7fffd50 0x00007ff4`dde6002d 02 0000000d`b7fffc68 00000133`170e1360 0x0000000d`b7fffd50 03 0000000d`b7fffc70 00000000`00000000 0x00000133`170e1360 COFF Mixing is an idea to mix a capability with benign code and output a PE-ready COFF. Linking said COFF to a PE frees us from memory-injected content as the cap",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://rastamouse.me/crystal-palace-user-intrinsics/",
+      "title": "Crystal Palace User Intrinsics",
+      "description": "Intrinsics are functions used in code that are later replaced - typically with compiler-generated instructions. Examples of intrinsics include __movsb , which generates a rep movsb instruction; and __stosb , which generates a rep stosb instruction. Crystal Palace provides a handful of built-in intrinsics, such as __resolve_hook , __tag_x , and __ror13_x ; but recently introduced a new feature called user-defined intrinsics. Users can now declare a function and call it anywhere they like. void __my_intrinsic( ); void go( ) { __my_intrinsic( ); } The above will produce a call __my_intrinsic instruction in the go function. The new intrinsic command is then used in a spec file to replace that call instruction with any custom code that the user wants. For example: pack $CODE \"b\" 0x90 intrinsic \"__my_intrinsic\" $CODE This will replace call __my_intrinsic with a single nop . There's an intrinsic that I wish Crystal Palace had, so this was a great opportunity for me to create a POC and advocat",
+      "date": "2026-07-17"
+    },
+    {
+      "link": "https://rastamouse.me/cpl-hook-chains/",
+      "title": "Hook Chains (how I built Crystal Kit incorrectly*)",
+      "description": "Despite what some would lead you to believe, Crystal Kit is not, and was never intended to be, an all-encompassing nirvana of evasion tradecraft. It was a simple project to experiment with Crystal Palace (CPL) by applying evasion tradecraft to Cobalt Strike's Beacon. There are some capabilities of CPL that I lean into more than others, and some that I ignore completely. My decision not to do something in Crystal Kit isn't a reflection of CPL. CPL has also come a long way in a relatively short space of time. Its original focus was on applying tradecraft to DLL loaders but has since become a cornucopia of merging, hooking, COFFs, PIC, PICOs, bin2bin transformations, and loads more. I have not kept Crystal Kit's architecture in-step with CPL as it's matured, and one area where that's very apparent is in the way it does its IAT hooking. Single hooks CPL's __resolve_hook() intrinsic was originally only accessible via the addhook \"MOD$Func\" \"hook\" command, where MOD$Func represents an API to",
+      "date": "2026-07-06"
+    }
+  ]
+}

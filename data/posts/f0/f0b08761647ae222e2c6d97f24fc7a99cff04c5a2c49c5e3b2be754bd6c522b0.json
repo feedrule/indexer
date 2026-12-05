@@ -1,0 +1,23 @@
+{
+  "url": "https://pablogonzalez.me/index.xml",
+  "posts": [
+    {
+      "link": "https://pablogonzalez.me/posts/asyncio-backpressure/",
+      "title": "asyncio backpressure: bound the queue before it eats your memory",
+      "description": "TL;DR An unbounded queue lets a fast producer run ahead of its consumers forever. In the benchmark (2,500 requests at 500/s, 1.5× the capacity of 4 workers doing ~12 ms of work each), the naive queue peaks at 917 deep and 1.27 MB, with an end-to-end p99 of 2.9 s. Bounding the queue with backpressure (blocking put ) fixes the memory, not the latency. The server-side p99 drops to ~236 ms, but callers still wait ~2.9 s end-to-end at p99, because the wait moved upstream into the producer. That is coordinated omission. Load shedding (rejecting the overflow) is the only option that keeps the caller’s wait low: 34% of requests were refused, and the accepted ones answered with a 233 ms end-to-end p99. Measure latency from the intended send time, not from when the request reached the queue. You bound the queue, the dashboard shows a 236 ms p99, and callers still wait almost 3 s. The metric starts its clock at the queue and can’t see the time spent waiting to get in. This post breaks an asyncio",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://pablogonzalez.me/posts/monorepo-vs-multi-repo/",
+      "title": "Monorepo vs Multi-Repo: A Fair Comparison",
+      "description": "TL;DR Multi-repo gives every service its own copy of each shared library, pinned at its own version. Over time those versions drift, and a library fix becomes one PR on the library plus one re-pin PR per service that uses it. Count the PRs: shipping one library fix to 20 services is 21 PRs in multi-repo and 1 in a monorepo. The CI minutes are about the same, because a monorepo still has to test all 20 services. What you save is reviews, merges and calendar time, and you find breakage before the library is released. Big companies split both ways. Google, Meta, Microsoft (Windows), Uber, Stripe and Dropbox keep huge monorepos; Spotify and Netflix run thousands of repos. Both sides ended up building the same thing: tooling that keeps one version of each dependency and makes fleet-wide changes cheap. A monorepo isn’t free: Git slows down, CI has to know what a change affects, access control gets coarse, and coupling becomes easy. Multi-repo keeps team autonomy and clean boundaries, and win",
+      "date": "2026-10-09"
+    },
+    {
+      "link": "https://pablogonzalez.me/posts/gitflow-vs-trunk-based/",
+      "title": "Git Flow vs Trunk-Based Development: A Fair Comparison",
+      "description": "TL;DR Git Flow with one branch per environment (dev → qa → prod) gives you three versions to keep in sync, unclear rules for how a change gets promoted, and hotfixes that come back as bugs if nobody back-merges them. Count the CI runs: a change that is promoted on its own goes through 6 runs to reach prod in that setup, and 2 with trunk-based. Promotion PRs often batch several changes, so the real figure sits between the two. It is the worst case for hotfixes and urgent re-pins of a shared library. None of the big companies I looked at (Google, Meta, Amazon, Microsoft, Uber, Shopify, GitHub, Spotify) branches per environment. They all integrate on one main line; the difference is whether they cut release branches from it. Trunk-based isn’t free: it needs pipelines built for it, a merge queue, small PRs and flags. DORA’s 2023 data says its delivery gains come through continuous delivery, and links it to more burnout. Git Flow keeps a lower setup cost and wins when you ship several versi",
+      "date": "2026-10-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://hrabovskyi.online/atom.xml",
+  "posts": [
+    {
+      "link": "https://hrabovskyi.online/writing/implock/?utm_source=feed&utm_medium=rss",
+      "title": "Commit the answer, not the prompt: a lock file for model-written C#",
+      "description": "When a model writes a method body, what belongs in version control: the prompt, or the answer? The prompt is short and cheap to keep, but ask again and you get a different body, and nothing records what the model was shown. The answer is the code that ships. implock commits the answer and keeps the spec in the source next to it. What the spec is A bodiless partial method marked [Implement] is the spec: its signature, its XML doc comment and optional named tests. /// <summary>Counts the words in the text. Words are separated by one or more spaces.</summary> [Implock.Implement(\"counts: WordCount(\\\"a b c\\\") == 3\", \"empty: WordCount(\\\"\\\") == 0\")] public static partial int WordCount(string text); implock generate pipes a prompt built from that spec to a model command you name and reads the body from its output. It refuses a body that does not parse or that leaves the generated file with compile errors. What passes goes into implement.lock , a plain-text file you read in a diff and commit li",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://hrabovskyi.online/writing/rewrite-nobody-can-accept/?utm_source=feed&utm_medium=rss",
+      "title": "My prompt enhancer's acceptance rate is zero, by design",
+      "description": "chargehand can ask a prompt enhancer for a better version of each request, and then it sends the original anyway, on every run that has an enhancer configured. The feedback it reports counts each offered rewrite as not accepted, so the enhancer's acceptance rate from chargehand is zero by construction. The enhancer is whetstone, a separate tool that keeps my past prompts and what happened after them. chargehand got the seam for it on 4 October (ADR 0040) and learned to call it in the run path on 5 October (ADR 0041). I wanted whetstone running on real prompts, and chargehand runs were the prompts I had. The rule is one line of ADR 0041, at chargehand commit 17bcaf2 : The text sent is the request's text, unchanged, in every run The reason is who sits on the other end. A chargehand run can start over HTTP, over MCP or from a script, and then nobody is there to read a rewrite. If chargehand swapped the prompt, the caller would get an answer to a question it never asked, and nothing in the",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://hrabovskyi.online/writing/paid-mcp-tools/?utm_source=feed&utm_medium=rss",
+      "title": "HTTP 402 waited 29 years for a payer. An AI agent fits.",
+      "description": "I was scrolling Reels when a video explained HTTP status 402, and I started looking it up right away. The HTTP/1.1 specification of January 1997 lists status 402, Payment Required, with one line under it: \"This code is reserved for future use.\" The current specification, from June 2022, says the same. For 29 years the web had no payer that could answer a 402 by itself. A person will not type a card number to read one page. An AI agent with a wallet can. x402, a protocol started by Coinbase, gives the code a job: the server answers 402 with a price, the client signs a payment in USDC, a dollar stablecoin, and sends the request again. Agents call their tools through MCP, the Model Context Protocol, and x402 defines how a payment rides on an MCP tool call. I was amazed. It looked like a genuine solution, and the decentralization would be amazing for the internet. The idea itself surprised me: information, a single call, would cost money. That felt like a whole new paradigm. Three librarie",
+      "date": "2026-10-10"
+    }
+  ]
+}

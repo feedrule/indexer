@@ -1,0 +1,23 @@
+{
+  "url": "https://yashrajpandey.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://yashrajpandey.com/writing/the-work-you-dont-do/",
+      "title": "The Work You Don't Do: Losing Two Optimization Competitions the Same Way",
+      "description": "TL;DR On August 5 I published a post-mortem of mlx.fast , an optimization competition I lost. It contained this sentence about the week's biggest single gain: They asked which timing window was being billed for that compile, and I did not. That question was the whole optimization. The same day, I cloned the repository for the next competition in the series. It is the Lighter Prover Challenge, a zero-knowledge proving benchmark. Nine days later I had one rejected submission, five measured dead ends, and no promotions. The frontier went from 3.36 to 30.74 without me. The lever that won it moves circuit construction out of the timed process and into the untimed build job. I measured that construction at 11.24 seconds. I named it the second largest cost in my own profile. Then I spent an agent's time making it 2 seconds faster instead of asking which window was being billed for it. Two competitions, zero promotions. Both were won by people who removed work or moved it outside the measured",
+      "date": "2026-08-14"
+    },
+    {
+      "link": "https://yashrajpandey.com/writing/eight-submissions-zero-promotions/",
+      "title": "Eight Submissions, Zero Promotions: A Week Inside mlx.fast on the Wrong Hardware",
+      "description": "TL;DR mlx.fast is an open autoresearch competition: make a 21.6 GB mixture-of-experts model decode faster on Apple silicon without changing a single output token. Score is decode_speedup^0.75 * prefill_speedup^0.25 , judged on an M5 Max. My dev machine was an M4 Max, which cannot execute the M5-only kernel family that dominates the score. I competed for a week. The results: Eight submissions, zero promotions. Three failed on my own avoidable mistakes, the rest were priced negative or killed by an infrastructure lottery. The frontier moved from 1.84 to 2.55 while I watched. I found that the field-wide belief that non-M5 machines \"diverge from the golden traces because of silicon\" was wrong. The divergence is one shipped fusion kernel. Ablate one flag and my M4 matched the M5 golden on all 130 checked steps. Every solver without an M5 had been verifying blind for no reason. I built a ledger of what transfers between Apple silicon generations and what does not. Local timing did not just f",
+      "date": "2026-08-05"
+    },
+    {
+      "link": "https://yashrajpandey.com/writing/same-weights-opposite-results/",
+      "title": "Same Weights, Same Prompt, Opposite Results - Why Local Tool Calling Breaks",
+      "description": "TL;DR Tool calling on local stacks fails silently. The same model, at the same quantization, with the same prompt, can make a correct call on one inference server and return nothing on another. I built willitcall to measure this. It is a Rust CLI that runs 50 tool-calling scenarios against any OpenAI-compatible endpoint. It also publishes a public red/green matrix of model x quant x server results, where every red cell links to the full request/response transcript that produced it. Three findings held up, and one of my own headline claims did not: The servers do not decode the same way. llama.cpp compiles your tool definitions into a grammar and constrains decoding with it, so the model cannot sample a function name you did not supply. Ollama on its Go template path generates free text and parses a tool call out of it afterwards, and so does mlx-lm. On one scenario, the same Qwen2.5-7B weights made the right call 6 times out of 6 on llama.cpp and returned nothing 10 times out of 10 on",
+      "date": "2026-07-21"
+    }
+  ]
+}

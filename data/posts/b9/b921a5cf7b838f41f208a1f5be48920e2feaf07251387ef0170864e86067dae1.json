@@ -1,0 +1,23 @@
+{
+  "url": "https://status.haveibeenexpired.com/blog?format=rss",
+  "posts": [
+    {
+      "link": "https://status.haveibeenexpired.com/blog/ruby-4-0-upgrade-faster-but-more-memory-growth",
+      "title": "Ruby 4.0 upgrade: faster, but more memory growth",
+      "description": "Upgrading to Ruby 4.0 (from 3.3) made the updown.io Sidekiq workers 15% faster in my benchmark (yay 🎉) but one day after deploying it, my servers started running low on memory. Here's how I tracked it down to a change in the Ruby 4.0 garbage collector, and the \"fix\". In 2024 I upgraded from Ruby 3.1 to 3.3 (after some weird results ) and the results in production were great. Two years later, it was time for the next big jump. 1. The upgrade The upgrade itself was pretty smooth (still with jemalloc and YJIT of course). The test suite only needed a few minor changes, most of them coming from 3.4 actually as I skipped it: Error messages now use a simple quote instead of a backtick: undefined method 'foo' instead of undefined method `foo' , and I had a few specs matching on them. String literals are now \"chilled\": mutating them prints a deprecation warning as they will be frozen by default in the future, so a few \"\" became String.new . The benchmark looked good, so I deployed Ruby 4.0.9 in",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://status.haveibeenexpired.com/blog/asynchronous-render-but-faster-and-without-xhr-ajax-turbo",
+      "title": "Asynchronous render, but faster, and without XHR/AJAX/Turbo",
+      "description": "I've been using a simple trick on updown.io since May 2015 to make pages feel faster without doing much work. And I extracted it as a gem so you can too. It's called render-later and I thought it deserved a quick write-up (better late than never). The problem You know that annoying moment when you're building a dashboard and there's one metric that takes 200ms to compute? Maybe it's a database aggregation, an API call to some external service, or just a heavy calculation. The rest of your page is blazing fast, but this one thing is holding everything up. Of course you can (and should) cache it, but there will always be that first uncached load which will feel slow, and that's what the user will remember. The usual solutions are: Render everything inline - Simple but slow. Your users stare at a white screen for 1s+ waiting for the server to finish. Load it with AJAX/XHR - For example using Turbo. Faster initial paint, but wow is it complex. You need a new endpoint, an Ajax call, loading",
+      "date": "2026-03-18"
+    },
+    {
+      "link": "https://status.haveibeenexpired.com/blog/goodbye-canny",
+      "title": "Goodbye Canny",
+      "description": "In 2024, I migrated from UserVoice to Canny for user feedback collection. This move followed the UserVoice turn to enterprise clients and their removal of free & small plans. UserVoice still offerred me a hidden plan for a small fee after discussion with the support (something like $39 or $49/month as I recall), but who knows when they were gonna kill it, it's never a good idea to rely long-term on a hidden plan. And seeing the trajectory the company was taking (enterprise & hidden pricing), and how the UI was still very poor, I decided it was finally time to jump ship. After a lot of comparison (and time spent testing and migrating), I was happy with the change as Canny provided a much better UI, and also at their pricing at the time — Canny is known for changing prices regularly and quite drastically — meant I was able to stay in the just announced free plan 🎉 (I was happy to pay a small fee if needed but that was not required). I knew after 5 price changes already it was only a matt",
+      "date": "2026-02-12"
+    }
+  ]
+}

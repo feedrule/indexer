@@ -1,0 +1,23 @@
+{
+  "url": "https://rbardini.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://rbardini.com/web-components-initialization-lifecycle-pitfalls/",
+      "title": "Web components initialization and lifecycle pitfalls",
+      "description": "I've been writing some vanilla web components lately, and it has made me greatly appreciate how Lit abstracts away a lot of the quirks in the web platform. Here are a few aha! moments I've had: isConnected becomes true before connectedCallback() is called You can't rely on isConnected to determine if connectedCallback() has already been called: connectedCallback() { this.foo = 'bar' } doSomething() { if (!this.isConnected) return console.log(this.foo) // 'bar' | undefined } If you have code that should only ever run after connectedCallback() , you probably want to set your own flag: connectedCallback() { this.foo = 'bar' this.isInitialized = true } doSomething() { if (!this.isInitialized) return console.log(this.foo) // 'bar' } attributeChangedCallback() is also called on attribute initialization attributeChangedCallback() is called after each observed attribute is initialized once the element is parsed, even if those attributes never change: <my-element foo=\"bar\"></my-element> attribu",
+      "date": "2026-01-06"
+    },
+    {
+      "link": "https://rbardini.com/how-to-build-ts-library-with-vite/",
+      "title": "How to build a TypeScript library with Vite",
+      "description": "I recently moved a few TypeScript libraries from Microbundle , TSDX and dts-cli to Vite . I wanted more control over the build setup, and to be able to develop, build and test 1 them using the same configuration. The secret is to use Vite's library mode , and externalize all dependencies and built-in Node.js modules so that they are not bundled with your code: // vite.config.js import { defineConfig } from 'vite' import dts from 'vite-plugin-dts' import pkg from './package.json' assert { type: 'json' } export default defineConfig({ build: { lib: { entry: './src/index.ts', formats: ['es'], // pure ESM package }, rollupOptions: { external: [ ...Object.keys(pkg.dependencies), // don't bundle dependencies /^node:.*/, // don't bundle built-in Node.js modules (use protocol imports!) ], }, target: 'esnext', // transpile as little as possible }, plugins: [dts()], // emit TS declaration files }) You will also need a tsconfig.json specifying root files and compiler options. If you don't have one",
+      "date": "2023-05-28"
+    },
+    {
+      "link": "https://rbardini.com/codigo-fonte-carteiro-liberado/",
+      "title": "Código-fonte do Carteiro liberado",
+      "description": "O Carteiro agora é código aberto! Há um bom tempo considero liberar o código-fonte do aplicativo, e seu descontinuamento foi o empurrão que faltava para a mudança. Tal abertura oferece à comunidade acesso ao conhecimento acumulado durante anos de desenvolvimento. O código-fonte do Carteiro está disponível no GitHub .",
+      "date": "2023-05-21"
+    }
+  ]
+}

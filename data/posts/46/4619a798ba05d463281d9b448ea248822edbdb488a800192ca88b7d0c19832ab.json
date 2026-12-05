@@ -1,0 +1,23 @@
+{
+  "url": "https://www.arnorehn.de/blog/feed/",
+  "posts": [
+    {
+      "link": "https://www.arnorehn.de/blog/2026/02/09/qfuture-c-coroutines/",
+      "title": "QFuture ❤️ C++ coroutines",
+      "description": "Ever since C++20 introduced coroutine support, I was wondering how this could integrate with Qt. Apparently I wasn’t the only one: before long, QCoro popped up. A really cool library! But it doesn’t use the existing future and promise types in Qt; instead it introduces its own types and mechanisms to support coroutines. I kept wondering why no-one just made QFuture and QPromise compatible – it would certainly be a more lightweight wrapper then. With a recent project at work being a gargantuan mess of QFuture::then() continuations (ever tried async looping constructs with continuations only? ) I had enough of a reason to finally sit down and implement this myself. The result: https://gitlab.com/pumphaus/qawaitablefuture . Example #include <qawaitablefuture/qawaitablefuture.h> QFuture<QByteArray> fetchUrl(const QUrl &url) { QNetworkAccessManager nam; QNetworkRequest request(url); QNetworkReply *reply = nam.get(request); co_await QtFuture::connect(reply, &QNetworkReply::finished); reply->",
+      "date": "2026-02-09"
+    },
+    {
+      "link": "https://www.arnorehn.de/blog/2023/10/31/qtgamepad-ported-to-qt-6/",
+      "title": "QtGamepad ported to Qt 6",
+      "description": "For a project of mine I need gamepad support. In the past, I’ve happily used QtGamepad, but that has not been ported to Qt 6. It’s not dead, but Andy (QtGamepad’s maintainer) wants to do some re-architecting for a Qt 6 release. I need QtGamepad now , however, so I’ve ported it myself. It’s not a whole lot of code and Qt’s pro2cmake.py made it a breeze. I’ve renamed the whole thing to QtGamepadLegacy and pushed it to GitHub . So whenever the official QtGamepad is released there should be no naming conflicts. I’ve tested with Qt 6.6.0 and the evdev plugin. I don’t plan on adding any new features to the port. I’ll try to keep it compatible with upcoming Qt releases, though.",
+      "date": "2023-10-31"
+    },
+    {
+      "link": "https://www.arnorehn.de/blog/2023/09/27/pitfalls-of-lambda-capture-initialization/",
+      "title": "Pitfalls of lambda capture initialization",
+      "description": "Recently, I’ve stumbled across some behavior of C++ lambda captures that has, initially, made absolutely no sense to me. Apparently, I wasn’t alone with this, because it has resulted in a memory leak in QtFuture::whenAll() and QtFuture::whenAny() (now fixed; more on that further down). I find the corner cases of C++ quite interesting, so I wanted to share this. Luckily, we can discuss this without getting knee-deep into the internals of QtFuture . So, without further ado: Time for an example Consider this ( godbolt ): #include <iostream> #include <functional> #include <memory> #include <cassert> #include <vector> struct Job { template<class T> Job(T &&func) : func(std::forward<T>(func)) {} void run() { func(); hasRun = true; } std::function<void()> func; bool hasRun = false; }; std::vector<Job> jobs; template<class T> void enqueueJob(T &&func) { jobs.emplace_back([func=std::forward<T>(func)]() mutable { std::cout << \"Starting job...\" << std::endl; // Move func to ensure that it is dest",
+      "date": "2023-09-27"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://matthewbrown.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://matthewbrown.io/2026/08/31/focaccia/",
+      "title": "Focaccia notes",
+      "description": "Base recipe is Emma Fontanella's no-knead focaccia . Timings and materials subject to iterations: The dough 560g bread flour (good high protein stuff. I use caputo) 470g lukewarm water (84%) 11g salt (2%) 7g dried yeast, active or instant (1.25%) 1 tbsp olive oil, plus a lot more for the tray A very high hydration dough. Method Whisk the water, salt, oil and yeast together. Add the flour, mix with a spatula until there's no dry flour left. Cover, 30 min. Stretch and fold: pull one side up and over to the opposite side, turn the bowl a quarter, repeat four times. Cover, 30 min. Do this three more times. Cover and into the fridge overnight, up to 48 hours. Oil the tray, greased well up the sides. One last stretch and fold, lower the dough in, drizzle with oil. Proof until fluffy and bubbly. More oil (yay). Oiled hands, push your fingers all the way to the bottom of the tray, jiggling as you go so the dough spreads to the corners. Toppings on, more oil. 200C fan, 20-25 min, until the top",
+      "date": "2026-08-31"
+    },
+    {
+      "link": "https://matthewbrown.io/2026/02/03/fastapi-session-dependency-injection/",
+      "title": "FastAPI database session dependency injection considered harmful",
+      "description": "The common FastAPI pattern of injecting a database session via Depends() creates a long-lived session that spans the entire request lifecycle. This causes subtle bugs. The pattern def get_db(): db = SessionLocal() try: yield db finally: db.close() @app.get(\"/users/{user_id}\") def get_user(user_id: int, db: Session = Depends(get_db)): return db.query(User).filter(User.id == user_id).first() The problems Stale reads. SQLAlchemy's identity map caches objects. If you read a user early in the request, then call an external service that modifies that user, subsequent reads return stale cached data. @app.post(\"/process\") def process(db: Session = Depends(get_db)): user = db.query(User).get(1) # cached external_service.update_user(1) # modifies user in another transaction user = db.query(User).get(1) # still returns cached version Memory accumulation. Every object loaded stays in the session's identity map. Long-running requests that process many records accumulate memory. Background tasks inh",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "https://matthewbrown.io/2026/02/03/pytest-asyncio-without-plugins/",
+      "title": "pytest asyncio testing without plugins",
+      "description": "Python 3.11 introduced asyncio.Runner which makes it possible to run async tests in pytest without the pytest-asyncio plugin. We've been using this approach for a few months now. Configuration Add this to your root conftest.py : import asyncio import inspect from contextlib import contextmanager from typing import AsyncGenerator, Generator, TypeVar import pytest T = TypeVar(\"T\") @contextmanager def async_to_sync_generator( runner: asyncio.Runner, agen: AsyncGenerator[T, None] ) -> Generator[T | None, None, None]: async def get_next(agen): try: return await agen.__anext__(), None except StopAsyncIteration: return None, StopIteration except Exception as e: return None, e try: while True: value, exc = runner.run(get_next(agen)) if exc is not None: if exc is StopIteration: break raise exc yield value finally: runner.run(agen.aclose()) def pytest_sessionstart(session): session.asyncio_runner = asyncio.Runner() def pytest_sessionfinish(session): if hasattr(session, \"asyncio_runner\"): session",
+      "date": "2026-02-03"
+    }
+  ]
+}

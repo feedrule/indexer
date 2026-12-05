@@ -1,0 +1,23 @@
+{
+  "url": "https://gonzalo123.com/feed/",
+  "posts": [
+    {
+      "link": "https://gonzalo123.com/2026/10/19/reactive-and-proactive-ai-agents-in-microsoft-teams-with-python-and-strands/",
+      "title": "Reactive and Proactive AI Agents in Microsoft Teams with Python and Strands",
+      "description": "I wanted to connect an AI agent to a Microsoft Teams channel. Someone mentions the assistant, the agent does its work, and the answer appears in Teams. I also wanted the opposite direction: an event starts the agent, and the agent posts a message without waiting for someone to ask. There was a practical constraint: I could configure an Outgoing Webhook, but I did not have administrator support to register a Teams bot with its application credentials. So this PoC uses an Outgoing Webhook for input and a Teams Workflow for output, with Python, FastAPI, Redis and Strands Agents in between. The first problem appears before we even call the model. Teams gives an Outgoing Webhook five seconds to respond. A model invocation can take longer than that, especially when the agent uses tools. Outgoing Webhooks also work through mentions in public channels, rather than private chats. These are properties of the Teams integration , so making the Python endpoint asynchronous does not remove them. Two",
+      "date": "2026-10-19"
+    },
+    {
+      "link": "https://gonzalo123.com/2026/09/28/adaptive-sampling-with-opentelemetry-and-aws-x-ray-in-python-applications/",
+      "title": "Adaptive Sampling with OpenTelemetry and AWS X-Ray in Python applications",
+      "description": "When we work with telemetry in production environments, we need to balance the cost vs. observability trade-off. Send everything to your tracing backend, and watch your AWS bill explode. Sample too aggressively, and you’ll miss critical errors when you need them most. The solution? Adaptive sampling with OpenTelemetry and AWS X-Ray. The idea is straightforward: capture 100% of errors (because those are the traces you actually need for debugging) while sampling normal operations at a configurable rate. This approach keeps costs manageable without sacrificing error visibility. Most distributed tracing implementations force you to choose: Sample everything : Perfect visibility, impractical costs in production Fixed sampling rate : Lower costs, but you might miss critical errors Complex sampling rules : Hard to maintain, easy to misconfigure I wanted something simpler: intelligent sampling that automatically captures what matters. Why this architecture? OTLP Collector as middleware : Keeps",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://gonzalo123.com/2026/08/28/what-if-an-ai-agent-could-build-its-own-api-tools-meta-tooling-with-python-openapi-strands-agents-and-bedrock/",
+      "title": "What if an AI agent could build its own API tools? Meta-tooling with Python, OpenAPI, Strands Agents, and Bedrock",
+      "description": "Most AI agent demos start with a comfortable assumption: we, the developers, already know which tools the agent will need. We write a get_customer tool, a create_ticket tool, maybe a query_database tool, and then the model decides when to use them. That works, but real systems are not always that tidy. Internal APIs change. Teams expose new endpoints. A support agent may need to operate a service it has never seen before. So I wanted to test a slightly different idea: What if the agent did not start with business tools at all? That is my PoC. A small command-line application where a Strands agent starts only with meta-tools. It can inspect an OpenAPI contract, generate Python tools for the API operations, load those tools at runtime, and then use them to complete a task. The example API is deliberately simple: a tiny commerce support API with delayed orders and discount vouchers. The interesting part is not the API. The interesting part is the sequence: Read the OpenAPI spec. Generate",
+      "date": "2026-08-28"
+    }
+  ]
+}

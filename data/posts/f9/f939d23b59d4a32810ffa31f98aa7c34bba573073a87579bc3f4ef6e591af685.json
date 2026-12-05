@@ -1,0 +1,23 @@
+{
+  "url": "https://colobu.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://colobu.com/2026/09/11/go-time-after-optimization/",
+      "title": "go time.After 优化",
+      "description": "这里给你一个典型的 循环内复用 timer 的例子,这是 NewTimer + Reset 最常见的使用场景: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 func worker (ctx context.Context, workCh <- chan Task) { timer := time.NewTimer( 5 * time.Second) defer timer.Stop() <!--more--> for { // 每次循环前重置计时器 if !timer.Stop() { // Stop 返回 false 说明计时器已经触发过、channel 里可能有值 // Go 1.23+ 之后 channel 是同步的,不会有历史遗留的过期值, // 但为了兼容旧版本,drain 一下更保险 select { case <-timer.C: default : } } timer.Reset( 5 * time.Second) select { case task := <-workCh: handle(task) case <-timer.C: fmt.Println( \"5秒内没有新任务,做一次心跳/清理\" ) case <-ctx.Done(): return } } } 关键点说明: timer.Stop() 的返回值 :如果计时器已经到期或已被停止,返回 false ,这时候 channel 里可能还留着一个未被读取的值(旧版本行为),需要手动 drain 掉再 Reset,否则下一次 select 可能立刻读到这个旧值。 Go 1.23+ 的简化 :由于 timer channel 现在是同步的, Stop / Reset 返回后能保证不会再收到过期值,所以在新版本里,上面这段 drain 逻辑理论上可以省略,直接: 1 timer.Reset( 5 * time.Second) 但如果你的代码库要兼容旧版本 Go,保留 drain 逻辑是更安全的写法。 defer timer.Stop() :即使 Go 1.23 之后未 Stop 的 timer 能被 GC,显式 Stop 依然是好习惯——能让底层的 timer 立刻从运行时的堆里摘除,而不是",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://colobu.com/2026/09/09/postgresql-mysql-json-types-go/",
+      "title": "PostgreSQL与MySQL的JSON类型及Go语言处理",
+      "description": "关系型数据库存 JSON 早就不稀奇了，但把它用对没那么简单。你得先分清 PostgreSQL 里 json 和 jsonb 到底差在哪、什么时候该建什么索引，再决定 Go 代码里怎么读写才不别扭。这篇就把这几件事讲清楚，代码都能直接抄进项目。 一、三种类型的本质区别 维度 PostgreSQL json PostgreSQL jsonb MySQL json 存储形式 原始文本（逐字节保存） 分解后的二进制 分解后的二进制 保留空格/键序 保留 不保留 不保留 保留重复键 保留 只留最后一个 只留最后一个 写入速度 快（不解析） 稍慢（要解析） 稍慢（要解析） 查询速度 慢（每次重解析） 快 快 支持索引 否（需表达式索引） GIN 索引 函数索引 / 多值索引 去重/规范化 否 是 是 一句话选型： PostgreSQL 绝大多数场景直接用 jsonb 。只有当你需要\"原样存回、包括空格和键顺序\"这种审计类需求时才用 json 。 MySQL 只有 json 一种 （内部实现类似 jsonb，二进制存储、支持部分更新）。 二、PostgreSQL 中的 json 与 jsonb 2.1 建表与写入 1 2 3 4 5 6 7 CREATE TABLE events ( id BIGSERIAL PRIMARY KEY , payload JSONB NOT NULL ); INSERT INTO events (payload) VALUES ( '{\"user\": \"alice\", \"tags\": [\"go\", \"db\"], \"score\": 42}' ); 2.2 常用操作符 PostgreSQL 处理 JSON 靠的是一套操作符，比函数调用简洁得多： 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 -- -> 取子对象（返回 jsonb），->> 取文本（返回 text） SELECT payload - > 'user' FROM events; -- \"alice\"（带引号，jsonb） SELECT payload - >> 'user' FROM events; -- alice（纯文本） -- 路径取值 #> / #>> SELECT payload # >> '{tags, 0}' FROM",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://colobu.com/2026/09/05/control-ai-code-without-outsourcing-understanding/",
+      "title": "如果你不能外包你的理解，你咋掌控AI写的那一大坨代码",
+      "description": "上一篇文章的结尾，我留了一个话题。 我引用了那句话： \"你可以外包你的思考，但是你不能外包你的理解。\" 有读者在后台问我：道理都懂，可 AI 一天给我生成的代码，比我自己一年写的都多。思考我可以外包给 AI，理解我肯定要自己消化——但是消化也得有时间和精力啊。生成是光速，理解是步行，AI拉的是一大坨，理解缺是要细嚼慢咽，这道题怎么解？ 一、先说困境：生成和理解之间的速率差 我们已经有了一个共识了，对吧：AI Coding Agent 已经把\"写代码\"这个环节的产能拉爆了。 我们现在的日常是这样的：早上给 agent 派一个 Issue，去泡杯咖啡回来，一个几百行的功能已经躺在工作区里了，测试都跑绿了。我们在AI的帮助下梳理好一个需求文档，要是用 /loop-it 或者 /graph 批量跑几个 Issue，一个下午的工作区里能堆出过去一周的变更量。 生成的一大坨代码，诚实的讲，很多情况下我们跑过测试和Code Review就提交了，我们已经不读代码了。 但代码不会因为你没读它，就自动变成\"你的\"代码。 背后有个很少有人挑明的速率差： 生成是并发的 。你可以开十个 agent 同时干活，产能理论上无限。 理解是串行的 。理解只能发生在你一个人的脑子里，一行一行过，一夜一夜熬。 以前人写代码，生成速度约等于理解速度——你写一行就懂一行，代码库长在你脑子里。现在倒过来了：代码库膨胀的速度是脑子的十倍、百倍。用不了多久，这个项目对你来说就变成了\"考古现场\"：每一行代码都认识你，你不认识它们。 不理解的代码，具体坑你三件事： 不敢动。 改之前你不知道哪里有雷，只能小心翼翼绕着走。绕来绕去，代码库就被\"谁都不敢碰的祖传区域\"占满了。 答不上。 这是我最切肤的痛。团队协作里，同学指着一段代码问你\"这块为什么这么写\"，你不能说\"等我问问 AI\"。那一刻你不是工程师，是传话筒。项目里有你名的部分，你得能立刻接住。还有QA同学测试时，测试出问题，需要你快速的解答。 背不动。 线上出了事故，root cause 藏在三个月前 AI 生成的一段代码里。锅是你的，因为你 review 过、提交过。可你连它为什么存在都不知道，怎么背？ 那怎么办？我也试过几招，逐一汇报失败原因： 不读，靠测试兜底。 这是 Uncle Bob 的路子：不读代码，用单元测试、变异测试、覆盖率把约束焊死。这套对\"保证",
+      "date": "2026-09-26"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.kleine-koenig.org/ukl/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.kleine-koenig.org/ukl/pgp-keysigning-on-linux-plumbers-and-opensource-summit-europe-2026.html",
+      "title": "PGP Keysigning on Linux Plumbers and OpenSource Summit Europe 2026",
+      "description": "I'm going to this year's LPC and Open Source Summit Europe 🥳. I will organize sessions on two days after the conference program to exchange PGP fingerprints for keysigning to improve the kernel's web-of-trust (but of course everyone is welcome). For details see my announcement on LKML . Note the registration deadline at 2026-09-27 08:00 UTC.",
+      "date": "2026-08-10"
+    },
+    {
+      "link": "https://blog.kleine-koenig.org/ukl/temperature-and-humitidy-sensor-on-openwrt.html",
+      "title": "Temperature and humitidy sensor on OpenWrt",
+      "description": "I have a SHT3x humidity and temperature sensor connected to the i2c bus of my Turris Omnia that runs OpenWrt . To make it produce nice graphs shown in the webif I installed the packages collectd-mod-sensors , luci-app-statistics and kmod-hwmon-sht3x . To make the sht3x driver bind to the device I added echo 'sht3x 0x44' > /sys/bus/i2c/devices/0-0070/channel-6/new_device to /etc/rc.local . After that I only had to enable the Sensors plugin below Statistics -> Setup -> General plugins and check 'Monitor all except specified` in its \"Configure\" dialog.",
+      "date": "2025-06-24"
+    },
+    {
+      "link": "https://blog.kleine-koenig.org/ukl/the-linux-kernels-pgp-web-of-trust.html",
+      "title": "The Linux kernel's PGP Web of Trust",
+      "description": "The Linux kernel's development process makes use of PGP. The most relevant part here is that subsystem maintainers are supposed to use signed tags in their pull requests to Linus Torvalds. As the concept of keyservers is considered broken , Konstantin Ryabitsev maintains a collection of relevant keys in a git repository . As of today (at commit a0bc65fb27f5033beddf9d1ad97d67c353849be2 ) there are 602 valid keys tracked in that repository. The requirement for a key to be added there is that there must be at least one trust path from Linus Torvalds' key to this key of length at most 5 within that keyring. Occasionally it happens that a key loses its trust paths because someone in these paths replaced their key, or keys expired. Currently this affects 2 keys. However there is a problem on the horizon: GnuPG 2.4.x started to reject third-party key signatures using the SHA-1 hash algorithm. In general that's good, SHA-1 isn't considered secure any more for more than 20 years . This doesn't",
+      "date": "2025-05-09"
+    }
+  ]
+}

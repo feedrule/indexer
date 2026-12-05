@@ -1,0 +1,23 @@
+{
+  "url": "https://ahmetalmaz.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ahmetalmaz.com/blog/secure-ssh-access-using-cloudflare-tunnel",
+      "title": "Secure SSH Access Using Cloudflare Tunnel With No Open Ports",
+      "description": "I set up Cloudflare Tunnel (cloudflared) , to stop worrying about open SSH ports on my server. No public IP exposed, no ports forwarded, no DDNS to maintain. Instead of opening a port and hoping for the best, I let Cloudflare handle the connection entirely. My server initiates an outbound tunnel to Cloudflare's edge, and all SSH traffic reaches it through that tunnel, not through any open port on my firewall. No port scanners can find me, no brute-force bots can knock, no DDoS can reach my actual server. Every connection is authenticated at Cloudflare's gateway before it ever touches my infrastructure. Paired with Cloudflare Zero Trust policies, this is about as close to \"set it and forget it\" secure remote access as I've found. Prerequisites A domain managed by Cloudflare Docker installed on your server A Cloudflare Zero Trust account 1. Create Tunnel in Cloudflare Dashboard Open Cloudflare Zero Trust Dashboard Navigate to Networks → Connectors Click Create a tunnel Select Cloudflared",
+      "date": "2026-06-13"
+    },
+    {
+      "link": "https://ahmetalmaz.com/blog/dotenvx-wrong-private-key-github-actions-fix",
+      "title": "Dotenvx WRONG_PRIVATE_KEY in GitHub Actions Fix",
+      "description": "I recently started using dotenvx to encrypt environment files for the repo of this site. The goal was simple: keep .env files versioned safely in Git while maintaining secure secrets management across local development and CI. On paper, it’s clean. In practice, I hit a breaking issue in my GitHub Actions workflow that cost me time and forced a full Git history rewrite. Here’s exactly what happened, what I tried, why the error didn’t make sense, and how I ultimately fixed it. If you’re seeing WRONG_PRIVATE_KEY in CI even though your key is correct, read this carefully. The Setup I had two environment files: .env.development .env.ci To follow best practices with dotenvx, I encrypted both: dotenvx encrypt -f .env.development dotenvx encrypt -f .env.ci This generated a .env.keys file containing: DOTENV_PRIVATE_KEY_DEVELOPMENT DOTENV_PRIVATE_KEY_CI Everything looked good. The encrypted .env.development and .env.ci files were safe to commit (that’s the whole point of dotenvx), so I pushed th",
+      "date": "2026-02-22"
+    },
+    {
+      "link": "https://ahmetalmaz.com/blog/how-to-protect-your-wordpress-login-page",
+      "title": "How to Protect Your WordPress Login Page",
+      "description": "If you run a WordPress site, your login page is under attack, whether you notice it or not. The reason is simple: WordPress uses the same login URL on every site. Bots don’t guess. They already know where to go. They hit wp-login.php and wp-admin nonstop, trying stolen credentials and common passwords until something breaks. Protecting your WordPress login page doesn’t require complex security stacks or expensive services. One small change, hiding the login URL, removes the most abused entry point entirely. That’s exactly what WPS Hide Login does. This guide explains why the WordPress login page is vulnerable , how WPS Hide Login protects it , and how to set it up correctly without locking yourself out . Why the WordPress Login Page Needs Protection The default WordPress login page is public, predictable, and identical across millions of sites. That creates a perfect attack surface: Bots know the exact URL Login forms are always accessible WordPress allows unlimited attempts by default",
+      "date": "2026-01-28"
+    }
+  ]
+}

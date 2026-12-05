@@ -1,0 +1,23 @@
+{
+  "url": "https://aleahim.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://aleahim.com/blog/swiftui-has-no-list/",
+      "title": "SwiftUI Doesn't Have a List. It Wraps Someone Else's.",
+      "description": "SwiftUI Doesn’t Have a List. It Wraps Someone Else’s. I wrote List , and a list appeared. It scrolled, it recycled its rows, it animated an insert. So I assumed SwiftUI had built a list. It has not. What is on the screen is a container that was there long before SwiftUI: a table view on the Mac, a collection view on the iPhone and the iPad. SwiftUI puts its own cells and its own change detection on top, and hands the platform container the rest of the work. This is not a secret. It is just not what the word List makes you picture. Here is the whole stack, from your code down to the platform: flowchart TB A[\"Your code: List { ... }\"] --> B[\"SwiftUI: diff, rows, timing\"] B --> C[\"One hosting view per row\"] C --> D([\"Mac: NSOutlineView\"]) C --> E([\"iPhone and iPad: UICollectionView\"]) classDef platform fill:#10335c,stroke:#4a9eff,stroke-width:3px,color:#ffffff class D,E platform What a List is made of: three layers are SwiftUI’s, the container at the bottom is not. I found it out because",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://aleahim.com/blog/onegraph-and-xray-viewer-beta/",
+      "title": "OneGraph and XRay Viewer: Two Mac Betas for Seeing Inside Your App",
+      "description": "OneGraph and XRay Viewer: Two Mac Betas for Seeing Inside Your App Today I am giving a talk at Do iOS in Amsterdam called “SwiftUI Is One Graph”. The talk argues that a SwiftUI screen is a single graph of values and the parts that read them. The post behind it measured that against the real framework. Arguments are cheap, though, so I built two apps that let you look at it yourself. One is about SwiftUI, and the other works on any AppKit or UIKit app too. Both are available to download now. They are betas. Both are signed and notarized by Apple, both update themselves, and both have a list of things they do not do yet, which is further down. OneGraph: paste a view, change a value, see what ran again OneGraph opens on a face that smiles. Four switches turn it happy, sad, angry or cool. Press one and the window shows what changed, in four places at once: The source. The lines that read the value you changed are lit. The picture. SwiftUI’s own picture of the view, and the layers it is mad",
+      "date": "2026-11-12"
+    },
+    {
+      "link": "https://aleahim.com/blog/how-swiftui-animates/",
+      "title": "How SwiftUI Animates, and Where It Is Not Like UIKit",
+      "description": "How SwiftUI Animates, and Where It Is Not Like UIKit Correction, 25 November 2026. Three statements in an earlier version did not match the recorded results and are fixed: the custom animation callbacks during the blocked main thread are 26 on the simulators, 32 on the real iPhone and 52 on the real iPad, not 24, 34 and 48; the Mac’s setter calls for a case run from 54 to 180, not 184; and on iPhone and iPad one to four calls of a case to a custom animation’s animate are on the main thread, the rest off it. Take one dot. Move it across a view in half a second. Do it with UIView.animate , then do it with withAnimation . On screen the two look the same. Underneath they are not the same thing, and the difference changes depending on whether you are on a Mac or on an iPhone. I thought I knew the answer. I did not, and the first answer I was given turned out to be true on one platform and false on the other. So I stopped reading and started measuring. This post is the measurements: charts d",
+      "date": "2026-11-09"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://theburningmonk.com/feed/",
+  "posts": [
+    {
+      "link": "https://theburningmonk.com/2026/06/what-you-need-to-know-about-lambda-microvms/",
+      "title": "What you need to know about Lambda MicroVMs",
+      "description": "AWS launched Lambda MicroVMs this week, and it solves the very timely problem of “how to create sandboxed environments so we can safely run AI-generated or user-supplied code?” It offers a unique combination of properties amongst AWS’s compute services: Strong isolation guarantees. Fast boot time. Stateful executions. and is suitable for multi-tenant applications that require per-user or per-session execution environments without a shared kernel. The Problem Imagine you’re building a product where users or AI agents need to execute arbitrary code. A coding assistant, an AI notebook, or perhaps a platform where users can run custom scripts. The requirements are simple enough, but none of the existing compute services is an exact fit: VMs provide strong isolation, but take minutes to boot. Containers have a fast boot time, but the shared kernel makes it difficult to create truly sandboxed environments. Lambda functions have great isolation (thanks to Firecracker MicroVMs), but their 15-m",
+      "date": "2026-06-23"
+    },
+    {
+      "link": "https://theburningmonk.com/2026/05/inbox-outbox-patterns-for-reliable-event-processing/",
+      "title": "Inbox & Outbox patterns for reliable event processing",
+      "description": "Modern applications rarely do just one thing at a time. An API request creates an order, and then another service needs to reserve stock, another to charge the customer, another to send an email, and so on. In a serverless or event-driven architecture, follow-up actions are usually triggered by messages (either events or commands). That gives us loose coupling, better scalability, and independent services. But it also introduces a reliability problem. “What happens when the database update succeeds, but publishing the event fails?” Or the opposite: “What happens when a consumer processes an event successfully, but crashes before acknowledging it?” This is where the Outbox Pattern and Inbox Pattern come in. The TL;DR is: Outbox Pattern : ensure state changes reliably produce events. Inbox Pattern : ensure incoming events are processed safely, even when they are delivered multiple times. They are often used together to build reliable event processing flows. The problem with naive event p",
+      "date": "2026-05-04"
+    },
+    {
+      "link": "https://theburningmonk.com/2026/02/the-anti-polling-pattern-for-step-functions/",
+      "title": "The anti-polling pattern for Step Functions",
+      "description": "Step Functions is often used to poll long-running processes, e.g. when starting a new data migration task with Amazon Database Migration. There’s usually a Wait -> Poll -> Choice loop that runs until the task is complete (or failed), like the one below. Polling is inefficient and can add unnecessary cost as standard workflows are charged based on the number of state transitions. There is an event-driven alternative to this approach. Here’s the high level approach: To start the data migration, the state machine calls a Lambda function with a task token (required for callback). This pauses the state machine execution. The Lambda function calls the Database Migration service to start the data migration. The function saves the data migration ARN (hash key) and the callback token in DynamoDB, along with other relevant information (created date, etc.) The Database Migration service publishes “StateChange” events to the default EventBridge event bus (see docs here ). A Lambda function subscri",
+      "date": "2026-02-06"
+    }
+  ]
+}

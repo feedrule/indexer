@@ -1,0 +1,23 @@
+{
+  "url": "https://rootinprogress.dev/feed/",
+  "posts": [
+    {
+      "link": "https://rootinprogress.dev/htb-jeeves/",
+      "title": "Walkthrough: HackTheBox - Jeeves",
+      "description": "Summary Jeeves is a medium-difficulty Windows machine on HackTheBox. Initial enumeration reveals a website on a non-default port running Jenkins. By abusing the Jenkins Script Console, we achieve remote code execution to gain initial shell access. Privilege escalation involves locating a KeePass database, cracking its master password, and performing a Pass-the-Hash attack to compromise the Administrator account. Enumeration Network Discovery (Nmap) After grabbing the open TCP ports with our usual scan, ports = $( nmap -Pn -p- --min-rate = 1000 -T4 $ip | grep ^ [ 0 -9 ] | cut -d '/' -f 1 | tr '\\n' ',' | sed s/,$// ) we execute the -sCV scan to find that port 80,135,445 and 50000 are open: sudo nmap -sCV -p $ports $ip -oA nmap/jeeves-scv-scan PORT STATE SERVICE VERSION 80 /tcp open http Microsoft IIS httpd 10 .0 | _http-title: Ask Jeeves | _http-server-header: Microsoft-IIS/10.0 | http-methods: | _ Potentially risky methods: TRACE 135 /tcp open msrpc Microsoft Windows RPC 445 /tcp open m",
+      "date": "2026-08-22"
+    },
+    {
+      "link": "https://rootinprogress.dev/htb-keeper/",
+      "title": "Walkthrough: HackTheBox - Keeper",
+      "description": "Summary Keeper is an easy Linux machine on HackTheBox. It presents us with a web page, telling us to visit a subdomain hosting a ticket system (Request Tracker). Using the default credentials, we can log in and find a password for a user. This password can be used to log in to another service. We then download a file and use CVE-2023-32784 to obtain a PuTTY private key and log in as root. Enumeration Portscan First, lets do a quick portscan to grab the open TCP Ports and use these ports again in a nmap -sCV scan. Grab Ports With this scan, we can see that port 22 and port 80 are open. Run nmap -sCV Scan Now, lets use these ports for the service and script scan: We see, it's a linux machine running on Ubuntu. Port 80 - HTTP As usual, port 22 is probably not an attack vector, so we will focus on port 80, HTTP. Manual Enumeration To be honest, I bombarded the website with FFUF and feroxbuster Scans (directory, words, files, extension, subdomains), but nothing showed a result. So I decided",
+      "date": "2026-08-21"
+    },
+    {
+      "link": "https://rootinprogress.dev/htb-twomillion/",
+      "title": "Walkthrough: HackTheBox - TwoMillion",
+      "description": "Summary TwoMillion is an easy linux machine on HackTheBox. The machine presents us with an older version of the HTB platform where we first have to find the invitation code, give ourselves admin rights to abuse unsanitized API parameters, which gives us a shell as www-data. A file on the server reveals a user and password which we can use to login via ssh. This user has internal mail, mentioning CVE-2023-0386 (OverlayFS) which can be exploited to gain a root shell. Enumerating Ports Port Scan Using the following scan to get all open TCP ports: ports = $( nmap -Pn -p- --min-rate = 1000 -T4 $ip | grep ^ [ 0 -9 ] | cut -d '/' -f 1 | tr '\\n' ',' | sed s/,$// ) This scan shows us that port 22 (SSH) and port 80 (HTTP) are open. Now, let's use $ports to do a script and version scan: sudo nmap -sCV -p $ports $ip -oA nmap/twomillion-scv-port-scan PORT STATE SERVICE VERSION 22 /tcp open ssh OpenSSH 8 .9p1 Ubuntu 3ubuntu0.1 ( Ubuntu Linux ; protocol 2 .0 ) | ssh-hostkey: | 256 3e:ea:45:4b:c5:d1:6",
+      "date": "2026-08-12"
+    }
+  ]
+}

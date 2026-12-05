@@ -1,0 +1,23 @@
+{
+  "url": "https://www.kamkow1lair.pl/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.kamkow1lair.pl/blog/MOP2/TCL-scripting.html",
+      "title": "TCL scripting in userspace",
+      "description": "In this blog post I’d like to take you through the process of how I added a simple way of writing scripts in MOP3 in userspace. This side-quest was also an excuse for me to slack on the USB stack (EHCI/OHCI is still work in progress) and generally I needed a simple \"quick-win\", because of being way too busy with private life stuff. The code for today: https://git.kamkow1lair.pl/kamkow1/mop3/src/branch/master/mopscript Backstory This is the lore of this side-quest. Basically, I needed a basic scripting language to automate stuff in userspace, for eg. starting USB pollers, listing out devices / processes after the system boots up and so on. ce (the shell) already supports that via it’s mediocre \"scripting capabilities\", but that wasn’t enough. I needed a language that implements logic and flow control like if , while , break , continue , for and so on. Also variables are pretty useful. The final goal, which is not yet achieved, is to throw out the /sys/init.cmd ce script entirely and rep",
+      "date": "2026-06-17"
+    },
+    {
+      "link": "https://www.kamkow1lair.pl/blog/MOP2/priorities.html",
+      "title": "New priority-based round-robin scheduler",
+      "description": "Today I’d like to show you, how I’ve added priorities to MOP3’s round-robin scheduler! Code to follow along: https://git.kamkow1lair.pl/kamkow1/mop3/src/branch/master/kernel/amd64/proc.c https://git.kamkow1lair.pl/kamkow1/mop3/src/branch/master/kernel/proc/proc.c https://git.kamkow1lair.pl/kamkow1/mop3/src/branch/master/kernel/proc/proc.h Motivation So far MOP3 was fine with a basic round-robin scheduler. If you don’t know, a round-robin scheduler is a scheduler that has a list of runnable processes and picks the next item from it to execute, but when the end is reached, the algorithm wraps around and starts from the first item. Simple flow graph: The issue Round-robin is simple and easy to implement but quickly becomes insufficient as the operating system grows in features, subsystems and drivers, which increases the amount of concurrently running apps. By having no priorities, everything equates to the same priority. This means that your text editor, which you’re currently typing cha",
+      "date": "2026-05-11"
+    },
+    {
+      "link": "https://www.kamkow1lair.pl/blog/MOP2/IDE_DMA.html",
+      "title": "Adding DMA support to an IDE driver",
+      "description": "In this article I’d like to show you, how I’ve added DMA support to MOP3’s IDE driver! Code to follow along: https://git.kamkow1lair.pl/kamkow1/mop3/src/branch/master/kernel/device/storage/idedrv.c https://git.kamkow1lair.pl/kamkow1/mop3/src/branch/master/kernel/device/storage/idedrv.h https://git.kamkow1lair.pl/kamkow1/mop3/src/branch/master/kernel/device/pci/pci_ide.c Terminology PRD = Physical Region Descriptor PRDT = Physical Region Descriptor Table DMA = Direct Memory Access PCI initialization We initialize the IDE driver from the PCI layer, so we need to enable some stuff in order to get DMA support. uint16_t pci_cmd = pci_read16(pci_info.bus, pci_info.slot, pci_info.func, PCI_COMMAND); uint16_t new_cmd = pci_cmd; new_cmd |= (1 << PCI_CMD_IOSPACE); new_cmd |= (1 << PCI_CMD_BUSMASTER); // <---- HERE! new_cmd &= ~(1 << PCI_CMD_INTRDISABLE); if (pci_cmd != new_cmd) { pci_write16(pci_info.bus, pci_info.slot, pci_info.func, PCI_COMMAND, new_cmd); } We need to enable bus mastering. By",
+      "date": "2026-04-30"
+    }
+  ]
+}

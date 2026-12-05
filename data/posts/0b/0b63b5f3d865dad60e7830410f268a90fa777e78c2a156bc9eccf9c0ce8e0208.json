@@ -1,0 +1,23 @@
+{
+  "url": "https://mh0pe.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://mh0pe.github.io/blog/where-the-proof-stops/",
+      "title": "TurboLean compiler proof coverage",
+      "description": "A compiler can translate a function without having a proof that the translation preserves its behavior. I wanted to know which functions the proof actually covered. If a compiler gives me an executable, what would make me comfortable saying it preserves the program I wrote? A test can tell me the two programs agreed on the inputs I tried. A proof can tell me something more, but only about the translation it describes and under the conditions it names. I want both answers. I don't want either to stand in for the other. That distinction shaped my work in the TurboLean fork. The project translates Lean programs through several representations before they run. I worked on one crossing in that chain: from Lean's LCNF representation to TurboLean's lower-level LNIR. The question was not how much of the compiler I could call verified. It was whether I could point to the exact translation, say what the theorem promises, and show where a particular function falls. Make the theorem follow the cod",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://mh0pe.github.io/blog/support-is-a-matrix/",
+      "title": "ESP-IDF Rust binding compatibility",
+      "description": "A Rust binding may depend on the SDK version, a component setting, and a feature of the actual chip. If I say a Rust binding supports a new version of a C SDK, what should someone with an older board expect? The new version can know about the board without the board having every peripheral the SDK describes. A version number gets me to the right shelf. It doesn't tell me which parts are in the box. That was the problem behind a change I worked on in esp-idf-sys, which exposes Espressif's C interfaces to Rust. I carried forward drinkcat's work and added changes in the review. What interested me was how to keep the bindings honest when a header moved, a component might be off, or one chip had a capability the next chip did not. A version answers only one question. When a new SDK changes the set of headers, a binding generator needs to know where an interface lives. The USB CDC console header in this change is a useful example. It had been pulled in through the older VFS grouping before v",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://mh0pe.github.io/blog/slowest-shard/",
+      "title": "Test sharding in CI",
+      "description": "Parallel tests don't finish when the average worker is done. The last worker sets the wait. A test run can have eight green jobs and still keep you waiting on the ninth. When I worked on test sharding in Automated Security Helper, I wanted to know how much of that wait came from the tests themselves and how much came from the way we divided them. The two problems need different fixes. The old assignment gave each test module a stable home by hashing its name. That made it easy to reproduce a split and to absorb new modules. But it did not know what a module cost to run. Equal numbers of files looked fair on paper. They could put two slow modules in one worker and a handful of quick ones in another. Equal files are not equal work. I drew the workers as lanes and the tests as blocks. If two long blocks land on the same lane, the empty space in the other lanes does not help. They cannot go back in time and pick up the work. If the test job is a gate, its finish time depends on the heavies",
+      "date": "2026-11-21"
+    }
+  ]
+}

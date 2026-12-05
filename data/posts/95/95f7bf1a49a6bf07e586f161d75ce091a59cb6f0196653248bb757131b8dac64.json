@@ -1,0 +1,23 @@
+{
+  "url": "https://mwolson.org/blog/emacs/rss.xml",
+  "posts": [
+    {
+      "link": "https://mwolson.org/blog/2026-04-20-fixing-typescript-ts-mode-in-emacs-30-2/",
+      "title": "Fixing typescript-ts-mode in Emacs 30.2",
+      "description": "What broke After a recent Arch update, Emacs 30.2 + typescript-ts-mode died the first time I opened a .ts or .tsx file: Error: treesit-query-error (\"Invalid predicate\" \"match\") The file still displayed, but without syntax highlighting. python-ts-mode failed the same way. js-ts-mode and c-ts-mode mostly worked in the main buffer but broke around JSDoc ranges and C’s emacs-specific range queries. Cause This is Emacs bug#79687 ↗ : Emacs 30.2 serializes tree-sitter query predicates as #match , but libtree-sitter 0.26 (what Arch ships) only accepts #match? . The fix on Emacs master (commit b0143530 ) has not been backported to 30.2. String rewrites do not help. Emacs 30.2’s predicate dispatcher hardcodes bare match / equal / pred and rejects the ? variants at evaluation time. Satisfy libtree-sitter and Emacs breaks; satisfy Emacs and libtree-sitter breaks. Workaround Strip predicates from queries and move the logic into capture-name-is-a-function fontifiers. A font-lock rule like: (( identi",
+      "date": "2026-04-20"
+    },
+    {
+      "link": "https://mwolson.org/blog/2026-04-02-eglot-python-preset-and-eglot-typescript-preset-now-on-melpa/",
+      "title": "eglot-python-preset and eglot-typescript-preset: Now on MELPA",
+      "description": "Introduction A quick follow-up to my earlier posts on eglot-python-preset and the beta multi-LSP release : both packages are now available on MELPA with full rassumfrassum ↗ (rass) support included. When I wrote the beta post in March, eglot-typescript-preset wasn’t on MELPA at all, and eglot-python-preset ’s MELPA version didn’t include rass support. That’s no longer the case. You can install both with a standard use-package :ensure t and get multi-LSP out of the box. What Changed The main thing that landed since the beta: MELPA now ships the rass backend for both packages. This means the rass LSP server option and all the preset generation machinery are available without cloning repos or managing load paths manually. Both packages also now set up Eglot integration automatically when Eglot loads, so you no longer need an explicit (eglot-python-preset-setup) or (eglot-typescript-preset-setup) call in your config. Just install and go. Installation Python ( use-package eglot-python-prese",
+      "date": "2026-04-02"
+    },
+    {
+      "link": "https://mwolson.org/blog/2026-03-16-beta-emacs-multi-lsp-support-for-python-and-typescript-frameworks/",
+      "title": "Beta: Emacs Multi-LSP support for Python and Typescript frameworks",
+      "description": "Introduction Back in January I announced eglot-python-preset , an Emacs package that simplifies Python LSP configuration with Eglot. At the time, I mentioned rass support as a future direction. That future has arrived, and it brought a companion package along with it. Both eglot-python-preset ↗ and the new eglot-typescript-preset ↗ now support rassumfrassum ↗ (rass), an LSP multiplexer written by Eglot’s author. This means you can run multiple language servers simultaneously through a single Eglot connection, such as a type checker alongside a linter or a language server alongside a formatter, with minimal configuration. The eglot-typescript-preset package covers Astro, Vue, Svelte, Deno, and CSS/Tailwind out of the box. On the linting side, it integrates with ESLint, oxlint, Biome, and oxfmt through rass, so you can combine a type checker with one or more linters in the same Eglot session. Update (Apr 2 2026) Both packages are now on MELPA with full rass support. See eglot-python-pres",
+      "date": "2026-03-16"
+    }
+  ]
+}

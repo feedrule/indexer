@@ -1,0 +1,23 @@
+{
+  "url": "https://tobilg.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://tobilg.com/posts/duckdb-custom-extension-hosting/",
+      "title": "Hosting your own signed DuckDB extensions on S3-compatible storage",
+      "description": "DuckDB 2.0 can trust your own signing key. Sign an extension with OpenSSL, put it in a bucket, and install it without -unsigned . Until DuckDB 2.0, hosting your own extension came with a catch. DuckDB only trusted its own keys: one set for core extensions and one for community extensions. If your extension couldn’t go through the community repository , which requires public source code, every client had to start with -unsigned . That switches off signature checks for every extension, not just yours. Version 2.0 adds a third option: custom extension repositories. A repository is a name, a URL prefix and one or more RSA public keys. You sign with your own key, put the files anywhere DuckDB can read, and each client pins your public key once: SET allow_extension_repositories = 'allowed' ; CREATE EXTENSION REPOSITORY my_repo WITH PREFIX 'https://extensions.example.com' USING PUBLIC KEYS '-----BEGIN PUBLIC KEY----- ...' , '-----BEGIN PUBLIC KEY----- ...' ; INSTALL AND LOAD my_ext FROM my_re",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://tobilg.com/posts/duckdb-differential-merge/",
+      "title": "Merges for DuckDB branches and snapshots",
+      "description": "differential 1.1 merges branches cell by cell. Conflicts are resolved with a table, schemas can change, and results go back into main , locally or through S3. Since the first post about differential , the answer to “how do I get my branch back into main ?” has been: you don’t, not really. differential_restore can adopt a branch’s entire state, but that throws away everything main did in the meantime. The 1.0 post said so plainly in its list of limits: No merge. Branches and conflicts are kept, never merged automatically. And the diff post stopped exactly where a merge would begin. You could see what a branch changed, but bringing those changes back was SQL you had to write yourself. Version 1.1 closes that gap with three-way merges: differential_merge_branch merges two branches. It finds their common base in the recorded history and writes the result to a new branch or back into the target branch, fast-forwarding where it can. differential_merge_snapshots merges three snapshots you pic",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://tobilg.com/posts/using-a-local-codex-app-server-remotely/",
+      "title": "Using a local Codex App Server from ChatGPT and the terminal",
+      "description": "Your repositories, dependencies and development tools are already installed on your machine. With the Codex App Server, you can work against that environment from a terminal, or connect to it through the ChatGPT desktop app. This is useful for a Mac mini at home, a Linux development box, or a workstation you want to access from another computer. You can leave the project where it is and choose a different interface to work on it. Let’s look at starting the server, connecting locally, and accessing the machine remotely. The remote-control commands are experimental. The commands and app workflows below reflect the official documentation as of October 25, 2026. App features can depend on your version and workspace settings. Preconditions # We need a macOS or Linux machine with Codex installed, a project directory, and the tools required to work on that project. The Codex CLI documentation provides a standalone installer for both operating systems: curl -fsSL https://chatgpt.com/codex/inst",
+      "date": "2026-10-27"
+    }
+  ]
+}

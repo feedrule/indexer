@@ -1,0 +1,23 @@
+{
+  "url": "https://www.agwa.name/blog/feed",
+  "posts": [
+    {
+      "link": "https://www.agwa.name/blog/post/monitoring_go_modules_without_noise",
+      "title": "sourcespotter-authorize: Monitor Your Go Modules for Malicious Versions, Without the Noise",
+      "description": "You can protect the users of your Go modules from supply chain attacks, such as a compromise of your GitHub account, by monitoring Go's checksum database (sumdb). Since the go command won't install a module unless its checksum is published in the sumdb, monitoring the sumdb lets you discover unauthorized versions of your modules. Since the sumdb is a transparency log, you can even detect if Google themselves go rogue and publish a malicious version of your module. Although you can only detect, not prevent, attacks, Go's Minimal Version Selection makes it possible to respond before most of your users have installed the malicious version. Dependency cooldowns, which are coming to Go, will make it even easier to respond in time. How To Monitor Source Spotter, which is operated by my company SSLMate as a free service to the Go community, provides Atom feeds listing all versions of your modules found in the sumdb. For example, this Atom feed returns all versions of modules under the src.agw",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://www.agwa.name/blog/post/macos_cant_clone_dumb_git_repos_over_http2",
+      "title": "macOS Can't Clone \"Dumb\" Git Repositories Over HTTP/2",
+      "description": "Try the following Git clone with libcurl 8.7.1 (which happens to be the version shipped in macOS 14.6 and newer) and it fails or hangs: git clone https://software.sslmate.com/src/macosgitbug.git Disable HTTP/2 and it works: git clone -c http.version=HTTP/1.1 https://software.sslmate.com/src/macosgitbug.git The bug is in libcurl 8.7.1's handling of the FAILONERROR option. FAILONERROR tells libcurl to treat unsuccessful HTTP status codes, such as 404, as a request failure. When HTTP/2 is used, the bug causes other in-flight requests on the same HTTP/2 connection to also fail, or even to hang. The bug was fixed over two years ago in curl 8.8.0, but Apple continues to ship a buggy version, even in last week's macOS 27 release. When retrieving a repository over the \"dumb\" transfer protocol, Git makes certain HTTP requests with the FAILONERROR option set, notably requests to objects/info/alternates and objects/info/http-alternates, which list alternate locations where the repository's conten",
+      "date": "2026-09-24"
+    },
+    {
+      "link": "https://www.agwa.name/blog/post/fastcgi_is_the_better_protocol_for_reverse_proxies",
+      "title": "FastCGI: 30 Years Old and Still the Better Protocol for Reverse Proxies",
+      "description": "HTTP reverse proxying is a minefield. Just the other week, a researcher disclosed a desync vulnerability in Discord's media proxy that allowed spying on private attachments. This is not unusual; these vulnerabilities just keep coming. The problem is the widespread use of HTTP as the protocol between reverse proxies and backends, even though it's unfit for the job. But we don't have to use HTTP here. There's a 30-year-old protocol for proxy-to-backend communication that avoids HTTP's pitfalls. It's called FastCGI, and its specification was released 30 years ago today. FastCGI is a Wire Protocol, not a Process Model It's true that some web servers can automatically spawn FastCGI processes to handle requests for files with the .fcgi extension, much like they would for .cgi files. But you don't have to use FastCGI this way - you can also use the FastCGI protocol just like HTTP, with requests sent over a TCP or UNIX socket to a long-running daemon that handles them as if they were HTTP requ",
+      "date": "2026-04-29"
+    }
+  ]
+}

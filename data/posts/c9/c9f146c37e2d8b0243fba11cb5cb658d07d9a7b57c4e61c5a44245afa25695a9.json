@@ -1,0 +1,23 @@
+{
+  "url": "https://www.spurint.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.spurint.org/journal/2026/10/c-type-systems-glib-api-design",
+      "title": "C, Type Systems, GLib, and API Design",
+      "description": "I was working on xfce4-session , and encountered a weird segfault that only happened in one particular case: while I was testing some new code in xfwl4 that restarts xfce4-session if it crashes. I tested the feature by manually killing xfce4-session, but then it would actually crash once it restarted (and then get restarted, and crash again, and get restarted, and…). The crash was confusing. In the function that handles when an app wants to register over D-Bus, I’d added code to iterate over the elements of a GQueue of running session-managed applications to ensure that a new app wasn’t trying to register with the same ID that a previous app had used. I was seeing garbage inside the client instances, and the first list item’s next pointer was 0x1 , which… well, not great. On top of that, I couldn’t reproduce the crash with any diagnostic tooling: when running under valgrind, gcc’s address sanitizer, or even gdb (with a watchpoint enabled), there would be no crash. Even if I started xfc",
+      "date": "2026-10-15"
+    },
+    {
+      "link": "https://www.spurint.org/journal/2026/08/assuming-maintainership-of-gtk3-rs",
+      "title": "Assuming Maintainership of gtk3-rs",
+      "description": "This news isn’t quite fresh, but last month I took over maintainership of gtk3-rs , the official Rust binding for GTK3. It had been unmaintained and archived for years, since it’s a small team, and most development effort had been (quite reasonably) focused on gtk4-rs and the gtk-rs-core crates. I’ve been using gtk3-rs in xfwl4 , for drawing UI elements like the alt+tab window and window dropdown menus. It was unfortunate to be using an unmaintained library, especially one whose dependencies (on the core gtk-rs crates for glib, gio, etc.) could not be updated to the latest maintained versions. I realized I’d sent a couple PRs to the project in the past, and I also maintain a Rust binding for Xfce libraries , so I’m familiar enough with the architecture and tooling around it. It seemed like it would be reasonable and not-too-difficult to maintain. I spent a few weeks updating its dependencies, modernizing the code base a bit, and made the first 0.19 release last week. My future plans ar",
+      "date": "2026-08-15"
+    },
+    {
+      "link": "https://www.spurint.org/journal/2026/08/xfwl4s-second-preview-release",
+      "title": "Xfwl4’s Second Preview Release",
+      "description": "I’m pleased to announce the second preview release of xfwl4, Xfce’s Wayland compositor, version 4.21.1. Thank you to all who provided feedback and filed issue reports on the first preview. I’ve fixed a lot of issues and added quite a few missing features. Here are the essentials: Source tarball . Build and install instructions are in the README. Please pay careful attention to build and runtime prerequisites. Issue tracker . Search the issue tracker first in case someone else has already filed a similar issue. If not, and you file a new one, be sure to fill out every part of the issue template. Git repository . If you’ve found an issue, it would be helpful if you could ensure it’s still present on git main. You can also try any fixes and features I’ve added since the release. Be sure to clone it with --recursive . Again, please take a look at the README for runtime dependencies. xfwl4 will build and start without those runtime dependencies met, but some functionality may not work if yo",
+      "date": "2026-08-10"
+    }
+  ]
+}

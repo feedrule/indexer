@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.nikosbaxevanis.com/feed",
+  "posts": [
+    {
+      "link": "https://blog.nikosbaxevanis.com/2026/11/26/inkling-2-mini-compute-buffer/",
+      "title": "Inkling 2 Mini’s Compute Buffer",
+      "description": "I run local models on a few Macs , each served by the Llama app , a llama.cpp build. From 0.48 its model router holds more than one model at once when they fit. On the 128 GB machine, one answered a background job while I chatted with another, and the two would not stay up together. The eviction Qwen3.8 27B at 8-bit served the background job at a 262,144-token context, and I chatted with Inkling 2 Mini at the same context. Every few turns Inkling stopped and reloaded: the router was evicting one model to serve the other. That should not happen on 128 GB, so I started ruling things out. Three wrong guesses I checked three things first, and each one fit. Weights. Each model is about 25 GiB loaded, so 51 GiB for the two. Free memory. Tens of gigabytes stayed free with both sets of weights loaded. The KV cache. At 262,144 tokens it is under 10 GiB for one of these models. Asking the router The router reports its own memory. Its model list gives, per model and per device, the bytes held for",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://blog.nikosbaxevanis.com/2026/11/20/hedgehog-for-lean/",
+      "title": "Hedgehog for Lean",
+      "description": "In What a Proof Covers the property tests were in C# and Go. lean-hedgehog is a port of Hedgehog to Lean 4, for the Lean code that has no proof, or not yet. Version 0.2.1 was released on November 19. A property import Hedgehog open Hedgehog def reverseReverse : Property Id := property do let xs ← forAll ( Gen . list ( . linear 0 100 ) Gen . alpha ) xs . reverse . reverse === xs #eval check reverseReverse \"reverse reverse\" ✓ reverse reverse passed 100 tests. The #eval runs when the file is compiled. When a property fails, check throws the report, so the build fails with the counterexample in the error. Nobody would test this rule in Lean. The library has it as a theorem, List.reverse_reverse , and Every List proves it by induction. It is here only to show how the library works. A false statement, found before the proof The third post of that series had a function that is wrong on purpose, and a theorem that holds for it anyway: -- Wrong on purpose: returns its input. def revId { α : Typ",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://blog.nikosbaxevanis.com/2026/11/12/same-prompts-three-macs-four-models-and-a-test-that-measured-nothing/",
+      "title": "Four Models and a Test That Measured Nothing",
+      "description": "Part 3 of Same Prompts, Three Macs . After the placement runs I had a practical question left: which models should each Mac load? I wanted both DeepSeek releases in use somewhere, and on the two Mac Studios a small model beside the large one for quick questions. I also wanted prompts closer to my own work than arithmetic and string functions. Four models DwarfStar served DeepSeek V4 Flash 0731 and DeepSeek V4.1 Flash 1017 . The Llama app served Qwen3.6 27B and Qwen3.8 27B at Q8_0. The Mac Studios stood apart, the laptop had its lid open, and the thermal level was logged. The laptop ran only the two DeepSeeks. The prompt set is the 40 graded prompts from the first post, plus 13 Ethereum fact questions with one fixed answer each, such as the number of slots in an epoch or the selector of transfer(address,uint256) . Machine Model Generic of 40 Facts of 13 Tokens/s M5 Ultra DeepSeek 0731 35 13 56.1 M5 Ultra DeepSeek V4.1 36 12 49.8 M5 Ultra Qwen3.6 37 12 51.9 M5 Ultra Qwen3.8 38 10 58.5 M3",
+      "date": "2026-11-12"
+    }
+  ]
+}

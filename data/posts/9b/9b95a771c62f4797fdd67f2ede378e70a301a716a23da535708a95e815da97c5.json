@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.pgxn.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.pgxn.org/2026/github-actions/",
+      "title": "Build, Test and Release Extensions with the New PGXN GitHub Actions",
+      "description": "I’ve made three new GitHub actions in the past few months to replace the venerable Docker-based pgxn/pgxn-tools , which has become bloated and requires more work to maintain than I’d like. The new actions require much less maintenance, support all GitHub runner OSes and architectures, and run more quickly. What they do: pgxn/postgres-action starts a local, specific version of Postgres server pgxn/matrix-action generates a matrix of Postgres versions to test pgxn/release-action releases an extension on PGXN Make a Release Starting simple, here’s how to use the release action: name : 🚀 Release on : push : jobs : release : name : Release on PGXN runs-on : ubuntu-latest steps : uses : actions/checkout@v7 uses : pgxn/release-action@v0 with : username : ${{ secrets.PGXN_USERNAME }} password : ${{ secrets.PGXN_PASSWORD }} dry-run : ${{ !startsWith( github.ref, 'refs/tags/v' ) }} Yep, that’s it. The pgxn/release-action action will use git archive to create a PGXN bundle and release it on PGXN.",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://blog.pgxn.org/2026/new-blog/",
+      "title": "Welcome to the New PGXN Blog",
+      "description": "After a couple years putting off, I finally made some time to migrate the PGXN Blog — the canonical site where this very post lives — from the original Tumblr blog set up in 2010. It now lives in Git as Markdown files and relies on Hugo to build the site and GitHub Pages to serve it. I even migrated the old Twitter cross-posts; their titles all end in “ⓣ” to distinguish them from normal posts. I’ve made quite a few Hugo sites over the years, including my personal blog and a couple of internal blogs for present and past employers. It lets me write posts in Markdown as I prefer, without the limitations of Tumblr’s hobbled formatting. It also allows others to contribute simply by making a pull request . I started the layout with the minimalist hugo-blog-awesome theme (its only JavaScript operates the dark/light mode toggle), but modified it to suit my whims, including a tag list at the end of each post and proper formatting of titles. The site consists entirely of static files, so should",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://blog.pgxn.org/2026/relative-links/",
+      "title": "Inter-documentation and image links now work on PGXN",
+      "description": "Way back in 2015, I opened a PGXN API issue to allow links between documents rendered by PGXN to work. In 2024 I followed up with another issue to enable relative links to images to work. I mean, everyone wants this, right? It’s how your favorite source code sit works. Now so does PGXN. As of today, links between documents and to images work. Check it out in the newly-released chdb extension docs , which both link to the chdb and chdb_hook docs and to some nice benchmark graphs. Or see the Apache Age docs , which includes not only documentation images but also decorative SVGs for the headers. I’m gradually reindexing all of the extensions so that any other documentation with such links work work; it should be done by tomorrow. Then, at along last, your extensions can look their very best.",
+      "date": "2026-11-16"
+    }
+  ]
+}

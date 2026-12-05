@@ -1,0 +1,23 @@
+{
+  "url": "https://ingowald.blog/feed/",
+  "posts": [
+    {
+      "link": "https://ingowald.blog/2026/01/23/device-gpu-side-sorting-in-openmp-ie-with-prama-omp-target/",
+      "title": "Device/GPU side sorting in OpenMP (ie, with #prama omp target)",
+      "description": "I’ve been playing a bit with OpenMP recently – in particular, with the pragma omp target based device offloading that OpenMP 5.0 and newer are offering. Overall I really like it, but one of the things I found is that whereas classical GPU languages have lots of helper libraries for common things like sorting, this isn’t (yet?) the case for OpenMP target offloading. Of course, you can also just sort on the host my properly mapping the data, but for those that approach omp target offloading in the same way they would with CUDA this doesn’t feel exactly right. So, bottom line: For some OpenMP BVH builder I was writing I realized I needed an OpenMP based sorter, and not finding one I just took an existing CUDA-based bitonic sorter that I had lying around, and ported it over to OpenMP. Not the fastest way of device-side sorting, maybe, but super flexible because it works for any operator<(key_t,key_t) comparable data type, trivial to extend to key/value sorts, workable for any size and type",
+      "date": "2026-01-23"
+    },
+    {
+      "link": "https://ingowald.blog/2025/11/04/update-owl-now-finally-hosted-on-https-github-com-nvidia-owl/",
+      "title": "Update: OWL now (finally) hosted on https://github.com/NVIDIA/owl",
+      "description": "I’m aware that not everybody does (yet) know what OWL actually is, but for those that do, and for those: yes, I know I have to write a blog article about OWL at some point in time to introduce it – but this is not the blog post that’ll do this. For those that do know what OWL is, and are currently using it: Please be aware that the “root” github repo for OWL has changed: due to broader use OWL is now officially hosted under the github NVIDIA org (to be more precise, at https://github.com/NVIDIA/owl ). If you’re using OWL in your project, please make sure to update your git submodule URL accordingly, as all future updates, bugfixes, etc, will all happen in this repo. Unfortunately, this move has forced a few (one time) changes: In particular, whereas the original repo used “master” and “devel” branches (and often had multiple different users’ feature branches as well) the new repo will only have a single “main” branch, and all feature-“branches” should henceforth be in dedicated forks a",
+      "date": "2025-11-04"
+    },
+    {
+      "link": "https://ingowald.blog/2025/11/03/quick-update-just-updated-github-optix7course/",
+      "title": "Quick Update: Just Updated github ‘optix7course’",
+      "description": "For a while now I’ve been telling everybody that my original ‘optix7course’ repo on github (ie, https://github.com/ingowald/optix7course ) is a bit deprecated, and everybody should instead look at OWL (which since last week can be found at a new location, at https://github.com/NVIDIA/owl , but that’s a topic for another post…), but since that repo still has a lot of stars, watchers, and even the occasional bug report I decided to at least build and test it … and immediately found that it didn’t even build any more, because cmake has changed over the years (to the better, but still). So, just updated that repo to now use all ‘modern cmake’ for includes and dependencies, including updated deviceCode-to-ptx-embedding macros (all stolen from OWL and back-ported to this older repo). I would still suggest to everybody to instead have a closer look at OWL (an updated post on that is looong overdue – by about a couple years by now), but at least on linux it now builds and runs again, with late",
+      "date": "2025-11-03"
+    }
+  ]
+}

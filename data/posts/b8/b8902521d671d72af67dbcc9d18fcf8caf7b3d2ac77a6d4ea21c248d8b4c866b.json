@@ -1,0 +1,23 @@
+{
+  "url": "https://ror.tips/feed.xml",
+  "posts": [
+    {
+      "link": "https://ror.tips/rails/how-to-delete-recurring-tasks-in-solid-queue/",
+      "title": "How to delete recurring tasks in solid queue?",
+      "description": "Solid Queue stores recurring tasks in the solid_queue_recurring_tasks table. Removing a task from config/recurring.yml does not delete the existing records. List recurring tasks SolidQueue :: RecurringTask . pluck ( :key , :class_name , :command , :schedule ) Delete a specific task SolidQueue :: RecurringTask . find_by ( key: \"clear_solid_queue_finished_jobs\" ) & . destroy Delete all recurring tasks SolidQueue :: RecurringExecution . delete_all SolidQueue :: RecurringTask . delete_all Restart bin/jobs after deleting so the scheduler does not keep the old task in memory. NOTE: If Solid Queue uses a separate database, run this in an environment where SolidQueue::RecurringTask is connected to the queue database. References Solid Queue - Recurring tasks",
+      "date": "2026-08-20"
+    },
+    {
+      "link": "https://ror.tips/rails/how-to-add-counter-cache-with-custom-column-in-rails/",
+      "title": "How to add counter cache with custom column in Rails?",
+      "description": "Counter caches are a handy way to maintain and optimize the performance of counting associated records in Rails. By using a counter cache, Rails keeps a separate column in the parent table to track the number of associated child records, updating it automatically whenever child records are created or destroyed. In this post, we will cover: How to add a counter cache using the default column name . How to customize the column name for the counter cache . Adding a counter cache with the default column name When adding a counter cache, Rails expects the column to follow the naming convention #{model_name}_count in the parent table. For example, if a Post model has many Comments , Rails expects a comments_count column in the posts table. Here’s how you can set it up: Add the counter cache Define the association in the child model and enable the counter cache: class Post < ApplicationRecord has_many :comments end class Comment < ApplicationRecord belongs_to :post , counter_cache: true end A",
+      "date": "2024-11-25"
+    },
+    {
+      "link": "https://ror.tips/rails/how-to-execute-raw-sql-in-rails/",
+      "title": "How to execute raw SQL in rails?",
+      "description": "ActiveRecord::Base.connection.execute Make use of ActiveRecord::Base.connection.execute to execute raw SQL queries in rails. result = ActiveRecord :: Base . connection . execute ( \"SELECT * FROM users\" ) ActiveRecord::Base.connection.execute with complex query While it is totally acceptable to use the string version of SQL query. It is advised to use the string block for clean readable query. query = <<- SQL SELECT * FROM articles INNER JOIN users ON users.id = articles.user_id ORDER BY articles.created_at DESC SQL result = ActiveRecord :: Base . connection . execute ( query ) References ActiveRecord::ConnectionAdapters::DatabaseStatements",
+      "date": "2024-08-20"
+    }
+  ]
+}

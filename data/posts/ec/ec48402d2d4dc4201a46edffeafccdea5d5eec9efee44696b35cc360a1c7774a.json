@@ -1,0 +1,17 @@
+{
+  "url": "https://krasen.be/rss.xml",
+  "posts": [
+    {
+      "link": "https://krasen.be/conditionally-render-non-blank-heex-slot.html",
+      "title": "Conditionally Render a Non-blank HEEx Slot",
+      "description": "There are situations where a placeholder value should be displayed in place of a blank HEEx slot. The :empty CSS pseudo-class doesn’t work as it doesn’t tolerate whitespace at all. There’s :blank which tolerates whitespace but it’s still experimental and in practice not supported by any major browser. If CSS can’t do it, the server can. I encountered the pseudo-classes’ limitations when I wrote a grid component that accepted one or more cell slots and arranged them in a specific way. When a cell slot’s content was blank, meaning empty or all whitespace, a dash had to be displayed as a placeholder. I could’ve used a conditional expression in the template but I was looking for a more generic way to solve the problem. There’s an article that tries to demonstrate how to check if a slot is blank. I find the approach cumbersome because it pattern matches on the structure of the slot assign. In my experiments, the proposed solution fell apart as soon as slot_empty? was called with a slot from",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://krasen.be/really-stream-into-your-live-view-streams.html",
+      "title": "Really Stream Into Your LiveView Streams",
+      "description": "Almost every Elixir project I’ve worked on used Phoenix LiveView streams to display an infinite list of data. Usually, the LiveView process queries the database directly and applies pagination. Other times, some internal interface calls the database, but, again, the LiveView or, God forbid, a live component is responsible for passing the correct pagination options. Streaming interface At the business-logic boundary, we can imagine the following function for streaming blog posts. import Ecto.Query def stream_posts (batch_size) do Stream .resource( fn -> %{ page: 0 , size: batch_size} end , fn state -> posts = list_posts_query() |> offset(state.page * state.size) |> limit(state.size) |> Repo .all() case posts do [] -> { :halt , state} _ -> {posts, %{state | page: state.page + 1 }} end end , fn _ -> :ok end ) end The stream_posts/1 function is intentionally simplistic. In a production codebase you’d most probably want to use the seek method for pagination because it’s much faster for use",
+      "date": "2026-12-02"
+    }
+  ]
+}

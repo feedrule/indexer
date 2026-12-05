@@ -1,0 +1,23 @@
+{
+  "url": "https://shreyansh26.github.io/feed",
+  "posts": [
+    {
+      "link": "https://shreyansh26.github.io/post/2026-07-06_softmax-cross-entropy-backprop/",
+      "title": "Softmax and Cross-Entropy Backward Pass",
+      "description": "Softmax backward is a Jacobian-vector product. Cross-entropy with logits turns it into the familiar p - y gradient. Softmax plus cross-entropy gets summarized so often as p - y that it is easy to forget where that expression comes from: \\[\\frac{\\partial L}{\\partial z} = p - y\\] The formula is right, but two implementation details are easy to miss. First, softmax is not elementwise. Every output probability depends on every logit in the same row because the classes share one normalization denominator. So the backward pass is a Jacobian-vector product, not a coordinate-wise derivative. Second, \\(p-y\\) is a gradient with respect to logits , not probabilities. It shows up only after the log in cross-entropy interacts with the softmax Jacobian. This note walks through both pieces: the general softmax backward pass for an arbitrary upstream gradient, and the cross-entropy/logsoftmax case that produces the expression used in training code. Setup For one row, let the logits be \\[z \\in \\mathbb{",
+      "date": "2026-07-06"
+    },
+    {
+      "link": "https://shreyansh26.github.io/post/2026-06-21_decompose-k-triton/",
+      "title": "Decompose-K: From torch.compile to Hand-Tuned Triton Kernels for Skinny Large‑K Matmuls",
+      "description": "The source code for this post is available on GitHub: shreyansh26/MLSys-Experiments/decompose-k . The idea of Decompose-K and the custom-op autotuning workflow comes from the PyTorch Conference talk Lightning Talk: Faster Than SOTA Kernels in Torch.compile With Subgraph Fusions and Custom Op Autotuning - Elias Ellison & Paul Zhang, Meta . This post is my own implementation walkthrough and benchmark study built around that idea. The skinny large-K matmul problem A standard matmul is C[M, N] = A[M, K] @ B[K, N] and the way a GPU GEMM extracts parallelism is by tiling the M x N output. Each program owns a BLOCK_M x BLOCK_N tile of C and streams over K to accumulate it. That works well when M and N are large, because there are many output tiles and the GPU has plenty of independent work to fill its streaming multiprocessors (SMs). The problem case is a skinny, K-dominant matmul: M and N are tiny while K is huge. Think M = N = 16 with K = 32768 , or a decode-time MoE router GEMM like [T, 71",
+      "date": "2026-06-21"
+    },
+    {
+      "link": "https://shreyansh26.github.io/post/2026-06-01_kv-cache-compaction-compression/",
+      "title": "KV Cache Compaction and Compression: From Attention Sinks to Learned Memory",
+      "description": "A useful map for KV cache work: are we selecting existing token states, or synthesizing new compact states? Is the cost paid per query, per corpus, or once as reusable training? Code: cartridges , STILL-Towards-Infinite-Context-Windows , kv-cache-compression Primary sources: Cartridges , STILL / neural KV-cache compaction , StreamingLLM / Attention Sinks , H2O , SnapKV , L2 norm KV compression Long context is not only a modeling problem. It is also a memory residency problem. During autoregressive decoding, the model does not recompute all previous tokens at every step. It stores their attention keys and values in the KV cache, then each new token attends to that cache. This is exactly what makes decoding practical. It is also what makes long prompts expensive to keep alive. The basic tension is: the full KV cache is faithful, reusable, and expensive; a textual summary is cheap, but it has already passed through a narrow language bottleneck; retrieval is sparse and query-dependent; KV",
+      "date": "2026-06-01"
+    }
+  ]
+}

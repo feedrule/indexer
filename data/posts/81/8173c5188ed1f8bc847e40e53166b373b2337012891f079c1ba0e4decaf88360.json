@@ -1,0 +1,23 @@
+{
+  "url": "https://www.binaryphile.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://binaryphile.github.io/bash/shellcheck/haskell/2026/05/19/codifying-a-bash-style-guide-as-shellcheck-plugins.html",
+      "title": "Codifying a Bash Style Guide as ShellCheck Plugins",
+      "description": "A style guide is just text. An enforced check is a tool that catches mistakes. I have a bash style guide that I keep in a repo and re-read when I forget which way around the *List convention goes. I also have a shellcheck fork with a plugin system . The natural next step is to translate the guide into checks. That’s shellcheck-convention-plugin , and it ships nine checks codifying nine rules. This post is the catalog plus two lessons from building it. The lessons are the value; the catalog is reference. The catalog Check Rule Guide section SC9001 Taint flows from unquoted parameter expansion to test/cmdsub contexts §5 quoting SC9002 Command substitution result is tainted; quote it before using §5 quoting SC9003 Quoting an already-quoted-by-context value is noise §5 quoting SC9004 A variable cannot end in both _ and List (the two mutually exclusive suffixes) §3 naming SC9005 Numeric variables don’t belong inside [[ ... ]] — use (( ... )) §11 conditionals SC9006 Inclusive language in ide",
+      "date": "2026-05-19"
+    },
+    {
+      "link": "https://binaryphile.github.io/bash/shellcheck/haskell/2026/05/19/adding-a-plugin-system-to-shellcheck.html",
+      "title": "Adding a Plugin System to ShellCheck",
+      "description": "I wanted shellcheck to catch a class of mistakes it wasn’t designed to catch — conventions specific to my bash style. Naming rules. Quoting under IFS=$'\\n'; set -o noglob . Docstring shape. Things upstream would (rightly) never accept as core checks, because they’re house rules, not bash mistakes. ShellCheck has no plugin system. The options are: fork it, vendor a patch, or stop wanting the thing. So I forked it. The fork is binaryphile/shellcheck and it now loads .so files at startup. This post is about how the plugin loader works and the one parser change I had to make to keep my docstring checks honest. The plugin shape A plugin is a shared library exporting two C entry points: foreign export ccall plugin_api_version :: IO CInt foreign export ccall plugin_init :: IO ( StablePtr [ CustomCheck ]) plugin_api_version returns an integer. The host (the shellcheck binary) refuses to load a plugin whose version doesn’t match. plugin_init returns a list of CustomCheck values — each is a func",
+      "date": "2026-05-19"
+    },
+    {
+      "link": "https://binaryphile.github.io/software-engineering/requirements/use-cases/2026/05/10/cockburn-use-cases-guide.html",
+      "title": "Cockburn Use Cases Guide",
+      "description": "A practical reference for writing use cases per Alistair Cockburn’s Writing Effective Use Cases (2001). Template, goal levels, and step-writing guidelines distilled for software teams that want to capture behavior without designing the UI. Originally authored as a working guide; published here on 2026-05-10 as part of the binaryphile.com compliance-references set. I keep returning to Cockburn’s framework when a team needs to write down what the system actually does, in a form that survives implementation changes. This is the version I reach for when I’m reviewing requirements drafts. Template (Fully Dressed) ### UC-N: Active Verb Phrase (Goal) - **Primary Actor:** Role name (singular, capitalized) - **Goal:** What the actor wants to achieve - **Scope:** System under design (the black box) - **Level:** User goal | Summary | Subfunction - **Secondary Actors:** External systems the SUD calls upon - **Trigger:** Event that starts the use case - **Preconditions:** What must already be true",
+      "date": "2026-05-10"
+    }
+  ]
+}

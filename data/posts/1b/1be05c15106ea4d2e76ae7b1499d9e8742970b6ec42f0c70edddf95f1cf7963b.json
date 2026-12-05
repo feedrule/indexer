@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.bolshakov.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://bolshakov.github.com/2026/10/01/sliding-window-on-redis-without-storing-events.html",
+      "title": "A Sliding Window on Redis Without Storing the Events",
+      "description": "Stoplight is a circuit breaker for Ruby. Stoplight 6.0 changes how its Redis data store keeps the sliding-window metrics behind the error_rate strategy, so Redis memory per circuit breaker no longer grows with request rate. It depends only on the window size. A “light” is one breaker, wrapping one dependency, and error_rate opens it when the failure ratio inside the window crosses a threshold. Here is the Redis memory used per light on Stoplight 5.x and on 6.0: window req/s events in window Stoplight 5.x Stoplight 6.0 1m 10 600 74.9 KB 11.6 KB 1m 100 6,000 725.3 KB 11.7 KB 3m 10 1,800 204.3 KB 53.3 KB 3m 100 18,000 2,092.6 KB 51.7 KB 5m 10 3,000 371.3 KB 88.0 KB 5m 100 30,000 3,356.0 KB 88.0 KB 10m 10 6,000 753.5 KB 172.6 KB 10m 100 60,000 6,672.1 KB 174.6 KB The 5.x column grows with request rate. The 6.0 column does not: a one-minute window costs 11.6 KB at ten requests a second and 11.7 KB at a hundred. Memory is now a function of window_size , roughly 200 to 300 bytes per second of",
+      "date": "2026-10-01"
+    },
+    {
+      "link": "https://bolshakov.github.com/2026/07/20/can-a-candy-bar-price-a-code-review.html",
+      "title": "Can a Candy Bar Price a Code Review?",
+      "description": "In the mid-1990s, ten daycare centers in Haifa had a problem: parents showed up late to pick up their kids. A teacher had to stay late every time, unpaid, waiting. So the daycares ran an experiment. Six of them introduced a small fine for picking up more than ten minutes late. Late pickups didn’t go down. They roughly doubled, and stayed doubled even after the fine was later removed. Why it backfired Uri Gneezy and Aldo Rustichini, the economists who ran the study, had the following explanation: before the fine, showing up late meant a teacher was doing you a favor. That’s a social obligation, and guilt is a strong incentive. After the fine, showing up late meant paying a few dollars for an extra twenty minutes of babysitting. That’s a monetary transaction, and a cheap one. The fine didn’t put a price on lateness – it announced that lateness was for sale, and named the price. Removing the fine afterward didn’t restore the guilt. Once a relationship has been reframed as monetary, you ca",
+      "date": "2026-07-20"
+    },
+    {
+      "link": "https://bolshakov.github.com/2025/12/06/why-circuit-breaker-recovery-needs-coordination.html",
+      "title": "Why Circuit Breaker Recovery Needs Coordination",
+      "description": "Every circuit breaker tutorial shows the same state machine. CLOSED means healthy, OPEN means failing, HALF-OPEN means testing recovery. Three states, a few transitions, done. The state machine is trivial. The coordination problem hiding beneath it is not. The moment you have concurrent execution–threads in a single process, workers across multiple servers–recovery becomes a coordination problem. Multiple actors racing to probe, racing to evaluate, racing to transition. Without coordination, your carefully configured recovery threshold becomes a suggestion. This post walks through how we reasoned about this problem in Stoplight , and why we landed on serialized recovery probes as the solution. The problem: uncoordinated recovery Half-open state exists to answer a question: has the downstream service recovered? You send a probe request, observe the result, decide whether to restore traffic. The implicit assumption in every state diagram: one probe at a time. One evaluation. One decision",
+      "date": "2025-12-06"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ko9.org/feed.rss",
+  "posts": [
+    {
+      "link": "https://ko9.org/posts/extracting-values-from-decimal/",
+      "title": "Extracting Values from Decimal",
+      "description": "Whenever I need to deal with Decimal values I’m surprised by how inconsistent and incomplete the API for this type still is. For instance, there’s no way to round a Decimal without using C functions, despite people requesting it for years . It’s also somehow impossible to convert a Decimal to a double or integer directly without going via NSDecimalNumber . So I thought it would be interesting to build these conversions myself. What is a Decimal? Decimal types are used to represent very large numbers or very high precision numbers exactly, without the rounding errors inherent to binary floating-point types like Double . For example the number 1234567890123.456789012345 can be stored exactly in a Decimal whereas using Double would round this off to only 4 decimal places: let str = \"1234567890123.456789012345\" Decimal(string: str) // 1234567890123.456789012345 Double(str) // 1234567890123.4568 This is important for some use cases like financial values where rounding errors are unacceptabl",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://ko9.org/posts/optimised-bitfield/",
+      "title": "Bit Fields and the Optimiser",
+      "description": "How could making Int fields optional double the size of your data model? How efficiently can a generic struct using protocols be optimised by the compiler? In this post I’ll look into the hidden cost of using Optional with scalars, create an arbitrarily sized bit field type to solve the issue, and examine how the Swift compiler optimises that type away to almost nothing. I was recently working on a problem where code-generated Swift structs could contain dozens of optional scalar properties: struct Foo { var field1: Int? var field2: Int? var field3: Int? // ... var field30: Int? } It occurred to me that this might not have a particularly efficient representation in memory, since each of those Optional flags would need an extra byte per field to keep track of nil values. This is easy to verify by printing the size of each: MemoryLayout<Int>.size // 8 bytes MemoryLayout<Int?>.size // 9 bytes Each of those 9-byte fields would need 7 bytes of padding because Int needs to be aligned to the",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://ko9.org/posts/new-site-generator/",
+      "title": "Creating a Static Site Generator",
+      "description": "For years I wanted the site generator for ko(9) to support live reloading so I could immediately see my edits rendered in the browser. I built a simple Swift web server for that purpose, but it wasn’t easy to hack it into the site generator I was using, Publish . I ended up writing an entirely new static site generator from scratch, keeping alive that great programming tradition of spending far more time fiddling with a blog than actually writing articles for it 😅 I was generally happy with Publish and had customised it to my liking over the years. It comes with everything included — a decent Markdown parser called Ink and a DSL for writing HTML templates ( Plot ) — which is why I was reluctant to replace it. Some of the improvements I had in mind were going to be difficult to make to Publish, and it has also been abandoned for years now. Plus it’s nice to have a low-priority side project and actually write some code by hand again! The result is a site generator that does exactly what",
+      "date": "2026-10-18"
+    }
+  ]
+}

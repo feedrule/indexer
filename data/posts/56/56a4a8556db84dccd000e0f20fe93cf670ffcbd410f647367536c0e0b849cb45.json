@@ -1,0 +1,23 @@
+{
+  "url": "https://www.andreagrandi.it/index.xml",
+  "posts": [
+    {
+      "link": "https://www.andreagrandi.it/posts/how-i-shrank-book-corners-map-payload/",
+      "title": "How I shrank the Book Corners map payload from 13.85 MB to 7 KB",
+      "description": "Book Corners has grown quite a lot since I introduced it earlier this year. Today it has 37,238 approved public bookcases , and the map is the page people use the most. A few days ago I looked at how much data the map endpoint was sending and I didn’t like what I found. The problem The map page loads its markers from a GeoJSON endpoint: /map/libraries.geojson . The page always sends the current zoom level and the visible area (the “bounds”), and at low zoom levels the server already groups libraries into clusters using PostGIS. That works fine for the map page itself, but there were a few cases where the endpoint returned one feature for every single library : requests without any parameter (direct calls, old links, bots…) requests with a zoom but without bounds requests with invalid bounds, which silently fell back to the full dataset any search filter (keywords, city, country, postal code), which turned clustering off at every zoom level These are the numbers I measured in production",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://www.andreagrandi.it/posts/claude-code-subagents-to-save-usage/",
+      "title": "How I use Claude Code subagents to make my Claude Pro limits last longer",
+      "description": "Why I pay for Claude Pro, the 20€/month plan, and I use Claude Code almost every day on my side projects, mostly Draft Omen and Book Corners . Pro is a flat fee, so I never pay more than 20€ a month. What I can run out of is usage. Pro gives you a limited amount of usage every 5 hours and every week, and when I hit the limit I have to wait for it to reset before I can keep working. Until last week every session ran on Opus 5.5 from start to finish. Opus read the files, wrote the code, ran the tests, fixed the lint errors, ran the tests again, committed and opened the pull request. Only a small part of that work needs the best model. Once the plan is clear, a cheaper model can write the code and run the tests. So I changed my setup. The main session still runs on Opus 5.5 at medium effort and makes the decisions. A Sonnet 5.5 subagent writes the code, and two smaller jobs go to Haiku 5.5. In this post I will show the setup, all the files you need to copy it and how much it saved me. The",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://www.andreagrandi.it/posts/introducing-draft-omen-mtg-arena-draft-assistant/",
+      "title": "Introducing Draft Omen, a draft assistant for MTG Arena",
+      "description": "What is Draft Omen I like drafting on MTG Arena, but I am not great at remembering which commons are actually good in a new set. So I built Draft Omen , a desktop app that sits next to Arena while you draft and tells you which cards in the pack are worth taking. It reads Arena’s local Player.log , works out which pack and pick you are on, and ranks the cards in front of you. When the draft is over, it suggests a 40-card deck from your pool. You can still take whatever card you want. The app only shows you the numbers behind each pick. Draft Omen is read-only. It never writes to Arena, injects anything into it or clicks for you. It runs on macOS and Windows, and the source is on GitHub . Picking cards Each card in the pack gets a DO Score from 0 to 100, together with its 17Lands win rate, a letter grade and how well it fits the colors you have drafted so far. Early picks stay open. From pick 6 the app starts to favour cards in your colors, so it doesn’t tell you to take a random off-col",
+      "date": "2026-10-03"
+    }
+  ]
+}

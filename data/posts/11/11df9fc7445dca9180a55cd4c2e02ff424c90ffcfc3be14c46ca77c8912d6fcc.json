@@ -1,0 +1,23 @@
+{
+  "url": "https://tomsitcafe.com/feed/",
+  "posts": [
+    {
+      "link": "https://tomsitcafe.com/2026/11/27/nmcli-command-line-convenience/",
+      "title": "Nmcli – Command-line Convenience",
+      "description": "To configure the network on a Linux machine is an important skill. You have already seen how to do it with systemd-networkd . NetworkManager gives you another way to do it: nmcli. In the previous example you created a network bridge interface. Then you added a physical card to the bridge. The chore is the same. The tool is different. Create The Bridge Interface In newer versions of NetworkManager, the terminology has changed. In Debian 13 these are the commands to create the bridge, then to attach a physical device to it. sudo nmcli device status sudo nmcli connection add type bridge con-name bridge0 ifname bridge0 sudo nmcli connection add type ethernet slave-type bridge con-name 'Bridge connection 1' ifname enp2s0 master bridge0 sudo nmcli connection modify bridge0 connection.autoconnect-slaves 1 sudo nmcli connection up bridge0 sudo nmcli device status Add A Static IP Address To add a static IP address to the newly created bridge device, run the following commands. Adjust the IP con",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://tomsitcafe.com/2026/11/13/when-sudo-is-too-heavy-doas/",
+      "title": "When Sudo Is Too Heavy – Doas",
+      "description": "You already know that su requires a password for the target user. sudo is a great tool for elevated privileges, but it’s heavy sometimes. What would you use in a small, flexible environment? doas is a smaller, lightweight tool for the same task. Originally developed for OpenBSD, then opendoas is available on other BSD and Linux systems. doas is small and easier to configure than sudo . In exchange it doesn’t allow such a granular configuration and audit setup. Yet in small environments doas is a viable competitor to sudo . Smaller code base doesn’t automatically mean more secure. But it can mean smaller exposure, of course. Ansible supports doas as a privilege escalation method through its become system. The choice is yours. Install Doas On Debian and compatible systems it’s part of the main repository. You can install doas with apt as the root user: su - apt update apt install opendoas Configure Doas If you use sudo for a couple of users or groups, doas will shine for you. The configu",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://tomsitcafe.com/2026/11/06/systemd-configure-your-network-with-networkd/",
+      "title": "Systemd – Configure Your Network With Networkd",
+      "description": "Systemd-networkd is a network configuration manager in systemd. It can manage the networks of a Linux system, and configure network devices. Its configuration is based on INI-style configuration files. Systemd-networkd can be managed at runtime using the networkctl tool. In this example you create a network bridge device. Physical device: enp1s0 Bridge device: bridge0 Interface IP: 10.10.0.10/24 You have to change this information for your own system. Create the following files in /etc/systemd/network/ : sudo touch /etc/systemd/network/10-bridge0.netdev sudo touch /etc/systemd/network/20-enp1s0.network sudo touch /etc/systemd/network/30-bridge0.network Configuration files are processed in lexicographical order. For .network files, the first matching file is applied to an interface. Create the bridge network device in /etc/systemd/network/10-bridge0.netdev with the following configuration: [NetDev] Name=bridge0 Kind=bridge Attach your physical network interface to the bridge by configur",
+      "date": "2026-11-06"
+    }
+  ]
+}

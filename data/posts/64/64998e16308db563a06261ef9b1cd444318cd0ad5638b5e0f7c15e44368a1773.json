@@ -1,0 +1,23 @@
+{
+  "url": "https://joelkitching.com/index.xml",
+  "posts": [
+    {
+      "link": "https://joelkitching.com/writing/replace-nvm-with-fnm/",
+      "title": "Replacing nvm with fnm for faster shell startup",
+      "description": "If you’ve used nvm (Node Version Manager) for any length of time, you’ve probably noticed the shell startup delay. On my machine, nvm adds roughly 300-500ms to every new terminal—enough to feel sluggish. The common workaround is lazy loading. oh-my-zsh even has built-in support for it: zstyle \":omz:plugins:nvm\" lazy yes NVM_LAZY_LOAD = true This defers nvm initialization until you actually run node , npm , or nvm . But lazy loading only wraps a fixed list of commands ( nvm , node , npm , npx , etc.). Globally-installed binaries like claude aren’t wrapped by default—you need to add them manually: zstyle ':omz:plugins:nvm' lazy-cmd claude Either way, you’re working around nvm’s slow startup rather than solving it. fnm: A faster alternative fnm (Fast Node Manager) is a drop-in replacement written in Rust. It’s a single binary with near-instant startup—no lazy loading needed. Installation curl -fsSL https://fnm.vercel.app/install | bash This installs fnm to ~/.local/share/fnm . Shell confi",
+      "date": "2026-01-15"
+    },
+    {
+      "link": "https://joelkitching.com/writing/tailscale-magicdns-nextdns-linux/",
+      "title": "Split DNS for Tailscale MagicDNS + NextDNS on Linux",
+      "description": "Disclaimer: This post was written by Claude with my direction! We’re all in the midst of recalibrating our ethical compass when it comes to programming and writing with LLMs. Since this post is intended as a reference for future me, it felt okay that I was simply a collaborator and editor. This document describes a robust DNS configuration for Tailscale on Linux that provides: MagicDNS for tailnet hostname resolution NextDNS for all other queries (with DNS-over-TLS encryption) Resilience to network transitions (suspend/resume, wifi changes) Protection against tailscaled’s DNS queue exhaustion The problem with --accept-dns=true How it works When accept-dns=true (the default), tailscaled configures systemd-resolved via D-Bus: SetLinkDNS(tailscale0, [100.100.100.100]) SetLinkDomains(tailscale0, [\"tail4a82f0.ts.net\", \"~.\"]) SetLinkDefaultRoute(tailscale0, true) The ~. routing domain means all DNS queries flow through tailscaled: Application → 127.0.0.53 (resolved) → 100.100.100.100 (tailsc",
+      "date": "2026-01-11"
+    },
+    {
+      "link": "https://joelkitching.com/writing/arch-linux-inhibit-lid-switch-sleep/",
+      "title": "Arch Linux: inhibiting sleep triggered by lid switch",
+      "description": "Sometimes I want to run long jobs overnight on my laptop, or even charge my phone while the laptop is closed in my backpack (getting USB to have power when suspended is another longstanding problem). For quite a while, I tried different variations of gnome-session-inhibit and systemd-inhibit . But they never worked properly! Finally, I found this gem on the Arch Linux forum: Systemd-inhibit doesn’t prevent sleep Turns out in /etc/systemd/logind.conf, LidSwitchIgnoreInhibited defaults to yes. Uncomment the line, set it to no, and restart fixes the issue for me. Note that after making this configuration change, you must restart your system. Inhibit suspend Then, either of these commands can be used to inhibit sleep: systemd-inhibit --what = sleep --mode = block sleep inf gnome-session-inhibit --inhibit suspend --inhibit-only The first talks to systemd-logind at the system level, the second talks to the GNOME session manager. Both achieve the same result on a GNOME desktop, but systemd-in",
+      "date": "2026-01-09"
+    }
+  ]
+}

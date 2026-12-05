@@ -1,0 +1,23 @@
+{
+  "url": "https://glaucocustodio.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://glaucocustodio.github.io/2026/01/15/a-neat-trick-for-splitting-strings/",
+      "title": "A Neat Trick for Splitting Strings",
+      "description": "You probably needed to split a full name into first and last name at some point. How would you split the string Ayrton Senna da Silva into Ayrton as the first name and Senna da Silva as the last name? What if the name contains inconsistent amounts of whitespace in between the words? Eg: Ayrton Senna da Silva . \"Ayrton Senna da Silva\" . split ( \" \" ) # => [\"Ayrton\", \"Senna\", \"da\", \"Silva\"] Splitting by space is a good start, but it doesn't finish the job. Solution I learned recently we can pass a second argument to split specifying the maximum number of splits: \"Ayrton Senna da Silva\" . split ( \" \" , 2 ) # => [\"Ayrton\", \"Senna da Silva\"] That almost worked, but we still have an extra space in the last name. By combining it with squish we can get the desired result in a clean way: \"Ayrton Senna da Silva\" . squish . split ( \" \" , 2 ) # => [\"Ayrton\", \"Senna da Silva\"] That's it.",
+      "date": "2026-01-15"
+    },
+    {
+      "link": "https://glaucocustodio.github.io/2026/01/02/rspec-satisfy-matcher/",
+      "title": "RSpec Satisfy Matcher",
+      "description": "I've recently discovered (or at least found a good use case for it) the satisfy matcher in RSpec. My intention was to ensure an attribute contained a string and not another string (within have_attributes ). I tried a few variations of the code below, but none of them worked: message = Message . first expect ( message ). to have_attributes ( conversation_id: conversation . id , customer: \"customer@example.com\" , response: include ( \"Hello, world!\" ). and ( not_to ( include ( \"Subject:\" ))) ) While inspecting rspec-expectations 's source code in search of an exclude matcher or something similar, the satisfy matcher stood out as a good fit: expect ( message ). to have_attributes ( conversation_id: conversation . id , customer: \"customer@example.com\" , response: satisfy do | response | response . include? ( \"Hello, world!\" ) && ! response . include? ( \"Subject:\" ) end ) It's pretty self-explanatory, isn't it? The test will pass if the block returns true .",
+      "date": "2026-01-02"
+    },
+    {
+      "link": "https://glaucocustodio.github.io/2025/11/20/new-in-rails-8.1-bring-your-favorite-editor-to-error-pages/",
+      "title": "New in Rails 8.1: Bring Your Favorite Editor to Error Pages",
+      "description": "Rails 8.1.0 (released on October 22, 2025) brings a new feature that allows you to open the file that caused the error in your favorite editor. To enable this feature, you need to set either EDITOR or RAILS_EDITOR environment variable with the path to your editor, for example: # .bashrc / .zshrc export RAILS_EDITOR = \"cursor\" Then, when you are taken to the error page, click on the pencil icon to open it in your editor: A new ActiveSupport::Editor class has been added to handle the editor functionality, check the pull request for more details.",
+      "date": "2025-11-20"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://vijay.eu/index.xml",
+  "posts": [
+    {
+      "link": "https://vijay.eu/posts/model-audit-skill/",
+      "title": "Catch silent model downgrades in Claude Code",
+      "description": "How do you know Claude Code doesn’t silently downgrade Fable 5 to Opus for some of your tasks? Recently Anthropic restored access to Fable 5 with a twist. From their blog post understood that some requests might get blocked and requests sent to Opus 4.8. How do you know how many requests were sent to Opus 4.8 when the model is set to Fable5? I started debugging with that question in mind a few days ago. The built-in commands don’t answer it. /usage shows quota, /cost shows spend, /context shows tokens, but none of them tell you which model actually produced each response. The ground truth is already sitting on your machine. Claude Code writes every session transcript to ~/.claude/projects/, and every assistant message in those files carries a “model” field with the exact model ID that generated it. A per-message audit trail, hiding in plain sight. I turned that debugging session into a Claude Code skill called model-audit. It scans your session history and reports which models handled",
+      "date": "2026-07-04"
+    },
+    {
+      "link": "https://vijay.eu/projects/model-audit/",
+      "title": "model-audit Claude Code SKILL",
+      "description": "A Claude Code skill, installable as a plugin, that audits which Claude model handled your sessions. Use it to confirm your coding requests ran on the model you selected (Fable 5, Opus 4.8, and so on) and were not silently served by a different one. View on GitHub Why Claude Code’s built-in commands do not answer “which model produced this response?”. /usage shows plan quota, /cost shows spend, /context shows tokens — none report model provenance. The ground truth is already on your machine. Claude Code writes every session transcript to ~/.claude/projects/ , and every assistant message carries a \"model\" field with the exact model ID that generated it. model-audit reads that per-message audit trail and rolls it up per session. Install As a plugin (recommended): /plugin marketplace add vijaykodam/model-audit /plugin install model-audit@model-audit Or from your shell, outside a session: claude plugin marketplace add vijaykodam/model-audit claude plugin install model-audit@model-audit Run",
+      "date": "2026-07-04"
+    },
+    {
+      "link": "https://vijay.eu/posts/ornith-self-scaffolding-llm/",
+      "title": "Ornith 35B writes its own training scaffold: I put the self-improving coding model to the test on a Mac Mini M4 Pro",
+      "description": "I spent the last few days running Ornith 1.0 (35B MoE) locally with Ollama and Claude Code . No cloud, no API keys. It claimed to surpass even Qwen3.5-397B on Terminal-Bench 2.1 (64.2 vs 53.5). Those are tall claims for a 35B model, and I intended to find out. Here are my first impressions, the good and the painful. First impressions: fast, local, and properly agentic Setup was genuinely easy. Install Ollama, run ollama pull ornith:35b , then ollama launch claude to wire it straight into Claude Code. That was all it took. It runs fast because it’s a Mixture-of-Experts model. It’s 35B total, but only about 3B parameters activate per token, so that’s all the memory bandwidth has to move at each step. On the M4 Pro, token generation felt quick. The agentic loop worked well. With Claude Code it spun up sub-agents to explore internet sources, tested browser-based sites it had built using the Playwright CLI, took screenshots, and ran tests. It was the same workflow I’d run with a frontier mo",
+      "date": "2026-06-30"
+    }
+  ]
+}

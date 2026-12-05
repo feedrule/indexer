@@ -1,0 +1,23 @@
+{
+  "url": "https://serverless.industries/feed/frontpage.xml",
+  "posts": [
+    {
+      "link": "https://serverless.industries/2026/10/26/gitlab-pages-behind-traefik.en.html",
+      "title": "GitLab Pages behind Traefik",
+      "description": "My GitLab server is running on a virtual machine behind a Traefik reverse proxy. This saves me money, since I don’t have to rent additional IP addresses, but it also means that GitLab pages does not work properly. It requires it’s own dedicated IP for custom domain hosting. To make the handling of the routes a little bit more git-like, I created a repo, placed a YAML file containing the Traefik routes for GitLab pages into it and used Traefiks HTTP Provider to poll the YAML through a very simple python HTTP server from GitLabs package registry. Steps Prepare: Create a repo and place the traefik.yml routes file (see below) into it Use GitLab CI, the JSON schema and the validation script to ensure proper syntax (see below) Configure branches and package registry settings properly to prevent unauthorized changes Let the pipeline run to create a generic package containing the YAML file Setup webserver: Create a deploy token with read_package_registry permission Craft the GitLab API endpoin",
+      "date": "2026-10-25"
+    },
+    {
+      "link": "https://serverless.industries/2026/06/01/new-gnupg-keys.en.html",
+      "title": "New GnuPG Keys",
+      "description": "After thirteen years it was time for a new GnuPG key. Personal: -----BEGIN PGP SIGNED MESSAGE----- Hash: SHA512 Mein neuer GnuPG Key hat die Signatur: 138871232303BDC2B30EE0C26821845ADD5188D4 -----BEGIN PGP SIGNATURE----- iQEzBAEBCgAdFiEE/Dxjb0jjCiIdmGGbhxjiY1AI+XUFAmod4esACgkQhxjiY1AI +XXYwQf+PjQoV66NxzAtnBt/8NPGD+9/UxE2BllnTqD/prDmV6ZlQnEfNfFj+YgA jGWRzsV1i67GiEO8Se3p0g0UJWE6CyioWFfCbu3uKFZ1Wz2lJjXosP1yde8ZrOZ7 Iq135kAdcO0uEkRt/Ic+FW2EpkuCK/YjrD4C1zID5U8L/iEgMylphIkZslPwKU3c HeBaY3SpMG593IEeAg3HLztMHGTw1hYaa/m1M9W3tc1FrW1iK1dVAl2MpsWFN5tg jw6DmxYx6e0qew3jV2mqgU4JYn/x39WAgxzWSfIFOl4+p7fk6FiKMFJ/EprAnodj WXrhq87ogAhCER0e4kkO9Q+2qPQG4A== =E1Q5 -----END PGP SIGNATURE----- Serverless: 668ECB77B09A6BBE96FAB91B4FF0722C2230A72B The serverless key already expired, so just the fingerprint of the new one.",
+      "date": "2026-05-31"
+    },
+    {
+      "link": "https://serverless.industries/2026/02/11/yotld-build-makemkv.en.html",
+      "title": "YotLD: MakeMKV on Linux",
+      "description": "MakeMKV is a great tool to bring BluRay movies you own into JellyFin . For some reason, it is required to build the Linux version of MakeMKV. There is no prebuild package available from the original developers. I try to not mess up my Linux filesystem if possible, so I created a Dockerfile to build MakeMKV with podman. tl;dr: The code can be found on my codeberg . MakeMKV comes with two packages: Closed source makemkv-bin package Open source makemkv-oss package Of course there are more dependencies to be build: ffmpeg in the latest version fdk-aac The script build-makemkv.sh executes podman to download source packages and build all components. Inside of the resulting docker image, the working MakeMKV can be found in /opt/makemkv . This folder is extracted from the Docker image by launching a temporary container. After that, it should be moved into /opt/makemkv on the host system and can be started like so: LD_LIBRARY_PATH = /opt/makemkv/lib/ /opt/makemkv/bin/makemkv You also may want t",
+      "date": "2026-02-10"
+    }
+  ]
+}

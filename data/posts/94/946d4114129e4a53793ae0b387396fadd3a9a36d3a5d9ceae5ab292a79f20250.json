@@ -1,0 +1,23 @@
+{
+  "url": "https://jonahsamost.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://jonahsamost.bearblog.dev/faster-rl-weight-transfers/",
+      "title": "Faster RL Weight Transfers",
+      "description": "Intro In RL, every policy update requires moving newly updated weights from trainer to inference ranks. As models grow and training runs occur over larger numbers of nodes, this weight transfer is becoming a larger bottleneck in the training loop. This blog looks into how prime-rl deals with this issue. Update: I reached out to Matej from Prime Intellect and he quickly put up a pr with some awesome results! NIXL NIXL is fundamentally a library that sits on top of different network or storage backends and offers applications a standard interface with which to move data between memory locations. It handles a bunch of transfer-related bookkeeping, (non-exhaustively) including memory registration, transfer preparation, completion polling, notifications, etc. Each NIXL \"agent\" (i.e., our inference and trainer ranks) registers the memory that it owns, while an application-level orchestrator (in prime-rl, they call theirs ModelExpress) exchanges the resulting metadata between agents and tells",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://jonahsamost.bearblog.dev/on-the-path-from-fast-weight-programmers-to-kda/",
+      "title": "From Fast Weight Programmers to KDA",
+      "description": "Introduction The goal of this blog is to better understand the progression that led to KDA and, by building some intuition for each step along the way, think about where this family of recurrent attention might go next. Linear Transformers are Secretly Fast Weight Programmers The crux of this paper comes down to asking whether we can use \"slow weights\" (i.e. your actual, trainable model weights) to program \"fast weights\" (i.e. per-layer accumulated state derived from those slow weights and your inputs) while also side-stepping the softmax bottleneck (i.e. what linear attention does). The paper derives its fast weight programmer in this way: y ( i ) = V ( i ) softmax ( ( K ( i ) ) ⊤ q ( i ) ) . Now, when you replace the softmax with a dot-product, via the associativity property, you can write y ( i ) = V ( i ) ( ( K ( i ) ) ⊤ q ( i ) ) y ( i ) = ( V ( i ) ( K ( i ) ) ⊤ ) q ( i ) y ( i ) = ( ∑ j = 1 i v ( j ) ⊗ k ( j ) ) q ( i ) y ( i ) = W ( i ) q ( i ) where ⊗ denotes an outer product",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://jonahsamost.bearblog.dev/the-life-of-a-deepseek-v41-flash-kv-cache-in-vllm/",
+      "title": "The Life of a DeepSeek V4.1 Flash KV Cache in vLLM",
+      "description": "Introduction The goal of this blogpost is to walk through the whole lifetime of a deepseek-ai/DeepSeek-V4.1-Flash request as it relates to the KV cache. For the sake of blog length, we'll be assuming no KV offloading, but that will be the topic of future posts. The main inner loop in vLLM looks deceptively simple and can stated succinctly as, \"if there are requests, schedule and allocate space for those requests that get to run, run the forward pass, sample, update book-keeping state, return outputs.\" We pick up our friendly (text-based) DeepSeek request in InprocClient::add_request . At this point, our request, lets call it Rocco, has already gone through several converation turns and has already been tokenized and validated and is now of type EngineCoreRequest . Rocco is also decidedly large. 50k tokens large, in fact. We'll assume that Rocco has no structured outputs that we need to deal with as well, else we'd need to compile Rocco's grammar (i.e. his structured output specificatio",
+      "date": "2026-09-20"
+    }
+  ]
+}

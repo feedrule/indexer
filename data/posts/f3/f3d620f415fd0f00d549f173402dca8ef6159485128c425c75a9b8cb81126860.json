@@ -1,0 +1,23 @@
+{
+  "url": "https://whynothugo.nl/posts.xml",
+  "posts": [
+    {
+      "link": "https://whynothugo.nl/journal/2026/11/13/state-of-wi-fi-on-linux/",
+      "title": "State of Wi-Fi on Linux",
+      "description": "iwd [ permalink ] A few months ago, a pile of security issues were found in the kernel’s AF_ALG implementation, and it now seems to be on its way to deprecation. iwd , the mature, working Wi-Fi implementation on Linux relies on AF_ALG extensively. It’s also somewhat unmaintained, so it’s unclear if it’ll be updated or simply die — its dependency is quite foundational, so it’s not a trivial fix either. iwd is also really well positioned in terms of UIs, with a few pretty okay ones available (in TUI or GUI forms). wpa_supplicant [ permalink ] With iwd ’s future being uncertain, I’ve been experimenting with the other major implementation: wpa_supplicant . Setting it up was a bit under-documented, and I had to patch its service file so it runs as a dedicated user (with capabilities=\"^cap_net_raw,^cap_net_admin\" ) instead of as root (with infinite permissions). It’s unclear to me why it even ran as root: I suspect some edge case requires this, but I can’t find which one. It also runs as roo",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://whynothugo.nl/journal/2026/11/11/status-update-2026-11/",
+      "title": "Status update 2026-11",
+      "description": "I’ve implemented support for DAV:sync-collection (from RFC 6578) in pimsync. With this extension, requesting for a list of items (events, todos, contacts, etc), returns a unique token. The next time that the list of items is requested, the client (e.g.: pimsync) includes this token, and the server only returns new items or those which have been changed, substantially reducing the amount of data transferred, and slightly simplifying the total work done locally. A large portion of this feature was implemented with when implementing JMAP support, since JMAP also supports this unconditionally. The work done recently focused mostly on the WebDAV-specific portions which were still missing, and on actual testing with real servers. I’m quite pleased with the result, and was positively surprised at how smooth this went — I expected this task to hit a lot more blockers and issues. I’m also glad that the generic “incremental sync” work done for JMAP fit right in for this. I did design it with Web",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://whynothugo.nl/journal/2026/10/26/status-update-2026-10/",
+      "title": "Status update 2026-10",
+      "description": "I’ve completed development work on OAuth support in pimsync. The implementation has been tested primary with NextCloud (both its built-in OAuth provider and the OIDC plugin), but should be usable with any CalDAV/CardDAV server using OAuth for authentication. It should also work with Google’s flavour of CalDAV, although this has yet to be tested. At this point, mostly the documentation is missing — the reference-level documentation is there, but a friendlier “how to” guide covering all the details is still pending. It’s both definitely planned and quite necessary. Implementation details [ permalink ] I wrote a sans-io OAuth library in Rust, liboauth , which is essentially a state-machine for the whole authentication process. This is usable with any Rust HTTP client, including hyper, which is the HTTP implementation of choice for pimsync. liboauth v0.1.0 has been published to crates.io , and its integration tests use NextCloud as a server. It’s possible that it might need extra tweaking",
+      "date": "2026-10-26"
+    }
+  ]
+}

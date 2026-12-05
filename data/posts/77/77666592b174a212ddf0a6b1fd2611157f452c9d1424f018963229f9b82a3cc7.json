@@ -1,0 +1,23 @@
+{
+  "url": "https://chrastecky.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://chrastecky.dev/programming/creating-apps-in-sailfish-os-using-golang-daemons-and-stuff",
+      "title": "Creating Apps in SailfishOS using Golang: Daemons and stuff",
+      "description": "In this article we'll learn how to create parts of the code for SailfishOS apps in Golang. Namely we'll use an approach where the GUI is written in standard Qt and communicates with the daemon using D-Bus or a socket. Writing a basic daemon that does nothing is fairly simple in Go: func main() { gracefulShutdown := make(chan os.Signal, 1) signal.Notify(gracefulShutdown, syscall.SIGTERM, syscall.SIGINT, syscall.SIGQUIT) logger := slog.Default() logger.Info(\"Starting daemon\") sig := <-gracefulShutdown logger.Info(\"Shutdown signal received\", slog.String(\"signal\", sig.String())) } First, we create a channel that receives signals like SIGINT , SIGTERM and SIGQUIT , then we use signal.Notify() to send that signal to the channel. Next, we create a logger to write messages to the output. Finally, we wait for a signal on the channel and log a shutdown message. A heartbeat daemon Let's start with something simple and create a daemon that logs a message every 10 seconds: go func() { ticker := tim",
+      "date": "2026-10-18"
+    },
+    {
+      "link": "https://chrastecky.dev/technology/activity-pub-the-good-the-bad-and-the-ugly",
+      "title": "ActivityPub: The Good, the Bad and the Ugly",
+      "description": "ActivityPub is the best protocol available for interoperable federated social media—primarily because no other current federated protocols target social media, offer interoperability, and aren't deprecated. I know that title might seem controversial, so let's dive in. Right now, here’s the landscape of federated protocols: ActivityPub - The shining star of this article. OStatus - Mostly deprecated in favour of ActivityPub. Diaspora - Exclusive to Diaspora, limiting interoperability. Nostr - Infamous due to problematic user behaviour, unlikely to achieve significant interoperability. Matrix - Could theoretically support social media use-cases but currently doesn't. ATProto - Technically promising, yet hampered by corporate handling and mistrust from the open-source community. Ultimately, that leaves us with ActivityPub . Everything else either lacks widespread adoption, doesn’t support common social media scenarios, or is effectively proprietary despite being open-source. For those who",
+      "date": "2026-05-13"
+    },
+    {
+      "link": "https://chrastecky.dev/programming/making-your-angular-app-seo-friendly-with-ssr",
+      "title": "Making Your Angular App SEO-Friendly with SSR",
+      "description": "Unless you’ve been living under a rock, you’ve probably noticed that Angular has supported server-side rendering (SSR) for quite a while now. Let’s look at what it can actually do for SEO! SSR support in Angular makes it suitable for a whole new category of apps: content websites that need SEO and other metadata rendered directly in the HTML source instead of client-side at runtime. And the best part is that most of the time you don’t need to do anything special! Changing the title You’ve most likely done this already, and SSR doesn’t change a thing. You still do it the same way you always did: inject the Title service from Angular and set the title: import {Title} from \"@angular/platform-browser\"; // then in ngOnInit or somewhere like that this.title.setTitle('Cool New Title'); And that’s it — it works automatically both client-side and server-side. Changing meta tags Changing meta tags follows the same principle — Angular has a service for exactly that. Unsurprisingly, it’s simply ca",
+      "date": "2026-05-12"
+    }
+  ]
+}

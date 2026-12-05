@@ -1,0 +1,23 @@
+{
+  "url": "https://feeds.feedburner.com/mrhaki",
+  "posts": [
+    {
+      "link": "http://blog.mrhaki.com/2026/11/nushell-niceties-display-text-with.html",
+      "title": "Nushell Niceties: Display Text With Gradients",
+      "description": "In Nushell you can use the ansi gradient command to display text with a color gradient. You need to write a pipeline where the text that you want to be in a gradient first and then after the pipe ( | ) symbol use the ansi gradient command. The command accepts several flags to define for example the start and end colors of the gradients for the foreground and background. The value of the color is a hexadecimal value. Nushell also supports named themes with predefined gradients that can be used as foreground and/or background of the text. All these flags can also be combined together to have a colorful output. In the following examples the ansi gradient command is used with a combination of flags. First see how the gradient can be defined using only foreground start and end color values. Nushell will assume the color black if a start or end value is missing. ('Fancy Nushell ANSI output' | ansi gradient --fgstart 0xFF00FF --fgend 0x800000) The shorthand for --fgstart is -a and for --fgend",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "http://blog.mrhaki.com/2026/10/mastering-maven-failing-faster-with.html",
+      "title": "Mastering Maven: Failing Builds Faster With Failing Tests",
+      "description": "Maven uses the Surefire plugin to run unit tests and the Failsafe plugin to run integration tests. The default behaviour of Maven is to run all tests and show a summary at the end. The summary shows how many tests have run and how many failures, errors and skipped tests happened. So every time when you run mvn test or mvn verify all tests will be executed, even when tests are failing. You can speed up your build by stop running tests once a test fails. You must use the Java system properties surefire.skipAfterFailureCount and failsafe.skipAfterFailureCount to make sure Maven will skip running any tests after a test failure has occurred. You can specify a number with the parameter to set how many tests should fail before other tests are skipped. It is possible use these parameters in the plugin configuration in your pom.xml as well. In the following example you see first the results of a default mvn test run where two failures happen in the test set: > mvn test ... [INFO] Results: [INFO",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "http://blog.mrhaki.com/2026/10/nushell-niceties-parsing-jwt.html",
+      "title": "Nushell Niceties: Parsing JWT",
+      "description": "The following blog post by Karl Tryggvason shows a simple script to get data from a JSON Web Token (JWT) using jq . It is basically splitting the token on the . and then convert each part from base64 encoding. As extra functionality the timestamp fields exp and iat are converted to human readable dates. Let's see how you can use Nushell to get the same results. The following custom Nushell command implements the same functionality. The command uses some helper internal commands to convert the timestamp values and decoding from base64. The token is split using split row and then each part is transformed to a record with keys and values. # Extract header and payload from JSON Web Token (JWT). # # Use as command: # jwt 'eyJhbGciOiJIU...' # # Use in pipeline: # 'eyJhbGciOiJIU...' | jwt # def jwt [ token?: string # JWT token string (optional, can be passed via pipeline) ] : [string -> record, nothing -> record] { # Convert timestamp in milliseconds to date value. let to_date = { into dateti",
+      "date": "2026-10-20"
+    }
+  ]
+}

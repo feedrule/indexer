@@ -1,0 +1,23 @@
+{
+  "url": "https://nick-fisher.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://hydroxide.dev/articles/blender-bone-weight-normalization/",
+      "title": "Normalizing Vertex Group Weights in Blender",
+      "description": "Yesterday I published a video on YouTube that covers the basics of bone weights and normalization in Blender. The key takeaway is that unless bone envelopes are used, the influence of a bone on a vertex is determined only by the vertex group weights for that vertex. In other words, the distance of a vertex from a bone is irrelevant in bone weight mode . To see for yourself, start with a cube with a single-bone armature. Duplicate it (which also duplicates the armature modifier) and move the duplicate some distance away. The duplicate cube (right) shares the same armature modifier, but is nowhere near the bone When you translate the bone, the relative translation of each cube will be identical. Likewise, rotating the bone rotates both objects through the same angle. All vertices receive the same influence from the bone, no matter how far they are from the bone itself. Rotating the bone: the remote cube rotates identically to the close one The second lesson is that all non-zero vertex we",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://hydroxide.dev/articles/blender-mcp-claude-code/",
+      "title": "Claude Code + Blender MCP",
+      "description": "Blender published an official MCP Add-on a few weeks ago, and I decided to migrate away from the unofficial add-on I'd been using over the past few months. Kudos to the author for the unofficial blender-mcp add-on; I never had any problems, I just feel the official add-on is likely to be better supported going forward. Here's a quick installation guide for Blender 5.1 + Claude Code: Drag & drop the add-on from https://www.blender.org/lab/mcp-server/ into the running Blender window twice (the first time only adds the Blender Lab repository, the second time actually isntalls the add-on) Clone the blender_mcp repository: cd $HOME git clone https://projects.blender.org/lab/blender_mcp.git Inside the project folder where you launch Claude Code: claude mcp add blender -- uv --directory $HOME/blender_mcp/mcp run blender-mcp or use the --scope user if you want to make it available to all Claude Code sessions for all projects: claude mcp add --scope user blender -- uv --directory $HOME/blender_",
+      "date": "2026-05-12"
+    },
+    {
+      "link": "https://hydroxide.dev/articles/32-bit-floating-point-precision-relative-camera-offsets/",
+      "title": "Managing 32-bit floating point precision with relative camera offsets",
+      "description": "Filament vertex shaders expose the getWorldFromModelMatrix() function, which is used to compute the position of the vertex in 'world space': void materialVertex(inout MaterialVertexInputs material) { vec3 position = getPosition().xyz; material.worldPosition.xyz = (getWorldFromModelMatrix() * vec4(position, 1.0f)).xyz; } If your material uses vertexDomain: object , you don't need to explicitly compute this value; this has already been computed internally before materialVertex() is invoked (see initMaterialVertex in surface_material_inputs.vs and computeWorldPosition in surface_getters.vs ). With an identity transform, the tuft of grass is rendered at (0,0,0) in world space, as we'd expect Since this matrix transforms the position of each vertex from model space to 'world space', this is conceptually similar to the model matrix . However, there's one important qualification in the Filament documentation: “world space” in Filament's shading system does not necessarily match the API-level",
+      "date": "2025-12-09"
+    }
+  ]
+}

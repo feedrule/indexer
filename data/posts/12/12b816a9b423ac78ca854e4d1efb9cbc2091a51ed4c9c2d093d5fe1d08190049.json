@@ -1,0 +1,23 @@
+{
+  "url": "https://lzone.de/feed/devops.xml",
+  "posts": [
+    {
+      "link": "https://lzone.de/blog/#2026-09-14-Helm template testing pitfalls",
+      "title": "Helm template testing pitfalls",
+      "description": "When writing tests for or debug problems in helm charts you might want to test rendering of specific template files. This is possible using helm template -s <template> -f values.yaml . There is a first small thing that the template needs to be given with path relative to the chart base dir must not be prefixed with \"./\" both of which is not good for a Unix tool. But the worse thing is that when using -s and the rendering is empty you get a template not found error message. This easily happens when your template is guarded with a feature flag and you didn't enable the feature flag in your values.yaml . Also this means that -s is not usable to test for empty output in a good way. I guess from the perspective of helm -s is just a debugging feature. Still when debugging a problematic helm chart having to care for additional oddities on top of the problem you just now debug is a pain.",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://lzone.de/blog/#2026-08-27-AWS IAM policy conditions for Github Enterprise Cloud ECR push",
+      "title": "AWS IAM policy conditions for Github Enterprise Cloud ECR push",
+      "description": "When you want to push docker images from your Github Enterprise Cloud instance to AWS ECR repos and you secure the access via OIDC using a IAM role. This role should have a trust definition containing a \"StringLike\" or a \"StringEqual\" condition to only allow certain (usually only one) Github source repo(s), references or environments to push. Here is an example: { \"Version\": \"2012-10-17\", \"Statement\": [ { \"Effect\": \"Allow\", \"Principal\": { \"Federated\": \"arn:aws:iam::1234567890:oidc-provider/token.actions.github.example.com\" }, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": { \"StringEquals\": { \"token.actions.github.example.com:aud\": \"sts.amazonaws.com\" }, \"StringLike\": { \"token.actions.github.example.com:sub\": \"repo:myorg/myrepo:*\" } } } ] } The challenging part here is that with current Github Enterprise Cloud (but not with Github Enterprise Server) and ONLY for repos created after 15.07.2026 the pattern match for the repository condition has changed . Before it was \"token.acti",
+      "date": "2026-08-27"
+    },
+    {
+      "link": "https://lzone.de/blog/#2026-08-27-Helm push to ECR",
+      "title": "Helm push to ECR",
+      "description": "One thing to remember when using an AWS ECR registry as a Helm repo: you need to push to the root path of the ECR. Assuming you've created a ECR repo named \"helm-charts/my-chart\" run helm push my-chart.tar.gz oci://1234567890.dkr.ecr.us-east-1.amazonaws.com If you instead do helm push my-chart.tar.gz oci://1234567890.dkr.ecr.us-east-1.amazonaws.com/helm-charts you get a HTTP 404. Helm issue #10169 has a description of the effect. So as I understand it with ECR you can only have pseudo-nesting of repos by creating repo names that contain slash characters.",
+      "date": "2026-08-27"
+    }
+  ]
+}

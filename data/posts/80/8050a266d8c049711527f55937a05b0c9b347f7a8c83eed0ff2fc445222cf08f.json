@@ -1,0 +1,23 @@
+{
+  "url": "http://baotiao.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "http://baotiao.github.io/2026/11/13/innodb-postgresql-duckdb-rowid.html",
+      "title": "MySQL, PostgreSQL 和 DuckDB 的 record 定位对比",
+      "description": "InnoDB 的二级索引通过主键回表, 然后通过主键 id 从 page 中查找, PostgreSQL 在 breee 中记录 tid, 拿到 tid 只有用 tid (block number和line pointer) 在 heap table 查找, DuckDB 的 ART 记录了 rowid, 然后通过 rowid 在 rowgroups 中找到对应的 row 内容. 三种引擎在 page 整理时, 要维护各自的行引用(pkid/tid/rowid) 和实际记录之间的对应关系. InnoDB 的主键 以有主键的表为例, 主键 B-tree 的叶子页存的就是主键记录. 内部节点用子页号向下路由. 到了叶子页, page_cur_search_with_match 先在 page directory 上二分, 再沿候选记录链比较主键. 主键查询 主键 → primary key B-tree → 叶子页内按主键查找 → record 二级索引查询 二级键 → 二级索引记录里的主键 → primary key B-tree → record 页内整理维护page directory, 记录链和相关的记录锁. 页分裂时, 记录可以搬到另一个页, B-tree 会更新路由. 主键保持原值时, 二级索引可以用同一个键找到搬过的记录. InnoDB 可以用主键或合适的唯一非空键组织btree. 表里没有合适的键时, InnoDB 生成一个 6 字节的隐藏 DB_ROW_ID 作为主键. InnoDB 的主键索引与二级索引 PostgreSQL 的 heap TID 从索引和数据分开存放这一点看, PostgreSQL 普通 heap 表的索引都类似二级索引, 主键索引也是一样. Heap 页里的记录独立于各个索引的键顺序. 如果索引只存 heap 页号, 回表还得遍历页里的 record 找匹配. InnoDB 的记录按主键组织在聚簇树里, 二级索引拿到主键后可以继续查主键树, 到叶子页按主键顺序找记录. PostgreSQL 的 B-tree 叶子项保存 heap TID. 6 字节的 TID 由 block number 和 line pointer 槽号组成, 取到 heap 页后可以直接访问这个槽. 索引键 → B-tree 叶子项 → TID (42, 7)",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "http://baotiao.github.io/2026/08/03/cloudjumpIII.html",
+      "title": "CloudJump III Optimizing Cloud Databases for Tiered Storage(SIGMOD 2026)",
+      "description": "在云原生数据库的演进中, 计存分离让计算层和存储层可以独立扩展, 共享存储让多个计算节点访问同一份数据成为可能. 在《CloudJump: Optimizing Cloud Databases for Cloud Storages》(VLDB 2022) 中, 我们分析了存储介质从本地盘变成云存储之后, 数据库在 IO 路径上需要做的一系列重新设计; 在《CloudJump II: Optimizing Cloud Databases for Shared Storage》(SIGMOD 2025) 中, 我们提出 MVD (Multi-Version Data) 技术, 解决了共享存储架构下多计算节点的数据一致性问题. 沿着这条路线继续往前走, 一个自然的问题浮现出来: 云上的存储从来就不是单一介质, 而是一个天然的层级结构——从本地 NVMe SSD, 到网络块存储 ESSD, 再到几乎无限容量的对象存储 OSS, 每一层都处在成本、延迟、吞吐曲线上的不同位置. 如何让数据库真正利用好这个层级结构, 把热数据放在快的介质上, 把冷数据放在便宜的介质上, 同时保证性能稳定且不牺牲正确性, 这就是 CloudJump III 要回答的问题. 这篇论文已经发表在 2026 SIGMOD 上, 感兴趣的同学可以下载阅读:《CloudJump III: Optimizing Cloud Databases for Tiered Storage》 云存储的天然层级 现代云数据库运行在一个层级化的存储体系之上. 以典型的云厂商产品为例, 各层的延迟和成本大致如下: 可以看到, 离计算越近的层级延迟越低、带宽越高, 但成本也越贵. 随着用户数据量的持续增长, 存储开销 (包括 DRAM) 已经成为数据库服务总拥有成本 (TCO) 的主要构成. 所以问题已经不是”要不要做分层”, 而是”如何做分层”: 在动态变化的 OLTP 负载下, 数据放置策略要如何保证性能和成本都稳定可控. 现有分层方案的困境 冷热分离的想法并不新, 业界已有大量实践: 主机侧的 NVMe 缓存 (dm-cache、bcache、LVM Cache), ILM/HSM 生命周期管理管道, 存储阵列和云服务的自动分层, 以及以对象存储为底座、只把最热的块留在 SSD 上的设计. 但这些方案有一个共同的特点:",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "http://baotiao.github.io/2026/05/28/pg-pin-innodb-pcur.html",
+      "title": "PostgreSQL HeapTable + Pin vs MySQL InnoDB IOT + Persist cursor",
+      "description": "前面介绍过 PostgreSQL Buffer Access 5 Rules 里面的 Pin 机制, 其实 HeapTable + Pin 机制还带来了其他和 InnoDB 的区别. InnoDB Persist cursor 是用来保留查询遍历 btree 过程中 index tree cursor 的位置. 为什么需要 persist cursor? 因为有多种场景下, 比如在执行大查询时, 查到一行以后, 需要将数据返回给 server 层处理. 这时, 你不能在返回指向 Record 的指针 index tree cursor 后依然持有该 Page 的锁 (Latch). 如果锁不放开, 在上层处理数据的期间, 这个 Page 就无法被修改. 如果锁放开, 这个 Page 有可能被修改了, 那么指向 Record 的指针就失效了, 需要重新定位这个 index tree cursor. 所以有了 btr_pcur_restore_position() 这个操作, 对应的把 pcur position 保存下来的操作就是 store_position() 操作 比如在 row_ins_clust_index_entry_low, row_upd_sec_index_entry_low 这些路口函数里面, 都需要申请 btr_pcur_t pcur; 然后通过 btr_pcur_open(index, entry, PAGE_CUR_LE, mode, &pcur, &mtr); 把 pcur 指向 btree 的指定位置 可以认为, InnoDB 的 Persistent Cursor 设计和 PostgreSQL 的 Heaptable + Pin 机制走了两条不同的路. 我们都会遇到一个问题: 在执行大查询时, 查到一行以后, 需要将数据返回给上层处理. 这时, 你不能在返回指向 Record 的指针后依然持有该 Page 的锁 (Latch). 如果锁不放开, 在上层处理数据的期间, 这个 Page 就无法被修改. 因此, MySQL InnoDB 的做法是: 保存位置: 将当前查到的位置记下来. 比如在一个大查询中, 为了方便找下一个 Record, 最好把 Record 位置信息保存下来. 这样在读下一行时, 就不需要重新自上而下地遍历 B-Tre",
+      "date": "2026-05-28"
+    }
+  ]
+}

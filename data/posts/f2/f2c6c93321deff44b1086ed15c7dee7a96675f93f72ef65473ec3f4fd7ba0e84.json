@@ -1,0 +1,23 @@
+{
+  "url": "http://gall.steinitz.com/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "It’s 2026. What’s on your iPhone home screen and which Discord servers are you on?",
+      "description": null,
+      "date": "2026-01-07"
+    },
+    {
+      "link": null,
+      "title": "Debugging flaky browser specs in a Github Action (Flaky Specs part 5)",
+      "description": "The most “fun” flaky spec to debug is a flaky browser spec that only fails intermittently in CI. What now? To debug these effectively: Force your Github Action container to stay alive Provide a way to SSH in Provide a way to see the actual browser and interact with it Capybara running over VNC in the Github Action container: The above was setup using my “ci_vnc” scripts that are designed to setup SSH+VNC on a Github Action on EC2. I’m hoping to iterate on them and turn them into a reusable Github Actions Marketplace action. That is the most secure method as it does not rely on any 3rd party service proxies like upterm or ngrok . If you are OK with relying on such services, there is a more drop-in github action approach that relies on ngrok .",
+      "date": "2025-03-17"
+    },
+    {
+      "link": null,
+      "title": "Debugging flaky specs in a Github Action (Flaky Specs, Part 4)",
+      "description": "Run your spec directly in CI / Github Action If you are unable to reproduce the error locally - try running your spec directly in CI. Github Actions and CI in general aren’t designed to allow you to SSH into them, but you can still do that with a couple of changes: Force it to stay “alive” Allow it to accept incoming connection with upterm or ngrok 1 Upterm Github Action The Upterm Github Action does both of these things for you: - name: Setup upterm session uses: lhotari/action-upterm@v1 if: failure() with: wait-timeout-minutes: 30 If your specs fail, this sets up upterm + tmux and provides an SSH connection string and force the container to stay alive for 30 minutes. To connect, watch your the build log untill you see: === F8S2LCNHYCL8S3WGMW72 Command: tmux new -s upterm -x 132 -y 43 Force Command: tmux attach -t upterm Host: ssh://uptermd.upterm.dev:22 SSH Session: ssh F8S2LCn..........<REDACTED>...............FsOjIyMjI=@uptermd.upterm.dev Then you can connect by copying the ssh con",
+      "date": "2025-03-17"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://lukeberndt.com/feed/",
+  "posts": [
+    {
+      "link": "https://lukeberndt.com/2026/bosch-mic-problems/",
+      "title": "Bosch MIC Problems",
+      "description": "I have been running an Axis Q6215 on my roof for tracking aircraft for the past couple of years. It has been doing a heroic job, but recently lost the ability to focus. I have always had an eye on the Bosch MIC series of cameras which have a pretty cool looking design. When I saw one up pop on EBay for a good price, I decided to scoop it up as a replacement. I had high hopes for this camera… unfortunately I was disappointed. The camera hardware is well made and looked hella-sturdy. The optics seemed good enough – there were some aberrations around the edges at max zoom. The real killer for me though was the crappy API control… Bosch’s tilt convention isn’t quite ONVIF’s tilt convention The first issue was that small tilt commands moved the camera by a different amount than I expected. I wrote a quick raw-ONVIF probe that sends AbsoluteMove(pan=0, tilt=89) and then checked the camera’s elevation, which was closer to 45° elevation. Not 89°. A few more data points and a linear fit told th",
+      "date": "2026-06-12"
+    },
+    {
+      "link": "https://lukeberndt.com/2026/cleaning-up-after-cursor-vs-code/",
+      "title": "Cleaning up after Cursor & VS Code",
+      "description": "The drive on my roof-top Pi (long story) was filling up and I couldn’t figure out why. It turns out that a lot of it was from the cruft left behind by VS Code and Cursor when I SSHed and did some remote editing. It looks like it keeps all of the old versions of the remote server installed. You can just rm -rf * these directories, but then you have to redownload the extensions the next time you login. This Stack Overflow point me to this GitHub Gist : #!/bin/bash rm -rf ~/.cache 2> /dev/null if [ ! -d ~/.vscode-server ]; then echo \"\\\"~/.vscode-server\\\" does not exist.\" exit 0 fi shopt -s extglob rm -rf ~/.vscode-server/data/CachedExtensionVSIXs SERVER_VERSION=$(grep -oE '[0-9a-f]{40}' ~/.vscode-server/cli/servers/lru.json | head -n1) echo \"[\\\"Stable-$SERVER_VERSION\\\"]\" > ~/.vscode-server/cli/servers/lru.json rm -rf ~/.vscode-server/cli/servers/Stable-!($SERVER_VERSION) rm -f ~/.vscode-server/code-!($SERVER_VERSION) rm -rf ~/.vscode-server/extensions/*.vsctmp declare -A exts for lsout in",
+      "date": "2026-02-25"
+    },
+    {
+      "link": "https://lukeberndt.com/2026/home-assistant-on-macos/",
+      "title": "Home Assistant on MacOS",
+      "description": "Running Home Assistant on a Mac is a bit of a pain. It doesn’t run natively and you have 2 options – a VM or Docker. I wanted to do Docker so it would be more portable in case I wanted to move back to Linux. I also wanted to use the HomeKit Bridge and that is where things went off the rails. Docker does not have good support for Host Mode on MacOS, so I had to use Bridge mode instead. However, with Bridge mode I couldn’t get Bonjour to work… and without that I wasn’t able to add Entities from Home Assistant into HomeKit. I ended up setting up a Pi instead…",
+      "date": "2026-02-10"
+    }
+  ]
+}

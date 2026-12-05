@@ -1,0 +1,23 @@
+{
+  "url": "https://hossein.naghdbishi.com/index.xml",
+  "posts": [
+    {
+      "link": "https://hossein.naghdbishi.com/posts/en/goal-orientation-and-procrastination/",
+      "title": "My Take on Procrastination",
+      "description": "I have always read in every book and article that procrastination is caused by failing to regulate our emotions. That seems right, but most books stop at that point and do not give further information. Today I read about Goal Orientation Theory , and I think by connecting procrastination to this framework, we may gain a better understanding of ourselves and procrastination. The image explains goal orientation theory and is taken from this YouTube video . Your definition of competence is on the X axis: you either measure competence intrinsically, by an absolute measure related to the task itself (Mastery), or extrinsically using comparison with others (Performance). The Y axis indicates your motivation, whether you pursue a goal in order to avoid a negative outcome (Avoidance), or because you wish to attain a desirable outcome (Approach). Now, I wish to boil down the human mind to the simplest model possible: a human brain tries to avoid pain and attain pleasure. If we're steering away",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://hossein.naghdbishi.com/posts/en/tunnel-all-vps-traffic-through-wireguard/",
+      "title": "How To Tunnel All Your VPS Traffic Through WireGuard without Losing SSH",
+      "description": "Intro When we enable a WireGuard tunnel at system-level, i.e. not using implementations such as wireguard-go, each outgoing packet of our system could use either our VPS's physical interface or the WireGuard's. The packets going through the first, would carry our own IP as their source IP, the latter the VPN's IP address. Clearly, we want to maximize anonymity by making every outgoing packet show a different IP than ours. But if every outgoing packet were set to use the VPN's IP, then we wouldn't be able to accept any incoming connections to our server. A client that starts a connection with our VPS, expects a response from the same address it requested the connection from. So, for our VPS to be able to respond to incoming connections and act as a server, it needs to reply to incoming connections aimed at its physical interface as itself. By default, turning on a WireGuard connection that has AllowedIPs = 0.0.0.0/0, ::/0 , changes the routes in Linux in such a way that all packets go o",
+      "date": "2026-08-10"
+    },
+    {
+      "link": "https://hossein.naghdbishi.com/quicknotes/how-to-tunnel-everything-through-socks5-using-wireguard/",
+      "title": "How to tunnel all your traffic through a socks5 proxy in Linux?",
+      "description": "Ever wanted to traffic all your traffic through a socks5 proxy and couldn't? Well you're in luck! Here's the script that creates two files: An xray json file you can run using xray -c config.json A WireGuard config that connects to the locally-served wireguard server set up by the command above, which you can fire up by `wg-quick client up` #!/usr/bin/env bash # Check if wg utility is installed if ! command -v wg &> /dev/null; then echo \"Error: 'wg' command not found. Please install wireguard-tools.\" exit 1 fi # 1. Configuration & Key Generation LISTEN_PORT = 51820 SERVER_IP = \"127.0.0.1\" SOCKS_OUT_ADDR = \"127.0.0.1\" SOCKS_OUT_PORT = 30808 FWMARK = 51820 # Used to break the routing loop ASSETS_DIR = \" ${ HOME } /.config/my_proxies\" # Generate Server Keys SERVER_PRIV = $( wg genkey ) SERVER_PUB = $( echo \" $SERVER_PRIV \" | wg pubkey ) # Generate Client Keys CLIENT_PRIV = $( wg genkey ) CLIENT_PUB = $( echo \" $CLIENT_PRIV \" | wg pubkey ) # 2. Generate Xray config.json (The Server Side) c",
+      "date": "2026-05-25"
+    }
+  ]
+}

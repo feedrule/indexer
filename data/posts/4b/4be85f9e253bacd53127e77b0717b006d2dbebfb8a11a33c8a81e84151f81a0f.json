@@ -1,0 +1,23 @@
+{
+  "url": "https://code.dblock.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://code.dblock.org/2026/12/01/working-around-terminal-limitations-with-karabiner.html",
+      "title": "Working Around Terminal Limitations with Karabiner",
+      "description": "I’ve started running all my Claude Code and Copilot sessions inside herdr , a terminal multiplexer that knows about coding agents. It has a sidebar that lists every agent and whether it’s working or waiting for me, and I keep it hidden until I need it. To toggle it you press ctrl+b , then b . That’s two chords for something I do a hundred times a day, and I wanted to just tap Left twice. Herdr can’t do that ( herdr#3059 ). Left arrives as ESC [ D , with no key-up event and no timing, so there is nothing to tell a deliberate double-tap from someone holding the key down. Herdr lets you bind Left, but then Left belongs to herdr in every pane, and Claude Code can no longer move the cursor. Karabiner-Elements Karabiner-Elements remaps keys on macOS at the keyboard driver level, before any app sees them. It knows about timing, it can keep state in variables, and it can limit a rule to the app in front. That’s everything the terminal doesn’t have. brew install --cask karabiner-elements The gi",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://code.dblock.org/2026/11/29/starting-claude-code-sessions-on-my-mac-from-my-phone.html",
+      "title": "Starting Claude Code Sessions on My Mac from My Phone",
+      "description": "I already set remoteControlAtStartup: true in my Claude Code settings, so every session I start in a terminal shows up in the Claude mobile app, and I can poke at it from the subway. However, to start a new session requires Remote Control server mode . cd ~/source claude remote-control --name source This runs a small server, and my Mac shows up under Devices in the Code tab of the mobile app (and on claude.ai/code ) by its hostname, dblockdotorg2 , with a green dot. Tap it, and there’s the directory, the sessions running on it, and a New session button. Type a prompt, and you get a new Claude Code session running on the Mac, in ~/source , with my usual settings, CLAUDE.md , skills, and memory. It allows 32 concurrent sessions by default ( --capacity ), and pre-creates one so there’s somewhere to type right away. The catch is that it’s a process you have to keep running. Close the terminal tab, reboot, or lose the network for about 10 minutes, and it’s gone. To keep things alive I use l",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://code.dblock.org/2026/11/27/naming-claude-code-and-copilot-sessions-after-their-project.html",
+      "title": "Naming Claude Code and Copilot Sessions After Their Project",
+      "description": "I run a lot of Claude Code and GitHub Copilot CLI sessions in parallel, and both tools title a session with a summary of its first prompt. That’s fine until you have three sessions called something like “improve test sharding performance” and can’t tell which project any of them is about. So I wrote agent-baby-names , a plugin for both tools that names a session after its project, with an emoji. I type “let’s add some emojis to our dotfiles” and get 🏠 dotfiles in either tool. It’s in my marketplace . claude plugin marketplace add dblock/agent-marketplace claude plugin install agent-baby-names@dblock copilot plugin marketplace add dblock/agent-marketplace copilot plugin install agent-baby-names@dblock Out of the box it names a session after a short topic of its first prompt, with an emoji, such as 🔊 loud-laptop-fan for “why is my laptop so loud”. Claude Code Claude Code hooks support this out of the box. A UserPromptSubmit hook receives the prompt, and if it prints hookSpecificOutput.se",
+      "date": "2026-11-27"
+    }
+  ]
+}

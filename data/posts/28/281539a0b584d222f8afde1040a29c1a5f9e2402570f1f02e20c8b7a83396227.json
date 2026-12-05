@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.aethas.ai/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.aethas.ai/refactoring-to-a-hybrid-cloud-architecture",
+      "title": "Refactoring to a Hybrid Cloud Architecture",
+      "description": "When I started building Aethas, I started with a purely local-first approach. Everything would run on the user's machine: their data, their embeddings, their conversations. No cloud required. This was great for learning Tauri and iterating quickly. I knew that would be just the first step. I wanted proactivity, I wanted something to act on my behalf without a prompt. How could an AI prepare your meeting context if it only runs when you open your laptop? How could you access your knowledge base from your phone? How could the system surface relevant information throughout your day? It's time to think about the server architecture. The Original Architecture The initial stack was elegant in its simplicity: Tauri 2.0 for the desktop app (Rust backend, native webview) React + TypeScript frontend SQLite for local storage FastEmbed (Rust) for local embeddings Everything ran locally. The Rust backend handled file indexing, vector search, and Claude API calls. My test users brought their own API",
+      "date": "2026-01-20"
+    },
+    {
+      "link": "https://blog.aethas.ai/building-a-sync-status-indicator",
+      "title": "Building a Sync Status Indicator",
+      "description": "Aethas indexes local files like Obsidian vaults, or markdown folders for context-aware conversations. This happens at startup, when users manually trigger a re-index, and continuously via file watchers. After some use I found it annoying to guess if a file was synced when I made changes. This is a small feature, but I thought it would be fun to talk about the design challenge. The sync indicator should be informative but not intrusive. Ideally as I build out some of the later features in my roadmap, we'll see the sync indicator move around and become less prominent. State Machine Design I love state machines, so I modeled sync status as a state machine with four states: export type SyncStatus = 'idle' | 'syncing' | 'error' | 'watching' ; State Meaning Visual idle All sources up to date Green checkmark, \"Last sync: 2 min ago\" syncing Startup or manual sync in progress Spinner, \"Syncing: Source Name\" watching File watcher detected changes Spinner, \"Indexing: filename.md\" error Sync compl",
+      "date": "2026-01-13"
+    },
+    {
+      "link": "https://blog.aethas.ai/building-a-file-upload-system-for-an-ai-assistant",
+      "title": "Building a File Upload System for an AI Assistant",
+      "description": "Aethas indexes Obsidian vaults and other sources, making that content searchable via RAG. Users can @mention files from their indexed sources. But what about that PDF someone just sent you? Or a code file from a different project? The friction: copy file into indexed source, wait for indexing, then @mention it. We wanted: drop file into chat, ask your question. This post walks through how we built the drag-and-drop file upload system. Architecture The system has three layers: Frontend: The Drop Zone The heart of the UX is FileDropZone.tsx , a wrapper component that makes any area file-droppable. The component handles drag events, validates files, reads their contents, and adds them to state. The interesting bits are in the details. File Type Detection We support text-based files using both extension and MIME type detection: function isFileSupported ( file: File ): boolean { // Check extension first (more reliable) const extension = getFileExtension(file.name); if (extension && SUPPORTE",
+      "date": "2026-01-08"
+    }
+  ]
+}

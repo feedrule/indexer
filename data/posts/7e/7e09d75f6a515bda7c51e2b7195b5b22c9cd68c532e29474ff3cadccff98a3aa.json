@@ -1,0 +1,23 @@
+{
+  "url": "https://jeffverkoeyen.com/feed.atom",
+  "posts": [
+    {
+      "link": "https://jeffverkoeyen.com/blog/2025/12/15/SlotWarmedCaching/",
+      "title": "10× faster Xcode CI builds with slot caching",
+      "description": "10× faster Xcode CI builds with slot caching Two months ago , I started saving roughly $4,000/month by self-hosting Mac minis for Sidecar’s CI. For the first time, I had reliable continuous integration for Sidecar . Over the following two months, I expanded test coverage organically, growing from zero to 91 workflows . Each Clutch Engineering app had its own build-and-test workflow; each Swift package had its own test workflow; and all workflows used GitHub Actions’ paths filtering to determine when they needed to run. As you might expect, even with three machines, end-to-end pull request times eventually grew to 15–30 minutes per PR . Sidecar alone takes ~12 minutes to build from a clean state, and depending on how many packages needed testing, total CI time could spiral quickly. This became a critical problem this month. I strongly believe that if you aren’t getting meaningful presubmit feedback within five minutes, you are at serious risk of a regretted context switch . At that poin",
+      "date": "2025-12-15"
+    },
+    {
+      "link": "https://jeffverkoeyen.com/blog/2025/10/17/SelfHostingMacMinis/",
+      "title": "Saving $4000+/month with self-hosted runners",
+      "description": "Saving $4000+/month with self-hosted runners For the longest time, Sidecar didn’t have any continuous integration 😭. Sidecar does have tests, but given the scale of the codebase I was looking at a potential bill in the thousands of dollars per month just to run continuous integration on GitHub. The more tests I wanted to write, the bigger a cost I was looking at for CI. This was like having to pay $1 every time I wanted to do a push-up; the incentive structure is backwards. # The cost of testing Sidecar Sidecar takes about 10 minutes to build on a decently fast machine, and with almost 1,100 Swift packages in the dependency graph that also have their own tests, the CI minutes add up quick. Package Avg runtime Runs (17 days) Sidecar build ~9.6 min 324 VehicleKit tests ~7.7 min 14 PIDDetectorKit tests ~6.5 min 196 …many more packages ~3.2 min 2000+ # The cost of GitHub macOS runners GitHub’s free tier gives you 3000 minutes per month, but macOS minutes have a 10x multiplier. That’s 300 a",
+      "date": "2025-10-17"
+    },
+    {
+      "link": "https://jeffverkoeyen.com/blog/2025/06/11/OffsetButtonsInScrollViews/",
+      "title": "iOS 26: Offset buttons in ScrollView aren’t tappable",
+      "description": "iOS 26: Offset buttons in ScrollView aren’t tappable iOS 26 introduced a subtle regression in SwiftUI’s Button component when used inside a ScrollView with an . offset () modifier. The button’s hit area no longer tracks the button’s visible frame, making the offset portions of the button untappable. Important: this bug affects production apps running on iOS 26, even if the app hasn’t been built for iOS 26 yet. Many thanks to the Sidecar beta testers who caught and reported this. I’ve filed FB17939266 : Adding an offset to a Button in a ScrollView causes the button to no longer receive tap events to track this. # Reproduction case import SwiftUI struct ContentView : View { var body : some View { ScrollView { Button { print ( \" Did tap \" ) } label : { Text ( \" (try to) tap me \" ) } . buttonStyle (. borderedProminent ) . offset ( y : 100 ) } } } # Understanding the hit area issue The core issue appears to be that SwiftUI’s hit testing for buttons inside scroll views doesn’t account for of",
+      "date": "2025-06-11"
+    }
+  ]
+}

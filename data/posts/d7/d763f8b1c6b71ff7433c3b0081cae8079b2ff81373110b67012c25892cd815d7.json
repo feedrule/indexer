@@ -1,0 +1,23 @@
+{
+  "url": "https://pgstef.github.io/feed",
+  "posts": [
+    {
+      "link": "https://pgstef.github.io/2026/09/23/pgbackrest_and_postgresql_failover_why_archive_mode_matters.html",
+      "title": "pgBackRest and PostgreSQL failover: why archive_mode matters",
+      "description": "A recent question on the community channels described a difficult situation: a standby had been promoted with archive_mode=off , and restarting the new primary was something the team wanted to avoid. Could they enable archiving on a downstream standby and take a pgBackRest backup from there instead? Their attempt failed with archive_mode must be enabled , even with archive-mode-check=n . Removing the checks from pgBackRest’s source code allowed their proof of concept to succeed, but was that enough to trust the approach? My recommendation was to return to a supported configuration, either through a restart or a controlled switchover. But I wanted to take a closer look and see whether archive-mode-check=n might allow the standby-based approach. So, in this post, we’ll try to reproduce the situation, examine what pgBackRest checks, and see why a successful backup and restore don’t tell the whole recovery story. pgBackRest and PostgreSQL failover: why archive_mode matters The test environ",
+      "date": "2026-09-23"
+    },
+    {
+      "link": "https://pgstef.github.io/2026/06/04/pgbackrest_and_pg_tde.html",
+      "title": "Does pgBackRest work with pg_tde?",
+      "description": "Percona Transparent Data Encryption for PostgreSQL ( pg_tde ) is an open-source PostgreSQL extension that provides Transparent Data Encryption (TDE) to protect data at rest. pg_tde ensures that data stored on disk is encrypted and cannot be read without the proper encryption keys, even if someone gains access to the physical storage media. A few months ago, Percona published a blog post describing how pgBackRest can be used with encrypted data, although not all features are supported. In that example, they pass decrypted WAL files to the pgBackRest archiving command and state that asynchronous archiving is not supported because (1) it would copy encrypted WAL segments and (2) the restore_command would attempt to re-encrypt the archived WAL files. Hallway-track discussions at conferences about this limitation gave me the idea to test it myself, as I suspected that pgBackRest could handle encrypted WAL segments transparently. Let’s take a closer look. Install PostgreSQL and pg_tde First",
+      "date": "2026-06-04"
+    },
+    {
+      "link": "https://pgstef.github.io/2025/12/17/pgbackrest_preview_expire_oldest.html",
+      "title": "pgBackRest preview - simplifying manual expiration of oldest backups",
+      "description": "A useful new feature was introduced on 11 December 2025: Allow expiration of the oldest full backup regardless of current retention . Details are available in commit bf2b276 . Before this change, it was awkward to expire only the oldest full backup while leaving the existing retention settings untouched. Users had to temporarily adjust retention (or write a script) to achieve the same result. Expiring the oldest full backup is particularly helpful when your backup repository is running low on disk space. Let’s see how this works in practice with a simple example. Example of expiring the oldest full backup Let’s use a very basic demo setup. $ pgbackrest info ... wal archive min/max ( 18 ) : 000000010000000000000056/000000010000000300000038 full backup: 20251217-095505F wal start/stop: 000000010000000000000056 / 000000010000000000000056 incr backup: 20251217-095505F_20251217-095807I wal start/stop: 00000001000000010000001B / 00000001000000010000001B backup reference total: 1 full full ba",
+      "date": "2025-12-17"
+    }
+  ]
+}

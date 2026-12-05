@@ -1,0 +1,23 @@
+{
+  "url": "https://janni.turunen.in/atom.xml",
+  "posts": [
+    {
+      "link": "https://janni.turunen.in/ripple-65b-vs-qwen-38-flash-next/",
+      "title": "Ripple 65B vs Qwen 3.8 Flash Next ... any good?",
+      "description": "As you know, if you have read my previous blog entry , we had a spare B200 on our hands last week and were pushing some tests through it. One of them was this rather exciting test of using Ripple 65B. I also had spotted that ppl in the interweb had been asking for a comparison between Ripple and Qwen 3.8, so we were happy to oblige. What Ripple is? It is a dense model of 65 billion parameters. Preview, they say. The vendor claims 76.5 on SWE-bench Verified, which sounds tempting. Unfortunately we did not run our benchmarks on Verified, but on the same SWE-rebench tasks that we ran the Nemotron in our previous post . So continuing in the same vein of not doing as we're told by the vendors, we did not run it quite the same way as its makers do. Ricursive's own server setup is the full-size model on two B200 GPUs, with a context of one million tokens. We had one B200 at our disposal, so we went with the 4-bit build (the same model with its floats squeezed down, so it takes 57GB of memory)",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://janni.turunen.in/how-good-is-an-llm-in-programming/",
+      "title": "How good is an LLM in programming? Turns out, it is QUITE DIFFICULT INDEED to measure it",
+      "description": "As you probably know, I run open-weight models on our company's rented GPUs for our own internal developers team of developers who work with long-running coding agents. We are currently using Qwen3.8-Flash-Next for most of our tokens but earlier this week I was benchmarking few alternatives, including NVIDIA Nemotron 3.5 Super VL: 120B total params, 12B active, a hybrid Mamba-Transformer MoE (mostly Mamba layers, whose memory use barely grows with context length). I used NVFP4, a 4-bit weight format, on vLLM 0.33.0, an open-source serving engine .. and a B200 GPU at UpCloud, Helsinki. Nemotron was interesting for few reasons: Licensing is much more permissive than Qwen3.8-Flash-Next's Qwen Community License 1.0 On paper, and in reality also, much faster more parallel long-context agents compared to Flash Next .. however, having tried some of the earlier Nemotron releases and been disappointed by their coding capability after few hours in real world coding tasks this seemed to bite agai",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://janni.turunen.in/glm-53-flash-on-one-b200/",
+      "title": "GLM-5.3-Flash fits on one B200",
+      "description": "My colleague Jani Tarvainen and your truly did some testing over the past weekend. We managed to get our hands on a spare B200 GPU and Jani had the idea of trying out FreeToken and some models that are effectively too big for GPU's RAM. We tried DeepSeek V4 Flash but the bigger success came from GLM 5.3 Flash. Its checkpoint is 198GB in size whilst the GPU had about 191GB available. So too big, but FreeToken to the rescue. GLM 5.3 Flash is a mixture-of-experts model: its config file says 42 layers of 288 small expert networks each, and every token uses 8 of the 288 experts in each layer. So a 313-billion-parameter model costs only about 17B parameters of work per token. Single token requires enough memory for that 17B slice, but all 313B have to sit somewhere accessible at the same time, and 304B of them are those experts. We used RedHatAI's NVFP4 build (https://huggingface.co/RedHatAI/GLM-5.3-Flash-NVFP4), which squashes the experts to 4 bits plus their scale factors. That is the reas",
+      "date": "2026-11-09"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://abuehl.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://abuehl.github.io/2026/08/17/export-using-namespace.html",
+      "title": "export using namespace",
+      "description": "C++ modules and namespaces are said to be orthogonal. You can have a module X and a namespace X. They do not relate to each other. The declarations in a namespace block can be exported from a module interface by writing export in front of the namespace keyword: export module A; export namespace red { int func1() { return 41; } } which is equivalent to exporting all the declarations inside the namespace block: export module A; namespace red { export int func1() { return 41; } } An interesting question is, what export using namespace red; is supposed to do. Consider the following program: // translation unit #1 export module A; namespace red { export int func1() { return 41; } } export namespace blue { int func2() { return 42; } } namespace red { int func3() { return 43; } } namespace green1 { export using namespace red; export using namespace blue; } export namespace green2 { using namespace red; using namespace blue; } // translation unit #2 (file \"main.cpp\") import A; int main() { gre",
+      "date": "2026-08-17"
+    },
+    {
+      "link": "https://abuehl.github.io/2026/06/28/a-use-case-for-internal-partitions.html",
+      "title": "A Use Case for Internal Partitions",
+      "description": "I was very skeptical about the need for internal partitions (a feature provided by C++ modules), but we now found a perfectly valid case for using them in our Windows app (a graphical editor for UML diagrams). Parts of the sources of our app are published at https://github.com/cadifra/cadifra. We have a C++ object for every model element in our app. The properties of those objects are stored in separate ...Rep objects. These use the infrastructure of the undo mechanism and the serialization mechanism for storing diagrams in files. We have for example a class Package in module Class.Package // file Class/Package/_Package.ixx export module Class.Package; ... namespace Class { class PackageRep; export class Package: public View::Element, ... protected Store::IRepOwnerWithPos<PackageRep> { ... }; ... The class template Store::IRepOwnerWithPos plugs into the undoer/ serialization mechanism. It uses the PackageRep class as a template parameter, but a forward declaration of PackageRep is suff",
+      "date": "2026-06-28"
+    },
+    {
+      "link": "https://abuehl.github.io/2026/05/15/anatomy-of-a-module-interface.html",
+      "title": "The Anatomy of a C++ Module Interface",
+      "description": "In this blog posting, I would like to analyze a C++ module interface from our UML editor app for Windows. The following diagram shows the packages of our app: The module interface I’m presenting in this blog posting is from the TextBlock package. That package is responsible for in-place text editing. Here is the source of the TextBlock.TextItem module interface: export module TextBlock.TextItem; import xml.Name; import FontUtil; import LineBreak; import std; namespace TextBlock { export class Character; export class FontChange; export class ParagraphStart; export class ITextItemVisitor { public: virtual void visit(const Character&) {} virtual void visit(const FontChange&) {} virtual void visit(const ParagraphStart&) {} protected: ~ITextItemVisitor() = default; }; export class TextItem { public: // A TextItem may have only const member functions virtual void accept(ITextItemVisitor&) const = 0; virtual bool operator==(const TextItem&) const = 0; TextItem() = default; virtual ~TextItem()",
+      "date": "2026-05-15"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.loicb.dev/blog/rss/all-feed.xml",
+  "posts": [
+    {
+      "link": "https://www.loicb.dev/blog/rich-comment-tests-on-the-clr",
+      "title": "Rich Comment Tests on the CLR",
+      "description": "The problem: half the suite does not cross over Our Clojure libraries run on two platforms, the JVM and the CLR, and CI runs the suite on both. The deftest suites cross over fine. The rich comment tests do not, and in our recent libraries that is where most of the unit tests live. rich-comment-tests (RCT) turns a (comment ...) block into assertions. You write the example call and its expected result, and the same block serves as documentation and as a test: (defn add [a b] (+ a b)) ^:rct/test (comment (add 1 2) ;=> 3 (add 1 2) ;=>> pos? ) The problem is how it gets there. RCT reads your source with rewrite-clj and walks your namespaces with tools.namespace . Nobody has ported rewrite-clj to the CLR. David Miller ported tools.namespace, and MAGIC still cannot load it. I use Robert Luo's fork rather than Downey's original. It adds a throws=>> operator for expected exceptions, swaps the argument order of => to match the (is (= expected actual)) reading, resolves namespaced keywords correc",
+      "date": "2026-09-16"
+    },
+    {
+      "link": "https://www.loicb.dev/blog/magic-compiler-tested-against-33-real-libraries",
+      "title": "Magic Compiler tested Against 33 Real Libraries",
+      "description": "Testing bug fixes on real libraries MAGIC compiles Clojure to .NET so our game logic can ship inside Unity, including on iOS. It is not the only Clojure on .NET. ClojureCLR is David Miller's port. For legacy reasons, and because MAGIC was not always stable, our client's Unity projects run both: ClojureCLR in the editor, MAGIC in the player build. So every library they depend on has to build and pass on both. Our client's Clojure libraries had all been partly ported to the CLR at some point in the past. The problem was that the compiler was not stable, so a lot of workarounds were in place. While making MAGIC stable , I removed each one of those workarounds and reproduced the bug behind it, so I could file a minimal reproducible issue in MAGIC and fix the root cause. Some libs the client had not ported yet, and those turned up a few more bugs. As I ported and fixed these libs, I kept track of them in a private repo, so every time a fix landed I could test it against the already ported l",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://www.loicb.dev/blog/making-magic-stable",
+      "title": "Making Magic stable",
+      "description": "Rationale MAGIC (Morgan And Grand Iron Clojure) compiles Clojure to .NET so we can run it in Unity, including on iOS. When its creator Ramsey Nasser no longer had time to maintain it, I consolidated his six repositories into one monorepo under our Flybot org. I then improved the tooling around the compiler, which helped me fix bugs faster, and improved the integration in Unity, which was the whole point of the compiler in the first place. This article is about the decisions behind all that, not how the compiler works. The docs cover the how. ClojureCLR vs MAGIC The first question is always why not just use ClojureCLR , David Miller 's mature Clojure-to-.NET port, which runs well on desktop. Its dynamic dispatch goes through the DLR (Dynamic Language Runtime), which builds each call site by emitting IL at runtime through System.Reflection.Emit . IL is the bytecode the .NET runtime executes, so this is a form of JIT (Just-In-Time) compilation: new executable code is produced while the pr",
+      "date": "2026-09-09"
+    }
+  ]
+}

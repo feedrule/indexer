@@ -1,0 +1,23 @@
+{
+  "url": "https://ronaldsvilcins.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://ronaldsvilcins.com/2026/12/01/container-queries-reusable-card/",
+      "title": "Container Queries for a Card Used in Two Different Layouts",
+      "description": "Container queries are useful when the same card appears in a wide article area and a narrow sidebar. Both cards share the viewport width, but they do not have the same room. A viewport media query cannot tell those situations apart. Query the card’s parent instead. Give the card a named container <div class=\"card-slot\"> <article class=\"card\"> <img src=\"photo.jpg\" alt=\"A path through a pine forest\" width=\"800\" height=\"600\"> <div> <h2>A walk outside Riga</h2> <p>A short route with room to stop and take photographs.</p> </div> </article> </div> Save an image as photo.jpg beside the example page, then add: .card-slot { container: article-card / inline-size; } .card { display: grid; gap: 1rem; } .card img { width: 100%; height: auto; } @container article-card (inline-size >= 32rem) { .card { grid-template-columns: 12rem minmax(0, 1fr); align-items: start; } } The card stays stacked until its container has enough inline space for two columns. Its placement on the page does not need a separat",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://ronaldsvilcins.com/2026/11/29/overflow-hidden-sticky-position/",
+      "title": "Why overflow: hidden Can Break Sticky Positioning",
+      "description": "A sticky heading can stop following the viewport after an ancestor gets overflow: hidden . The heading’s top value is still there. The sticky heading now follows a different scroll container. Before adding another positioning rule, inspect the ancestors. The wrapper changes what sticky follows Try this on a page tall enough to scroll: <div class=\"wrapper\"> <h2 class=\"heading\">Reading notes</h2> <div class=\"long-content\">Scroll the page</div> </div> .wrapper { overflow: hidden; } .heading { position: sticky; top: 0; background: white; } .long-content { min-height: 150vh; } overflow: hidden creates a scroll container, even though it does not show scrollbars. A sticky element uses its nearest ancestor with a scrolling mechanism. If that ancestor never actually scrolls, scrolling the document may not produce the effect you expected. Also check the wrapper’s height. Sticky positioning remains constrained by its containing block; it cannot follow you indefinitely beyond that block. Clip with",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://ronaldsvilcins.com/2026/11/25/css-is-vs-where-specificity/",
+      "title": ":is() vs :where(): Similar Selectors, Different Specificity",
+      "description": "CSS :is() and :where() can match the same elements and still produce different results. The difference appears when another rule tries to override them. That makes the choice useful when writing defaults for a component, rather than just shortening a selector. Keep defaults easy to override with :where() <section class=\"article\"> <h2 class=\"muted\">Related reading</h2> </section> :where(.article, .sidebar) h2 { color: navy; } .muted { color: dimgray; } Here .muted wins. The selectors inside :where() add no specificity, so the first rule gets its specificity only from h2 . Replace :where() with :is() and the navy heading wins instead. Its selector includes the specificity of a class plus an element. This assumes ordinary declarations in the same cascade layer, with no competing inline or important styles. :is() uses the strongest argument An ID inside the list changes the priority of the whole selector: :is(.article, #featured) h2 { color: navy; } Even a heading matched through .article",
+      "date": "2026-11-25"
+    }
+  ]
+}

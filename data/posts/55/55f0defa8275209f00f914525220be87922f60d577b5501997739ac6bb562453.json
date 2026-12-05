@@ -1,0 +1,23 @@
+{
+  "url": "https://ralch.com/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://ralch.com/blog/agentic-coding-without-leaving-the-terminal/",
+      "title": "Agentic Coding Without Leaving the Terminal",
+      "description": "The Review Bottleneck Typing code isn’t the slow part anymore. What’s left is deciding what to build and checking that what got built is right. I don’t need to watch Claude write every line. I need to understand what it intends to build, and verify what it actually built. Those are two checkpoints, and for a while both annoyed me. I use Claude Code in a terminal, and a chat transcript is a poor place to review a plan or a diff, because it’s linear and they aren’t. Reviewing a plan meant scrolling back and explaining in a follow-up prompt which decision I disagreed with. Code review was worse: “in the second file, the function near the bottom…”. I want to point at one line and say “this one”, the way desktop agents and AI IDEs let you do, without leaving the terminal. I’m also fast in tmux, tig and Neovim, and I’d rather fix the review problem than move house to solve it. This is how I work today. It’s one person’s workflow, and I’m not claiming it’s the best one. A Terminal-First Works",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://ralch.com/blog/keyless-cloudflare-access-from-ci/",
+      "title": "Keyless Cloudflare Access from CI",
+      "description": "The secret nobody rotates The usual Cloudflare deploy pipeline has a CLOUDFLARE_API_TOKEN in the repository secrets. It was created once, often with more permissions than the job needs, because working out the minimal set is tedious. Then it was forgotten. It never expires unless someone rotates it, and nobody does. That token is long-lived, so a leak stays valid until someone notices. It’s over-scoped, so a leak does more damage than the job ever needed. And it’s anonymous: when something changes in the account, nothing ties the change to a workflow run. Anyone who can get a workflow to read the secret can walk away with it. AWS and GCP solved this years ago. Your job proves who it is with an OIDC token, and the cloud hands back short-lived credentials. Cloudflare doesn’t trust GitHub’s OIDC issuer, so there is nothing to federate with. cloudflare-sts is my attempt to fill that gap. It’s a security token service for Cloudflare, named after AWS STS. What the job does instead From the w",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://ralch.com/blog/one-dev-environment-for-humans-ci-and-agents/",
+      "title": "One Dev Environment for Humans, Agents and CI",
+      "description": "For years, “works on my machine” was a two-audience problem. A human ran the code on their laptop, a CI runner ran it in a clean VM, and most of the engineering effort around dev environments was about closing the gap between those two. We got pretty good at it. Lockfiles, container images, build matrices, hermetic toolchains. By 2024 a serious team could plausibly claim that a green CI build was a fair predictor of what would happen on a colleague’s machine. That two-audience model is now obsolete. AI agents are the third audience now. They open pull requests, run the test suite, edit code, and expect the repository to behave like a place where work happens. Most of the time the failure has nothing to do with the model. The agent runs just test and gets “command not found.” It opens a Go file and the language server isn’t there. The model is fine; the repo was never set up for it. I want one dev environment that works for all three audiences out of one config, with no per-audience spe",
+      "date": "2026-05-20"
+    }
+  ]
+}

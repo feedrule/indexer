@@ -1,0 +1,23 @@
+{
+  "url": "https://heinen.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://heinen.dev/posts/disable-firefox-146-tab-ux/",
+      "title": "Disabling new Firefox mobile tab UX",
+      "description": "The new Firefox mobile version 146 has a redesigned tab page. I think it's quite pretty. It's also, unfortunately, terrible. Having had the update for a week or two, I have two major complaints. Every time I open the tab selector my phone hangs for several seconds. I have a Pixel 9 Pro, so it's not like this is an old phone that just can't handle new apps. I use synced tabs less frequently, but the new UX is actually unusable for people with multiple devices. Previously it would show recent tabs at the top, by device, with collapsible device sections. Now the direction is flipped, with most recent tabs at the bottom, and the view opening there. You have to scroll past every tab to look at synced tabs from other devices. Fortunately this new UI can be disabled in the secret debug settings . You can enable Secret Settings by going to Settings > About Firefox and clicking on the logo a few times. In Secret Settings, scroll down and disable \"Enable Tab Manager Enhancements\". Hope they make",
+      "date": "2026-01-24"
+    },
+    {
+      "link": "https://heinen.dev/posts/go-append-slice-reuse/",
+      "title": "Go's append should consume the input slice",
+      "description": "I ran into a weird bug recently. A slice contained data that I couldn't account for -- and yet it was definitely there. It turned out that this slice was created by an append, aliased with a global input slice, and then modified by another goroutine before it could be used. package main import \"fmt\" // a simplified, single-threaded example func main() { input := make([]int, 0, 10) output := append(input, 1) fmt.Printf(\"output = %v\\n\", output) _ = append(input, 2) fmt.Printf(\"output = %v\\n\", output) } What does this output? output = [1] output = [2] The documentation for append explains why. The append built-in function appends elements to the end of a slice. If it has sufficient capacity, the destination is resliced to accommodate the new elements. If it does not, a new underlying array will be allocated. Append returns the updated slice. It is therefore necessary to store the result of append, often in the variable holding the slice itself [...] The key semantic is that although the i",
+      "date": "2025-12-07"
+    },
+    {
+      "link": "https://heinen.dev/posts/jane-street-october-2025/",
+      "title": "Jane Street Puzzle - October 2025",
+      "description": "I really enjoyed the Jane Street puzzle this month. I've seen it shared around a few times in the past but never had the time to finish one. And then, well, I saw one right when I was planning on going to bed and y'know... Robot Baseball The Artificial Automaton Athletics Association (Quad-A) is at it again, to compete with postseason baseball they are developing a Robot Baseball competition. Games are composed of a series of independent at-bats in which the batter is trying to maximize expected score and the pitcher is trying to minimize expected score. An at-bat is a series of pitches with a running count of balls and strikes, both starting at zero. For each pitch, the pitcher decides whether to throw a ball or strike, and the batter decides whether to wait or swing; these decisions are made secretly and simultaneously. The results of these choices are as follows. If the pitcher throws a ball and the batter waits, the count of balls is incremented by 1. If the pitcher throws a strike",
+      "date": "2025-11-05"
+    }
+  ]
+}

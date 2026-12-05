@@ -1,0 +1,23 @@
+{
+  "url": "https://osmianski.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://osmianski.com/resolve-any-test-domain-to-localhost",
+      "title": "Resolve any `*.test` domain to `localhost`",
+      "description": "Linux This setup uses dnsmasq to handle *.test domain resolution, with systemd-resolved forwarding those queries to dnsmasq. # Install dnsmasq sudo apt update sudo apt install dnsmasq # Configure dnsmasq to listen on 127.0.0.2 and resolve *.test to 127.0.0.1 echo -e \"port=53\\nbind-interfaces\\nlisten-address=127.0.0.2\\naddress=/test/127.0.0.1\" | sudo tee /etc/dnsmasq.d/test-tld.conf # Create configuration directory sudo mkdir -p /etc/systemd/resolved.conf.d # Configure systemd-resolved to forward .test domains to dnsmasq at 127.0.0.2 echo -e '[Resolve]\\nDNS=127.0.0.2\\nDomains=~test' | sudo tee /etc/systemd/resolved.conf.d/test-tld.conf # Restart services sudo systemctl restart dnsmasq sudo systemctl restart systemd-resolved # Auto-start it after reboot sudo systemctl enable --now dnsmasq # Test it works resolvectl status resolvectl query foo.test ping -c 1 foo.test nslookup foo.test Note: nslookup may show \"REFUSED\" error even when resolution works correctly. Use resolvectl query for cl",
+      "date": "2026-02-13"
+    },
+    {
+      "link": "https://osmianski.com/track-github-issue-checklist-progress-using-1-simple-script",
+      "title": "Track GitHub Issue Checklist Progress Using 1 Simple Script",
+      "description": "Until recently, GitHub issues had a handy indicator showing how many check list items are inside, and how many of them are checked. Not anymore. It’s gone. If it bothers you, stay with me, this article is how to compensate it. The solution is to create a GitHub action that would add the check list summary to the issue title. Here is a step-by-step guide: Create the .github/workflows/update-progress.yml file in your repository with the following contents. Due the location of the file and the on: section, GitHub executes the script written in the script: section any time you open or edit an issue. The script logic is simple - it read the issue, counts the completed/total check items in the body and adds these counts to the end of the issue title, or updates them if it’s not the first time: name: Update Project Progress on: issues: types: [ edited , opened ] jobs: update-progress: runs-on: ubuntu-latest steps: - name: Update project progress uses: actions/github-script@v7 with: github-tok",
+      "date": "2025-03-14"
+    },
+    {
+      "link": "https://osmianski.com/quick-guide-to-implementing-features-in-laravel",
+      "title": "Quick Guide to Implementing Features in Laravel",
+      "description": "Most changes follow the same path: DB: schema, models, factories, seeders, validators UI: lists, modals, forms Tests: list actions, modal actions, modal validation Simple. Sometimes, when developing UI or tests you'll find that something is missing in previous steps. That's OK, that's the whole idea - go fix and return. 👉 This post is intentionally concise - it’s a quick reminder for myself. Still, I hope, you may find it helpful, too. I’d also galdly discuss the tiny details releated this post in the comments - just let me know.",
+      "date": "2025-03-07"
+    }
+  ]
+}

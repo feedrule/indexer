@@ -1,0 +1,23 @@
+{
+  "url": "https://ispeters.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://ispeters.bearblog.dev/moving-to-nix/",
+      "title": "Moving to Nix",
+      "description": "Some time after fixing my Neovim config , I decided to follow up on early search result hints that maybe I should be using Nix instead of Homebrew to manage my configuration. I think the catalyst was two HackerNews posts that crossed my feed recently: My Linux Odyssey: How I Ended Up on NixOS , which links to Dimitri Nesterenko's blog ; and Asahi Linux 7.1 Progress Report , which links to the Asahi Linux blog . Anyway, I went to Back Market and ordered myself a refurbished MacBook Pro with an M2 chip in it and set about installing NixOS on it. The installation went a lot more smoothly than I was expecting but I immediately faced analysis paralysis when it came to actually configuring the thing. I decided to simplify a bit and start by using nix-darwin to configure a dev environment on the macOS partition that the NixOS install leaves behind. As it is, that's a rather daunting set of decisions to make. I ended up settling on the following configuration: I'm using flakes, rather than cha",
+      "date": "2026-07-16"
+    },
+    {
+      "link": "https://ispeters.bearblog.dev/claude-taught-me-about-bash/",
+      "title": "Claude taught me about Bash",
+      "description": "I was confused by which today. I want to use the Homebrew version of g++ on my dev machine rather than Apple's /usr/bin/g++ , which is a front for Apple Clang. I tried to arrange this by putting ~/.local/bin at the front of my $PATH variable and symlinking from ~/.local/bin/g++ to /opt/homebrew/bin/g++-16 , like so: $ ls -l ~/.local/bin total 7448 -rwxr-xr-x@ 1 ianpetersen staff 3812896 Nov 18 2025 clang-format-21.1.6 lrwxr-xr-x@ 1 ianpetersen staff 24 Jul 2 14 :08 g++ -> /opt/homebrew/bin/g++-16 $ echo $PATH | tr : \"\\n\" ~/.local/bin /opt/homebrew/bin /opt/homebrew/sbin /opt/homebrew/opt/llvm/bin /usr/local/bin /System/Cryptexes/App/usr/bin /usr/bin /bin … $ which g++ /usr/bin/g++ Claude gave me the answer : I should't put a literal ~ in my $PATH but, instead, I should use $HOME so that all executables agree on what my $PATH is. I updated my .bash_profile to use $HOME instead of ~ in my $PATH and now I get this: $ echo $PATH | tr : \"\\n\" /Users/ianpetersen/.local/bin /opt/homebrew/bin /",
+      "date": "2026-07-02"
+    },
+    {
+      "link": "https://ispeters.bearblog.dev/what-is-a-scheduler/",
+      "title": "What is a scheduler?",
+      "description": "Someone said to me today, in the context of C++26's new std::execution , \"starting from the scheduler, I do not understand how this works or how it is integrated in the sender/receiver paradigm.\" I decided that expanding on the private answer I gave would make for a good blog post and might also help with the dearth of documentation about std::execution so here we go. If you have any thoughts, send me an email ! Breaking down the official definition The official definition of a scheduler is in [exec.async.ops], paragraph 10 , which reads: A scheduler is an abstraction of an execution resource with a uniform, generic interface for scheduling work onto that resource. It is a factory for senders whose asynchronous operations execute value completion operations on an execution agent belonging to the scheduler's associated execution resource. A schedule-expression obtains such a sender from a scheduler. A schedule sender is the result of a schedule expression. On success, an asynchronous op",
+      "date": "2026-06-24"
+    }
+  ]
+}

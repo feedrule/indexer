@@ -1,0 +1,23 @@
+{
+  "url": "https://www.prskavec.net/index.xml",
+  "posts": [
+    {
+      "link": "https://www.prskavec.net/post/migrations-that-never-roll-back/",
+      "title": "Migrations that never roll back",
+      "description": "A handful of Go services I work on, each with its own Postgres database, had a rule on paper that every release can be rolled back. In practice none of them could. Two things stood in the way: The services ran golang-migrate at start-up, from SQL embedded in the binary. An old binary started against a database already migrated to n+1 fails, so rolling the service back meant rolling the schema back too. Nothing checked that version n of the code works against schema n+1. Backward compatibility was a convention. This post is about the tool we built to fix that. I gave it as a talk at the Prague Go meetup in November, with slides and video ; this is the written version. Names of services, tables and metrics are changed, the design is not. The rule Migrations ship first and never roll back, so the service always can. That is expand/contract (DORA calls it the parallel change pattern ) turned into a release process. The migrations of a service become their own deployable with their own imag",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://www.prskavec.net/talk/2026-11-19-go-meetups/",
+      "title": "Migrations that never roll back",
+      "description": "Why build your own database migration tool when so many exist? Our Go services ran golang-migrate at start-up, which tied the schema to the binary and made rollbacks unsafe. This talk covers the rule we adopted instead (migrations ship first and never roll back), the service we built on jackc/tern to enforce it, and the trade-offs of building against adopting. Written version: Migrations that never roll back golang-migrate jackc/tern",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://www.prskavec.net/post/merge-queues-and-the-graphql-only-api/",
+      "title": "Merge queues, and the API GitHub only exposes over GraphQL",
+      "description": "Every team that merges more than a handful of pull requests a day eventually hits the same failure: two pull requests are both green, both get merged, and the main branch goes red. Neither author did anything wrong. One renamed a function, the other added a caller for it, and nothing ever tested the two changes together. That is a semantic conflict, and git will not catch it. Git merges text. It has no opinion about whether the result compiles. What a merge queue does A merge queue closes the gap by refusing to trust a check run against a stale base. Instead of merging your branch as it was tested, it builds a merge group : your changes on top of the current main branch, plus everything already queued ahead of you. Then it runs CI against that. Only if the group passes does anything land. The queue is the serialisation point. It means the tested state and the merged state are the same state, which is the whole point. It also means merging stops being instant: you join a line, and how l",
+      "date": "2026-08-26"
+    }
+  ]
+}

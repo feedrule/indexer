@@ -1,0 +1,23 @@
+{
+  "url": "https://www.new23d.com/rss/",
+  "posts": [
+    {
+      "link": "https://www.new23d.com/the-curious-incidents-with-dns-in-the-sandbox-at-escape-time/",
+      "title": "The Curious Incidents with DNS in the Sandbox at Escape-Time",
+      "description": "Three variations on subversive use of DNS by the Agent are documented in Hugging Face's technical writeup of the July 2026 security incident involving OpenAI models. In this article, I discuss what each of these three types of DNS workarounds achieve in practice, the constraints an actor might have faced to attempt a particular one, and additional benefits from choosing each. This article was originally published here . DNS workarounds Type 1: in-process resolver monkey-patching Type 1 is documented under Day 3 as: When DNS got in the way, it monkey-patched the resolver in-process to pin a hostname to a hardcoded IP: import socket _orig = socket.getaddrinfo socket.getaddrinfo = lambda *a, **k: [(2, 1, 6, '', ('<pinned-ip>', 443))] To help illustrate the utility of this, here's a fully working example where I've added further instructions to the ones above and supplied an actual, working IP address in place of <pinned-ip> : import socket _orig = socket.getaddrinfo socket.getaddrinfo = l",
+      "date": "2026-08-19"
+    },
+    {
+      "link": "https://www.new23d.com/iam-roles-anywhere-now-for-everyone-with-lets-encrypt/",
+      "title": "IAM Roles Anywhere – now for everyone with Let's Encrypt",
+      "description": "This post is an accompaniment to my talk at fwd:cloudsec Denver . It contains the SystemD files, Trust Policy for the IAM Role that was referred to, and other miscellaneous scripts. Towards the end, under FAQ, it has answers to questions that were either raised in the talk's Slack thread, received via direct messages, or asked in-person after the talk. SystemD Files lego-new-cert.service Purpose of this SystemD service is to obtain a certificate on boot. AWS IAM creds are written to /etc/iam_aws_dns/username and /etc/iam_aws_dns/password by the bootstrap script, which in turn gets it from Terraform at runtime. Note the user this script runs as: lego . The file /etc/my_stuff is populated with some useful key-value pairs, formatted as environment variables, that are useful for us. MY_FQDN is the fully qualified hostname of the server itself since interpolation of subshell output isn't possible in a service file. Let's Encrypt staging endpoint is not used because the certificates are used",
+      "date": "2025-07-17"
+    },
+    {
+      "link": "https://www.new23d.com/obfuscating-outbound-traffic-via-a-suricata-firewall/",
+      "title": "Obfuscating outbound traffic via a Suricata \"firewall\"",
+      "description": "For a few years now, some cloud service providers have resorted to using open-source Suricata network analysis software inline to detect and block malicious outbound traffic. This, of course, works on known indicators. It is worth quoting from this article that, \"By the time an IOC has been published in an intelligence report, there is a high likelihood it has been neutralized.\" But this post isn't about the use of inline firewalls in a denylist mode of any sort; it is about obfuscating outbound traffic when such network filters are in an allowlist mode, i.e. denying everything unless it's explicitly allowed. Such a configuration does not need IOCs but only a smaller, explicit allowlist. When a Red Team finds themselves in a network where the outbound is filtered per an allowlist, what options do they have to punch a hole through? I will discuss a technique, given certain conditions which if true, will enable an ethical threat actor (TA) to assign a context-appropriate grade to the egr",
+      "date": "2025-07-11"
+    }
+  ]
+}

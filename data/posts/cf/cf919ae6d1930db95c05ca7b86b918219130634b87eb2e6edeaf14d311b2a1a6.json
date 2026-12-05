@@ -1,0 +1,23 @@
+{
+  "url": "https://modulovalue.com/feed",
+  "posts": [
+    {
+      "link": "https://modulovalue.com/blog/proof-types-in-dart/",
+      "title": "Proof types in Dart: Using final classes as computational witnesses",
+      "description": "Here is a pattern that Dart 3.0 made possible: final class EmailValidated { const EmailValidated . _ (); } EmailValidated ? validateEmail ( String email ) { if ( _isValidEmail ( email )) { return const EmailValidated . _ (); } return null ; } If you have an instance of EmailValidated , the validation must have occurred. Nothing outside this library can produce an EmailValidated without going through validateEmail . The type system enforces it. I call these proof types. Others call them witness types or evidence types. Whatever the name, the idea is the same: the existence of a value proves that a computation happened. Table of Contents Why This Works A More Complete Example Carrying Data with Proofs Authorization Checks What About Other Languages? Parse, Don't Validate The Curry-Howard Correspondence When to Use Proof Types Limitations Conclusion Addendum Why This Works Four things combine to make this possible: final prevents the class from being extended, implemented, or mixed in out",
+      "date": "2026-07-16"
+    },
+    {
+      "link": "https://modulovalue.com/blog/voxtral-transcribe-and-wispr-flow/",
+      "title": "243,000 words dictated in 39 days, speech-to-text changed how I work",
+      "description": "I have been dictating everything for the past 39 days. Code prompts, messages, emails, notes. In that time I have spoken 243,554 words, which is roughly the length of two books. I would never have typed that many words in the same timeframe. This post is about two things: the dictation tool that made this possible, and a new speech-to-text API that I built a test app for. Wispr Flow Wispr Flow * is a macOS (and Windows, and iOS) dictation app that runs in the background and works in any application. You hold a key, speak, and it types out what you said. It is not a simple transcription tool. It auto-edits filler words, adds punctuation, and matches the tone and formatting of the app you are using. It has a custom dictionary so it learns your terminology, which is important if you work with domain-specific terms. I have been using it every single day since I got it over a month ago. I cannot recommend it strongly enough. It was genuinely life-changing. The numbers: 39-day daily streak,",
+      "date": "2026-02-04"
+    },
+    {
+      "link": "https://modulovalue.com/blog/benchmarking-against-llvm-parser/",
+      "title": "Benchmarking my parser generator against LLVM: I have a new target",
+      "description": "This is a follow-up to my previous post, I built a 2x faster lexer, then discovered I/O was the real bottleneck . In that post, I benchmarked my ARM64 assembly lexer against the official Dart scanner. This time, I wanted to answer a different question: how fast should a parser generator be able to go? I found my answer by benchmarking against LLVM. The setup I have been working on a parser generator that produces LALR(k) parsers. To test it, I wrote a grammar for LLVM's textual IR format, a language complex enough to require LALR(2). My test corpus consists of 12,161 LLVM IR files totaling 112 MB, extracted from the LLVM test suite. I benchmarked three lexers and three parsers: Lexers: A Dart-based lexer (generated from a specification by my lexer generator) An ARM64 assembly lexer (generated from a specification by my lexer generator) LLVM's official lexer (called via FFI) Parsers: A table-driven recursive ascent parser in Dart (interpreted, not optimized) A table-driven recursive asc",
+      "date": "2026-01-17"
+    }
+  ]
+}

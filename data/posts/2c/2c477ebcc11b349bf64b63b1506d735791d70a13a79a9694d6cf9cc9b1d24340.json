@@ -1,0 +1,23 @@
+{
+  "url": "https://mochiro.moe/rss.xml",
+  "posts": [
+    {
+      "link": "https://mochiro.moe/posts/12-muon-update/",
+      "title": "Updating muon's meson compatibility version to 1.11",
+      "description": "Random rambling notes from implementing meson 1.8-1.11 features in muon. Methodology First, I go over the release notes for all the versions I am including from here: https://mesonbuild.com/Release-notes.html Then, I copy paste these notes into a doc organized by version section. After I have all the features listed in this way, I go through them and cherry pick the ones that are relevant to muon. I can exclude things related to rust for example since muon has no rust support. I feel like it will be a better use of time to integrate rust support once meson has support has matured rather than tracking unstable features. Then I go to the meson-tests repo and perform the upstream merge, which is a little bit annoying, but there are some scripts to help. Next, I run the tests using muon's html output. This gives a nice list of things that must be done. Usually, the tests + release notes have pretty good coverage of major features. array.slice() The first bigger issue I ran into was impleme",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://mochiro.moe/posts/11-muon-output/",
+      "title": "Improving Muon's Output",
+      "description": "Cleaning up the output from muon setup muon setup usually does what most C build system configurations do: spam a bunch of compiler and environment information to your terminal. I did a lot of clean up to try and make the output prettier and more consistent, but it is still just spam at the end of the day. This is okay, but we could do better. Most people probably only care about setup output when something went wrong. It is especially useless and spammy when using muon to work on your own projects: you have already run setup hundreds of times before on the exact same build folder . Nothing has changed from the previous run and everything is cached anyway. So why does muon spam the console then? Mostly it just does it because meson does. Why does meson do it? CMake? I conjecture that the real reason all of these tools log so much output is a sort of crude debugging mechanism. While it appears to be a dense stream of useful information (that someone else must care about, surely), it is",
+      "date": "2025-04-26"
+    },
+    {
+      "link": "https://mochiro.moe/posts/10-muon-internals/",
+      "title": "Muon's shiny new interpreter",
+      "description": "For the past year I had been seriously thinking of doing a major refactor of muon's internals. In particular, the entire parser/interpreter was the first I had ever written and I felt like there were a lot of things I would have done differently if given the opportunity to start over. Bytecode interpreter The biggest change was porting muon over to using a bytecode interpreter rather than a treewalk interpreter. In a treewalk interpreter, you evaluate expressions by just walking the AST. This approach is appealing because it is very easy to implement and you don't need to do any additional processing after parsing. For example, the expression: a = 1 + 2 might be parsed into a tree like this: = / \\ a + / \\ 1 2 And you can have a function, maybe called eval_node() that first gets called on = , and then recursively for each child. eval_node(node *n) { switch (n->type) { case node_type_equal: return assign_variable(eval_node(n->left), eval_node(n->right)); case node_type_plus: return eval_",
+      "date": "2024-08-19"
+    }
+  ]
+}

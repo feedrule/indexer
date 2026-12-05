@@ -1,0 +1,23 @@
+{
+  "url": "https://all-dressed-programming.com/index.xml",
+  "posts": [
+    {
+      "link": "https://all-dressed-programming.com/posts/nushell_duckdb/",
+      "title": "Nushell and DuckDB",
+      "description": "Nushell 1 is an amazing shell that brings structure to terminal. Nevertheless, sometime it would be usefull to have the raw power of SQL directly into the terminal. To acheive this, the below scripts allows use duckdb 2 as query engine on nushell tables. # Query Nushell data using DuckDB SQL # # Parameters: # query: string - A DuckDB SQL query that operates on the \"data\" table # # Input: Any Nushell structured data (tables, records, lists) # Output: The query results as Nushell structured data def nu-duck [query] { let full_query = $\" CREATE TABLE data as SELECT * FROM read_json\\('/dev/stdin', timestampformat='%Y-%m-%d %H:%M:%S.%n %z'\\); COPY \\( ( $query ) \\) TO '/dev/stdout' \\(FORMAT json, array true\\)\" $in | to json | duckdb -c $full_query | from json } 3",
+      "date": "2025-11-30"
+    },
+    {
+      "link": "https://all-dressed-programming.com/posts/java-streams/",
+      "title": "Java Streams",
+      "description": "Java streams have been around since Java 8 1 . Java streams have been extensively covered by tutorials, and documentations 2 3 4 and are heavily used in the wild 5 . This blog post exposes why java streams are so important for the java ecosystem. The main point developed is that, compared to imperative for and if , Java streams produce “better” code at very little cost. Streams Complexity Before entering into the main argument, it is important to note that Java streams complexify Java. It complexifies the code in the sense that it adds a DSL language on top of existing Java. To new programmers, it makes Java harder; it adds something new to learn before being comfortable in the ecosystem. As demonstrated by the ubiquity of Java stream use in popular java projects 5 , this complexity is there to stay. It needs to be embraced as a major part of the Java programming language. In 2024, each Java programmer must be very comfortable with the streaming API.",
+      "date": "2024-09-06"
+    },
+    {
+      "link": "https://all-dressed-programming.com/posts/enseignement/",
+      "title": "L'enseignement est difficile",
+      "description": "J’ai eu la chance d’enseigner 1 la programmation lors de la session d’automne 2024 au cégep Ahuntsic . L’expérience a été extraordinaire et je souhaite continuer. Comme souvent dans la vie, j’ai été surpris à bien des égards et j’aimerais partager mon expérience. Mon curriculum vitae D’abord, un peu de contexte à propos de moi. Bien que ça fait à peu près 15 ans que je programme professionnellement, je n’ai jamais étudié l’informatique. J’ai étudié les mathématiques où j’ai reçu un seul cours de programmation 2 . En plus, je n’ai jamais été un étudiant très studieux.",
+      "date": "2024-03-11"
+    }
+  ]
+}

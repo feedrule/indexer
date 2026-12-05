@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.yoshuawuyts.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.yoshuawuyts.com/a-by-based-delegation-notation/",
+      "title": "A by-based delegation notation",
+      "description": "Introduction In a recent lang design meeting Petrochenkov outlined a design for delegation based on a new reuse keyword. I unfortunately had to drop off early because of a work conflict, so unfortunately I couldn’t participate in the discussion. I've been thinking a little more about delegation since. Though I like the idea of delegation and the scope at which it's applied, I feel like the reuse proposal isn't quite where it needs to be yet. Kotlin’s by keyword (“ provided by ”) also provides delegation, and I think it is closer to what a Rust feature should feel like: For traits you’d use impl..for..by ( “trait impl foo is provided by bar” ) For impl blocks you'd use impl..by ( “inherent impl is provided by bar” ) For individual methods you’d use fn..by ( “function foo is provided by bar” ) Usually I try to provide some degree of analysis and detail in my posts. But I'm quite short on time, so the best I can provide is a big list of translated examples from RFC 3530 to show you what I",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://blog.yoshuawuyts.com/the-future-trait-has-a-missing-state/",
+      "title": "The Missing Future State",
+      "description": "Introduction In async Rust the Future::poll method is called to progress the state of the future, which reports its progress via the Poll enum. This enum contains two variants: Poll::Pending : means that the future is not yet ready to produce a value, and poll will need to be invoked again later. Poll::Ready(T) : means the future is ready to yield some value T . Futures are called that because they will eventually resolve to a value, in the future . But that’s value singular, not values plural. The stdlib documentation does not clearly make this guarantee (though it should), and the ecosystem doesn’t always implement this correctly (though it also should). But the intent is clear: one future should only ever yield one value. Now what should happen when you try and call Future::poll again after it has already yielded a value? The Future trait docs have the following to say: Once a future has completed (returned Ready from poll ), calling its poll method again may panic, block forever, o",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://blog.yoshuawuyts.com/four-levels-of-in-place-initialization/",
+      "title": "Four levels of in-place initialization",
+      "description": "Introduction The goal of in-place initialization is to enable the construction of types directly into a memory location without any additional moves or copies. When working with big types this can be more efficient and even prevent stack overflows. But some types are what we call address sensitive and so cannot be moved for correctness reasons. There is some disagreement about how we should encode in-place initialization in the language. There are conflicting requirements and constraints at play, and reconciling those is tricky. I believe that the right way to attack the problem space is not by introducing a single feature, but by introducing a 4-level feature hierarchy for in-place initialization . Level 0: Raw pointers At the lowest level we have raw pointers and MaybeUninit . This is by far the most flexible way to encode emplacement, but it comes at the cost of virtually everything else. This is both how the pin-init crate and placing crate are implemented internally. To read more",
+      "date": "2026-08-15"
+    }
+  ]
+}

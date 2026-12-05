@@ -1,0 +1,23 @@
+{
+  "url": "https://jtsylve.blog/feed",
+  "posts": [
+    {
+      "link": "https://jtsylve.blog/post/2026/06/12/APFS-Speculative-Telemetry",
+      "title": "Speculative Telemetry",
+      "description": "Speculative telemetry is an APFS feature that tracks the lifecycle of speculatively downloaded files: content fetched to local storage before the user explicitly requests it, such as files prefetched by iCloud or the App Store. This post covers the on-disk structures and state machine that enable this tracking. Overview On eligible volumes (Data, Enterprise, or User role), APFS records residency state transitions for speculatively downloaded files: when they are materialized (downloaded), accessed, evicted (data removed but inode retained), or purged (fully deleted). This information helps the system optimize its prefetch decisions by understanding which speculative downloads were actually useful. Tracking is active only when bit 0 of the spec_telem_enablement boot-arg (or sysctl) is set, and only on volumes that are not snapshot-mounted. Inode Flags Two flags in j_inode_val_t.internal_flags control participation: #define INODE_MAINTAIN_SPECULATIVE_TELEMETRY 0x20000000 // bit 29 #defin",
+      "date": "2026-06-15"
+    },
+    {
+      "link": "https://jtsylve.blog/post/2026/06/11/APFS-Grafting",
+      "title": "Volume Grafting",
+      "description": "Volume grafting is a mechanism introduced in macOS 13 that mounts a disk image’s APFS contents as a subdirectory of an existing volume. This is the technology behind Cryptexes , the cryptographically sealed, graftable disk images used for Rapid Security Responses and system extensions. This post covers the graft lifecycle, constraints, and on-disk metadata. Overview A graft takes an APFS-formatted disk image file that resides on a host volume and mounts its file system tree under a designated directory on that same volume. To applications, the grafted content appears as ordinary files and directories within the host volume’s namespace. Up to 255 grafts can be active on a single volume simultaneously. The kernel builds a blockmap LUT (lookup table) that maps logical block addresses within the graft image to physical blocks on the host volume’s storage. This allows the grafted file system to be read using the same block I/O path as the host volume. Graft Constraints Maximum 255 grafts pe",
+      "date": "2026-06-15"
+    },
+    {
+      "link": "https://jtsylve.blog/post/2026/06/08/APFS-DECMPFS",
+      "title": "Transparent Compression (DECMPFS)",
+      "description": "APFS supports transparent file compression through the DECMPFS (Decompression File System) framework, shared with HFS+. Compressed files appear normal to applications but store their data in a compressed form on disk, significantly reducing space usage on system volumes. This post covers the on-disk format, compression types, and how to parse compressed files. Overview A compressed file is identified by the UF_COMPRESSED BSD flag set in its inode record . When this flag is present, the file’s actual data is stored in either an extended attribute named com.apple.decmpfs (for small files) or in the file’s resource fork (for larger files). The kernel transparently decompresses data on read, so applications never see the compressed form. The decmpfs_disk_header The com.apple.decmpfs extended attribute begins with a fixed header: #define DECMPFS_MAGIC 0x636d7066 // 'cmpf' typedef struct { uint32_t compression_magic ; // 0x00 uint32_t compression_type ; // 0x04 uint64_t uncompressed_size ; /",
+      "date": "2026-06-15"
+    }
+  ]
+}

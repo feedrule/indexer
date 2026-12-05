@@ -1,0 +1,23 @@
+{
+  "url": "https://blogs.linux.pizza/feed/",
+  "posts": [
+    {
+      "link": "https://blogs.linux.pizza/how-to-issue-7-days-certificate-with-lets-encrypt-and-certbot",
+      "title": "How to issue 7 days certificate with Lets Encrypt and Certbot",
+      "description": "It is actually pretty simple, for example with NGINX: certbot --nginx --required-profile shortlived As you can see, use the option --required-profile shortlived . It can also be used with DNS-validation, the Apache plugin and so on. Example, wildcard cert with the Bunny.Net plugin with ECC-certificates: certbot certonly --key-type ecdsa --required-profile shortlived --authenticator dns-bunny --dns-bunny-credentials /var/lib/private/bunny.ini -d *.linux.pizza -d linux.pizza Have fun! # linux # certbot # letsencrypt",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "https://blogs.linux.pizza/secure-your-api-with-client-certificate-authenatication-in-nginx",
+      "title": "Secure your API with Client-certificate authenatication in NGINX",
+      "description": "After a few hours trying to make it work with my current CA, where the Root is stored offline, AIA, OCSP, CRL and all that stuff is done by the book – I gave up. Somehow, the Open Source variant of Nginx does not really like my OCSP setup, no idea why and I have no idea how to troubleshoot that. Solution? KISS-principle! I'll write this down, quick and dirty. But hopefully it helps someone. Lets start with create the private key for the CA that we will create: openssl genpkey -algorithm RSA -out CA_ROOT.key -aes256 With this command, we have created a private key with AES256. You will be prompted to give a password – write that down. And the following command will create a certificate from the private key, valid for 10 years. openssl req -x509 -new -nodes -key CA_ROOT.key -sha256 -days 3650 -out CA_ROOT.crt Fill in the information that the above command wants of you, like country-code, and so on. After that, your CA is done. The crude, ugly and honestly boring CA. But it'll work for th",
+      "date": "2025-11-15"
+    },
+    {
+      "link": "https://blogs.linux.pizza/linux-pizza-matrix-server-is-re-launching",
+      "title": "Linux.Pizza Matrix-server is (re)launching",
+      "description": "Note – after have been running this for a while, I have made the decision to shut down the server around chrismas. Sorry about that After 5 years, the Linux.Pizza Matrix-server is relauching. Last time, we housed over 3k active accounts. However, 3k active accounts is not something that we aim to achieve this time, but rather – a complement to your social.linux.pizza Mastodon account. We achieve this by just enabling social.linux.pizza as a OIDC-provider on the matrix-server – the same functionality that already is being used when you authenticate your mobile application. In order to login with your social.linux.pizza account. Just used the Matrix-client you prefer (Element(X), SchlidiChat/SchlidiChat Next, Cinny or even Thunderbird) – set “synapse.linux.pizza” as your “Homeserver”, and the option to login with social.linux.pizza should appear. Worth noting, is that this service will launch as a Beta-service, so every tester is welcome :)",
+      "date": "2025-01-04"
+    }
+  ]
+}

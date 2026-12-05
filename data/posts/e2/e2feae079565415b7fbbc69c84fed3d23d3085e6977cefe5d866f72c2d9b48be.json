@@ -1,0 +1,23 @@
+{
+  "url": "https://carlo-hamalainen.net/index.xml",
+  "posts": [
+    {
+      "link": "https://carlo-hamalainen.net/2026/11/23/sungrow-lean-part4/",
+      "title": "Sungrow in Lean, part 4",
+      "description": "In part 3 we implemented chunked (block) reading of registers and also writing control registers. The next step is to implement our own charging algorithms and manual overrides so that we can control the inverter and battery in real time. In the Go implementation, charging algorithms and state (the user’s preferences) are persisted to an SQLite database in JSON format. I’ve followed a Clojure-style philosophy of “just use maps”. The first charging algorithm was a simple fixed rate in a time window and later I added an adaptive algorithm that keeps the total grid draw under a specified limit.",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://carlo-hamalainen.net/2026/10/25/sungrow-lean-part3/",
+      "title": "Sungrow in Lean, part 3",
+      "description": "In part 2 we implemented metrics and basic register reads (one at a time). Now we will implement chunked (block) reads since this is more efficient as it involves fewer TCP round trips. At the end, we’ll also try writing to the inverter’s control registers to force the battery to charge and stop. Recall that we modelled the sensors of the inverter using a structure: structure Sensor where name : String unique_id : String address : UInt16 input_type : InputType data_type : DataType count : Option Nat : = none swap : Option Swap : = none scale : Option JsonNumber : = none precision : Option Nat : = none -- (more fields) For example, inverter temperature is encoded as:",
+      "date": "2026-10-25"
+    },
+    {
+      "link": "https://carlo-hamalainen.net/2026/10/18/sungrow-lean-part2/",
+      "title": "Sungrow in Lean, part 2",
+      "description": "In part 1 we implemented a simple Modbus TCP library and read a single sensor from the Sungrow inverter. Our next step is to parse the full list of registers so that we can read all the values of interest like real time solar production, battery state of charge, grid draw, etc. YAML and JSON data Link to heading As with the Go implementation we will lean on the good work of the Home Assistant developers who have published YAML data of the Sungrow inverter registers: modbus_sungrow.yaml",
+      "date": "2026-10-18"
+    }
+  ]
+}

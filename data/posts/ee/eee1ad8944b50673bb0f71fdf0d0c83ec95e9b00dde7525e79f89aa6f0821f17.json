@@ -1,0 +1,23 @@
+{
+  "url": "https://llogiq.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://llogiq.github.io/2026/03/20/case.html",
+      "title": "Matching Puzzle Pieces and Disappointing Benchmarks",
+      "description": "I recently had a piece of code that used .to_lowercase() to sort some text. Which takes a bit of memory. On the plus side, the code used .sort_by_cached_key , which is pretty cool. But I wondered whether doing the .to_lowercase() log(n) times instead of n times would be slower than allocating a String for each entry, given that for many strings, even the first few charactes would be different. First, case insensitively comparing two &str s in Rust is possible, if a bit convoluted. The solution here is to iterate over all char s, then calling char::to_lowercase on that, which returns another iterator over char (because some chars can correspond to multiple chars in lowercase), which we can flat_map . The second piece of the puzzle is that Iterator has a cmp method but does not implement Ord because it is not idempotent: If you call cmp , you exhaust the iterator. Still, with sort_by , we can interleave the lowercase conversion and comparison. For good measure, I also added the unicase c",
+      "date": "2026-03-20"
+    },
+    {
+      "link": "https://llogiq.github.io/2026/03/05/auto.html",
+      "title": "Write small Rust scripts",
+      "description": "Recently I was working on a Rust PR to reduce unreachable_code lint churn after todo!() calls , that basically removes lint messages from unreachable_code after todo!() and instead adds a todo_macro_uses lint which can be turned off while the code is still being worked on. However, once that change was done, I ran into a number of failing tests, because while they had a #![allow(unused)] or some such, this didn’t cover the todo_macro_uses lint. Brief digression: rustc itself is tested by a tool called compiletest. That tool runs the compiler on code snippets, captures the output and compares it with known-good golden master output it stores alongside the snippets. In this case, there were a good number of tests that had todo!() but didn’t #![allow(todo_macro_uses)] . More tests than I’d care to change manually. In this year of the lord, many of us would ask some agent to do it for them, but I didn’t like the fact that I would have to review the output (I have seen too many needless for",
+      "date": "2026-03-05"
+    },
+    {
+      "link": "https://llogiq.github.io/2025/05/18/ten.html",
+      "title": "Rust A Decade Later",
+      "description": "Hi folks, I’m back from RustWeek, and the ten-year celebration also almost marks ten years of me coding in Rust. Cue the (self-)congratulation and the feel-good things. This is hopefully one of those. I want to raise one single point that most of the other posts seem to be missing: We’re not done yet. Yes, we can have nice things (and comparing with other languages, we very much do have nice things). But we shouldn’t content ourselves with what we have. We can have even nicer things. What’s more, we should have even nicer things. I’ll give a few examples: Rust’s error reporting is famously great. But at least for now, paths in error and lint messages are usually fully qualified, because the compiler fails to keep the information about what paths are in scope when creating the diagnostics. I’ve teamed up with Esteban Kuber and Vadim Petrochenkov so that we may get path trimming in those messages. The Rust compiler has more span information than most compilers do. But a) we don’t always",
+      "date": "2025-05-18"
+    }
+  ]
+}

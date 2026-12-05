@@ -1,0 +1,23 @@
+{
+  "url": "https://vito.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://vito.io/articles/2026-10-25-when-limit-10-means-500.html",
+      "title": "When LIMIT 10 Means 500",
+      "description": "A queue pickup that ignored its limit, a plan cached while the table slept, and a consumer that deadlocked on its own success. The System, Briefly A staged pipeline processes events; each stage has a consumer composed of a fetcher goroutine and N = 10 workers per replica, two replicas per stage. Tasks live in a Postgres table, and a task’s stage is a column. A consumer picks up tasks by leasing them: UPDATE tasks SET picked_at = now () + $ window , attempts = attempts + 1 WHERE id IN ( SELECT id FROM tasks WHERE state = $ state AND deferred = 'no' AND attempts <= $ max AND ( picked_at IS NULL OR picked_at <= now ()) FOR UPDATE SKIP LOCKED LIMIT $ n ) RETURNING * ; After the UPDATE , the consumer takes a Redis lock per task, commits, publishes a notification per task on the event bus, and starts one goroutine per task that renews the lease and the lock every $window/3 until the task is released. Handlers advance the task to the next stage. If a consumer dies, leases lapse and another re",
+      "date": "2026-10-25"
+    },
+    {
+      "link": "https://vito.io/articles/2026-04-28-leaving-github.html",
+      "title": "On Leaving GitHub",
+      "description": "Those who know me remember how I used to be in love with GitHub. The idea was genuinely interesting: Git is a decentralised system, which is great, but discovering repositories and projects was hard, and GitHub solved that under the premise – or promise? – of “Social Coding”. But Vito, everyone moved to GitHub, that broke the “decentralised” part! It may have. But Git, per se, is still decentralised; one may maintain copies in multiple places. The option to keep everything in one place was a choice people made freely, for convenience or visibility, and that’s fine. Git was Git. GitHub was GitHub. For a long time, they earned the position. Here’s the shape of what they built: April 2008: GitHub launches. July 2009: 100,000 users. July 2010: 1 million hosted repositories. 60% codebases, 40% Gists. April 2011: 2 million repositories. 33 employees. September 2013: 7 million repositories, 4 million users, 234 employees. March 2015: 21 million repositories, 9 million users, 330 employees. 33",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://vito.io/articles/2026-02-19-the-specification.html",
+      "title": "Rebuilding Windows Live Messenger, Part 3: The Specification",
+      "description": "This post continues the investigation that began with “ This is not RLE ”. If the first post was about dismantling assumptions, this one is about replacing them with certainty. Back then, we had a decoder that worked, a pile of strange patterns, and a growing suspicion that the name RLE was little more than a historical artifact. Now, after walking the bitstream one bit at a time and validating every rule against a real corpus, the format is no longer a black box. It has structure, semantics, and — finally — a specification. When I started digging into this format, I expected some variation of classic run-length encoding. What I found instead was closer to a tiny virtual machine for pixels. Yes, there are runs, but there are also signed deltas, literal spans, and a single bit-cursor shared across colour channels. Nothing is byte-aligned, nor accidental: every bit participates in reconstructing UI artwork that was never meant to be seen outside its original renderer. The Turning Point:",
+      "date": "2026-02-19"
+    }
+  ]
+}

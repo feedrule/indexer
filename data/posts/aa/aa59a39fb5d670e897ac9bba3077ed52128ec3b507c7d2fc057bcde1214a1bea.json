@@ -1,0 +1,23 @@
+{
+  "url": "https://cj.rs/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://cj.rs/blog/pathspec/",
+      "title": "Advanced filtering in Git commands",
+      "description": "⚡ TL;DR You can use negative filters like git diff ':!*.lock' git status ':!*.lock' and on attributes: git status ':(attr:!linguist-generated !linguist-vendored)' You can even combine those patterns. Excluding on a glob I sometimes have many changes over multiple files in a Git repository. And then I want to display only the changes made to files in the src/ directory: git diff '*/src/*' Or, more interesting, I want all changes except those made to lock files: git diff ':!*.lock' Note that in the above examples, patterns are quoted, so that the shell does not expand the glob itself. Here, Git is interpreting the patterns 1 . This feature is called “pathspec” . Diving into pathspec That feature can be used with commands like git ls-files , git status , git grep … And you can do more than exclude globs. The above :!*.lock is actually a short form of :(exclude)*.lock . And quite a few other keywords exist, like top to force a match on the full path from the root of the repository, icase f",
+      "date": "2026-05-04"
+    },
+    {
+      "link": "https://cj.rs/blog/nvim0.12/",
+      "title": "Features I want to try first in Neovim 0.12",
+      "description": "💬 This is a comment on Neovim 0.12 News ( archive ) Neovim 0.12 was released earlier today. I don’t have enough time just now, but I’m sharing here the list of things from the release page that I want to try first. Whole new features Here are new features to replace some plugins and simplify my configuration: There is a new 'autocomplete' option. When set, completion suggestions appear in insert mode, without pressing a triggering shortcut. The 'complete' option also gains the ability to call arbitrary functions, as long as they follow the complete-functions interface. These two features combined could replace the many completion plugins that came and went over the years. I certainly hope to use them to remove mini.completion from my config. More importantly, they might help the ecosystem to standardize around a common interface for completion sources. At the moment, LSP servers play this role, but a full-blown LSP server implementation in every plugin is quite heavy. For example, crat",
+      "date": "2026-03-29"
+    },
+    {
+      "link": "https://cj.rs/blog/wildcard/",
+      "title": "DNS-PERSIST-01: Safer Wildcard Certificates",
+      "description": "💬 This is a comment on DNS-PERSIST-01: A New Model for DNS-based Challenge Validation The Source of Truth Connecting to a website? Sending an email? Which server 1 you reach depends on DNS records. And CAA or SSHFP records establish trust for public key cryptographic protocols. DNS records are the source of truth. DNS API Tokens Currently, wildcard certificates with Let’s Encrypt require to write an arbitrary string in a DNS record , for every single certificate renewed or issued. In practice, this often involves sharing a write API token to change the DNS. This is risky: should an attacker obtain the token, they can do a lot of damage: hijack traffic (and get valid certificates for it), receive and send emails using the corresponding domain… And often API tokens are not scoped just to access one domain, through human error or because the provider lacks the feature. Then, they might give access to all domains in an account at the DNS provider and the attacker can move laterally to more",
+      "date": "2026-02-22"
+    }
+  ]
+}

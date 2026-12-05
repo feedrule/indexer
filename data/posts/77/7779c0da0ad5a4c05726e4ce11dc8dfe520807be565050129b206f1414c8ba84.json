@@ -1,0 +1,23 @@
+{
+  "url": "https://kraghavan.ca/feed.xml",
+  "posts": [
+    {
+      "link": "https://kraghavan.ca/llm-infrastructure/inference/2026/10/01/pd-ratio-coordinator-validation.html",
+      "title": "pd-ratio-coordinator — Does My Own Tool Actually Work?",
+      "description": "Part 6 of this series name-dropped pd-ratio-coordinator in passing — a Kubernetes operator I’d written to autonomously rebalance prefill and decode replica counts in an llm-d cluster, reacting to queue velocity and a joint GPU budget instead of the generic queue-depth checks a standard autoscaler uses. I cited it as “the part that connects directly” to the memory-wall argument. What I didn’t say at the time: it had never actually run against a real cluster. ~1,600 lines of Go, unit-tested, never GPU-tested. This post is what happened when that stopped being true. From cited in passing to actually proven. What pd-ratio-coordinator Actually Does llm-d separates inference into two pools — prefill (compute-intensive first-token generation) and decode (memory-bandwidth-intensive token generation). WVA, the standard autoscaler, scales each pool independently based on current queue depth. Two gaps that leaves: Spike blindness. WVA reacts after a queue has already saturated. pd-ratio-coordinat",
+      "date": "2026-10-01"
+    },
+    {
+      "link": "https://kraghavan.ca/llm-infrastructure/inference/2026/09/26/vllm-v030-fast-start-watermark.html",
+      "title": "vLLM v0.30.0 — Fast Start and Watermarking, Measured on a Rented A100",
+      "description": "Part 6 of this series was a landscape post — no new experiments, just a close read of why prefill stops being compute-bound once prefix caching does its job well enough. It ended by naming what the next experiment should be: measure κ_ratio on a real workload, compute κ_crit for the actual hardware, and check whether the scheduler’s token accounting matches VRAM consumption. vLLM v0.30.0 shipped fifteen days after that post went out (2026-09-07 to 2026-09-22). One of its features — HiSparse, a host-resident KV tier with Prometheus counters — is close to the instrumentation Part 6 asked for. It’s also attached to sparse-MLA models starting at 300B+ parameters, tested by vLLM on 8×H200. That’s not a “rent a bigger box” gap, it’s a “this doesn’t exist at any size I can afford” gap, and I’ll cover it properly — architecture, the published GLM 5.3 numbers, what it means for Part 6’s open problems — in its own post once there’s more to say. This post is the other two things v0.30.0 shipped:",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://kraghavan.ca/llm-infrastructure/inference/2026/09/07/kv-cache-memory-wall.html",
+      "title": "When Prefill Stops Being Compute-Bound — The KV Cache Memory Wall and What It Does to Your Scheduler",
+      "description": "The premise that broke We normally treat prefill as compute-bound and decode as memory-bandwidth-bound. That split is the foundation under three separate pieces of inference infrastructure: P/D disaggregation routes prefill and decode to different hardware because they assume different resource profiles; token-budget scheduling treats new tokens as a proxy for resource consumption; hardware specialisation puts prefill on compute-dense parts because prefill needs compute. Prefix caching breaks the premise underneath all three. As cache reuse rises, prefill does less computation while still having to load the cached KV. Past a certain point, prefill crosses the same memory-bandwidth boundary decode already lives on. Stated precisely: Once enough of your prefill is loading cached KV rather than computing it, prefill stops being compute-bound — and P/D disaggregation, token-budget scheduling, and hardware specialisation were all built on the assumption that prefill is always compute-bound.",
+      "date": "2026-09-07"
+    }
+  ]
+}

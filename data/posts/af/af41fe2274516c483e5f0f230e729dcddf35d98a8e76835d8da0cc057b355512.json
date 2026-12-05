@@ -1,0 +1,23 @@
+{
+  "url": "https://sharpee.plover.net/rss/",
+  "posts": [
+    {
+      "link": "https://sharpee.plover.net/chord-4-1-with-language-manual/",
+      "title": "Chord 4.1 with Language Manual",
+      "description": "As with almost every instance of change within Sharpee and Chord, it all started with something small. About a month ago someone on ifMud mentioned a side project where they'd dug up a 1981 game written in PDP Basic from my high school. I knew the author and I knew the game. To honor this recovery, I threw the repo at Claude and asked it to port it to Chord. Holy moly what a disaster. The first thing it exposed was that Chord could not implement rooms with the same name (think mazes). There was a cascade of things that fell out of this effort, including \"What happens when Claude has no knowledge of your new modeling language?\" The resulting port was horrific. I'll share it at some point, but I'm still working on the second version of the port after making serious changes to Chord, including guardrails that prevent the author from doing dumb things, which apparently Chord would allow. In any case, Sharpee is now version 5.7.0 and Chord is at 4.1.0 and the changes are on the website . I",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://sharpee.plover.net/sharpee-and-chord-save-and-restore-update/",
+      "title": "Sharpee and Chord Save and Restore Update",
+      "description": "I caught a gap in Save/Restore and ended up with ADR-338. In the new process, Chord saves every piece of story state by name. The compiler stamps each story with a content hash, and records it. On restore, a matching hash means nothing to do; a differing hash means the save is reconciled against the current story: new rooms, objects and exits are added, dead keys dropped, and anything it cannot map is reported rather than guessed. Renamed things are the one change it can't reconcile and the entire Save would be a \"new\" thing. The beauty of this is that a fully complete and released game with minor changes or text updates won't impact a Restore. Previous Save files would remain viable.",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://sharpee.plover.net/sharpee-5-5-and-chord-4-0/",
+      "title": "Sharpee 5.5 and Chord 4.0",
+      "description": "In the process of porting Chord Writer to a cross-platform editor and a very old BASIC IF story from 1981 to Chord, I started seeing sizable gaps in the syntax. I've spent probably a month or more updating Chord (and Sharpee to support it) and that work is now released at https://sharpee.net/ . As much as I love to write my own blog entries, sometimes Claude can compile lists of information more effectively, which includes the following changes to the platform and Chord. Note the IDE downloads are offline until I get that work caught up. Breaking, the reason it is a major Every create block names its kind, and the kind leads the block: a thing , a room , a container, openable . A block without a kind, or with a trait before it, stops compiling. The inline form create the Potting Shed, a room is admitted. Hatches are gone. define text … from , define action … from and define chain … from are parse errors with fix-its. Every Chord story is pure IR with no TypeScript reach-through. A regi",
+      "date": "2026-10-27"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://elatov.github.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://elatov.github.io/2026/11/managing-email-with-n8n-workflows/",
+      "title": "Managing Emails with n8n, Ollama, Open WebUI, and Qdrant",
+      "description": "After experimenting with autonomous MCP agents (like kagent with a Gmail MCP server) running against local LLMs in Ollama , I kept running into the same reliability wall: small-to-medium local models (8B–14B) struggle when asked to handle inbox polling, tool selection, JSON argument schemas, draft creation, and memory management all inside one open-ended agent loop. I decided to split deterministic plumbing from probabilistic text generation using four services I already run (or can deploy cleanly) on my home Kubernetes cluster via ArgoCD : n8n (+ its bundled PostgreSQL) for deterministic Gmail polling, state tracking, and workflow orchestration Ollama (on an AMD GPU node) for local embeddings ( nomic-embed-text:v1.5 ) and drafting/triage ( gemma4:12b ) Qdrant for long-term vector memory storing deduplicated drafting style and triage rules Open WebUI as the single human-in-the-loop chat interface (no Telegram, Slack, Mem0, or gmail-mcp servers required) Everything below is deployed 100",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://elatov.github.io/2026/09/external-secrets-with-vault-and-k8s/",
+      "title": "external secrets with vault and k8s",
+      "description": "I had a k8s job that would run, check out an github repo, and perform some actions. I used to pass in a GitHub Personal Access Token with a k8s secret, but I would have to manually rotate it yearly and it was getting toilsome. After doing some research I decided to try out external secrets since I already had vault running and using a GitHub App to generate a temp token to clone the repo. Installing External Secrets Operator There is already a helm chart available and the install instructions cover the steps: helm install external-secrets external-secrets/external-secrets --set crds.createClusterExternalSecret=false \\ --set crds.createClusterSecretStore=false \\ --set crds.createClusterPushSecret=false \\ --set processClusterExternalSecret=false \\ --set processClusterStore=false \\ --set processClusterPushSecret=false If all is well you should see 3 pods running: > k get po -n eso NAME READY STATUS RESTARTS AGE external-secrets-cert-controller-57b667b95d-xtjbh 1/1 Running 0 5d12h external",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://elatov.github.io/2026/08/kagent-with-agent-substrate/",
+      "title": "kagent with agent substrate",
+      "description": "After trying out kagent with a simple MCP server, I noticed that kagent supports substrate and I wanted to try it out to see how it behaves. Agent Substrate I started doing research about agent substrate . It’s basically a framework for running multiple agents in an efficient manner which includes resuming and suspending the state of the agent into storage. From their site: Agent Substrate delivers a performant, high density runtime environment for large scale agent deployments. The agent substrate control plane provides full lifecycle management for agent sandboxes, delivering sub-second agent resume/suspend operations, and allows heavy multiplexing of agents onto the same computer infrastructure. It supports multiple sandbox technologies including microVMs and gVisor, enabling consistent lifecycle operations for all sandbox types. The framework is pretty involved, from Learn Agent Substrate : Actors / ActorTemplates With substrate there is a concept of actors : An actor is the unit o",
+      "date": "2026-08-22"
+    }
+  ]
+}

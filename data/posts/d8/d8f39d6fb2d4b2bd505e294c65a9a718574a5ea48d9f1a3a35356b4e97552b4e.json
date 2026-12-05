@@ -1,0 +1,23 @@
+{
+  "url": "https://e-mats.org/feed/",
+  "posts": [
+    {
+      "link": "https://e-mats.org/2026/03/only-applying-wtforms-validations-if-another-field-has-a-specific-value/",
+      "title": "Only applying WTForms validations if another field has a specific value",
+      "description": "When you have a WTForms field that have a radio button that can change between different field types, you might want to only apply certain validators if the field has a specific value (for example to swap between types of users, types of cars, etc.). This is a custom validator that stops validation if a specific field doesn’t have the assumed value – and can also require the field to be present (so that the field can’t just be left empty even if the other field is present). def validator_required_if(other_field_name, other_value, is_required: bool = False): def _validator(form, field): other_field = form[other_field_name] if other_field.data == other_value: if not field.data or (isinstance(field.data, str) and not field.data.strip()): raise StopValidation(f'This field is required when {other_field.label.text} is \"{other_value}\"') else: field.data = None if not is_required: field.errors[:] = [] raise StopValidation() return _validator Usage of the validator in a WTForms field: # 'type'",
+      "date": "2026-03-30"
+    },
+    {
+      "link": "https://e-mats.org/2026/02/checking-out-a-private-submodule-in-a-github-action-pipeline-with-a-limited-deploy-key/",
+      "title": "Checking out a private submodule in a GitHub Action pipeline with a limited deploy key",
+      "description": "I prefer to have any authentication identifiers be as narrow as possible when they’re defined in a pipeline or similar, and this proved to be a challenge when it comes to private git submodules inside a GitHub Action pipeline. A common way to solve this is by defining a personal access token (a PAT), but this has a severe limitation: it needs access to both the project you’re deploying and the external submodule. But why does that matter? Because it means that you can’t configure the PAT under an organisation and re-use it across all your projects without making the PAT have access to all the repositories as well. You effectively end up with a super-PAT that isn’t limited to just deploying the submodule. Instead, you have to do it rather manually and as a two-step process. First, check out your project as you’d usually do with the checkout action, and then do the manual dance of configuring ssh with your deploy key and fetch submodules explicitly with git. You’ll end up with something",
+      "date": "2026-02-16"
+    },
+    {
+      "link": "https://e-mats.org/2025/11/django-initial-or-submitted-values-in-manual-form-rendering/",
+      "title": "django: initial or submitted values in manual Form rendering",
+      "description": "After defining a form with initial values, we want the values to be shown to the user – but we don’t want to use Django’s built-in form rendering (.. for various reasons) – when using django templates. So if no data has been submitted, we want to get the initial value defined for the form to show to the user, but if data has been submitted, we want to show the value submitted instead. The first iteration was something like this: ExportForm(self.request.GET, initial={ 'start_datetime': utcnow(), 'end_datetime': utcnow(), }) Since request.GET is empty, the initial value should be used instead. And if we use {{ form.start_datetime.initial }} everything looks fine. But if we use .value instead of .initial to get the resolved value for the field (the submitted or the initial value), we only get None back. The problem occurs because we’ve actually bound the form – if the form is unbound, we get the initial value back when calling {{ form.start_datetime.value }} , but since the form has been",
+      "date": "2025-11-03"
+    }
+  ]
+}

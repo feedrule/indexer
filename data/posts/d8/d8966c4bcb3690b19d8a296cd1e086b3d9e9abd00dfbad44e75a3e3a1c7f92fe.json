@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.jlcarveth.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.jlcarveth.dev/post/systemd-nspawn.md",
+      "title": "Building Debian Packages on Arch Linux with systemd-nspawn",
+      "description": "My desktop PC predates my love for Debian, so it's still running Arch Linux. I ran into an issue the other week while working from home while trying to build a Debian package: ❯ make package Cleaning build artifacts... rm -rf debian/cassandra rm -rf debian/.debhelper rm -rf debian/files rm -f debian/cassandra.debhelper.log rm -f debian/cassandra.substvars rm -f debian/*.log rm -f ../*.deb rm -f ../*.buildinfo rm -f ../*.changes Building Debian package... dpkg-buildpackage -us -uc -b dpkg-buildpackage: info: source package cassandra dpkg-buildpackage: info: source version 0.1.0-3 dpkg-buildpackage: info: source distribution unstable dpkg-buildpackage: info: source changed by John L. Carveth <johnc@eastelectricalsupply.com> dpkg-buildpackage: info: host architecture amd64 dpkg-source --before-build . dpkg-checkbuilddeps: error: unmet build dependencies: debhelper-compat (= 13) dpkg-buildpackage: error: build dependencies/conflicts unsatisfied; aborting dpkg-buildpackage: hint: satisfy bu",
+      "date": "2026-01-16"
+    },
+    {
+      "link": "https://blog.jlcarveth.dev/post/denobian.md",
+      "title": "Packaging Deno Programs for Debian",
+      "description": "Lately, I find myself writing a lot of programs using the Deno runtime, and I wanted an easier way to install these programs on various development and production environments. My development machine, local development server, as well as my production server all run Debian, so it made sense to learn how to package my programs the Debian way . This article will detail the steps I took to package a Deno program, resulting in a simple .deb file which can be installed on my machines with a single command. Doing it this way also facilitates updating and removing the software. Note : A password generator is not the best example, since spinning up the entire Deno runtime to generate a couple of strings is definitely overkill. These steps should be applicable to most Deno programs you would want to package. I will be taking advantage of deno compile to generate a single executable binary of our program for ease of installation. Something to note, though, is with this method, the binaries are c",
+      "date": "2025-08-15"
+    },
+    {
+      "link": "https://blog.jlcarveth.dev/post/hardening-systemd.md",
+      "title": "Hardening systemd Services",
+      "description": "My love for systemd is no secret, I've blogged about it more than once. I especially love systemd's ability to harden services. What does this mean exactly? Systemd offers a wealth of directives that can restrict a service's access to files, syscalls, or even the network. This gives me peace of mind, knowing that even if the software running in the service has a vulnerability, the rest of the system stays protected. The Hardening Loop Hardening a systemd service isn't a one-shot task. It's an iterative process: Add one (or a few) directives to your .service file. Reload the systemd daemon and restart your service sudo systemctl daemon-reload sudo systemctl restart example.service Verify the service still works. Repeat until the service is satisfactorily locked down. The Security Score There is an optional step between 3) and 4): using systemd-analyze security <service-name> . This command displays a table showing various directives, whether they've been applied to your service, and the",
+      "date": "2025-07-11"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.fraggod.net/feeds/atom.xml",
+  "posts": [
+    {
+      "link": "http://blog.fraggod.net/2026/07/05/ordered-early-exit-matchverdirct-decision-lists.html",
+      "title": "Ordered early exit match=verdirct decision lists",
+      "description": "While updating an old hacky audit-follow script to do more long-term monitoring recently, found that I wanted to add a filtering mini-language/ DSL there, and after trying a couple options with having blacklist/whitelist and such, quickly arrived at using a seemingly unnamed but somewhat popular list type for this again. Something that looks like this: - apparmor=DENIED && profile~!/^chromium(-.*)?/ # drop common noise + uid=myuser # include everything with this parameter - auid=myuser && uid=root - e/type=LOGIN .* res=yes/ && proctitle=\"/usr/bin/cron -f\" Ignoring actual matching syntax after initial +/-, this seem to be a rather common structure for filtering rules, similar to firewall rules or rsync filters, and often simplest, most intuitive and easy to work with. Idea is that for every filtered entity, e.g. auditing event in this case (or packet in case of firewall, file/dir path in rsync), you go over all rules top-to-bottom, and stop at first one that matches, issuing verdict acc",
+      "date": "2026-07-05"
+    },
+    {
+      "link": "http://blog.fraggod.net/2026/05/20/notes-from-text-file-in-gimp-on-startup.html",
+      "title": "Notes from text file in GIMP on startup",
+      "description": "Since GIMP (aka GNU Image Manupulation Program) is still a complicated raster graphics editor, kinda like Photoshop , it has same problem of having a ton of tools and options which can be easy to forget. And especially for some same-y but rare tasks, like going back to update/export specific .xcf once in a while - kinda like making a software release - it's always nice to make a doc/notes or checklist for the procedure, so that you don't need to bother remembering all the fine details of the task or worry about skipping some important step accidentally. I've used GIMP scripting a bunch before (e.g. in an old desktop wallpaper-setter script ), so thought to try it for this as well, and it was a surprisingly easy hack, which don't think I've found mentioned elsewhere (despite people going to .c patching for this ) - add ad-hoc -b/--batch script via wrapper, which will flash message in Error Console. In simplest form it can work like this: Dedicate some file like ~/.gimp.notes.txt for thi",
+      "date": "2026-05-20"
+    },
+    {
+      "link": "http://blog.fraggod.net/2026/05/15/blocking-ddos-from-scraper-bots-the-easy-way-via-http-401-basic-auth.html",
+      "title": "Blocking DDoS from scraper bots the easy way via HTTP-401 Basic Auth",
+      "description": "Bot traffic on the internet was always comparatively high, with search engine scrapers and whatever odd research tools doing their thing, but that changed massively in recent few years with LLM-training-content-scaping bots. Those don't care about robots.txt and are designed to be unblockable, running on regular users' machines, faking browser user-agents and doing their thing from a giant massively-distributed IP pools by now (used to have somewhat blockable net ranges, but not anymore). This isn't a big deal for this blog for example, as there're only a few static pages, which these bots grab and go away reasonably quickly, but for local git repos this isn't the case - list of commits and various links there is effectively infinite, and these idiot bots want EVERY-THING! So what ends up happening is a never-ending stream of requests like this: 14.243.82.173 - - [15/May/2026:00:50:01 +0500] \"GET /code/git/.../pa-mixer.example.cfg?id=9537b82b... HTTP/1.1\" 200 3516 \"-\" \"Mozilla/5.0 (Win",
+      "date": "2026-05-15"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://jbachorik.github.io/feed",
+  "posts": [
+    {
+      "link": "https://jbachorik.github.io/posts/btrace-3-0-0",
+      "title": "BTrace 3.0: Trace a Running JVM in One Line. No Restart, No Redeploy.",
+      "description": "Your service is slow in production. The profiler says the time goes somewhere under checkout . You cannot restart it, you cannot redeploy it, and the method you care about has no logging. jbang io.btrace:btrace:3.0.0-RC1 -n 'com.myapp.*::* @return if duration>100ms { print method, duration }' '~myapp' That attaches to the running JVM and prints every method in com.myapp that takes longer than 100 ms. When you press Ctrl-C the probe is removed and the bytecode goes back to what it was. No agent flag at startup, no file to write, nothing left behind. That is BTrace 3.0. BTrace has done dynamic tracing on live JVMs for well over fifteen years; 3.0 is the release where asking a question stops being work. The first release candidate is out, under Apache 2.0, for Java 8 through 27. Try it in 30 seconds · Source: github.com/btraceio/btrace · Site: btrace.io/btrace Three questions, three lines The grammar is small, and shamelessly inspired by DTrace: a class pattern, a method pattern, a locati",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://jbachorik.github.io/posts/decorateby-cross-signal-jfr",
+      "title": "Connecting the Dots in a JFR Recording",
+      "description": "One Recording, Many Silos The Hard Way decorateBy A Recording to Play With Five Queries 1. Where does the CPU actually go? 2. Which endpoint is driving GC? 3. Wall-clock profile by trace operation 4. How much CPU is spent on failing traces? 5. Heap allocations by wall-clock thread state Why This Matters One Recording, Many Silos A JFR recording from a busy service is absurdly rich. CPU samples, allocation samples, GC pauses, exceptions, thread states, endpoint spans, lock contention events. All timestamped, all in the same file, all covering the same two minutes of life. And yet, almost everyone analyzes them one event type at a time. You look at CPU samples. You see hot methods. You look at allocations. You see big objects. You look at exceptions. You see error counts. Each view is correct, but each is also incomplete. The interesting questions are the ones that span two views at once. Which endpoint is responsible for GC pressure? Are the exceptions actually correlated with CPU waste",
+      "date": "2026-03-18"
+    },
+    {
+      "link": "https://jbachorik.github.io/posts/stackprofile-jfr",
+      "title": "When Did That Hotspot Happen?",
+      "description": "The Flamegraph Lie What You Actually Want stackprofile Reading the Output Bursty vs Steady: A Concrete Difference Flamegraph vs stackprofile Prior Art and How stackprofile Differs For AI Agents Too Where It Shines Try It The Flamegraph Lie Flamegraphs are the standard answer to “where is the CPU going?” You get a beautiful tree of call stacks, widths proportional to sample counts, and you can visually spot the methods that dominate. It is a deservedly popular visualization. But a flamegraph aggregates everything. Two minutes of recording become one static picture. A method that burned 10% of CPU for two straight minutes looks exactly the same as a method that burned 100% of CPU for twelve seconds and was idle for the rest. Both show the same width in the graph. Both report the same sample count. This matters more than you might think. The first case is a steady load, probably a core loop doing its job. The second is a burst, maybe a periodic batch, a cache rebuild, a sudden queue drain",
+      "date": "2026-03-13"
+    }
+  ]
+}

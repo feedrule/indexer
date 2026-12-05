@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.synopse.info/?feed/atom",
+  "posts": [
+    {
+      "link": "https://blog.synopse.info?post/2026/12/01/JOP-in-Practice-Smart-Configuration-Files-and-EKON-30-Demos",
+      "title": "JOP in Practice: Smart Configuration Files and the EKON 30 Demos",
+      "description": "In the previous articles of this EKON 30 series, we introduced the JSON data model, its various representations, the native mORMot parser, and the motivation for our new jop tool. Let's now have a look at some actual source files, in particular the DHCP-shaped configuration example from the presentation. We have also put the ten little terminal demos into the mORMot 2 trunk, so anyone can reproduce the conversions and look at the resulting files. Sharing Definitions between DHCP Scopes In our sixth demo, a small definition file is shared by two DHCP scopes. Here is the actual common.def file: $$ # Local shared definitions for two scopes lease = 3600 dns = 192.168.50.1 gateway = 192.168.50.1 $$ And here is a shortened version of dhcp.hjson , retaining both scopes and the main pools: $$ include common.def $$ { \"file-name\": \"dhcp.leases\", \"scope\": [{ \"subnet-mask\": \"192.168.50.1/24\", \"default-gateway\": $(gateway), \"dns-servers\": $(dns), \"lease-time-seconds\": $(lease), \"main\": {\"min\":\"192.",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://blog.synopse.info?post/2026/12/01/JOP-Generating-Better-JSON-Configuration",
+      "title": "JOP: Generating Better JSON Configuration",
+      "description": "Configuration files usually start simple. Then we add several services, a few deployment environments, some nested arrays of settings... and end up maintaining almost identical files, with very little indication of what actually differs between them. This was the main motivation for the new jop tool introduced at EKON 30. Its job is not to define yet another configuration format, but to generate ordinary configuration files from more maintainable sources. JSON is a good target. It need not be the only input. Entering JOP In the land of IT there lived a tool whose name was jop. It feared complexity, shunned evil, and brought forth order from the chaos of JSON. (The Book of JOP - 1:1) Making JSON more readable, as we discussed in our first article , is one thing. Avoiding repetition in configuration files is another. For instance, several services may share the same default timeout, or several DHCP scopes the same DNS address and lease duration. We want those settings to be defined in on",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://blog.synopse.info?post/2026/12/01/JSON-Processing-in-mORMot-2-SAX-UTF-8-and-DOM",
+      "title": "JSON Processing in mORMot 2: SAX, UTF-8 and DOM",
+      "description": "How much work is actually needed to convert JSON into JSON5 or Hjson? If we already have the text in memory, do we really need to allocate an object for every JSON value, then traverse the resulting tree to write it back? Following our EKON 30 session about configuration files, let's have a look at the Object Pascal code behind the new jop tool. The interesting part is that the same mORMot 2 core can work either directly on the UTF-8 text, or on an in-memory document when its structure is needed. Native UTF-8 Processing mORMot has been designed around native UTF-8 processing for years. JSON is a rather natural fit for our RawUtf8 type. When reading UTF-8 input, we don't need to convert the entire document to UTF-16, then allocate a UnicodeString for every property name and value. Several units cooperate in the core: mormot.core.unicode implements UTF-8 validation, conversion and low-level character processing; mormot.core.text supplies the buffered text writer infrastructure; mormot.co",
+      "date": "2026-12-02"
+    }
+  ]
+}

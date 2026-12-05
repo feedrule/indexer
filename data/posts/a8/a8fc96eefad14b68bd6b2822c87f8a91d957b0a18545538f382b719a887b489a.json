@@ -1,0 +1,23 @@
+{
+  "url": "https://staticthinking.wordpress.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://staticthinking.wordpress.com/2026/05/23/simple_write_to_buffer-is-complicated/",
+      "title": "simple_write_to_buffer() is complicated",
+      "description": "People say that it’s a red flag when a function has “simple” in the name and that’s true for the simple_write_to_buffer() function, for sure. Kernel read/write functions look something like this: ssize_t vfs_write(struct file *file, const char __user *buf, size_t count, loff_t *ppos); The “file” pointer has a ->private_data member where we store our driver information. The “buf” points to the user’s buffer that we are going to write to the kernel. The “count” variable says how many bytes we are going to write to the kernel. And “*ppos” has the offset where we are going to write the data. The simple_write_to_buffer() function takes all those variables into consideration and it also has an extra parameter for the size of the buffer we are writing to in the kernel. It prevents a buffer overflow. It’s obvious why people would want to use a function like that. char buf[32]; int ret; ret = simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count); if (ret < 0) return ret; buf[ret]",
+      "date": "2026-05-23"
+    },
+    {
+      "link": "https://staticthinking.wordpress.com/2026/01/27/no-ai-slop/",
+      "title": "No AI Slop",
+      "description": "You have probably been directed here because someone suspects you have sent AI Slop. AI is a powerful tool and the kernel community uses AI. However, if an AI writes something for you and you can’t be bothered to read it then don’t send it. Just delete it. As soon as people suspect you are sending AI Slop they will delete the whole email thread. No one has time for AI Slop. Email Conversations: If someone asks you a question and you enter the question into a AI text generator, then don’t send us the AI answer. Just delete it. We already have AI ourselves so sending us the AI output is a waste of time and will only make everyone cross. Bug Reports: AI bug reports are interesting and welcome. Please review them first before sending. If you don’t have the skills to review them, then ask someone on Kernel Newbies for help or something. If you can create a test program to demonstrate the bug that’s best. Connect the bug report to a specific commit and report it to the correct people. Do not",
+      "date": "2026-01-27"
+    },
+    {
+      "link": "https://staticthinking.wordpress.com/2025/03/31/reviewing-magical-cleanup-functions/",
+      "title": "Reviewing Magical Cleanup Functions",
+      "description": "I’ve previously blogged about how to write error handling . In that blog I mention an anti-pattern called One Err Style cleanup which has just one vaguely named error label handle all the cleanup: err: free(foo); free(bar); return ret; I also mentioned a sub category of this called One Magical Cleanup Function style which takes it a step further and hides all the cleanup in a separate function. err: free_stuff(p); return ret; The name is based on the time where someone told me to re-write my code using this style and that having just one cleanup function removes all the complexity as if by “magic”. Unfortunately in real life, this style of error handling looks simple but it is the most complex and most bug prone. What static analysis does is it warns about suspicious code. I think a warning is useful if it points to a bug more than 50% of the time in new, unfixed code. These magical cleanup functions are buggy about 50% of the time so they’re worth reviewing and re-writing whenever you",
+      "date": "2025-04-12"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://alinush.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://alinush.github.io//tee",
+      "title": "It’s time to talk about TEEs",
+      "description": "$ $ This post surveys some concerning attacks on TEEs. The goal is to persuade you to re-consider how you deploy TEE-based applications, if you should deploy them at all. Trusted hardware companies (Intel, AMD, etc.) mainly compete on performance, functionality and (one hopes) developer-friendliness. They may try to compete on security, but this is hard, in my opinion: there’s always someone else who can (mis)claim more security and such claims are hard to adjudicate by the market. Furthermore, the complexity of modern CPU architectures, the pervasiveness of side-channels and the centralization of attestation services all make TEE security claims tenuous. In any case, (some of) the TEE attacks follow below. Bugs in the enclave code Enclaves are meant to protect secrets and integrity of computation from the environment (e.g., host OS, or even the physical environment). But even if the enclave platform is secure, bugs in the code running in the enclave can lead to disaster. Signal’s cont",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://alinush.github.io//cc",
+      "title": "Constructive cryptography",
+      "description": "tl;dr: Constructive cryptography (CC) is a definitional framework for security proofs by Uli Maurer. $ $ Introduction Constructive cryptography (CC) 1 was developed in parallel with the abstract cryptography framework by Maurer and Renner 2 and borrows from it significantly. Both are based on abstract theory of systems [ citation needed ] . Negatives Still relies on simulators, although potentially much more modularly: one just has to build a simulator per “construction step” Still needs straight-line, black-box simulation Weak support for tightness. (May be surmountable by modifying the CC framework itself.) Security is measured as the best advantage $\\varepsilon$ over a class of distinguishers (Sec. 4.5). But composition forces an asymptotic distinguisher class, so $\\varepsilon$ is effectively “negligible”. So, CC is no more concrete than UC on advantage or on running time. CC can’t express a reduction’s running-time “overhead”: the time it spends beyond running the distinguisher Plu",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://alinush.github.io//inductive-types",
+      "title": "Inductive types in Lean",
+      "description": "$ $ Common types in Lean (e.g., Bool ) are not primitives of the language. They are declared via one of Lean’s main primitives: inductive types Examples A boolean type: inductive Bool where | false | true An option type: -- (α : Type) is like a template parameter -- (ignore the \"universe\" u) inductive Option (α : Type u ) where | none | some ( a : α) A list type : -- A list is defined as either: -- 1. the \"nil\" list, or -- 2. a constructor that works by taking a \"head\" element α and a so-called -- \"tail\" list and concatenates them together. inductive List (α : Type u ) where | nil | cons ( head : α) ( tail : List α) An “either, or” type: inductive Sum (α β : Type u ) where -- A ⊕ B | inl ( a : α) | inr ( b : β) A tuple type: structure Prod (α β : Type u ) where -- A × B (a one-constructor inductive) fst : α snd : β A “unit” type: inductive Unit where -- (really PUnit, but same idea) | unit The “empty” type: inductive Empty -- ⊥: no constructors, so no values A caveat: a few types, like",
+      "date": "2026-09-28"
+    }
+  ]
+}

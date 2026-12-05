@@ -1,0 +1,23 @@
+{
+  "url": "https://idunno.org/rss/",
+  "posts": [
+    {
+      "link": "https://idunno.org/group-your-dependabot-updates/",
+      "title": "Group your Dependabot Updates",
+      "description": "Over the last week Dependabot has had more burr than usual, including a bunch of GitHub workflow updates for CodeQL. The problem for me was it would create a PR for each action, separating the updates for codeql-action/init , codeql-action/analyze and codeql-action/upload-sarif and, if you update a single version so it becomes out of sync with the others, failed workflow. I swear it didn't use to do this, and after a disgruntled Bluesky post it was pointed out that you can control this with the Dependabot configuration file, with groups . For example, to group CodeQL together you would do the following version: 2 updates: - package-ecosystem: \"github-actions\" directory: \"/\" schedule: interval: \"daily\" cooldown: default-days: 7 groups: github/codeql-action: patterns: - github/codeql-action/analyze - github/codeql-action/init - github/codeql-action/upload-sarif Grouping CodeQL updates together with Dependabot For nuget packages I've also added version: 2 updates: - package-ecosystem: nug",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://idunno.org/is-your-net-vulnerability-report-going-to-get-a-cve/",
+      "title": "Is your .NET vulnerability report going to get a CVE?",
+      "description": "Recently, we’ve seen an increase in .NET vulnerability reports that fall into what we would call “bug-bug” territory rather than security vulnerability territory. We understand why this can be frustrating, especially when a bug is later fixed after we have said, “This is not a vulnerability.” However, a bug fix does not automatically imply that the issue warranted a CVE. Many of these reports are now backed by AI-generated findings. We do our best to explain our reasoning to each finder, but new finders often arrive with the same conclusions and the same questions. To make that reasoning clearer, and to help guide future vulnerability research, Levi put together a set of framing guidance. The result is two important documents that describe our baseline security assumptions—things that are always true, even when they are not explicitly called out in documentation—and explain what is, and is not, considered a .NET vulnerability. These documents capture more than 15 years of vulnerability",
+      "date": "2026-06-14"
+    },
+    {
+      "link": "https://idunno.org/when-is-a-guid-not-a-guid/",
+      "title": "When is a guid not a guid?",
+      "description": "This started with an email Sahad NK over in Azure Security about an unexpected behaviour when comparing Guid types in .NET. I had thought was widely understood, but a quick search through GitHub suggested otherwise. Because the pattern can lead to security bugs, it is worth explaining clearly. Before getting to GUIDs, it helps to look at how components in a system interact. Components exchange data, and whether that data is treated as trusted depends on the contract between them. That contract may be explicit in documentation or implicit in behavior, but in either case it defines the assumptions each side makes. Because trust is contextual rather than absolute, misunderstandings between components can lead to incorrect or unsafe behavior. Comparing Values Take dates as an example. Different systems may represent the same date in different formats. The string 03/04/2026 can mean 3 April 2026 or March 4, 2026 depending on the agreed format. If both sides parse the value using the same co",
+      "date": "2026-06-08"
+    }
+  ]
+}

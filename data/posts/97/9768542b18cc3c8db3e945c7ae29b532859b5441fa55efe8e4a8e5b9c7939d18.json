@@ -1,0 +1,23 @@
+{
+  "url": "https://nathan.rs/index.xml",
+  "posts": [
+    {
+      "link": "https://nathan.rs/posts/tunazip/",
+      "title": "Device-Independent Neural Compression",
+      "description": "A few days ago Tufa Labs tweeted that they’d compressed 1 GB of Wikipedia to 105 MB, losslessly, beating other compressors like zip or xz by 2-3x. Their compressor, tufazip , isn’t an algorithm in the usual sense. It’s a 163M-parameter transformer that trains on the file as it compresses it, with an arithmetic coder turning its predictions into bits. 1 Compressing with a neural network has one problem: the output only decodes on the machine that encoded it. Floating-point results differ from one GPU to the next, and a neural compressor is one long floating-point computation. Tufazip’s launcher checks for exactly two NVIDIA B200s and exact versions of PyTorch, CUDA and cuDNN, and refuses to run otherwise. A file that only opens on one model of GPU isn’t much of an archive.",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://nathan.rs/posts/detllm/",
+      "title": "Eliminating Nondeterminism in LLM Inference with Integer-Only Arithmetic",
+      "description": "A while back, Thinking Machines published Defeating Nondeterminism in LLM Inference , which explained why greedy decoding isn’t deterministic in production. In theory, at temperature 0 a model always picks its single most likely next token, so the same prompt gives the same answer every time. In practice, when they sent one prompt 1,000 times, they got 80 different answers. 1 The problem is that floating-point addition is not associative . $(a + b) + c$ and $a + (b + c)$ can round differently. A GPU sums thousands of numbers for every token, and the order it sums them in depends on things like how many other requests are in the batch. Change the order, change the rounding, and occasionally change which token wins.",
+      "date": "2026-11-12"
+    },
+    {
+      "link": "https://nathan.rs/posts/weight-space-lp/",
+      "title": "Can a Linear Program Do Weight-Space Programming?",
+      "description": "Last week, MIT CSAIL published Sparks of Weight-Space Programming . Given the raw weights of a small network, GPT-6 Astra could tell which game it had been trained to play. Given only a game’s rules, it could write the weights of a small network from scratch and beat networks trained with PPO for 100 million steps. No gradients, no training loop, just reasoning about what the weights compute. They coined this weight-space programming .",
+      "date": "2026-11-09"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://iiro.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://iiro.dev/one-year-layoff-anniversary/",
+      "title": "Celebrating my one-year layoff anniversary",
+      "description": "Exactly one year ago, while visiting Riga, I got laid off. Now, I’m back in Riga to celebrate the anniversary and to write this blog post. I worked at the company for a bit more than four years. Near the end, I had a feeling that things were not going that great, so I started preparing for the worst. I’m very happy the layoff happened. Here’s that story. Honeymoon phase I joined the company in early 2021, before we had any customers. What we did have was investor money, a big pre-launch waitlist, a strong design team, and technical problems I was excited to work on, including collaborative realtime rich text editing, offline-first sync, polished UI details, animations, and more. Our website won multiple design awards. We were also one of the poster children for Flutter. They featured us a few times, and we got a ton of positive buzz around our app. Initially it really felt like a dream job. I still miss many of my coworkers. Some of the best engineers, designers, and managers I have ev",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://iiro.dev/adaptive-images/",
+      "title": "Quickie: AdaptiveImageProvider",
+      "description": "Here’s a little snippet that I made a couple of years ago that seems to be following me from a Flutter project to another. It’s a little class that I call AdaptiveImageProvider : import 'package:flutter/painting.dart' ; class AdaptiveImageProvider extends ImageProvider { AdaptiveImageProvider ( String url ) : _delegate = _resolve ( url ) ; final ImageProvider _delegate ; static ImageProvider _resolve ( String url ) { final uri = Uri . parse ( url ) ; switch ( uri . scheme ) { case 'asset' : final path = uri . toString (). replaceFirst ( 'asset://' , '' ) ; return AssetImage ( path ) ; case 'file' : final file = File . fromUri ( uri ) ; return FileImage ( file ) ; case 'http' : case 'https' : return NetworkImage ( url ) ; default : throw ArgumentError ( 'Unsupported scheme: ${ uri . scheme } ' ) ; } } @ override ImageStreamCompleter load ( Object key , DecoderCallback decode ) => _delegate . load ( key , decode ) ; @ override Future < Object > obtainKey ( ImageConfiguration configuratio",
+      "date": "2021-10-05"
+    },
+    {
+      "link": "https://iiro.dev/set-state/",
+      "title": "How people calling markNeedsBuild “like a good luck charm” gave us setState",
+      "description": "Here’s a somewhat embarrassing assumption I made about setState when I started to learn Flutter almost 4 years ago . We all know setState from the counter example: class _MyWidgetState extends State < MyWidget > { int _counter = 0 ; void _incrementCounter () { setState (() { _counter = _counter + 1 ; }) ; } @ override Widget build ( BuildContext context ) { return Text ( \"The current value is $ _counter !\" ) ; } } Here’s how I thought it worked: There’s one stateful field called _counter . We also have a Text widget that displays the value of _counter . Every time we want to update _counter , we also have to wrap it in an anonymous function and pass it to setState . Otherwise, the framework doesn’t know what was updated. Four months into my Flutter journey, I found out that assumption number three was not true . We do have to call setState when updating _counter , but there’s absolutely no need to do it in an anonymous callback. This: setState (() { _counter = _counter + 1 ; }) ; is ex",
+      "date": "2021-03-29"
+    }
+  ]
+}

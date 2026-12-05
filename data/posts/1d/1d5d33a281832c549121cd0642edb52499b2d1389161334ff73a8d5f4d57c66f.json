@@ -1,0 +1,23 @@
+{
+  "url": "https://ted.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://ted.dev/articles/2026/04/15/live-coding-journal-apr-15-2026/",
+      "title": "Live Coding Journal - Apr 15, 2026",
+      "description": "All the code I’m working on in my live coding stream is available at https://github.com/jitterted/jitterticket-event-sourced . Notes from the last two weeks of streams: Apr 2, 2026 Apr 6, 2026 Apr 7, 2026 Apr 13, 2026 Notes from Today’s Live Coding Session Coordinator and Concurrency This stream was mostly focused on transitioning to the new Projector design, where the DomainProjector is responsible for both caching its state (this speeds up handling new events) and tracking changes, or “delta” (so changes in its state can be easily persisted). It brought up some issues around what code is responsible for initializing the projector, i.e., loading its initial state. In the “old” ProjectionCoordinator , this was done in its constructor. I didn’t care for doing so much work in the constructor, i.e., catching up on possibly thousands of events if the projector is new, but it worked. Now that the ProjectionCoordinator seems to be dissolving, the initialization will move to some Factory-like",
+      "date": "2026-04-15"
+    },
+    {
+      "link": "https://ted.dev/articles/2026/04/13/live-coding-journal-apr-13-2026/",
+      "title": "Live Coding Journal - Apr 13, 2026",
+      "description": "All the code I’m working on in my live coding stream is available at https://github.com/jitterted/jitterticket-event-sourced . Notes from the last two weeks of streams: Mar 30, 2026 Apr 2, 2026 Apr 6, 2026 Apr 7, 2026 Notes from Today’s Live Coding Session Today’s stream was mostly mundane (and a bit frustrating) refactoring. At one point (around 1h32m) I did a revert to redo the refactoring as I had painted myself in a bit of a corner. One thing I did realize is that while the flush() method in the “new” Domain Projector returns the “delta” state, that state should not include the Checkpoint. The Checkpoint is a property of the Projector, not the state, so instead it should return Delta+Checkpoint, aka CheckpointedDelta . public abstract class NewDomainProjector < STATE , DELTA extends ProjectionDelta > extends EventHandler { public abstract STATE currentState ( ) ; /** * Returns any uncommitted changes in the projection, * clearing it as a result. * * @return uncommitted changes sinc",
+      "date": "2026-04-13"
+    },
+    {
+      "link": "https://ted.dev/articles/2026/04/07/live-coding-journal-apr-7-2026/",
+      "title": "Live Coding Journal - Apr 7, 2026",
+      "description": "All the code I’m working on in my live coding stream is available at https://github.com/jitterted/jitterticket-event-sourced . Notes from the last two weeks of streams: Mar 24, 2026 Mar 25, 2026 Mar 30, 2026 Apr 2, 2026 Apr 6, 2026 Notes from Today’s Live Coding Session Moving Away from Aggregate-Focused Types I started the stream innocently enough, renaming EventConsumer to the better-named EventStreamConsumer , since it is responsible for handling a potential Stream of Events, as shown by its interface: public interface EventStreamConsumer { void handle ( Stream < ? extends Event > eventStream ) ; } This better separates its responsibility from EventHandler , which is responsible for implementing individual handle() methods for specific Event types. You may have noticed that I dropped the generic EVENT type, replacing it with ? extends Event ). This is a step in moving away from an Aggregate-centric view of things, where a hierarchy of events relates to specific Aggregates. For examp",
+      "date": "2026-04-07"
+    }
+  ]
+}

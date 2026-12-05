@@ -1,0 +1,23 @@
+{
+  "url": "https://hacdias.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://hacdias.com/2026/11/29/retiring-keys/",
+      "title": "Retiring a Key Isn't Destroying It",
+      "description": "Recently, I added support for keys stored in an HSM or a vault at work. Before that, we only had software keys, encrypted at rest in our database. With an HSM, costs are higher, which means that properly retiring and destroying a key when it is no longer necessary becomes much more important. There are many advantages to using an HSM or a vault. Firstly, the key never leaves the backend: we only send the data to sign, it signs the data, and we get the signed version. Secondly, customers issuing official credentials need an HSM to meet higher security standards, and on-premise customers want their keys in their own HSM or vault. Signing is easy: you just integrate with the backend’s API and you get the data. The interesting part is managing the end of a key’s life. And the end of a key’s life is not one step, but two: retiring the key, which happens immediately and can be undone, and destroying it, which happens later and is permanent. When Can You Retire a Key? This brings an interesti",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://hacdias.com/2026/11/27/go-context-keys/",
+      "title": "A Go Gotcha: Context Keys Are Typed",
+      "description": "Today I want to describe a small bug I uncovered a few years ago at work. I was working on a naming system, akin to DNS, which allowed you to provide a TTL when publishing or updating a name. After some attempts at making the TTL larger, it always remained at 0. The flag wasn’t being honored! At this point, if you’re familiar with Go and read the title, you probably already know where this is going. Let’s start by saying that the CLI tool that received the option value and the library where all the naming magic happened are different packages, and this is how the CLI tool prepared the option to pass it down: type requestContextKey string ctx = context . WithValue ( ctx , requestContextKey ( \"ipns-publish-ttl\" ), * options . TTL ) And then, this is how the library tried to read that option: var ttlContextKey contextKey = \"ipns-publish-ttl\" v := ctx . Value ( ttlContextKey ) d , ok := v .( time . Duration ) Do you see the problem? I’m almost sure this is a common Go gotcha - ah! - and th",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://hacdias.com/2026/11/23/photos-more-room/",
+      "title": "Giving My Photos More Room",
+      "description": "A week or two ago, I decided to finally improve some small things around this website when it comes to photos. There were two things that were bugging me but, due to time constraints, I hadn’t done them yet. But what are these things, you may ask. The first one is a pre-computed masonry layout for my photo archive, and the other one is improved photo lightboxes. Pre-Computed Masonry Layouts The first improvement was tackling the photo archive in order to properly show the full photos. Before, I was using grid-lanes where available, otherwise defaulting to a grid of squares, just like the apps we know. Unfortunately, the only browser that supports grid-lanes out of the box is Safari, so most users were seeing cropped photos. While the support is improving, it’s still far from being Baseline . Chromium and Firefox have it behind a flag. Seeing Paul’s Photostream made it clear that it was possible to do this without JavaScript. The trick is computing all photo positions beforehand, such t",
+      "date": "2026-11-23"
+    }
+  ]
+}

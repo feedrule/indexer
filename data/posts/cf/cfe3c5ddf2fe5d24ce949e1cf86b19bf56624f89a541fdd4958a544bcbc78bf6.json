@@ -1,0 +1,23 @@
+{
+  "url": "https://riadnewitch.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://riadnewitch.bearblog.dev/30daysjs-18-tally-string-times-with-reduce/",
+      "title": "30daysJS-18 - Tally String Times with Reduce",
+      "description": "思路： 把字符串转为数字； 数字转为秒钟 秒钟重新计算小时分钟秒钟 数据处理： 获取节点伪数组，转为真数组； 使用 map 方法遍历真数组，返回元素节点的 dataset.time 属性值，组成新数组； 使用 map 方法遍历新数组，将每个属性值 使用 split() 方法分割成 [min,sec] 形式构成的数组； 对数组进行遍历，将 parseFloat() 当作回调函数使用，将字符串转成数字，返回数字组成的数组； 解构赋值：将数组内的两个元素分别赋值给 mins 和 secs 使用两个新变量计算总秒数，返回总秒数值，构成秒数值组成的新数组； 使用 reduce 方法遍历秒数值构成的新数组，计算所有元素累积在一起的值总秒数，最终返回一个数字。 处理数字，计算小时，分钟，秒钟时间。 <!DOCTYPE html> < html lang = \"en\" > < head > < meta charset = \"UTF-8\" > < title > Videos </ title > < link rel = \"icon\" href = \"https://fav.farm/✅\" /> </ head > < body > < ul class = \"videos\" > < li data-time = \"5:43\" > Video 1 </ li > < li data-time = \"2:33\" > Video 2 </ li > < li data-time = \"3:45\" > Video 3 </ li > < li data-time = \"0:47\" > Video 4 </ li > < li data-time = \"5:21\" > Video 5 </ li > < li data-time = \"6:56\" > Video 6 </ li > < li data-time = \"3:46\" > Video 7 </ li > < li data-time = \"5:25\" > Video 8 </ li > < li data-time = \"3:14\" > Video 9 </ li > < li data-time = \"3:31\" > Video 10 </ li > < li data-time = \"5:59\" > Video 11 </",
+      "date": "2026-02-13"
+    },
+    {
+      "link": "https://riadnewitch.bearblog.dev/30daysjs-16-mouse-shadow/",
+      "title": "30daysJS-16 - Mouse Shadow",
+      "description": "这个就更是纯数学了。 问题 核心坑点： 事件冒泡； offset是上级和下级之间的距离关系； 偏移量函数； text-shadow可以设定多个值。 核心思路： 我鼠标无论移动到哪，实际上改变的都是映射到偏移量正方形里点的坐标系。 问题一：事件冒泡+offset hero . addEventListener ( 'mousemove' , shadow ); let { offsetX : x , offsetY : y } = e ; if ( this !== e . target ) { x = x + e . target . offsetLeft ; y = y + e . target . offsetTop ; } this始终指向是事件绑定（也就是发生时）的Node节点对象，而e.target指向的是引发事件的那个嵌套层级最深的元素，二者不一定相等，导致二者的上级元素也不一定相等。 offset相关指的是上级和下级之间的距离关系，这可能就会出现x,y返回的是e.target和某一元素内部的距离，我们想要的是目标点和视口的距离关系，所以需要保证无论e.target在哪，返回的恒定为视口和目标点的距离关系。 x,y在判定之前已被赋值，是鼠标和事件触发元素内部的距离关系，之后判定内赋值，是加上了事件触发元素和上级元素之间的距离关系。 注意： offsetX, offsetY 和 offsetLeft, offsetTop 是不一样的： offsetX, offsetY 所属对象是 MouseEvent 事件对象； offsetLeft, offsetTop 所属对象是 HTMLElement DOM元素对象。 另外： 当一个事件发生在一个元素上，它会首先运行在该元素上的处理程序，然后运行其parent上的处理程序，然后一直向上到其他ancestors上的处理程序。 引发事件的那个嵌套层级最深的元素被称为目标元素,可以通过 event.target 访问。 问题二：偏移量 仔细观察我们要实现的效果图，便可以看出它们全是围绕着一个中心点旋转。 const xWalk = Math . round (( x / width ) * walk ) - ( walk / 2 )); 这两个变量： (x / width) * walk： x： 鼠标和视口最左边的距离；",
+      "date": "2026-02-05"
+    },
+    {
+      "link": "https://riadnewitch.bearblog.dev/30daysjs-15-localstorage/",
+      "title": "30daysJS-15 - LocalStorage",
+      "description": "这个练习的要求是： 输入文本， 点击按钮添加入指定区域； 点击todo单项，可以改变图片，表示完成或者未完成； 能够存入本地数据，刷新后依旧能显示之前写的todo。 我的写法 我之前练习的时候写过一个有本地保存功能的todo，所以这个不难。 所以我按照以前思路先写了一遍，这次试着多分解成几个函数，写完瞟了一眼老师答案感觉要遭，怎么这么短，不过我也明白原因，我之前写得非常命令式，添加就写“点击→创建→修改DOM→修改本地数据”，DOM和数据都混在一起了，于是就进行了修改，最终思路： 用户事件只会进行数据修改，所有修改数据先统计入本地储存，再用本地存储统一生成todo。 也就是看起来是用户操作了DOM，实际上在中间进行了一层转手，用户操作只调整了本地数据，本地数据生成DOM这点是不会受到用户操作影响的。 结果： const addItems = document . querySelector ( \".add-items\" ) ! ; const itemsList = document . querySelector ( \".plates\" ) ! ; const items = JSON . parse ( localStorage . getItem ( \"items\" ) as string ) || []; document . addEventListener ( \"DOMContentLoaded\" , render ); addItems . addEventListener ( \"submit\" , add ); itemsList . addEventListener ( \"click\" , iconChange ); function render () { itemsList . innerHTML = \"\" ; items . forEach (( item : any ) => { const li = document . createElement ( \"li\" ); li . dataset . id = item . id ; li . innerHTML = ` <input type=\"checkbox\" ${ item . isChecked } > <label></label> ${ item . content } ` ;",
+      "date": "2026-02-04"
+    }
+  ]
+}

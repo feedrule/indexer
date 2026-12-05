@@ -1,0 +1,23 @@
+{
+  "url": "https://lograker.app/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://lograker.app/blog/signing-in-to-aws-the-way-your-company-does",
+      "title": "Signing in to AWS the way your company does",
+      "description": "It started with a customer’s question A customer asked me whether LogRaker could follow the EC2 instances behind their load balancers, which come and go all day long as their Auto Scaling groups grow and shrink. It can’t yet (that’s what I’m working on next), but while I was planning it, I ran into something more basic first: how LogRaker signs in to AWS in the first place. Until now, an AWS Source signed in with an access key, either pasted into the Source’s editor or read from a profile in your ~/.aws/credentials . Both are long-lived keys, and plenty of companies don’t hand those out anymore (and for good reason). Instead they sign their people in through AWS IAM Identity Center , formerly known as AWS SSO, with the same company login they use for everything else. For those folks, LogRaker was a non-starter. And, full disclosure, I was still signing in to my own AWS account as root… yes, I know. So I fixed both: I set up IAM Identity Center for myself, and I taught LogRaker to use i",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://lograker.app/blog/every-log-line-in-columns-of-its-own",
+      "title": "Every log line in columns of its own",
+      "description": "The Message column did all the heavy lifting Until now, LogRaker split every log line into the same handful of columns: Time, Severity, Host, Process, and then Message, which got… well, everything else. For a syslog line that’s fine, but plenty of logs have a lot more going on. A web server’s access log has a client address, the request, a status code, a byte count and a user agent in every single line, and all of it ended up crammed into Message. So “show me every 404” meant typing a pattern into the Filter field and hoping it didn’t also match a response that happened to be 404 bytes long (it did, of course). So LogRaker 3.7 learned log formats. A format tells LogRaker how a log’s lines are laid out, and then each part of a line gets a column of its own that you can sort, filter, resize, move around or hide, just like the columns that were already there. Some logs it already knows A few kinds of logs are so common that LogRaker reads them without any setup: nginx and Apache access lo",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://lograker.app/blog/all-your-problems-in-one-place",
+      "title": "All your problems in one place",
+      "description": "Is anything broken right now? That’s the question I ask my logs most often, and for the longest time LogRaker made me answer it the hard way. My sidebar has the Cerbo GX with all its plugins, the Firebase backend, two Jetson Sources, AWS and so on, so finding out meant clicking through each Stream and scrolling for red lines. Monitors are great once you know what to look for, but they don’t help with the error you didn’t see coming. So LogRaker 3.5 got a Problems page, 3.6 polished it, and along the way plain old log files learned to tell an error from a warning. Problems Problems is the first row in the sidebar now. A yellow badge counts the warnings, a red badge counts the errors, and while error lines are coming in, a little red waveform beats beside them (you can’t miss it, and that’s the idea). Select it, and every error and warning of your running Streams shows up in one list, grouped and counted. Lines that say the same thing are one problem, even when the numbers, IDs and IP ad",
+      "date": "2026-11-26"
+    }
+  ]
+}

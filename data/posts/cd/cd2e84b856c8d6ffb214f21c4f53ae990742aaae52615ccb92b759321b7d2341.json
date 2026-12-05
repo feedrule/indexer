@@ -1,0 +1,23 @@
+{
+  "url": "https://andreimaxim.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://andreimaxim.com/posts/adding-simplecov-to-rails/",
+      "title": "Adding SimpleCov to Rails",
+      "description": "I've stopped using code coverage tools a number of years ago as the effort to maintain a test suite with 100% code coverage was quite significant, but nowadays the coverage report can be a useful tool when working with LLMs. Unfortunately, the recommended SimpleCov setup for Ruby on Rails does not work because Rails now uses a parallel test runners and SimpleCov needs to be setup accordingly, otherwise you'd get much lower coverage numbers than you'd expect. I've landed on this approach based on the template from Rails Templates , with a sightly different setup and ignoring the CI environment variable, because it can cause discrepancies . First, let's look at how the default Rails test/test_helper.rb file looks like: ENV [ \"RAILS_ENV\" ] ||= \"test\" require_relative \"../config/environment\" require \"rails/test_help\" module ActiveSupport class TestCase # Run tests in parallel with specified workers parallelize ( workers : :number_of_processors ) # Setup all fixtures in test/fixtures/*.yml",
+      "date": "2026-01-27"
+    },
+    {
+      "link": "https://andreimaxim.com/posts/alternatives-to-ruby-classes/",
+      "title": "Alternatives to Ruby classes",
+      "description": "I've noticed that many Ruby developers tend to suffer from \"classitis,\" as coined by John Ousterhout in his \"A Philosophy of Software Design,\" where there is an explosion of shallow modules (or, in our case, classes) instead of having fewer deep modules. I understand the general criticism that ActionController instances aren't really objects, but sure this can't be the best alternative : module Bookshelf module Actions module Home class Show < Bookshelf :: Action def handle ( request , response ) name = request . params [ :name ] response . body = \"Welcome to Bookshelf #{ name } !\" end end end end end It gets even worse when you consider the proliferation of the ServiceObject pattern in the Ruby and Rails codebases, which often looks like this: class BookCreator def self . call ( * args ) new ( * args ) . call end def initialize ( title : , description : , author_id : , genre_id : ) @title = title @description = description @author_id = author_id @genre_id = genre_id end def call creat",
+      "date": "2026-01-02"
+    },
+    {
+      "link": "https://andreimaxim.com/posts/benchmarking-with-ruby-on-rails/",
+      "title": "Benchmarking with Ruby on Rails",
+      "description": "One of the things I really enjoy about Ruby on Rails is that it has a lot of tiny conveniences that can speed up your workflow a lot. For example, I recently needed to quickly convert Markdown to HTML, but I wasn't sure which gem to use: a quick search revealed the venerable Redcarpet , which is mostly written in C, but also Commonmarker , which wraps a Rust library and provides some additional features. But which one to choose? Luckily, Rails makes it really simple to create a benchmark via a generator: bin/rails g benchmark markdown_parsing It should generate a markdown_parsing.rb file in the script/benchmarks folder with the following contents: # frozen_string_literal: true require_relative \"../../config/environment\" # Any benchmarking setup goes here... Benchmark . ips do | x | x . report ( \"before\" ) { } x . report ( \"after\" ) { } x . compare ! end Then add the Redcarpet, Commonmarker and Kramdown (as a baseline) gems to your Gemfile (plus benchmark-ips if it's not already in the",
+      "date": "2025-10-15"
+    }
+  ]
+}

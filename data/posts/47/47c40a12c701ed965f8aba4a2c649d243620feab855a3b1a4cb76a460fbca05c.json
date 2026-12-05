@@ -1,0 +1,23 @@
+{
+  "url": "https://oddlama.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://oddlama.org/blog/tracking-options-in-nixos/",
+      "title": "Tracking NixOS option values and dependencies",
+      "description": "There are thousands of options in NixOS, but as users, we usually only interact with a select few of them. Despite that, a huge amount of those options does influence the final result in some way. Have you ever wondered which of them were actually relevant for your specific system? If you are now asking yourself why you would need this information, think about what happens when you enable a random service, say services.immich.enable = true . Do you get new systemd services? A database maybe? Some nginx reverse proxy configuration? It's not super easy to tell without looking at the NixOS module definition. But even then, imagine the module is updated at some point. How do you know what will change when you update? Okay, you can dig through the git diff in nixpkgs and find out, too. But this is getting harder. Finally, think about what might happen when you decide to bump system.stateVersion . This requires careful consideration, as it may break your system. How do you know which of your",
+      "date": "2026-02-22"
+    },
+    {
+      "link": "https://oddlama.org/blog/bypassing-disk-encryption-with-tpm2-unlock/",
+      "title": "Bypassing disk encryption on systems with automatic TPM2 unlock",
+      "description": "Have you setup automatic disk unlocking with TPM2 and systemd-cryptenroll or clevis ? Then chances are high that your disk can be decrypted by an attacker who just has brief physical access to your machine - with some preparation, 10 minutes will suffice. In this article we will explore how TPM2 based disk decryption works, and understand why many setups are vulnerable to a kind of filesystem confusion attack. We will follow along by exploiting two different real systems (Fedora + clevis, NixOS + systemd-cryptenroll). # Examples commands used to enroll a key into the TPM. Whether your system is # suffers from this issue does not depend on which PCRs you choose here. systemd-cryptenroll --tpm2-pcrs=0+2+7 --tpm2-device=auto < devic e> clevis luks bind -d < devic e> tpm2 '{\"pcr_bank\":\"sha256\",\"pcr_ids\":\"0,1,2,7\"}' TL;DR: Most TPM2 unlock setups fail to verify the LUKS identity of the decrypted partition. Since the initrd must reside in an unencrypted boot partition, an attacker can inspec",
+      "date": "2025-01-16"
+    },
+    {
+      "link": "https://oddlama.org/blog/evaluation-time-secrets-in-nix/",
+      "title": "Evaluation time secrets in Nix: Importing encrypted nix files",
+      "description": "Dealing with secret values in NixOS is probably one of the first obstacles you come across when managing a NixOS-based server. In case you are not entirely familiar with the problem, the main issue is that any values part of a configuration file will inevitably end up in the nix store under /nix/store/<hash>... , and all of these paths are world-readable. However, there are different kinds of secret values: The classical \"true secrets\" which might be a private key, password, API token or something similar. There already are many great solutions to manage these, either by uploading them off-channel or by storing them in an encrypted form in the nix store via agenix or sops-nix . 1 But then there is also personally identifiable information (PII) like MAC addresses, domain names, your home address, etc. - and what I would call \"weak secrets\", like a properly hashed password. I would not want to disclose this information publicly, although it is not strictly a problem to do so. And having",
+      "date": "2024-09-22"
+    }
+  ]
+}

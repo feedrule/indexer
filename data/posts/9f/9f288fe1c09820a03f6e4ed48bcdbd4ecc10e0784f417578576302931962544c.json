@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.nil.im/atom",
+  "posts": [
+    {
+      "link": "https://blog.nil.im/?88",
+      "title": "Porting ObjFW to Windows 95",
+      "description": "With ObjFW already running on Windows 98 SE, many people would assume it also runs on Windows 95. However, this was not the case – until now. 👉 ObjFW on Windows 98 SE For starters, Windows 95 does not ship with msvcrt, which is the default libc used by MinGW when not using the new UCRT. msvcrt is included with Windows 98 and can be installed on Windows 95, however, since I eventually want to support Win32s, for which it has never been released, I decided to port ObjFW to crtdll. While there is the convenient “-mcrtdll=crtdll” switch in MinGW, it unfortunately does not work for ObjFW: It will still pull in libgcc_s_dw2-1.dll and friends, which are linked against msvcrt.dll, so that won't work. I ended up adding a new package to pkgsrc, called mingw-w64-i686-gcc-crtdll, which will default to crtdll and also links all compiler runtimes against crtdll.dll. With that out of the way, the porting fun begins. The first step was to port to crtdll.dll, which means not directly referencing any sy",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://blog.nil.im/?87",
+      "title": "An actual workaround for Oblivion Remastered crashing inside the Kvatch Oblivion Gate on Switch 2",
+      "description": "There are many posts on the internet describing supposed workarounds for Oblivion Remastered on Switch 2 crashing when spending some time in the Oblivion Gate in Kvatch. However, none of them work because people are just suggesting random things such as deleting old savegames that do nothing. Since multiple things crashing the game is not unlikely, I’ll describe my situation that I solved first: The time I could spend on the Planes of Oblivion was limited and would progress. Once reached, the game would crash. If e.g. I had 30 seconds to the crash and I would save after 10, when loading the save, it would still crash after 20. But it only would crash on the Planes of Oblivion. The proper workaround is rather easy – and unlike most supposed workarounds does not require an old savegame if you still have a few seconds until the crash. Run as fast as you can inside something – a cave, a tower, it doesn’t matter. Then wait for 72h in-game time using the waiting function. Every 72h, NPC stat",
+      "date": "2026-09-09"
+    },
+    {
+      "link": "https://blog.nil.im/?86",
+      "title": "Building a MorphOS cross-compiler using pkgsrc",
+      "description": "Recently, I've been working a lot on the GCC port for MorphOS. That is because I want to build ObjFW as .library for MorphOS. Unfortunately, the baserel support in GCC for MorphOS is completely broken as of the 3.20 SDK. But the good news is that with a bunch of GCC patches, I got it to work and objfw.library now ships as part of the MorphOS 3.21 beta. However, the MorphOS 3.21 beta is not public, and neither is its beta SDK which includes my fixes. So that poses a problem for anyone who wants to build baserel code for MorphOS. Since I use pkgsrc myself to build a cross-compiler and am one of many pkgsrc developers, I have imported all required patches into pkgsrc – making the pkgsrc package the only publicly available cross-compiler with those patches at the time of writing. As a result, whenever I have been asked how to build a cross-compiler for MorphOS, I have just pointed to pkgsrc. However, most people are unfamiliar with pkgsrc, making it seem more difficult than it needs to be.",
+      "date": "2026-09-01"
+    }
+  ]
+}

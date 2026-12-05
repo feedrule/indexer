@@ -1,0 +1,23 @@
+{
+  "url": "http://atinkerslog.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "http://atinkerslog.blogspot.com/2026/04/local-llm-debian-12-3060-llamacpp-and.html",
+      "title": "Local LLM: Debian 12, 3060, llama.cpp and Qwen3.6",
+      "description": "First step in getting started with local llm/agents. All starts with CUDA. Look up Debian 12 instructions: https://wiki.debian.org/NvidiaGraphicsDrivers#CUDA_toolkit First update CUDA drivers. Latest is: Driver Version: 595.58.03 https://developer.nvidia.com/datacenter-driver-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian&target_version=12&target_type=deb_local Then update toolkit to the latest, 13.2. Then find that the latest does not work with my card: -- Detecting CUDA compiler ABI info - failed -- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc -- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - broken CMake Error at /usr/share/cmake-3.25/Modules/CMakeTestCUDACompiler.cmake:103 (message): The CUDA compiler \"/usr/local/cuda/bin/nvcc\" is not able to compile a simple test program. It fails with the following output: Change Dir: /data/agents/llama.cpp/build/CMakeFiles/CMakeScratch/TryCompile-AKeftu Run Build Command(s):/bin/gmake -f Makefile cmTC_",
+      "date": "2026-07-15"
+    },
+    {
+      "link": "http://atinkerslog.blogspot.com/2026/06/sandboxed-aigent.html",
+      "title": "\"Sandboxed\" AIgent",
+      "description": "Since the last post, I have been wondering how best to run a local agent in a 'sandboxed' environment. Ideally, I would have loved a VM. But #*^#^&_ nvidia does not allow CUDA on a VM. After an hour or so fiddling with docker, I just resorted to creating a dedicated ai user. Put that user in a 'no-internet' group. And after a bit of back and forth with an LLM used nftables to dynamically control internet access for this group: > cat /etc/nftables.conf #!/usr/sbin/nft -f flush ruleset table inet filter { # Define the set using the proper 'gid' type set blocked_groups { type gid elements = { \"no-internet\" } } chain input { type filter hook input priority filter; } chain forward { type filter hook forward priority filter; } chain output { type filter hook output priority filter; # Allow local loopback traffic oifname \"lo\" accept # Block any group currently inside the 'blocked_groups' set skgid @blocked_groups drop } } Then for my main user, added this: alias netonai 'sudo nft delete eleme",
+      "date": "2026-06-03"
+    },
+    {
+      "link": "http://atinkerslog.blogspot.com/2026/04/spoiling-ipl-highlight-spoilers.html",
+      "title": "Spoiling IPL highlight spoilers",
+      "description": "I enjoy watching IPL highlights. (side rant: wish they were longer! You never get to see the best bowler in action at all :(). I HATE the IPL highlights page since it gives away the winner in the thumbnail. You have no idea how much this pisses me off. So much that I finally did something that gives the hacker spirit deep inside me somewhere a warm glow. Added this to my uBlock origin filter: ||documents.iplt20.com/ipl/assets/images/default-thumbnail-bg.webp$image ||brightcove.iplt20.com/output/input/*.jpg$image www.iplt20.com##[id^=\"show_for_video_\"] www.iplt20.com##[id^=\"show_for_image_\"] And now, no more spoilers!",
+      "date": "2026-04-28"
+    }
+  ]
+}

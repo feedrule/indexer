@@ -1,0 +1,23 @@
+{
+  "url": "https://bryananthonio.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://bryananthonio.com/blog/what-i-learned-from-load-testing-vllm-on-colabs-free-t4-gpu/",
+      "title": "What I Learned from Load Testing vLLM on Colab's Free T4 GPU",
+      "description": "I recently benchmarked a vLLM server on Colab’s free T4 GPU to learn more about how LLM inference pipelines work. From this experience I learned one key principle: tuning the workload of an inference server requires making a tradeoff between latency and throughput. Contents # Setup Colab Notebook Running the Inference Server Results Takeaways and Future Work Setup # Colab Notebook # All of the relevant code I used for this is in this Colab notebook . Running the Inference Server # In Colab I ran a vLLM inference server on a T4 GPU. I configured the inference server to serve requests using the Qwen/Qwen2.5-0.5B-Instruct model. Because the notebook uses a Python runtime, you can run the server itself using a subprocess: { this.classList.remove('copied'); this.setAttribute('aria-label', 'Copy code to clipboard'); this.title = 'Copy code to clipboard'; }, 2000); \"> Copy code Copied server = subprocess. Popen ( [ \"vllm\" , \"serve\" , \"Qwen/Qwen2.5-0.5B-Instruct\" , \"--dtype\" , \"half\" , \"--max-",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://bryananthonio.com/blog/testing-bm25-against-embeddings-on-49-questions-about-my-blog/",
+      "title": "Testing BM25 Against Embeddings on 49 Questions About My Blog",
+      "description": "I tested 7 retrieval methods on 49 questions about my blog to see which ones ranked relevant posts the highest. Surprisingly, the choice of the algorithm didn’t matter as much as I expected as almost every retriever had the right post in its top 3 rankings for most of the questions. What I found most interesting is that each retriever struggled on questions with a temporal component, where only a newer post had the right answer. Contents # How I Set Up the Evals Github Repo Retrieval Algorithms Corpus Eval Questions Retrieval Metrics Results The Case For Using Embeddings Retrievers Struggle with Current-State Questions Final Thoughts How I Set Up the Evals # Github Repo # You can find all of the code I used to set up my evals here in this Github repo . Retrieval Algorithms # I used the following algorithms to retrieve relevant blog posts and rank them in order of relevancy for each query: BM25 (bm25s) , using Lucene’s 33 English stopwords plus a Snowball stemmer. bge-m3 (568M) , a clas",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://bryananthonio.com/blog/straight-line-predicts-how-fast-my-laptop-generates-llm-tokens/",
+      "title": "A Straight Line Predicts How Fast My Laptop Generates LLM Tokens",
+      "description": "My previous post ended on a cliffhanger. For the model Qwen2.5-0.5B, I found that the time per output token (TPOT) was roughly 9 ms for different prompt sizes. But I didn’t have an explanation for why. I’ve since learned that in the decode phase for large language model (LLM) inference the primary bottleneck is memory bandwidth, the rate at which the GPU reads LLM model weights from RAM. To explore this, I measured the TPOT of six models of varying sizes on my laptop. Contents # The Memory Bandwidth Bottleneck TPOT vs Model Size How I Measured This Caveats of This Measurement What I Took Away From This The Memory Bandwidth Bottleneck # In LLM inference, the decode phase produces one token at a time. Each time, the weights have to be streamed from RAM to the GPU chip, where the next token is computed. In other words, to generate N N N tokens, you’d have to re-read the model weights N N N times. This is because the GPU chip has a limited amount of memory, on the order of kilobytes or meg",
+      "date": "2026-11-13"
+    }
+  ]
+}

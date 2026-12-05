@@ -1,0 +1,23 @@
+{
+  "url": "https://douglascuthbertson.com/index.xml",
+  "posts": [
+    {
+      "link": "https://douglascuthbertson.com/2026/09/sqlite-performance.html",
+      "title": "Sqlite Performance",
+      "description": "This is just a short note about how I learned that SQLite performance can be improved by using the write-ahead log (WAL) instead of the default rollback journal, and one transaction per test suite instead of one per test case. Basically, WAL makes a huge difference. One transaction per test suite instead of one per test case provides an additional improvement, though no where near what WAL does. I originally designed Faultline for testing code written in C. Test results are recorded in an SQLite database. My local copy of the repo used to be on a SSD, and I hardly noticed how much longer test runs were taking to complete as I added test suites and other code to support C++ code. Sadly, the SSD started failing, so I moved the repo to a HDD and noticed tests were taking significantly longer to complete. I know HDDs are much slower than SSDs, but the additional time per test run seemed out of proportion with the move. Long story short, I learned that setting the synchronization mode in SQ",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://douglascuthbertson.com/2026/03/a-simple-unit-test-framework.html",
+      "title": "A Simple Unit Test Framework",
+      "description": "Over the past few years, I created Basic Unit Test (BUT), the simplest possible unit-test framework for C code that I could think of. I had one important criterion for it, and that was the code for the test driver had to be separate from the code for the test suites. I didn’t want to tie each test suite to a specific driver. I wanted the flexibility to write different drivers, possibly with different features, to be able to load and run the test suites. Contents Overview Test Cases Test Suites Exceptions and Assertions Reasons State Environment Throwing and Catching Context The Exception Context Problem Summary Overview Any unit-test framework needs to define its test suites, test cases, and a way to detect, collect, and report errors. Let’s start with how test cases are defined and then see how they are collected into a test suite. Test Cases A test case needs a test function and optionally a setup and cleanup function. I found it convenient to define them with a macro and a typedef:",
+      "date": "2026-03-29"
+    },
+    {
+      "link": "https://douglascuthbertson.com/2025/01/writing-a-unit-test-framework-in-c.html",
+      "title": "Writing a Unit Test Framework in C",
+      "description": "The C programming language was one of the first programming languages I ever learned (after learning Basic, APL, and Fortran). I haven’t written much in C lately and I miss it, so I decided I needed a project to write C on a regular basis. One of the problems with writing C code is making sure it does what you intend it to do. I’ve made lots of mistakes in the past, and I’d like to reduce their likelihood a little. One way to do that is to test code thoroughly, so a unit-test framework would be useful. There are already lots of test frameworks out there, like Check , CUnit , and CuTest . Some of them look great, but I think that the experience of writing my own will be a gentle way to get back into a regular habit of writing C. Contents Goals Resources What Came Next I should note that I don’t have Linux. I use Windows, and so I need code that compiles and runs there. That said, Check looks great, but the tutorial jumps to using Autotools . I just can’t relate to that with my Windows d",
+      "date": "2025-01-31"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://samasaur1.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://samasaur1.github.io/blog/notifying-on-failed-systemd-services",
+      "title": "Notifying on failed systemd services",
+      "description": "I manage a fair number of machines, which can make it hard to notice when services fail, especially if they aren’t user-facing (e.g. periodic backups). Fortunately, I run a notification service (cliff, post to come) that makes it trivial to be informed when things go wrong. I’m using NixOS to configure these machines, so I’ll start by giving the config I ended up with and then explain it in detail: # Set up service that will notify on failed services systemd . services . \"notify-failure-of-systemd-service@\" = { description = \"Notify that service %i has failed\" ; serviceConfig = { Type = \"oneshot\" ; }; script = '' ${ lib . getExe pkgs . curl } cliff/send -d \"title=$1 failed on ${ config . networking . hostName } \" '' ; # %i is the argument to this template service, which as you can see in the drop-in below is set to %N # %N is the full unit name but with the type suffix (`.service`) removed. It's also what's used in the # example on the man page, so there was no way I was diverging from",
+      "date": "2026-02-08"
+    },
+    {
+      "link": "https://samasaur1.github.io/blog/multiple-vpns-on-nixos",
+      "title": "Multiple VPNs on NixOS",
+      "description": "Back in July, I wrote a post on how to set up split tunneling between Tailscale and a WireGuard VPN — in my case, Mullvad — on macOS. In general, it worked as desired, with all traffic going through Mullvad, except for Tailscale traffic. However, there were some limitations: I had to disable Tailscale DNS in order to prevent DNS leaks, so I had to access Tailscale hosts via their Tailscale IP addresses; I had to manually clear the DNS settings on all my interfaces after disconnecting from the VPN; and crucially, I never completely trusted that the VPN setup was leak-free. Let’s see if we can do better this time. Before we begin, I want to note that my goals for the VPN setup on this Linux machine are not exactly the same. In this case, I’m considering three types of traffic instead of two. First, Tailscale traffic, which should go over Tailscale (and Tailscale DNS should work properly); second, normal traffic, which simply goes out over the Ethernet interface; and third, “VPN traffic”,",
+      "date": "2024-02-09"
+    },
+    {
+      "link": "https://samasaur1.github.io/blog/previewing-pending-comments",
+      "title": "Previewing Pending Comments",
+      "description": "When I originally added comments to the blog , commenters didn’t see any indicator that comments went through. This was understandably confusing, so I decided to show a message saying that the new comment was pending. I’ve gone through a couple versions, and I’m reasonably happy with what I ended up with. version one: “comment pending” In the initial version , I simply added a hidden div that said “Your comment is now pending!” in the list of comments, and set the redirect URL to show that message: commit 82f2eaafe9115ce73ef8d700401696621f2b3b39 Author: Sam <30577766+Samasaur1@users.noreply.github.com> Date: Wed Nov 15 12:46:56 2023 -0800 Add 'comment pending' (see #44) diff --git a/_includes/comment-new.html b/_includes/comment-new.html index 1f53103..23dd4c2 100644 --- a/_includes/comment-new.html +++ b/_includes/comment-new.html @@ -1,7 +1,7 @@ <h3>Respond to this</h3> <form action=\"/fake\" method=\"post\" id=\"commentform\" class=\"form-horizontal\"> <fieldset id=\"commentfields\"> - <input",
+      "date": "2023-12-19"
+    }
+  ]
+}

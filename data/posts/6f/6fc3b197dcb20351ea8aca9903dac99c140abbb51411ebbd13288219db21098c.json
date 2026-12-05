@@ -1,0 +1,23 @@
+{
+  "url": "https://lea.codes/rss.xml",
+  "posts": [
+    {
+      "link": "https://lea.codes/posts/2026-08-06-getting-started-with-cmake/",
+      "title": "Getting started with CMake",
+      "description": "Usually, I'm a web developer with a focus on web standards and accessibility, but from time to time I write C++ or even C code. It's what I grew up with and still enjoy. Yet, going beyond small programs is often where I struggle. How do I build a project with more than one file? How do I manage dependencies? How does cross-platform development work? There are differences between Windows and UNIX-like environments. Also, different compilers use different project formats. That's where CMake comes into play. Build systems Before getting to CMake, it's worth being clear about what a build system actually does: it turns your source files into an executable (or library). it invokes the compiler and linker in the right order it only rebuilds what actually changes. This matters once the project gets bigger. A few common ones: Make, driven by Makefiles, the classic unix tool Ninja, a newer and faster alternative to Make MSBuild, what Visual Studio projects use Xcode, for Apple platforms Each of",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://lea.codes/posts/2026-01-21-eleventy-sorted-collections/",
+      "title": "Eleventy: Sorted Collections",
+      "description": "Ever wanted to have more control over how your Eleventy collections are sorted? By default, Eleventy sorts collection items by date. This is a perfect default for blog sites. Right now, I'm building more of a knowledgebase/book kind of thing. And date is not the most important criteria to sort all articles. Though, it's still useful to display the most recent edited articles at some place. Nevertheless, I wanted my collection to be the in the same order as they occur in my table of content file. Which happens to be the root src/index.md in my case. Also, I didn't want to maintain the order by frontmatter or additional json data. This is why I built something that parses the file and creates a sorted collection from collection.all , sorted by occurrence in my TOC file: async function createSortedCollection ( eleventyConfig ) { const src = await readFile ( 'src/index.md' , 'utf8' ) ; const linkRegex = / \\[.*?\\]\\((.*?)\\) / g ; const hrefs = [ './src/index.md' ] ; let m ; while ( ( m = lin",
+      "date": "2026-01-21"
+    },
+    {
+      "link": "https://lea.codes/posts/2026-01-16-eleventy-autopopulating-the-title-variable-from-the-template/",
+      "title": "Eleventy: Autopopulating the title variable from the template",
+      "description": "One very common way to provide a title in Eleventy is by using frontmatter data inside the template. For example, this looks like in the following code snippet: --- title : Hello World --- # {{ title }} Lorem ipsum is a pretty cool dummy text dolor sit amet. Sometimes, I want to provide the title by just adding an h1 to my markdown. It's less verbose: # Hello World! Lorem ipsum is a pretty cool dummy text dolor sit amet. This has the downside that there is no title variable populated which I can reuse to fill my <title> tag in my layout file. Using an eleventyComputed variable as title So, I found a way to make that work via an eleventyComputed. Since version 3, eleventy provides the raw input in the eleventy supplied data . The raw input is the unprocessed unparsed template body minus the template's frontmatter. So, you can provide a computed title variable. When the input file format is markdown, it is parsed via a regular expression: eleventyConfig . addGlobalData ( \"eleventyCompute",
+      "date": "2026-01-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://tperm.xyz/atom.xml",
+  "posts": [
+    {
+      "link": "https://tperm.xyz/hotpath/",
+      "title": "Profiling Inference (hotpath)",
+      "description": "Two teams are running the same model on the same hardware. Team A's p99 time to first token (TTFT) is 340ms. Team B's is 1.2 seconds. Both are using vLLM (an inference server for LLMs) with default settings. Team B has been tuning batch size for a week. The difference isn't the hardware or the model, but rather that Team A knows their workload is prefill-heavy and their KV cache is hitting 90% utilization at peak. Team B doesn't know either of those things. The standard tools don't surface this. Client-side benchmarks give you one end-to-end number. Server logs are hard to correlate with what the GPU was actually doing. Nsight Systems, NVIDIA's system-wide profiler, records everything but produces binary timelines designed for manual inspection in a GUI, not for extracting per-request numbers from a live server. hotpath connects three sources: the GPU kernel trace, the server's internal metrics, and client-side timing. It tells you where your time goes whether that's prefill or decode.",
+      "date": "2026-04-08"
+    },
+    {
+      "link": "https://tperm.xyz/unbound/",
+      "title": "Unbound (KernDiff)",
+      "description": "I've been getting into CUDA for the past month, and profiling GPU kernels (functions that run in parallel on the GPU) always felt painful. You run NSight Compute (NCU, a kernel profiling tool for debugging), on v1, stare at the metrics, run NCU on v2, then try to hold both profiles in your head simultaneously. AMD actually ships a tool for this, ROCm Compute Profiler has a baseline comparison mode, but it's a GUI backed by Grafana and MongoDB, targets MI-series accelerators, and assumes you're running a full high-performance compute profiling pipeline, not comparing two .cu files. As such, I built KernDiff : a CLI tool that takes two kernels, compiles and profiles both, and produces a structured diff of GPU performance metrics. The design is close to that of hyperfine or benchcmp . In action Let's take two kernels, an unfused Mamba SSD pipeline (3-kernel pipeline) vs. a single-pass fused version (a single kernel) on A10G: v2 is 1.14x faster (214.1us -> 188.4us) [v1: 214-259us ±5% v2: 1",
+      "date": "2026-03-22"
+    },
+    {
+      "link": "https://tperm.xyz/mamba-2-triton/",
+      "title": "Rewriting the Mamba-2 SSD Layer in Triton",
+      "description": "Mamba has been a key figure in the topic of efficiency; the SSD layer is a linear recurrence that scales better than attention at long contexts. The recurrence itself is sequential, each hidden state depends on the previous one. Unrolling the computation shows a parallel prefix scan, and the implementation recognizes this at the algorithm level and parallelizes across chunks, but inside each chunk it still processes timesteps sequentially. As such, I rewrote the SSD level in Triton to exploit the within-tile parallelism. Math The recurrence is: h t = A t h t − 1 + B t x t y t = C t h t where A t is a scalar decay per head, B t projects input into state space, and C t reads out. This is sequential, h t depends on h t − 1 , but unrolling it changes it to h t = gate t h 0 + ∑ s = 1 t gate t , s B s x s gate t , s = ∏ k = s + 1 t A k gate t , s is the cumulative decay from timestep s to t, it controls how much the past input at position s still matters by the time we reach t . If the decay",
+      "date": "2026-03-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://frostillic.us/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://frostillic.us/blog/posts/2026/11/3/using-target-files-for-maven-dependencies-in-eclipse-and-tycho",
+      "title": "Using Target Files for Maven Dependencies in Eclipse and Tycho",
+      "description": "Over the years, one of my big bugbears when dealing with building Domino-targeting projects has been wrangling the OSGi dependencies in a way that is usable in both Maven+Tycho and Eclipse. I first posted about this over a decade ago and realistically the techniques I've used haven't changed much since then. I eventually settled on the p2-maven-plugin route to make a pool of customized dependencies and talked about it in the context of the XPages JEE project , but it's otherwise not changed much. It's been a combination of using the generate-domino-update-site project to make a pool of the proprietary Domino/XPages bundles and then p2-maven-plugin to build a pool for the open-source ones that are either already OSGi-friendly or need some tweaking. The Change In the intervening years, though, a couple things have improved. The core improvement is that .target files (one of the mechanisms that Tycho and Eclipse can use to gather the dependencies) have gained the ability not just to inclu",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://frostillic.us/blog/posts/2026/7/29/configuring-a-domino-oidc-provider-with-one-touch-setup",
+      "title": "Configuring A Domino OIDC Provider With One-Touch Setup",
+      "description": "HCL released Fixpack 1 for 14.5.1 the other day, and they decided to toss in a few features . While I imagine the RAG thing had a bunch of people clamoring for it and the proxy port one is a natural small feature to add, the addition to One-Touch Setup stands out a bit. It gains a new property in the configuration JSON but has a pretty-limited scope: it lets you stash a created document's UNID and use it in another doc . I'm not sure what other use cases people have had for this, but I actually had one specific one that this surprisingly solves: configuring Domino as an OIDC Provider and registering a client. The documents involved in this are a bit unusual in that the Provider document references a Web Site document (from names.nsf) by UNID and not name or host, while the Registered Client document references the Provider document (in the same NSF) by UNID but not as a response document. I've had a couple cases where I want to stand up a reproducible Domino OIDCP server container for",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://frostillic.us/blog/posts/2026/6/21/developing-jakarta-apps-via-nsf-file-server-take-2",
+      "title": "Developing Jakarta Apps Via NSF File Server, Take 2",
+      "description": "Just about a year ago today, I posted about some tinkering I was doing with the then-new support in the NSF File Server for live modifying the files in the virtual \"WebContent\" folder of an NSF. Early Tinkering With that post, I was going the route of developing a project with Maven and then SCP'ing up the build results. That worked for an initial push, but had some big caveats. For one, it took deploying the entire app with every change. The other, bigger problem was that it wouldn't delete files that were no longer part of the app, so old pages and classes would float around until you went in and deleted them. If you're using a normal SFTP server, you would solve a lot of that with rsync (or could , until it started getting gunked up ), but that would be a difficult thing to implement with the virtual filesystem I'm using in the server project. I also looked a bit into using SSHFS via macFUSE , but hit some trouble where stored files would be truncated by a few bytes. It's possible t",
+      "date": "2026-06-21"
+    }
+  ]
+}

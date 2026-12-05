@@ -1,0 +1,23 @@
+{
+  "url": "https://mdleom.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://mdleom.com/blog/2026/11/13/acme-openwrt-cloudflared/",
+      "title": "Obtain HTTPS/TLS certificate in OpenWRT using acme.sh and cloudflared",
+      "description": "OpenWRT offers a user-friendly way of getting a valid public CA-signed HTTPS/TLS certificate from ACME-compatible CA (e.g. Lets Encrypt, ZeroSSL, etc), through a user guide and a LuCI app . This enables the router’s web portal ( http://192.168.1.1 ) to be secured with HTTPS without using self-signed CA. While this makes the process of getting a certificate quite trivial, except for DNS-01 validation method, every other methods require opening up an inbound port. Opening up inbound port can be avoided by using a reverse tunnel such as Cloudflare Tunnel available to free account. I am currently using Cloudflare Tunnel to host this blog and previously utilised it to SSH into my web server (which I later replaced with Tailscale ). This post is about using it to complete domain verification through HTTP-01 challenge. The custom domain to be used for the TLS certificate should be already hosted on Cloudflare, a requirement for the Cloudflare Tunnel. I use custom.example.com as illustration,",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://mdleom.com/blog/2026/07/30/dns-dhcp-logs-openwrt/",
+      "title": "Monitor traffic in OpenWRT using rsyslog",
+      "description": "I have several devices (e.g. vacuum cleaner , home battery ) that I connect them to untrusted network separated from the main network. Recently, I was interested to know the internet domains and ports that they use. In this setup, I log DNS queries to local rsyslog server which then save to an external USB drive. From NAT table I can track the destination ports, so I use cron to take a copy of filtered “/proc/net/nf_conntrack”. From the logs, I use scripts to create a summary of internet connections. Create a new network and link to wifi ssid § Here is how I create a separate network without VLAN because I don’t need the untrusted network to talk to the main network and vice versa. When referring to LuCI web, I will be using /admin/network/network to refer to http://<router-address>/cgi-bin/luci/admin/network/network . Save & Apply in each step. In LuCI, Network > Interfaces (“/admin/network/network”) > Interfaces tab > Add new interface. Name: untrustedlan Protocol: Static address Dev",
+      "date": "2026-11-05"
+    },
+    {
+      "link": "https://mdleom.com/blog/2024/10/12/nts-openwrt/",
+      "title": "Configuring NTS in OpenWRT",
+      "description": "Network Time Security (NTS) is a security extension to the Network Time Protocol (NTP) to provide integrity and authenticity using TLS, and other features . Despite the use of TLS, NTS does not provide confidentiality as the NTP data itself is not encrypted. Other security extension (unrelated to NTP) like DNSSEC also does not provide confidentiality because the DNS data is not encrypted. Even TLS itself is not fully encrypted because Client Hello is still sent in the clear, at least until Encrypted Client Hello is standardised. Back to OpenWRT, first SSH into the device. Disable sysntpd so that there is only one NTP client. service sysntpd stopservice sysntpd disableuci set system.ntp.enabled=\"0\"uci commit system Append these lines to “/etc/rc.local” so that it stays disabled even after firmware upgrade. service sysntpd stopservice sysntpd disable Install chrony-nts package, chrony package does not support NTS. apk updateapk add chrony-nts Disable NTP in chrony. uci set chrony.@pool[0",
+      "date": "2026-11-05"
+    }
+  ]
+}

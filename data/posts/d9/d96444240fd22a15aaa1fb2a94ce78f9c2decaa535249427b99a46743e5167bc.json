@@ -1,0 +1,23 @@
+{
+  "url": "https://www.sinasamaki.com/rss/",
+  "posts": [
+    {
+      "link": "https://www.sinasamaki.com/animate-degree-as-state-in-jetpack-compose/",
+      "title": "Animating Angles in Jetpack Compose",
+      "description": "I have been running into a very particular problem when animating degrees within a 360° range. Intuitively, we know that the shortest distance between 350° and 10° is only 20°, going through the 0° line. But when we use animateFloatAsState , it will unnecessarily go the long way around. In this short article, we will create animateDegreeAsState which will give us a smooth rotation all around the dial. 0:00 / 0:02 1× The problem var dragAngle by remember { mutableFloatStateOf(0f) } val dialRotation by animateFloatAsState(dragAngle) Dial(rotation = dialRotation) When we use animateFloatAsState to animate an angle, we pass in a target value for the animation to aim for. But when we cross over from 359° to 0°, the function rightfully animates the longer way, since it does not know the relationship between these numbers. Visually, it causes an unpleasant whipping rotation to get to the target value. You can see this on the left, in the video below. 0:00 / 0:03 1× We instead want the behavio",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://www.sinasamaki.com/made-in-compose-airbnb-month-picker-dial/",
+      "title": "Made in Compose: Airbnb Month Picker Dial",
+      "description": "In a past update, Airbnb added a month dial picker in their app that let users choose a month duration in the most delightful way. Let's learn how to recreate that using my ChromaDial library. The Dial For the initial setup, let's create a dial with a range that matches up with Airbnb's version. They have 12 segments for a total of 12 months, so we will have an interval of 30º (360÷12). But it has a lower bound of 1, so that a user can't pick 0 months. Because of this, we will set startDegrees to 30º, and the total sweep to be 330º (360º - 30º). That way, the starting point will be 1 month, at the 1 o'clock position, and 12 months will be at 12 o'clock. We'll just keep in mind we will need to add this 30º, for the active section. Finally valueRange will give us automatic mapping for our 12 month range. var degree by remember { mutableStateOf(90f) } val animatedDegree by animateFloatAsState(targetValue = degree) Dial( degree = animatedDegree, onDegreeChange = { degree = it }, sweepDegre",
+      "date": "2026-04-17"
+    },
+    {
+      "link": "https://www.sinasamaki.com/how-to-create-custom-dials/",
+      "title": "How to create custom Dials",
+      "description": "In the last article , I introduced you to my new library, ChromaDial . Now let's learn how to go beyond the default and create custom, delightful dials. Thumb The thumb is one of the two major components of the Dial. It is the movable part that the user drags along the dial circumference to change the degrees. We can define it through the thumb argument in Dial , like this: Dial( degree = degree, onDegreeChange = { degree = it }, thumb = { Box( Modifier .size(32.dp) .background(Lime500.copy(alpha = .4f), CircleShape) .border(2.dp, Lime400, CircleShape) ) } ) This gives us a circular green thumb that automatically moves along the track as the user drags it. 0:00 / 0:03 1× Drag & Hover effects When the user interacts with the Dial, it's best to add some animation to make it feel tactile and responsive. We can do this by reacting to hover and drag events through MutableInteractionSource . We can simply create one and pass it in to the Dial , like most other interactive Composables. Then,",
+      "date": "2026-03-14"
+    }
+  ]
+}

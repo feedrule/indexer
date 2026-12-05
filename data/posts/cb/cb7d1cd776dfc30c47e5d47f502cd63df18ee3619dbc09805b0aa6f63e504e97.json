@@ -1,0 +1,23 @@
+{
+  "url": "https://cerberix.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://cerberix.org/blog/2026-11-29-krellix-1-0-rc1/",
+      "title": "Krellix 1.0 RC1 is here",
+      "description": "Your desktop. Your servers. One glance. The first release candidate for Krellix 1.0 is ready to try. It brings the spirit of GKrellM to a compact, themeable monitor that can watch your own machine and remote servers side by side. Get Krellix 1.0 RC1 and see the release highlights . The release includes signed pacman, DEB, and RPM packages, native Intel and Apple silicon Mac builds, and a portable Windows preview. Optional plugins are separate downloads. This is an opt-in test release, not a replacement for your current update channel. The final stretch to 1.0 is about finding the bugs that only show up in daily use. Try your own themes and settings, leave a local and remote window running, and check what happens after a reconnect. If you hit a problem, let us know on GitHub .",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://cerberix.org/blog/2026-04-26-krellix-remote-mode-and-docker0/",
+      "title": "krellix remote-mode fixes, and the docker0 puzzle",
+      "description": "Spent today on krellix — the Qt 6 system monitor I've been rebuilding in the spirit of GKrellM. A handful of real bugs surfaced once I started actually using --host mode in anger to watch the VPS from cerberix, plus a more interesting puzzle around how Linux bridges count traffic that's worth writing up. What landed today One commit, seven files, all addressing things that were quietly broken in --host mode. The 5-minute disconnect loop The daemon ( krellixd ) was kicking every healthy client every 5 minutes. The protocol is one-way — server pushes JSON samples on a timer, client never replies — so the server's idle timer (which only reset on client → server reads) always fired, and the connection got force-closed with idle timeout . The client reconnected, the cycle repeated. Fix: reset the idle timer on the socket's bytesWritten signal instead. When the kernel actually flushes a sample to the client, that's proof of life. A hung client whose kernel buffer fills up still doesn't fire",
+      "date": "2026-04-26"
+    },
+    {
+      "link": "https://cerberix.org/blog/2026-04-24-cerberix-extra-pacman-repo/",
+      "title": "A pacman repo for the Cerberix personal toolbox",
+      "description": "Shipped something I've wanted for a while: a proper pacman repository for the personal tools that used to get copy-pasted into every Cerberix install. The repo is called cerberix-extra . It's a sibling to the (still empty) cerberix repo that'll eventually hold the distro's own packages once Shield, Connect and the installer get proper PKGBUILDs. Everything is GPG-signed with the same key that signs the ISOs. What's in it Five tools, all my own, all things I actually use: netscope — a network-and-process monitor TUI. Think htop crossed with netstat, with theming and 58 distro logos for the sysinfo page. swapwatch — smart swap monitor that actually identifies the real culprit process before blindly restarting monitored services. Tokyo Night theme out of the box. modsentry — a real-time ModSecurity log monitor that lets you block abusive IPs via iptables right from the terminal, with an audit trail. fuzzytail — tail replacement in Rust with split-pane monitoring, syntax highlighting, and",
+      "date": "2026-04-24"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://josephscott.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://josephscott.org/blog/2026/09/type-casting-and-null-coalescing-precedence-in-php/",
+      "title": "Type Casting and Null Coalescing Precedence in PHP",
+      "description": "Take a quick glance at this PHP code: $ stuff = ( string ) $ things ?? ' nothing ' ; var_dump ( $ stuff ) ; If this is all the code you have, then $things does not exist, so you expect $stuff to be set to the string nothing . But that is not what happens. The output is string(0) \"\" . On top of that, it will generate a warning. $ stuff = ( string ) $ things ?? ' nothing ' ; var_dump ( $ stuff ) ; # OUTPUT: # Warning: Undefined variable $things in ... # string(0) \"\" I did this myself a few times before I realized what was going on. The type casting to a (string) takes precedence over the null coalescing operator ( ?? ). It is as if you wrote this code: $ stuff = ( ( string ) $ things ) ?? ' nothing ' ; It turns out that ?? has very low precedence in PHP , just above ?: ( ternary ). The type casts are at the other end of the table, just below clone , new , and ** . You also end up with ?? 'nothing' being dead code. Casting to (string) always gives you back a string; it can never be null .",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://josephscott.org/blog/2026/08/a-trip-to-infinity/",
+      "title": "A Trip to Infinity",
+      "description": "Netflix has an interesting show about the concept of infinity: A Trip to Infinity ( 2022 ). Worth it for the Infinite Hotel section alone.",
+      "date": "2026-08-13"
+    }
+  ]
+}

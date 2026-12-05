@@ -1,0 +1,23 @@
+{
+  "url": "https://dandavis.dev/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://dandavis.dev/ssm-at-the-speed-of-thought.html",
+      "title": "SSM at the Speed of Thought",
+      "description": "At work I have to deal with dozens of AWS accounts spread across many organizations. I often have to ssm into an instance to debug and fix issues. It's obviously not ideal but that's where we are at a work :/. These .bashrc snippets help me find the instance I'm looking with as little effort as possible. Note these snippets do require you to have your $AWS_CONFIG_FILE properly configured. The first snippet allows me to establish an SSO session with the organization I'm working in. aws-sso () { sso_session = $( grep sso-session ~/.aws/config | tr -d '][' | cut -d ' ' -f 2 | sort | fzf ) if [ -z \" $sso_session \" ] ; then return fi aws sso login --sso-session \" $sso_session \" } This next allows me to quickly choose an account (or profile) in the organization and then ssm into an ec2 instance running in that account. read -r -d '' SSM_EC2_QUERY << 'EOF' || true Reservations[].Instances[].{ ID: InstanceId, Name: Tags[?Key==`Name`].Value | [0], State: State.Name, LaunchTime: LaunchTime } EOF",
+      "date": "2026-07-31"
+    },
+    {
+      "link": "https://dandavis.dev/a-more-interesting-hello-world.html",
+      "title": "A More Interesting Hello World",
+      "description": "Everyone knows the classic \"hello world\" program. When picking up a new programming language it's the first program you write because it's small and lets you know if you installed the toolchain correctly. When you want to test your knowledge on a real program (with loops, branches, flags, etc) it's helpful to have one in mind that you can easily verify. My favorite is generating Starting Strength lifting schedules. I've trained many friends and family over the years using Starting Strength, so I can usually spot errors in the output right away. The Starting Strength lifting program is two alternating workouts (workout A, workout B), three days a week, with steadily increasing weight. It's simple but very effective at quickly building strength. Here is a version in golang: package main import ( \"flag\" \"fmt\" ) type Lift string const ( LiftSquat Lift = \"SQUAT\" LiftOHP Lift = \"OHP\" LiftDL Lift = \"DL\" LiftRow Lift = \"ROW\" LiftBench Lift = \"BENCH\" ) // getNextWeight returns the weight that s",
+      "date": "2026-06-27"
+    },
+    {
+      "link": "https://dandavis.dev/the-bash-history-i-always-wanted.html",
+      "title": "The Bash History I Always Wanted",
+      "description": "Using many terminal windows and toolbox containers leads to a trashed ~/.bash_history . If I want to quickly pull up a command I ran in another terminal with Ctrl+r , the command won't be there. This is because by default, the history file is not written until you exit the current shell. In my opinion, commands should be written to the history file in the same order they were entered. After explaining my problem to gpt-5.4-mini we came up with a solution: # Put this snippet in ~/.bashrc export HISTSIZE = 1000000 export HISTFILESIZE = 1000000 export HISTCONTROL = ignoreboth shopt -s histappend __history_sync () { builtin history -a builtin history -n } case \"; $PROMPT_COMMAND ;\" in * \";__history_sync;\" * ) ;; * ) if [[ -n \" $PROMPT_COMMAND \" ]] ; then PROMPT_COMMAND = \"__history_sync; $PROMPT_COMMAND \" else PROMPT_COMMAND = \"__history_sync\" fi ;; esac If you are extra paranoid like me you can also make ~/.bash_history append-only. sudo chattr +a ~/.bash_history References https://man7.o",
+      "date": "2026-06-25"
+    }
+  ]
+}

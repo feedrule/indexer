@@ -1,0 +1,23 @@
+{
+  "url": "https://mergy.org/feed/",
+  "posts": [
+    {
+      "link": "https://mergy.org/huang-blocker/",
+      "title": "Huang Blocker",
+      "description": "Asked Claude to build a simple extension to block all news around the former Nvidia exec. Tested quickly on Chrome on mobile. YMMV. To install: Download the zip. huang-blocker Download Unzip it. Go to chrome://extensions and turn on Developer mode. Click Load unpacked and pick the huang-blocker folder. What it does: Hides stories: any headline, card, list item or article that mentions “Jensen Huang”, “Nvidia CEO” or similar words disappears, including stories added as you scroll. Blocks whole articles: if a page’s title matches, it’s covered with a block screen. There’s a “Show anyway” button. Lets you edit the words: click the toolbar icon to add or remove keywords. “Nvidia CEO” will also catch any future CEO, so remove it if you only care about him. On some sites it may hide a little too much or too little, because every news site builds its pages differently. Can we please move on now?",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://mergy.org/blocking-spam-from-bc-googleusercontent-com/",
+      "title": "Blocking Spam from *.bc.googleusercontent.com",
+      "description": "Over the last year, the volume of garbage from Google cloud bad actors has become very noisy. Here is a fail2ban filter that has been working well for me with postfix. [INCLUDES] before = common.conf [Definition] _daemon = postfix/(submission/)?(cleanup|smtp(d|s)) failregex = ^%(__prefix_line)s\\S+: reject: .* from \\S+\\.bc\\.googleusercontent\\.com\\[<HOST>\\][;:] ^%(__prefix_line)simproper command pipelining after \\S+ from \\S+\\.bc\\.googleusercontent\\.com\\[<HOST>\\]:?$ ^%(__prefix_line)swarning: \\S+\\.bc\\.googleusercontent\\.com\\[<HOST>\\]: SASL \\S+ authentication failed.*$ ^%(__prefix_line)slost connection after \\S+ from \\S+\\.bc\\.googleusercontent\\.com\\[<HOST>\\]$ ignoreregex = [Init] journalmatch = _SYSTEMD_UNIT=postfix.service It’s been running for over a week and already minimizing the noise in the logs. fail2ban-client status postfix-bc-googleuser Status for the jail: postfix-bc-googleuser |- Filter | |- Currently failed: 0 | |- Total failed: 33 | `- File list: /var/log/mail.log `- Actions",
+      "date": "2026-08-01"
+    },
+    {
+      "link": "https://mergy.org/compiling-virtualbox-with-vbox-kvm-errors-and-fixes/",
+      "title": "Compiling Virtualbox with VBOX-KVM Errors and Fixes",
+      "description": "I wanted to post my notes on this for anyone else trying to compile Virtualbox with virtualbox-kvm from source on a modern Linux OS. The Error: I was getting a unit32_t error and never could figure out what it was when I started the compile. 7.2.6/src/VBox/Runtime/common/misc/buildconfig.cpp kBuild: Compiling RuntimeBldProg - /opt/virtualbox/VirtualBox-7.2.6/src/VBox/Runtime/common/misc/buildconfig.cpp /opt/virtualbox/VirtualBox-7.2.6/src/VBox/Runtime/common/misc/buildconfig.cpp: In function ‘uint32_t RTBldCfgRevision()’: /opt/virtualbox/VirtualBox-7.2.6/src/VBox/Runtime/common/misc/buildconfig.cpp:49:5: error: return-statement with no value, in function returning ‘uint32_t’ {aka ‘unsigned int’} [-fpermissive] 49 | return IPRT_BLDCFG_SCM_REV; | ^~~~~~ kmk: *** [/opt/virtualbox/VirtualBox-7.2.6/kBuild/footer-pass2-compiling-targets.kmk:277: /opt/virtualbox/VirtualBox-7.2.6/out/linux.amd64/release/obj/RuntimeBldProg/common/misc/buildconfig.o] Error 1 kmk: *** Waiting for unfinished jobs.",
+      "date": "2026-03-03"
+    }
+  ]
+}

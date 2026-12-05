@@ -1,0 +1,23 @@
+{
+  "url": "https://blogs.igalia.com/nzimmermann/index.xml",
+  "posts": [
+    {
+      "link": "https://blogs.igalia.com/nzimmermann/posts/2026-10-21-lbse-performance/",
+      "title": "Making LBSE performant",
+      "description": "This is the third post about this year’s work on the Layer-Based SVG Engine (LBSE) in WebKit. In the first part I described conditional layer creation, which fixes the weakest point of the original LBSE design: a RenderLayer for every SVG renderer. In the second part I explained paint order segments, the design that keeps SVG’s document order intact when composited elements sit next to siblings that have no layer of their own. At the end of the second post I promised a dedicated post about the performance work, to follow after my holidays. It took longer than planned, but it is here just in time for my talk “Are We LBSE Yet?” at the WebKit Contributors Meeting 2026 . This post is longer than I usually write, and it contains plenty of statistics. I am aiming to convince you that we take performance measurements seriously and compare both engines in a fair way. Why Suits? With LBSE, SVG can take part in the RenderLayer tree, just like HTML/CSS. SVG content can then use hardware-accelerat",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://blogs.igalia.com/nzimmermann/posts/2026-09-21-skia-compositor-damaging/",
+      "title": "Bringing damage to the Skia compositor",
+      "description": "After two posts on the layer-based SVG engine, this one moves to a very different corner of WebKit: the compositor that the WPE and GTK ports use to compose the final picture on the screen. It is something I have been working on together with Carlos Garcia Campos . Over the last couple of months we have been building a new compositor based on Skia to replace TextureMapper, the OpenGL-based compositor these ports have used for well over a decade. This new compositor is enabled by default in the freshly released WPE WebKit 2.54 , and this post comes in two halves. The first is about the compositor itself, what it is and why we wanted it, which Carlos laid out in detail in his Web Engines Hackfest 2026 talk . The second, and the part I want to focus on, is something I built on top of it: teaching the compositor to repaint only the parts of a page that have actually changed from one frame to the next, rather than re-compositing the whole page every time. The idea goes by the name damage in",
+      "date": "2026-09-21"
+    },
+    {
+      "link": "https://blogs.igalia.com/nzimmermann/posts/2026-07-22-lbse-paint-order-segments/",
+      "title": "Implementing compositing in LBSE",
+      "description": "This is the second post about the recent work on the layer-based SVG engine (LBSE) in WebKit. In the first part I described conditional layer creation, where a renderer is given a RenderLayer only when it truly needs one. That made the common case fast and lean, but it also left something broken behind it: if an element is composited while its siblings are not, it no longer paints in its correct document-order slot. This post is about how we got that paint order back. We will start with the contract SVG has to honour and why compositing quietly breaks it, then follow one small test case through two very different fixes. The first, sandwich promotion, worked but had to be thrown away. The second, paint order segments, is the one that landed upstream. The paint order contract SVG follows a strict rule: content paints in document order. The first child paints first, the last child paints last and ends up on top, and nothing an element does to itself is allowed to change that order relativ",
+      "date": "2026-07-22"
+    }
+  ]
+}

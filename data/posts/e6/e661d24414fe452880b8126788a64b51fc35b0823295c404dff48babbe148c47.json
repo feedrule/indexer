@@ -1,0 +1,23 @@
+{
+  "url": "https://alexmanrique.com/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://alexmanrique.com/blog/kafka/java/spring-boot/2026/05/11/mastering-kafka-in-practice-using-spring-boot-and-docker.html",
+      "title": "Kafka in Practice: Encoding Production Knowledge into Tests",
+      "description": "Knowing Kafka theory is one thing — demonstrating it with working code is another. In this post, I walk through a project I built to capture the most important Kafka concepts in executable tests, using Spring Boot and an embedded broker. Each test encodes a specific behavior that I’ve dealt with in production and wanted to have as a reference. The full source code is available on GitHub . The Setup The project is intentionally simple: a Spring Boot application with a REST endpoint to produce messages, and a set of integration tests that demonstrate different Kafka behaviors. No mocks — real Kafka (embedded) running in the tests. # docker-compose.yml — for local experimentation services : kafka : image : apache/kafka:3.9.0 ports : - \" 9092:9092\" environment : KAFKA_NODE_ID : 1 KAFKA_PROCESS_ROLES : broker,controller KAFKA_LISTENERS : PLAINTEXT://:9092,CONTROLLER://:9093 KAFKA_ADVERTISED_LISTENERS : PLAINTEXT://localhost:9092 # ... KRaft mode, no Zookeeper needed schema-registry : image",
+      "date": "2026-05-11"
+    },
+    {
+      "link": "https://alexmanrique.com/blog/architecture/backend/2026/04/13/migrating-an-ab-testing-api-to-google-cloud.html",
+      "title": "Migrating an A/B Testing API to Google Cloud: Zero Downtime and a Non-Blocking Cache",
+      "description": "Photo by NASA on Unsplash In 2019 I led the migration and performance work for our company-wide A/B testing platform — the system product teams use to run experiments and read assignment in production. This post is a concise case study: why downtime was unacceptable, what we found in pre-migration review, how we fixed blocking cache refreshes with Java and Guava , and how we rolled out to Google Cloud without taking the API offline. Product context The platform has two main pieces: REST API — on the order of 112 million requests per day from product teams across the company. Admin tool — where product managers configure experiments, set traffic splits (for example 50% / 50%), and manage rollouts and rollbacks. If the API is unavailable, teams cannot run experiments or trust measurement in production. That set a high bar for the migration. The challenge We needed to move this API from on-premise infrastructure to Google Cloud with zero tolerance for downtime : a hard outage blocks exper",
+      "date": "2026-04-13"
+    },
+    {
+      "link": "https://alexmanrique.com/blog/architecture/backend/2026/04/13/transactional-email-platform.html",
+      "title": "Building a Transactional Email Platform: From One Team to a Company-Wide Service",
+      "description": "Photo by Brett Jordan on Unsplash I led the development and scaling of our transactional email platform: the system that sends every booking-related message to customers across our travel product. What began as a solution owned by a single team grew into a shared platform that multiple product teams rely on for transactional communications. This post is a high-level look at the product context, architecture, how we scaled collaboration, and what we measured to keep deliverability healthy. Why the business cares Our team sits in the Customer Service vertical, and the north star is straightforward: reduce unnecessary contacts with support agents . Each call has a cost, and many of those calls are preventable when customers get the right information at the right time. A missing booking confirmation is a classic example. The customer does not know whether the booking went through, so they call. That is expensive for the company and frustrating for the customer. Reliable, timely transaction",
+      "date": "2026-04-13"
+    }
+  ]
+}

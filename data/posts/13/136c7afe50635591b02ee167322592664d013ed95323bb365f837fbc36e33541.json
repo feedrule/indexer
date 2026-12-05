@@ -1,0 +1,23 @@
+{
+  "url": "https://www.safjan.com/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://safjan.com/timetime-vs-timeperfcounter-in-python/?utm_source=rss&utm_medium=feed&utm_campaign=safjan-blog",
+      "title": "time.time() vs time.perf_counter() in Python",
+      "description": "Today I learned that time.time() and time.perf_counter() are not interchangeable, even though both return timestamps as floating-point seconds. time.time() Returns the current wall-clock time as seconds since the Unix Epoch ( 1970-01-01 00:00:00 UTC ). import time now = time . time () print ( now ) # e.g. 1784611234.123456 Use time.time() when You need the actual current date/time. Creating timestamps. Calculating expiration times (TTLs). Logging events. Caveat The system clock can be adjusted (e.g. NTP sync, manual clock change). This means the value can jump forward or backward, making it unreliable for measuring elapsed durations. time.perf_counter() Returns a high-resolution, monotonic performance counter. The reference point is undefined—only differences between two calls are meaningful. import time start = time . perf_counter () # code to measure sum ( range ( 1000000 )) elapsed = time . perf_counter () - start print ( elapsed ) Use time.perf_counter() when Benchmarking code. Mea",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://safjan.com/the-real-cost-of-model-migration-what-swapping-llms-actually-requires/?utm_source=rss&utm_medium=feed&utm_campaign=safjan-blog",
+      "title": "The Real Cost of Model Migration - What Swapping LLMs Actually Requires",
+      "description": "So OpenAI deprecated gpt-4o-mini . Or some other model you've built your whole system around just got a sunset date. The email lands and your first thought is: how hard can a model swap be? The API call swap itself is easy. Twenty minutes, tops. But the swap has a way of revealing every shortcut and assumption your system has been quietly depending on. That's the part people don't usually mention until you're already in it. TLDR Swapping the model name takes minutes. The real work is finding out what your system was quietly depending on. Build an evaluation harness (golden dataset, Ragas metrics, pass/fail gates) before you change anything. Label every prompt instruction as SPEC or PATCH - patches written for the old model are the first candidates to drop. DSPy can re-optimize the prompt for the new model; use it as a one-off migration tool unless you plan to keep experimenting. Put reasoning models where decisions are made (query decomposition, orchestration, verification), not in pla",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://safjan.com/version-your-vectors-index-versioning-as-the-missing-layer-in-rag/?utm_source=rss&utm_medium=feed&utm_campaign=safjan-blog",
+      "title": "Version Your Vectors - Index Versioning as the Missing Layer in RAG Observability and Compliance",
+      "description": "TLDR The index (documents, chunks, embeddings, metadata) changes more often than the model or the prompt, and is rarely versioned. Without index versioning you can't explain a past answer, separate retrieval drift from generation drift, or roll back a bad reindex. A \"version\" covers the corpus, chunking strategy, embedding model, index structure, metadata and prompt template - not just the vectors. Match the effort to the risk: Level 0 (version tags on every request) costs nothing; full replay is for regulated, high-stakes systems. Under the EU AI Act, high-risk systems need traceable logs - for RAG that includes the index version behind each answer. 1. The invisible problem: why RAG systems silently drift Most teams building Retrieval-Augmented Generation systems obsess over the LLM, its version, its temperature, its prompt. The component that actually changes most often and most quietly is the index: the corpus of documents, their chunked representations, and the embeddings that map",
+      "date": "2026-11-18"
+    }
+  ]
+}

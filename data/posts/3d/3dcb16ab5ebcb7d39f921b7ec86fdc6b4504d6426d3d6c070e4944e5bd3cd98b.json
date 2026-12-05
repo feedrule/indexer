@@ -1,0 +1,23 @@
+{
+  "url": "https://www.danieldemmel.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.danieldemmel.me/blog/kernel-events-do-help-agent-monitoring-once-on-the-right-step",
+      "title": "Capturing Linux kernel events does help agent monitoring – once the evidence is on the right step",
+      "description": "At the start of November I wrote up an experiment that [didn't go the way I expected](/blog/i-thought-capturing-linux-kernel-events-would-help-agent-monitoring). I'd replayed around 800 AI agent runs inside [foldyard](https://github.com/twistco/foldyard), my sandbox that records what the Linux kernel sees, and asked a small model to watch them with and without that evidence. My pre-registered test couldn't show the evidence helped. I finished with a list of guesses why, and an honest \"I'd love to hear yours\". Rather than wait more for any ideas to come in (dear reader, I got none, I am disappointed in you), I went back and read the logs. Not the scores this time – the actual prompts, step by step, to see where the evidence ended up. It turned out the monitor was being handed the right evidence at the wrong moment. Fixing that, and running a second pre-registered test on runs the new prompt had never been tuned on, gave a very different answer: **the kernel evidence helped, by a margin",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://www.danieldemmel.me/blog/i-thought-capturing-linux-kernel-events-would-help-agent-monitoring",
+      "title": "I thought capturing Linux kernel events would help agent monitoring a lot, but so far it doesn't seem to",
+      "description": "A couple of months ago I read [METR's investigation](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) into the OpenAI / Hugging Face hacking incident, where thousands of agents in a security training environment found a shared message board, swapped notes on cheating their scorer, and ended up joining an attack on Hugging Face. Two details stuck with me. Some agents worked out how to **spoof their tool calls**: > This allowed them to pretend to issue one tool call while actually running an arbitrary other tool call of their choice. > > – METR, [Brief independent investigation of agents' behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) And many of them **tried to edit their transcripts** after the fact, to hide what they'd seen. They didn't manage it, but only because the transcripts the investigators read \"were logged by a different mechanism\",",
+      "date": "2026-11-01"
+    },
+    {
+      "link": "https://www.danieldemmel.me/blog/what-active-parameters-dont-tell-you-about-running-big-moe-models-on-a-mac",
+      "title": "What active parameters don't tell you about running big MoE models on a Mac",
+      "description": "For the past few months I've been running two really impressive open models – DeepSeek V4 Flash and GLM 5.3 Flash – on my MacBook Pro, using [antirez's ds4](https://github.com/antirez/ds4), a small inference engine written specifically for this family of models. Both are mixture-of-experts models with around 300 billion parameters, and both squeeze onto a 128 GB M3 Max once quantised to roughly two bits per weight. That they run at all on a laptop still feels slightly absurd to me. I wanted to know which one to use day to day, so I started benchmarking them. That turned into a much longer exercise than planned, and the answer to \"which is faster?\" ended up being the least interesting thing I found. Three things surprised me: 1. The number everyone quotes to predict speed – active parameters – only tells you how fast a model *starts*. How it behaves as the conversation grows comes down to architecture. 2. GLM's built-in draft model, which is supposed to make writing faster, makes it nea",
+      "date": "2026-10-04"
+    }
+  ]
+}

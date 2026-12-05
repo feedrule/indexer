@@ -1,0 +1,23 @@
+{
+  "url": "https://lifecs.likai.org/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://lifecs.likai.org/2026/11/java4shell-hallucination.html",
+      "title": "java4shell Hallucination",
+      "description": "It's obvious that the author(s) of calif.io/java4shell ( CVE-2026-114938 ) has credited using AI to generate this report. AI still can already sound very confident, but it buried a few details that make the vulnerability not so exploitable as it claimed. First, the vulnerability exists in the X86-64 AVX-512 implementation of the Base64 decoder. AVX-512 is supported by some higher end Intel Xeon and Core and AMD Zen CPUs. As it turns out, I don't actually have such a CPU. Look for the string avx512 in /proc/cpuinfo on Linux. The article incorrectly included the \"bmi2\" string in the detection signature. The article claims that the trigger input is 'A' * 64 + '=' but the input has an invalid padding (the alternative OpenJDK 17 trigger 'A' * 128 + '=' also has an invalid padding). Java can decode a string with no padding, but it will reject any string with an invalid padding. The padding is first checked by the Java function decode calling decodedOutLength , before it calls decode0 which c",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://lifecs.likai.org/2026/11/raspberry-pi-kiosk-mode-on-trixie.html",
+      "title": "Raspberry Pi Kiosk Mode on Trixie Wayland",
+      "description": "The default Raspberry Pi OS Trixie now runs Wayland as the default display server using rpd-labwc, a modified labwc window compositor. The difference is that rpd-labwc runs labwc with the --merge-config option so autostart will run both the user and system wide desktop programs. User autostart: $HOME/.config/labwc/autostart System autostart: /etc/xdg/labwc/autostart This behavior differs from the vanilla labwc which lets the user autostart replace the system autostart. The rpd-labwc merge-config will always start the default desktop environment in the system autostart and then run the user autostart. This is undesirable for kiosks. If the kiosk program crashes, the default desktop environment is exposed, and anyone can control the kiosk and run arbitrary programs. Since Raspberry Pi OS starts the autologin using lightdm, here is the cleanest way to configure autologin without the desktop environment: Default Raspberry Pi OS already autologin to desktop; if not, configure it using \"sudo",
+      "date": "2026-11-06"
+    },
+    {
+      "link": "https://lifecs.likai.org/2026/10/thoughts-on-formal-verification-for.html",
+      "title": "Thoughts on Formal Verification for Software Safety",
+      "description": "Background: The ‘Pain in the Ass’ Math That Could Save Vibe Coding From Itself We have known since the beginning of time that people make mistakes, and the mistakes can be costly when an adversary exploits it. Computer programming amplified this. AI amplified this further. We either try to prevent mistakes before they happen (static checks) or wait until it happens and put a bandaid on it (dynamic checks). Even so, some consequences are not painful enough to warrant action which has a cost to implement. Limit on Formal Verification Although we prefer to prevent mistakes before they happen, we often don't know something is wrong until we experience the undesirable consequences of the mistake. The consequences are not always obvious. For a few centuries, mathematicians figured that using propositional logic defined by simple rules like modus ponens and a few axioms might allow us to check for mistakes. It turns out that coming up with these axioms is also not obvious because they are far",
+      "date": "2026-11-02"
+    }
+  ]
+}

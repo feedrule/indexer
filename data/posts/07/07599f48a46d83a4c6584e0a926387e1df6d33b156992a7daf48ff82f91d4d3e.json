@@ -1,0 +1,23 @@
+{
+  "url": "https://train-it.eu/rss.xml",
+  "posts": [
+    {
+      "link": "https://train-it.eu/blog/data-parallelism-with-bulk/?utm_source=rss",
+      "title": "Data parallelism with bulk",
+      "description": "Suppose someone writes a parallel loop in two phases like this. Every iteration computes its own slice of the data, waits until all the others have done the same, and then reads every slice. The waiting is done by a C++20 std::barrier . It is created with a count, every arrive_ and_ wait() call blocks, and all of them return once that many calls have arrived: std :: vector < int > two_phase ( scheduler auto sch , int n ) { std :: barrier <> sync_point{n} ; std :: vector < int > partial ( n ), result ( n ); sync_wait ( schedule ( sch ) | bulk ( par , n , [ & ]( int id ) { partial [ id ] = compute ( id ); // phase 1: each iteration computes its own slice sync_point . arrive_and_wait (); // wait until all n iterations have arrived result [ id ] = combine ( partial , id ); // phase 2: read every slice })); return result ; } With stdexec , on a machine with 16 hardware threads, two_ phase( get_ parallel_ scheduler(), 16) returns. two_ phase( get_ parallel_ scheduler(), 17) never does. Nothi",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://train-it.eu/blog/cpp26-contracts-after-buzios/?utm_source=rss",
+      "title": "C++26 contracts after the Búzios meeting",
+      "description": "Contracts remain in the C++26 draft. On Tuesday, 17 November 2026, at the WG 21 meeting in Búzios, Brazil, a plenary poll to remove them didn’t reach consensus. Plenary, Tuesday: remove contracts from the C++26 DIS, as several national bodies asked For Against Abstain 41 90 20 Outcome: Not consensus On Friday, the plenary added one change to contracts, a label that makes a contract assertion always enforced, and approved the revised draft for a new DIS ballot, with 111 in favor, 9 opposed, and 8 abstaining ( Herb Sutter’s trip report ). That draft also answers national-body comments outside contracts. In Croydon in March 2026, the poll that sent the first draft to the DIS ballot had 114 in favor, 12 opposed, and 3 abstaining, so the working group’s support for the draft hasn’t changed much. Background Part 6 reported the failed DIS ballot and the four courses of action the ISO directives allow after it. Part 1 explains the feature itself. Polls on the other ways forward Before the remo",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://train-it.eu/blog/how-argument-dependent-lookup-finds-a-function/?utm_source=rss",
+      "title": "How argument-dependent lookup finds a function",
+      "description": "A small conversion library turns strings into values with from_ string<T>() . A shop project extends it the way the library intends, with a convert overload next to each of its own types: // convert.h #pragma once #include <sstream> #include <string> #include <string_view> template < typename T > void convert ( std :: string_view str , T & out ) { std :: istringstream ( std :: string ( str )) >> out ; } template < typename T > T from_string ( std :: string_view str ) { T t{} ; convert ( str , t ); return t ; } // price.h #pragma once #include <cmath> #include <string_view> #include \"convert.h\" namespace shop { using cents = long ; inline void convert ( std :: string_view str , cents & c ) { c = std :: lround ( from_string < double >(str) * 100 ); } struct price { cents amount; }; inline void convert ( std :: string_view str , price & p ) { convert (str, p.amount); } } // namespace shop // main.cpp #include \"convert.h\" #include \"price.h\" #include <print> int main () { std :: println ( \"",
+      "date": "2026-11-16"
+    }
+  ]
+}

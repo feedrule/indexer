@@ -1,0 +1,23 @@
+{
+  "url": "https://rocketeersapp.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://rocketeersapp.com/fix-openai-api-rate-limit-429-error",
+      "title": "Fix the OpenAI API rate limit (429) error",
+      "description": "## About the 429 error `429 Too Many Requests` is the OpenAI API telling you it's refusing a request because you've gone over a limit. It's the AI-API equivalent of any other HTTP rate-limit response — the request was well-formed, the server just won't process it right now. There are two very different causes hiding behind the same status code, and fixing the wrong one wastes time. ## Why do I see this error Read the JSON body first — it names the real cause: - **Rate limit exceeded** — you sent requests faster than your account's *requests per minute* (RPM) or *tokens per minute* (TPM) allows. This is a speed problem. - **`insufficient_quota`** — your account is out of credit or has hit its spending limit. This is a billing problem, and slowing down won't help. A 429 that appears even though you're barely sending any requests is almost always the second kind. ## Fix a speed-related 429 The correct response to a rate limit is to **back off and retry**, not to hammer the endpoint. Use e",
+      "date": "2026-07-01"
+    },
+    {
+      "link": "https://rocketeersapp.com/run-a-local-llm-with-ollama",
+      "title": "Run a local LLM with Ollama",
+      "description": "[Ollama](https://ollama.com) packages an open large language model, its weights, and a small HTTP server into a single command. You download a model once and run it entirely on your own hardware, which means no API keys, no rate limits, and no data leaving your machine. It's the fastest path from \"I want to try an LLM\" to a working prompt. ## Install Ollama On Linux the one-line installer sets up the binary and a systemd service: ```bash curl -fsSL https://ollama.com/install.sh | sh ``` On macOS download the app from the website, or use Homebrew: ```bash brew install ollama ``` The installer registers Ollama as a background service. Confirm it's running: ```bash ollama --version systemctl status ollama # Linux ``` ## Pull and run your first model Pick a model and run it. Ollama downloads the weights on first use, then drops you into an interactive prompt: ```bash ollama run llama3.2 ``` The first run pulls a few gigabytes, so give it a moment. After that the model is cached and starts",
+      "date": "2026-07-01"
+    },
+    {
+      "link": "https://rocketeersapp.com/run-deepseek-locally",
+      "title": "Run DeepSeek locally",
+      "description": "DeepSeek releases its models as open weights, which means you can download DeepSeek-R1 and run it entirely on your own hardware. No account, no API key, no per-token bill, and your prompts never leave the machine. The easiest way to do it is with [Ollama](/run-a-local-llm-with-ollama), which handles the download and serves the model over HTTP. ## Install Ollama If you don't already have it, install Ollama first: ```bash curl -fsSL https://ollama.com/install.sh | sh ``` On macOS, `brew install ollama` or the desktop app work too. See [run a local LLM with Ollama](/run-a-local-llm-with-ollama) for the full setup. ## Pull and run DeepSeek-R1 Run the model and Ollama downloads the weights on first use: ```bash ollama run deepseek-r1 ``` That default tag is a distilled model that fits most machines. DeepSeek-R1 is a **reasoning model**, so it thinks out loud inside ` ` tags before giving its final answer. Ask it something with a few steps and you'll see the working: ``` >>> If a server hand",
+      "date": "2026-07-01"
+    }
+  ]
+}

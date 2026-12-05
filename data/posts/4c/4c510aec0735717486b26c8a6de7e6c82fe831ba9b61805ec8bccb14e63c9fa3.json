@@ -1,0 +1,23 @@
+{
+  "url": "https://johnnymetz.com/index.xml",
+  "posts": [
+    {
+      "link": "https://johnnymetz.com/posts/caching-at-scale-in-django/",
+      "title": "Caching at Scale in Django: Lessons from Production",
+      "description": "What we learned caching a busy Django API in Redis: cache shared data once, pair long TTLs with invalidation you can trust, and fail open when Redis fails.",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://johnnymetz.com/posts/django-bulk-operations-skip-signals/",
+      "title": "Stop Django Bulk Operations From Silently Skipping Signals",
+      "description": "Django’s bulk_create(), bulk_update(), and update() silently skip save signals. Make them fail loudly with a custom QuerySet and an explicit opt-out.",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://johnnymetz.com/posts/django-custom-managers-data-leak/",
+      "title": "Django Custom Managers Are Silently Leaking Data",
+      "description": "Django custom managers are a common way to exclude rows by default, such as inactive or soft-deleted rows. However, they don’t run everywhere you’d expect, which leads to unintended data exposure. This post covers where that happens and how to fix it. The Setup Let’s model stores and products with a soft-deletable relationship: class Store (models . Model): name = models . CharField(max_length = 255 ) class Product (models . Model): name = models . CharField(max_length = 255 ) class StoreProductManager (models . Manager): def get_queryset (self): return super() . get_queryset() . filter(active = True ) class StoreProduct (models . Model): store = models . ForeignKey(Store, on_delete = models . CASCADE) product = models . ForeignKey(Product, on_delete = models . CASCADE) active = models . BooleanField(default = True ) created_at = models . DateTimeField(auto_now_add = True ) objects = StoreProductManager() # default: active only all_objects = models . Manager() # escape hatch: everythin",
+      "date": "2026-03-22"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://wunkolo.github.io/index.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "vpternlog: Signed Saturation",
+      "description": "vpternlog{d,q} is one of those instructions that a time traveler should have told Intel to put into the original x86 ISA years ago once you understand what it does. vpternlog{d,q} is an AVX512F (and ideally with AVX512VL) instruction that implements ternary-logic across its three operands, overwriting one of its inputs. Note that this is a bit different from the understanding of ternary-logic that operates on trits , but it is ternary in the sense that it is doing three-operand logic much like the ternary conditional operator . An intuition to have about this instruction is that it will take one lane of bits from each of its three operands to create a 3-bit value, which further indexes a singular bit within an 8-bit look up table value alongside the instruction. This 8-bit look-up operation has the ability to generalize many different three-operand binary operations such as combining several XOR , AND , NOT and OR operations into a singular instruction. The instruction itself is bitwis",
+      "date": "2025-12-04"
+    },
+    {
+      "link": null,
+      "title": "vecint: Average Color",
+      "description": "In a previous post , I used Intel’s AMX instructions intended for AI/ML use-cases to take the average color of an image. This was primarily a proof-of-concept since pedestrians like me generally don’t have access to Intel’s’ AMX-enabled hardware. The cost-of-entry for Intel’s Sapphire Rapids chips is pretty steep too. Maybe some day it will be ubiquitous in consumer-hardware and share a similar story as AVX-512. Pedestrians like me do have access to an Apple M2 Mini though, after some frustration with trying to sustain a development-environment with a MacOS VM: Apple M2 with 8-core CPU, 10-core GPU, 16‑core Neural Engine, 8GB unified memory My “build server” for porting software to MacOS, since a VM wasn’t cutting it anymore. Liquid Death for scale AMX These chips, confusingly, also have an instruction set referred to as “AMX” for AI/ML use-cases, sharing the same name-space as Intel’s AMX instructions. This instruction set has been reverse-engineered as an open-source effort from the",
+      "date": "2024-09-30"
+    },
+    {
+      "link": null,
+      "title": "GPU Debug Scopes",
+      "description": "Rendering APIs these days tend to capture their gpu workloads into a serialized form such as a command-buffer or command-list to be dispatched at a later time into a work-queue. Diagnostic tooling such as RenderDoc or Nsight-Graphics allows the disecting of these command-buffers, but it’s not very obvious to determine what is happening at a high level from the list of API commands alone: RenderDoc(Before) Nsight-Graphics(Before) Without any additional debugging information, RenderDoc and Nsight will show a flat list of command-buffer API-calls and will provide some filtering and categorization of these commands to help track down the ones that you care about. This process is slow, especially when working with multiple captures and need to draw some kind of comparisons between them. What if you want to ensure that some host-code ran? What if you want to ensure Step 1 and Step 2 ran before some issue at Step 3? Where did this extra API call come from? How do I make sure my cool optimizat",
+      "date": "2024-09-17"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ivanludvig.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://ivanludvig.dev/tech/neural-ca-webgpu",
+      "title": "Neural Cellular Automata with WebGPU",
+      "description": "demo A WebGPU demo of Growing Neural Cellular Automata (Mordvintsev et al., 2020). Each cell in a 40x40 grid runs a shared pretrained neural network in a compute shader to update its state. The CA grows from a single seed cell and self-repairs when damaged. Cell State and Perception Each cell has a 16-channel state vector: RGBA + 12 hidden channels. The simulation seeds a single center cell (RGB=0, alpha and hidden channels = 1) and lets the network grow outward from there. Each cell builds a 48-dim input by convolving its 3×3 neighborhood with three fixed kernels: identity, Sobel-X, Sobel-Y across all 16 channels. The Sobel filters give the network gradient information without requiring it to learn spatial awareness from scratch. Network and Update Rule Two linear layers output a delta added to the current state. Network weights are uploaded to GPU storage buffers once and shared read-only across all cells per step. Two mechanisms from the paper govern the simulation: stochastic updat",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://ivanludvig.dev/travel/2026/warsaw",
+      "title": "Warsaw",
+      "description": null,
+      "date": "2026-05-11"
+    },
+    {
+      "link": "https://ivanludvig.dev/tech/google-random-v2",
+      "title": "Hacking Google Random Number Generator (Part 2)",
+      "description": "Confused? See Part 1 . Remember that time when I cracked the Google random number generator? Rumour has it that it stopped working: I’ve been told that the code is slow, the numbers are wrong, it ruined someone’s well-rehearsed party trick in front of their crush, bankrupted a small business selling “intricate magic boxes”, caused a train delay and consequently a minor, albeit heated, diplomatic incident, among other things. Recap The original method recovered the 128-bit xorshift state from consecutive Math.random() outputs by feeding a constraint system into Z3. Two things have since changed: how the internal state is converted to a double and the xorshift algorithm itself. Change 1: ToDouble Commit e0609ce6 : Make random ToDouble better distributed Use division instead of bit magic plus subtraction to map the RNG integer state into the [0,1) double value range. The old ToDouble produced floats in [0, 1) using “bit magic”: static inline double ToDouble ( uint64_t state0 ) { static co",
+      "date": "2026-04-20"
+    }
+  ]
+}

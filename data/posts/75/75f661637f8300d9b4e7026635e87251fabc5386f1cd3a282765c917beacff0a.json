@@ -1,0 +1,23 @@
+{
+  "url": "https://sigh.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://sigh.dev/posts/vibecoding-faster-react-tests/",
+      "title": "React Testing Library is faster when it's part of the DOM",
+      "description": "Previously, I made one React Testing Library test file 43% faster by fixing three hot paths in jsdom and DOMSelector. I’ve made a bunch more prs since and most of it shipped in jsdom 30.1.0 . React Testing Library’s API is great. getByRole and friends read like how a person uses the page, and because it only touches the DOM’s public API, the same tests run on jsdom, happy-dom or a real browser. The downside is that it can’t take any shortcuts and has to go through the DOM’s public API for every query. But we can slop fork anything now, so I had a simple hypothesis : React Testing Library would be a lot faster on a DOM designed for it, with Testing Library built in. Results Each project’s own test suite, unchanged, using jsdom + @ctrl/dom with its own version of React Testing Library: Project jsdom @ctrl/dom Faster Sentry 138.2 s 94.2 s 32% Base UI 59.7 s 34.5 s 42% React Router 17.1 s 8.9 s 48% React Hook Form 5.9 s 2.7 s 54% Why it’s faster One kind of node In jsdom, every node is two",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://sigh.dev/posts/metas-muse-is-fantastic-for-web-scraping/",
+      "title": "Meta’s Muse is fantastic for web scraping",
+      "description": "I haven’t found much use for the personal assistant part of Muse. People on X (Twitter) keep using these assistants to order DoorDash or something. I order DoorDash like five times a year, so that’s not going to speed anything up for me. I also don’t get many emails, and managing my appointments is easy enough already. What I do need is a bunch of data from Reddit and YouTube and a boatload of cheap AI tokens. That’s where Muse comes in handy. I’m building fullsets.fm , a side project that aggregates professionally recorded concerts (festival livestreams, Tiny Desk, etc.), organizes them by artist, and extracts tracklists. I’m looking for complete performances with good audio and video. I’ve got a pipeline that uses Luna and Gemini 3.8 via Gemini Studio to cheaply determine whether a YouTube video has the quality and content I’m looking for. What I don’t have is a good way to find the videos in the first place. I can scan a single YouTube channel for qualifying videos, but I need a way",
+      "date": "2026-10-01"
+    },
+    {
+      "link": "https://sigh.dev/posts/making-react-testing-library-faster/",
+      "title": "Making React Testing Library Tests 43% Faster",
+      "description": "React Testing Library’s getByRole is the correct way to test a form. It checks that fields have the roles and accessible names a user relies on, so a passing test tells me the form is at least minimally accessible and labeled correctly. That takes more work than querySelector : it has to find candidates, work out their implicit roles, filter inaccessible elements, and calculate accessible names. On a large DOM, that can be a lot of work. It’s Sentry’s annual HackWeek, and alongside my more standard project I wanted to burn some GPT-5.6 Sol tokens on something useful. I started poking at one expensive React test file to see how fast I could make it without rewriting it. No replacing getByRole with getByTestId . No swapping out userEvent . The tests should stay exactly the same while the libraries underneath them get faster. The result I used a real Sentry test file built around a large form. Setup Time Sentry’s current jsdom 26 setup 12.41s jsdom 30 before these changes 17.18s With the",
+      "date": "2026-08-20"
+    }
+  ]
+}

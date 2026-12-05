@@ -1,0 +1,23 @@
+{
+  "url": "https://joshbowen.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://joshbowen.net/posts/patching-php-74-for-php2shell/",
+      "title": "Patching PHP 7.4 for php2shell in a container",
+      "description": "It turns out that my legacy PHP 7.4 applications on life support are still alive, kicking, and now even more vulnerable than before. Earlier this morning, the PHP project put out a security advisory for two critical remote code execution bugs: CVE-2026-109618 , RCE via out-of-memory corruption ( GHSA-w8hw-w9fx-j79w ) CVE-2026-109619 , RCE via stale global state ( GHSA-6wmf-4rv5-p3rp ) People are calling this php2shell and it seems to have leaked earlier than the intended disclosure. In short, anything serving web requests is exposed no matter how you run your PHP code, with a demonstrated exploit for Apache + mod_php. PHP 7.4 went end of life in November 2022, and the official php:7.4 Docker images stopped there: 7.4.33 on Debian 11 (bullseye). I am grateful that the PHP security team published minimal source backports for 7.4 , 8.0 and 8.1 . For my old apps, the smallest change to address these vulnerabilities is to keep the official image and rebuild PHP inside it with the PHP team's",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://joshbowen.net/posts/the-pocket-guide-to-building-php-74-extensions-in-docker-containers-and-also-oci8/",
+      "title": "The pocket guide to building PHP 7.4 extensions in Docker containers and also OCI8",
+      "description": "For reasons I don't want to get into, I need to build a bunch of extensions for PHP 7.4 in a Docker container to keep a legacy application on life-support. I have found the process for determining what extensions need what libraries to compile frustrating, to say the least. PHP 7.4 Extensions # To determine exactly what was required I installed. FROM php:7.4 # Init ENV DEBIAN_FRONTEND=noninteractive # Install base packages RUN apt-get update \\ && apt-get install -y \\ curl \\ git \\ openssl \\ unzip \\ wget \\ zsh # Install PHP extensions RUN docker-php-ext-install bcmath RUN apt-get install -y libcurl4 libcurl4-openssl-dev RUN docker-php-ext-install curl RUN docker-php-ext-install fileinfo RUN apt-get install -y libssl-dev RUN docker-php-ext-install ftp RUN apt-get install -y libfreetype6-dev libgd-dev libjpeg62-turbo-dev libpng-dev RUN docker-php-ext-configure gd --with-freetype --with-jpeg RUN docker-php-ext-install gd RUN apt-get install -y libicu-dev RUN docker-php-ext-install intl RUN",
+      "date": "2025-08-06"
+    },
+    {
+      "link": "https://joshbowen.net/posts/hello-world/",
+      "title": "Hello World!",
+      "description": "This is my first post.",
+      "date": "2025-07-31"
+    }
+  ]
+}

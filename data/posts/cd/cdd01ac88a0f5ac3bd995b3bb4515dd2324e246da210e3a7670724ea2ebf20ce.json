@@ -1,0 +1,23 @@
+{
+  "url": "https://4comprehension.com/feed/",
+  "posts": [
+    {
+      "link": "https://4comprehension.com/enum-map-serialization/",
+      "title": "The Curious Case of Enum and Map Serialization",
+      "description": "One of Vavr’s users hit a peculiar bug recently: a serialized map containing enum keys, deserialized in another process, appeared to hold the right entries but the map… just could not find them. The root cause turns out to be a subtle property of Java enums that most Java developers are not aware of. Java Native Serialization Before we get to the core issue, let’s recall how Java’s native serialization works. To serialize an object, JVM traverses the object graph and writes each field’s value to a byte stream. For primitive fields, the raw value is written directly. For object references, the referenced object is serialised recursively. On deserialization, the object is reconstructed by reading those bytes back and assigning them to fields directly , bypassing the constructor entirely: private static byte[] serialize(Object obj) throws Exception { var baos = new ByteArrayOutputStream(); try (var oos = new ObjectOutputStream(baos)) { oos.writeObject(obj); } return baos.toByteArray(); }",
+      "date": "2026-03-23"
+    },
+    {
+      "link": "https://4comprehension.com/tdocker-tui/",
+      "title": "tdocker: A Terminal UI for Everyday Docker Commands",
+      "description": "Daily Docker loop involves a bunch of operations used over and over again, and everything usually starts with docker ps . You scan the output, find the container you are interested in, copy its ID, and then use one of most popular commands: docker logs -f abc123 docker exec -it abc123 sh docker start/stop/restart abc123 and so on…. Rinse, repeat, dozens of times a day. I tried the most popular existing solutions, but they turned out overwhelming and clunky – overpacked with stuff that I did not need, so I ended up falling back to my scripts collection. Eventually, I got tired of the copy-paste loop.and eventually wrote a simple wrapper on top of Docker CLI. Someone eventually suggested I should finish it up and release, and that’s how tdocker was born – a terminal UI that puts a navigable container list on screen and lets you do the most common Docker operations with a single keypress: https://4comprehension.com/wp-content/uploads/2026/03/tdocker.mp4 If you want to try right away, go f",
+      "date": "2026-03-14"
+    },
+    {
+      "link": "https://4comprehension.com/java-pid-controller/",
+      "title": "Implementing a PID Controller in Java",
+      "description": "A long time ago, when applying to one of the unicorns, they gave me a take-home exercise that I remember to this day. The task was about writing a controller for a remotely-controlled drone, and its controls were accessible over gRPC. I remember it not just because it was fun, but because I had an eureka moment – in my university, we went through a similar problem, which allowed me to implement the solution right away. That solution was a PID controller. PID Controllers? PID Controllers are one of the most widely used control mechanisms in engineering. They adjust a system’s control input to keep a process variable at a desired value while accounting for momentum and avoiding overshoots. The underlying algorithm is surprisingly simple. The basic idea behind any feedback controller loop is trivial: measure the current state compare it with the target adjust However, there are various ways for us to utilize that difference between the measured value and the setpoint. We’ll use a cruise c",
+      "date": "2026-02-24"
+    }
+  ]
+}

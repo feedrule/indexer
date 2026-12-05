@@ -1,0 +1,23 @@
+{
+  "url": "https://amitlan.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://amitlan.com/2026/04/23/TupleTableSlot-ftw.html",
+      "title": "Postgres: TupleTableSlot as a batch container",
+      "description": "Postgres: TupleTableSlot as a batch container April 23, 2026 I’ve been working on adding batched execution to the Postgres executor. In an earlier post I described where the executor spends its time and why batching at the scan level is a natural first step, and in a follow-up I wrote about the RowBatch API that came out of the initial implementation — what worked, what didn’t, and what the implementation revealed. One thing that became clear was that introducing a separate RowBatch container meant a parallel data path alongside the existing slot machinery. After living with that for a while, I realized TupleTableSlot might already have what’s needed — and adding a batch-aware slot type would avoid the new module entirely. To explain why, it helps to look at what TupleTableSlot actually does and how the executor uses it today. (The code blocks in this post are simplified for illustration; they are not meant to be exact representations of the current or proposed code.) Every tuple that",
+      "date": "2026-04-23"
+    },
+    {
+      "link": "https://amitlan.com/2026/04/22/fkey-fastpath.html",
+      "title": "Postgres: faster foreign key checks",
+      "description": "Postgres: faster foreign key checks April 22, 2026 In an earlier post I described how foreign key enforcement works in Postgres. The short version is that every INSERT or UPDATE on the referencing table fires an AFTER trigger that checks whether the new row’s FK column values exist in the referenced (PK) table. That check goes through SPI: it builds a query, plans it, executes it, and tears it all down, for every single row. This is expensive. For a bulk INSERT of a million rows into a table with a foreign key, you’re running a million mini-queries against the PK table’s index. Each one opens the PK relation, acquires a snapshot, does a permission check, runs the index probe, and closes everything. The per-row cost is small in absolute terms, but it adds up fast. For Postgres 19, I committed two patches (with Junwang Zhao as co-author on both) that bypass SPI entirely for the common case and batch the index probes. Together they make bulk FK inserts about 2.9x faster in the benchmark I",
+      "date": "2026-04-22"
+    },
+    {
+      "link": "https://amitlan.com/2026/04/21/work-time.html",
+      "title": "Work: blocking time",
+      "description": "Work: blocking time April 21, 2026 I’ve been noticing a pattern in my own work that I want to write down before I forget it or start rationalizing it into something cleaner than it actually is. If I decide at the outset of a day that I’m going to spend it doing one sort of thing, say, reviewing a patch, or writing a specific piece of code, or reading through a subsystem I need to understand, and I actually stick to that decision, I tend to have something to show for it at the end of the day. Not always something finished, but something concrete. A review posted, a diff that compiles (on some days), notes that make sense the next morning. Days where I don’t make that upfront decision, or where I let the day fragment into three different kinds of work, tend to produce nothing. And a few continuous days of nothing is where things get psychologically ugly. You start questioning whether you’re doing the right thing with your life, which is not a productive line of inquiry when the actual pr",
+      "date": "2026-04-21"
+    }
+  ]
+}

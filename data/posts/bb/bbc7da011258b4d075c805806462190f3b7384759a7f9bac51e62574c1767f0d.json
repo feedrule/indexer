@@ -1,0 +1,23 @@
+{
+  "url": "https://diogoferreira.pt/rss/",
+  "posts": [
+    {
+      "link": "https://diogoferreira.pt/grouping-hosts-from-the-ansible-nmap-dynamic-inventory/",
+      "title": "Grouping hosts from the Ansible nmap dynamic inventory",
+      "description": "I use the nmap inventory plugin to build an Ansible inventory of my homelab without maintaining a host list by hand. It scans a subnet and hands you every host it finds. The part that took me a while was getting those hosts into useful groups . Out of the box everything lands in all and nothing else, which isn't much of an inventory. First, the plugin needs to be enabled. In ansible.cfg : [inventory] enable_plugins = community.general.nmap, host_list, script, auto, yaml, ini Then the inventory file itself, which must end in .nmap.yml or .nmap.yaml for the plugin to pick it up automatically: # homelab.nmap.yml plugin: community.general.nmap address: 192.168.1.0/24 strict: false ports: true groups: webservers: \"ports | selectattr('service', 'equalto', 'http') | list | length > 0\" sshhosts: \"ports | selectattr('service', 'equalto', 'ssh') | list | length > 0\" keyed_groups: - key: ports | map(attribute='service') | list prefix: svc Two things that tripped me up: ports: true is not the defa",
+      "date": "2026-08-14"
+    },
+    {
+      "link": "https://diogoferreira.pt/lowercase-filenames-in-paperless-ngx/",
+      "title": "Lowercase filenames in Paperless-ngx",
+      "description": "Another quick tip. Paperless-ngx lets you decide how documents are stored on disk with PAPERLESS_FILENAME_FORMAT . By default you end up with folders and filenames full of capital letters and spaces, which is annoying the moment you touch them from a terminal. This is the template I use: PAPERLESS_FILENAME_FORMAT={{ created_year | lower | replace(\" \", \"-\") }}/{{ correspondent | lower | replace(\" \", \"-\") }}/{{ title | lower | replace(\" \", \"-\") }} Everything gets lowercased and spaces become dashes, so you end up with a tidy tree like: 2026/electricity-company/january-invoice.pdf Set it in your docker-compose.yml environment section (or paperless.conf if you're not using Docker Compose) and restart the container. Existing documents are not renamed automatically. To apply the new format to what's already there, run: docker compose exec webserver document_renamer Much nicer to work with.",
+      "date": "2026-08-12"
+    },
+    {
+      "link": "https://diogoferreira.pt/edit-the-places-panel-in-dolphin/",
+      "title": "Edit the Places panel in Dolphin",
+      "description": "The Places panel in Dolphin fills up fast. Every removable drive you've ever plugged in, every network share, every folder some application decided you'd want a shortcut to. Cleaning it up is easy once you know where to look. Press F9 to open the panel if it isn't visible, then right-click any entry and choose Remove . You can also Hide an entry if you'd rather keep it around but out of sight, and drag entries to reorder them. If you'd rather do it in bulk, or you're scripting a new machine, the whole thing lives in a single file: vim ~/.local/share/user-places.xbel It's plain XML, one <bookmark> block per entry. Close Dolphin before editing it, otherwise it'll overwrite your changes when it exits. Small thing, but a tidy sidebar is worth the two minutes.",
+      "date": "2026-08-10"
+    }
+  ]
+}

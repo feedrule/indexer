@@ -1,0 +1,23 @@
+{
+  "url": "https://nadrieril.github.io/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://nadrieril.github.io/blog/2026/06/16/formal-spec-vision.html",
+      "title": "A Vision for a Rust Formal Specification",
+      "description": "Many people want to know, precisely, which pieces of text are valid Rust programs, and for those that are, what they do. This group includes compiler writers, language designers, researchers, unsafe code writers, safety-critical industry assessors, and of course any Rust developer trying to understand a piece of code. A document that answers these questions is called a \"specification\". If it is precise enough, it's called \"formal\". We'd quite like to get one of these. Even better, an ideal specification would also be: Understandable by non-experts; Executable, so we can test it on real code; Well-structured, so it can be turned into maths and have stuff proven about it; Easy to evolve, so it can be at the heart of language evolution instead of an afterthought. We're not close to having that today, but lately a couple of efforts have been coming together that paint a story I find quite compelling. Allow me to sketch it for you. The Core Ingredients: MiniRust, Desugarings, and Trait Proo",
+      "date": "2026-06-16"
+    },
+    {
+      "link": "https://nadrieril.github.io/blog/2026/06/07/capabilities-with-plain-traits.html",
+      "title": "Capabilities using Plain Traits",
+      "description": "In a recent post , I touched upon the \"contexts and capabilities\" feature idea; after more thought and exciting discussions with Boxy , Jana and others, there's a bullet we're tempted to bite: what if we just used plain old trait bounds? This has surely been proposed before but I didn't find much on a quick search, if anyone knows a good presentation of similar ideas DM me so I can give credit. Note Terminology note: I've been using \"capabilities\" to describe \"something in the signature of a function that allows some operations within it\". This is distinct from \"contexts\", which is the word I use for \"implicit argument-passing\". A capability is just a ZST context. Finally, both of these are special cases of \"effects\", which propagate similarly between functions but can also allow altering the control-flow. Conditional Compilation using Trivial Bounds A \"trivial bound\" is a trait bound that mentions no generic parameter; these are allowed under a nightly feature. For my first trick, I'l",
+      "date": "2026-06-07"
+    },
+    {
+      "link": "https://nadrieril.github.io/blog/2026/05/14/when-can-traits-depend-on-themselves.html",
+      "title": "When can Traits Depend on Themselves?",
+      "description": "Rust is very liberal in how it allows items (types, traits, functions, ...) to depend on each other and even themselves. This delightful expressiveness comes at a cost: our lack of guardrails on recursion in the trait system is the source of a number of soundness bugs today. As part of the Dictionary Passing Style Experiment I'm doing under the mentorship of lcnr , we spent some time going through such soundness bugs to figure out what kind of guardrails we may need to ensure soundness. I thought I'd share some of what we've been thinking about, both as a curiosity and as a reference document to use when thinking about soundness of cycles in the trait system. Good and bad cycles A cycle is any dependency of an item on itself. For our purposes, we're interested in cycles involving traits and trait impls. Let's get a taste of these cycles. Some cycles are obviously bad: trait Trait { type Type ; } impl Trait for () { type Type = < () as Trait > :: Type ; } This defines ()::Type as itself",
+      "date": "2026-05-14"
+    }
+  ]
+}

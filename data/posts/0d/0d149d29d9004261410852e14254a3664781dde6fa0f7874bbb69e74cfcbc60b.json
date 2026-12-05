@@ -1,0 +1,23 @@
+{
+  "url": "https://marc-abramowitz.com/feed/",
+  "posts": [
+    {
+      "link": "https://marc-abramowitz.com/archives/2026/08/08/a-one-liner-to-install-my-ios-app-on-my-iphone-no-xcode-gui/",
+      "title": "A one-liner to install my iOS app on my iPhone, no Xcode GUI",
+      "description": "I’ve been building Lexitaire mostly from the command line these days — Xcode stays open for breakpoints and previews, but building, running, and installing don’t need it. The one piece I hadn’t automated yet was getting a build onto my actual phone, so I wrote tools/install-to-iphone.sh : #!/usr/bin/env bash set -euo pipefail cd \"$(dirname \"$0\")/..\" device_id=\"<your-device-id>\" # find with: xcodebuild -showdestinations ... bundle_id=\"<your-bundle-id>\" derived_data=\"/tmp/lexitaire-device-build\" xcodebuild build -project Lexitaire.xcodeproj -scheme Lexitaire \\ -destination \"id=$device_id\" -allowProvisioningUpdates \\ -derivedDataPath \"$derived_data\" app_path=\"$derived_data/Build/Products/Debug-iphoneos/Lexitaire.app\" xcrun devicectl device install app --device \"$device_id\" \"$app_path\" xcrun devicectl device process launch --device \"$device_id\" \"$bundle_id\" \\ || echo \"Installed, but couldn't launch it automatically (often just a locked screen).\" Two small decisions worth calling out: Pin t",
+      "date": "2026-08-08"
+    },
+    {
+      "link": "https://marc-abramowitz.com/archives/2026/08/04/flushing-the-dns-cache-on-macos/",
+      "title": "Flushing the DNS cache on macOS",
+      "description": "Every so often macOS holds onto a DNS answer longer than it should — you’ve just repointed a domain, switched VPNs, or fixed a broken record, and your Mac is still confidently resolving the old one. The fix is a one-liner: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder It’s really two separate flushes chained together, because macOS caches DNS answers in two different places depending on the OS version: dscacheutil -flushcache clears the Directory Service cache — the layer that backs dscacheutil -q host lookups and, on older macOS releases, most of what actually cached your DNS answers. killall -HUP mDNSResponder sends a HUP signal to mDNSResponder , the daemon that does the actual DNS (and Bonjour/mDNS) resolution on modern macOS. A HUP tells it to reload rather than crash, which in practice clears its internal cache. Which one actually matters has shifted across macOS versions, and Apple doesn’t document it cleanly — so rather than remember which release needs which co",
+      "date": "2026-08-04"
+    },
+    {
+      "link": "https://marc-abramowitz.com/archives/2025/07/22/easy-way-to-convert-quotes-in-python-code-ru/",
+      "title": "Unify спас меня от ада ручной расстановки кавычек",
+      "description": "Бывало ли у вас такое, что причуда в стиле кода медленно сводит с ума? На работе наша команда следует стилю кода Black — с одним исключением: одинарные кавычки вместо двойных. Кажется безобидным, правда? Оказывается, это крошечное отклонение порождает удивительное количество трений. Усталость от «поиска и замены» Конечно, я мог бы вручную искать и заменять кавычки. Но делать это раз за разом в разных файлах утомительно. Тогда я попробовал использовать Cursor, но это принесло целый новый набор проблем: большой расход токенов, медленную обработку и необходимость подталкивать его на каждом шагу, как упрямого робота-ассистента. Это сбивало мой рабочий процесс. На сцену выходит Unify (и uv) У меня уже был установлен uv , так что подключить Unify было проще простого: uv tool install --python=python3.10 unify Этот параметр --python=python3.10 — ключевой: иначе uv по умолчанию берёт Python 3.13, что вызывает проблемы с lib2to3 (да, это всё ещё актуально!). Traceback (most recent call last): Fi",
+      "date": "2025-07-22"
+    }
+  ]
+}

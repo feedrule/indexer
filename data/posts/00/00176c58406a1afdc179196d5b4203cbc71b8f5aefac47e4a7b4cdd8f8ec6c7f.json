@@ -1,0 +1,23 @@
+{
+  "url": "https://www.ppppp.dev/rss/",
+  "posts": [
+    {
+      "link": "https://www.ppppp.dev/1851-minimum-interval-to-include-each-query/",
+      "title": "1851. Minimum Interval to Include Each Query",
+      "description": "class Solution: def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]: left = intervals[:] # Sorting the intervals by the left left.sort() tq = [] for i, n in enumerate(queries): tq.append((n, i)) tq.sort(key=lambda x: x[0]) output = [-1] * len(queries) h = [] heapq.heapify(h) # keeping track o fthe current interval index that is already in the heap, since we can reuse the intervals for each selecrtion of the intevals for the queryies interval_idex = 0 for j in tq: q, idex = j while interval_idex < len(left) and left[interval_idex][0] <= q: size = left[interval_idex][1] - left[interval_idex][0] + 1 heapq.heappush(h, (size, left[interval_idex][0], left[interval_idex][1])) interval_idex += 1 while len(h) > 0 and h[0][2] < q: heapq.heappop(h) if len(h) > 0: output[idex] = h[0][0] return output Here is the solution to the problem.The flow of this code: we know that we need to find the range of intervals that match the current query, in the following format: lef",
+      "date": "2026-10-12"
+    },
+    {
+      "link": "https://www.ppppp.dev/fun-pet-zsh-theme/",
+      "title": "Fun Pet Zsh theme",
+      "description": "I complain a lot. Mostly at my terminal. Why doesn't it tell me I need to rebase? Why can't it just show me what changed? Why do I have to type out a command every single time I want to see the state of my own repo? Every time I run git status , I question myself. Every time I rebase, I wonder why I had to check first. The information is right there; git knows it. My prompt just doesn't say anything. On top of that, my terminal was bland. So I decided to try building my own zsh theme. I have very limited design experience, and building zsh theme. The goal was simple: keep the moving parts separate (the core code, the ranks, the configuration), and treat everything else as UI. Most of the real work turned out to be picking colors and finding Unicode symbols that display correctly in every terminal. Emoji were out; they rendered inconsistently and looked like too much. What it does The prompt is two lines. The top line shows a pet, and the bottom line shows where I am: ◆ Chaos Pirate Bea",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://www.ppppp.dev/moon-engine/",
+      "title": "Moon Engine",
+      "description": "This is a project that I worked on during the Christmas break last year and ... I procrastinated for a while to even start writing this So let get start Here is the design of the Moon Engine, it leverages the iBus system in Linux to allow a custom panels showing when user types. If you ever used sogou it is similar to that, there is also already a similar project call ibus-typing-booster where does pretty much the same thing but... much better. I decided to make moon engine for no other reason than my spelling issues and from what I know about LLMs they are really good a decrypting my text messages, here is an example: I leveraged AI to help me write this part, due to grammar and spelling If you've ever used a Chinese or Japanese keyboard on Linux, you've used IBus. It's the input method framework that is between your keyboard and every app, and you can write your own engine for it. That's what this project is: my own IBus engine for English that suggests words as I type. Spoilers it i",
+      "date": "2026-10-02"
+    }
+  ]
+}

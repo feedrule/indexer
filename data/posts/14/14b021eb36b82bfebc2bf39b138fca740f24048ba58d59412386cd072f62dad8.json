@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.stuffedcow.net/feed/",
+  "posts": [
+    {
+      "link": "https://blog.stuffedcow.net/2026/07/hyundai-ioniq-battery-aging/",
+      "title": "Hyundai Ioniq Electric (28 kWh) battery aging",
+      "description": "One of the challenges of buying a used electric vehicle is knowing the health of the battery, which is usually the single most expensive component of the car. What is the typical battery degradation with age, and is this particular car any worse than typical? I know of no quick way to test it before buying, when you typically don’t have the opportunity to drive it from full to empty. I recently bought a used 2017 Hyundai Ioniq Electric (28 kWh), and wanted to know how much battery capacity remained. This is my attempt at measuring the battery capacity, by measuring the amount of energy delivered by the battery when driving from fully-charged to near-empty. Methodology Drive from 100% to a very low state of charge Using an OBD reader, look at the “Cumulative energy charged” and “Cumulative energy discharged” numbers at the beginning and end of the drive. Multiplying the efficiency reading on the dashboard (kWh/100 km) by the trip distance doesn’t seem particularly accurate, even when th",
+      "date": "2026-07-08"
+    },
+    {
+      "link": "https://blog.stuffedcow.net/2025/09/tyan-gt62d-b7106-s7106gmr-cgn-why-are-cpus-slower-than-expected/",
+      "title": "Tyan GT62D-B7106 + S7106GMR-CGN: Why are CPUs slower than expected?",
+      "description": "I recently got a used 1U server: Tyan GT62D-B7106 S7106GMR-CGN motherboard (Dual LGA 3647) I noticed that the CPUs were running abnormally slowly, not even reaching base clock frequency when all cores are active, even when the temperature isn’t particularly high. Why? There seems to be a limit of around 180 W for both CPUs (or 90 W per CPU if both are active), and this limits is independent of the TDP rating of the CPU. So if I have two 125 W TDP CPUs, they will only use around 90 W each and not reach base clocks. This gap is even bigger with 165 W and 205 W CPUs, which also will run at ~90 W. But if I have only one 165 W CPU installed, it will happily run at 165 W and run at the expected frequencies, which suggests that CPU power delivery (which isn’t shared between sockets) isn’t the limit. So where is this power limit coming from? It turns out the limit is due to the 500 W power supply that comes with the Tyan GT62D-B7106 system. The power supply communicates via PMBus to the mother",
+      "date": "2025-09-28"
+    },
+    {
+      "link": "https://blog.stuffedcow.net/2025/02/shell-scripting-in-c/",
+      "title": "Shell Scripting in C++",
+      "description": "Do you like C++? Do you like the convenience of shell scripts where you just execute the source code without needing a separate build/compile step? Do you like both so much that you wish you could write shell scripts in C++? If you’re still nodding, here’s one possible way to do it: #!/bin/bash CXX=g++ ; CXXFLAGS=\"-O2\" fname=$(mktemp --tmpdir cscript.XXXX) ; exec 999<\"$fname\" ; rm \"$fname\" sed '1c#if 0' \"$0\" | $CXX $CXXFLAGS -xc++ - -o /dev/fd/999 && exec -a \"$0\" /dev/fd/999 \"$@\" ; exit 1 #endif #include <stdio.h> int main(int argc, char *argv[]) { printf (\"%d arguments:\\n\", argc); for (int i=0; i < argc; i++) { printf (\"%d: %s\\n\", i, argv[i]); } return 42; } This is a POSIX shell script with embedded C++ source code (starting at line 6). The shell script runs the C++ compiler on itself to produce an executable, then runs the executable. (This isn’t a new idea, though it wasn’t easy to find examples of it. Here are a few examples: 1 , 2 , 3 . The same technique is also used to make sel",
+      "date": "2025-02-28"
+    }
+  ]
+}

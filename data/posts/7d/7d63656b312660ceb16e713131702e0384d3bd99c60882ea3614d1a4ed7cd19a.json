@@ -1,0 +1,23 @@
+{
+  "url": "https://veitner.bearblog.dev/atom/",
+  "posts": [
+    {
+      "link": "https://veitner.bearblog.dev/radix-top-k/",
+      "title": "Radix Top-K",
+      "description": "Radix Top-K is an algorithm for finding the top-k elements in an array without sorting the full array. For simplicity, assume the values are unsigned integers. The same idea can be extended to other representations. Initial setup: Choose TOP_K and BITS_PER_ITER , and assume every element can be represented with NUM_BITS bits. Then iteratively apply the following procedure: Extract the next BITS_PER_ITER bits from all current candidates, starting from the most significant bits. Count how many candidates fall into each bucket: 0, 1, ..., 2^{BITS_PER_ITER} - 1 . Perform an inclusive scan over the bucket counts. Let K_remaining be TOP_K minus the number of elements already known to be in the top-k. Select the first bucket index i where inclusive_scan[i] >= K_remaining . All elements in buckets j < i are guaranteed to be in the top-k. Elements in bucket i remain candidates for the next round. Elements in buckets j > i are discarded. Repeat with the new candidates as input, updating K_remain",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://veitner.bearblog.dev/tile-scheduling-cute-dsl/",
+      "title": "Tile Scheduling in CuTeDSL",
+      "description": "In CuTeDSL, it is often convenient to use StaticPersistentTileScheduler when writing persistent kernels. In this blogpost I give a brief intro to how it works. Usage in Kernel Typical usage within a CuTeDSL program is that we first set up the grid and the scheduler params in a dedicated function: tile_sched_params = utils . PersistentTileSchedulerParams ( problem_shape_ntile_mnl , self . cluster_shape_mnk , swizzle_size = self . swizzle_size , raster_along_m = self . raster_along_m , ) grid = utils . StaticPersistentTileScheduler . get_grid_shape ( tile_sched_params , self . max_active_clusters ) Within the kernel we then create the scheduler and use it as an iterator over work tiles: tile_sched = utils . StaticPersistentTileScheduler . create ( tile_sched_params , cute . arch . block_idx (), cute . arch . grid_dim () ) work_tile = tile_sched . initial_work_tile_info () while work_tile . is_valid_tile : # Get coordinate for current tile cur_tile_coord = work_tile . tile_idx mma_tile_co",
+      "date": "2026-05-15"
+    },
+    {
+      "link": "https://veitner.bearblog.dev/sbo-and-lbo-explained-visually/",
+      "title": "SBO and LBO explained visually",
+      "description": "SBO and LBO are essential to write correct Kernels on B200 GPUs that leverage Tensor Cores. That is because they need to be provided to the SMEM descriptor that the tcgen05 MMA op expects the programmer to provide as an operand. The corresponding section in the PTX docs commonly is perceived as confusing and in this blogpost I try to explain the mechanism for both K-Major and M-Major matrix operands. Swizzle Atoms To understand notation of swizzle in CUDA C++ we need to first familiarise ourselves with the notation of Swizzle Atoms. We can extract the following information from PTX docs: Swizzling Mode Leading Dimension / Major-ness Swizzle Atom Layout 128B M/N 8×8 128B K 8×8 64B M/N 4×8 64B K 8×4 32B M/N 2×8 32B K 8×2 None M/N 1×8 None K 8×1 Note that this is for elements with 128 bits . If we consider the case of datatype T the table needs to be adjusted such that we \"stretch\" the atom across the non major mode by 128 / sizeof(T) across the major mode. For example for BFloat16 the ta",
+      "date": "2026-04-18"
+    }
+  ]
+}

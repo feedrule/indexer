@@ -1,0 +1,23 @@
+{
+  "url": "https://developernote.com/feed/",
+  "posts": [
+    {
+      "link": "https://developernote.com/2026/11/adding-a-second-ip-address-to-an-existing-amneziavpn-xray-server/",
+      "title": "Adding a second IP address to an existing AmneziaVPN XRay server",
+      "description": "I added a second public IP address to the VPS that was already running AmneziaVPN with XRay. On Windows, I added a separate profile for the new address and used AmneziaVPN to discover the XRay service already running on the VPS. This let me keep the original profile and its existing VPN keys. Add the new address in AmneziaVPN Once the second public IP was assigned to the same VPS, I used the existing SSH credentials to add it in AmneziaVPN. Disconnect the VPN, click the + button in AmneziaVPN, and choose Self-hosted VPN . Enter the new public IP and the SSH username and credentials for the existing VPS. If SSH uses a custom port, enter the address as IP:SSH_PORT . Choose Skip setup . AmneziaVPN adds the connection profile. At this point the new profile, Server 6 in my case, can show Not installed because it has yet to discover the existing service. Find the existing XRay service Open the server list and click the gear icon next to the new profile. On the Management tab, click Check the",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://developernote.com/2026/11/where-android-permissions-come-from-in-a-qt-application/",
+      "title": "Where Android permissions come from in a Qt application",
+      "description": "While preparing a release of my Qt-based Lines game for RuStore, I was asked to explain why the app requested WRITE_EXTERNAL_STORAGE . The game saves its state in its own data directory, so this permission was unexpected. It was absent from my source manifest but present in the generated Android package. I traced the permissions through Qt deployment and Gradle manifest merging. Here is what my build contains, where the declarations originate, and how to exclude an unnecessary permission without modifying Qt. Two build stages add permissions The observations below refer to my local release build with Qt 6.11.2, Android API 28 as the minimum, target API 36, arm64-v8a, and Yandex Mobile Ads mediation 8.6.0.0. Dependency updates and build variants can change the result. First, androiddeployqt reads the Android dependency metadata of the Qt modules used by the application. It inserts their permission declarations into a generated copy of the application manifest at this placeholder: <!-- %",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://developernote.com/2026/11/prevent-windows-update-restarts-while-signed-in-powershell/",
+      "title": "Preventing Windows Update Restarts While Signed In with PowerShell",
+      "description": "I wanted to prevent Windows Update from automatically restarting my PC while I was signed in. On this Windows 11 Pro machine, I used PowerShell to check and configure two Windows Update policy values. This records the configuration we applied and verified in the registry. We have not yet tested it against an actual update-triggered restart. Check the current settings The following command can run in a regular PowerShell window: Get-ItemProperty 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU' -ErrorAction SilentlyContinue | Select-Object AUOptions, NoAutoRebootWithLoggedOnUsers Initially, it returned no output. In our case, the policy key did not exist. The -ErrorAction SilentlyContinue option suppresses the missing-key error; blank output alone is not proof that a restart policy is enabled. Set the policy values Open PowerShell or Windows Terminal as Administrator . Writing under HKEY_LOCAL_MACHINE requires an elevated session. Run: $wuPath = 'HKLM:\\SOFTWARE\\Policies\\Micro",
+      "date": "2026-11-11"
+    }
+  ]
+}

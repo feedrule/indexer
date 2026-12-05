@@ -1,0 +1,23 @@
+{
+  "url": "https://archerzhang.me/feed",
+  "posts": [
+    {
+      "link": "https://archerzhang.me/re-learning-backpropagation",
+      "title": "Re-learning Backprop From Five Lines of NumPy",
+      "description": "When I started writing the flash attention series, embeddings were on my “I get it intuitively” list. A word becomes an N-dimensional vector, the geometry encodes meaning, cats are near dogs and not near typewriters. That was enough to write the forward pass. For GPU code, embeddings are floats with shape and the kernel doesn’t care what the floats mean. After I shipped my poorly performing Triton kernel on Flash Attention’s forwarding pass, I took a step back and tried to dig deeper into those embeddings beyond the surface level “intuitive understanding”. A few blog posts and some light readings in, it was pretty clear: They’re trained. Not authored, not initialized from some clever scheme. The embedding matrix is a parameter and gradient descent shapes it like any other weight. So I went looking for the simplest training loop I could find. A bigram next-token predictor. Two embedding matrices, a dot product, softmax, cross-entropy, gradient descent. Five lines. I could read each line",
+      "date": "2026-04-30"
+    },
+    {
+      "link": "https://archerzhang.me/forcing-flash-attention-onto-a-tpu",
+      "title": "Forcing Flash Attention onto a TPU and Learning the Hard Way",
+      "description": "This is the fifth post in a series on LLM internals. Part 1 covered attention , Part 2 covered generation , Part 3 covered the Flash Attention algorithm , Part 4 put it on a GPU with Triton . This post takes the Triton kernel from Part 4 and ports it to a TPU. Part 4 was a lot of work but also a lot of fun. And while working in Colab, I noticed that TPU was offered for free in the free tier. So I figured, why not just take Part 4’s flash attention and port it to TPU? I know the algorithm, I’ve written the kernel, JAX is just “numpy but compiled.” Translate, benchmark, call it a day. It did not go that way. The code uses JAX and runs on a TPU. To follow along, a free Colab TPU runtime works ( Runtime -> Change runtime type -> TPU ). Contents JAX/XLA: the TPU programming model Standard causal attention Flash attention in JAX Benchmark What just happened? The vmap insight OK but seriously, what even is a TPU? How data flows through a systolic array Building a systolic array emulator What",
+      "date": "2026-03-06"
+    },
+    {
+      "link": "https://archerzhang.me/how-flash-attention-runs-on-a-gpu",
+      "title": "How Flash Attention Runs on a GPU",
+      "description": "This is the fourth post in a series on LLM internals. Part 1 covered attention , Part 2 covered generation , Part 3 covered the Flash Attention algorithm . This post takes Part 3’s numpy simulation and puts it on a GPU where the SRAM/HBM distinction is real. Parts 1-3 were all numpy; paste into a REPL and run. This one is different. The code uses Triton and needs a CUDA GPU. If you want to follow along, a free Colab GPU runtime works ( Runtime -> Change runtime type -> GPU ). Contents GPU architecture The parallel execution model Vector addition: the GPU hello world Why tiling matters: matrix multiplication Tiled matmul in Triton From 2D indexing to pointer arithmetic Fused attention with online softmax The attention kernel Benchmark: standard vs flash attention Recap GPU architecture We need some GPU background before we can write kernels. I’m not going to do a full architecture deep dive here; that deserves its own post. Just enough intuition to understand why the code looks the way",
+      "date": "2026-03-01"
+    }
+  ]
+}

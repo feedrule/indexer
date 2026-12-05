@@ -1,0 +1,23 @@
+{
+  "url": "https://lxsameer.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://lxsameer.com/essays/concurrency-in-serene-3/",
+      "title": "Concurrency in Serene's Runtime - Part 3: A Tiny HTTP Server",
+      "description": "This post is the third part of a three part series on concurrency in Serene’s runtime. Choosing the building blocks Fibers, the scheduler and the reactor A tiny HTTP server (this post) So far this series has been all machinery. The first post argued its way to fibers, and the second opened them up, along with the scheduler that knows nothing about why a fiber waits and the IO Reactor that wakes it when the world answers. Now let’s watch the three of them cooperate in an actual program. Putting it together Time for the fun part. In the runtime’s examples there’s a dumb little HTTP server that shows the whole machine off in about a hundred lines. Fair warning, and I mean this, it is a terrible web server. It exists to demonstrate fibers, not to serve your traffic. Don’t use it as a skeleton for anything. :P The shape of it is the shape of almost every fiber based server you’ll ever write. One fiber sits in a loop accepting connections, and for each connection it spawns a brand new fiber",
+      "date": "2026-08-02"
+    },
+    {
+      "link": "https://lxsameer.com/essays/concurrency-in-serene-2/",
+      "title": "Concurrency in Serene's Runtime - Part 2: Fibers, the Scheduler and the Reactor",
+      "description": "This post is the second part of a three part series on concurrency in Serene’s runtime. Choosing the building blocks Fibers, the scheduler and the reactor (this post) A tiny HTTP server In the previous post I went through the popular concurrency building blocks, complained about all of them, and landed on fibers. Cooperative so nothing interrupts them, stackful so they can suspend any code on the stack including JIT output and foreign C, and fixed in stack size because Serene has no garbage collector to fix up pointers into a stack that moved. That was the what and the why . This post is the engine room. How a fiber is built, how the processor gets handed from one to another, and how the outside world manages to wake any of them up. A fiber is a frozen call chain To pause a computation and resume it later, you have to save everything it was in the middle of doing. On a normal machine, that state already lives somewhere convenient, on the stack. The stack is the chain of call frames, an",
+      "date": "2026-08-01"
+    },
+    {
+      "link": "https://lxsameer.com/essays/concurrency-in-serene-1/",
+      "title": "Concurrency in Serene's Runtime - Part 1: Choosing the Building Blocks",
+      "description": "This post is the first part of a three part series on concurrency in Serene’s runtime. Choosing the building blocks (this post) Fibers, the scheduler and the reactor A tiny HTTP server As you may know, I’m working on a programming language called Serene . It has a runtime library that provides the crucial bits every program needs while it’s running. The runtime library is perfectly usable outside Serene too; in fact, I use it in several of my own tools that have nothing to do with the language. I’ve written before about how it manages memory with a tiny arena allocator . This time I want to talk about a much bigger part of the runtime: fibers, the scheduler, the Reactor, and how they let a Serene program do many things at once without tying themselves in knots. Note: At the time of writing, Serene’s runtime only supports x86_64-linux . Porting it to other platforms and architectures is straightforward, and it’s on my to-do list. Contributions are always welcome. The problem Concurrency",
+      "date": "2026-07-30"
+    }
+  ]
+}

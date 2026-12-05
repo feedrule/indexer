@@ -1,0 +1,23 @@
+{
+  "url": "https://wolfgirl.dev/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://wolfgirl.dev/blog/2026-10-27-blog-engine-revamped/",
+      "title": "Blog Engine Revamped",
+      "description": "Whoa! A whole month no posts!! I made a lot of lazy media review drafts, but never got around to finishing any, might dump them all at once sometime later. Anyways! The blog! Another reason I have not been blogging is because I've instead been spending time tinkering with my blog engine, naturally :3 The biggest change has been to how images are processed, which has been a whole ordeal that I will recount in excruciating detail: The Absolute State Of Rust Image Processing I originally chose zune_image for my image processing because I saw it supported JPEGXL and basically every other sort of operation I wanted, with just some \"minor\" things like auto-orient based on exif data missing. Turns out I was wrong, and both it & the older image crate are actually missing some pretty major things. 1) Zune Only Supports Bilinear Resizing zune_imageprocs::resize : Currently only implements a simple bilinear resizer, future plans are to have more complicated resizers implemented. This is despite h",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://wolfgirl.dev/blog/2026-09-29-pining-for-arc-downcasting-in-rust/",
+      "title": "Pining for Arc Downcasting in Rust",
+      "description": "In the course of writing my build driver , I came across a bit of an unusual problem, for which I made a bit of an usual solution. I think the solution is interesting and would like to talk about it, but to understand anything we must first understand the problem at hand. Consider The Case Of The Humble Concurrent Cache Suppose we have some expensive function we'd like to put a cache in front of. Furthermore, suppose we'd like to access this cache from multiple threads. A simple example follows ( playground link ): enum JSON { F64 ( f64 ), String ( String ), Vec ( Vec < JSON >), Object ( HashMap < String , JSON >), } struct Proxy { client : HTTPClient , cache : RWLock < HashMap < String , JSON >>, } impl Proxy { fn get ( & self , key : & str ) -> JSON { // 1. { let cache = self . cache . read (). unwrap (); if let Some ( value ) = cache . get ( key ) { return value . clone (); } } // 2. let value = self . client . get ( key ); { let mut cache = self . cache . write (). unwrap (); cache",
+      "date": "2026-09-29"
+    },
+    {
+      "link": "https://wolfgirl.dev/blog/2026-09-13-rechost-i-found-evidence-of-my-house-spinning/",
+      "title": "Rechost: I Found Evidence Of My House Spinning",
+      "description": "https://suricrasia.online/unfiction/spinning/ This is the latest piece of \"unfiction\" from Blackle Mori. I reviewed its previous work Bridge to eQualia last year, and as much as I liked that one, gotta say I like this one even more. Beautifully executed \"unfiction\", blurring the lines between a story that didn't happen, and a story that absolutely did happen and is still happening. Gets at the core of what it's like to be transgender online at this moment in 2026. Please read it. Spoilers follow: It pisses me off to NO END to see Taylor's struggles erased so casually by the moderators, and dismissed in favor of \"ooo supernatural\" by the other commentors. She is at the end of her rope in so many ways, but these details are just erased (\"I'm trans\" is literally edited out of her original post!!) to satisfy some over-strict policy about \"no giving information for doxxing\" is devastating. Less devastating but still tragicomic are: The forum moderator who's had his brain hollowed out by AI,",
+      "date": "2026-09-13"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://soc.me/feed/",
+  "posts": [
+    {
+      "link": null,
+      "title": "Language Design: Unions in Bytecode (WIP)",
+      "description": "Overview When designing bytecode operations for unions, encoding what is being done (instead of how ) leads to desirable design properties: Higher resilience against changes to the union definition, which in turn improves support for separate compilation. Ability to let the runtime pick the best memory representation for a given union type, which in turn allows adjusting this choice across subsequent runtime versions without recompiling from source code. Bytecode Operations new-union($union_id, $union_variant_id, $object) -> $union_value : Creates a union value from the given object. load-union-tag($union_value) -> $union_tag : Retrieves a union value’s tag that represents the active variant. load-union-object($union_value) -> $object : Retrieves a union value’s object. (Inverse of new-union .) load-component($object, $index) -> $object_component : (optional) Retrieves a component of an object for pattern matching. Shape-independent operation compared to loading field or calling a gett",
+      "date": "2026-08-29"
+    },
+    {
+      "link": null,
+      "title": "Language Design: Unions in Memory (WIP)",
+      "description": "Union types in the sense of type unions share many similarities with other kinds of unions when it comes to representing union values in memory, but also pose a few question unique to type unions. Starting Point The starting point of all considerations is the known-to-work approach of runtime tagging with an explicit tag, that is part of a union value and solely exists for this purpose: +---------------+ | a value | +---------------+ | | to-union op v +---------------+---------------+ | tag | a value | +---------------+---------------+ At runtime, whenever a value is turned into a union, the union value consists of a number that precedes the union’s value. Due to padding and alignment requirements, it’s likely that such a tag takes up at least 4 bytes, despite most unions having less than a double-digit amount of variants. In the following sections, we will consider alternatives that may allow reducing the space overhead of tagging. Union of Values value Circle (radius: Float64) { ...",
+      "date": "2026-08-25"
+    },
+    {
+      "link": null,
+      "title": "Language Design: Multi-Color Number Literals (WIP)",
+      "description": "TLDR: Use multiple colors to make the various components of your number literals easily distinguishable. Different colors for: base prefix type suffix float exponent digits value Instead of: Do:",
+      "date": "2025-06-08"
+    }
+  ]
+}

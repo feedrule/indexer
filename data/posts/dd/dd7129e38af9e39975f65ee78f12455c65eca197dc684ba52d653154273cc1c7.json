@@ -1,0 +1,23 @@
+{
+  "url": "https://srcincite.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://srcincite.io/blog/2026/01/28/samstung-part-2-remote-code-execution-in-magicinfo-server.html",
+      "title": "Samstung Part 2 :: Remote Code Execution in MagicINFO 9 Server",
+      "description": "In part 1 I detailed my approach to following a rabbit hole that almost turned into pre-auth remote code execution with a default setup. Although I didn’t achieve my goal in the first part, on further review of the patches I was finally able to reach a full success - albeit it does take on average ~12 hours to land the shell. Let’s investigate the bug chain and determine why. Please note that in this blog post, I will show you snippets of code decompiled directly with the fernflower decompiler instead of the usual jd-eclipse . This is because jd-eclipse failed to decompile many of the classes correctly. Version The version that was tested, was the latest patched version at the time, 21.1080.0 . The file that was tested was MagicInfo 9 Server 21.1080.0 Setup.zip released on the 5th of August, 2025 and had a sha1 hash of 9744711fe76e7531f128835bf83c9ae001069115 . Note that the patch in July was fixing 18 high impact vulnerabilities, many that were pre-authenticated or allowed for an auth",
+      "date": "2026-01-28"
+    },
+    {
+      "link": "https://srcincite.io/blog/2026/01/28/samstung-part-1-remote-code-execution-in-magicinfo-server.html",
+      "title": "Samstung Part 1 :: Remote Code Execution in MagicINFO 9 Server",
+      "description": "One weekend, I decided to unpack some of the patches that Samsung have been sending out for their MagicINFO 9 solution. During this process, I discovered multiple vulnerabilities that when chained, achieve pre-authenticated remote code execution. However, along the way, I hit a few failures and I wanted to share them in this blog post so that I don’t feel alone my fellow researchers don’t feel alone. Don’t worry, we will finish off part 2 of this blog post series with a pre-authenticated remote code execution! Many people ask me; how do you choose your software to target? I must confess, this is a weak area for me. I typically just pick software that has a history of high impact vulnerabilities and that is fairly widely deployed because I wish to save the creative drive for the audit itself and I choose not to be a victim of analysis paralysis . Luckly these days I’m told the targets so this becomes even easier! One such target came to my attention, Samsung MagicINFO 9 Server. In July",
+      "date": "2026-01-28"
+    },
+    {
+      "link": "https://srcincite.io/blog/2024/11/25/remote-code-execution-with-spring-properties.html",
+      "title": "Remote Code Execution with Spring Properties",
+      "description": "Recently a past student came to me with a very interesting unauthenticated vulnerability in a Spring application that they were having a hard time exploiting. I managed to spend some time on this problem last weekend and came up with a relatively clean solution, although I would have preferred a more generic solution to exploiting Spring applications via this vector. Let’s dive in, shall we? The Vulnerability Since it’s not my bug and it’s not patched, I can only share the mock-up code but the bug looks something like this: /* 152 */ MultipartHttpServletRequest multipartRequest = ( MultipartHttpServletRequest ) request ; /* 153 */ MultipartFile multipart = multipartRequest . getFile ( \"file\" ); /* 154 */ String fileName = multipart . getOriginalFilename (); // 1 /* 155 */ String fileExtension = FilenameUtils . getExtension ( fileName ); // 2 /* 156 */ if (! supportContentType ( fileExtension )) { // 3 /* 157 */ throw new Exception ( \"blah\" ); /* */ } /* 159 */ File file = new File ( fi",
+      "date": "2024-11-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.nodrama.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.nodrama.io/tunnel-home-wireguard/",
+      "title": "A tunnel home",
+      "description": "Intro I want to sit in a cafe, open the laptop, point OPENAI_BASE_URL at the box at home, and have the coding agent work exactly as it does at my desk. Nothing about the model, the harness, or the evals should notice it moved. That’s the whole goal. The reason it isn’t trivial is the promise the rest of the setup rests on – nothing leaves the local network (see the first post , wher eI put a coding agent on a spare box and the second where I gave the household a chat UI). The honest version of the goal now isn’t “nothing leaves the LAN”. On a cafe wifi my prompts must cross the public internet. What I still control is who is in the path . So the property to preserve is narrower and more defensible: end-to-end encryption between two machines I own, with no third party able to read it, hold it, or replay it. Self sovereignty basically. What the network is doing Before choosing anything, I ran two commands: curl -4 -s ifconfig.me # -> a real, public IPv4 whois <that address> The address i",
+      "date": "2026-07-16"
+    },
+    {
+      "link": "https://blog.nodrama.io/household-chat-and-rag-mcp/",
+      "title": "A self-hosted ChatGPT",
+      "description": "Intro Previously I described how I deployed a coding agent running entirely on the home LAN – a spare box, codenamed weebeastie , serving mid-range Qwen3-Coder-30B-A3B model over llama-server , reached from a laptop by Qwen-Code through an SSH tunnel. I wanted to make the same model usable by e.g. spouse, hence these two additions, both guaranteeing the same self-sovereign posture (loopback-bound, nothing leaves my LAN): A chat UI for everyone. Open WebUI in a container, so any phone, tablet or laptop browser on the LAN gets a ChatGPT-style window onto the local Qwen – with per-user accounts and per-user memory. A grounded document assistant. A retrieval-augmented-generation (RAG) server over European Parliament committee documents, built primarily for my spouse’s work. The interesting design decision is that the RAG isn’t bolted onto the chat, even though Open WebUI comes with some RAG capabilities. Instead it is a shared RAG server spoken to over MCP , so that the same server can be",
+      "date": "2026-07-12"
+    },
+    {
+      "link": "https://blog.nodrama.io/local-coding-harness/",
+      "title": "A household coding agent",
+      "description": "Introduction Commercial coding assistants ship your keystrokes to someone else’s datacenter. That is a fine for most people; but if the whole point is self-sovereignty – keeping your code, your prompts, and your family’s chatbot traffic on hardware you physically own there are now alternatives. Vitalik’s Secure LLMs makes the case for a local-first inference, open weights, and sandboxing everything. Sebastian Raschka’s Using local coding agents showed it is now quite practical – a small mixture-of-experts model with only a few billion active parameters is enough to drive a real agent loop. So the goal for this project: an agentic coding assistant, plus a household chat frontend, that never leave the local network. One strongish box, many thin clients I already have a spare desktop – an i9-10850K with 64 GB of RAM and a modest GTX 1050 Ti codename weebeastie . The idea was to make it the household’s inference engine: it holds the model and does the heavy lifting, while laptops, phones,",
+      "date": "2026-07-07"
+    }
+  ]
+}

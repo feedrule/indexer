@@ -1,0 +1,23 @@
+{
+  "url": "https://zaynar.co.uk/atom.xml",
+  "posts": [
+    {
+      "link": "https://zaynar.co.uk/posts/f2rust-2/",
+      "title": "FORTRAN to Rust: part 2",
+      "description": "See part 1 of this series for an introduction to FORTRAN and a basic overview of the f2rust compiler. This part dives into an assortment of interesting or weird or annoying parts of FORTRAN, and discusses how f2rust approaches them. Memory allocation FORTRAN is designed to work on systems with no dynamic memory allocation. Notably that doesn’t just mean no heap, it means no stack either. The address of every variable and every intermediate value can be statically computed at compile time. As it can’t rely on a stack, recursive functions are forbidden. Nested invocations of the same function would store their local variables and intermediates in the same memory locations and interfere with each other. Of course modern compilers – and I guess many compilers back in the 70s — do use a stack, but recursion is still a problem. FORTRAN 77 encourages programmers to allocate very large arrays as local variables (because it doesn’t really provide any alternative), but e.g. Linux has a default s",
+      "date": "2026-03-05"
+    },
+    {
+      "link": "https://zaynar.co.uk/posts/f2rust-1/",
+      "title": "FORTRAN to Rust: part 1",
+      "description": "Background A while ago I got interested in the Voyager space probes, and specifically the image processing that produced pretty pictures of the planets. I thought it would be fun to learn about and reimplement their processing pipeline. Voyager launched in 1977 and much of their code was written in FORTRAN – a sensible choice at the time. But now it’s the 2020s and I’d much rather use Rust. One important component is NASA’s SPICE : a set of data formats, tools and APIs for space geometry problems. Data about the trajectory and orientation of many spacecraft, planets, and moons, is publicly available in SPICE format. Voyager pre-dates SPICE but its data was later converted , helping us interpret its raw images. The SPICE Toolkit is primarily written in FORTRAN 77, and has an official C translation created with f2c plus some hand-written API wrappers. There are unofficial bindings for the C library in many languages, including rust-spice . A sensible person would just use that and get on",
+      "date": "2026-03-04"
+    },
+    {
+      "link": "https://zaynar.co.uk/posts/vs-code-debug-heap/",
+      "title": "Fixing Rust memory allocation slowdown in VS Code on Windows",
+      "description": "On Windows, Rust programs can have surprisingly poor performance when running in VS Code with CodeLLDB, and in some other IDEs. This particularly affects programs that use allocation-heavy containers like HashMap<String, _> . Even a few megabytes of small allocations can lead to terrible performance when the container is deallocated. There is an easy fix: set the environment variable _NO_DEBUG_HEAP=1 and you can get multiple orders of magnitude improvement. This isn’t a novel discovery, but it’s a fairly obscure feature and I’ve found no discussion of it in the context of Rust, and I just got bitten by it yet again, so I’ll try to explain it here. To reproduce the issue: Start a new project with cargo new --bin . Open in VS Code, with the standard rust-analyzer and CodeLLDB extensions. Use “LLDB: Generate Launch Configurations from Cargo.toml” to build a default launch.json (or you can use the “rust-analyzer: Debug” command). Add this code: use std :: { collections :: HashMap , time ::",
+      "date": "2025-03-25"
+    }
+  ]
+}

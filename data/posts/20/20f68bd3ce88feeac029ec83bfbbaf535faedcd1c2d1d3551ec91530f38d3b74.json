@@ -1,0 +1,23 @@
+{
+  "url": "https://nsrip.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.nsrip.com/posts/goroutineleak.html",
+      "title": "Two concurrency patterns which avoid goroutine leaks",
+      "description": "Go has automatic memory management, but it's still possible to leak memory. Probably the most common kind of leak I've seen is leaking goroutines. You start a goroutine to do some work, but forget to arrange for the goroutine to stop. The goroutine holds on to memory and the garbage collector can't clean it up. This post covers two examples from the Go standard library for doing work in goroutines such that the goroutines don't leak. The examples embody Dave Cheney's advice : \"never start a goroutine without knowing how it will stop.\" The code I show here is from the Go repository and is copyrighted by the Go authors. Using time.AfterFunc instead of a ticker in a loop § Sometimes your program needs to do something periodically, like flush a buffer, send pending log messages or accumulated metrics somewhere, etc. The simplest way to accomplish that is to start a goroutine. That goroutine has a time.Ticker , a second channel to signal that the goroutine should stop, and selects on the tw",
+      "date": "2025-12-31"
+    },
+    {
+      "link": "https://www.nsrip.com/posts/patchruntime.html",
+      "title": "How to patch the Go toolchain",
+      "description": "Every now and then, I've run into a tricky Go bug that seems to involve the compiler, runtime, or standard library. Try as I might, I can't reproduce the bug. I've only seen it happen in production. I don't have enough information to diagnose the issue. Sometimes I've wished I could get the runtime to emit some more diagnostics, or just wanted to try out a potential fix from another Go contributor. This post covers a few ways you can build your Go programs with changes applied to the compiler, runtime, or standard library. The short version: The most flexible option is to build a toolchain distribution from (modified) source. You'll need to do this if you're changing the compiler, linker, or other tools. If you're only modifying the runtime or standard library, use go-patch-overlay to apply patches at build time. Build a toolchain from source § The first method is to build a custom Go toolchain, and use it to build your program. By toolchain, I mean the collection of tools ( go command",
+      "date": "2025-07-02"
+    },
+    {
+      "link": "https://www.nsrip.com/posts/clobberfp.html",
+      "title": "Don't clobber the frame pointer",
+      "description": "Don't clobber the frame pointer Don't clobber the frame pointer Home - RSS Posted 2024-12-24 Recently I diagnosed and fixed two frame pointer unwinding crashes in Go. The root causes were two flavors of the same problem: buggy assembly code clobbered a frame pointer. By \"clobbered\" I mean wrote over the value without saving & restoring it. One bug clobbered the frame pointer register. The other bug clobbered a frame pointer saved on the stack. This post explains the bugs, talks a bit about ABIs and calling conventions, and makes some recommendations for how to avoid the bugs. Here's the short version of what you should do when writing assembly for Go to avoid the problems discussed in this post: First, read the Go assembly guide . Prefer an assembly generator like Avo . Tools like Avo are aware of the underlying rules for using registers and manipulating the stack, and generally make writing non-trivial amounts of assembly easier. If your assembly function calls Go functions, prefer no",
+      "date": "2024-12-24"
+    }
+  ]
+}

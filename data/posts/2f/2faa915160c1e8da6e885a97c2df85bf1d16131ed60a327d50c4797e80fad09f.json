@@ -1,0 +1,23 @@
+{
+  "url": "https://norocketscience.at/feed.xml",
+  "posts": [
+    {
+      "link": "https://norocketscience.at/highly-separated-talos-kubernetes-cluster-part4-mgt-client-installation/",
+      "title": "Highly separated Talos Kubernetes Cluster: Part 4 - Talos Cluster installation",
+      "description": "In this part, we install Talos on Proxmox VMs, bootstrap the cluster, enable networking with Calico, and prepare HAProxy Ingress in external mode. Prerequisites Before starting, make sure you already read through the other blog posts of this series: A reachable and configured Proxmox environment The PFSense server installed and configured The Registry server installed and configured The Management client with talosctl and kubectl The Talos installer image URL from your previous Talos Image Factory installation step Required config patches Before we can install the Talos cluster we need to create patches for the generic installation step. Those changes reflect the on premise registry as well as the lab environment: #lab.yml machine: install: disk: /dev/sda cluster: network: cni: name: none discovery: enabled: false --- apiVersion: v1alpha1 kind: ResolverConfig nameservers: - address: 10.10.100.1 searchDomains: # optional domains: - srv.lab.internal disableDefault: false --- apiVersion:",
+      "date": "2026-03-01"
+    },
+    {
+      "link": "https://norocketscience.at/highly-separated-talos-kubernetes-cluster-part3-pfsense-installation/",
+      "title": "Highly separated Talos Kubernetes Cluster: Part 3 - Registry installation",
+      "description": "Welcome back to another part of building an highly separated Talos Kubernetes cluster! In this part we will install the internal registry which avoids the direct connection to the internet for the Talos cluster. Furthermore, the Talos image factory will be hosted on premise too, which allows us to create Talos boot images with own secure-boot key locally. All installation steps in this post will be taken on the registry host! Install Docker Harbor is going to be installed as a Docker container. Thus, we need to install Docker first on the Registry host. I'm using the official Docker guide for the installation. Add the repository: sudo apt update sudo apt install ca-certificates curl sudo install -m 0755 -d /etc/apt/keyrings sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc sudo chmod a+r /etc/apt/keyrings/docker.asc sudo tee /etc/apt/sources.list.d/docker.sources <<EOF Types: deb URIs: https://download.docker.com/linux/ubuntu Suites: $(. /etc/",
+      "date": "2026-02-25"
+    },
+    {
+      "link": "https://norocketscience.at/highly-separated-talos-kubernetes-cluster-part2-vm-installation/",
+      "title": "Highly separated Talos Kubernetes Cluster: Part 2 - VM installation",
+      "description": "Welcome back to our series on building an highly separated Talos Kubernetes cluster! In this second instalment, i'll focus on preparing your Proxmox environment. This involves creating a Proxmox image template for the Ubuntu VMs, downloading necessary images for the management client, and setting up the network bridges for the different networks. System requirements for Proxmox I used an old Thinkcentre M910 from 2018 for this lab. So the requirements are really low level. A decent amount of ram (32GB) and a not too old cpu should be doing it. The Thinkcentre has only one network interface, so I'm working with vlan's in my setup. If you have two or more interface, you can split the incoming networks (client and server). It depends on your own configuration. All configuration needed for this part (excluding the Ubuntu Desktop installation) can be found in my GIT repository . Creating a Proxmox image template One of the first steps is to create an image template that we can use to quickl",
+      "date": "2026-01-30"
+    }
+  ]
+}

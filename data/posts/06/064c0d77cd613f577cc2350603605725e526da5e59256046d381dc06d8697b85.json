@@ -1,0 +1,23 @@
+{
+  "url": "https://rednafi.com/index.xml",
+  "posts": [
+    {
+      "link": "https://rednafi.com/ai/agent-reconciliation-loop/",
+      "title": "Agents as reconciliation loops",
+      "description": "Over the past year, I’ve written a handful of agents. Some of them handle production traffic at work, and a couple run on a Raspberry Pi on my desk. I’ve written agent loops by hand and used most of the popular frameworks: AWS Strands , Google ADK , LangGraph , OpenAI Agents SDK , Pydantic AI , and the Claude Agent SDK . Along the way, I settled on a pattern that I now use for nearly every agent, regardless of the framework. Note By agent, I mean a model plus a harness. The harness is the glue code around the model that does things on its behalf, like calling tools, reading files, and talking to other services. Agents can be triggered by an API call, an event, or a cron job. Once awake, the agent typically follows the same steps, and each run is one pass of a reconciliation loop. Reconciliation loops # In Reconciling Everything , Andrew Godwin describes a reconciliation loop as stateless programs that talk to one source of truth. Each program reads the current state and finds something",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://rednafi.com/shards/2026/11/go-untyped-composite-literals/",
+      "title": "Accepted proposal: omit the type in composite literals",
+      "description": "Damien Neil’s proposal for type-inferred composite literals was accepted back in April. He filed it in October 2015, so it took more than ten years and about 260 comments to get there. It’s now on track for Go 1.28, and it lets you drop the type of a composite literal when Go already knows what that type must be. You can already do this inside slice, array, and map literals. Go gets the type from the outer literal, so you don’t have to repeat it: // Slices and arrays points := [] Point {{ 1 , 2 }, { 3 , 4 }} corners := [ 2 ] Point {{ 0 , 0 }, { 1 , 1 }} // Map keys and values byName := map [ string ] Point { \"origin\" : { 0 , 0 }} byPoint := map [ Point ] string {{ 0 , 0 }: \"origin\" } // Pointers: {1, 2} means &Point{1, 2} ptrs := [] * Point {{ 1 , 2 }} Everywhere else, you have to write the type, and that gets noisy when the surrounding code makes it obvious. Take a function that returns a zero value with an error. The signature says the first result is a time.Time , but the return sta",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://rednafi.com/shards/2026/11/go-maps-grow/",
+      "title": "Accepted proposal: grow an existing map with maps.Grow",
+      "description": "Liz Fong-Jones’s proposal to add maps.Grow was accepted on October 29. It lets you make room in a map that already exists. make(M, n) already does this for a new map. A Go map grows on its own as you add entries. When it runs out of room, the runtime allocates a larger hash table and rehashes the entries into it. The old table is left for the garbage collector. A loop that adds thousands of entries can hit this again and again. Each time costs CPU and creates more garbage. If you know the final size up front, you can pass it to make and skip all that extra work. But that only works if you’re the one creating the map. If someone else created it and you only add entries, you can’t control how often it grows. net/http/httputil.ReverseProxy hits this on every request. It copies the upstream response headers into the client’s response: func copyHeader ( dst , src http . Header ) { for k , vv := range src { for _ , v := range vv { dst . Add ( k , v ) } } } The proxy calls this as copyHeader(",
+      "date": "2026-11-03"
+    }
+  ]
+}

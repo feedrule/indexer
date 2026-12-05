@@ -1,0 +1,23 @@
+{
+  "url": "https://so.nwalsh.com/feed/fulltext.xml",
+  "posts": [
+    {
+      "link": "https://so.nwalsh.com/2026/11/20-xml-apis",
+      "title": "xml-apis.jar",
+      "description": "Volume 10, Issue 33; 20 Nov 2026More fussing with my least favorite XML-related Maven dependency. Not for the first time, or even the second time, I spent the morning frustrated by the xml-apis:xml-apis and xml-apis:xml-apis-ext packages in Maven. What happened this morning was I tried to use newXMLGregorianCalendar(\"--06\") on (an instance of) the javax.xml.datatype.DatatypeFactory. It returned an object with the string value “--06--” which was subsequently rejected by the API I passed it to. There was also a weird issue where newDefaultInstance() appeared to be defined on DatatypeFactory in the IDE, but not in the compiler. If you do a little spelunking around, you’ll eventually find XMLGregorianCalendarImpl.java wherein, this comment: // gMonth, --MM(z?), // per XML Schema Errata, used to be --MM--(z?) All evidence points to multiple instances of that class on the class path and one of them is old. I went looking and discovered several instances lying around on the classpath, includi",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://so.nwalsh.com/2026/11/12-uri-collectors",
+      "title": "URI collectors",
+      "description": "Volume 10, Issue 32; 12 Nov 2026Calling my side quest complete, I’ve published a new version of XML Calabash with a completely rewritten infrastructure for handling URIs. Earlier today, I published XML Calabash version 3.1.0. It’s not intended to have backwards compatibilities, but bumping the middle digit and making the last digit zero is a hint that you might want to approach this release with a little bit of caution. Pay close attention, especially, to any pipelines that use the file steps. Preserving, exactly, I hope, the semantics of file: URIs in all the edge cases was a lot of work. I wrote a lot of tests, but I might have missed something. (And, of course, there may be bugs in the new features which have been more lightly tested.) Most of the changes are in aid of supporting new URI schemes in an extensible way. I’ve added an extension for AWS-compatible S3Marginal note:S3 support is built on top of Amazon’s SDK. You can login with credentials or using single sign on, or any of",
+      "date": "2026-11-12"
+    },
+    {
+      "link": "https://so.nwalsh.com/2026/10/19-side-quests",
+      "title": "Side quests",
+      "description": "Volume 10, Issue 31; 19 Oct 2026Who doesn’t love a good markup side quest? In my day job, we run regression tests before each release. Regression tests generate a bunch of XML and the easiest way to make that data available to everyone is to toss it in an S3 bucket. We have some Python scripts that run against that data to build nice reports. A colleague asked, “why is that in Python and not XProc?” A fair question. Couple of reasons: one, the regression reports predate my XProc implementation being capable enough to do the job and two, because it was a chance to play with Saxon running natively in Python which is really cool. But that got me thinking. Today, it’d be perfectly reasonable to use XML Calabash to write tooling for that data. There’s only the minor inconvenience that most of it is in S3Marginal note:To be fair, the Python scripts run off data on the local filesystem. Copying data off S3 to run the scripts isn’t a difficult problem to solve. But… and there’s no way to get t",
+      "date": "2026-10-19"
+    }
+  ]
+}

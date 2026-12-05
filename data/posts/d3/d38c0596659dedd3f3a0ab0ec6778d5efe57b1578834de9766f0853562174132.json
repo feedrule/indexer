@@ -1,0 +1,23 @@
+{
+  "url": "http://fitzgeraldnick.com/weblog/feeds/latest-atom/",
+  "posts": [
+    {
+      "link": "http://fitzgeraldnick.com/2026/06/01/structure-aware-fuzzing-experiment.html",
+      "title": "A Structure-Aware Fuzzing Experiment",
+      "description": "Structure-aware fuzzing can better exercise the system under test (SUT) by crafting inputs in the format expected by the SUT, rather than throwing pseudorandom bytes against it. That is, it avoids “shallow” inputs that the SUT will reject early (for example, syntactically invalid source text when fuzzing a programming language’s compiler) and only produces inputs that go “deep” into the SUT (e.g. programs that type-check and exercise the mid-end optimizer and backend code generator). The Rust fuzzing ecosystem is largely built around cargo-fuzz and the libfuzzer-sys crate, which provides two methods for structure-aware fuzzing: Generating structured inputs from scratch with the arbitrary crate Mutating existing inputs from the fuzzer’s corpus in a structure-aware manner, thereby producing new structured inputs, via the fuzz_mutator! hook While the two methods are not technically mutually exclusive, combining the two can be difficult and engineering resources are finite. So: If we are o",
+      "date": "2026-06-01"
+    },
+    {
+      "link": "http://fitzgeraldnick.com/2025/11/19/inliner.html",
+      "title": "A Function Inliner for Wasmtime and Cranelift",
+      "description": "Note: I cross-posted this to the Bytecode Alliance blog . Function inlining is one of the most important compiler optimizations, not because of its direct effects, but because of the follow-up optimizations it unlocks. It may reveal, for example, that an otherwise-unknown function parameter value is bound to a constant argument, which makes a conditional branch unconditional, which in turn exposes that the function will always return the same value. Inlining is the catalyst of modern compiler optimization. Wasmtime is a WebAssembly runtime that focuses on safety and fast Wasm execution. But despite that focus on speed, Wasmtime has historically chosen not to perform inlining in its optimizing compiler backend, Cranelift . There were two reasons for this surprising decision: first, Cranelift is a per-function compiler designed such that Wasmtime can compile all of a Wasm module’s functions in parallel. Inlining is inter-procedural and requires synchronization between function compilatio",
+      "date": "2025-11-19"
+    },
+    {
+      "link": "http://fitzgeraldnick.com/2024/09/10/new-stack-maps-for-wasmtime.html",
+      "title": "New Stack Maps for Wasmtime and Cranelift",
+      "description": "Note: This post was originally published on the Bytecode Alliance blog . As part of implementing the WebAssembly garbage collection proposal in Wasmtime, which is an ongoing process, we’ve overhauled the stack map infrastructure in Cranelift. This post will explain what stack maps are, why we needed to change them, and how the new stack maps work. Wasmtime is a lightweight WebAssembly runtime that is fast, secure, and standards-compliant. Cranelift is its compiler backend, which aims to strike a balance between code quality and compile time, while maintaining exceptionally high standards for correctness. The garbage collection proposal for WebAssembly extends the WebAssembly language with runtime-managed references to struct s and array s. Background: Garbage Collection, Safepoints, and Stack Maps In the garbage collection (GC) literature, we call the program that allocates objects and adds or removes edges between them the mutator . It mutates the heap graph. As the mutator runs, allo",
+      "date": "2024-09-10"
+    }
+  ]
+}

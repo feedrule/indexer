@@ -1,0 +1,23 @@
+{
+  "url": "https://fmartingr.com/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://fmartingr.com/blog/2026/07/22/building-a-reusable-alpine-lxc-template-on-proxmox/",
+      "title": "Building a Reusable Alpine LXC Template on Proxmox",
+      "description": "I run most of my homelab services as LXC containers on Proxmox, and lately I’ve been reaching for Alpine Linux because the base image is tiny. The stock alpine-3.23-default template Proxmox ships is great for that reason, but it comes with a catch: it has no SSH server installed . A fresh Alpine container boots with no sshd , so any automation that expects to connect over SSH (in my case Terraform provisioning the container and Ansible configuring it) has nothing to talk to on first boot. You can fix this by hand every time you create a container, but that gets old fast. A better option is to bake your own template once, with SSH already enabled, and reuse it for every new container. Proxmox makes this straightforward because a container backup ( vzdump ) can be dropped into the template cache and used as an OS template directly. The plan is: Create a throwaway container from the stock Alpine template. Install and enable sshd (plus anything else you want baked in). Wipe the machine-spe",
+      "date": "2026-07-22"
+    },
+    {
+      "link": "https://fmartingr.com/blog/2026/03/15/adding-stl-3d-previews-to-forgejo/",
+      "title": "Adding STL 3D Previews to Forgejo",
+      "description": "I run a self-hosted Forgejo instance where I keep my repositories, including now some 3D printing projects I have started along with STL files (and SCAD files where applicable). By default Forgejo doesn’t know what to do with them. An ASCII STL gets served as plain text, so browsing one gives you a wall of coordinates and a page that takes ages to load, and a binary STL just gets you the “this file is binary” placeholder. Neither one is useful. Codeberg (which runs on Forgejo) had a nice 3D preview for STL files and I wanted the same thing for my instance. It turns out you can achieve this without patching Forgejo itself by combining three things: the markup configuration, custom templates, and a bundled Three.js viewer. I put everything below into forgejo-stlview if you’d rather copy the files than assemble them yourself. Forgejo supports custom markup renderers that let you register file extensions and a command to render them. It also allows injecting custom HTML/JS/CSS via header.t",
+      "date": "2026-03-15"
+    },
+    {
+      "link": "https://fmartingr.com/blog/2025/05/25/i-read-leviatan/",
+      "title": "I Read Leviatán",
+      "description": "A short series—quick to read, very entertaining—and it keeps you wondering: “So… what happened after that?” The premise is simple but told through a fascinating narrative device: a spaceship carrying middle and high‑school students crashes, and it’s assumed there are no survivors. Years later, space scavengers stumble upon the wreck and piece together events by reading one of the kids’ journals they find on board. What really happened? Is everything on the diary true? And, beyond that… what would the reader have done in the same situation? Who —or what— is the real monster here? The story follows the writer’s perspective so the space scavengers piece together the events (along with us, the real readers ) by reading the journal as they investigate the ship and keep uncovering clues. Can’t say more without spoiling the story! I loved it, is one of those series that being short makes it even more enjoyable, and it’s capable of telling so much in a few pages. Totally recommended, more so i",
+      "date": "2025-05-26"
+    }
+  ]
+}

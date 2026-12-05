@@ -1,0 +1,23 @@
+{
+  "url": "https://nibblestew.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://nibblestew.blogspot.com/2026/11/welcome-to-soviet-union-20-comrade.html",
+      "title": "Welcome to Soviet Union 2.0, comrade",
+      "description": "I have a former coworker who was born in the Soviet Union at a very specific time in history. He was just old enough to see the system from the inside and grasp how it works (or, more specifically, did not work) but young enough that it did not consume him. He got out fairly quickly after the collapse and is nowadays doing computer related work in \"the west\", as it were. Having seen both sides of the world order he had quite an interesting view on why the Soviet Union eventually crashed and how it ties to modern companies. Let's assume that you are working in the Soviet Union in a car factory. Your job is to be responsible for all things needed to attach the wheels to the body of the car. In practice this means taking parts from subcontractors (typically other divisions of the same factory) such as break pads and lines, the actual wheels, and all other things and put them together so that the car can roll forward. Seems reasonable enough, right? In practice it turns out that all parts",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://nibblestew.blogspot.com/2026/10/a-slightly-better-threadpoolexecutor-in.html",
+      "title": "A slightly better ThreadPoolExecutor in Pystd through types",
+      "description": "In the previous post we looked at a simple multithreaded task executor that behaves roughly like its Python standard library counterpart . The biggest missing feature was being able to return values from run tasks via future objects. In a fully dynamic language like Python this is fairly straightforward, whereas in a language with static typing, such as C++, things are trickier. The simplest solution is merely to make your Executor class a template, parameterized by the function you want to run. The obvious downside is code bloat. If your program has an Executor<Foo> and Executor<Bar> , all of their code is duplicated in the binary, even though 90% of it is probably the same. Also, due to the magic of template instantiation, compilation is slower. Another downside is that you can't run tasks that do different things, especially having different return value types, with one Executor. I set about trying to solve both of these issues at the same time. It turned out that if you are willing",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://nibblestew.blogspot.com/2026/10/implementing-simple-version-of.html",
+      "title": "Implementing a simple version of ThreadPoolExecutor in Pystd",
+      "description": "One of my favourite things in the Python standard library is the ThreadPoolExecutor . It is a very simple way to run a bunch of tasks in parallel, such as converting or repacking a whole bunch of image files from one format to another. You write a pure function that takes two arguments, the input and output file names, and does the conversion. Then you submit a bunch of tasks (basically function and argument pairs) and the executor runs them with maximal parallelism. I decided to implement this in Pystd . To make things simpler it does not yet support futures for return values. Writing a thread pool executor needs some fundamental building blocks such as threads, mutexes and condition variables. Once those were implemented (and working), writing the actual \"business logic\" turned out to be fairly simple. In fact, it took less time than writing the PNG processing code with libpng. First you need to write this helper class to register you task for running. It also stores all arguments et",
+      "date": "2026-10-15"
+    }
+  ]
+}

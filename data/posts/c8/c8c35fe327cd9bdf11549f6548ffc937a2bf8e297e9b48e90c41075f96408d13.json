@@ -1,0 +1,23 @@
+{
+  "url": "https://fidget-spinner.github.io/feed",
+  "posts": [
+    {
+      "link": "https://fidget-spinner.github.io/posts/ultra-fast-tracing.html",
+      "title": "Python 3.15’s Ultra-Low Overhead Interpreter Profiling Mode",
+      "description": "Python 3.15’s Ultra-Low Overhead Interpreter Profiling Mode 1 July 2026 Python’s 3.15 JIT shows modest speedups over the interpreter . Key to that is a (to the best of my knowledge), new form of interpreter profiling that was developed for recording execution through the interpreter for JIT compilation. This form of profiling does not introduce much overhead over the interpreter as well, allowing for low-overhead JIT compilation. I wouldn’t be surprised if someone actually already came up with this before, but as far as I could find, it’s not documented anywhere. Brief Background In an earlier post , I explained trace recording in the CPython 3.15 JIT. The key idea is that we record an instruction stream through actual program execution, until we hit some terminating condition, then we send that for JIT compilation. Naturally, this requires an instrumented/profiled interpreter. Profiling an Interpreter There are normally two avenues of profiling an interpreter: Have two bespoke interpr",
+      "date": "2026-07-01"
+    },
+    {
+      "link": "https://fidget-spinner.github.io/posts/jit-on-track.html",
+      "title": "Python 3.15’s JIT is now back on track",
+      "description": "Python 3.15’s JIT is now back on track 17 Mar 2026 (JIT performance as of 17 March (PST). Lower is better versus interpreter. Image credits to https://doesjitgobrrr.com/). Great news—we’ve hit our (very modest) performance goals for the CPython JIT over a year early for macOS AArch64, and a few months early for x86_64 Linux. The 3.15 alpha JIT is about 11-12% faster on macOS AArch64 than the tail calling interpreter, and 5-6% faster than the standard interpreter on x86_64 Linux. These numbers are geometric means and are preliminary. The actual range is something like a 20% slowdown to over 100% speedup (ignoring the unpack_sequence microbenchmark). We don’t have proper free-threading support yet, but we’re aiming for that in 3.15/3.16. The JIT is now back on track. I cannot overstate how tough this was . There was a point where I was seriously wondering if the JIT project would ever produce meaningful speedups. To recap, the original CPython JIT had practically no speedups: 8 months ag",
+      "date": "2026-03-17"
+    },
+    {
+      "link": "https://fidget-spinner.github.io/posts/no-longer-sorry.html",
+      "title": "Python 3.15’s interpreter for Windows x86-64 should hopefully be 15% faster",
+      "description": "Python 3.15’s interpreter for Windows x86-64 should hopefully be 15% faster 24 December 2025 Some time ago I posted an apology piece for Python’s tail calling results. I apologized for communicating performance results without noticing a compiler bug had occured. I can proudly say today that I am partially retracting that apology, but only for two platforms—macOS AArch64 (XCode Clang) and Windows x86-64 (MSVC). In our own experiments, the tail calling interpreter for CPython was found to beat the computed goto interpreter by 5% on pyperformance on AArch64 macOS using XCode Clang, and roughly 15% on pyperformance on Windows on an experimental internal version of MSVC. The Windows build is against a switch-case interpreter, but this in theory shouldn’t matter too much, more on that in the next section. This is of course, a hopefully accurate result. I tried to be more diligent here, but I am of course not infallible. However, I have found that sharing early and making a fool of myself of",
+      "date": "2025-12-24"
+    }
+  ]
+}

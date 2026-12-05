@@ -1,0 +1,23 @@
+{
+  "url": "https://seanstuber.com/feed/",
+  "posts": [
+    {
+      "link": "https://seanstuber.com/2026/10/14/looking-at-proxy-users-joelkallmanday/",
+      "title": "Looking at Proxy Users #JoelKallmanDay",
+      "description": "I had a few questions come up lately that involved proxy users and some of the answers were surprising. To illustrate the scenarios I’ll create a couple of users, one with a password, one without, and a user that will proxy into each of them. I’ll also grant the users privileges to look at some of the data dictionary to see how their activity is tracked. Setup CREATE USER testuser1 IDENTIFIED BY \"ProxyThis123\"; CREATE USER testuser2 NO AUTHENTICATION; GRANT CREATE SESSION TO testuser1; GRANT CREATE SESSION TO testuser2; GRANT SELECT ON dba_users TO testuser1; GRANT SELECT ON dba_users TO testuser2; GRANT AUDIT_VIEWER TO testuser1; GRANT AUDIT_VIEWER TO testuser2; CREATE USER proxyuser IDENTIFIED BY \"ProxyPa55w0rd\"; ALTER USER testuser1 GRANT CONNECT THROUGH proxyuser; ALTER USER testuser2 GRANT CONNECT THROUGH proxyuser; When has the user logged in? First question, “has this user logged in at all?” In this case the account had a password so it could have logged in directly or via proxy",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://seanstuber.com/2026/08/22/cmu-bug-fixed-in-july-dbru-for-19c-and-26ai/",
+      "title": "CMU bug fixed in July DBRU for 19c and 26ai",
+      "description": "Oracle’s July 2026 Database Release Update (19.32 and 23.26.3) contains an unannounced fix for a subtle bug in Centrally Managed Users. The bug is easy to reproduce but likely not seen in most Active Directory records. If your DN has multiple contiguous spaces within it, then the problem will arise. For example, this DN will be processed correctly if defined for a Centrally Managed user within a database. CN=John Doe,OU=Employees,OU=Sales and Marketing,DC=corp,DC=example,DC=com But this DN will cause a problem if the Oracle database is left unpatched. CN=John Doe,OU=Employees,OU=Sales and Marketing,DC=corp,DC=example,DC=com Notice the typo in the DN where two spaces follow “Sales” and precede “and”. The bug arises when the user enters an invalid password. Normally when this happens the user’s hash stored in orclCommonAttribute within Active Directory will not match and the user receives an ORA-01017 error for invalid credentials. In addition, the database will send an invalid password",
+      "date": "2026-08-23"
+    },
+    {
+      "link": "https://seanstuber.com/2026/06/15/see-you-at-kscope/",
+      "title": "See you at KScope!",
+      "description": "After a 7-year hiatus from speaking at any conferences, I’ll be presenting at KScope 26 in Denver.",
+      "date": "2026-06-15"
+    }
+  ]
+}

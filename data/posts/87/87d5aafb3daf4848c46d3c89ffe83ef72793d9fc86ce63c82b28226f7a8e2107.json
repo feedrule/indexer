@@ -1,0 +1,23 @@
+{
+  "url": "https://www.cs.unb.ca/~bremner/blog/tags/planet/index.atom",
+  "posts": [
+    {
+      "link": "https://www.cs.unb.ca/~bremner//blog/posts/org-repro/",
+      "title": "Reproducing Org mode configuration",
+      "description": "Context Recently I was trying to reproduce a bug with citeproc.el and org-mode in emacs. I thought I could use package-vc-install to install a set of upstream emacs packages at fixed versions, and thereby let citeproc upstream test in the same environment as I have. It turns out that getting emacs to load the non-builtin version of org via package-vc-install did not work because org-mode needs to run make after cloning once package.el was initialized, I always seemed to end up with the built in org-mode (yeah, I realize that isn't an explanation). Recipe part 1: get org Here you can replace 9.8.7 with any other tagged release EMACSHOME = $(mktemp -d) git clone https :// git.sr.ht / ~bzg / org -mode ${EMACSHOME} / org git -C ${EMACSHOME} / org reset --hard release_9.8 .7 make -C ${EMACSHOME} / org autoloads emacs -Q --batch -L ${EMACSHOME} / org / lisp --eval \"(progn (require 'org) (message (org-version)))\" This should print 9.8.7 , not the version of built in org-mode. Recipe part 2: a",
+      "date": "2026-08-24"
+    },
+    {
+      "link": "https://www.cs.unb.ca/~bremner//blog/posts/hibernate-pocket-13/",
+      "title": "Hibernate on the pocket reform 13/n",
+      "description": "Context See hibernate-pocket , hibernate-pocket-2 , hibernate-pocket-3 , hibernate-pocket-4 , hibernate-pocket-5 , hibernate-pocket-6 , hibernate-pocket-7 , hibernate-pocket-8 , hibernate-pocket-9 hibernate-pocket-10 hibernate-pocket-11 hibernate-pocket-12 Some progress upstream Recently Sebastian Reichel at Collabora [1] has made a few related commits, apparently inspired in part by my kvetching on this blog. Disconnecting and reconnecting PCI busses At some point I noticed error message about the nvme device on resume. I then learned how to disconnect and reconnect PCI buses in Linux. I ended up with something like the following. At least the PCI management seems to work. I can manually disconnect all the PCI busses and rescan to connect them again on a running system. It presumably helps that I am not using the nvme device in this system. set -x echo platform > / sys / power / pm_test echo reboot > / sys / power / disk rmmod mt76x2u sleep 2 echo 1 | tee / sys / bus / pci / devices /",
+      "date": "2025-10-20"
+    },
+    {
+      "link": "https://www.cs.unb.ca/~bremner//blog/posts/hibernate-pocket-12/",
+      "title": "Hibernate on the pocket reform 12/n",
+      "description": "Context See hibernate-pocket , hibernate-pocket-2 , hibernate-pocket-3 , hibernate-pocket-4 , hibernate-pocket-5 , hibernate-pocket-6 , hibernate-pocket-7 , hibernate-pocket-8 , hibernate-pocket-9 hibernate-pocket-10 hibernate-pocket-11 Update to latest rockchip-devel For some reason I decided to try re-applying the PCI series. Good news: the pci series finally applies cleanly. $ git fetch collabora && git switch -c tmp collabora # [1] $ b4 am 20250715 -pci-port-reset-v6-0-6f9cce94e7bb @oss.qualcomm.com $ git switch reform -patches # [2] $ git rebase -i tmp https://gitlab.collabora.com/hardware-enablement/rockchip-3588/linux.git#rockchip-devel https://salsa.debian.org/bremner/collabora-rockchip-3588#reform-patches Rebuild the kernel $ cp / boot / config -6 .17 .0 -rc7 + .config $ make olddefconfig $ yes '' | make localmodconfig $ make KBUILD_IMAGE = arch / arm 64 / boot / Image bindeb -pkg -j $(nproc) try the hibernation test, again Running the following test script set -x echo platfor",
+      "date": "2025-09-23"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.abefehr.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://abefehr.com/posts/early-impressions-of-chrome",
+      "title": "Early Impressions of Chrome from a Firefox User",
+      "description": "I’ve used Firefox for many years now, but I had to switch to Chrome recently on my work computer for corporate reasons. It’s only been about a week but I’ve already developed a set of opinions on features that I miss from Firefox…and a few things that I actually like better about Chrome. What I don’t like about Chrome Unpredictable autocomplete behaviour This has to be one of the biggest sources of friction for me right now because my muscle memory was so finely tuned to Firefox’s autocomplete behaviour. My company uses GitHub, and that means that our repositories have predictable URLs in the form github.com/company/repository-name . There’s also other GitHub pages that I frequent like github.com/issues or github.com/pulls . In Firefox, when you start typing github.com it autocompletes with the trailing slash, which allows you to select it and start typing the next segment, and so on. For example, this means to get to github.com/company/front-end you can do: g i → c → f enter Or to vie",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://abefehr.com/posts/globbing-at-the-speed-of-light",
+      "title": "Globbing at the speed of light",
+      "description": "When writing tools for developers, it’s often useful to write scripts that look at many files in a codebase. The first choice in Javascript might be the glob package, but I quickly found out that it was too slow. fast-glob is faster, but globby is even better because it supports a gitignore option. Still, globbing in a large repo (~6 million LOC) was taking ~3-4 seconds on my 10-core M3 Macbook. I discovered a neat trick though: you can use git ls-files (and picomatch ) for really fast globbing. Here’s what this looks like in Node: import { spawn } from ' node:child_process ' ; import picomatch from ' picomatch ' ; const isMatch = picomatch ( ' {@types,apps,libs,tools,toolchain/**/*.{ts,tsx,js,jsx}} ' ) const paths = []; const gitProcess = spawn ( ' git ' , [ ' ls-files ' ], { stdio : [ ' ignore ' , ' pipe ' , ' inherit ' ], }); let buffer = '' ; for await ( const chunk of gitProcess . stdout ) { buffer += chunk . toString (); const lines = buffer . split ( ' \\n ' ); buffer = lines . p",
+      "date": "2026-04-11"
+    },
+    {
+      "link": "https://abefehr.com/posts/building-a-desktop-train-departure-sign",
+      "title": "Building a desktop train departure sign",
+      "description": "Last September during my trip to the UK we became stranded at a small town train station because a tree had fallen on the tracks nearby. After waiting at the station in the rain for much too long, we decided to have a drink at a pub across the street until the service was restored. At the pub I saw this sign: The sign looked similar to the ones on the platform, but I talked to the owner about it and he said it wasn’t an official sign. He told me that he ordered it online . I thought to myself, it’d be nice to have something like this in my condo so I know when to leave to catch the streetcar. 1 Existing train departure signs Consumed by the idea of having a sign like this in my home, I did some research to see if this kind of thing had been done before. It has ( link , link ), but unfortunately these projects weren’t quite to my liking despite being pretty cool themselves. I had some specific requirements: The screen should be bigger than 2 inches. The existing projects are all tiny, a",
+      "date": "2026-01-20"
+    }
+  ]
+}

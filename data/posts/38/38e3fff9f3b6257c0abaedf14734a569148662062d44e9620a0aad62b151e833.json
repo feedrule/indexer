@@ -1,0 +1,23 @@
+{
+  "url": "https://0day.click/index.xml",
+  "posts": [
+    {
+      "link": "https://0day.click/recipe/2026-05-12-cc-rce/",
+      "title": "Claude Code RCE: Exploiting Deeplink Handlers via Settings Injection",
+      "description": "Of course I took a peek at the Claude Code source 🙈. What I found was a very entertaining vulnerability which is now fixed since Claude Code version 2.1.118. Just wading through the massive codebase manually wasn’t really a feasible approach. So took an army of AI Agents to…. no wait actually I did not do that, the following was all manual work. :P I started by looking at different configuration options and tried to see what’s actually “useful” from an attacker’s perspective. On the way, in main.tsx I came across eagerLoadSettings , it eagerly loads settings, obviously:",
+      "date": "2026-05-12"
+    },
+    {
+      "link": "https://0day.click/recipe/pash/",
+      "title": "RCE via LDAP truncation on hg.mozilla.org",
+      "description": "Given my interest in SCM and CI systems I was a little keen to see how this is done at Mozilla as part of their bug bounty program . Thanks to freddy I was granted Level 1 access to Mozilla’s SCM at hg.mozilla.org in late 2022. As Mozilla is a pretty transparent company I found the version-control-tools repository which contains the code and configuration behind hg.mozilla.org . I spent a couple of hours to a very few days looking at this code, setting up a simplified test system, and popping shells on the infrastructure around Christmas 2022. In this post I’ll outline one of two authenticated RCE flaws I identified and reported to Mozilla on the 26th of December in 2022.",
+      "date": "2023-06-03"
+    },
+    {
+      "link": "https://0day.click/recipe/discourse-sns-rce/",
+      "title": "Discourse SNS webhook RCE",
+      "description": "I was staring at this part of the code for way too long already: module Jobs class ConfirmSnsSubscription < :: Jobs :: Base sidekiq_options retry : false def execute (args) return unless raw = args [ :raw ]. presence return unless json = args [ :json ]. presence return unless subscribe_url = json [ \"SubscribeURL\" ]. presence require \"aws-sdk-sns\" return unless Aws :: SNS :: MessageVerifier . new . authentic?(raw) # confirm subscription by visiting the URL open(subscribe_url) end end end The above code is an excerpt from Discourse ’s AWS notification webhook handler. This handler can be triggered without further authentication under https://somedicourseinstance/webhooks/aws . In the above code args[:raw] is the raw POST body and args[:json] is the POST body but parsed as JSON.",
+      "date": "2021-10-23"
+    }
+  ]
+}

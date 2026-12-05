@@ -1,0 +1,23 @@
+{
+  "url": "https://viiwork.pulu.app/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://viiwork.pulu.app/blog/kv-share-two-5090-hosts/",
+      "title": "Two RTX 5090 hosts sharing a KV cache over Ethernet",
+      "description": "A large language model does not reread your whole conversation from scratch on every turn. As it works through the prompt, each layer produces key and value tensors for every token — the KV cache (also called the prompt cache). Keep that cache and the model can skip straight to generating the next token. Lose it and it has to push the whole prompt through the model again first, a step called prefill . On a long coding-agent conversation that can mean reading tens of thousands of tokens before the first new one appears — seconds to minutes of waiting. The catch is that this cache lives in the GPU process that served the turn, on one machine. A viiwork mesh normally sends a session's next turn back to the same host for exactly that reason: its cache is still warm. But when that host is busy, the turn has to run somewhere else, and the new host starts cold — a full prefill before it can answer. KV-cache sharing is viiwork's way around that. After a turn, kv_share copies a replica of the s",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://viiwork.pulu.app/blog/session-affinity-coding-agents/",
+      "title": "Why coding agents need session affinity",
+      "description": "A coding agent rarely sends a fresh prompt. Each turn carries the conversation so far. If it returns to a GPU process that still holds that prefix, the model can reuse it. If it lands somewhere else, the model may have to read tens of thousands of tokens again before producing its first new token. That is the reason for session affinity : successive turns of one agent session should prefer the same place, while still being able to move when capacity runs out. In September 2026 I measured the cost of moving during an overnight swarm of up to eight agents building the same todo app from a 437-line spec. The model was Qwen3.8-27B on one A4000-pair host and three Radeon VII-pair hosts. The study was the baseline for viiwork v2.7.0's affinity work. A miss could cost minutes On a Radeon VII pair, a cold 30,000-token prefill ran at about 200 tokens per second. That meant roughly 2.5 minutes before the first token , compared with about 1.3 seconds when the turn stayed on a warm cache. In the d",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://viiwork.pulu.app/blog/how-the-mesh-routes-requests/",
+      "title": "How the viiwork mesh routes a request",
+      "description": "A viiwork node serves the models configured on its own machine and keeps track of what every other node serves. That is what lets a client use one OpenAI-compatible endpoint for the whole fleet, without a list of machines or backends of its own. This post follows a request through the mesh, using the rules in the mesh documentation for viiwork v2.11.0. Nodes find each other There are no peer lists. On a Tailscale tailnet, which is the default, a node asks the local tailscaled for the other online machines and contacts them. On a plain LAN it finds them with mDNS . Where neither reaches, a few seed addresses in the config are enough. Discovery repeats every minute, which is also how two halves of a split network merge again. Every machine uses two fixed ports: 8086/tcp for the API and the dashboards, and 7946 over both tcp and udp for membership gossip. In a secured mesh every machine has the same VIIWORK_MESH_SECRET . Gossip is then encrypted and authenticated, a node without the secre",
+      "date": "2026-09-15"
+    }
+  ]
+}

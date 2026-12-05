@@ -1,0 +1,23 @@
+{
+  "url": "https://goldstein.lol/index.atom",
+  "posts": [
+    {
+      "link": "https://goldstein.lol/posts/stable-specialization/",
+      "title": "stable specialization in Rust",
+      "description": "with apologies to Rust maintainers it is a well-known fact that Rust standard library uses specialization internally. over the years, there were various attempts to observe this behaviour in user code and thus achieve ersatz specialization on stable. for example, removed Clone specialization on arrays was used in such a way by a high-profile library . the problem with this trick is that specializations are not guaranteed, so it might break over Rust update (as happened there). but there is an exception. before we proceed, I would like to note that despite everything I’m about to say, I do not endorse actually using this trick in serious code. that being said... there’s a method on iterators called .fuse() . it ensures that after the iterator runs out of values, it will always return None , and won’t panic, or suddenly return Some(_) again, or do something else weird. as an optimization, if the original iterator implemented FusedIterator , .fuse() is free and will just always proxy the",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://goldstein.lol/posts/great-nix-flake-check/",
+      "title": "The Great Nix Flake Check",
+      "description": "let’s start with some context: I’m currently writing unflake , which is essentialy a userspace reimplementation of nix flakes. to do that, I need some understanding of what flakes are : I want my implementation to be compatible with the upstream one. unfortunately, flakes don’t have a specification, are barely documented and upstream doesn’t really know how they work either (which is a big part of the reason why they’re still unstable). so, naturally, I downloaded every flake I could get my hands on to run some tests and find potential incompatibilities. while I was primarily interested in incompatibilities in unflake, I also ran every test with both CppNix and Lix, so I found some differences there too. this post is pretty long and is composed of several parts: first I’ll summarize my results and show some pretty graphs, then discuss possible areas of future work , then draw some conclusions and give my opinion on what should be done, then detail every incompatibility I found, and, fi",
+      "date": "2026-04-07"
+    },
+    {
+      "link": "https://goldstein.lol/posts/egui-bug/",
+      "title": "debugging egui on Wayland",
+      "description": "this is a horror story about Wayland, scaling and debugging multi-layered abstractions. I’m currently working on a project that requires me to write a GUI app. egui is generally a pleasure to work with, at least for simple cases, so I went with it. to start, I needed a fixed-size window: for various reasons, making my app flexible-size didn’t make much sense. I used eframe (egui’s standalone backend) to create one: rust let native_options = eframe :: NativeOptions { viewport : ViewportBuilder :: default () // I want a fixed-size window: . with_resizable ( false ) // Of this particular size: . with_inner_size (( 200. , 200. )), // And I don't care about the rest: ..< _ > :: default () }; eframe :: run_simple_native ( \"simple window\" , native_options , | ctx , frame | { /* ... */ }); to check that the window I got is truly non-resizeable, I dragged one of its borders with my cursor. I was pretty surprised when suddenly the window size jumped to be twice as large: what gives? it's always",
+      "date": "2026-04-06"
+    }
+  ]
+}

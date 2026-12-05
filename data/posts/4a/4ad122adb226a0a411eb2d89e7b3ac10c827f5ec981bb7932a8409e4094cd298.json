@@ -1,0 +1,23 @@
+{
+  "url": "https://welltypedwit.ch/rss.xml",
+  "posts": [
+    {
+      "link": "https://welltypedwit.ch/posts/runst-does-not-prevent-resources-from-escaping.html",
+      "title": "runST does not prevent resources from escaping",
+      "description": "A common pattern one might see in Haskell-adjacent programming languages is the use of higher-rank types as a mechanism for delimiting the scope in which certain values can be accessed, similar to lifetimes or regions in other languages. This is sometimes called “the runST trick”, after its namesake runST :: ( forall s . ST s a) -> a runST enables Haskell to use local mutation without leaking any of the side effects to the outside. The higher-rank function parameter ensures that this is safe, and references cannot be accessed outside the call to runST . … You know what. It’s nearly 2026. Why am I explaining this when you could ask an LLM. 1 (This is ChatGPT. I’ll spare you the rambling) 🔐 Why This Is Safe The s type parameter ensures referential transparency: Mutable references inside an ST block are tagged with s . Because s is universally quantified at the call site ( forall s ), you cannot return an STRef s ... out of runST. This prevents mutation from leaking into the pure world. S",
+      "date": "2025-12-30"
+    },
+    {
+      "link": "https://welltypedwit.ch/posts/value-restriction.html",
+      "title": "Violating memory safety with Haskell's value restriction",
+      "description": "A common issue in impure ML-style languages with polymorphism and mutable references is the possibility of polymorphic references . In a hypothetical impure language that had both these features, but no mitigations against polymorphic references, the following code would be extremely unsafe. unsafeCoerce :: a -> b unsafeCoerce x = let dangerous = ref Nothing dangerous := Just x case dangerous of Nothing -> error \"unreachable\" Just y -> y This code creates a reference dangerous with an initial value of Nothing , writes x to it, and then reads from it again. But because this language doesn’t prevent polymorphic references and Nothing has type forall a. Maybe a , dangerous is actually generalized to forall a. Ref (Maybe a) . This means that in the line that writes to it, dangerous is instantiated to Maybe a , whereas in the line that reads from it, it is instantiated to Maybe b , although the value stored in it still has type a , breaking type safety and consequently memory safety! Scary,",
+      "date": "2025-05-16"
+    },
+    {
+      "link": "https://welltypedwit.ch/posts/newtypes.html",
+      "title": "Newtypes Are Better Than Abstract Type Synonyms",
+      "description": "One of OCaml’s flagship features is what they call “abstract types”. In essence, this lets programmers declare a type, even as a type synonym inside a module and, by hiding its definition in the signature, make it appear abstract to the outside world. module Unix : sig type file_descr (* abstract *) val open_file : string -> file_descr val read_file : file_descr -> string end = struct type file_descr = int let open_file file = some_internal_c_code_that_returns_an_int file let read_file file_descr = some_internal_c_code_that_takes_an_int file_descr end From the perspective of writing modules like this, this feature is great! It means that the code inside the module can treat the type exactly as its underlying type and make whatever assumptions it needs to make without any additional ceremony because, inside the module, they are exactly equal! But from the outside, you get a fully abstract type that users can make no assumptions about other than what you expose to them via the module sig",
+      "date": "2024-10-06"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://pberba.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://pberba.github.io/security/2026/10/20/amos-keychain/",
+      "title": "MacOS Infostealer “adapts” to new Keychain Protection",
+      "description": "TLDR A recent sample I’ve analyzed changed it’s behaviour depending on the macOS version it is running on: < 26.4 : it does the typical fake password dialog flow. >= 26.4 and has Google Chrome: it will use security find-generic-password This is probably as a direct response to Apple’s additional keychain protections on 26.4 which prevents keychains from being decrypted when it copied out of the machine. Background Since the first wave of macOS infostealers in 2023 ( MacStealer , then AMOS ), the macOS malware playbook has been fairly stable. There are a ton of different macOS infostealer families , and the most common set of techniques is: Display a fake password prompt to collect the user’s password Steal the macOS keychain ~/Library/Keychains/login.keychain-db Steal browser cookies and other sensitive files (example: ~/Library/Application Support/Google/Chrome/Default/Cookies ) With the user’s password, the keychain and the browser cookie DB, the attacker would be able to decrypt and",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://pberba.github.io/security/2026/10/14/silent-vscode/",
+      "title": "Silently Install VSCode Extensions",
+      "description": "TLDR On macOS, VSCodium-based IDEs store their config in ~/.(vscode|cursor|antigravity-ide)/ directory. This directory isn’t protected by TCC and has no integrity checks. This allows arbitrary processes to install extensions silently. no command line parameters persistent immediately executed without any IDE restarts or UI prompts spoofed verified badge hidden from regular extension list UI Easy and convenient to install persistence or gain additional privileges in a post-exploitation scenario. I’ve published scripts to perform this in pberba/silent-vscode Overview In the past, I’ve played with asaurusrex/Silent_Chrome to silently install chrome extension and recently, to perform extension hollowing . After looking at VSCodium-based IDEs, I realized that the techniques on Chrome extensions carry over to IDE extensions. VSCode has extensions which can be installed through the Visual Studio Marketplace , and for other VSCodium based IDEs, we have OpenVSX This post will walk through how t",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://pberba.github.io/security/2026/02/21/aemonitor/",
+      "title": "AEMonitor: Monitoring Apple Events for Malware Analysis and Detection",
+      "description": "TLDR Recent macOS malware commonly abuses AppleScript through osascript or Script Editor. Detection rules for these rely on specific strings being present when osascript is used. If the AppleScript is not run inline, these detections break and we need to rely on other indicators to detect the malware. This post demonstrates how we can use macOS Unified Logs to monitor for Apple event debug logs. With these logs, we can observe activities that were difficult to piece together with just process creation and file creation events. AEMonitor is a tool that allows us to stream and parse these Apple event debug logs and recover pseudocode using my previous AppleScript decompiler research . Logs from a MacSync sample Hiding from the command line Here is a table of techniques that abuse osascript along with sample detections: Technique Strings to find in the command line arguments Sample Rules Fake Password Prompt osascript -e ... display dialog ... with hidden answer and password rule 1 , rule",
+      "date": "2026-02-21"
+    }
+  ]
+}

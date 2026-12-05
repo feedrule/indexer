@@ -1,0 +1,23 @@
+{
+  "url": "https://publicobject.com/rss/",
+  "posts": [
+    {
+      "link": "https://publicobject.com/2026/10/20/mitigating-bad-roots-in-okhttp/",
+      "title": "Mitigating CVE-2026-111943 in OkHttp",
+      "description": "I just learned that some private keys leaked for a widely-trusted certificate authority . This is bad: it makes it possible for attackers to impersonate HTTPS services. If you’re shipping a mobile app or service that uses OkHttp, you’re exposed to this problem until the host platform’s trusted roots list is patched. For Android and Java environments, that might take a very long time. As an immediate workaround I’ve posted a gist for ForbiddenCertificatesHostnameVerifier , which blocks the problematic certificates in the application layer. Install it in your OkHttpClient. val safeClient = client.newBuilder() .hostnameVerifier(ForbiddenCertificatesHostnameVerifier()) .build() You can use this with all supported versions of OkHttp. In the next day or two we’ll ship updates to OkHttp that require no additional intervention. Update: 2026-10-21T02:30Z: I’ve replaced the Interceptor with a HostnameVerifier in the Gist and in the sample above. Suresh pointed out that an interceptor gets the TL",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://publicobject.com/2026/09/14/applebees-inc/",
+      "title": "Applebee’s",
+      "description": "You are a restaurant owner-operator. You’ve been running your restaurant, Sam’s Pub, for almost ten years now, and you’re so proud of what you’ve built. You’ve hired a great staff, and you pay them fairly. You’ve developed a menu with items that use local fresh ingredients, that can be prepared quickly, and that customers enjoy. But hell, running a restaurant is exhausting. You got into this business ’cause you love food, but you spend all of your time on people problems and money problems. The farm that supplies your chicken is closing to become a subdivision. Your social media ads cost too much time and require too much effort. Your head chef just accepted an offer at a prestigious steakhouse. Fuck it, let’s become an Applebee’s franchise. There’s MBAs in Glendale to manage the menu, the ads, and the decor. Customers don’t appreciate the difference between your celery salt chicken thighs (with chicken from Alexandra!), and Sysco’s chicken fingers (with chicken from Illinois!). Paying",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://publicobject.com/2026/07/13/test-set/",
+      "title": "Test & Set",
+      "description": "Working with threads always feels hazardous to me. Non-determinism limits how much we can exercise with simple tests. Stress tests can shake out some bugs, but they’re slow and potentially flaky. I don’t like flaky tests . So I have a few concurrency patterns that I trust, and I use ’em a lot. AtomicReference is one of them. It’s got a lot of concurrency power and a easy-enough API. I can make sense of programs that use AtomicReference . The drawback of AtomicReference is that I usually need a while loop to update it. The atomic compareAndSet() function returns false if my thread loses a race and must retry. After writing a whole bunch of these tricky loops yesterday, I factored out a helper testAndSet() function in order to split difficult business logic from difficult concurrency code. In one situation, my code sets a state variable to Canceled , but only if the current state is cancelable. It must also tell the task it has been canceled. private val state = AtomicReference<State>(St",
+      "date": "2026-07-13"
+    }
+  ]
+}

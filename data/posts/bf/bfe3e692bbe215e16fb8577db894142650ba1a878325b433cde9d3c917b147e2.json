@@ -1,0 +1,23 @@
+{
+  "url": "https://theyhack.me/feed",
+  "posts": [
+    {
+      "link": "https://theyhack.me/CVE-2025-67736-FreePBX-Authenticated-SQL-Injection/",
+      "title": "CVE-2025-67736 FreePBX Authenticated SQL Injection leads to RCE",
+      "description": "Overview This will be fairly straight to the point since it’s another FreePBX vulnerability. It’s an authenticated SQLi, so not the end of the world as you’d need admin access, but it was a cool way to access a technique watchTowr blogged about to add a cron job to the freepbx database and get RCE. Same as last time, easy reporting process through their security-reporting page. Technical details After authenticating to the FreePBX Administration GUI, the tts module is reachable using a request to: http://<freepbx-host-or-ip>/admin/config.php?display=tts&view=form&id= The base page for the tts plugin when accessed through the administrative control panel is defined in page.tts.php here . The important functionality is defined on line 38 here : if(isset($_GET['view']) && $_GET['view'] == 'form'){ if (!empty($_GET['id']) || $action !== 'delete') { $tts = tts_get($_REQUEST['id'] ?? ''); foreach ($tts as $key => $value) { $data[$key] = $value; } } show_view(__DIR__ . '/views/tts.php', $data",
+      "date": "2026-02-07"
+    },
+    {
+      "link": "https://theyhack.me/Rooting-Nagios-Log-Server/",
+      "title": "CVE-2025-34322 and CVE-2025-34323 - Rooting Nagios Log Server with AI! Just kidding, not really… Just an AI adjacent command injection.",
+      "description": "Overview I did a quick glance over Nagios Log server a couple months ago and wanted to share two vulnerabilities I reported. The authenticated command injection is kinda fun as it was in some AI functionality added in via a python script, and then the privilege escalation was due to some directory permissions that allow you to control a file that executes as root via sudo . Authenticated Command Injection Nagios Log Server is vulnerable to an authenticated command injection vulnerability in the Natural Language Queries experimental functionality. This functionality appears to enable various Large Language Models to assist in log file queries/interpretation. This appears to be accomplished using a python script that is invoked via shell_exec() . To enable this functionality, a selection is made within the Global Settings and, depending on which selection, various inputs are requested such as an API key, server IP/hostname, and port. These values are not checked for special characters. W",
+      "date": "2025-11-25"
+    },
+    {
+      "link": "https://theyhack.me/CVE-2025-64328-FreePBX-Authenticated-Command-Injection/",
+      "title": "CVE-2025-64328 FreePBX Authenticated Command Injection",
+      "description": "Overview I recently decided to take a look at FreePBX after reading watchTowr’s awesome blog post detailing an auth bypass -> SQLi -> RCE. As I read it, I saw that the project was: Open source ✅ PHP ✅ * fwiw i’m not a ‘omg php is so insecure!!!1!’, i just enjoy auditing php projects. extensively learn whatever you are comfortable using and you’ll probably end up with a pretty secure app. So, I installed it and started poking around at a few different functions, and then eventually landed on an authenticated command injection in the administrative control panel . The project has pretty extensive controls that can be used to restrict access to this interface, so it wasn’t exactly a “sky is falling” vuln like watchTowr disclosed, but the interesting thing I noticed is that all the user needed was access to authenticate to the interface. They didn’t need any authorization to anything in particular once they were in. In this post I’ll include a basic proof of concept as well as a nuclei tem",
+      "date": "2025-11-08"
+    }
+  ]
+}

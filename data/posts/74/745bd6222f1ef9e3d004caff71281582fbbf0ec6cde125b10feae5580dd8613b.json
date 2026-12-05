@@ -1,0 +1,23 @@
+{
+  "url": "https://nmilosev.svbtle.com/feed",
+  "posts": [
+    {
+      "link": "https://nmilosev.svbtle.com/integrum-reflection-based-mcp-server-from-any-python-module-or-library",
+      "title": "Integrum - Reflection based MCP Server from any Python module or library",
+      "description": "Yesterday I open sourced Integrum , a library that is a part of AlphaDeep world. It allows you to quickly create MCP server(s) from existing Python libraries or modules (or even plain classes!). It is released with MIT license and I hope somebody else also finds it useful for a more formal approach to giving agents additional capabilities (compared to just letting them writing arbitrary code with or without a sandbox). Couple of interesting things about it: State Management # Obviously not all Python code is functional, so some state management is required. I opted for a simple in memory object store pattern with keys being “model-friendly” -> they are words to save tokens. Also there is tuple unpacking, array access and other simple needed things to get started. Multi-user isolation # LLM sessions are stateless by design so I thought it would be hard to keep track of which object belongs to which user. Luckily after inspecting FastMCP implementation it seems like context is present (f",
+      "date": "2026-10-09"
+    },
+    {
+      "link": "https://nmilosev.svbtle.com/tpu-monitoring-in-mlflow-part-2",
+      "title": "TPU Monitoring in MLFlow Part 2",
+      "description": "Huge thanks to Google TPU Research Cloud for providing me with access to TPU chips! As promised, this is a follow up post with a cleaner way to track Google’s TPU performance in MLFlow while training your models. This will spawn a background process (not thread, jaxlib didn’t like that) that will periodically send to the MLFlow Tracking server the relevant TPU information. import multiprocessing import mlflow class TPUMonitoring(multiprocessing.Process): def __init__(self, run_id, sampling_interval_seconds=1): super().__init__() self.run_id = run_id self.sampling_interval = sampling_interval_seconds self._stop_event = multiprocessing.Event() self.client = mlflow.client.MlflowClient() def log_tpu_mlflow(self, step): chip_type, _, data = self.tpu_system_metrics() for tpu in data: for metric, val in tpu.items(): if metric != \"device_id\": self.client.log_metric(key=f\"system/{chip_type}/{tpu['device_id']}/{metric}\", value=float(val), step=step, run_id=self.run_id) def tpu_system_metrics(sel",
+      "date": "2025-11-18"
+    },
+    {
+      "link": "https://nmilosev.svbtle.com/tpu-monitoring-in-mlflow",
+      "title": "TPU Monitoring in MLFlow",
+      "description": "Huge thanks to Google TPU Research Cloud for providing me with access to TPU chips! MLFlow sadly doesn’t support TPU monitoring out of the box like with NVIDIA cards and pynvml . Luckily it was very easy to add this feature with the following snippet: def log_tpu_mlflow(step): chip_type, count, data = tpu_system_metrics() for tpu in data: for metric, val in tpu.items(): if metric != \"device_id\": mlflow.log_metric(f\"system/{chip_type}/{tpu['device_id']}/{metric}\", float(val), step=step) def tpu_system_metrics(): try: import tpu_info chip_type, count = tpu_info.device.get_local_chips() data = tpu_info.metrics.get_chip_usage(chip_type) data = [{\"device_id\": d.device_id, \"memory_usage\": d.memory_usage, \"total_memory\": d.total_memory, \"duty_cycle_pct\": d.duty_cycle_pct} for d in data] return chip_type, count, data except Exception as e: print(e) return \"no tpu detected\", 0, [] Then from your training loop just call it periodically: log_tpu_mlflow(step=step) The only dependency is tpu-info .",
+      "date": "2025-11-16"
+    }
+  ]
+}

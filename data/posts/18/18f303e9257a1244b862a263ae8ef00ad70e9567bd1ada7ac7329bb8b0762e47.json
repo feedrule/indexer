@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ziade.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://tarekziade.github.io/2026/02/18/running-smollm-135m-in-rustnn/",
+      "title": "Running SmolLM-135M in rustnn with flexible inputs",
+      "description": "WebNN is emerging as a portable, browser-friendly inference API. But LLMs hit a hard wall: dynamic inputs . Autoregressive transformers fundamentally mutate state at runtime. KV cache tensors evolve at every step, sequence lengths vary with prompts, and shape expressions flow through operators like Shape , Gather , Concat , Reshape , and Expand . Today, this does not map cleanly to WebNN’s static-graph constraints. At step 1, KV cache length is 1. At step 512, KV cache length is 512. That is not a static graph. Why this matters If this is not solved, WebNN stays limited to fixed-shape demos for many LLM use cases. For real product workloads, people need variable prompt lengths, efficient token-by-token decode, and stable latency as context grows. Without that, local browser LLM UX degrades quickly and teams default back to heavier alternatives. Dynamic inputs in practice This problem is now well documented in the WebNN WG in Issue #883: Support flexible input sizes . The issue captures",
+      "date": "2026-02-18"
+    },
+    {
+      "link": "https://tarekziade.github.io/2026/01/31/catching-quadratic-complexity/",
+      "title": "Catching Code Complexity with a Local LLM",
+      "description": "Performance issues in Python often don’t look like bugs. They don’t crash, they don’t fail tests, and they don’t stand out in code review. They just quietly turn into cliffs when the input size grows. This post is about one such performance fix in transformers , what it revealed, and a small experiment that came out of it: LoopSleuth , a local LLM-powered complexity scanner. It Started With a Tokenizer Converter While working on transformers , I fixed a performance issue in convert_slow_tokenizer.py that took a tokenizer conversion step from 4 minutes down to ~1 second when running on very large vocabularies (100k+ tokens). The Test That Surfaced It This started when CI flagged test_voxtral_tokenizer_converts_from_tekken as the slowest test in the suite. The test loads mistralai/Voxtral-Mini-3B-2507 and forces the fallback path to TokenizersBackend . That fallback triggers the slow→fast tokenizer conversion step — and that conversion was doing repeated .index() lookups inside a sort ke",
+      "date": "2026-01-31"
+    },
+    {
+      "link": "https://tarekziade.github.io/2026/01/14/the-economics-of-ai-coding/",
+      "title": "The Economics of AI Coding: A Real-World Analysis",
+      "description": "My whole stream in the past months has been about AI coding. From skeptical engineers who say it creates unmaintainable code, to enthusiastic (or scared) engineers who say it will replace us all, the discourse is polarized. But I’ve been more interested in a different question: what does AI coding actually cost, and what does it actually save? I recently had Claude help me with a substantial refactoring task: splitting a monolithic Rust project into multiple workspace repositories with proper dependency management. The kind of task that’s tedious, error-prone, and requires sustained attention to detail across hundreds of files. When it was done, I asked Claude to analyze the session: how much it cost, how long it took, and how long a human developer would have taken. The answer surprised me. Not because AI was faster or cheaper (that’s expected), but because of how much faster and cheaper. The Task: Repository Split and Workspace Setup The work involved: Planning and researching the co",
+      "date": "2026-01-14"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "http://ominian.com/feed/",
+  "posts": [
+    {
+      "link": "http://ominian.com/2026/03/05/linux-wine-how-to-add-a-dlloverride-from-the-console/?utm_source=rss&utm_medium=rss&utm_campaign=linux-wine-how-to-add-a-dlloverride-from-the-console",
+      "title": "linux wine, how to add a DllOverride from the console",
+      "description": "wine reg add 'HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides\\' /v \"*goofy.dll\" /d \"native,builtin\" /f I don’t know if the star is needed but the /f is basically force without confirmation. Single quotes are required because of the forward slashes.",
+      "date": "2026-03-05"
+    },
+    {
+      "link": "http://ominian.com/2022/05/08/filtering-and-ordering-by-date-with-sqlalchemy/?utm_source=rss&utm_medium=rss&utm_campaign=filtering-and-ordering-by-date-with-sqlalchemy",
+      "title": "Filtering and ordering by date with SQLAlchemy",
+      "description": "You want the extract command which is documented here -> https://docs.sqlalchemy.org/en/14/core/sqlelement.html#sqlalchemy.sql.expression.extract The list of options are generally the same regardless of dialect/SQL server so a reference of types can be seen here for SQLite3 https://github.com/sqlalchemy/sqlalchemy/blob/main/lib/sqlalchemy/dialects/sqlite/base.py#L1229 A common base extract type arguments to SQL arguments is here -> https://github.com/sqlalchemy/sqlalchemy/blob/main/lib/sqlalchemy/sql/compiler.py#L299 Extract() is transformed for SQLite3 into `strftime` -> https://github.com/sqlalchemy/sqlalchemy/blob/main/lib/sqlalchemy/dialects/sqlite/base.py#L1272 The base visitor/transformer for extract is here https://github.com/sqlalchemy/sqlalchemy/blob/main/lib/sqlalchemy/sql/compiler.py#L2124 Finally, a basic example might be something like MyTable.query.filter(extract('year', MyTable.date_field) == 2022) which would produce something like SELECT ...hell of a lot of columns...",
+      "date": "2022-05-08"
+    },
+    {
+      "link": "http://ominian.com/2021/04/06/process-finished-with-exit-code-1073740791-0xc0000409-pyside2-pyqt5/?utm_source=rss&utm_medium=rss&utm_campaign=process-finished-with-exit-code-1073740791-0xc0000409-pyside2-pyqt5",
+      "title": "Process finished with exit code -1073740791 (0xC0000409) – PySide2 & PyQT5",
+      "description": "I am working on a WinAmp clone called PySongMan(ager) and kept getting a stackoverflow bug. Drilling my code downward, simplifying it as I went, I got a script like: Which kept throwing a 0x0…409 error which is a stack overflow error. Finally, somewhat by accident, I figured out my mistake. The good code looks like: and runs without issue. So the problem is that before any QT widget/window can be created, QApplication must be called first.",
+      "date": "2021-04-06"
+    }
+  ]
+}

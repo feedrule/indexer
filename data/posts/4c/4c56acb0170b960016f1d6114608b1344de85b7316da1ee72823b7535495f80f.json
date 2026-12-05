@@ -1,0 +1,23 @@
+{
+  "url": "https://dmitrytsepelev.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://dmitrytsepelev.dev/sidekiq-requeue-missing-class",
+      "title": "Surviving rolling deploys when Sidekiq meets a class it doesn’t know yet",
+      "description": "You ship a new background job—let’s call it SendShinyNewThingJob —run the deploy, and go get coffee. By the time you’re back, the error tracker is on fire: NameError: uninitialized constant SendShinyNewThingJob But the class is right there in the codebase. It’s deployed. You can call SendShinyNewThingJob.perform_later in a console on production without a hitch. So what happened? Why a class you just deployed is “missing” The culprit is the rolling deploy. When you roll out a new version, old and new processes run side by side for a while—that’s the whole point, zero downtime. During that window you have two kinds of processes in play: something that enqueues jobs: a freshly started pod, a scheduler (sidekiq-cron, sidekiq-scheduler , a clock process), or a web process already running the new code; something that executes jobs: a Sidekiq worker that might still be running the old code, because it hasn’t been restarted yet. The new code enqueues SendShinyNewThingJob . An old worker picks",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://dmitrytsepelev.dev/llm-layer-in-rails",
+      "title": "LLM layer for a Rails application",
+      "description": "Like it or not, a lot of applications are adding AI–native features: anything related to automated answers, object classification, knowledge base search, or text summarization can already be handed off to an LLM with pretty good results. If you happen to do this as a Rails engineer, this post will definitely be useful. In this post I will describe my approach to LLM integration for Rails applications. We will discuss some common problems, explore related gems, build our own architecture layer for LLM integration, cover it with specs, and discuss ways to prepare the context. Why we need a layer Integrating an LLM into a Rails app at the early stages usually does not differ much from connecting any other API: we make a call with some parameters and get the response back, which is then used in the business layer. Of course, we should not forget to handle errors, move the interaction itself to the background, and so on. Nothing unusual so far. Soon it turns out that things are not that sim",
+      "date": "2026-05-26"
+    },
+    {
+      "link": "https://dmitrytsepelev.dev/terminal-game",
+      "title": "Terminal–based game in 150 lines",
+      "description": "In this article we will write a terminal–based real–time dungeon crawler. I will to keep it under 150 lines with idiomatic (no code golfing!) Ruby code. Main game loop I want to start with something basic. We need a class that will contain our game state and draw the screen. Let’s create a game.rb with the following content: class Game SLEEP_INTERVAL = 0.2 def run loop do draw_screen sleep SLEEP_INTERVAL end end private def draw_screen system \"clear\" puts Time . now end end Game . new . run Source is here Run it (using ruby ./game.rb ) and you see that it updates the current time every SLEEP_INTERVAL seconds. Nothing fancy yet! Rendering the map Our next goal is to render a level map. Let’s keep the map in the file called map.txt , which will be in the same directory as a game.rb . We need five types of objects: an empty place ( s ); a start point—a place where player appears ( p ); a final point—an exit from the level ( d ); a tree—the cell that could not be entered ( t ); an enemy—so",
+      "date": "2024-09-24"
+    }
+  ]
+}

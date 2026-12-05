@@ -1,0 +1,23 @@
+{
+  "url": "https://annanay.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://annanay.dev/fixing-db-with-codex/",
+      "title": "Spending $150 in Codex credits to fix a DB bug in production",
+      "description": "So last week, we had an incident where a single tenant used up the entire queue of notification deliveries on the knowledge graph because of slow entity resolutions. Wait, WTH is any of that? A quick detour into the entity graph OK, let’s take a step back. I work on the Knowledge Graph team at Grafana Labs, where we create a rich entity graph out of your Prometheus metrics. Without going into too much detail, the way this works is: If we see the up metric, such as up{cluster=\"foo\", namespace=\"bar\", service=\"baz\"} , we know it’s a service and create a Service entity on the graph. If we see Kubernetes metrics such as kube_pod_info{} , we create Pod entities on the graph. We have a catalog of metric definitions that help us identify other entities like Kafka, Redis, MongoDB, etc. We combine this data with metrics coming out of Tempo’s Metrics Generator or Beyla’s network monitoring metrics which help define the relationships between these entities. These entities and relationships are sto",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://annanay.dev/claude-inverted-index-search/",
+      "title": "Document search using Claude and an inverted index.",
+      "description": "Soooo vector databases are pretty popular right now for document search, but it has some drawbacks: choosing the right embedding models, finding the right chunk size, indexing into high dimensional embeddings and managing specialized infrastructure. This complexity might be unnecessary for some use cases that just have a bunch of docs in S3 and want to RAG over them. I started with the thesis that LLM generated query sets combined with a good index can match vectorDB performance. The idea I decided to implement the simplest idea: I used an LLM (Claude Sonnet 4.5 in this case) to generate possible keywords that could be present in documents related to the search query. I played around with a few numbers until I landed on 10 query sets each containing 2 keywords. Looking at an example query “what has been published about COVID-19 mRNA vaccines”: Set 1: ['mrna', 'vaccine'] Set 2: ['coronavirus', 'immunization'] Set 3: ['covid', 'vaccination'] Set 4: ['messenger', 'inoculation'] Set 5: ['s",
+      "date": "2025-12-18"
+    },
+    {
+      "link": "https://annanay.dev/gpu-observability-using-ebpf/",
+      "title": "GPU Observability with eBPF.",
+      "description": "If you’re deploying Language/Vision models today, you know that GPUs are the most critical, and often most expensive, component in our infrastructure. Yet, when something goes wrong with a high-stakes training or inference job, the debugging loop turns into slow guesswork. As an engineer working on observability, I realized we had a critical gap. We’re investing billions in hardware, but our tooling forces us into two camps: Hardware Metrics: Tools like DCGM give us utilization, temperature, and power consumption. Essential data, but it only answers: “Is the chip alive and running hot?” It tells us nothing about application logic or efficiency . Heavy Profilers: Tools like PyTorch profiler and Nvidia Nsight Systems are powerful and give us deep traces, but they require code changes, introduce significant overhead, and generate massive files. They are too heavy to run continuously in a production cluster. We needed a solution that offered application-level observability with zero code c",
+      "date": "2025-11-27"
+    }
+  ]
+}

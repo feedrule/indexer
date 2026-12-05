@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.dustinoprea.com/feed/",
+  "posts": [
+    {
+      "link": "https://blog.dustinoprea.com/2026/10/21/see-in-flight-writes-to-a-block-device-linux/",
+      "title": "See In-Flight Writes To A Block Device (Linux)",
+      "description": "It’s not possible to see the number of write-buffered bytes for a block device. If you want to confirm that a device is safe to remove, the second-best gauge would be to check if there are any active writes. If you were recently copying something, this should drop to zero as soon as the kernel finishes flushing bytes. Here is an example of interrupting a copy to /dev/sda1 and then doing a soft eject of the device. The kernel finishes the current write and then the procfs folder disappears: $ cat /sys/class/block/sda1/inflight 0 1 $ cat /sys/class/block/sda1/inflight 0 1 $ cat /sys/class/block/sda1/inflight 0 0 $ cat /sys/class/block/sda1/inflight cat: /sys/class/block/sda1/inflight: No such file or directory",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://blog.dustinoprea.com/2026/05/27/aws-getting-month-to-date-account-balance-from-cli-boto/",
+      "title": "AWS: Getting The Month-To-Date Account Balance From CLI/Boto",
+      "description": "I’m trying to post metrics for the current balance. The balance in the current account is 513.66 . The suggestions I found online were variations of this with the same result: $ aws ce get-cost-and-usage --time-period Start=2026-05-01,End=2026-06-01 --granularity MONTHLY --metrics \"UnblendedCost\" --query 'ResultsByTime[0].Total.UnblendedCost.Amount' --output text -0.0000001087 The response is typically 0.0, plus/minus some degree of tiny floating-point error. Clicking on the amount in the Console…: …will take you to the actual reporting screen: Looking at the filters, it shows that “(1)” was applied. Interesting. Expanding the extra filters at the bottom, it suddenly shows some excluded items under “Charge type”: This ended-up being the culprit. It’s not clear how this influences the results since I also calculated month-to-date balance values for every day of the present month, and they were all near zero regardless. However, accounting for this at the CLI finally produced a matching",
+      "date": "2026-05-27"
+    },
+    {
+      "link": "https://blog.dustinoprea.com/2026/05/05/connecting-llm-cli-to-n8n-on-private-network-using-n8n-mcp/",
+      "title": "Connecting an LLM CLI to N8N On a Private Network Using n8n-mcp",
+      "description": "The “n8n-mcp” MCP by default restricts access to a local, private network. This is an example of a config template that allows for it: { \"mcpServers\": { \"n8n-mcp\": { \"command\": \"npx\", \"args\": [\"n8n-mcp\"], \"env\": { \"MCP_MODE\": \"stdio\", \"LOG_LEVEL\": \"error\", \"DISABLE_CONSOLE_OUTPUT\": \"true\", \"N8N_API_URL\": \"http://192.168.10.5:55678\", \"N8N_API_KEY\": \"<API key>\", \"WEBHOOK_SECURITY_MODE\": \"permissive\" } } } } We have an SSH connection from the remote N8N system (in another part of the world) to a local server (managed by autossh ), with :55678 bound to 0.0.0.0 on our local server and forwarded back to :5678 on the remote one. The MCP on our local system talks to :55678 on our local server.",
+      "date": "2026-05-05"
+    }
+  ]
+}

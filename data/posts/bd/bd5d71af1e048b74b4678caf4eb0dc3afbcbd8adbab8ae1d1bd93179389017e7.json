@@ -1,0 +1,23 @@
+{
+  "url": "http://feeds.feedburner.com/norswap",
+  "posts": [
+    {
+      "link": "https://norswap.com/agent-setup",
+      "title": "Safe human-friendly multi-agent setup",
+      "description": "Like everyone else I've been playing with agents. But I had two problems: I didn't want to --dangerously-skip-permissions and give Claude access to my entire computer unsupervised. Besides regular agent stupidity, prompt injections are a thing. I couldn't safely run two agents or more on the same repo. I also wanted a solution that would let me edit and run the code on my machine, even if the agent runs inside a VM or container. This seems like a common set of issues and requirements. But the only thing I could find that satisfied all of them was workmux , which forces you into using tmux (which I didn't want). I figured rolling out my own solution would be easy (and for once, it was), and would teach me something (it did). So here we go! To bake this solution we need: Git worktrees , to get one checkout of the codebase to each agent (we'll also give them their own branch). A virtualization or containerization solution to run the agents inside. I went with Dev Containers and their CLI",
+      "date": "2026-06-30"
+    },
+    {
+      "link": "https://norswap.com/okayfail-released",
+      "title": "Okayfail Library Released",
+      "description": "I'm dropping a little library called \"okayfail\" implementing a Result<Value, Error> type for TypeScript. (Like the Rust Result type, or the NeverThrow TypeScript library.) My favorite feature is the ability to do checked/typed exceptions via generators: declare const numberResult : Result < number , Error > declare function fNumberResult ( ): Result < number , string > declare const shouldSum : boolean const foo : () => Result < number , Error | string > = fresult ( function *() { const v1 = yield * numberResult // v1 is type `number` // if the result fails, foo returns it immediately const v2 = yield * fNumberResult () // same return shouldSum ? v1 + v2 : okay (v1 - v2) // can return either values or results, // or a mix (the value types must match!) }) Check out the code & docs here.",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://norswap.com/typescript-type-variable-inference",
+      "title": "How TypeScript infers type variables",
+      "description": "This is the second article about what I learned about the TypeScript type system while writing a small library. This one is about how TypeScript assigns a type to type variables defined in functions via inference. You can also read the first article about how TypeScript distributes unions . Type variable inference is a complex process. It often does what you expect or want, although when you're lost in the type sauce, it's not always obvious what that is. Sometimes however, it's a little bit bonkers: class Foo <A> { foo (): Foo <A> { return new Foo () } } declare const r : Foo < string > | Foo < number > const x = r. foo () // typed as Foo<string> function foo<A, B>( it : A & B): A & B { return it } const x = foo ( 42 ) // typed as unknown function foo<A>( it : A & { x : number }): A { return it } const x = foo ({ x : 42 , y : 42 }) // typed as { x: number, y: number } class X {} class A extends X { readonly kind = \"A\" } class B extends X { readonly kind = \"B\" } function foo<T extends",
+      "date": "2026-06-02"
+    }
+  ]
+}

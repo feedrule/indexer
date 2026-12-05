@@ -1,0 +1,23 @@
+{
+  "url": "https://til.verschooten.name/feed",
+  "posts": [
+    {
+      "link": "https://til.verschooten.name/til/2026-09-19/blue_green",
+      "title": "Blue/Green deployments with Caddy",
+      "description": "As readers of this site know I spend a reasonable time on improving my deployments of my Phoenix-based apps. A couple of weeks ago I switched to my first blue/green deployment and have been improving it steadily. What is a blue/green deployment? In a normal deployment we copy our new code to the server, stop the running instance, unpack the new code and restart the server. This has the negative effect of interrupting our app for a couple of seconds. Phoenix does not just stop, it drains the connections and when you have active liveview (or channel) sessions it can take up to 30 seconds for it to actually stop. The idea behind blue/green deployments is that you start the new code next to the old one and once it is healthy you switch all traffic over. The initial attempt My initial attempt did just that. I added a /health endpoint and updated my deploy script. We unpack our code in a staging folder, we keep track of our current version in a file. Let's say our current active instance is",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://til.verschooten.name/til/2026-03-04/eliminating_epmd",
+      "title": "Eliminating EPMD from my Elixir cluster",
+      "description": "Eliminating EPMD from my Elixir cluster I run three Elixir apps on my mail server — CountryCheck, MailMan and Webmail — clustered together via distributed Erlang so they can share PubSub messages. This has been working fine, except for one annoying problem: restarts. The problem When a service restarts, EPMD (the Erlang Port Mapper Daemon) sometimes still holds the old node name registration. The new instance tries to register the same name, finds it \"in use\", and crashes: the name country_check seems to be in use by another Erlang node My workaround was a script called epmd_wait_free that polls EPMD for up to 10 seconds waiting for the stale name to clear. Each service had a systemd ExecStartPre drop-in calling it. It worked, but it felt like duct tape. The idea EPMD's job is simple: it maps node names to ports. When node A wants to connect to node B, it asks EPMD on B's host \"what port is node B listening on?\". But if you know the port in advance, you don't need to ask. The BEAM lets",
+      "date": "2026-03-04"
+    },
+    {
+      "link": "https://til.verschooten.name/til/2025-04-26/pihole",
+      "title": "Multi-instance Pi-hole setup",
+      "description": "I heard a lot about Pi-hole over the last couple of years but never had the time nor felt the inclination to do something with it. That is... until yesterday. I watched the explanations by TechnoTim and Wundertech a couple of times and went to work. I am not going to bore you with repeating what is already explained in the videos, but I do want to explain the changes I made. My setup I am running 2 instances of Pi-hole, on a Proxmox Ubuntu LXC and a RaspberryPi 4, the setup was nice and easy, nebula-sync and keepalived are running. All is good, now I have some configs I want to port from my previous setup. Configuration requirements Split-DNS DNS for non-local domains Resolve .test to my dev machine Configure DHCP with static hosts (and failover) Split-DNS I am running 3CX as my local PBX and it requires you to use Split-DNS. This means that when you resolve the FQDN (name) of the PBX internally it should give you the local (private) IP, but externally it should resolve to the real IP.",
+      "date": "2025-04-26"
+    }
+  ]
+}

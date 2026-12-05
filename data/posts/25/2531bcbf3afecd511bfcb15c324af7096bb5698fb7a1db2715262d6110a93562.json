@@ -1,0 +1,23 @@
+{
+  "url": "https://jonasdevlieghere.com/index.xml",
+  "posts": [
+    {
+      "link": "https://jonasdevlieghere.com/post/dsymutil-static-data-members/",
+      "title": "Uniquing Static Data Members",
+      "description": "The clang dSYM contained more than 3,000 copies of llvm::StringRef , one in nearly every compile unit. The C++ One Definition Rule (ODR) allows the DWARF linker in dsymutil to emit a type only once . With DWARF 5 input, the parallel linker treated StringRef::npos as a global constant. Every unit that kept npos , also kept the whole StringRef class with it. Uniquing static data members with their classes made the dSYM more than 20% smaller.",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://jonasdevlieghere.com/post/dsymutil-classic-and-parallel-linkers/",
+      "title": "The Classic and Parallel DWARF Linkers in dsymutil",
+      "description": "dsymutil links the DWARF from a program’s object files into a .dSYM bundle. The part that does the actual work is the DWARF linker. LLVM provides two implementations: the original classic linker and the parallel linker, a modern rewrite that became the default in June after it was deemed ready for widespread adoption . The classic linker remains available through --linker=classic . Both take the same input and should produce equivalent debug info. The classic linker does most of its work on one thread in a fixed order, while the parallel linker distributes the work across all available cores. The parallel linker must make its output independent of the order in which threads complete their work. I’ve written about the classic linker’s lockstep algorithm before. This post puts the two side by side.",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://jonasdevlieghere.com/post/breaking-lldb-python-revlock/",
+      "title": "Breaking the LLDB/Python Revlock",
+      "description": "Since its inception, scripting has been an integral part of LLDB. At the time, Python was chosen as the primary, and for a long time the only supported, scripting language. Python is used within LLDB to automate things, write custom data formatters, and extend core concepts like Processes and Threads with an implementation written in Python. Another powerful way to use LLDB is as a debugger library in Python, by importing the lldb module.",
+      "date": "2026-06-05"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://hamzaelshafie.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://hamzaelshafie.bearblog.dev/worklog-optimising-gemm-on-nvidia-h100-for-cublas-like-performance-wip/",
+      "title": "Worklog: Optimising GEMM on NVIDIA H100 for cuBLAS-like Performance",
+      "description": "Introduction Matrix multiplication sits at the core of modern deep learning. Whether it is transformers, CNNs, or even simple MLPs, everything eventually reduces to GEMM. GPUs are built to run this operation at scale, and libraries like cuBLAS set the performance bar with kernels tuned down to the last instruction. In this blog I am rebuilding that path from the ground up on the NVIDIA H100. I start with the most basic kernels and gradually layer on optimisations: tiling into shared memory, register blocking, vectorisation, warp tiling, and then Hopper-specific features such as tensor cores, the Tensor Memory Accelerator, and more. This project is inspired by the great work of Pranjal Shankhdhar and Simon Boehm , and I try to build on from there with my own contributions, exploring the full optimisation path while providing a consistent and reproducible repository for replicating results. In the first seven kernels, we will use FP32 precision exclusively. In this phase, I wanted to foc",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://hamzaelshafie.bearblog.dev/dissecting-thunderkittens-anatomy-of-a-compact-dsl-for-high-performance-ai-kernels/",
+      "title": "Dissecting ThunderKittens: Anatomy of a Compact DSL for High-Performance AI Kernels",
+      "description": "Introduction Modern ML workloads depend heavily on custom GPU kernels. Even when a model is expressed as clean tensor operations, the performance almost always comes from specialised implementations underneath. Good examples of this are the many different attention mechanisms, GEMMs across different precisions, and MoE-style grouped GEMMs, which have become a fairly common architectural choice in state-of-the-art models nowadays. This matters a lot if we look at it from the perspective of scaling laws. Better models have generally come from some mix of better algorithms, more data, and more compute. If we want to keep pushing that forward, we care not just about algorithmic quality, but also about how efficiently those algorithms actually run on hardware. One clean way to frame it, as Tri Dao puts it , is: Intelligence Dollar = Intelligence FLOPS ⏟ algorithm and data efficiency × FLOPS Dollar ⏟ hardware efficiency We want to improve both terms. On the algorithm side, researchers need t",
+      "date": "2026-05-25"
+    },
+    {
+      "link": "https://hamzaelshafie.bearblog.dev/awq-activation-aware-weight-quantisation/",
+      "title": "AWQ: Activation-Aware Weight Quantisation",
+      "description": "Large Language Models (LLMs) have been a critical point in the advancement of the field of AI, arguably the greatest technological innovation in the last decade (In NLP). These models, however, come with a sheer amount of model size, weights casually in the billions. As such, it’s become the default to run inference in the cloud, where serving providers have datacentres and GPU clusters that can handle such massive models. While cloud-based deployment has traditionally supported the heavy computational demands of LLMs, there is a growing need to bring these models to resource-constrained edge devices . Why? Not all environments have stable internet access, so edge inference allows LLM-powered features to function offline. It also reduces delays caused by round trips to the cloud, lowers cloud compute cost, and improves scalability: serving millions of concurrent users in the cloud requires massive clusters, but if each device runs its own inference, scaling happens “for free.” Finally,",
+      "date": "2026-04-15"
+    }
+  ]
+}

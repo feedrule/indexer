@@ -1,0 +1,23 @@
+{
+  "url": "https://snopia.net/en/feed.xml",
+  "posts": [
+    {
+      "link": "https://snopia.net/en/blog/introducing-swifttui",
+      "title": "Introducing SwiftTUI",
+      "description": "I’ve spent the last 8 months building a SwiftUI like engine that renders in the terminal. Today, I think it’s time for a reveal. Let me introduce you to SwiftTUI. Startup Like every project, it comes to the import part. You can start by creating a macOS executable target and add SwiftTUI as a dependency. Just like you would expect in SwiftUI, the entry point of your program is the App protocol. It looks identical to SwiftUI, but there is no Scene because you design your app for a single window. import SwiftTUI @main struct MyApp : App { var body: some View { ContentView () } } Creating a view mimics the behavior of SwiftUI. Everything is centered and responds to window resizing. Layout is identical too. You can work with VStack, HStack, ZStack, alignment and spacing. You can also play with element styling. Controls One important side of this project is controlling UI elements. This is very different from classical user interface. While I tried to stay consistent with SwiftUI, you’ll no",
+      "date": "2026-06-02"
+    },
+    {
+      "link": "https://snopia.net/en/blog/layout-protocol-curious-behavior",
+      "title": "That curious Layout behavior",
+      "description": "There’s a fascinating behavior in SwiftUI with the Layout protocol. A Layout is not a View . When you create a Layout , you size and place views, but you don’t declare a body . And yet, it’s perfectly possible to use an instance of a Layout directly within the view hierarchy. struct MyVStack : Layout { func sizeThatFits ( proposal : ProposedViewSize, subviews : Subviews, cache : inout () ) -> CGSize { /* ... */ } func placeSubviews ( in bounds: CGRect, proposal : ProposedViewSize, subviews : Subviews, cache : inout () ) { /* ... */ } } struct MyView : View { var body: some View { MyVStack { Text ( \"1\" ) Text ( \"2\" ) } } } If a Layout isn’t a view, it must produce a view responsible for sizing and placing its child views, as described in our Layout implementation. // SwiftUI side extension Layout { func makeView < V : View >( @ViewBuilder _ content: () -> V ) -> some View { /* ... */ } } MyVStack (). makeView { Text ( \"A\" ) Text ( \"B\" ) } But in real SwiftUI, we’re not calling any such",
+      "date": "2026-03-19"
+    },
+    {
+      "link": "https://snopia.net/en/blog/the-problem-with-enums",
+      "title": "The Problem with Enums",
+      "description": "With SwiftUI, it's possible to create your own alignment. Here's one that positions itself vertically at a third of a view's height. extension VerticalAlignment { public static let third = VerticalAlignment (ThirdAlignmentId. self ) enum ThirdAlignmentId : AlignmentID { static func defaultValue ( in context: ViewDimensions) -> CGFloat { context.height / 3 } } } You can then use our alignment with an HStack. HStack ( alignment : .third) { Text ( \"Hello\" ) . frame ( height : 300 ) Text ( \"World!\" ) } This is super clever and I think it exposes a really good design case here. For years, I believed that alignments were enums. And this was because of their simplicity of use and their .something syntax. In reality, SwiftUI's alignment system uses a polymorphism system to benefit from composition, extensibility, and decentralization . Enums Don't Compose In SwiftUI, there are three types of alignment: VerticalAlignment HorizontalAlignment Alignment This allows you to specify only the right ty",
+      "date": "2026-01-22"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "url": "https://www.florentguilleux.fr/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.florentguilleux.fr/documenting-features-for-developers",
+      "title": "Documenting Features for Developers",
+      "description": "Code alone rarely explains a feature well enough to extend it or debug it quickly. Even when it does, understanding it through code only can take unnecessary time and effort. Good documentation can help tremendously. Write as if the reader never attended design meetings, never read the implementation tickets, or even never used the feature. The goal is to make them productive fast. What to include: What the feature does, its benefits and the problems it addresses How to use it locally application settings to enable if any third-party service is required, how to set it up and get its credentials data to create or seed exact steps to follow to use the feature expected results This section is critical. Developers often spend more time figuring out how to use a feature than fixing the bug itself. How it is designed and how it works Describe the architecture and the reasoning behind it: key components and data flow links to important classes, modules, and methods trade-offs, rejected altern",
+      "date": "2025-12-27"
+    },
+    {
+      "link": "https://www.florentguilleux.fr/how-to-use-meta-tests-to-future-proof-your-business-logic",
+      "title": "How to Use Meta-Tests to Future-Proof Your Business Logic",
+      "description": "You can write simple tests to ensure future changes in your codebase don’t silently break existing business logic. Take this example: your application allows users to copy a product. Some associations should be copied (like category mappings), while others should not (like customer comments). class Product < ApplicationRecord has_many :category_mappings , dependent: :destroy has_many :customer_comments , dependent: :destroy def copy Product.transaction do copy = dup.save! category_mappings.find_each do |mapping| copy.category_mappings.create!(mapping.attributes.except( 'id' , 'product_id' , 'created_at' , 'updated_at' )) end copy end end end When implementing such a feature, you'll review each existing association and decide whether it should be copied. But when a new association is added later, it’s easy to forget to update the copy logic. You can prevent this by adding a meta-test that fails whenever a new association hasn’t been explicitly accounted for: require \"test_helper\" class",
+      "date": "2025-10-22"
+    }
+  ]
+}

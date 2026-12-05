@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.pradeepbhattarai.me/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.pradeepbhattarai.me/abusing-resource-based-constrained-delegation-rbcd-in-active-directory",
+      "title": "Abusing Resource-Based Constrained Delegation (RBCD) in Active Directory",
+      "description": "Active Directory delegation is one of those features that makes complete sense on paper and causes constant headaches in practice. It solves a real problem. It's also misconfigured in almost every environment I've looked at. Resource-Based Constrained Delegation (RBCD) sits at a weird spot in that landscape: it was introduced to make delegation safer than the older model, and it did, technically. But the tradeoff is that it pushed the configuration responsibility down to whoever has write access on a computer object. In a lot of orgs, that's more people than anyone realises. The result is an attack that requires genuinely low privileges, produces full Administrator access on the target, and leaves surprisingly little noise if you know what you're doing. This post covers the full chain: what RBCD is, why the Kerberos mechanics behind it work the way they do, how to exploit it, and what defenders can actually do about it. A Quick Delegation Primer If you already know what unconstrained a",
+      "date": "2026-07-03"
+    },
+    {
+      "link": "https://blog.pradeepbhattarai.me/walking-through-intigriti-s-may-2026-xss-challenge",
+      "title": "Walking through Intigriti's May 2026 XSS challenge",
+      "description": "I spent an afternoon on this challenge. The vulnerability was clear, the chain is satisfying, and I went down at least two wrong roads before the right one. Here is the whole story, including the wrong roads, because the dead ends are where the learning lives. The challenge https://challenge-0526.intigriti.io/challenge . A retro arcade-themed SPA called Pixel Pioneers, and the goal was to pop alert() . The page is small. A login form, a register form, a profile editor, and a \"community feed\" of testimonials. The footer claims protection by \"SCA Shield v1.0\". The only included libraries are DOMPurify 3.0.9 and /js/app.js . Mapping the surface The first thing I do on any client-side challenge is pull the JS and read it end-to-end. The interesting bit is loadTestimonials() : data.forEach(t => { let nameDiv = document.createElement('div'); nameDiv.innerHTML = t.user_name; let textDiv = document.createElement('div'); textDiv.innerHTML = DOMPurify.sanitize(t.content); card.appendChild(nameDi",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://blog.pradeepbhattarai.me/intigriti-march-2026-xss-challenge-full-writeup",
+      "title": "Intigriti March 2026 XSS Challenge: Full Writeup",
+      "description": "Initial Reconnaissance The challenge presents itself as the \"Intigriti Secure Search Portal\", an interface with a search box and a \"Report it to Admin\" link. That report link is the classic signal: there's an admin bot that visits URLs we submit, meaning we need to craft a URL that steals the admin's cookies. Viewing the source reveals three JavaScript files loaded by the page: /js/purify.min.js : DOMPurify /js/components.js : A custom ComponentManager class and an Auth module /js/main.js : The application logic that ties everything together Also, we can see an HTML comment which says: \"We adhere to a strict CSP for maximum security\" , a hint that Content Security Policy would be a factor. Understanding the Application Logic main.js: The Search Flow The core logic is straightforward. The app reads the q parameter from the URL, sanitises it with DOMPurify, and injects it into the page: const params = new URLSearchParams(window.location.search); const q = params.get('q'); const cleanHTML",
+      "date": "2026-04-13"
+    }
+  ]
+}

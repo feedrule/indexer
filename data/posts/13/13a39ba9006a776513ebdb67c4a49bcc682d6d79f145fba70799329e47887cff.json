@@ -1,0 +1,23 @@
+{
+  "url": "https://me.micahrl.com/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://me.micahrl.com/blog/hugo-habitat/",
+      "title": "Hugo Habitat",
+      "description": "I figured out that I can file some inconveniences off the experience of writing Hugo sites in VS Code, and the result is a new VS Code extension called Hugo Habitat: mrled/vscode-extension-hugo-habitat . It can: Add a clickable glyph next to Hugo links to open that page in the editor Open the current page in a browser via a command Update frontmatter date to current time via a command Clickable references The extension adds a [↗] glyph next to each Hugo page reference. You can cmd-click that glyph to open the corresponding file in VS Code. Hugo has a bunch of different kinds of references. {{< ref unique-slug >}} : find the path to the content file for unique-slug {{< ref blog/habitat >}} : find the path to the unique tail, for instance, if you have /projects/habitat and /blog/habitat The same thing with relref shortcodes Can be configured to do the same for your own custom shortcodes, for instance, if you have a {{< page unique-slug >}} shortcode that emits <a href=\"/somewhere/unqique",
+      "date": "2026-07-11"
+    },
+    {
+      "link": "https://me.micahrl.com/blog/minor-contagious-corruption-exiv2/",
+      "title": "Minor contagious metadata corruption in exiv2",
+      "description": "I found some contagious metadata corruption in exiv2, such that reading a file with corrupt XML namespace values in XMP data poisons all subsequent metadata writes with the same corrupt namespace — even to other files. I don’t think it is very serious (at least, compared to other data corruption bugs). All software seems to read the files just fine before and after, and the corruption is limited to XML namespace attributes. But it was interesting! I made a proof of concept that demonstrates it. How I got here I never would have found this, except that I have been testing using git-annex to store my darktable photo library. I keep the originals in git-annex, but the XMP files containing edits and metadata in regular git. After setting up git-annex, I edited a few photos, and found weird changes in git diff : Replacing http with (ttp - xmlns:xmpMM=\"http://ns.adobe.com/xap/1.0/mm/\" + xmlns:xmpMM=\"(ttp://ns.adobe.com/xap/1.0/mm/\" abobe , with two Bs - xmlns:xmp=\"http://ns.adobe.com/xap/1.0",
+      "date": "2026-06-30"
+    },
+    {
+      "link": "https://me.micahrl.com/blog/protecting-git-malicious-agents/",
+      "title": "Protecting .git from malicious agents",
+      "description": "I realized you can use containers to run Claude Code in yolo mode with Internet access relatively safely, without needing to maintain a dedicated VM . This might sound obvious. The whole point of containers is to isolate the contained processes from the host. Run Claude in a container, mount your project inside the container, and call it a day. This works fine, and will certainly prevent Claude from running commands on the host or accessing files outside your project directory. But when you’re working on a software project, Claude is still writing the code you’re going to run on the host, and because it has control of your .git directory, you can’t even inspect it safely . Why not? Because .git/config includes configuration for viewers like external diffing tools, which means arbitrary code execution during git diff . If you give Claude write access to .git/ , then run git diff on the host, you give it the ability to lie to you about the contents of the diff, or just run code on your h",
+      "date": "2026-04-19"
+    }
+  ]
+}

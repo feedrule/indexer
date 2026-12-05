@@ -1,0 +1,23 @@
+{
+  "url": "https://phoenixtrap.com/feed/",
+  "posts": [
+    {
+      "link": "https://phoenixtrap.com/2026/01/20/migrating-from-docker-desktop-to-colima-when-hardened-images-break/",
+      "title": "Migrating from Docker Desktop to Colima: When Hardened Images Break",
+      "description": "By 10:25 AM, I’d entered what Mystery Science Theater 3000 fans call “ Deep Hurting .” The migration plan was solid. The backup discipline was comprehensive. The execution? Chaos. I run a containerized production Mastodon instance on an 8 GB Mac mini . (Yes, I know what the cloud people say, and FYI it’s Cloudflare Tunnel ed for protection.) My Docker Desktop installation’s half-gig RAM footprint was eating precious resources. Colima promised the same Docker experience without the GUI overhead. I budgeted a 1.5 hour migration plan for what should’ve been a straightforward runtime swap. Two and a half hours and seven critical issues later, I’d discovered that Docker Hardened Images and Colima don’t play nicely together . And that discovery matters to anyone running hardened containers in virtualized environments. The Plan (That Didn’t Survive Contact with Reality) The strategy was textbook: maintenance window approach, comprehensive backups (database dumps, volume archives, configuratio",
+      "date": "2026-01-20"
+    },
+    {
+      "link": "https://phoenixtrap.com/2025/12/22/10-lines-to-better-docker-compose-secrets/",
+      "title": "10 Lines to Better Docker Compose Secrets",
+      "description": "This is a practical pattern I use when containerized apps expect environment variables but I want the security benefits of file-mounted secrets. Drop the shell script below next to your Docker Compose files and you can do the same. Quick overview Secrets like passwords and API keys belong outside your repository and application image layers. Docker Compose can mount such secrets in your containers as files under /run/secrets , which keeps them out of images and version control. But many apps still expect configuration via environment variables. Rather than changing app code, I use a tiny wrapper script that: reads every file in /run/secrets exports each file’s contents as an environment variable then exec s the original command It’s small, predictable, portable, and keeps secrets from mixing with your versioned .env environment files and out of your Compose files. How it works Location: Docker Compose mounts secrets into the container at /run/secrets/<NAME> . Mapping rule: The wrapper",
+      "date": "2025-12-22"
+    },
+    {
+      "link": "https://phoenixtrap.com/2025/10/26/claude-code-cli-over-ssh-on-macos-fixing-keychain-access/",
+      "title": "Claude Code CLI over SSH on macOS: Fixing Keychain Access",
+      "description": "Claude Code is a powerful command-line tool for agentic software development. However, if you try to use it over an SSH secure shell session on macOS, you may see a confusing mix of “Login successful” and “Missing API key” messages. The root cause: Claude Code’s OAuth token lives in the macOS Keychain , which SSH sessions can’t access by default. Here’s a quick fix that took about 10 minutes to build — with Claude Code’s help. (Meta, but effective.) The Fix Add this to your ~/.zshrc : # Wrapper function to unlock keychain before running claude claude() { if [ -n \"$SSH_CONNECTION\" ] && [ -z \"$KEYCHAIN_UNLOCKED\" ] then security unlock-keychain ~/Library/Keychains/login.keychain-db export KEYCHAIN_UNLOCKED=true fi command claude \"$@\" } Reload your shell ( source ~/.zshrc ), then run claude over SSH. It will prompt for your keychain password once per session, then work normally. How It Works Detects SSH sessions via $SSH_CONNECTION Unlock the keychain once per session, using $KEYCHAIN_UNLO",
+      "date": "2025-10-26"
+    }
+  ]
+}

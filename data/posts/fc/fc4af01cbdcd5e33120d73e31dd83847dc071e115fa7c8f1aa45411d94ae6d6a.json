@@ -1,0 +1,23 @@
+{
+  "url": "https://mossgreen.github.io/feed",
+  "posts": [
+    {
+      "link": "https://mossgreen.github.io/two-kinds-of-agent-sdks/",
+      "title": "Two Agent SDKs, Two Definitions of an Agent",
+      "description": "Anthropic and OpenAI have different answers to how you build an agent. TL;DR OpenAI runs the loop inside your program , using your API key and calling functions you write. Anthropic runs it in another program. Its package has no HTTP client and no loop. It starts the claude executable and talks over a pipe. 1. The parts of an agent program An agent program repeats three steps: a language model chooses an action, the system carries it out, and the result returns to the model. To do that, its runtime must handle five things: the loop , model calls , tool execution , context , and limits . An SDK can implement them or start a program that does. The main question is where the loop runs: inside your program, or inside a program it starts? 2. The OpenAI Agents SDK: the loop runs in your program The Python package contains a plain while True: loop. It calls the model from your process through an AsyncOpenAI client, using your key. Tools are functions you write: @ function_tool async def check",
+      "date": "2026-07-12"
+    },
+    {
+      "link": "https://mossgreen.github.io/intention-is-the-new-abstraction/",
+      "title": "Intention Is the New Abstraction",
+      "description": "Models. MCP. Skills. Subagents. Code modules. What do they share? Each exposes a small contract to its caller and hides the implementation behind it. Why? Two old reasons: nobody can hold the whole thing, and what stays hidden stays free to change. The sentence you type to AI is a contract too: tell the intention, and the machine supplies the implementation. So one of the oldest rules in software engineering — program to an interface, not an implementation — has a new top layer to govern: intention is the new abstraction. TL;DR An abstraction is a contract over a hidden implementation. Software stacks them for two reasons: nobody holds the whole system, and parts must change without forcing changes in each other. Intention is a new abstraction. You state the result in ordinary language; the model supplies the implementation. One rule: give the contract, not the implementation. Break it now and you pay at once, in two ways: the model’s attention is diluted, and its output is coupled to",
+      "date": "2026-07-04"
+    },
+    {
+      "link": "https://mossgreen.github.io/clean-and-simple-again/",
+      "title": "Clean and Simple, Again",
+      "description": "Clean is whether a component tells the truth at its boundary. Simple is whether its parts remain distinct inside. TL;DR Clean describes a component’s boundary. A clean boundary makes a clear promise and keeps it. Simple describes its internal composition. Components may interact, but their state, order, and responsibilities should not become entangled. They diagnose different problems. A component can have a clean boundary and complex internals, or a dirty boundary and simple internals. Clean supports simplicity above. It keeps lower-level concerns from becoming dependencies at the level above, but it cannot control how components there relate. AI makes code changes cheap to produce. Clean reduces the context needed; simple keeps reasoning and change local. 1. Clean describes a component’s boundary A clean boundary makes a clear promise and keeps it. It exposes what callers need to know and hides what they do not. The opposite of clean is dirty. A dirty boundary is vague, misleading, o",
+      "date": "2026-06-22"
+    }
+  ]
+}

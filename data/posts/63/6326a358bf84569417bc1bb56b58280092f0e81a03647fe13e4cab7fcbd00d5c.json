@@ -1,0 +1,23 @@
+{
+  "url": "https://roscidus.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://roscidus.com/blog/blog/2026/03/28/input-devices/",
+      "title": "Linux input devices (with libinput-ocaml)",
+      "description": "I've been investigating how keyboards, mice, etc work in Linux. In this blog post we'll see how input events work, using libinput-ocaml, and then use that to write a little game. Using libinput-ocaml to make a game Table of Contents Device files Using devices directly Permissions libinput Getting a REPL Opening devices with libinput Thoughts on the C bindings Lander game Non-libinput aspects of the game Device files My Wayland compositor (Sway) makes use of the keyboard and mouse, so let's see what devices it has open (note: all shell commands are using fish syntax): $ lsof -p (pgrep -x sway) -a +D /dev COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME sway 2031 tal mem CHR 226,128 892 /dev/dri/renderD128 sway 2031 tal 0u CHR 4,1 0t0 20 /dev/tty1 ... sway 2031 tal 46u CHR 13,69 0t0 648 /dev/input/event5 sway 2031 tal 47u CHR 13,68 0t0 647 /dev/input/event4 sway 2031 tal 48u CHR 13,67 0t0 646 /dev/input/event3 sway 2031 tal 49u CHR 13,64 0t0 641 /dev/input/event0 sway 2031 tal 50u CHR",
+      "date": "2026-03-28"
+    },
+    {
+      "link": "https://roscidus.com/blog/blog/2026/01/01/tla-liveness/",
+      "title": "Proving liveness with TLA",
+      "description": "The TLA Toolbox now has support for proving liveness properties (i.e. that something will eventually happen). I try it out on the Xen vchan protocol. Working on a liveness proof with the TLA+ Toolbox. Table of Contents Background A simple channel specification Specification in terms of actions Invariants Temporal logic Proving temporal claims with TLAPS Generalising Hiding definitions Proving liveness (simple case) Multi-step liveness The real protocol Proving ReadLimit Proving Availability Proving WriteLimit End-to-end liveness Work-arounds for bugs SUFFICES doesn't always generalise CASE with a temporal goal PTL and primes Syntax matters Other bugs Conclusions ( this post also appeared on Hacker News and Lobsters ) Background The vchan protocol is used for efficient communication between Xen virtual machines. In 2018, I made a TLA+ specification of vchan : I created a specification of the protocol from the C code, used the model checker (TLC) to test that the protocol worked on small",
+      "date": "2026-01-01"
+    },
+    {
+      "link": "https://roscidus.com/blog/blog/2025/11/16/libdrm-ocaml/",
+      "title": "Linux mode setting, from the comfort of OCaml",
+      "description": "Linux provides the KMS (Kernel Mode Setting) API to let applications query and configure display settings. It's used by Wayland compositors and other programs that need to configure the hardware directly. I found the C API a little verbose and hard to follow so I made libdrm-ocaml , which lets us run commands interactively in a REPL. We'll start by discovering what hardware is available and how it's currently configured, then configure a monitor to display a simple bitmap, and then finally render a 3D animation. The post should be a useful introduction to KMS even if you don't know OCaml. ( this post also appeared on Hacker News ) Table of Contents Running it yourself Querying the current state Finding devices Listing resources Connectors Modes Properties Encoders CRT Controllers Framebuffers CRTC planes Expanded resources diagram Making changes Non-atomic mode setting Dumb buffers Atomic mode setting 3D rendering Linux VTs Debugging Conclusions Running it yourself If you want to follo",
+      "date": "2025-11-16"
+    }
+  ]
+}

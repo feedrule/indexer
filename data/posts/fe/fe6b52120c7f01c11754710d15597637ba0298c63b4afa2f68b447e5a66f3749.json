@@ -1,0 +1,23 @@
+{
+  "url": "https://chrisdooks.com/feed/",
+  "posts": [
+    {
+      "link": "https://chrisdooks.com/2026/09/11/its-always-dns-debugging-a-vcf-management-services-bootstrap-failure-during-9-1-1-bringup/",
+      "title": "It’s Always DNS: Debugging a VCF Management Services Bootstrap Failure during 9.1.1 bringup",
+      "description": "In an effort to adopt signed certificates in my lab, I decided to do a fresh bringup on a domain I own rather than some random one I made up for my lab, for example: Old: wilson.lab New: mydomain.com For mydomain.com, to save having to create manual DNS entry for new services I bring up outside of VCF, I had a DNS wildcard entry pointing to my Container host. This is quite relevant because it was the root cause of an issue during the VCF MS bootstrap deployment. For context, I run an extensive OrbStack deployment at home for various services such as HomeAssistant, Grafana, Adguard etc. Well, what was the issue? During a new 9.1.1 deployment, I noticed Monitor VCF Management Services Deployment Task taking a long time. Looking in vCenter, the bootstrap VM was up and running, and whilst I was SSH’d on it to investigate, my connection dropped and I saw the VM was deleted and a new one deployed. Odd, I’ve used the same bringup configuration since 9.0 was released so the only change was the",
+      "date": "2026-09-11"
+    },
+    {
+      "link": "https://chrisdooks.com/2026/09/09/vcf-9-1-1-sddc-manager-backup-location-fails-with-gateway-timeout-504-error/",
+      "title": "VCF 9.1.1 – SDDC Manager backup location fails with gateway timeout 504 error",
+      "description": "I run SFTPGo in a container for my VCF file based backups, the reason is I want a clear security boundary for what VCF can (and cannot) access within my home. SFTPGo is a neat tool and it facilitates this boundary very well. Throughout VCF 5.x and in 9, I’ve been using it as a backup target for VCF components including SDDC Manager/NSX, VCF Fleet/Management Services, HCX etc to name a few. It’s also one of the many backup targets for this blog. I recently upgraded to VCF 9.1.1 and ever since I ran into an issue when trying to configure the backup location within VCF Ops > Administration > SDDC Manager > Backup Settings > Site Settings, observing the following error: Http failure response for https://<vcfopsfqdn>/vcf-operations/plug/sddc-77/plugin/api/v1/system/backup-configuration/validations?useAsyncValidation=true: 504 OK. The error itself is quite vague and not very helpful. Looking at the SFTPGo container logs I saw the following: {\"level\":\"debug\",\"time\":\"2026-09-09T09:58:54.449\",\"",
+      "date": "2026-09-09"
+    },
+    {
+      "link": "https://chrisdooks.com/2026/07/02/integrating-authentik-as-an-identity-provider-for-vcf-9-1-sso/",
+      "title": "Integrating Authentik as an Identity Provider for VCF 9.1 SSO",
+      "description": "Authentik is an Open Source Identity Provider which I currently use outside of my VCF homelab. William Lam has published a number of different posts about Authentik, one of which is how to use it as an IdP with vCenter . I figured I’d be able to use it as an Identity Source for VCF SSO using VMware Identity Broker (VIDB). It turns out that the steps are largely the same, so credit where credit is due. As per William’s blog, this isn’t officially supported for vCenter, and neither is it supported with VCF. But for a homelab, it works great. This method works for both embedded and full instance VIDB, and it works in both 9.0 and 9.1. This blog will focus on the instance deployment of VIDB in VCF 9.1 I won’t go into any deep dives about how to install Authentik or configure the users, William covers that as does the official Authentik documentation. Prerequisites: Authentik installed (I’m using ghcr.io/goauthentik/server:2026.5.3) VCF 9.x & VIDB deployed VCF components and Authentik must",
+      "date": "2026-07-02"
+    }
+  ]
+}

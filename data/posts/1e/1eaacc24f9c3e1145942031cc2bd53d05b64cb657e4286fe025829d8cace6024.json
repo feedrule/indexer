@@ -1,0 +1,23 @@
+{
+  "url": "https://malwr-analysis.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://malwr-analysis.com/2026/08/08/investigating-a-multi-stage-powershell-loader/",
+      "title": "Investigating a Multi-Stage PowerShell Loader",
+      "description": "Introduction During recent threat hunting, I identified suspicious PowerShell content being served directly from an IP address and a domain: hxxp://203[.]188[.]171[.]166/ hxxps://dorenzaa[.]com/ Both locations returned PowerShell rather than a conventional user-facing webpage. The PowerShell was responsible for retrieving a ZIP archive from Vercel-hosted infrastructure, extracting it locally, and executing an executable from the extracted content. Further investigation identified additional Vercel-hosted artifacts, including executable files, ZIP archives, and heavily obfuscated PowerShell loaders. Analysis of those loaders revealed hidden PowerShell execution, dynamically constructed IEX , Base64 and XOR-based obfuscation, additional payload retrieval, and a decoy “Verification complete!” message presented to the user. The original infection vector has not been identified. Therefore, this analysis begins from the earliest stage currently visible in my investigation and does not attemp",
+      "date": "2026-08-08"
+    },
+    {
+      "link": "https://malwr-analysis.com/2026/05/26/clickfix-site-abusing-cloudflare-pages-to-deliver-lumma-stealer/",
+      "title": "ClickFix Site Abusing Cloudflare Pages to Deliver Lumma Stealer",
+      "description": "While looking for phishing sites, I came across a suspicious Cloudflare Pages site hosted at: hxxps://zipsage.pages[.]dev The site presents itself as an “ Adobe Activation Guide ” and instructs users to manually execute a PowerShell command, a technique commonly associated with ClickFix malware delivery. Fake Adobe Activation Page The landing page attempts to socially engineer users into copying and executing a malicious PowerShell command under the pretense of activating Adobe software. The page instructs users to execute the following command: The Base64-decoded command is: This uses Invoke-RestMethod (irm) to download a remote PowerShell script and immediately execute it in memory using Invoke-Expression (iex). PowerShell Stage The retrieved PowerShell script downloads and launches a JavaScript file from the same infrastructure. Script.ps1: The script downloads script.js into the temporary directory and executes it silently using wscript.exe. JavaScript Downloader The downloaded Jav",
+      "date": "2026-05-26"
+    },
+    {
+      "link": "https://malwr-analysis.com/2026/05/25/fake-microsoft-teams-download-page-delivers-clickfix-chrome-update-payload/",
+      "title": "Fake Microsoft Teams Download Page Delivers ClickFix Chrome Update Payload",
+      "description": "Recently, I came across another ClickFix-style campaign pretending to install a Chrome security update. The campaign was hosted on: teams-net-calls[.]com The site impersonates a legitimate Microsoft Teams download page and attempts to trick users into manually executing a malicious PowerShell command under the guise of installing a browser security update. When accessing the site, the victim initially sees what appears to be a legitimate Microsoft Teams download page. The page itself looks clean and convincing, using Microsoft branding and a fake Teams download interface. However, the malicious behavior does not trigger immediately. The ClickFix flow is activated only after the user interacts with the page by clicking somewhere on it. After the click, the site displays a fake Chrome update popup claiming that a critical browser security update is required. Requiring user interaction before displaying the malicious prompt may help the campaign avoid automated sandbox analysis and reduce",
+      "date": "2026-05-24"
+    }
+  ]
+}

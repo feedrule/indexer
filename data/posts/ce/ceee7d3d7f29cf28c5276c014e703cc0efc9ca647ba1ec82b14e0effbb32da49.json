@@ -1,0 +1,23 @@
+{
+  "url": "https://jnkr.tech/atom.xml",
+  "posts": [
+    {
+      "link": "https://jnkr.tech/blog/removing-recursion",
+      "title": "Removing recursion via explicit callstack simulation",
+      "description": "I love recursion. As I’ve blogged about before , recursive implementations are usually the most maintainable way to solve inherently-recursive problems. That said, I do most of my programming in node.js and TypeScript, and I also love it when my code doesn’t overflow the stack. These things are sometimes in conflict. This post is about a technique for manually converting elegant, maintainable recursive code into a gnarled imperative form, trading clarity (and some performance) for stack safety. This technique is not quite precise enough to be automated but it is mostly mechanical, requiring very little creativity or insight into the problem being solved. The resultant implementations are reasonably decipherable. The key to this approach is something alluded to in my post on continuation-passing style : We can write code which simulates the call stack of the language we’re working in by representing stack frames as first-class values. That post does so in a functional context, unlocking",
+      "date": "2026-03-09"
+    },
+    {
+      "link": "https://jnkr.tech/blog/cps-in-ts",
+      "title": "Continuation-Passing Style in TypeScript",
+      "description": "Continuation-passing style (CPS) is an occasionally very useful technique which is fairly niche for developers outside of functional programming languages. Many JavaScript developers are familiar with a similar technique in which callbacks are used to handle asynchronous operations in pre-promise-era node.js code, but CPS itself is more general. This post will introduce CPS and show how it can flexibly solve problems which require unusual and non-local control flow. There’s a large number of introductions to CPS online already but I wanted one which focused on its applicability to TypeScript, skipping over topics like compilation and the continuation monad. If such things interest you there will be links to further reading at the end. This post assumes some familiarity with tail call elimination/proper tail calls. If you aren’t familiar with them then I recommend Axel Rauschmayer’s tail call optimization post for an overview in JavaScript. The V8 and SpiderMonkey JavaScript engines do",
+      "date": "2025-11-15"
+    },
+    {
+      "link": "https://jnkr.tech/blog/recursive-benefits-recursive",
+      "title": "Recursive Problems Benefit from Recursive Solutions",
+      "description": "It seems to be common knowledge that any recursive function can be transformed into an iterative function. This post is an argument as to why you may not want to do that. Tree traversal One factor I consider when evaluating the quality of a solution is the degree to which its approach magnifies perturbations in requirements. As an example, consider a function which converts a binary tree to a linked list. Here’s the data we’ll be dealing with: type LinkedList < T > = { tag : \" Cons \" , value : T , tail : LinkedList < T > } | { tag : \" Empty \" } // Helper functions function emptyList < T > (): LinkedList < T > { return { tag : \" Empty \" }; } function concat < T > ( head : T , tail : LinkedList < T > ): LinkedList < T > { return { tag : \" Cons \" , value : head , tail } } The use of linked lists will be somewhat incidental here; I chose them because their construction must be done in a proper order. This makes their construction a good stand-in for more complex requirements which may occu",
+      "date": "2025-11-14"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.cat-girl.gay/feed/",
+  "posts": [
+    {
+      "link": "https://blog.cat-girl.gay/3ds-async-part-two/",
+      "title": "Building an AsyncIO executor for the 3DS (pt 2!)",
+      "description": "in the first part, we learned how to build a minimum executor to drive some futures. now let's do that on a 3DS! the 3ds operating system the 3ds runs a microkernel-based operating system called Horizon . drivers for peripherals are just slightly special processes : to interface with peripherals, we use Inter-Process Communication (IPC) to send these processes messages. additionally, the 3ds provides a series of synchronization objects: things that a thread can wait for. these two things are the basic pieces we need to build an asyncio executor! so here we go: components! the executor itself we're making a very minimal executor: its job is only to spawn futures and then get told to poll them. initially, i used IPC for this - including sending rust future objects through IPC, which was a fun challenge - but this has a big problem: sending an IPC request to the same thread that's currently running breaks things very badly. considering futures can ideally wake each other up, this made loc",
+      "date": "2026-05-26"
+    },
+    {
+      "link": "https://blog.cat-girl.gay/3ds-async-part-one/",
+      "title": "Building an AsyncIO executor for the 3DS (pt 1!)",
+      "description": "the Nintendo 3DS is a very fun device to write homebrew for, but one thing about it can be annoying: its multitasking is non-preemptive! in this little series, we'll be building an asyncio executor for the 3ds. in this first part: why and what is async, anyways? what? the way threads and processes usually work in operating systems is through pre-emption: a thread can only run for a little bit of time before it gets temporarily paused so the next thread in line can run. so, if you spawn a super intensive long-running thread, it won't be able to hog the entire CPU, as the OS will take over and make sure everyone else can get some CPU time. but the 3ds is cooperative this means that threads are only paused when they ask to be. so if our super intensive long-running thread never gives up the CPU, nothing else will be able to run! of course, we can just be careful and make sure it doesn't, but it's really easy to forget. it'd be convenient if there was a way to model this problem in the way",
+      "date": "2026-05-26"
+    },
+    {
+      "link": "https://blog.cat-girl.gay/magic-wand-3/",
+      "title": "A Hackable, Custom, Magic Wand (Plus) Board",
+      "description": "Fair warning: while this post does not get graphical or discuss using a vibrator, it is about hacking a sex toy. Reader discretion is advised. Disclaimer: I am not an electrical engineer. I am a bored humanities major. Do not assume that the components shown here are safe or adequate. Use at your own risk, with your own discretion and research. As a recap: for a couple of months, I've been working on making a a user-modifiable Magic Wand Plus. That is, a Magic Wand that you can make your own with bluetooth, custom power levels, the works! Previously, I've been trying to modify the original board to cooperate with an ESP32 microcontroller stuffed into the case. But this got cramped real quick. And also I accidentally burned out the original board's MCU and didn't want to buy another Wand. So instead, I just decided to build my own board that slots into the original footprint of the Hitachi's board, but using a full-featured modern and user-configurable microcontroller! Here's it in acti",
+      "date": "2025-03-22"
+    }
+  ]
+}

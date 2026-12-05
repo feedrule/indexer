@@ -1,0 +1,23 @@
+{
+  "url": "https://fline.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://fline.dev/blog/my-top-5-ai-wishes-for-wwdc26/",
+      "title": "My Top 5 AI Wishes for WWDC26",
+      "description": "We’re truly living in crazy times. New AI tools and ideas reshape how developers work almost daily — the moment I invest time into improving my AI workflow, something new comes out and makes the workflow I just built feel outdated. That’s the opposite of how Apple-platform development used to feel. New tooling traditionally landed in a single annual reveal, and WWDC week was, for me at least, a kind of Christmas-during-work-hours: comfortable, plannable, and exciting. That comfort had been eroding for a while. Open-source Swift, the Swift Evolution process, packages and tools shipping every few weeks, Swift on Android — all of that gradually moved some of the action outside the WWDC envelope. But things really cracked open with ChatGPT and Claude Code. Honestly, I was skeptical of AI tooling in the pre-agentic era, when “AI for developers” mostly meant chat windows and autocomplete. That changed for me sometime over the last twelve months, and I’ve spent the time since trying to figure",
+      "date": "2026-04-25"
+    },
+    {
+      "link": "https://fline.dev/blog/tandemkit-pair-programming-for-ai-agents/",
+      "title": "Pair Programming for Claude and Codex, Without the Copy-Paste",
+      "description": "For the past several months, my development workflow looked like this: I’d run Claude Code and Codex side by side. Same prompt, same goal, both investigating the codebase independently. When it was time to plan, Claude would draft the plan and I’d copy it over to Codex for review. Codex would spot things Claude had missed — edge cases, wrong assumptions, overlooked files. I’d relay the findings back, let Claude revise, copy the revision back to Codex, iterate until both agreed. Sometimes I’d stage changes from a previous round so Codex could see the diffs more clearly. Then I’d look over the result myself. It worked really well. The two models catch different things. Claude is better at synthesis and communication. Codex reads more carefully — it traces code paths, checks edge cases, doesn’t declare done too early. They investigate independently, and that’s what makes the results better. But the relay was miserable. Links got stripped, formatting degraded, but those weren’t the real pr",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://fline.dev/snippets/vapor-maximum-active-connections/",
+      "title": "Vapor's maximumActiveConnections Is Per Event Loop, Not Per Worker",
+      "description": "The Misleading Configuration When configuring connection pools in Vapor – whether for Redis, PostgreSQL, or other databases – you encounter a parameter called maximumActiveConnections . The natural assumption is that this sets the total maximum connections for your application. It does not. It sets the maximum per NIO EventLoop . This distinction matters enormously in production. The Math That Surprised Me On a typical server, Swift NIO creates one EventLoop per CPU core. So the actual maximum connection count is: actual max = maximumActiveConnections * CPU cores * number of dynos/instances I had configured maximumActiveConnections to 8, thinking I was capping my Redis connections at a reasonable 16 across two dynos. The real number: 8 (per event loop) * 8 (cores) * 2 (dynos) = 128 potential connections That is an order of magnitude more than intended, and it was exceeding my Redis provider’s connection limit during traffic spikes. The Symptoms The failure mode is particularly insidiou",
+      "date": "2025-12-29"
+    }
+  ]
+}

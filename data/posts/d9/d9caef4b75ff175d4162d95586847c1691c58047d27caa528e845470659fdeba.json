@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.sulami.xyz/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.sulami.xyz/posts/llm-commit-attribution/",
+      "title": "About LLM Commit Attribution",
+      "description": "Most software places require at least one person other than the author complete a code review prior to shipping code changes to production, the idea being two pairs of eyes have a higher chance to catch issues than one. There’s also an undercurrent of not allowing any single actor to alter production code for security reasons, especially once you get into certifications like PCI-DSS or SOC 2. It is generally either frowned upon or more often than not outright impossible to perform the sole review of a change if you are the one who instructed an LLM to make the change. If you trust the LLM enough, one could argue that the quality gating would be equivalent, but it does not protect against bad (or compromised) actors, as the LLM is fully under your control and cannot meaningfully object. A topic related to this that has come up at $WORK is how to handle attribution of changes to signify responsibility for a change and help determine the appropriate level of code review required. git has",
+      "date": "2026-09-12"
+    },
+    {
+      "link": "https://blog.sulami.xyz/posts/double-buffering-for-event-consumers/",
+      "title": "Double Buffering for Event Consumers",
+      "description": "Imagine a logging system where we have many threads producing log events, and we have a single thread that consumes those log events and outputs them somewhere. A simple implementation for this would use a Mutex<VecDeQueue> , or perhaps a ring buffer if you are feeling fancy, so that producers can append events at one end and the consumer can pop them off the other, preserving the order. In many cases we might want to batch consumption to reduce static overhead, so instead of popping items off the buffer one by one, we want to take a lot of them at once. Now that we are taking, and potentially processing, many items, we could be holding the lock for much longer than before, blocking producers. Logging latency would spike every time the consumer consumes another batch of events. We could just drain the buffer into a new Vec and release the lock to buy ourselves time for the processing without holding the lock, but we would still perform an iteration over potentially many items while hol",
+      "date": "2026-01-13"
+    },
+    {
+      "link": "https://blog.sulami.xyz/posts/jujutsu/",
+      "title": "jj is the better Git CLI",
+      "description": "I first tried Jujutsu earlier this year, but could not get it to stick. One of the main pain points was the lack of accurate documentation. Since then, the documentation has got a lot better, and I have adopted Jujutsu for most of my daily work, and I think it is the best Git interface currently available. This might come as a surprise, as Jujutsu is generally a distinct VCS from Git. The key here is that Jujutsu is built with the ability to swap out the storage backend , and the only production-ready backend at this time is the Git one. This works well against the network effect, as one can use Jujutsu to work on Git repositories stored on GitHub without anyone else even knowing. No need to have your whole team buy into it. Out of all the different Git interfaces out there I have used so far, the best one has been Magit . Where Magit excels for me is the staging interface and the ability to rewrite commits more easily. The former is not needed if there is no staging area. For the latt",
+      "date": "2025-08-30"
+    }
+  ]
+}

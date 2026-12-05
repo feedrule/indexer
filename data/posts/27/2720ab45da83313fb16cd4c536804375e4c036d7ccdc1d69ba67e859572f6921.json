@@ -1,0 +1,23 @@
+{
+  "url": "https://amano.games/rss/feed.xml",
+  "posts": [
+    {
+      "link": "https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-12-the-bug-hunt",
+      "title": "Making a pinball game for Playdate: Part 12, the bug hunt",
+      "description": "Welcome to this adventure, where I write about the process of our latest game, Devils on the Moon pinball . This is a story of how we lost almost two full weeks of work while chasing a crash that only happened on the Playdate device randomly after some time of playing. It all started with a normal build to device that crashed; the weird part was that the game only crashed when putting the device to sleep. I went to that part of the code and found nothing, literally nothing. I wasn't doing anything at all during that callback. Ok, don't panic. Let's see what the crashlog.txt says. If you don't know what this file is, consider yourself lucky. But it's where the Playdate logs hard crash information, and it looks like this. --- crash at 2025/12/10 20:35:08--- build:e44193e8-3.0.1-release.194549-gitlab-runner r0:00008001 r1:20009b90 r2:38800088 r3: 00000000 r12:2000f8d1 lr:24021457 pc:24021456 psr: 410f0000 cfsr:00010000 hfsr:40000000 mmfar:00000000 bfar: 00000000 rcccsr:00000000 heap alloc",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-11-the-spinner-spring",
+      "title": "Making a pinball game for Playdate: Part 11, the spinner spring",
+      "description": "Welcome to this adventure, where I write about the process of our latest game, Devils on the Moon pinball . We are ramping up to the final stages of the game, so I had to cross off one of our long standing pending features: The Pinball spinner From the beginning of development, when the idea to make a pinball game started, we were excited about the spinner. Jp had to figure out a way to use Blender to generate rotated sprites that looked good (hopefully one day he will have enough time to talk about it here). And we played the physical table of Pulp Fiction, and we fell in love with its spinner. So Jp started working and soon enough had a good spinner sprite for me to implement in to the game. Now we just needed a way to make it spin. The first step I needed was to detect if the ball was colliding with the spinner in some way. This was the first time we needed to know if the ball was inside a collision shape but didn't affect it as a physics body. So I implemented the sensor system. Th",
+      "date": "2025-12-08"
+    },
+    {
+      "link": "https://amano.games/devlog/making-a-pinball-game-for-the-playdate-part-10-the-events-and-actions",
+      "title": "Making a pinball game for playdate: Part 10, the events and actions",
+      "description": "Welcome to this adventure, where I write about the process of our latest game, Devils on the Moon pinball . The main way we handle logic in our game is using a system of events and actions. Some stats that probably will change a little by the end of development. 48 types of events. 78 types of actions. 575 registered entity actions using the Tiled editor. How it works Whenever something happens to an entity we call the function event_sys_notity , for example if we want to play an animation: void animation_sys_play(struct event_ctx event_ctx, struct entity_handle entity_handle, i32 ani_index) { f32 timestamp = event_ctx.frame.timestamp; struct entity_sys *entity_sys = event_ctx.entity_sys; struct entity *entity = entity_get(entity_sys, entity_handle); struct props args = { .props = { { .type = PROP_I32, .i32 = ani_index } } }; event_sys_notify( event_ctx, entity_handle, EVENT_ANIMATION_STARTED, args); animator_animation_play(&entity->animator, ani_index, timestamp); } The event context",
+      "date": "2025-11-07"
+    }
+  ]
+}

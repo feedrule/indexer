@@ -1,0 +1,23 @@
+{
+  "url": "https://hoani.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://hoani.net/posts/blog/2026-11-27-flite-tts/",
+      "title": "Flite TTS GameMaker Prefab",
+      "description": "When I first started using GameMaker, I remember reading about the developer of Seiklus using DLLs to play chiptunes in his game. I was a highschool student at the time and at least 4 years away from touching C for the first time. So I threw the idea in the “too hard” basket and never gave it any further thought. Now with over 15 years of experience as a software engineer, there’s nothing really stopping me from compiling libraries from source. github.com/hoani/gm-flite-tts is a prefab library I built for GameMaker which provides lightweight local tts. Here is the GameMaker extension in action: You can experiement with it on itch.io hoaniware.itch.io/flitetts-demo Selecting Flite I chose to use flite for several reasons: BSD-like license this means users of the prefab do not need to open source thier projects the requirements of the license is met by having flite’s licence files included in the exported binaries/packages Lightweight The exported binaries/packages only increase by 3MB A",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://hoani.net/guides/software/golang/tinygo",
+      "title": "Tinygo cheatsheet",
+      "description": "Tinygo compiles go for various microcontrollers. Useful links: Supported Microcontrollers Machine Package Command Line When using the command line, we provide --target to determine which board/microprocessor we are using tinygo build --target = pico ./cmd/hello tinygo flash --target = pico ./cmd/hello If your board has a serial monitor present: tinygo monitor VsCode IDE setup For better intellisense and compiler warnings, install the TinyGo extension. Then select your target from the bottom ribbon. This will generate a .vscode/settings.json file for you with the correct setup for your board. Conditional Compilation For a primer see Golang Conditional Compilation When your have a source .go file which should only be compiled for tinygo, use: //go:build tinygo A tinygo project which targets multiple processors will want to compile different source files depending on which processor is being targetted. For example, when targetting a pico board use: //go:build tinygo && pico The specific f",
+      "date": "2026-09-20"
+    },
+    {
+      "link": "https://hoani.net/guides/software/golang/tinygo-nrfdongle",
+      "title": "Tinygo - Bluetooth with nrf52840 dongle",
+      "description": "The nrf52840 dongle is a small cheap device which I feel is perfect for hobby projects. tinygo has strong bluetooth support for nrf devices. However, getting the nrf52840 dongle flashed takes a few steps, this document is what worked for me. Prerequisites tinygo and go Install nrfutil dongle must still have its factory bootloader intact Clone the bluetooth repository, this gives us access to examples, but also the required SoftDevice binary: git clone https://github.com/tinygo-org/bluetooth.git cd bluetooth First Flash with SoftDevice The first time we flash our dongle, we need to combine our binary with the SoftDevice binary to access bluetooth functionality Build Our App Build against pca10059-s140v7 . tinygo build -target = pca10059-s140v7 -o app.hex ./examples/heartrate pca10059-s140v7 links the application above the S140 v7 SoftDevice region. note: if we targeted pca10059 , the application would be placed where the SoftDevice region would be, so pca10059 is incompatable with the b",
+      "date": "2026-09-20"
+    }
+  ]
+}

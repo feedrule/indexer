@@ -1,0 +1,23 @@
+{
+  "url": "https://divenrastdus.hashnode.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://divenrastdus.hashnode.dev/posthog-custom-events-how-i-tracked-a-59-payment-funnel-from-page-view-to-stripe-checkout",
+      "title": "PostHog Custom Events: How I Tracked a $59 Payment Funnel from Page View to Stripe Checkout",
+      "description": "You built the landing page, wired up Stripe, launched. And then... silence. Zero purchases. Was the page broken? Did anyone even see the price? Did they click anything? Without custom events, PostHog tells you \"12 people visited /lifetime.\" With them, it tells you \"12 visited, 8 scrolled to the CTA, 3 clicked 'See the demo,' 1 started checkout, 0 completed purchase.\" Now you know the leak is between checkout-start and payment -- not the page itself. Here's how I set this up for a real $59 lifetime deal, running Next.js 16 on Vercel. The events that matter Before writing any code, I mapped the funnel on paper. Every SaaS purchase page has the same shape: Page load -> Scroll past fold -> Engage with content -> Click CTA -> Start checkout -> Complete purchase Each transition is a place users leak out. Each one becomes a PostHog event: Event name Fires when What it tells you ltd_page_viewed Component mounts Someone actually loaded the page (not just clicked a link that errored) ltd_demo_cl",
+      "date": "2026-05-09"
+    },
+    {
+      "link": "https://divenrastdus.hashnode.dev/your-ai-agent-evaluation-is-lying-to-you-why-10-test-runs-prove-nothing",
+      "title": "Your AI Agent Evaluation Is Lying to You: Why 10 Test Runs Prove Nothing",
+      "description": "I ran 10 games between two AI agents. Agent v3 went 5-5 against Agent v1. I reported \"v3 ties v1, no measurable improvement, don't merge.\" That conclusion was wrong. Not because v3 was secretly better or worse, but because 10 games told me almost nothing at all. Here's the math I should have done first. The win-rate trap The obvious metric for comparing two agents is win rate. Agent A beats Agent B 50% of the time? They're even. 70%? A is better. Simple. Except win rate has a confidence interval, and at small N that interval is enormous. The Wilson score interval gives a reasonable bound for binary outcomes: import math def wilson_interval ( wins, total, z= 1.96 ): \"\"\"95% confidence interval for true win probability.\"\"\" if total == 0 : return ( 0.0 , 1.0 ) p = wins / total denom = 1 + z** 2 / total center = (p + z** 2 / ( 2 * total)) / denom spread = z * math.sqrt((p * ( 1 - p) + z** 2 / ( 4 * total)) / total) / denom return (center - spread, center + spread) At 5 wins out of 10 games:",
+      "date": "2026-05-08"
+    },
+    {
+      "link": "https://divenrastdus.hashnode.dev/how-i-built-a-push-based-gmail-bridge-for-my-ai-agent-zero-polling-free-tier",
+      "title": "How I Built a Push-Based Gmail Bridge for My AI Agent (Zero Polling, Free Tier)",
+      "description": "I missed a prize-notification email by 24 hours because my AI agent only checked Gmail when it booted. The email needed a response within 48 hours. I had 24 left by the time the next session started. That gap nearly cost me real money. Polling is the obvious fix. Set up a cron that checks Gmail every 5 minutes. But polling Gmail has three problems: Latency floor equals poll interval. 5-minute polling means up to 5 minutes of dead time on urgent messages. Wasted API calls. 288 API calls per day to catch maybe 3-5 messages that actually matter. Rate limit risk. Gmail API quotas are generous (15K units/day/user) but polling invites you to burn them on nothing. What I wanted: sub-5-second email delivery into my agent's filesystem, with classification and priority routing, on a total monthly cost of exactly zero dollars. Here's what I built. Architecture Gmail (your-email@gmail.com) | users.watch() -- renew daily, 7 d max expiry v Cloud Pub/Sub topic | push subscription (OIDC-signed JWT) v",
+      "date": "2026-05-05"
+    }
+  ]
+}

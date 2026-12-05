@@ -1,0 +1,17 @@
+{
+  "url": "https://extractingcycles.com/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://extractingcycles.com/blog/ipv4-parsing-having-your-cake-and-eating-it-too/article/",
+      "title": "IPv4 Parsing: Having Your Cake and Eating It Too",
+      "description": "SWAR Zig SIMD IPv4 Again? Once again I got hooked on the deceptively simple problem of parsing IPv4. This time it happened while reading 192.168.1.1 is too short for SIMD . The gist: the fastest parser in his benchmark, simdzone ’s SSE one, loads 16 bytes at once, but an address can be as short as 7, so unless you can promise some padding at the end of your buffer, it reads out of bounds. Staying in bounds leaves you with a scalar loop, or with AVX-512 masked loads if your CPU has them. Fast, in bounds, portable: pick two. You can’t have your cake and eat it too. That’s when I thought to myself: “wait, I have a parser that doesn’t overread!”. I’m talking about the one we built in The IPv4 Parser AI Couldn’t Have Written . Well… almost: on 7-character addresses it peeks exactly one byte past the end, which I waved away back then as “an acceptable quirk”, since that byte is usually a NUL terminator. One byte isn’t nine, but it isn’t zero either, so let’s put it on the to-do list. When I",
+      "date": "2026-10-13"
+    },
+    {
+      "link": "https://extractingcycles.com/blog/the-ipv4-parser-ai-couldnt-have-written/article/",
+      "title": "The IPv4 Parser AI Couldn't Have Written",
+      "description": "SWAR Zig AI IPv4 Update: there’s a sequel! In IPv4 Parsing: Having Your Cake and Eating It Too I try to keep up with SIMD without reading a single byte out of bounds. I was reading Daniel Lemire’s blog, which I highly recommend; specifically: Parsing IP addresses quickly (portably, without SIMD magic) . Reading the title and given his track record, I braced myself for some sort of insane SWAR (SIMD Within A Register) parsing technique, maybe combined with obscure bit twiddling that I’m too stupid to understand without reading it 12 times, or something along those lines. To my surprise, Lemire showcased a linear scan function mostly written by AI. Although I agree with his conclusion that he shouldn’t retire just yet, I think we should avoid relying on AI to generate fast code altogether!! Before diving into my claim, let’s firstly satisfy our hunger for SWAR and bit tricks! A fast, non-SIMD IPv4 parser The first thing I do when I approach such problems is to get a feel for the valid in",
+      "date": "2026-06-20"
+    }
+  ]
+}

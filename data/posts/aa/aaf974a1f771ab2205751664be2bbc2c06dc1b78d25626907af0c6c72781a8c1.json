@@ -1,0 +1,23 @@
+{
+  "url": "https://aarnphm.xyz/index.xml",
+  "posts": [
+    {
+      "link": "https://aarnphm.xyz/places/The-Pelican-Notting-Hill",
+      "title": "The Pelican Notting Hill",
+      "description": "Notting Hill pub serving seasonal British food.",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://aarnphm.xyz/thoughts/inference/vllm-prs/60623",
+      "title": "60623",
+      "description": "#60623 [Chore] Remove vendored code made redundant by Transformers 5.16.1 vllm-project/vllm#60623 · hmellor · MERGED · created 2026-10-08T11:48:15Z · merged 2026-10-09T09:29:04Z Overview Now that the minimum Transformers version is 5.16.1, delete vendored configs, a processor and compat shims that upstream Transformers now provides, porting the model code to the upstream config schemas. Also adds a transformers-upgrade agent skill so this unvendoring pass happens on every future floor raise. Claims Deletes 16 vendored configs ( afmoe , AXK1 , cosmos3 , diffusion_gemma , granite4_vision , hy_v3 , hyperclovax , kimi_k25 , lfm2_moe , nemotron , nemotron_h , olmo_hybrid , qwen3_5 , qwen3_5_moe , qwen3_next , and AIMv2Config in ovis.py ), the vendored Granite4VisionProcessor , and dead shims for older Transformers versions: the ALLOWED_LAYER_TYPES patch; the Transformers v4 rope branches in gemma3 , gemma3n and modernbert ; the audio_token fallbacks in granite_speech . Model code reads the",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://aarnphm.xyz/thoughts/inference/vllm-prs/60717",
+      "title": "60717",
+      "description": "#60717 [ROCm][Kimi-K3] Use vLLM’s FP8 max in the fused AttnRes quantization vllm-project/vllm#60717 · Rohan138 · MERGED · created 2026-10-08T21:06:55Z · merged 2026-10-09T04:45:13Z Overview Fixes test_amd_attn_res_fp8_preserves_prefix_and_quantized_output on MI300 (fnuz FP8), which has failed since #59069 landed. Claims The fused AttnRes per-token FP8 quantization now uses get_fp8_min_max() (224 on fnuz) instead of torch.finfo(dtype).max (240), matching vLLM’s QuantFP8 and the unfused path before #59069 . MI355 (OCP e4m3fn , 448 either way) is unchanged. The test’s FP8 code-distance check orders codes by value, so a midpoint step across zero ( 0x00 vs 0x81 ) counts as one step rather than 129. Validation MI300X (gfx942), AMD CI test image for #58761 ( rocm/vllm-ci:build-01a11cfd-… , ROCm 10). Both changed files are identical on main. pytest models/kimi_k3/test_amd_attn_res.py Result main 3 failed, 13 passed (same 3 cases as CI) kernel fix only 1 failed ( [320-8-False-False] , the zero-",
+      "date": "2026-11-18"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://mattfrear.com/feed/",
+  "posts": [
+    {
+      "link": "https://mattfrear.com/2026/05/07/vstest3-fails-with-filenotfoundexception-could-not-load-file-or-assembly-system-collections-immutable-version8-0-0-0/",
+      "title": "VSTest@3 fails with FileNotFoundException: Could not load file or assembly ‘System.Collections.Immutable, Version=8.0.0.0",
+      "description": "This was a headscratcher which neither AI or Google knew about or could fix for me. At work we have a large monolith with a combination of net48, netstandard and net8 projects. I’m upgrading the net8 ones to net10, as net8 is nearing its EOL. When I upgraded the first of our test projects to net10, I started getting the above error in our CI pipeline. First pro tip: if you can, reproduce the issue at the command line with vstest.console.exe , rather than trying to fix it by pushing changes and waiting for your CI build server to fail. This will speed up your feedback loop by about 100x. Eventually I figured out that the issue: One of our net8 test helper projects is called MyCompany.Core.Common.Tests , so it was accidentally being included via testAssemblyVer2: | **\\MyCompany.*tests.dll . This helper project referenced Microsoft.NET.Test.Sdk but actually contained no tests. Once I excluded that dll the issue went away. Again, it was all working fine when everything was net8 but only br",
+      "date": "2026-05-07"
+    },
+    {
+      "link": "https://mattfrear.com/2025/08/05/remove-false-positive-health-check-failures-in-azure-apim/",
+      "title": "Remove false-positive health check Failures in Azure API Management",
+      "description": "A client of mine has the following configuration for many of their apps Azure API Management (Consumption plan) in front of an Azure Service Bus Topic and An Azure Function to process messages from the topic, with Azure Application Insights for monitoring everything and A static metric alert rule against the Application Insights instance, for Exceptions > 0 which Sends an email to an MS Teams email address which Posts an alert to MS Teams, whenever any exception occurs Every day at around the same time, something mysterious (which doesn’t belong to us) pings all of their Azure API Management instances at site root, i.e. GET /. We don’t know what it is, but I guess it’s something to do with Azure Monitoring or infrastructure, or a keep alive or something. Our APIM doesn’t have anything at site root /, so it returns a 404. This 404 is counted as an Exception which is logged as a regular Failure in Application Insights: Which means every day at the same time we get false positive alerts (",
+      "date": "2025-08-04"
+    },
+    {
+      "link": "https://mattfrear.com/2025/05/21/customize-blazor-wasm-sidebar-per-environment/",
+      "title": "Customize Blazor WASM sidebar per environment",
+      "description": "Our client wanted to have a slightly different color scheme for our internal application for each environment, i.e. dev, test and production. I implemented this by injecting an IConfiguration which I wrote about in 2024 . The component we need to change is in MainLayout.razor, the div with class=”sidebar”. I’m not sure how to change the css via code, or if it’s possible, so I used an inline style to the div. MainLayout.razor: @inherits LayoutComponentBase @inject IConfiguration Configuration <div class=\"page\"> <div class=\"sidebar\" style=\"background-image: linear-gradient(180deg, @SidebarTopColor 0%, @SidebarBottomColor 70%);\"> <NavMenu /> </div> <FluentDialogProvider /> <FluentTooltipProvider /> <FluentMessageBarProvider /> @code { private string SidebarTopColor = \"#052767\"; // dark sapphire blue - these are the Blazor default colors private string SidebarBottomColor = \"#3a0647\"; // dark purple protected override void OnInitialized() { var environment = Configuration[\"Environment\"]?.To",
+      "date": "2025-05-21"
+    }
+  ]
+}

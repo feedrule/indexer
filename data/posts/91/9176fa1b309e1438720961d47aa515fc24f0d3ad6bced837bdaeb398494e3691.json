@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.pingfrommorocco.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://blog.pingfrommorocco.com/2026/11/detecting-episode-transitions-in-video.html",
+      "title": "Detecting episode transitions in a video",
+      "description": "A few days ago I downloaded a few large files that contain a bunch of Tom & Jerry episodes stitched together. The duration of each file is north of one hour. Since I don't watch the whole thing in a single sitting, I find myself having to perform a dance of fast forwarding to where I left off, accidentally overshoot, then go backwards before being able to properly resume the video. I was wasting precious time that should instead be exploited in doom scrolling. I decided to take matters into my own hands... ffmpeg to the rescue The first thing I noticed was that the screen fades to black between episodes of the same file. My first reflex was to somehow detect this, and split the large video file based on black screens. This heuristic turned out to be an actual thing, because ffmpeg already supports it with a filter called blackdetect . I didn't have to write any code for this part. ffmpeg spits out start and end offsets for the black screens, along with a bunch of irrelevant information",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://blog.pingfrommorocco.com/2023/08/writing-faster-youtube-downloader.html",
+      "title": "Writing a fast(er) youtube downloader",
+      "description": "As a millenial, I never managed to embrace the streaming culture that's so prevalent nowadays. Having grown up in an era where being offline was the norm, I developed an unhealthy habit of just-in-case data hoarding that I can't seem to shake off. When youtube-dl suddenly started complaining about an \"uploader id\" error , I decided to take things into my own hands. Understanding the streaming process The recon step consisted of inspecting the HTTP traffic to see what I could find. Sure enough, the network tab showed some interesting requests when filtering by \"medias\": Opening one of these in a new tab shows a MIME type error. The browser can't play it for some reason and neither could mpv. I downloaded it and ran the file command on it, but it shows up as a data blob: $ file videoplayback.mp4 videoplayback.mp4: data I suspected that there was some encryption going on and that maybe the Youtube video player knows how to decrypt this file. But then I started wondering why there were man",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://blog.pingfrommorocco.com/2025/05/checking-your-win-by-inwi-balance-on.html",
+      "title": "Checking your win by inwi balance on a terminal",
+      "description": "Here's how you can check your win data usage on a terminal because <note to self: insert convincing reason here before publishing> Time for some recon. I fired off the Firefox network devtools and started inspecting. There are two endpoints of interest: Login endpoint (/api/v1/auth/login): exchanges a username/password combo for a set of tokens Offer detail endpoint (/api/v1/subscriptions/<ID>/offer-detail): returns statistics about the subscription After decoding the JWT access token returned by the login endpoint, I notice that its exp claim has a generous time to live of about 7 days. The refresh token lasts twice as long. For starters I decided to use this set of tokens instead of writing code that actually logs me in, it might come in handy if they ever decide to slap a captcha on the login form. For the record, here's what the login response looks like: { \"account\": { \"email\": \"yours.truly@domain.ext\", \"firstName\": \"Yours\", \"lastName\": \"Truly\", \"accountIdSF\": \"XXXXXXXXXXXXXXXXXX\"",
+      "date": "2026-10-06"
+    }
+  ]
+}

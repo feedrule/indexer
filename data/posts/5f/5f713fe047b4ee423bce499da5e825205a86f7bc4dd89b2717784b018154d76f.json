@@ -1,0 +1,23 @@
+{
+  "url": "https://ummit.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://ummit.dev//posts/Mobile/youtube-revanced-403/",
+      "title": "YouTube 睇到一半卡死、得返 480p：googlevideo HTTP 403 追查全紀錄",
+      "description": "## 一句話結論 ReVanced 的 Spoof video streams 用咗 `Android Reel (no auth)` 做預設 client。 播放中途，YouTube 開始對播放器每一個新 byte-range 請求回 HTTP 403（`er.2004`）， ExoPlayer 當成可重試錯誤，一路 retry，所以畫面凍結但唔會出 loading spinner。 有時更會卡在 480p，揀唔到更高。 將 client 改成 `visionOS` 之後，同一網絡、同一部機、同一條片，403 次數變成 0。 --- ## 症狀 - 開片正常，播大約一分鐘（或四分之一）之後停住。 - 拉時間軸、或者連續「跳跳跳」之後，卡住好長時間。 - 卡住時冇 buffering spinner，只有靜止畫面。 - 有時自動得 480p，畫質選單揀極都轉唔到。 - YouTube 同 YouTube Music 都有同樣情況。 ## 環境 | 項目 | 值 | |---|---| | 裝置 | Google Pixel 9a (tegu) | | 系統 | Android 17 | | Profile | Daily（Android user 11） | | YouTube | ReVanced 20.40.45 | | YouTube Music | ReVanced 8.40.54 | | ReVanced Patches | 6.2.1 | | ReVanced Manager | 2.6.0 | | microG | 0.3.13.2 | | 網絡 | Wi-Fi，5 GHz，`VALIDATED` | | Private DNS | `dns.adguard-dns.com` | | VPN | 未啟用 | ## 版本記錄 全部由 `adb shell dumpsys package ` 及 App 內 `ReVanced → About` 取得（2026-11-27 14:50 HKT）： | 套件 | versionName | versionCode | 狀態（Daily） | 備註 | |---|---|---:|---|---| | `app.revanced.android.youtube` | 20.40.45 | 1557278144",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://ummit.dev//posts/Others/agent-skills-i-use/",
+      "title": "The Agent Skills I Use, With Links to Every Repo",
+      "description": "Agent skills are small folders with a `SKILL.md` file. Claude Code reads the file and loads the instructions when a task matches. I use a handful of them every day, and a few more sit installed for the odd job. This post groups them by what they are for, with one link to the repository that ships each group. | Skill | Group | What it does | |---|---|---| | humanizer | Writing | Rewrites text so it reads less like a chatbot wrote it | | lieflat-less-ai-tone | Writing | Rewrites only the AI-style patterns on its list, leaving the rest word for word | | humanizer-zh-tw | Writing | Polishes Chinese text, removing filler and formulaic phrasing while keeping the facts and voice | | ponytail | Code | Pushes toward the smallest working change, with review, audit, debt, gain, and help modes | | deep-research | Academic | Multi-agent research pipeline, from a quick brief to a systematic review | | academic-paper | Academic | Paper planning, revision, abstracts, literature reviews, citation check",
+      "date": "2026-10-26"
+    },
+    {
+      "link": "https://ummit.dev//posts/Web/mongodb-atlas-mongosh-proton-vpn/",
+      "title": "Connecting to MongoDB Atlas with mongosh while Proton VPN is on (Linux)",
+      "description": "# Connecting to MongoDB Atlas with mongosh while Proton VPN is on (Linux) I lost an evening to this during a university lab. `mongosh` refused to connect to my MongoDB Atlas cluster, and Atlas kept telling me to fix my IP access list even though my IP was already on it. The real cause was Proton VPN. Tracking that down took a while, and Proton's split tunneling needed real setup before it worked. The config that fixed it is further down. ## Who this is for - Linux users running the **Proton VPN desktop app** (GTK app, WireGuard). - Anyone using `mongosh` (or another MongoDB client) to reach **MongoDB Atlas** and seeing `ECONNRESET`. - Students on database courses who want to keep the VPN on for everything else. If you don't need the VPN while you work, the fastest fix is to disconnect it. The rest of this post is for keeping it on. ## My environment | Item | Version | |---|---| | OS | Arch Linux | | Proton VPN app | `proton-vpn-gtk-app` 4.18.5, protocol WireGuard | | Proton VPN daemon",
+      "date": "2026-10-11"
+    }
+  ]
+}

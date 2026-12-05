@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.cryptomilk.org/feed/",
+  "posts": [
+    {
+      "link": "https://blog.cryptomilk.org/2026/07/20/self-hosting-voice-services-tts-asr-wake-word/",
+      "title": "Self-Hosting voice services (TTS, ASR, Wake Word)",
+      "description": "TL;DR https://codeberg.org/cryptomilk/crane-wyoming Where I started I use Home Assistant, and for text-to-speech (TTS) I’ve been running Piper through Wyoming Piper . Piper is a fast, local neural TTS engine originally built for the Rhasspy project and now maintained by the Open Home Foundation. It’s designed to run entirely offline, even on modest hardware like a Raspberry Pi. Wyoming is the open protocol Home Assistant uses to talk to voice components like TTS, speech-to-text, wake word, voice activity detection (VAD, which decides when someone has started or stopped speaking) over the network, so any service that speaks Wyoming can be plugged in as a satellite. Wyoming Piper just wraps Piper so it can be served this way. Both work well and I have no complaints about reliability. My issue is quality: the German voices aren’t great. Piper depends on open datasets for training, and good open German speech data is scarce, so the German models lag behind the English ones. I also run TTS",
+      "date": "2026-07-20"
+    },
+    {
+      "link": "https://blog.cryptomilk.org/2026/04/27/announcing-sigrun/",
+      "title": "Announcing Sigrún (Run a command)",
+      "description": "Some time ago I used a feature in KDE called “Run a command” when an event triggered. It triggered for me when a calendar event fired and used Piper TTS to read the event to me out loud. A small popup and a pling don’t work for me. I tried to get the feature back into KDE, but since the merge request isn’t going anywhere and people don’t give details how to implement it correctly I wrote Sigrun now. It is named after a Norse Valkyrie and is short for Signal Run. It is a systemd service running as a user and listening on DBus signals. Once it finds a configured one, it runs its command. The desktop doesn’t matter. Here is the rule that reads my calendar reminders aloud via kde-tts.py : [[rule]] name = \"calendar-tts\" [rule.event] type = \"notification\" [rule.filter] app_name = \"kalendarac\" summary = \"Meeting.*\" [rule.filter.hints] \"x-kde-eventId\" = \"reminder\" [rule.action] command = \"/usr/local/bin/kde-tts.py\" args = [\"-t\", \"{summary}\", \"-d\", \"{body}\"] crates.io/crates/sigrun codeberg.org",
+      "date": "2026-04-27"
+    },
+    {
+      "link": "https://blog.cryptomilk.org/2026/01/20/some-tree-love-for-rpm-spec/",
+      "title": "Some 🌳💞 for RPM Spec",
+      "description": "Two years ago, I started to look into writing a tree-sitter parser as part of the “Day of Learning” at my employer. As I write and edit many RPM Spec files (also at work), I wanted better highlighting in my text editor, which is Neovim . I had attempted to start the project the year before but was lost. The next year, the tree-sitter documentation improved, and I finally understood the basics and began developing tree-sitter-rpmspec . RPM Spec is challenging (horrible) to parse. RPM spec files are parsed in multiple stages, roughly following these phases: Phase 1. Macro expansion pass Macros (%{name}, %{version}, %define, %global, etc.) are expanded This happens before the spec is interpreted as instructions Macros can be nested and are expanded recursively Phase 2. Conditional evaluation %if, %ifarch, %ifos, %endif blocks are evaluated This determines which sections of the spec are active Phase 3. Section parsing and execution The preamble (Name, Version, Release, etc.) is parsed firs",
+      "date": "2026-01-20"
+    }
+  ]
+}

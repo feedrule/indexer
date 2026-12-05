@@ -1,0 +1,23 @@
+{
+  "url": "https://johnoreilly.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://johnoreilly.dev/posts/bikeshare-mlkit-agent/",
+      "title": "An on-device agent for BikeShare using the ML Kit GenAI agent API and AppFunctions",
+      "description": "In a recent article I looked at using AppFunctions to expose functionality in the Confetti app to AI agents running on the device. I had also added AppFunctions support to the BikeShare sample, exposing three functions: listNetworks , listStations and findNearbyStations . Google recently released an ML Kit GenAI agent API which lets you run an AI agent on the device using Gemini Nano, with your app’s AppFunctions as its tools. Given BikeShare already had those, I thought it would be a good opportunity to try it out. This article outlines the changes made to add an “Ask BikeShare” chat to the Android app. Dependencies libs.versions.toml [versions] .. . androidxAppFunctions = \"1.0.0-alpha13\" mlkitGenaiAgent = \"1.0.0-alpha1\" [libraries] .. . mlkit-genai-agent = { module = \"com.google.mlkit:genai-agent\" , version . ref = \"mlkitGenaiAgent\" } Implementation Creating the agent itself only needs a few lines of code. enableAppFunctions(true) tells it to discover the AppFunctions in the app’s ow",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://johnoreilly.dev/posts/confetti-appfunctions/",
+      "title": "Exposing Confetti sessions and bookmarks to AI agents using Android AppFunctions",
+      "description": "AppFunctions allow an Android app to expose functionality that can then be used by AI agents and assistants running on the device. With the recent announcement of Android MCP (which is powered by the AppFunctions API and allows Gemini to make use of functionality in your app) I thought it was a good time to look at adding AppFunctions support to the Confetti conference app. This article will outline the changes made to do that (included in this PR ). ✨ This is huge 👀: We're launching Android MCP, powered by the AppFunctions API! This lets your app integrate with @GeminiApp on Android so your users can ask questions that pull info from your app or take actions in it. To support this, we're also launching a preview of the… pic.twitter.com/FARaS5NuAC — Mishaal Rahman (@MishaalRahman) October 28, 2026 The idea is to allow an agent to answer questions about the sessions in the conference that’s currently selected in Confetti and also to bookmark/unbookmark sessions on behalf of the user. We",
+      "date": "2026-11-01"
+    },
+    {
+      "link": "https://johnoreilly.dev/posts/confetti-embeddinggemma2/",
+      "title": "On-device embeddings with EmbeddingGemma 2 in the Koog-based Confetti AI agent",
+      "description": "In an earlier article we added semantic search to the Koog -based AI agent in the Confetti Compose Multiplatform sample. That used Gemini both for the LLM driving the agent and for the embeddings behind the session search. Google recently announced EmbeddingGemma 2 , a small embedding model designed to run on-device, and in this article we’ll look at using it to compute those embeddings on the phone instead (with Gemini still driving the agent), first on the CPU and then on the Tensor G5 NPU in a Pixel 10 Pro XL. TL;DR: EmbeddingGemma 2 can be used as a Koog Embedder with very little code. On the Tensor G5 NPU it built the semantic index for droidcon London 2026 (63 sessions) in about 6 seconds, vs about 19 seconds on the CPU, using around 70 MB of native memory (vs ~460 MB). After that, each search only needs to embed the query. A quick recap on embeddings An embedding is a list of numbers (a vector) that represents the meaning of a piece of text. It’s produced by a model trained so t",
+      "date": "2026-10-12"
+    }
+  ]
+}

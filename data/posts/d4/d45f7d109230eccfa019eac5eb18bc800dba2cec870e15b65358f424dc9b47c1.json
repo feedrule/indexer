@@ -1,0 +1,23 @@
+{
+  "url": "https://davecturner.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://davecturner.github.io/2025/12/21/tcp-backpressure.html",
+      "title": "TCP backpressure",
+      "description": "Backpressure in a distributed system allows receiving nodes to notify sending nodes that they temporarily lack the capacity to handle further requests. Without backpressure the receiving node must attempt to handle every request and, if overloaded, must shed load by returning error responses, often causing more work as the sender retries the failed requests. A very useful (if somewhat misunderstood) feature of TCP is its built-in support for backpressure. Every TCP packet includes a 16-bit window field in its header which indicates how many more bytes the sender can accept. Typically this value is shifted by some number of bits known as the window scale set with a TCP option during the initial handshake (and potentially modified later) as defined in RFC 7323 . A node, receiving a stream of data faster than it can handle it, applies backpressure by reducing the window size in its TCP acknowledgements. Crucially, the node may reduce this window size all the way down to zero, indicating t",
+      "date": "2025-12-21"
+    },
+    {
+      "link": "https://davecturner.github.io/2025/12/02/tcp-retries2.html",
+      "title": "TCP retransmissions",
+      "description": "Distributed systems must always be able to correctly deal with the non-delivery (or non-acknowledgement ) of a message, but in any reasonable network environment one can assume that message non-delivery is fairly rare. This means we need not behave optimally in the case of a message non-delivery. In principle the system should still work correctly even if retransmissions were totally disabled, but in practice TCP uses packet loss to signal network congestion and apply backpressure so some small number of retransmissions are to be expected and need to be handled gracefully. The question is therefore how tenaciously to retry a delivery before eventually giving up and performing some corrective action. Of course this depends on the exact use-case but typically a few seconds of retries is going to be more than enough. Assuming for instance that network-congestion-signalling packet loss affects even a whopping 1% of packets, and that those packets are chosen at random, the probability of lo",
+      "date": "2025-12-02"
+    },
+    {
+      "link": "https://davecturner.github.io/2025/09/03/mac-os-keyboard-glyphs.html",
+      "title": "Unicode glyphs for Mac OS keyboard modifiers",
+      "description": "Sometimes it’s useful to represent all the odd keys on a Mac OS keyboard with their proper glyphs in a textual conversation. There’s various ways to do that but honestly the easiest for me is just to search for a web page that contains the right glyphs and copy-paste them into the chat. Recently I’ve found that becoming less effective, requiring several different searches before finally finding a good page, so I’m recording them here where I can find them more easily. Glyph Description ⌘ Command ⌥ Option ⌃ Control ⇧ Shift ⇪ Caps lock ␣ Space ⇥ Tab ↑ Up arrow ↓ Down arrow ← Left arrow → Right arrow ⏎ Enter ⏏ Eject ⌫ Delete",
+      "date": "2025-09-03"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://le.qun.ch/en/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://le.qun.ch/en/blog/2026/09/08/minimalism-parallelism/",
+      "title": "How Not to Build Another Megatron (Part 2): A Minimalist Parallelism Scheme",
+      "description": "In the previous post I complained at length about pipeline parallelism. This post pays off that debt: without PP, where do the parameters go, how do we split long contexts, and what about cross-node communication? Before getting into it, let’s make some assumptions and set some constraints to shrink the design space. Otherwise, if we keep bolting on every feature, we end up with another Megatron, and at that point we might as well just use Megatron. Constraints Support trillion-scale parameter counts (1T+ params) Support one-million-token context length NVL72 cluster No reliance on CPU offload for model state or activations. Deriving the Scheme Let’s start with a rough count of how many GPUs we need just to have enough memory. First, the resident memory per parameter: FP32 master weights: 4 B FP32 AdamW optimizer state: 4+4 B FP32 gradients: 4 B BF16 weights: 2 B Note: Muon would shrink the optimizer state, but to be conservative we take 8 B for optimizer state here. Note: BF16 weights",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://le.qun.ch/en/blog/2026/09/07/no-pp/",
+      "title": "How Not to Build Another Megatron (Part 1): How Pipeline Parallelism Contaminates the Entire Training Framework",
+      "description": "Recently, the center of my work shifted from building inference systems to building post-training systems. Watching code that was clean and crisp in the inference engine turn into twists and turns inside the training framework, the furrow between my brows grew deeper. It runs slowly, it is inflexible to use, it is riddled with traps, and it is hard to maintain. This training framework was meant to be a lean system, yet it was drifting toward Megatron-level complexity. My colleagues and I attempted refactors several times, but there was always some grime in the way of making the code elegant. Gradually, more and more clues pointed in the same direction: pipeline parallelism (PP). Problems Brought by Pipeline Parallelism Bubbles and Tuning As everyone knows, the very structure of pipeline parallelism introduces bubbles. The entire field of machine learning systems is filled with stories of countless researchers wrestling with bubbles. GPipe : the pioneering work, which splits the batch i",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://le.qun.ch/en/blog/2025/11/09/rdma-p2p-for-llm/",
+      "title": "Explorations of RDMA in LLM Systems",
+      "description": "Last week, our team summarized some recent progress we made on point-to-point communication for LLM systems and posted a paper on arXiv . We also open-sourced the code on GitHub . We built an RDMA communication library based on the idea of Unordered Reliable Datagram (URD) semantics. It runs on both AWS EFA and NVIDIA ConnectX. We applied this library to three scenarios: KvCache transfer in disaggregated inference, model-parameter updates in RL post-training, and MoE communication. The MoE kernel actually runs slightly faster than DeepEP on ConnectX-7 during decode, and on EFA we achieved the first actually-usable performance as well. In this post, I want to share the backstory — the motivation, the design decisions, and some fun debugging moments along the way. If you want the full technical details, check the paper, source code, and linked blog posts at the end. The Pain of Collective Communication Collective communication has been battle-tested in structured parallelism (data parall",
+      "date": "2025-11-09"
+    }
+  ]
+}

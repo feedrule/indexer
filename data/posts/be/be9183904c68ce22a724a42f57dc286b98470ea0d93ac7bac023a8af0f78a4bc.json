@@ -1,0 +1,23 @@
+{
+  "url": "https://cetra3.github.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/",
+      "title": "The State of Allocators in 2026 - Finally Stabilised!",
+      "description": "It's only been a couple of months since the last article , and I am pleased to see that, after 10 years of limbo, allocators have finally been stabilised! While it feels like the never type did steal a bit of thunder, rust 1.100 was nonetheless a monumental release . Congratulations on the team that shepherded this through. So, now we have an MVP of the allocator API, what can we do with it? What does it get us besides closer feature parity with other system languages like C++ & Zig? In this article I'll step through a few use cases that might be handy to the layman rust programmer, so hopefully you can see the benefit. Allocators can adjust when memory is freed This was one of the leading cases for custom allocation. Dropping in rust is not free. There has been prior art in actually moving memory to a dedicated thread to Drop highly nested structures. This is actually only half a solution. You're still paying for the deallocation call costs, just it's not in the hot path anymore. Inst",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://cetra3.github.io/blog/state-of-allocators-2026-part-2/",
+      "title": "The State of Allocators in 2026 - 6 Months Later",
+      "description": "From the time of the last article , to now, I'm pleased to report that there has been a resurgence of activity in getting custom allocators stabilised in rust and we are closer than we've ever been . I will preface this that while I have reported on it and pushed for it in person and online, I haven't been the main driving force. Nia has done an amazing job spearheading the effort, and so the majority of praise should go towards her and the rest of the libs team. So, where do we stand currently with custom allocators, and what are the next steps? The Allocator Shape As it stands today, the allocator shape, as per the stabilise allocator trait PR and subsequent stabilisation report , does not look very different from what the shape has been in nightly. The initial API surface, is rather limited, for reasons I will get into, but enough of a foundation to start building. The main Allocator trait surface, is only two methods (with other methods provided): unsafe trait Allocator { fn alloca",
+      "date": "2026-09-09"
+    },
+    {
+      "link": "https://cetra3.github.io/blog/state-of-allocators-2026/",
+      "title": "The State of Allocators in 2026",
+      "description": "The Allocators RFC is about to reach a decade milestone of it being accepted , but with no stabilisation. With the 2025 State of Rust Survey indicating ~12% would be unblocked by stabilisation and another ~27% would have improved code, it still seems to be something that a significant portion of rust users want. I figured it was time to take a lay of the land and work out what the current state of allocators is, where the blockers are, and any outstanding but critical issues remain. I'm hoping this will spur some activity and breathe new life into one of the older RFCs The Current State The allocator trait, while implemented for nightly , is still unstable. It has been defined as a trait for a good 6 years or more, without many changes to the core methods of the trait. Currently, the trait implementation contains two simple required methods: pub unsafe trait Allocator { fn allocate ( & self , layout : Layout ) -> Result < NonNull <[ u8 ]>, AllocError >; unsafe fn deallocate ( & self ,",
+      "date": "2026-03-11"
+    }
+  ]
+}

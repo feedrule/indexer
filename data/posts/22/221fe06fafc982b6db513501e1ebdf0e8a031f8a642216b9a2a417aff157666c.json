@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ambrosebs.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.ambrosebs.com",
+      "title": "Destructuring with computed keys",
+      "description": "In Clojure you can destructure a map using an arbitrary expression as the key. For example, here kw is a local binding. ( let [ kw :key { a kw } { :key 1 }] a ) ;=> 1 Usually this syntax is demonstrated as {sym0 :kw0 sym1 :kw1 ...} , which doesn’t reveal that the keywords are actually in expression position , or an evaluation context . The reason why this more recognizable syntax works is because keyword literals are self-evaluating. ( let [{ a :key } { :key 1 }] a ) ;=> 1 The basic rule for expanding these expressions is: ( let [{ binding expression } map ]) => ( let [ binding ( get map expression )]) So that code is equivalent to: ( let [ a ( get { :key 1 } :key )] a ) Symbols are not self-evaluating syntax in Clojure, so they must be quoted: ( let [{ a 'key } { 'key 1 }] a ) ;=> 1 Applying the rule makes the need more obvious: ( let [ a ( get { 'key 1 } 'key )] a ) Destructuring is pleasingly compositional. This ability to drop down to computed keys makes destructuring available in",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://blog.ambrosebs.com/copilot-agents-clojure",
+      "title": "GitHub Copilot coding agent with Clojure",
+      "description": "Copilot coding agent is a service provided by GitHub that supervises Large Language Models within Actions runners to complete prompted coding tasks. Users can interact with the LLM using standard GitHub features like issue assignments, comments and pull request reviews, but also handy buttons littered across the UI (look for the cloud-surrounded >_ icon). While these familiar user controls make coding agents immediately accessible, what really sets this apart from other approaches is security . Agents are sandboxed and firewalled within their runners, with write access only to their copilot/* branch. Even once they push, CI triggers still require explicit approval from an authorized user. Furthermore, repo secrets are sequestered from the coding agent, with only explicitly enabled secrets accessible to the coding agent (via the copilot environment at github.com/<org>/<repo>/settings/environments ). GitHub have done a great job applying the fork+pr security model for coding agents—maint",
+      "date": "2025-12-10"
+    },
+    {
+      "link": "https://blog.ambrosebs.com/2025/04/20/optimizing-syntax-quote.html",
+      "title": "Optimizing syntax-quote",
+      "description": "Syntax-quote in Clojure is an expressive reader macro for constructing syntax. The library backtick demonstrates how to write syntax-quote as a macro. Both approaches are ripe for optimization—take these programs that both evaluate to [] : '` [] ;=> (clojure.core/apply ; clojure.core/vector ; (clojure.core/seq (clojure.core/concat))) ( macroexpand-1 ' ( backtick/syntax-quote [])) ;=> (clojure.core/vec (clojure.core/concat)) The reason syntax-quote’s expansion is so elaborate comes down to unquote-splicing ( ~@ ) support. When the program passed to ~@ is completely dynamic, the extra computation is essential. ( macroexpand-1 ' ( backtick/syntax-quote [ 1 ~@ a 4 ])) ;=> (clojure.core/vec (clojure.core/concat [(quote 1)] a [(quote 4)])) Since a cannot be evaluated at compile-time, we can’t do much better than this in terms of code size. The problem is that we’re stuck with this extra scaffolding even when ~@ is never used. We don’t even need it for unquote ( ~ ): ( macroexpand-1 ' ( backt",
+      "date": "2025-04-20"
+    }
+  ]
+}

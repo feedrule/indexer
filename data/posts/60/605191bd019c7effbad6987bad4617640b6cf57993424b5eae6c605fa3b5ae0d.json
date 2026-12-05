@@ -1,0 +1,23 @@
+{
+  "url": "https://anisse.astier.eu/feed/",
+  "posts": [
+    {
+      "link": "https://anisse.astier.eu/keyscript-to-socket-activation.html",
+      "title": "Replacing Debian keyscript with systemd socket activation for encrypted volumes",
+      "description": "In Debian (and Ubuntu), when using a LUKS encrypted volume with cryptsetup, there is a documented option in the manpage for /etc/crypttab called keyscript : it should allow the init system to launch a program and have its standard output used as a key to unlock a volume. But there is a catch: this option does not work, and even the manpage says as much: WARNING: With systemd as init system, this option might be ignored. At the time this is written (December 2016), the systemd cryptsetup helper doesn't support the keyscript option to /etc/crypttab. Only problem, in the 11 years since Debian integrated systemd , nothing changed on this front: systemd still does not support keyscript= . If you look at the bug reports from back then, you might see some suggestions of writing a systemd password agent , but I'm here to tell you there is no need, systemd has something even better: just use socket activation. Since systemd 248 (March 2021), you can use a unix socket as the keyfile of a volume",
+      "date": "2026-05-20"
+    },
+    {
+      "link": "https://anisse.astier.eu/lbzip2-rs.html",
+      "title": "Performance lessons of implementing lbzcat in Rust",
+      "description": "This was originally published as a thread on Mastodon . For fun I implemented lbzip2's lbzcat (parallel bzip2 decompression) clone in rust , using the bzip2 crate. Baseline: bzip2 vs bzip2-rs First, let's look at the baseline. The Trifecta Tech Foundation recently claimed that bzip2-rs had faster decompression than libbzip2's original C implementation . Is this true? Well, it depends... I'll do benchmarks using my own bzcat and comparing that with bzip3's original bzcat . All running on an M1 laptop running #AsahiLinux. The M1 CPU has both performance and efficiency cores. We'll run the benchmark on both, using hyperfine to do the comparisons. So, let's start with the most obvious, the performance cores; they make the most sense for a CPU-intensive task; on my systems those are CPU 4-7. We can see here that the promise of the Trifecta Foundation holds, as the rust implementation is about 4% faster. What about the efficiency cores? (0-3 on my system); well, everything breaks down on tho",
+      "date": "2025-07-23"
+    },
+    {
+      "link": "https://anisse.astier.eu/wikidata-communes-viewer.html",
+      "title": "Viewing adjacent French towns on Wikipedia",
+      "description": "It all started with this really simple nerdsnipe by Joachim (french) : How many clicks would it take to go from the Wikipedia pages of (southmost Metropolitan France town) Cerbères to (northmost France town) Bray-les-Dunes, using only Wikipedia's \"adjacent communes links\" ? Quite a simple question. Many surprises. Querying Wikidata So, we want to know how to go from one page to another, clicking links. This is a graph problem , where the nodes are towns, and edges are the links between adjacent towns. So we first need to get this graph of towns and their connections (edges). My first thought was simple, since this is on Wikipedia, why not query the structured data (more on that later) on Wikidata and see the result? Surely, a quick shortest-path on the resulting graph and it would quickly be done. Luckily there's a whole page on a Wikidata's wiki on how to query the french towns' data . The query would look like this , even displayed directly as a graph! Wow, so simple; does it mean we",
+      "date": "2025-05-04"
+    }
+  ]
+}

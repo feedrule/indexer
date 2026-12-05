@@ -1,0 +1,23 @@
+{
+  "url": "https://oliviagallucci.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://oliviagallucci.com/iboot-stage-main-bootloader-security-on-macos/",
+      "title": "iBoot stage (main bootloader) security on macOS",
+      "description": "iBoot is the last checkpoint between your Mac’s firmware and macOS. If it can’t verify what it’s about to load, the Mac doesn’t boot. This post covers what iBoot checks on Apple Silicon, the protections around it, and why there’s still no public iBoot exploit for M-series Macs (as of the time of writing). It picks up where my post on the Low-Level Bootloader (LLB) left off. If I missed a notable exploit, please let me know. Let’s get started! In this post What iBoot checks : kernel collection signatures, the SSV root hash, and memory lockdown Why attacks on it keep failing : bootloader bugs, SSV tampering, kexts, peripherals, and PACMAN How Apple keeps hardening it : memory-safe iBoot, boot logging, and FileVault After LLB finishes its checks, it loads and transfers control to iBoot (often called the “boot firmware” on Macs). iBoot is a more feature-rich bootloader, similar to the one on iPhone. It brings up the rest of the system needed to load the macOS kernel. On Macs, iBoot’s respo",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://oliviagallucci.com/boot-rom-security-on-silicon-macs-m1-m2-m3/",
+      "title": "Boot ROM Security on Silicon Macs (M1/M2/M3)",
+      "description": "On an Apple silicon Mac, the very first code that runs is burned into the chip and can never be updated. That makes it the root of trust for everything that follows. It is also why a Boot ROM bug can never be patched on existing hardware, as checkm8 showed on every iPhone from the 4S to the X. This post covers what the Boot ROM does, how it protects the boot chain, and the exploits that shaped its design. Booting is the process of starting a computer by loading the operating system into memory. It’s called that as a shorthand for “ bootstrapping ,” referring to the system metaphorically pulling itself up by its own bootstraps to become fully operational. It has multiple steps to progressively verify and load components, while maintaining the computer’s security. Apple Silicon (M1/M2/M3) introduced a new macOS boot architecture resembling that of iPhones and iPads . The entire boot process follows a chain of trust, where each stage cryptographically verifies the next. Today, I am starti",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://oliviagallucci.com/low-level-bootloader-llb-security-on-macos/",
+      "title": "Low-Level Bootloader (LLB) Security on macOS",
+      "description": "The Low-Level Bootloader (LLB) is the second stage of an Apple silicon Mac’s boot chain: Boot ROM, then LLB, then iBoot, then macOS. It decides how strictly your Mac checks everything that loads after it. This post covers what LLB verifies, the security modes it enforces, how it could be attacked, and how Apple has hardened it. It’s part of my series on Mac boot security, after the Boot ROM stage . If I missed a notable exploit, please let me know. After the Boot ROM authenticates and launches the LLB, it runs. The LLB is a small bootloader stored in the Mac’s on-board NOR flash . It serves as the second link in the chain of trust. The Apple Silicon LLB’s duties include: initializing more system hardware, loading firmware for various coprocessors, loading the system’s LocalPolicy, and applying the Mac’s boot security policy TLDR: LLB verifies the integrity of critical firmware components and reads the user-configured security mode to determine how strictly to enforce Secure Boot for th",
+      "date": "2026-11-29"
+    }
+  ]
+}

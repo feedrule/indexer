@@ -1,0 +1,23 @@
+{
+  "url": "https://www.privateoctopus.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.privateoctopus.com/2026/01/30/cpu_bound.html",
+      "title": "Performance of C4 when CPU bound",
+      "description": "Back in November 2025, when doing tests of C4 on a loopback address, I observed that C4 achieved lower data rates than Cubic or even BBR. Since “performance under loopback” was not a high priority scenario, I filed that in the long pile of issues to deal with later. Then, in early January 2026, I read a preprint of a paper by Kathrin Elmenhorst and Nils Aschenbruck titled “2BRobust – Overcoming TCP BBR Performance Degradation in Virtual Machines under CPU Contention” (see: https://arxiv.org/abs/2601.05665). In that paper, they point out that BBR achieves lower than nominal performance when running on VMs under high CPU load, and trace that to pacing issues. Pacing in an application process involves periodically waiting until the pacing system acquires enough tokens. If the CPU is highly loaded, the system call can take longer than the specified maximum wait time, and pacing thus slows the connection more than expected. In such conditions, they suggest increasing the programmed pacing r",
+      "date": "2026-01-30"
+    },
+    {
+      "link": "https://www.privateoctopus.com/2025/11/11/wifi-jitter.html",
+      "title": "Understanding Wi-Fi jitter",
+      "description": "Our new congestion control algorithm, C4 , is designed to work well in difficult network conditions, and in particular on Wi-Fi networks exhibiting high delay jitter. We noticed the “Wi-Fi jitter” issue two years ago (see the weird case of Wi-Fi latency spikes ). We would see sudden jumps in measured RTT, from 1 or 2 milliseconds to 50 tor even 200ms. Since that, we have been looking for explanations of these observation. Our early hypotheses were that the whole Wi-Fi operation was “suspended” for short intervals, either to allow the Wi-Fi device to explore alternative radio frequencies, or perhaps to comply with regulations requiring that Wi-Fi yields to higher priority radio applications like radars at airports. Analyzing more recent traces allowed us to make progress, and explain the phenomenon without the “suspension” hypothesis. The graph above shows the evolution of RTT over a 75 second connection. It was captured using an ad hoc tool, octoping , that sent udp packets from a clie",
+      "date": "2025-11-11"
+    },
+    {
+      "link": "https://www.privateoctopus.com/2025/11/05/c4-introduction.html",
+      "title": "Introducing C4, Christian's Congestion Control Code",
+      "description": "For the past 6 months, I have been working on a new congestion control algorithm, called C4 for “Christian’s Congestion Control Code”, together with Suhas Nandakumar and Cullen Jennings at Cisco. Our goal is to design a congestion control algorithm that serves well real time communication applications, and is generally suitable for use with QUIC. This leads to the following priorities: Works well with video and other real time applications, which implies good support for “application limited” flows, keeping the throughput stable, avoid buffer-bloat, and generally driving for low delays. Work well with common access networks, including questionable Wi-Fi networks. Keep it simple. Out of those three priorities, the support for “questionable” Wi-Fi had a major influence on the design. We got reports of video not working well in some Wi-Fi networks, notably networks in office buildings shared by multiple tenants and appartment buildings. Analyzing traces showed that these networks could ex",
+      "date": "2025-11-05"
+    }
+  ]
+}

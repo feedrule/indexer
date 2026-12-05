@@ -1,0 +1,23 @@
+{
+  "url": "https://webdev-sb.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://webdev-sb.blogspot.com/2026/05/upgrading-legacy-monorepo-to-react-18.html",
+      "title": "Upgrading a Legacy Monorepo to React 18: What Nobody Warns You About",
+      "description": "React 18 shipped in March 2022. We merged our upgrade in April 2026. If you do that math, yes — we were four years behind. This is a post about what that upgrade actually looked like across a large, multi-generational codebase, and the specific issues that ate most of the time. Spoiler: the \"breaking changes\" in the official React 18 migration guide are the easy part. The Starting Point Our frontend is not one app — it's four generations of React code living in the same monorepo, accumulated over years of product growth: assets/js/ — the oldest layer, Alt.js Flux architecture app/ — second generation, class components everywhere web/ — Chakra UI-based, mostly hooks frontend/ — newest, Elastic EUI, greenfield The upgrade touched the first two generations: assets/js/ and app/ . That's the part of the codebase with the heaviest accumulation of legacy patterns — class components, Immutable.js collections in JSX, and some HOC patterns that had never seen a TypeScript type checker. The newer",
+      "date": "2026-05-11"
+    },
+    {
+      "link": "https://webdev-sb.blogspot.com/2026/03/teaching-your-ai-to-use-your-component.html",
+      "title": "Teaching Your AI to Use Your Component Library",
+      "description": "AI coding assistants keep hallucinating EUI props. You paste in documentation, it gets ignored thirty messages later. You end up debugging code where half the props don't exist. The fix is an MCP server — about 200 lines of TypeScript that gives any MCP-compatible AI direct access to the EUI source. What EUI is EUI (Elastic UI) is Elastic's open-source React component library. It powers Kibana and the rest of the Elastic product suite. The library is large — over 100 components covering everything from basic buttons and forms to complex data grids, drag-and-drop interfaces, and charting primitives. Each component ships with TypeScript types, MDX documentation, and Storybook stories. It's a serious design system, which also means it's too big for any model to know completely from training data. Why AI gets EUI wrong Models know enough from training to be convincing but not enough to be correct. They'll use EuiButton with a size prop that doesn't exist, or reach for a component that was",
+      "date": "2026-03-18"
+    },
+    {
+      "link": "https://webdev-sb.blogspot.com/2026/02/stop-submitting-giant-prs-nobody-wants.html",
+      "title": "Stop Submitting Giant PRs Nobody Wants to Review",
+      "description": "You know that feeling when you open a PR and it's 47 files changed, 3,000 lines? The reviewer sighs, skims it, leaves a comment like \"looks good,\" and merges it. No real feedback. Nothing caught. That's not code review—that's rubber-stamping. Stacked PRs are a way out of that trap. The Basic Idea Instead of one massive PR, you break the work into a chain. Each branch builds on the previous one, and each PR targets its parent branch rather than master directly. master └── branch1 (PR #1 → master) └── branch2 (PR #2 → branch1) └── branch3 (PR #3 → branch2) PR #1 is small, focused, and reviewable in ten minutes. PR #2 only shows the diff on top of PR #1—again, small. Reviewers can actually engage with the code. The tradeoff is that you now have to manage a dependency chain. That's the part people find annoying, and it's where most explanations fall short. Two Ways to Do This There's a raw git approach and a tool-assisted approach. Both work. Pick based on how much you want to manage manua",
+      "date": "2026-02-27"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://konradreiche.com/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://konradreiche.com/blog/excessive-nil-pointer-checks-in-go/",
+      "title": "Excessive nil pointer checks in Go",
+      "description": "Let’s talk about nil pointer checks in Go. You want to prevent panics in production, but that doesn’t start with a deferred recover . It starts with defensive programming. Check your inputs, check your bounds, and check pointers for nil before dereferencing them. I’ve started to see more nil checks in Go code. In the right place, they are necessary for writing safe code. In the wrong place, they are a sign that the code has stopped being clear about what can and cannot be nil. I have noticed this pattern more in generated code, but this symptom is not new and is not limited to AI. When a nil check is cheap and prevents a panic, why not add it? Your reflex may be, let’s just be safe. But the check also tells the next reader something, and often the wrong thing. Nil Check on a Dependency Consider a nil check on a dependency. A type RateLimiter holds a Redis client, and a nil check guards before using it in lines 10 to 12: 1 type RateLimiter struct { 2 redis * redis . Client 3 } 4 5 func",
+      "date": "2026-06-16"
+    },
+    {
+      "link": "https://konradreiche.com/blog/an-introduction-to-pid-controllers/",
+      "title": "An introduction to PID controllers",
+      "description": "I first encountered PID controllers while working with Donovan Baarda on a cache implementation for a GopherCon talk in 2024, where he proposed using one as a feedback mechanism to regulate eviction rate efficiently. PID controllers belong to a broader family of feedback control mechanisms that stabilize systems under changing conditions. With relatively simple rules, they can keep complex systems near a desired target even as load and capacity fluctuate, a property that can translate directly to backend systems like autoscalers, concurrency limiters, and caches. I reimplemented one in Go and applied it to a familiar, everyday example to build a clearer mental model. This post walks through that process. What is a PID Controller? Wikipedia offers us a starting definition: A proportional–integral–derivative controller (PID controller or three-term controller) is a feedback-based control loop mechanism commonly used to manage machines and processes that require continuous control and aut",
+      "date": "2026-04-07"
+    },
+    {
+      "link": "https://konradreiche.com/blog/what-go-conference-reviewers-look-for-in-a-talk-proposal/",
+      "title": "What Go conference reviewers look for in a talk proposal",
+      "description": "In 2024, I reviewed 233 GopherCon talk proposals as part of the review committee. As a reviewer, I had to judge proposals solely on what’s written, not assume anything, and identify what value the talk will deliver to the audience. That last question was missing from most submissions. Even proposals with detailed outlines and obvious effort forgot to provide the critical piece: why should a Go developer care about this talk? My ratings were roughly bell-shaped, clustering around 2 to 2.5 stars, with very few proposals earning 4 or 5. According to the scoring guidelines, 3 means a good talk with nothing specifically wrong. Most proposals scored below that threshold not because they lacked technical depth, but because they never answered: what will attendees walk away with? If you’re writing a conference submission, your first paragraph should answer three things: What is this talk about? Why does Go matter? What will attendees take away? Strong proposals answer these immediately. Weak p",
+      "date": "2026-02-17"
+    }
+  ]
+}

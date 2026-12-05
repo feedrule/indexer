@@ -1,0 +1,23 @@
+{
+  "url": "https://www.codrut.pro/index.xml",
+  "posts": [
+    {
+      "link": "https://www.codrut.pro/snippets/chroot-linux-encrypted-btrfs/",
+      "title": "Chroot in Linux with Encrypted Btrfs",
+      "description": "Prerequisites Link to heading Go into root mode: sudo -i Look for your drive: lsblk -f # NAME FSTYPE LABEL # nvme0n1 # ├─nvme0n1p1 vfat EFI # └─nvme0n1p2 crypto_LUKS You should have: nvme0n1p1 → EFI partition nvme0n1p2 → root LUKS Usage Link to heading This is valid, complete, and copy-pastable on all Linux systems using LUKS and BTRFS, but you can skip mounting @home if you don’t need it.",
+      "date": "2026-01-08"
+    },
+    {
+      "link": "https://www.codrut.pro/snippets/generate-qr-code-from-cli/",
+      "title": "Generate QR Code from CLI",
+      "description": "Prereqisites Link to heading sudo pacman -S qrencode Also make sure you have a proper UTF8 font installed! Usage Link to heading From STDIN : qrencode -t ansiutf8 <<< \"your_string_here\" From file: qrencode -t ansiutf8 < ~/.ssh/id_ed25519.pub",
+      "date": "2025-06-03"
+    },
+    {
+      "link": "https://www.codrut.pro/snippets/terraform-fmt-ci/",
+      "title": "Terraform Format in CI",
+      "description": "Install git and make in your terraform docker image: # ------------------------------------------------------------------------------ # Packages RUN set -exo pipefail && \\ \\ echo 'Installing packages' && \\ apk add --update --no-cache \\ git \\ make Create a Makefile in your terraform directory containing: .PHONY : init init : @terraform init .PHONY : fmt fmt : @terraform fmt .PHONY : validate validate : @terraform validate Set up your main Makefile with: # Change this to your specific Terraform version, don't leave it `latest`! TERRAFORM_VERSION := \"latest\" # Running a docker container in the current directory. DOCKER_HERE := docker run --rm -it -u ` id -u ` : ` id -g ` -v \" $( PWD ) \" :/here -w /here .PHONY : ci/terraform ci/terraform : @ $( DOCKER_HERE ) sdwolfz/terraform: $( TERRAFORM_VERSION ) make lint/terraform .PHONY : lint/terraform lint/terraform : @make -C terraform --no-print-directory init fmt validate @git diff --exit-code Now you can call it in your CI pipeline:",
+      "date": "2024-09-07"
+    }
+  ]
+}

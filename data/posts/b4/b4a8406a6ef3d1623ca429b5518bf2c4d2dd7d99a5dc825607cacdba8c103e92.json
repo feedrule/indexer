@@ -1,0 +1,23 @@
+{
+  "url": "https://mxd.codes/feed.xml",
+  "posts": [
+    {
+      "link": "https://mxd.codes/articles/synchronizing-your-proxmox-backups-with-az-copy-to-azure-storage-containers",
+      "title": "How to copy your Proxmox backups with AzCopy to Azure Storage Containers",
+      "description": "Recently I went out of storage for my homelab so I bought an used NAS (Synology DS214 play) to have some more capacities for Proxmox Backups and OpenStreetMap. I still had a 1TB hdd lying around at home, which I now use for proxmox backups. To have some redundancy (and to learn something new) I decieded to copy the Proxmox backups to the cloud, in particular to an Azure Storage Account with AzCopy and in the following I will describe with more details how I was able to do it. Overall this article will cover the following informations: Creating an Azure Storage Account Getting started with AzCopy Creating a bash-script to copy the Proxmox backups to an Azure Storage Container Creating an Azure Storage Account First off all you need an active Azure subscription and an storage account to be able to store your backups. In the Azure Portal you can search for the service \"Storage Accounts\" which you will need. In the service \"Storage Accounts\" you can create a new storage account. For the st",
+      "date": "2026-08-22"
+    },
+    {
+      "link": "https://mxd.codes/articles/an-e-ink-homelab-dashboard-on-a-jailbroken-kindle",
+      "title": "An E-Ink Homelab Dashboard on a Jailbroken Kindle",
+      "description": "I had an old Kindle sitting in a drawer for years. It still charges, the battery seems to work, and the screen is perfectly readable in daylight. Throwing it away felt wrong and at the same time I kept opening Proxmox or Uptime Kuma in a browser tab just to check whether anything in my homelab was broken. That is a lot of clicks for a question with a one-word answer. So the Kindle now stands on a shelf and shows the answer without me asking. How it works The split between device and server is deliberate. A Flask app runs in a container on one of my LXCs. It collects data from a few sources, renders a 600x800 grayscale PNG with Pillow, and serves it at /dash.png . The Kindle runs a shell loop that downloads that image every five minutes and draws it with eips . <svg viewBox=\"0 0 796 258\" width=\"100%\" role=\"img\" aria-label=\"The Proxmox host posts pool usage and SMART data to dashink every 15 minutes. dashink also polls Uptime Kuma, Open-Meteo and the Proxmox API, renders a 600 by 800 gra",
+      "date": "2026-08-17"
+    },
+    {
+      "link": "https://mxd.codes/articles/self-hosted-analytics-with-next-js-and-postgresql",
+      "title": "Self-hosted Analytics with Next.js and PostgreSQL",
+      "description": "For a long time I used Plausible Analytics to track pageviews on this site. It is a great product, but I was already running a PostgreSQL instance for comments, webmentions and location data. Adding another service just for analytics felt unnecessary. So I built my own. The result is a simple, self-hosted analytics system built entirely on Next.js API routes and PostgreSQL. No cookies, no third-party scripts, no vendor lock-in. The data that gets stored is genuinely anonymous, so no consent banner is needed. All collected data is displayed publicly on /about-this-site . The database schema Everything is stored as a single aggregate counter: CREATE TABLE pageviews ( path TEXT NOT NULL, referrer TEXT NOT NULL DEFAULT '', country VARCHAR(2) NOT NULL DEFAULT 'XX', device_type VARCHAR(20) NOT NULL DEFAULT 'unknown', day DATE NOT NULL DEFAULT CURRENT_DATE, views INT NOT NULL DEFAULT 0, PRIMARY KEY (path, referrer, country, device_type, day) ); CREATE INDEX pageviews_day_idx ON pageviews (day",
+      "date": "2026-05-09"
+    }
+  ]
+}

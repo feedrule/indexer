@@ -1,0 +1,23 @@
+{
+  "url": "https://reubenbond.github.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://reubenbond.github.io/posts/fast-caspaxos",
+      "title": "Fast CASPaxos",
+      "description": ":::note TL;DR: Fast CASPaxos adds leaderless commits to CASPaxos so that any proposer can commit an update to a shared register with a single round-trip to a quorum. I've written about CASPaxos before. ::: Introduction Classic Paxos (aka \"single-decree Paxos\") lets a group of servers agree on a single, immutable value. It divides its responsibilities into two main roles: proposers , which initiate rounds and choose candidate values, and acceptors , which persist promises and accepted values. In most implementations, these roles are bundled together into every server, but it's common to talk about them as though they are separate processes and we won't deviate from the norm in this post. CASPaxos extends Paxos into a rewritable register, so proposers can mutate the value over time while maintaining strong consistency guarantees (linearizability) so that no acknowledged write is ever clobbered. Classic Paxos requires two messaging round-trips to decide on a value. That is, it operates in",
+      "date": "2026-04-09"
+    },
+    {
+      "link": "https://reubenbond.github.io/posts/caspaxos",
+      "title": "CASPaxos",
+      "description": "Recently I've been playing around with a new algorithm known as CASPaxos . In this post I'm going to talk about the algorithm and its potential benefits for distributed databases, particularly key-value stores. Distributed databases must be reliable and scalable . To achieve reliability, DBs replicate data to other servers. To achieve scalability in terms of total storage capacity, DBs must allow the data to be replicated to only a subset of servers - enough to make the data reasonably reliable but not so much that adding a new server does not increase the total storage capacity of the system or make the system unbearably slow. A typical replication factor is 3: each piece of data is stored on 3 servers. Replications is typically implemented using a consensus algorithm. Well-known algorithms in this family that are used for replication are Raft, Multi-Paxos, and ZAB (which is used in ZooKeeper). Those 3 algorithms make servers agree on the ordering of operations in a log. By executing",
+      "date": "2020-01-21"
+    },
+    {
+      "link": "https://reubenbond.github.io/posts/dotnet-perf-tuning",
+      "title": "Performance Tuning for .NET Core",
+      "description": "Some of you may know I've been spending whatever time I can scrounge together grinding away at a new serialization library for .NET. Serializers can be complicated beasts. They have to be reliable, flexible, and fast beyond reproach. I won't convince you that serialization libraries have to be quick — in this post, that's a given. These are some tips from my experience in optimizing Hagar 's performance. Most of this advice is applicable to other types of libraries or applications. A post on performance should have minimal overhead and get straight to the point, so this post focuses on tips to help you and things to look out for. Message me on Twitter if something is unclear or you have something to add. :::note This post is intentionally heuristic-heavy: each tip is aimed at hot paths where nanoseconds and allocations add up under load. ::: Maximize profitable inlining Inlining is the technique where a method body is copied to the call site so that we can avoid the cost of jumping, ar",
+      "date": "2019-01-15"
+    }
+  ]
+}

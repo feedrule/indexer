@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.smidt.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.smidt.dev/posts/0010/",
+      "title": "The Mythical 10x Engineer",
+      "description": "Intro Pfft, What a weird new environment we ended up in. The codebase sits at the bottom of a valley, ten years old, like an olive tree, aged and grown. But the ground around its roots is black and sticky. A tarpit. The tree is slowly being swallowed by it, and I suspect it has been for years. Bobby : Oh no, are we going to maintain this till the end of its life? No Bobby, it can barely stand upright. Bobby : Let me try to pull out a module to make it a separate dependency. Darn, it took half the repository with it. Yeah, it is a big ball of mud. If we keep on working on it we will sink into the tar together with the tree. We will be bogged down. Are there any tests? Bobby : I found some tests. 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 def test_create_user (): db = Mock () db . execute . side_effect = [ { \"id\" : 41 }, None , { \"id\" : 42 , \"name\" : \"Tommy\" }, None , ] create_user ( db , \"Tommy\" ) assert db . execute . call_count == 4 db . execute . assert_any_call ( \"SELE",
+      "date": "2026-10-12"
+    },
+    {
+      "link": "https://blog.smidt.dev/posts/0008/",
+      "title": "Tiny bytes 001: docker asserts",
+      "description": "Intro I’m trying something new on this blog: Tiny Bytes. Instead of waiting until I have enough material for a long post, these are short write-ups about small ideas that I found useful. Today’s bite is inspired by TigerBeetle: asserting your Docker builds. Normally, we build an image, push it somewhere, deploy it, and only then find out something is wrong. Maybe a symlink points to the wrong Python, a dependency is missing, or the application doesn’t even start. Those aren’t really runtime bugs—they’re packaging bugs that escaped the build. The nice thing is that many of these assumptions are easy to verify. Instead of hoping the image is correct, assert that it is while you’re building it. 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 FROM python:3.12-slim-trixie AS builder # i lied i give you two bites, the here doc syntax is much cleaner RUN <<EOF set -e --mount = type = cache,target = /root/.cache/uv --mount = type = bind,source = uv.lock,target",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://blog.smidt.dev/posts/0009/",
+      "title": "Tiny Bit: Keep Github caches hot by building main",
+      "description": "Intro A small bite about making your GitHub Actions workflows a little faster. Whenever I created a new Pull Request, I noticed that the first build was surprisingly slow. Looking at the logs, I found a cache miss. This was slightly confusing because I had just merged a PR with exactly the same dependencies. So what does GitHub actually do with caches? When GitHub tries to restore a cache, it first looks for a cache belonging to the current branch. If it cannot find one, it falls back to the default branch, usually main or master . Why does GitHub do this? I suspect this is partly a security feature, especially for open source projects. If caches were freely shared between arbitrary builds, someone could potentially open a Pull Request and poison a cache with malicious files. Those files could then end up being used by builds from other branches. Instead, GitHub assumes that you can trust the cache from your default branch, while caches from other branches are isolated. This has one sl",
+      "date": "2025-09-22"
+    }
+  ]
+}

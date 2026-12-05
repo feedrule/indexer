@@ -1,0 +1,23 @@
+{
+  "url": "https://perrotta.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://perrotta.dev/2026/11/hunk-review-diffs-in-the-terminal/",
+      "title": "hunk: review diffs in the terminal",
+      "description": "♠ Previously . Problem statement : how can we review a changeset in the terminal, one hunk at a time, without staging anything? Hunk is a terminal diff viewer. It displays the whole changeset in one scrollable view, with a file sidebar and syntax highlighting. Most Git subcommands we use for code review have corresponding Hunk commands. For example, git diff , git show , git log , git status , and git stash show become hunk diff , hunk show , hunk log , hunk status , and hunk stash show . Install with Homebrew : % brew install hunk % hunk --version 0.25.0 From a Git repository, open the working tree diff: % hunk diff Unlike plain git diff , this includes untracked files. To exclude them: % hunk diff --exclude-untracked The keyboard controls we need first: ] / [ : next / previous hunk. . / , : next / previous file. j / k : move down / up. 1 / 2 / 0 : unified / split / automatic layout. ? : help. q : quit. Automatic layout uses split view in wide terminals and unified view in narrow ones",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://perrotta.dev/2026/11/jo-create-json-from-shell-arguments/",
+      "title": "jo: create JSON from shell arguments",
+      "description": "♠ Today I learned : jo creates JSON from shell arguments. jq queries and transforms JSON. They work well together, complementing each other. Both can create objects. jo : % repo=$(basename \"$PWD\") % branch=$(git branch --show-current) % jo repo=\"$repo\" branch=\"$branch\" {\"repo\":\"perrotta.dev\",\"branch\":\"master\"} The equivalent with jq needs -n (no input) and --arg for each string. -c keeps the output compact: % jq -cn --arg repo \"$repo\" --arg branch \"$branch\" '{repo: $repo, branch: $branch}' {\"repo\":\"perrotta.dev\",\"branch\":\"master\"} My take: jo is more ergonomic to create JSON than jq . jo -a creates an array. Command substitution lets us nest it in an object: % jo -a bloggify dev [\"bloggify\",\"dev\"] % jo repo=\"$repo\" tags=\"$(jo -a bloggify dev)\" {\"repo\":\"perrotta.dev\",\"tags\":[\"bloggify\",\"dev\"]} My take: not sure whether this is super useful. Shell quotes prevent word splitting. They do not force JSON strings: % version=$(jo -v | cut -d ' ' -f 2) % jo version=\"$version\" {\"version\":1.9} %",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://perrotta.dev/2026/11/maccy-pinned-items-instead-of-private-espanso-snippets/",
+      "title": "maccy: pinned items instead of private espanso snippets",
+      "description": "♠ Previously . Problem statement : keep frequently accessed private snippets handy without maintaining a separate Espanso config. Use Maccy pinned items instead. I already use it as my clipboard manager. For fixed text I need to paste often, a pinned entry is enough. The workflow : Copy the snippet. Open Maccy and highlight its clipboard entry. Press ⌥P to pin it. The entry stays at the top of the list and gets a permanent keyboard shortcut. Press ⌥P again to unpin it. Clearing unpinned history leaves pinned entries in place. In the previous post, I treated pins as temporary and text expansion as the next step for semi-permanent snippets. It turns out that distinction isn’t absolutely necessary. Frequently pasted text doesn’t always need a trigger or a YAML file. Espanso still makes sense for typed triggers and dynamic replacements. For a few static snippets meant to be private (e.g. phone number), Maccy is enough. One fewer private config to maintain. ∎ — § — Reply via email #bloggify",
+      "date": "2026-11-08"
+    }
+  ]
+}

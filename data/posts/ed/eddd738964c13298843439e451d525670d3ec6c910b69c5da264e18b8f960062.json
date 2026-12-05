@@ -1,0 +1,23 @@
+{
+  "url": "https://knrdl.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://knrdl.github.io/posts/minimal-podman-setup/",
+      "title": "Minimal setup for a rootless Podman host",
+      "description": "Install Podman sudo apt install podman podman-compose Compose can be called as podman-compose with autocomplete. Allow binding to privileged ports (<1024) echo \"net.ipv4.ip_unprivileged_port_start=1\" > /etc/sysctl.d/100-podman.conf /usr/sbin/sysctl --system # apply setting Start containers after reboot without user login loginctl enable-linger $USER Pull images from Docker Hub without explicit docker.io prefix Add to ~/.config/containers/registries.conf : unqualified-search-registries = [\"docker.io\"] Useful shortcuts Add to ~/.bashrc : alias deploy = 'podman-compose --podman-run-args=--replace up -d --pull --build --remove-orphans' alias undeploy = 'podman-compose down --remove-orphans' alias logs = 'podman-compose logs --follow --names' alias stack = 'podman-compose' Test in a new terminal or run source ~/.bashrc Housekeeping /etc/crontab: 0 1 * * * root apt-get -y update && apt-get autoremove --purge -y User-specific crontab -e : 0 3 * * * /home/container/update_all.sh 0 5 * * * podm",
+      "date": "2025-12-25"
+    },
+    {
+      "link": "https://knrdl.github.io/posts/poor-mans-waf/",
+      "title": "The poor man's WAF",
+      "description": "Every internet connected server is subject to automated scans and probes from various parties. On web servers they typically try to find exploitable installations by calling e.g. ///wordpress/wp-admin/setup-config.php?step=1 . Another annoyance are web scrapers farming content for AI bot training and often enough ignoring therefore the robots.txt. These requests form a constant background noise which we don’t have to listen to. If you run a small home server only for friends and family you can configure the internet-facing reverse proxy to just drop these requests. I will use the excellent Caddy reverse proxy to build a poor man’s WAF . IP filter Some companies publish theirs IP address ranges used by their products, e.g. AWS , Cloudflare , GitHub , Googlebot , Google Cloud or OpenAI 1 2 3 . However, we only need to allow connections from residential or mobile IP addresses so we can block requests from these companies at all. Instead of relying on them to publish relevant IP ranges, we",
+      "date": "2025-01-26"
+    },
+    {
+      "link": "https://knrdl.github.io/posts/pinephone-edge-server/",
+      "title": "PinePhone as edge server in a remote network",
+      "description": "The straight forward way to access a remote network is to setup a VPN connection with the router. If that’s not possible, a separate device is required to act as VPN client. A smartphone is particularly suitable for this as it is always on, small, has a low power consumption and makes it easy to configure a wifi connection with the network. The PinePhone is especially suitable for the job as it can host a standard Linux environment which is not messed up like Android. On the PinePhone we need very few tools to work in the remote network: Wireguard for the VPN tunnel SSH server Docker runtime, e.g. to run a time series database to collect sensor stats Setup flash PostmarketOS to a microSD card run the wizard on the phone (to resize the root partition) copy the PostmarketOS img-file to the microSD card flash the img-file to the eMMC via dd : https://pine64.org/documentation/PinePhone/Installation/Installation_to_the_eMMC/#from-the-booted-microsd-os remove the sd card and reboot login (us",
+      "date": "2024-12-20"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://zeybek.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://zeybek.dev/blog/hybrid-search-in-postgres-measured",
+      "title": "Hybrid search with pgvector got worse until I added BM25",
+      "description": "SciFact, a public retrieval benchmark, has a test claim that reads \"CCL19 is absent within dLNs.\" CCL19 is a chemokine and dLNs are draining lymph nodes, and one abstract in the corpus answers it. I embedded the claim with nomic-embed-text and asked pgvector for the 100 nearest abstracts. The right one wasn't among them. A BM25 index put it second, because CCL19 is a rare word and that abstract contains it. Queries like that are why hybrid search exists. You run the vector search and the keyword search and merge the two lists with Reciprocal Rank Fusion, all in one SQL statement. pgvector has no keyword ranking of its own, so the keyword half has to come from somewhere else in Postgres, and that choice decided most of the result. Most tutorials rank the keyword half with Postgres' built-in ts_rank . On both datasets I tried, fusing that with vector search scored worse than vector search alone. Put a BM25 index in its place and the same fusion scored best of everything. How the two halv",
+      "date": "2026-10-03"
+    },
+    {
+      "link": "https://zeybek.dev/blog/typesafe-jev-in-production",
+      "title": "TypeSafe's Jev in production: thresholds and two bugs",
+      "description": "Until recently, if you said hello to the assistant on this site, it told you about setting temperature to zero for classification. You didn't get a greeting back, you got a tip about temperature, every time, for \"hello\" and \"thanks\" and \"good morning\". The reason is boring, and worth knowing. The assistant answers from a vector index. A greeting gets embedded like anything else, the index returns whichever document sits closest to it, and for a short friendly sentence with no subject that's the same document every time. Then a model gets paid to write a sentence about it. I measured the scores on the eval's questions in September. Small talk's best match landed between 0.51 and 0.56, and a question the site really answers landed at 0.61 and up. So I drew a line at 0.6, and the tip stopped showing up under greetings. That line is one number, fitted to a gap of five hundredths, standing in for the question \"is this page about what was asked\". It held. It was also the most obviously wrong",
+      "date": "2026-09-21"
+    },
+    {
+      "link": "https://zeybek.dev/blog/how-i-turn-any-handful-of-colours-into-a-readable-theme",
+      "title": "How I turn any handful of colours into a readable theme",
+      "description": "Open the theme picker, choose Flatland from the base16 list, and the cards on the page lose their edges. Text and links are fine, but every border and raised surface has melted into the background. Flatland's base01 and base02 are both 1c1d19 , and its background is 1c1e20 . The contrast between them is 1.01 to 1, about what you'd get from two colours nobody can tell apart. Flatland was just the one I noticed. This site has 18 hand-made themes and 368 schemes from the tinted-theming catalogue. Once I wrote down what a theme has to do and measured all of them, 16 of the 18 and all 368 of the schemes failed at least one rule. Fixing them by eye was never going to last, since the next scheme added to the catalogue would bring problems of its own. So the rules became code, and next to them sits an engine that repairs any palette that breaks them, moving each colour as little as it can. Once it worked on existing themes, I gave it colours nobody had arranged at all. 1 What a theme has to do",
+      "date": "2026-09-17"
+    }
+  ]
+}

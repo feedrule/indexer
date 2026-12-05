@@ -1,0 +1,23 @@
+{
+  "url": "https://ddz.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://ddz.dev/blog/appstoreagent-high-cpu-biometrickit-xpc-error-159/",
+      "title": "appstoreagent high CPU on macOS 27: a Touch ID lookup that fails 7,000 times a second",
+      "description": "My new M5 MacBook Air was losing a percent of battery every three minutes. 68% at 10:42, 56% at 11:18. A laptop sold on all-day battery life was on course to be flat by lunchtime. The battery itself was fine: 26 cycles, 100% maximum capacity. Something was keeping the machine busy. It turned out to be three somethings. Two were my own doing. The third was appstoreagent , the App Store's background service, asking for the Touch ID daemon several thousand times a second and being told no every time. Measuring the drain in watts \"It feels like it drains fast\" isn't something you can compare before and after a fix. The battery reports its own current and voltage, no sudo needed: $ ioreg -rn AppleSmartBattery | grep -E '\"(Amperage|Voltage)\" =' \"Voltage\" = 11652 \"Amperage\" = 18446744073709550821 That amperage isn't a typo and the battery isn't delivering eighteen quintillion milliamps. It's a negative number printed as an unsigned 64-bit one. Subtract 2^64 and you get -795 mA, negative becau",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://ddz.dev/blog/uptime-monitor-inflated-page-counter/",
+      "title": "My most loyal website visitor was my own uptime monitor",
+      "description": "WebKeeper , the site-monitoring app I'm building, counts visits to its marketing site on the server. There's no cookie banner to click through and nothing in the browser. A CloudFront function looks at each request, decides whether it's a person loading a page, and writes one line to a log. Once a day a Lambda adds the lines up and sends PostHog a single total. For its first week the total sat between 50 and 120 a day, which is about right for a product whose Product Hunt launch went nowhere. (One day in there, September 16, came in at 2,830: also the home page, also no referrer, and gone the next morning. I still don't know what that was.) Then, on September 24, it was 1,529. The day after, 1,524. Then 1,517, 1,546, 1,581, 1,584. Meanwhile the browser analytics on the same site, the kind that needs JavaScript and consent, kept reporting a few page views a day. Two counters, same site, a factor of twenty between them. My first thought was bots. Somebody's crawler with a User-Agent my f",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://ddz.dev/blog/storekit-configuration-only-works-when-xcode-launches-the-app/",
+      "title": "A StoreKit configuration file does nothing until Xcode launches the app",
+      "description": "A week before BlinkFi went to the App Store, I realised nobody had ever bought it. Not even me, not even in the simulator. The paywall had been written against a hard-coded fallback. When StoreKit has no product to offer, the button says \"Unlock Pro, $4.99 lifetime\" anyway, so the screen looked finished. The project had no StoreKit configuration file, which meant the simulator had never once loaded the real product behind that button. Time to add one and watch an actual purchase go through. The file A .storekit file is just JSON. One non-consumable, family shareable, 4.99 USD: { \"products\" : [ { \"displayPrice\" : \"4.99\" , \"familyShareable\" : true , \"internalID\" : \"6E7F8A9B-0C1D-4E2F-A3B4-C5D6E7F8A9B0\" , \"localizations\" : [ { \"description\" : \"Unlimited scans and full network history\" , \"displayName\" : \"BlinkFi Pro\" , \"locale\" : \"en_US\" } ] , \"productID\" : \"dev.ddz.blinkfi.pro\" , \"referenceName\" : \"BlinkFi Pro\" , \"type\" : \"NonConsumable\" } ] , \"settings\" : { \"_locale\" : \"en_US\" , \"_storef",
+      "date": "2026-11-11"
+    }
+  ]
+}

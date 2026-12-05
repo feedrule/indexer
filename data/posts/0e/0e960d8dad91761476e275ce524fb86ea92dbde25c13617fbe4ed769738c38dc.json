@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.kammel.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.kammel.dev/post/nixos_vex/",
+      "title": "The unreasonable effectiveness of VEX in NixOS",
+      "description": "Triggered by the flood of LLM-assisted vulnerability reports this year, we have heard a lot about the struggles that maintainers of popular (open-source) projects face to cope with them. Most projects have slowed down feature development to focus on vulnerability triage; others are still looking for ways to combat the flood itself. While we tend to hear many reports from maintainers, we have heard less about the people on the other side of the process: SysAdmins, SREs and AppSec teams are equally struggling with the same flood. New (potentially unpatched) CVEs are popping up each day. Each CVE needs to be assessed, and affected software needs to be updated or manually patched. If you spend any time in this space, it doesn’t take long for you to hear about VEX documents and statements. VEX stands for Vulnerability Exploitability eXchange: a machine-readable security advisory that tells you whether a specific software product is actually exposed to a known vulnerability. Sounds great! Bu",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://blog.kammel.dev/post/kubernetes_coredns_insecure/",
+      "title": "Kubernetes' Default CoreDNS Configuration is *insecure*",
+      "description": "CoreDNS is the DNS server that powers most (all?) Kubernetes distributions, ever since it was made the default in v1.13 in December 2018. Chances are, you’ve never heard of or used its predecessor: kube-dns . Lucky for us, CoreDNS still has a config option to remind us. pods insecure is the default configuration option for most (again - all?) Kubernetes distributions, and was introduced as an option to provide “backward compatibility with kube-dns” . The simple fact that the option’s value is insecure should be enough to make us reconsider. But alas… it is not. So, what does it do? And, what are the implications? What does it do? # Let’s go to our favorite K8s playground , spin up a cluster, and quickly confirm we are working with the insecure configuration: console $ kubectl -n kube-system get cm coredns -oyaml And indeed we are: yaml apiVersion : v1 kind : ConfigMap data : Corefile : .:53 { errors health { lameduck 5s } ready kubernetes cluster.local in-addr.arpa ip6.arpa { pods inse",
+      "date": "2026-05-18"
+    },
+    {
+      "link": "https://blog.kammel.dev/post/github_action_scanner/",
+      "title": "Comparison of GitHub Action Scanners",
+      "description": "GitHub Actions are a powerful way to automate your software development workflows, and manage them right in your repository. Even though they are becoming ever more popular, there is little movement to invest in tooling to make them more secure… at least until recently. In the last few weeks I have seen posts about zizmor and poutine . After a bit of digging I was also able to find octoscan , as well as a research project from Snyk called github-actions-scanner . All of them are static code analysis tools that scan your GitHub Actions workflows for potential (security) issues. All of them are barely a year old, so let’s see how they compare! Now for a victim 😈 we will use opkssh which is still a new and small-ish project, so we have a good chance of actually resolving all findings, within the scope of a single blog post. Note opkssh is a tool which enables ssh to be used with OpenID Connect allowing SSH access to be managed via identities like alice@example.com instead of long-lived SS",
+      "date": "2025-05-17"
+    }
+  ]
+}

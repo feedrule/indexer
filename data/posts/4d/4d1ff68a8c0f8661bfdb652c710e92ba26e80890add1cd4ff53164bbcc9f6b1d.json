@@ -1,0 +1,23 @@
+{
+  "url": "https://the-mikedavis.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://the-mikedavis.github.io/posts/hash-array-mapped-tries/",
+      "title": "Hash Array Mapped Tries in Rust",
+      "description": "This post is part two in a series focused on a specific data structure design for a type in Rust: a Hash Array Mapped Trie (HAMT). While the details are Rust-focused, we'll also discuss HAMTs as they appear in Erlang's map type. HAMTs are an interesting data structure providing a hash-map interface without chaining or open addressing. Notably they are favored in functional programming languages, especially garbage-collected ones. In part one we built SparseArray<T> : a compact array that only stores occupied slots, tracking which indices are live with a 64-bit bitmap. Today we'll use it to build a Hash Array Mapped Trie (HAMT), a persistent hash map where clone is O(1) and modifications share structure between versions. Erlang and Elixir's Map type is a HAMT (for maps with more than 32 elements), and so is Clojure's PersistentHashMap . This post looks at how they work and why. The full implementation lives here . Persistent data structures Most data structures are ephemeral : when you",
+      "date": "2026-05-31"
+    },
+    {
+      "link": "https://the-mikedavis.github.io/posts/ktls-sendfile-s3/",
+      "title": "Uploading a file to S3 without reading it",
+      "description": "This post covers uploading a file to S3. It's pretty simple: make an HTTP/1.1 PUT request and now your file is in the cloud 🪄. What could possibly be interesting about something so mundane? Well, we're going to leverage the Linux kernel to do it in an unnecessarily efficient way. (Note: I think FreeBSD also supports this but I haven't tried it.) We'll be looking at a novel way - used by no existing AWS SDK clients to my knowledge - to upload to S3. How you'd normally do it AWS S3 has a REST HTTP API which accepts HTTP/1.1. You can add an \"object\" (basically a file) to the \"bucket\" (kinda like a file system) with a PutObject request. HTTP/1.1 is super simple. To quote RFC 7230 , the syntax looks like so: HTTP-message = start-line *( header-field CRLF ) CRLF [ message-body ] For example inserting an object could look like this (quoting the AWS documentation): PUT /example-object HTTP/1.1 Host: example-bucket.s3.<Region>.amazonaws.com Accept: */* Authorization: <authorization string> Date",
+      "date": "2025-08-03"
+    },
+    {
+      "link": "https://the-mikedavis.github.io/posts/sparse-array-dst/",
+      "title": "Sparse arrays in Rust and creating custom DSTs",
+      "description": "Dynamically sized types (DSTs) are one of a few exotically sized Rust types. Rust and its standard library have good tools for creating regular sized types but creating dynamically sized types can be a pain. We'll jump through DSTs quickly and look at an application - sparse arrays - to see how tricky DSTs are today. While creating a DST I was surprised at the lack of resources on DST creation and use. This post is meant as a reference for anyone retracing my steps, or as an informative look into a trickier part of data structure implementation in Rust. This post is meant for those interested in data structure design in Rust and, to get the most out of this post, you should already be familiar with the concept of a DST. Otherwise this post may be a bit in-the-weeds - but hopefully still valuable. Dynamically sized types DSTs are special because the compiler doesn't know how large they are at runtime. Take a regular sized type: struct Color { red : u8 , green : u8 , blue : u8 , } The co",
+      "date": "2025-07-04"
+    }
+  ]
+}

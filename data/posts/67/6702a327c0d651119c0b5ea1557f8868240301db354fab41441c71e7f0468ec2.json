@@ -1,0 +1,23 @@
+{
+  "url": "https://anki3d.org/feed/",
+  "posts": [
+    {
+      "link": "https://anki3d.org/gpu-memory-management-in-anki/",
+      "title": "GPU memory management in AnKi",
+      "description": "AnKi’s GPU memory management system was introduced alongside Vulkan nine years ago, but the transition to GPU-driven rendering and the introduction of a render-graph fundamentally changed the way GPU memory is handled. In this blog post we will look at how the system evolved over the years and as a bonus compare memory statistics across GPUs from different vendors. As always: Whatever you read here does not represent my current or future employers. When Vulkan was first introduced into AnKi, the engine still followed a fairly traditional rendering pipeline. Everything was composed from buffers and textures. Meshes owned their vertex and index buffers, materials owned their textures, and the renderer itself maintained additional buffers and textures for its own needs. At the time, the graphics API abstraction layer (or RHI as some engines call it) managed memory by allocating large VkDeviceMemory chunks and suballocating resources from them. The allocator was entirely custom built since",
+      "date": "2026-05-20"
+    },
+    {
+      "link": "https://anki3d.org/minimalist-ray-tracing-leveraging-only-acceleration-structures/",
+      "title": "Minimalist ray-tracing leveraging only acceleration structures",
+      "description": "AnKi has had ray-tracing support for quite some time. Beyond managing acceleration structures, the engine uses VK_KHR_ray_tracing_pipeline/DXR 1.0 for shadows (soon deprecated), indirect diffuse, and indirect specular. Upon initialization, the engine reads pre-compiled shader binary blobs and creates ray-tracing pipelines containing a number of ray-generation shaders, one or more miss shaders, and several hit shaders. Currently, two RT libraries are built: one for RT shadows and one for indirect RT. When the engine loads materials, the materials select the appropriate hit shaders, which are then forwarded to the shader binding table during rendering. This approach works well, as materials have the flexibility to choose different RT shaders, just as they choose different combinations of vertex and pixel shaders. Some of the problems with VK_KHR_ray_tracing_pipeline/DXR 1.0 are that it’s not widely supported on mobile, and when it is supported, performance might not be great. This motiva",
+      "date": "2025-12-04"
+    },
+    {
+      "link": "https://anki3d.org/simplified-pipeline-barriers/",
+      "title": "Simplified pipeline barriers",
+      "description": "One of the challenges of low level APIs such as Vulkan and D3D12 is synchronization of GPU work. The most used primitive in GPU synchronization is pipeline barriers and if someone takes a look at vkCmdPipelineBarrier or ID3D12GraphicsCommandList::ResourceBarrier/Barrier it’s easy to understand why many people struggle. In this article we will decompose the barriers and put them back together in a more simplified form. We will use Vulkan as the base of our discussion but everything is transferable to D3D12’s Extended Barriers ( link ). D3D12’s Extended Barriers is extremely close to Vulkan’s barrier model so most concepts discussed here are transferable to D3D12 as well. D3D12’s old barrier model (ID3D12GraphicsCommandList::ResourceBarrier) is out of scope since I’m not a big fan of it. Unfortunately this article requires a deep understanding of synchronization so be prepared. What is a pipeline barrier? More or less it’s an abstraction that defines 3 things: Which GPU pipelines to bloc",
+      "date": "2025-02-04"
+    }
+  ]
+}

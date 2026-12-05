@@ -1,0 +1,23 @@
+{
+  "url": "https://salferrarello.com/feed/",
+  "posts": [
+    {
+      "link": "https://salferrarello.com/composer-list-all-versions-of-a-package/",
+      "title": "Composer List All Versions of a Package",
+      "description": "When using Composer to manage your PHP dependencies, sometimes it’s helpful to fetch the versions available for a specific package. This is the command I use. This command lists all of the versions available for psr/log composer show \"psr/log\" --all --format=json | jq -r '.versions[]' Grep results to only show those that include the string dev composer show \"psr/log\" --all --format=json | jq -r '.versions[]' | grep 'dev'",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://salferrarello.com/git-change-remote-to-https/",
+      "title": "Git Change Remote to https",
+      "description": "I had to change a bunch of Git remotes from GitHub SSH URLs (e.g. git@github.com:salcode/salcode-zsh.git ) to GitHub https URLs (e.g. https://github.com/salcode/salcode-zsh.git ) on a bunch of different repos. This is how I made it easier for myself on my Mac. Note: The following is Mac specific – this is not a cross-platform solution. Quick and Dirty You can run git remote -v to see your remotes. e.g. $ git remote -v origin git@github.com:salcode/salcode-zsh.git (fetch) origin git@github.com:salcode/salcode-zsh.git (push) And then run the following to update them to https . for REMOTE in $(git remote); do echo $REMOTE before_url=$(git remote get-url $REMOTE) echo \"BEFORE: ${before_url}\" if [[ ! $before_url =~ ^git@github.com: ]]; then echo \"Skipping remote $remote because it is not a valid GitHub SSH URL\" echo \"---------\\n\" continue fi git remote set-url $REMOTE https://github.com/$(git remote get-url $REMOTE | sed 's/https:\\/\\/github.com\\///' | sed 's/git@github.com://') echo \"AFTER:",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://salferrarello.com/add-element-to-array-if-it-does-not-already-exist-with-jq/",
+      "title": "Add Element to Array if It Does Not Already Exist with jq",
+      "description": "This is how I use jq to conditionally add an element to an array only if it doesn’t exist there already. In other words, add an element to an array only if it doesn’t create a duplicate in the array. This is particularly helpful when I’m scripting a JSON transformation and want to make it idempotent . echo '{\"values\": [\"a\", \"b\"]}' | \\ jq --arg newvalue 'c' \\ 'if .values | index($newvalue) then . else .values += [$newvalue] end' How It Works Output Object Unchanged echo '{\"values\": [\"a\", \"b\"]}' | jq '.' Add Value to Array inside Object echo '{\"values\": [\"a\", \"b\"]}' | jq --arg newvalue 'c' '.values += [$newvalue]' Duplicate If we add a value that is already in the array, we end up having it twice. echo '{\"values\": [\"a\", \"b\"]}' | jq --arg newvalue 'a' '.values += [$newvalue]' Check If Already Exists Conditional Check If Value Already Appears echo '{\"values\": [\"a\", \"b\"]}' | jq --arg newvalue 'c' '.values | index($newvalue)' null echo '{\"values\": [\"a\", \"b\"]}' | jq --arg newvalue 'a' '.value",
+      "date": "2026-03-24"
+    }
+  ]
+}

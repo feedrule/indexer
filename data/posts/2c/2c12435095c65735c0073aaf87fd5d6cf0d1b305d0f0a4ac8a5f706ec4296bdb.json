@@ -1,0 +1,23 @@
+{
+  "url": "https://oleb.net/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://oleb.net/2025/git-mv-case-change/",
+      "title": "Use 'git mv' to record filename case changes in Git",
+      "description": "After my previous post Tracking renamed files in Git , here’s another entry in my ongoing series “I thought git mv was useless but I was wrong”. This one’s especially relevant to users on macOS and Windows, where the file system is case-insensitive by default. More precisely, APFS on macOS is case-insensitive but case-preserving by default. That is, A.TXT and a.txt refer to the same file (and these two cannot coexist in the same directory), but the file system records the filename exactly as you entered it. If you’re on a such a file system and change the case of a filename, Git will not record the new name — unless you use git mv to perform the renaming. Demo 1. Without git mv (bad) Note: I tested this on macOS with the default APFS (case-insensitive) file system. You’ll get different results if your file system is case-sensitive. Let’s create a fresh repository and commit a single file named A.txt : mkdir testrepo cd testrepo git init echo \"Hello\" > A.txt git add . git commit -m \"Cre",
+      "date": "2025-12-16"
+    },
+    {
+      "link": "https://oleb.net/2025/git-file-renaming/",
+      "title": "Tracking renamed files in Git",
+      "description": "Git famously doesn’t track file renames. That is, Git doesn’t store the information “file A has been renamed to B in commit X”. Instead, Git stores snapshots of the repository at each commit. It then uses a (customizable) heuristic during diffing to guess at likely renames: “File B in commit X is new, and file A has been deleted. B is 90 % identical to A’s previous contents, so A was probably renamed to B.” This behavior is very much by design: Git FAQ: Why does Git not “track” renames? Linus Torvald’s explanation why Git doesn’t track renames (2005-04-15) ( archived copy ) Linus Torvald’s email is worth reading. It’s well-reasoned and I agree with his arguments: Tracking renames is a superficial solution that fixes only part of the actual problem: how do you track the history of a particular piece of information, which may be much smaller (a single line) or larger (the design of an entire subsystem) than a file, depending on context. Shifting the task of history tracking from commit t",
+      "date": "2025-12-16"
+    },
+    {
+      "link": "https://oleb.net/2024/swift-toolchains/",
+      "title": "Building with nightly Swift toolchains on macOS",
+      "description": "The Swift website provides nightly builds of the Swift compiler (called toolchains) for download . Building with a nightly compiler can be useful if you want to check if a bug has already been fixed on main, or if you want to experiment with upcoming language features such as Embedded Swift, as I’ve been doing lately . A toolchain is distributed as a .pkg installer that installs itself into /Library/Developer/Toolchains (or the equivalent path in your home directory). After installation, you have several options to select the toolchain you want to build with: In Xcode In Xcode, select the toolchain from the main menu (Xcode > Toolchains), then build and/or run your code normally. Not all Xcode features work with a custom toolchain. For example, playgrounds don’t work, and Xcode will always use its built-in copy of the Swift Package Manager, so you won’t be able to use unreleased SwiftPM features in this way. Also, Apple won’t accept apps built with a non-standard toolchain for submissi",
+      "date": "2024-06-15"
+    }
+  ]
+}

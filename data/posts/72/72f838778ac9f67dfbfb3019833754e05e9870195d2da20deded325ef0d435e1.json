@@ -1,0 +1,23 @@
+{
+  "url": "https://nytpu.com/gemlog/atom.xml",
+  "posts": [
+    {
+      "link": "https://nytpu.com/gemlog/2026-03-18",
+      "title": "Fancy Curl Sites",
+      "description": "--> So a good while ago I added a fun curl version of my site, meant for viewing in the terminal. Try running these commands! curl nytpu.com/gemlog/2026-03-18 # or curl nytpu.com (sorry Windows users, not my fault that ANSI escape codes are disabled-by-default in cmd.exe . And not my fault that in Powershell you have to use curl.exe instead of curl because Powershell inexplicably aliases that to Invoke-WebRequest .) I posted about it a bit on the Fediverse, but otherwise didn't elaborate much on it becuase I figured it was fairly self-explanatory. But I've had a handful of people ask me how I did it, so I decided it might actually be worth it to write a post about how I did it (…like seven months late). I should note this idea came from trinkey's ( curl trinkey.com ) and strongsand's ( curl proot.party ) curl sites, I didn't come up with it myself. Even though I did go about it quite a bit differently from them, all credit for the very cool idea goes to them. (UPDATE: unfortunately nei",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://nytpu.com/gemlog/2025-12-21",
+      "title": "ELF Crimes: Program Interpreter Fun",
+      "description": "--> For reasons I don't even remember, I was reading about the details of the ELF executable format , and stumbled across the program interpreter functionality used for dynamic linking. Immediately I was struck by one of the more cursed and yet simultaneously pedestrian ideas I've had, but we'll get back to that. For those unacquainted (because who is?), the ELF standard specifies a PT_INTERP type of program segment, which is what makes dynamic linking work. The PT_INTERP segment contains a single string that specifies a hardcoded path to the dynamic linker/loader (the interpreter ), typically /lib64/ld-linux-x86-64.so or such. When present, it tells the OS loader that the program can't be executed as-is. It first needs to run the dynamic linker found at that path, which will go load all the dynamic libraries into memory and then update the addresses referenced by the executable to the libraries' locations in memory. Then it can run the original executable like would've normally been d",
+      "date": "2025-12-21"
+    },
+    {
+      "link": "https://nytpu.com/gemlog/2025-09-02",
+      "title": "Text Encoding Concerns in Ada",
+      "description": "--> I wrote a very long reply to someone on the Comp.Lang.Ada Usenet newsgroup about handling text encoding in Ada, which is important information for modern programs and is very poorly documented; so I figured I should duplicate the reply here for posterity. I was replying to this post, archived here. It has an amusing large collection of quotes of people talking about the issues with text encoding in Ada, and then asks how they should handle text encoding for their speicfic project. I've written about this at length before because it's a major pain point; but I can't find any of my old writing on it so I've rewritten it here lol. I go into extremely verbose detail on all the recommendations and the issues at play below, but to summarize: You really should use Unicode both in storage/interchange and internally Use Wide_Wide_<> internally everywhere in your program Use Ada's Streams facility to read/write external text as binary, transcoding it manually using UTF_Encoding (or custom im",
+      "date": "2025-09-02"
+    }
+  ]
+}

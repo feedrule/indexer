@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.healthchecks.io/feed/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.healthchecks.io/2026/10/status-updates-october-2026/",
+      "title": "Status Updates, October 2026",
+      "description": "Long time no post! Here are some updates of what’s been going on. Database Backups I switched from logical database backups using pg_dump to physical backups using pg_basebackup . Sometime in July I was starting to get monitoring notifications about delays in the alert sending process. I was getting them once per day, at the same time as when the database backup runs. It was not hard to connect the dots. I investigated the problem and found a query that was getting progressively slower if executed while the backup runs. The query was using a frequently updated index which was not being cleaned up during pg_dump . As the database size was steadily growing, pg_dump runs were taking longer and longer, the index had time to become more and more bloated towards the end of each backup run, and the affected query was becoming more and more inefficient. I experimented with taking the backups on a standby instead of the primary, but this does not solve anything if the database uses the “ hot_st",
+      "date": "2026-10-13"
+    },
+    {
+      "link": "https://blog.healthchecks.io/2026/06/about-the-sms-pumping-attack-on-may-26-27/",
+      "title": "About the SMS Pumping Attack on May 26-27",
+      "description": "On May 27, I woke up to an email that said “Your Twilio account is suspended and will continue to be charged”. Top of the morning! I then found out that for the past ~12 hours, somebody had been mass-creating accounts on Healthchecks.io and sending 5 SMS messages (the allowed limit for free accounts) from each. By the time I found out, they had sent ~8000 messages to random Moroccan phone numbers and added ~$1800 to our Twilio bill. The Twilio account is configured to automatically add funds from our payment card in $250 increments when funds run low. This had been going on for a while until the card’s daily spending limit was reached and an auto-recharge failed. The funds then ran out completely, and the Twilio account got suspended. First things first: I changed the SMS limit for future free accounts from 5 to 0; I deleted the mass-created accounts; I added funds to the Twilio account to get SMS, WhatsApp, and phone call notifications working again. Then I went through the logs to be",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://blog.healthchecks.io/2026/04/healthchecks-io-now-uses-self-hosted-object-storage/",
+      "title": "Healthchecks.io Now Uses Self-hosted Object Storage",
+      "description": "Healthchecks.io ping endpoints accept HTTP HEAD, GET, and POST request methods. When using HTTP POST, clients can include an arbitrary payload in the request body. Healthchecks.io stores the first 100kB of the request body. If the request body is tiny, Healthchecks.io stores it in the PostgreSQL database. Otherwise, it stores it in S3-compatible object storage. We recently migrated from a managed to a self-hosted object storage. Our S3 API is now served by Versity S3 Gateway and backed by a plain simple Btrfs filesystem. The Managed Options In 2022, while implementing ping request body offloading to object storage , I was evaluating which object storage provider to use. AWS S3 has per-request pricing, which would make it expensive-ish for Healthchecks.io usage patterns (frequent PutObject S3 operations, one operation per every large-enough ping request). Also, AWS being subject to the CLOUD Act, Healthchecks.io would need to encrypt data before handing it off to AWS, which would add co",
+      "date": "2026-04-17"
+    }
+  ]
+}

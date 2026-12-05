@@ -1,0 +1,23 @@
+{
+  "url": "https://snehal.ai/feed.xml",
+  "posts": [
+    {
+      "link": "https://snehal.ai/looped-transformers/",
+      "title": "Run It Again: Looped Transformers and the Third Way to Spend Compute",
+      "description": "Between November 17 and November 23, 2026, three labs shipped language models that run some of their layers more than once per token: SenseTime’s SenseNova-Loop-9B, Thinking Machines’ Inkling 2 Mini, and Z.ai’s 750B-scale GLM-5.4. Two months earlier, reporting tied OpenAI’s GPT-6 Astra to the same trick. The idea had sat in papers since 2018. It reached production in about a quarter. A looped transformer stores a block of layers once and applies it several times, feeding each pass’s hidden states into the next. You get the serial depth of a deep network from the checkpoint of a smaller one. You pay for it in compute per token, KV cache and training cost, and most of 2026’s research has gone into shrinking those bills. Stored Layers vs Executed Layers In a standard decoder, the layers you store and the layers you run match one to one: forty-eight on disk, forty-eight per token. A looped model breaks that. Most looped LMs share a three-part layout the recurrent-depth literature calls pre",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://snehal.ai/text-classification-history/",
+      "title": "From Bag-of-Words to Jev: How Text Classification Got Here",
+      "description": "The first question I got after the Jev post was a fair one: “Isn’t this just a glorified classifier?” Yes, and that’s the interesting part. Text classification is one of the oldest problems in NLP. Spam filters were doing it in 1998. So why did a classifier with a nice API become the most talked-about model release of the month? The answer only makes sense if you know what each generation of classifier got wrong. Every method below was the best available answer for a while. Each one hit a wall that was obvious only in hindsight, and the next method was usually a direct fix for that wall: word order, then synonyms, then context, then the need for labeled data, then the cost of generating text just to deliver a label. Jev is the latest step in that chain, and it inherits the whole lineage. Think of this post as a field notebook. Follow each method through how it worked, where it broke, and the idea that came next. Jump to an era in the map above, or explore all twelve methods in the inde",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://snehal.ai/jev-explained/",
+      "title": "Jev and System One Models: The Decision Without the Paragraph",
+      "description": "A lot of the GenAI workflows I’ve worked on follow the same pattern: give a model some context, ask it to return JSON, parse the response, and use a field to decide what happens next. Take invoice processing. The model reads the invoice and returns something like {\"requires_review\": true} . The application parses that response and routes the invoice for review. We go through this whole process of generating and parsing text just to get a decision that an if statement can use. Every one of those output tokens costs latency and money, and the JSON is a liability of its own: it arrives malformed, or it carries an enum value your switch statement has never heard of. We built a cottage industry of constrained decoding, retry loops, and schema validators around one mistake, which is that we asked a text generator for something that was never text. Jev returns the decision instead. TypeSafe AI’s first System One model takes context and questions, then hands back typed judgments with probabili",
+      "date": "2026-09-16"
+    }
+  ]
+}

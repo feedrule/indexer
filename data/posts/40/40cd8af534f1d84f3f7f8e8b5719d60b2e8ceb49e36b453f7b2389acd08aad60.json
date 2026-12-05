@@ -1,0 +1,23 @@
+{
+  "url": "https://rushed-reflections.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://rushed-reflections.bearblog.dev/sixteen-branches-is-all-you-get/",
+      "title": "Sixteen branches is all you ... get?",
+      "description": "In my last post I experimented with the unlikely macro from the Linux kernel and learned about how compilers organize instructions to improve performance. I also had originally assumed that these macros were for influencing branch prediction values, but that was actually not the case! I decided to go learn a bit about branch prediction and stumbled on this awesome video by BitLemon . In his video he shows a progression of simple branch prediction algorithms to more complex ones, describing how they generally rely on the CPU \"caching\" the recent history of branches to help guide future guesses on which branches will be taken. Naturally the best way for me to build intuition about this is to try and experiment with it, and thus this blog post was born :) Let's do a quick experiment to see if we can find out how much \"memory\" our CPU has (hint: it comes to around sixteen branch decisions, hence the title!) Experiment setup - how we can measure impact of branch prediction Alright so the ba",
+      "date": "2026-09-01"
+    },
+    {
+      "link": "https://rushed-reflections.bearblog.dev/an-unlikely-experiment/",
+      "title": "An unlikely experiment",
+      "description": "There are so many great places to learn about out there on the internet, and one of those great places is the legendary Linux Kernel. If you stumble around some of that codebase (even if you don't understand much) you might see an interesting pattern littered throughout: if ( unlikely ( condition_that_does_not_happen_much )) { // do thing } else { // do more common thing } What is this mysterious unlikely ? Why do we need to tell the computer that something is unlikely , and what does that even do? It turns out that this simple statement can end up having a huge benefit to performance (or detriment, if used improperly). Let's see if we can understand this a bit, so that we can in turn improve our own programs :) What is unlikely ? The definition of unlikely is actually a simple macro: #define unlikely(e) __builtin_expect(!!(e), 0) It takes in an operand e which is passed to __builtin_expect along with 0 . __builtin_expect is a special function that just annotates an expression to tell",
+      "date": "2026-08-23"
+    },
+    {
+      "link": "https://rushed-reflections.bearblog.dev/whats-an-event-loop-anyways/",
+      "title": "What's an event loop anyways?",
+      "description": "Event loops are a paradigm for processing events different than your typical single-threaded or multi-threaded application. Your request gets broken down into async \"events\" that are executed in a loop to improve performance and minimize synchronization across threads. It is famously used by Node.js as the backbone of their event processing and also by several other technologies like Redis and Nginx . In this article I'll explain the reason for why this paradigm was created and what it tries to optimize. By the end you'll come out a little wiser, and know more than just \"don't block the event loop\" :). Motiviation - why event loops? To understand why we need event loops we will explore a simple but key example. Take this straightforward HTTP request code, which sends a request and then tries to read the response from the socket: def send_http_request_GET ( domain : str , request : str ) -> HttpResponse : socket_fd = get_socket_for_domain ( domain ) write_res = os . write ( socket_fd ,",
+      "date": "2026-08-20"
+    }
+  ]
+}

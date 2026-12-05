@@ -1,0 +1,23 @@
+{
+  "url": "https://asymmetric.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://asymmetric.github.io/2026/10/07/fixpoint/",
+      "title": "Fixpoint in NixOS",
+      "description": "It took me a while to finally get how fixpoint works in NixOS 1 . I’ve worked in a couple functional languages before Nix (Elixir, some Erlang), but the concept of fixpoint has never come up. Maybe it’s more common in Haskell-land? Not sure. In any case, in NixOS the concept comes up with regards to the module system, and it can be a bit inscrutable. You can totally /use/ the modulue system without ever fully understanding what a fixpoint is, and how it applies to the module system specifically – in fact, that’s exactly what I did.. until now! A fixpoint is a value x that satisfies this self-referential equation: x = f(x) . For example, given this function: f = self : { a = 1 ; b = self . a + 1 ; c = self . b + 10 ; } the fixpoint for f is the attrset { a = 1; b = 2; c = 12; } , because it’s the only value that, when passed to f , sastisfies x = f(x) . So far so good. But how is this practically useful, with regards to the module system? As you might know, one of the observable propert",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://asymmetric.github.io/2021/05/31/remote-nix-builder/",
+      "title": "Evaluating the security implications of a company-wide Nix remote builder",
+      "description": "I am trying to test nix’s security properties in this scenario: A company with a remote Nix builder N users have ssh write access to the remote builder A user’s local machine is compromised, with the attacker having root access The attacker cannot SSH to the remote builder without user interaction (e.g. because of a YubiKey-backed SSH key) The builder is also used as a binary cache Question : can the attacker distribute tampered store paths to the rest of the company? To test this scenario, I’m trying to tamper my own store paths :). What I did: remount the store as read-write: mount -o remount,rw /nix/store nix build nixpkgs#hello tamper with nixpkgs#hello : echo foo > /nix/store/hkgpl034l6c5zgzhks2dyp7p41z6qyc4-hello-2.12/bin/hello If I now try to copy this path to a remote store, I get the following: nix copy --to ssh://foobar /nix/store/hkgpl034l6c5zgzhks2dyp7p41z6qyc4-hello-2.12 copying path '/nix/store/hkgpl034l6c5zgzhks2dyp7p41z6qyc4-hello-2.12' to 'ssh://foobar' error: hash mis",
+      "date": "2021-05-31"
+    },
+    {
+      "link": "https://asymmetric.github.io/2019/12/21/nixos-rebuild/",
+      "title": "What happens when you run nixos-rebuild",
+      "description": "nixos-rebuild is the command you run to bring your system’s configuration in line with /etc/nixos/configuration.nix . What happens behind the scenes is the following: Your system configuration is evaluated This typically means evaluating /etc/nixos/configuration.nix in the context of a set of packages. The set of packages is the one pointed to by the NIX_PATH variable – specifically, the part after nixpkgs= : ❯ echo $NIX_PATH /home/asymmetric/.nix-defexpr/channels nixpkgs = /nix/var/nix/profiles/per-user/root/channels/nixos nixos-config = /etc/nixos/configuration.nix /nix/var/nix/profiles/per-user/root/channels Packages are downloaded/built including nix itself! That’s why you see two building/downloading sections A system profile is created System profiles are directories in the nix store encapsulating a snapshot of the system state: system-wide binaries kernel options files in /etc manpages shared libraries … A system profile store path could look something like /nix/store/a50aw2gj9d",
+      "date": "2019-12-21"
+    }
+  ]
+}

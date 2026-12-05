@@ -1,0 +1,23 @@
+{
+  "url": "https://drewsrobots.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://drewsrobots.blogspot.com/2026/10/a-few-additional-features-and-future-of.html",
+      "title": "A few additional features, and the future of this project.",
+      "description": "Since finishing the bitmap mode, I've been experimenting with a few other features for the project. These are mostly unfinished and still being tested, and I wouldn't count on them to work as is in the code. For reasons I'll explain later, I don't know at this point if these ever will be completed. The first feature I worked on implementing for a while is a affine transform background layer. This layer takes over the memory spaces normally used for the two background tile layers, and creates instead a single layer of 128 x 128 tile layer, which can then be stretched, rotated, or otherwise deformed by multiplication by an affine transformation matrix. This feature was directly inspired by the Mode 7 graphics on the SNES, which can be used for various pseudo-3D effects. I wanted to see if I could make this work, and I figured it would be possibly useful for certain games and graphical effects. The affine tile map is larger than the normal tile maps would be, and takes up the memory that",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://drewsrobots.blogspot.com/2026/10/additional-feature-bitmap-mode.html",
+      "title": "Additional feature: Bitmap mode",
+      "description": "With the basic graphics and sound functionality done, and plenty of logic space left in the FPGA, I started to think about what else I could make this chip do. Having a bitmap mode would be nice, as there are many things this could be used for that can’t be easily done with tile and sprite graphics. Could I squeeze a bitmap mode into this project? The first problem is that there were only four line buffers available, and I really didn’t want to add a fifth. Instead, I gave the graphics mode register some additional functionality, and attached some logic to it beyond simply enabling the individual engines. Previously the graphics chip had four individual engines in it (text, tile A, tile B, and sprite). I added a field for a fifth, but also ensured that only four would be permitted to be active at a time, and added mapping logic to rearrange the connections between the engines and the line buffers, so that each of the maximum of four enabled engines would still have its own line buffer.",
+      "date": "2026-10-26"
+    },
+    {
+      "link": "https://drewsrobots.blogspot.com/2026/10/a-sample-game-making-pac-man-from.html",
+      "title": "A sample game: making Pac-Man from scratch",
+      "description": "With working graphics, sound, and a fast Basic interpreter, I needed a real demonstration program to show what the system could do. I decided to re-create a version of Pac-Man, similar to the original arcade game but with a few tweaks and modifications. First, I set about re-creating the game map, using one of the tile engines. The original playfield graphics were easy to find online, already in the form of 8x8 tiles which my tile engine code could easily work with. My tile engine only needed a few tiles to build up the entire maze, as the per-tile flip and rotate feature greatly reduced the amount of raw graphics needed. The dozen or so map tiles needed, in a simple tile editor program I created for this project. The shape of the map would not be the same, as the original Pac-Man game had a vertically oriented screen, while I was working with a conventional horizontally oriented screen. Rather than try to use the original playfield map, I decided to just create a new horizontally orie",
+      "date": "2026-10-21"
+    }
+  ]
+}

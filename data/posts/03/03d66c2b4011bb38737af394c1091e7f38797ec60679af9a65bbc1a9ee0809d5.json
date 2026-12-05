@@ -1,0 +1,23 @@
+{
+  "url": "https://www.nicoespeon.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.nicoespeon.com/en/2026/03/decoding-arrays-with-zod/",
+      "title": "The Proper Way to Decode Arrays (with Zod)",
+      "description": "z.array(SomeSchema) is the go-to way to validate arrays in Zod. But it has a catch: if any item fails parsing, the whole array is rejected. All valid or nothing. And that’s a scenario that comes up more often than you’d think: An inconsistent third-party API sends one oddly-shaped item in a list of 50 Your backend introduces a breaking change on one field, and suddenly your entire UI is blank I recently read The Proper Way to Decode Arrays by Lucas Barake, which tackles exactly this problem. The solution uses Effect Schema , and it works! But I really like to go where my teammates are. Effect has a steep learning curve, and most teams I work with are already using Zod. So I wondered: can we do the same thing without reaching for another library? Turns out, yes. In about 10 lines. The helper import { z } from 'zod' const DROPPED = Symbol ( 'dropped' ) function arrayFromFallible < T extends z . ZodType > ( schema : T ) { return z . array ( schema . catch ( DROPPED as never ) ) . transfor",
+      "date": "2026-03-24"
+    },
+    {
+      "link": "https://www.nicoespeon.com/en/2020/10/how-to-export-git-history-pdf",
+      "title": "How to export git history in PDF",
+      "description": "A friend recently asked me if I knew a trick to generate a somehow clean PDF of a git history, as he needed to share that to a non-technical person. I used to dig into git history a lot to generate git graphs in the browser (although I don’t maintain this project anymore). So I know some tricks indeed. The git CLI is a goldmine that’s overlooked. You can retrieve many things from git log , as long as you play around with the options. Generate a PDF from git history The first step is to generate a text file from the logs: git --no-pager log --graph --all --oneline > git-history.txt Then, you can either convert that .txt into a PDF using an online service (if data is not sensitive): http://www.convertfiles.com/converter.php Or you can use libreoffice if you don’t want to send your history to some online web converter (thank you @mcassard 👍): libreoffice --convert-to \"pdf\" git-history.txt Let’s decompose the git command I think this is a good excuse to learn some git options. These can be",
+      "date": "2020-08-16"
+    },
+    {
+      "link": "https://www.nicoespeon.com/en/2020/10/prevent-vscode-extensions-automatic-updates/",
+      "title": "Prevent VS Code extensions from updating automatically",
+      "description": "If you use VS Code, you certainly have a couple of extensions installed. These extensions have a version number that looks like SemVer : vX.Y.Z. How X, Y, and Z evolve is totally up to the extension author. Good extensions usually provide a Changelog to understand the difference between 2 versions. At this point, a very legitimate question raises up: when a new version is published, how do you know you need to upgrade? Actually, do you need to upgrade extensions yourself? How do you upgrade a VS Code extension anyway? If you didn’t notice already, I’ve got good news for you: VS Code automatically checks for extension upgrades . If it finds a more recent version, it will install it and update your extension the next time you open the editor. It’s good news because that means you don’t have to think about it , you always get the latest version available. It keeps updating in the background. Now, maybe that’s not the behavior you want. Maybe you’ve got a limited internet bandwidth and you",
+      "date": "2020-08-10"
+    }
+  ]
+}

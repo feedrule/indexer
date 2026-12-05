@@ -1,0 +1,23 @@
+{
+  "url": "https://www.tannerrecord.com/feed/",
+  "posts": [
+    {
+      "link": "https://www.tannerrecord.com/seeding-test-data-in-laravel/",
+      "title": "Seeding With Factories in Laravel",
+      "description": "Yesterday, we talked about how Factories can be used to generate test objects . Going a step further, any time you need to populate your database with test records, Seeders use factories to produces realistic values that match your expected schema. You wire your seeders into database/seeders/DatabaseSeeder.php , and from there a single php artisan db:seed gives you a fully populated database — perfect for onboarding new developers or running your test suite against data that simulates real usage. Here’s what a simple User seeder might look like: namespace Database\\Seeders; use App\\Models\\User; use Illuminate\\Database\\Seeder; class UserSeeder extends Seeder { public function run(): void { // Create a known user for local dev/testing User::factory()->create([ 'name' => 'Test User', 'email' => 'test@example.com', ]); // Generate 50 random users User::factory()->count(50)->create(); } } namespace Database\\Seeders ; use App\\Models\\ User ; use Illuminate\\Database\\ Seeder ; class UserSeeder e",
+      "date": "2026-05-01"
+    },
+    {
+      "link": "https://www.tannerrecord.com/creating-realistic-testing-data/",
+      "title": "Creating Realistic Testing Data With Factories",
+      "description": "When developing an application with Laravel, having consistent test data is important. Whenever you create a new model with a factory via Artisan ( php artisan make:model ), you have the option of creating a factory alongside it by passing the -f option. Factories are where you define the shape of a model (which fields get which type of fake data). Laravel ships with a User factory out of the box at database/factories/UserFactory.php , and it’s a great reference: namespace Database\\Factories; use Illuminate\\Database\\Eloquent\\Factories\\Factory; use Illuminate\\Support\\Facades\\Hash; use Illuminate\\Support\\Str; class UserFactory extends Factory { public function definition(): array { return [ 'name' => fake()->name(), 'email' => fake()->unique()->safeEmail(), 'email_verified_at' => now(), 'password' => Hash::make('password'), 'remember_token' => Str::random(10), ]; } } namespace Database\\Factories ; use Illuminate\\Database\\Eloquent\\Factories\\ Factory ; use Illuminate\\Support\\Facades\\ Hash",
+      "date": "2026-04-30"
+    },
+    {
+      "link": "https://www.tannerrecord.com/database-schema-changes/",
+      "title": "Database Schema Changes",
+      "description": "If you’ve ever had to create custom tables in WordPress, you probably know how frustrating it can be to get the syntax exactly right. It’s much easier now with AI, but it’s still difficult to review. You’re probably looking at something like this: /** * Create audit log table on plugin activation. */ function myplugin_create_audit_log_table() { global $wpdb; $table_name = $wpdb->prefix . 'audit_log'; $charset_collate = $wpdb->get_charset_collate(); $sql = \"CREATE TABLE $table_name ( id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT, user_id BIGINT(20) UNSIGNED NOT NULL DEFAULT 0, event_type VARCHAR(50) NOT NULL, message TEXT NOT NULL,= created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (id), KEY user_id (user_id), KEY event_type (event_type), KEY created_at (created_at) ) $charset_collate;\"; require_once ABSPATH . 'wp-admin/includes/upgrade.php'; dbDelta( $sql ); update_option( 'myplugin_audit_log_db_version', '1.0.0' ); } register_activation_hook( __FILE__, 'myplugin_cre",
+      "date": "2026-04-24"
+    }
+  ]
+}

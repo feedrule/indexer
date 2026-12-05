@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.sly.so/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://sly.so/blog/actually-the-100-microsecond-safety-net-was-the-bug.html",
+      "title": "Actually, the 100 Microsecond Safety Net Was the Bug, and What Rebuilding the Measurement Taught Us About Broadcast Channels",
+      "description": "Twenty threads calling recv() on a broadcast channel burned roughly a quarter of a CPU on an idle machine. The library's own README warned about it. The cause was a single constant: SPINTIME = 100_000 nanoseconds, used as the timeout on thread::park_timeout . Every parked thread woke ten thousand times a second for nothing. The fix was the smaller part of the problem. Once the idle number was right, the next question was which channel to use. Answering it meant rebuilding the benchmark, because the first harness measured the wrong thing. The work runs from a 100 microsecond constant to a load-aware, audited comparison, through two measurement bugs introduced and caught, a ranking that flipped when threads were pinned, a lockfile that silently selected the wrong dependency version, and a negative result about cache lines. The bug in bus bus is a bounded broadcast channel. One producer writes to a circular ring of seats. Each seat carries a value and a count of how many readers still owe",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://sly.so/blog/actually-aim-where-the-line-will-be.html",
+      "title": "Actually, Aim Where the Line Will Be — Predictive Diff Estimation in a Streaming Edit Card",
+      "description": "⚠️ Banner : this is an engineering log. The geometry figures are measured against the shipped build of the r coding harness on one machine; the timing figures are a property of one provider's delivery pattern and are marked as such. Nothing here is a benchmark of anything but this card. TL;DR: A live diff card has to predict its own height before it has the diff. Its height is decided by the provisional rows drawn mid-stream, the authoritative rows drawn at the settle, and the band that holds the space between them — and for a long time those three were three different answers to one question. Making the card \"never wrong\" meant collapsing them into one geometry, and the estimator that checks the collapse is the measure of a union of intervals, not a sum of per-hunk bounds . The last part is the one I would keep: the instruments that were supposed to prove the card never wrong were themselves unable to fail. There is an old archer's problem in this. You do not aim at where the target i",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://sly.so/blog/actually-simulation-bias-is-real.html",
+      "title": "Actually, Simulation Bias Is Real — Models Live in Training, Runtime Is Where They Break",
+      "description": "Models are trained in simulation. That sounds obvious until you watch a model fail in runtime. Note on framing : “simulation bias” as used here is a proposed unifying label for three related but distinct failure modes. It is not a settled term of art — the cited papers treat these issues separately, and the label is an editorial lens, not a claim of consensus. The three: Offline training signals. The objective is a static proxy — a reward model trained on comparisons, or an LLM asked to stand in for the environment — rather than a live consequence of acting. The sim-to-real transfer gap. A clean, deterministic simulator is not the deployment environment: real APIs time out, rate-limit, return partial failures and reorder their results. Simulation-versus-execution divergence. The model’s own imagined execution of a computation diverges from what the interpreter actually does. They share one mechanism — gradient descent optimizes for plausible text traces, and nothing in the loop charges",
+      "date": "2026-10-09"
+    }
+  ]
+}

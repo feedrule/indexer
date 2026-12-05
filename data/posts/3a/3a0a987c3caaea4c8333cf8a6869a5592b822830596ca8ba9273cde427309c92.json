@@ -1,0 +1,23 @@
+{
+  "url": "https://nikiforovall.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://nikiforovall.blog/dotnet/2026/10/17/noisy-neighbor-adaptive-rate-limiting.html",
+      "title": "Noisy Neighbors and Adaptive Rate Limiting in .NET",
+      "description": "TL;DR : Your workers share an API quota, and you cannot see its limit. Then another client starts to eat part of it. A fixed client-side limit is wrong in both directions. Set it high and you collect 429s. Set it low and you leave quota on the table. Nall.RateLimiting.Adaptive sets the rate of each HttpClient from what the server sends back. I built a small Aspire app to watch this happen for real. Three workers, a k6 “noisy neighbor” and a Grafana dashboard. When the neighbor shows up, the workers back off. When I add two more workers, all five split what is left. Source : github.com/NikiforovAll/adaptive-rate-limiting-dotnet The problem Many APIs hand out quota per tenant or per app, not per process. Microsoft Graph and SharePoint work this way. All your background workers draw from one pool. So does every other client in the same tenant, and you do not control those. A fixed client-side limit looks safe until you notice the right number keeps moving: The neighbor is quiet. Your low",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://nikiforovall.blog/ai/2026/10/02/claude-code-hub-1-0.html",
+      "title": "Claude Code Hub 1.0: Your Own Command Center",
+      "description": "TL;DR : Claude Code Hub 1.0 is out. You run Claude Code sessions inside the hub now, in a terminal next to the Kanban board. You drive all of it from the keyboard. And every tool in it is yours to change. Patch a few lines, fork the source, or write a new app with its own tab. Or install the hub-builder skill and ask Claude to do it for you. Source : github.com/NikiforovAll/claude-code-hub . Docs: nikiforovall.blog/claude-code-hub . npx claude-code-hub --open What was missing In April I introduced the hub . It put four of my Claude Code tools in one window, Kanban, Marketplace, Cost, and Memory, and that ended the tab juggling. Two things still bugged me. Claude Code itself lived somewhere else. The board showed what an agent was doing, but to answer it I went looking for the right terminal. I watched in one window and typed in another. And the tools were mine, not yours. If you wanted the session list to look different, you opened an issue and waited for me. That is a bad deal for the",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://nikiforovall.blog/ai/2026/09/13/redline.html",
+      "title": "Redline: Claude Code Review with a Human in the Loop",
+      "description": "TL;DR : Redline is a two-way code review between you and Claude Code, inside VS Code. Claude posts its review of a diff as comment threads on the lines. You answer, add your own threads, and click Submit. The Claude Code session wakes, works through every thread, edits the code, and replies in the thread. It is a VS Code extension plus a Claude Code plugin, local only, no account. Source : github.com/nikiforovall/redline . Docs: nikiforovall.blog/redline . Problem: chat on one side, code on the other Claude finishes a change and prints a summary. Then you open VS Code and read the diff cold. File by file, in whatever order the source control view sorts them, with no pointer to where the design decision is and which hunks are plumbing. Chat knows why the change looks the way it does. The editor shows what changed. You are the link between the two, and you hold that link in your head. So the review is unprepared, and unprepared reviews get skipped. I know this because I skip them. I read",
+      "date": "2026-09-13"
+    }
+  ]
+}

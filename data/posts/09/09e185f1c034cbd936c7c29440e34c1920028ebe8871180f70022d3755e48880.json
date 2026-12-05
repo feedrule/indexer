@@ -1,0 +1,23 @@
+{
+  "url": "https://calder-ty.com/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://calder-ty.com/blog/ptrace-stop-states/",
+      "title": "Ptrace Stop States",
+      "description": "ptrace is the linux system call and API that underlies debuggers on linux. It allows one process to monitor a (usually) child process, as well as intercept signals and query things like register state of the process. A key concept of ptrace is that certain operations are only available when the traced process (the “tracee”) is in a “stopped” status. You cant inspect registers, modify or read memory while the tracee is running. So it is important to know when a debug target is running or not. That is fairly simple to do, as it is just a matter of a waitpid call. However, once a thread is stopped, it’s not so simple, certain actions, particularly continuing the process are influenced by what kind of ‘stopped state’ the tracee is in. There are several different stopped states, but the main ones are: signal-delivery-stop , system-call-stop , group-stop and ptrace-event-stop . Unfortunately ptrace is an old API and many of these stops seem to have been cobbled on over time, making it a non",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://calder-ty.com/blog/zig-sentinel-types/",
+      "title": "Reading zig types",
+      "description": "Zig, like many ‘modern’ languages uses postfix typing. This means that when you declare a variable, the type of the variable goes after the name. So you see: const is_foo : bool = true ; Here we see that is_foo has the type of boolean variable. This postfix annotation is in contrast to prefix annotation where the type comes before the name. You will see this in languages like C. bool isFoo = true ; However, a further nice feature of zig’s type system is that it is almost strictly read from left to right. This means that when you read zig code, you can grasp your types in a natural way (or at least natural if you are used to reading from left to right). For example, lets take a look at the following type: const bar : [ 20 ] * * u32 = undefined ; This can be pronounced as “bar is an array of 20 pointers to pointers to u32’s”. I don’t think i’m overstating how nice it is. When it is easy to name what things are, it makes our ability to reason about them easier. And when the names are read",
+      "date": "2025-09-13"
+    },
+    {
+      "link": "https://calder-ty.com/blog/page-allocator/",
+      "title": "Zig for the Uninitated: The Page Allocator",
+      "description": "The Page Allocator Well the day has finally arrived. We now begin to discuss the page allocator. I want to start with the page allocator partly because it’s the most um simple allocator that is in the zig standard library but also because it’s one of the most basic allocators. So what is the page allocator? Well simply put (but maybe not helpfully) the page allocator allocates pages. The question then is what is a page? For that we need to go back and talk about the process memory segments . If you remember from the very first post that I made in Zig for the Uninitiated I talked about processes and how their memory is laid out. Different parts of a process go into “segements” of memory such as code , the heap and the stack . There are other possible segments, but for right now we’re going to talk about these three. When a process is created, the Operating System gives it it’s Own “virtual address space”. This allows compilers to generate addresses to known locations in the program (for",
+      "date": "2024-11-30"
+    }
+  ]
+}

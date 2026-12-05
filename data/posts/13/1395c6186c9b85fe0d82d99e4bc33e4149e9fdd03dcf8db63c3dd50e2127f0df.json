@@ -1,0 +1,23 @@
+{
+  "url": "https://financial-hacker.com/feed/",
+  "posts": [
+    {
+      "link": "https://financial-hacker.com/the-market-regime-filter/",
+      "title": "The Market Regime Filter",
+      "description": "The market changes all the time. Sometimes it trends, sometimes it oscillates, sometimes it goes sidewards. Trading systems that do not react on market regime change will bring uncomfortable times for their traders (and their wallets). In TASC 9/2026, Gaetano Di Prima and Fabio Baruffa provide a solution. Their market regime filter consists of three components for detecting trend, volatility, and credit spread. Does this filter improve trading? Although the 3 detectors are not this complex, the authors provided 9 pages Python code for realizing them. Python is an effective language, but not so for financial indicators. Neither I, nor Claude or ChatGPT did really want to convert 9 pages of code, so I programmed the three detectors from scratch. This took five minutes: int marketDir(int TimePeriod) { asset(\"SPY\"); return priceC() > SMA(seriesC(),TimePeriod); } int marketVolatility() { return assetPrice(\"VIX\") < assetPrice(\"VIX3M\"); } var marketCC(int TimePeriod) { var Ratio = assetPrice(",
+      "date": "2026-07-04"
+    },
+    {
+      "link": "https://financial-hacker.com/implementing-robert-pardos-ranger-system/",
+      "title": "Evaluating Robert Pardo’s Ranger System",
+      "description": "There are traders who became famous due to winning competitions, inventing indicators, managing large funds, or having lucky years. Robert Pardo became known for changing the way trading strategies are optimized and tested. And he gained further fame for the trading systems that he developed over the last 30 years for large investment firms. His latest development, Ranger , produced spectacular returns in the past years, despite the turbulent markets. Is this the one system to rule them all? I knew Robert Pardo as the author of a well known trading book that’s also mentioned in Zorro’s book list . Long before algorithmic trading was widely used, Pardo was thinking about the practical problems that every system developer still faces today: How can you distinguish a robust trading system from a system that has a beautiful backtest, but will go belly-up when exposed to the live market? Pardo’s solution, described in his book, was Walk-Forward Analysis . The idea sounds almost obvious: Opt",
+      "date": "2026-06-16"
+    },
+    {
+      "link": "https://financial-hacker.com/the-autotune-filter/",
+      "title": "The AutoTune filter",
+      "description": "By the Fourier theorem, any price curve is a mix of many long-term and short-term cycles. Once in a while a dominant market cycle emerges and can be exploited for trading. In his TASC 5/2026 article, John Ehlers described an algorithm for detecting such dominant cycles, using them to tune a bandpass filter, and creating a profitable trading system. Here’s how to do it. Ehlers’ Easylanguage code from the TASC article can be directly converted to C for Zorro. ChatGPT does the job in a few seconds. First, the cycle detector: var MinCorr, Filt; var AutoTune(vars Data,int Window) { Filt = HighPass3(Data,Window); vars HP = series(Filt); var Corr[256]; int Lag, J; for(Lag = 1; Lag <= Window; Lag++) { var Sx = 0., Sy = 0.; var Sxx = 0., Sxy = 0., Syy = 0.; for(J = 0; J < Window; J++) { var X = HP[J]; var Y = HP[Lag + J]; Sx += X; Sy += Y; Sxx += X*X; Sxy += X*Y; Syy += Y*Y; } var Den1 = Window*Sxx - Sx*Sx; var Den2 = Window*Syy - Sy*Sy; Corr[Lag] = (Window*Sxy - Sx*Sy) / sqrt(fix0(Den1*Den2));",
+      "date": "2026-04-17"
+    }
+  ]
+}

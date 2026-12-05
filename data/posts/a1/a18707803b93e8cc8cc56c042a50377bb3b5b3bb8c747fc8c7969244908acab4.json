@@ -1,0 +1,23 @@
+{
+  "url": "https://brainsik.net/index.xml",
+  "posts": [
+    {
+      "link": "https://brainsik.net/2026/migrating-debian-13-to-systemd-networking/",
+      "title": "Migrating Debian 13 to Systemd Networking",
+      "description": "Part of the journey to a new Linux home server includes migrating from Docker to rootless Podman. After much smashing of head into wall, I found it’s a lot easier to make rootless containers do nice things 1 if the network is being managed by systemd instead of the older ifupdown ( /etc/network/interfaces ) system. The process breaks down to: Create systemd network config. Enable the new networking service / disable the old. Install systemd-resolved. Reboot. Configuration files This is what my /etc/network/interfaces file looked like: allow-hotplug enxa1b2c3d4e5f6 iface enxa1b2c3d4e5f6 inet dhcp post-up ip link property add dev enxa1b2c3d4e5f6 altname homelan down ip link property del dev enxa1b2c3d4e5f6 altname homelan post-up ip addr add 10.1.1.3/32 dev enxa1b2c3d4e5f6 down ip addr del 10.1.1.3/32 dev enxa1b2c3d4e5f6 post-up ip addr add 10.1.1.4/32 dev enxa1b2c3d4e5f6 down ip addr del 10.1.1.4/32 dev enxa1b2c3d4e5f6 The ip link commands became a .link file and everything else went in",
+      "date": "2026-07-22"
+    },
+    {
+      "link": "https://brainsik.net/2026/serving-a-podman-container-via-tailscale/",
+      "title": "Notes: Serving a Podman Container Via Tailscale",
+      "description": "These are the notes I made while trying to understand how I can serve a Podman container to my Tailnet. This is part of the research I’m doing around migrating from my old home Linux server to a new one. Update 2026-07-11: Added notes on how to use the TS_SERVE_CONFIG env var to configure tailscale serve. Tailscale container Start the Tailscale container: mkdir \" $HOME /ts-test2\" podman run -d --name ts-test2 \\ --cap-add = NET_ADMIN \\ --device = /dev/net/tun \\ -e TS_AUTHKEY = tskey-auth-XXXXX \\ -e TS_HOSTNAME = ts-test2 \\ -e TS_STATE_DIR = /var/lib/tailscale \\ -v $HOME /ts-test2:/var/lib/tailscale \\ docker.io/tailscale/tailscale:latest See the container logs and the status of tailscale: podman logs ts-test2 podman exec ts-test2 tailscale status Nginx container Start the Nginx container connected to the ts-test2 network: podman run -d --name ts-test2-nginx \\ --network = container:ts-test2 \\ docker.io/nginx:latest Watch the container logs: podman logs -f ts-test2-nginx In another termina",
+      "date": "2026-07-08"
+    },
+    {
+      "link": "https://brainsik.net/2025/local-llm-convert-grep-to-caddy-config/",
+      "title": "Using a local LLM to convert grep output to Caddy config",
+      "description": "Today I ran into a great use case for a local LLM: converting grep output into config code. While looking at some metrics for the various websites I run, I noticed this blog (brainsik.net) was suddenly sending 404s for very old URLs used when I was briefly hosted on Tumblr. Those URLs had a format like “/post/[long-number]/title-of-the-post”. IIRC, the long number was the actual identifier and it didn’t matter what text came after. Why these suddenly were being hit after a decade plus, I do not know. When I migrated from Tumblr to my own static setup I added the following to the markdown front matter for posts I created on Tumblr: tumblr_permalink : - http://brainsik.tumblr.com/post/3282351590/bomb-crater-swimming-pools I didn’t want to lose where the original source was, just in case. That came through today. I was able to grep through my posts directory and quickly see everything that had a Tumblr URL. Here’s the truncated output: $ rg 'tumblr.com/post' content/posts/2011-02-14-bomb-",
+      "date": "2025-11-25"
+    }
+  ]
+}

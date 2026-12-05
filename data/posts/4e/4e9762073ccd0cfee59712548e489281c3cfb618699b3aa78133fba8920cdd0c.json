@@ -1,0 +1,23 @@
+{
+  "url": "https://yctct.com/feed.rss",
+  "posts": [
+    {
+      "link": "https://yctct.com/battery-status-cli",
+      "title": "Print battery status on the command-line",
+      "description": "Examples: $ acpi -b Battery 0: Full, 100% $ acpi Battery 0: Charging, 88%, 00:05:20 until charged Try also acpi -V .",
+      "date": "2026-08-18"
+    },
+    {
+      "link": "https://yctct.com/borg-fail-acquire-lock.exclusive",
+      "title": "Borg error: Failed to create/acquire the lock /path/to/repo/lock.exclusive",
+      "description": "When running: $ borg create --stats --progress --compress lz4 -e ~/Downloads/ --exclude-caches /path/to/repo::$(date +\"%Y-%m-%d_%H:%M:%S\") /home/\" the shell printed: Failed to create/acquire the lock /path/to/repo/lock.exclusive (timeout) I found a message from Thomas Waldmann, maintainer of Borg: The default waiting time for the repo maybe getting unlocked is rather short (iirc 2 seconds or so), but if you like you can make it wait for longer (e.g. –lock-wait 3600).[1] Break-lock is only for manual and very careful usage, see the docs. --lock-wait 360 (6 minutes) did not work for me; the command kept hanging. I looked at the documentation of Borg for break-lock . The documentation stipulates that no Borg process should be running when using break-lock . ps aux | grep borg found that the process of the borg create was still running. I killed it, i.e. kill pid (to get the pid, run pgrep borg ). Then I finally ran break-lock , checking borg break-lock --help for the syntax: $ borg break-",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://yctct.com/data-101",
+      "title": "Data cleaning & handling 101: a few commands to handle and clean csv or tsv files",
+      "description": "Duplicates Print duplicates rows: $ sort file.csv | uniq -d For the following examples I assume email addresses are the fifth column of a csv file. Print the column with email addresses only: $ cat file.csv | cut -d ',' -f 5 Sort the output of cat to group duplicates: $ cat file.csv | cut -d ',' -f 5 | sort Print duplicated email addresses only: $ cat file.csv | cut -d ',' -f 5 | sort | uniq -d Print the count of duplicated email addresses: $ cat file.csv | cut -d ',' -f 5 | sort | uniq -d | wc -l Create a new file without duplicates: $ awk '!seen[$0]++' file.csv > no_dup.csv See https://yctct.com/data-remove-duplicated-rows for explanation. Edit file names in Vim $ sudo apt install moreutils $ vidir Concatenate files $ cat foo.txt bar.txt > foobar.txt Append foo.txt to bar.txt $ cat foo.txt >> bar.txt Remove columns from a tsv or a csv file To remove columns 1, 3 and 5 from a tsv file: $ cut --complement -f 1,3,5 file.txt > new_file.txt and from a csv file: $ cut --complement -d ',' -",
+      "date": "2026-05-07"
+    }
+  ]
+}

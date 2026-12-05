@@ -1,0 +1,23 @@
+{
+  "url": "https://sdufresne.info/rss.xml",
+  "posts": [
+    {
+      "link": "https://sdufresne.info/blog/2026-01-09-access-github-actions-artifacts-across-runs/",
+      "title": "Access GitHub Actions Artifacts across runs",
+      "description": "GitHub actions allows you to store artifacts to retrieve later. One confusing aspect is that it's only really designed to work inside the same workflow run. Let's say when submitting a pull request, you wanted to compare test coverage between that PR and main . You could do (shortened for readability): jobs: test-pr: steps: - uses: actions/checkout@v5 # setup etc - name: Test run: pnpm test --coverage - name: Store coverage uses: actions/upload-artifact@v6 with: name: coverage-pr path: coverage/ test-main: steps: - uses: actions/checkout@v5 with: ref: main # setup etc - name: Test run: pnpm test --coverage - name: Store coverage uses: actions/upload-artifact@v6 with: name: coverage-main path: coverage/ compare-coverage: needs: [test-pr, test-main] steps: - uses: actions/download-artifact@v7 with: name: coverage-pr path: ./coverage-pr - uses: actions/download-artifact@v7 with: name: coverage-main path: ./coverage-main - name: Report coverage # Coverage action goes here The \"main\" proble",
+      "date": "2026-01-09"
+    },
+    {
+      "link": "https://sdufresne.info/blog/2025-12-07-write-things-down/",
+      "title": "Write Things Down",
+      "description": "Recently I was involved in a trial[^1] of a form of collaborative feature definition that was, in a word, bad. It involved Miro (if you're not familiar, think post-it notes), working from a single sentence (post-it) that loosely described a feature, with the hopeful end result being a ticket a developer could work on. Nothing was allowed into a real ticket until it made it through this process. All work on this process was done live on a call, with the entire team present. Miro / post-its are a great tool, and collaboration is a great thing, but this was not it. Post-it Driven Development A post-it note length sentence being your only entryway into defining a piece of work meant that people would forget what they actually meant when they wrote it a month ago. Because they were just post-it notes on a board there was a continually evolving system of ad-hoc marks and designations. This star means X, this other slightly different bolded star means Y. This location on the board is for Z. N",
+      "date": "2025-12-07"
+    },
+    {
+      "link": "https://sdufresne.info/blog/2025-12-01-github-pages-hidden-files-and-also-astro/",
+      "title": "GitHub Pages, hidden files, and also Astro",
+      "description": "Recently GitHub Pages made what feels like a somewhat questionable decision to silently ignore hidden files when using the upload-pages-artifact action to publish to GitHub Pages. In turn, this broke Astro 's recommended way to publish to GitHub pages , as it uses upload-pages-artifact internally. While ignoring hidden files initially seems like a good idea, for websites this breaks .well-known , a standardized location for dozens of service resouces . To work around this for Astro specifically, make sure to use at least 5.0.1 of their action, which implements the workaround below. If you use upload-pages-artifact directly, your choices are either use 3.0.1 but lose version pinning, or construct and upload the archive yourself. Pages requires archives to be shaped a specific way, so the easiest is to copy their homework , but remove the hidden files excludes. This is more faff than ideal, especially if you want to support multiple runner OS'. - name: Archive artifact shell: sh if: runn",
+      "date": "2025-12-01"
+    }
+  ]
+}

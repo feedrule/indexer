@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.miyuru.lk/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.miyuru.lk/chrome-nat64-ipv4-literals/",
+      "title": "Chrome Rewrites IPv4 Literals to NAT64 on IPv6-Only Networks",
+      "description": "Back in June I noticed something odd in Chrome. I typed 1.1.1.1/cdn-cgi/trace into the omnibox, a plain IPv4 address with no hostname and no DNS lookup, and the connection panel showed that Chrome had actually connected to an IPv6 address: 64:ff9b::1.1.1.1 is not something I typed. The last 32 bits are simply 1.1.1.1 written in hex, and 64:ff9b::/96 is the NAT64 well-known prefix from RFC 6052 . I already knew my ISP’s IPv6 setup ran NAT64 using that well-known prefix, so the moment I saw 64:ff9b:: sitting in the panel it was instantly recognisable. Chrome had taken the IPv4 address I typed and embedded it into my ISP’s translation prefix before connecting. The short version If you’re on an IPv6-only network, one that hands you IPv6 plus a NAT64 gateway but no native IPv4 at all, Chrome translates IPv4 addresses you type itself , converting them to IPv6 using the network’s NAT64 prefix so the connection can go through. This matters because typed IPv4 addresses are a blind spot for almo",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://blog.miyuru.lk/ipv6-on-lk-gov-websites/",
+      "title": "IPv6 on Sri Lankan Government Websites",
+      "description": "Most Sri Lankan government websites still have no IPv6 at all — and the ones that do are mostly riding on foreign CDNs. I measured 600 websites end-to-end over IPv6: DNS lookup, TCP connect, certificate verification and an HTTP request, all forced down the IPv6 path. This measurement was directly inspired by Anurag Bhatia’s post on Measuring IPv6 deployment on Indian Govt websites . Anurag found only 3.5% of *.gov.in / *.nic.in domains with working IPv6 and, more interestingly, 13 domains that had a AAAA record but no listener behind it. Sri Lanka deserved the same treatment — raw data included at the end. The dataset There is no authoritative list of Sri Lankan government websites, but the closest thing is nuuuwan’s gov_lk_web_auditor , which maintains a curated static_data/websites.json . I used my fork of it , which adds one important missing entry: https://www.ac.lk/ — LEARN, the Lanka Education and Research Network that literally runs the .ac.lk zone. On top of that I added Sri La",
+      "date": "2026-09-27"
+    },
+    {
+      "link": "https://blog.miyuru.lk/aws-default-vpc-gateway-endpoints/",
+      "title": "Enabling Free S3 and DynamoDB Gateway Endpoints in Default VPC in AWS",
+      "description": "Amazon S3 and DynamoDB are probably the AWS services you use the most, but traffic to them from your VPC normally leaves through the internet gateway (or a NAT gateway) and accrues data transfer charges. By creating a VPC Gateway Endpoint for each service, that traffic is routed over AWS’s internal network instead — and unlike interface endpoints, gateway endpoints are completely free of charge . Gateway endpoints support only two services — S3 and DynamoDB — and since late 2025 they also support IPv6. That makes this post the perfect companion to Enabling IPv6 in Default VPC in AWS : once your default VPC has IPv6, these free gateway endpoints let your S3 and DynamoDB traffic flow over IPv6 and stay inside the AWS network, free of data transfer charges. In this blog post, we will show you how to create S3 and DynamoDB gateway endpoints for the default VPC using a one-liner you can paste directly into AWS CloudShell. How it works A gateway endpoint is not a resource inside your subnet",
+      "date": "2026-08-10"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://prod.codes/rss.xml",
+  "posts": [
+    {
+      "link": "https://prod.codes/blog/batched-receives-from-many-async-producers-in-rust/",
+      "title": "Batched receives from many async producers in Rust",
+      "description": "Many tasks often feed a single consumer: WebSocket readers feed a strategy, request handlers feed a database writer, parser threads feed a logger. One recv().await per message works, but the consumer then pays the cost of each receive (a poll, a queue check and often a wake-up) for every message, even when hundreds are already waiting. Taking everything that is ready in one call handles a burst in one pass. It also lets the consumer do its own per-batch work once per batch, such as one database insert or one flush. One rule keeps latency bounded: wait only for the first message, then take what is already queued, and never wait to fill a batch. A message that arrives alone is handled at once, and a burst is handled together. Time-based batching (\"flush every 5 ms\") is a separate timer on top, and it adds that delay to every message. With Tokio: recv_many Since Tokio 1.34, tokio::sync::mpsc::Receiver::recv_many does exactly this, and so does the same method on UnboundedReceiver : use tok",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://prod.codes/blog/mitts-0-5-10-next-worktree-in-0-6-seconds/",
+      "title": "Build Once. The Next Worktree Builds in 0.6 Seconds.",
+      "description": "You open a second worktree to review a branch, to give an agent its own checkout, or to keep a build running while you edit. The code is the same as in the checkout next to it, and so are the dependencies. But the new worktree has its own empty target directory, so its first build compiles every dependency again. Mitts builds Rust projects from their existing Cargo.toml and Cargo.lock , and keeps compiled registry and Git dependencies in one store per machine. A second worktree takes them from that store and compiles only what is its own. We measured how long that takes on the release that came out today, Mitts 0.5.10 . On hyperfine v1.19.0, the first build took 3.8 s, and a second worktree of the same commit took 0.62 s. The measurement Project: hyperfine v1.19.0 (commit 12fec42 ), a well-known Rust CLI. It is a single crate, so its build is 88 dependency units plus the application itself. Mitts: the released 0.5.10, default dev profile ( mitts build , no flags). Machine: AMD Ryzen 9",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://prod.codes/blog/every-agent-its-own-worktree-and-its-own-rust-analyzer/",
+      "title": "You Gave Every Agent Its Own Worktree. You Also Gave Each One Its Own rust-analyzer.",
+      "description": "TL;DR. In my setup, one worktree per agent meant one language server per agent, each with its own copy of the same analysis. I tried to share rust-analyzer between worktrees twice, and both attempts half-worked. Then I built a language server that reads what rustc writes down during cargo check . In one single-session run on Bevy with the index already built, it peaked at 917 MB and, after startup, got through the session's 1,635 requests in 5.5 seconds; rust-analyzer peaked at 11.3 GB and took 114.4 seconds. Several servers running at once are not measured yet. git worktree add took between 1.1 and 1.7 seconds. The first workspace-wide symbol search in that fresh worktree took rust-analyzer 66.97 seconds. The same search again took 0.10. That was July 2026, on a private workspace of 431 Rust files. An agent that has just been handed a worktree starts with a question of that kind, and it starts cold every time. But the minute is the smaller part of the bill. A worktree is a separate di",
+      "date": "2026-11-24"
+    }
+  ]
+}

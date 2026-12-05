@@ -1,0 +1,23 @@
+{
+  "url": "https://andwati.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://andwati.com/writing/self-hosting-gitea-and-mirroring-github",
+      "title": "Self-Hosting Gitea and Automating GitHub Mirrors",
+      "description": "I run a Hetzner box with Dokploy for most of my personal infrastructure. I'd been meaning to get a self-hosted git server on it for a while, mainly so I have a durable mirror of my GitHub repos that doesn't depend on GitHub staying up, staying free, or staying interested in hosting my code. This is the log of actually doing it: what I picked, what broke, and the debugging trail for the parts that took longer than they should have. Full script and workflow are on github.com/andwati/gitea-mirror-sync if you want to skip straight to the code. Why not GitLab GitLab CE was my first instinct. It's the \"serious\" self-hosted option, and Dokploy ships a template for it out of the box. But the omnibus image bundles Postgres, Redis, Sidekiq, Puma, Gitaly, Workhorse, and a Prometheus stack into a single container, with an official minimum of 4GB RAM. My box has 8GB total, already shared with a handful of other services. Giving GitLab half the machine just to get merge requests and a UI I mostly wo",
+      "date": "2026-08-19"
+    },
+    {
+      "link": "https://andwati.com/writing/wifi-hotspot-arch",
+      "title": "The One Thing Nobody Tells You About WiFi Hotspots on Arch Linux",
+      "description": "I spent longer than I'd like to admit trying to get a simple WiFi hotspot running on Arch. Not because it's hard — it genuinely isn't — but because of one missing piece that the NetworkManager documentation buries so deep you'd think it was classified. For context: I'm running a minimal Arch Linux install with KDE Plasma. No bloat, no extras, just what I explicitly put there. Which, as it turns out, is exactly why this bit me. Here's the whole story, and more importantly, the fix. It starts innocently enough You fire up nmcli , throw together what looks like a perfectly reasonable hotspot command, and get slapped with this: Error: Connection activation failed: IP configuration could not be reserved (no available address, timeout, etc.) Vague. Unhelpful. The kind of error message that was clearly written by someone who never had to debug it. Your first instinct is probably to check if your WiFi card even supports AP mode — reasonable. Mine does. Maybe NetworkManager picked the wrong int",
+      "date": "2026-04-16"
+    },
+    {
+      "link": "https://andwati.com/writing/from-c-to-machine-code",
+      "title": "From C to Machine Code: What Actually Runs",
+      "description": "Before diving into how to break a program, we need to understand what the computer is actually executing. When you write a C program, the processor doesn't understand a single line of it. The C language exists for our benefit, allowing us to write logic without having to manually shuffle bits around in the processor. To bridge this gap, we use a compiler (like GCC ), which translates our human-readable C code into machine code—raw binary instructions. Assembly language is simply the human-readable representation of that machine code. Because we usually don't have the original C source code when analyzing malware or playing a CTF, we are forced to read the assembly. (Though tools like Ghidra can try to decompile assembly back into C-like pseudocode to save us from staring at assembly instructions all day). Let's look at what a basic printf(\"Hello World!\"); program actually turns into. #include <stdio.h> int main(){ printf(\"hello world\\n\"); return 0; } We will compile the hello world C p",
+      "date": "2026-04-08"
+    }
+  ]
+}

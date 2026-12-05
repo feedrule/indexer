@@ -1,0 +1,23 @@
+{
+  "url": "https://danieldewberry.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://DanielDewberry.com/blog/2025-12-18-automated-lxd-instance-snapshots/",
+      "title": "Automated LXD Instance Snapshots",
+      "description": "Preface Wouldn't it be very annoying if one were to lose data in a LXD instance, for some reason as trivial as an over-eager glob? Yes. Yes it was. I had a days worth of metadata that I had accumulated from a task I had automated and just as I was creating a tarball and removing the original files, an over-eager globe wiped out all of the original data and the tarball. It was not critical data but it would have been helpful to have retained it, and it's annoying that in my extremely tired state I failed to see the error in my command before committing it. Let's look at how we can limit the damage next time. Snapshots Snapshots are a point in time backup of the state of an instance. If the filesystem supports snapshots (e.g. ZFS) it becomes an accounting issue. \"Mark the extents as protected, jobs a good 'un.\" If the filesystem does not support snapshots (e.g. Ext4) then it's a case of copying the whole instance volume and storing it somewhere. The former is clearly advantageous in this",
+      "date": "2025-12-18"
+    },
+    {
+      "link": "https://DanielDewberry.com/blog/2025-12-05-ssh-into-a-lxd-instance/",
+      "title": "SSH into a LXD instance",
+      "description": "Preface We can push files and directories into LXD and we can pull files out of LXD using lxc file . It works pretty well if you're interacting with instance on the same host. If, however, you need to send files from your host (e.g. desktop computer) to an instance inside of LXD on a remote server, things are far less elegant. Let's look at a better way. Using lxd file Suppose you run some service inside of a LXD container and you need to send configuration files from your desktop or laptop computer to that instance. This is one way to do it: rsync \\ --archive \\ --recursive \\ --progress \\ my_file_or_files \\ remote-host:/tmp/ ssh remote-host \\ lxc file push \\ /tmp/my_file_or_files \\ remote-instance/path/to/where/they/should/go Not particularly onerous but it can be improved upon. Configuring SSH rsync works by running the rsync program locally and on the remote, calculating what data must be transacted and in which direction, then doing it, all over an SSH connection. Note, we are not t",
+      "date": "2025-12-05"
+    },
+    {
+      "link": "https://DanielDewberry.com/blog/2025-11-20-creating-a-podcast-feed/",
+      "title": "The Hitch Hikers Guide To Creating A Podcast Feed",
+      "description": "Preface I listen to podcasts to learn, to remain aprised of technology and cybersecurity news, and to relax. I also enjoy science-fiction. This is the story of how I decided to finally imbue upon myself the cultural herritage that is The Hitch Hikers Guide To The Galaxy. The Hitch Hikers Guide To The Galaxy You have probably heard of Douglas Adams', The Hitch Hikers Guide To The Galaxy . In 1978, BBC4 aired the radio play . It went on to have a number of \"phases\", with each episode being called a \"fit\". Options I had to decide how to host the files in a convenient way. I wouldn't necessarily be able to listen to them when using my computer and I may wish to listen late at night or early in the morning when I'm in bed. This ruled out having the radio series solely on my computer, and pushed me toward having the files on my phone. I've heard many good things about AudioBookShelf. I took a quick look, as a matter of interest. They have an early-stage mobile phone app, which is convenient.",
+      "date": "2025-11-20"
+    }
+  ]
+}

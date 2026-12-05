@@ -1,0 +1,23 @@
+{
+  "url": "https://rust-glancer.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://rust-glancer.github.io/blog/0-5-0/",
+      "title": "Rust Glancer 0.5.0: Matching rust-analyzer performance",
+      "description": "Uh-oh. That is certainly a title I did not expect to ever write. If you're not aware, Rust Glancer is an experimental LSP server for Rust that keeps idle RAM under 100mb. It is built on a simple concept: when we work on a project, we need only a small fraction of indexed workspace data at a time. Thus, we can just offload our indexed data to filesystem, load just what we needed to execute the query, and offload it again. This idea works, and it works well. However, to me it was obvious that it will never match rust-analyzer performance, because... Well, come on. rust-analyzer is in-memory, Rust Glancer is on disk. Memory is faster than disk. Simple, right? Well, (after a significant time spent working on optimizations) turns out that the answer is \"it depends\". Now Rust Glancer matches rust-analyzer performance on a range of projects where I measured it, and I believe that it should generally be the base case. Obviously, big claims need proofs, so below I provide benchmarks and explana",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://rust-glancer.github.io/changelog/0-5-0/",
+      "title": "#4: v0.5.0",
+      "description": "Incremental analysis and unsaved edits Moved analysis to Ajika. Startup indexes declarations. Function bodies, const and static initializers, and most associated items are analyzed on demand. The disk cache can reuse unchanged results across edits and restarts. ( #295 , #296 , #297 , #298 , #300 , #301 , #303 , #305 ) Unsaved changes now take effect across open files. Completion can see a method added in another unsaved buffer, and Go to Definition uses the destination’s edited location. ( #306 , #308 ) Removed the package residency, indexing performance preference, and package batch size settings. ( #276 , #291 ) Completion and signature help Auto-imports are back. Completion can suggest out-of-scope items and methods from applicable extension traits, then add the use when selected. Suggestions respect #[doc(hidden)] across crates and can use documented re-exports. Zed displays the import path alongside the suggestion. ( #313 , #319 ) Completion ranks candidates by expected type, incl",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://rust-glancer.github.io/blog/persistent-incrementality-in-rust/",
+      "title": "Persistent incrementality in Rust",
+      "description": "There is this cool idea: incremental computations. The concept is simple, if you calculated something and then inputs change, it doesn't have to mean that you need to recompute everything . Most of your computations might still be valid, and quite often it is the case that you only need to redo a small chunk of changes. This concept usually works the best when you need to compute a lot of stuff, and there are a lot of inputs, and these inputs change independently with different degree of likelihood. Probably, the most common example is incremental compilation, which makes the compilation reuse as much work as possible, making iterations during development much faster. The interesting part is \"iterating\": note that incremental compilation doesn't necessarily makes cold builds faster. The compiler performance might be roughly the same with and without incrementality, it's just repeated reuse of compiler artifacts becomes more efficient. Most likely you've heard of it. And if you did, you",
+      "date": "2026-11-06"
+    }
+  ]
+}

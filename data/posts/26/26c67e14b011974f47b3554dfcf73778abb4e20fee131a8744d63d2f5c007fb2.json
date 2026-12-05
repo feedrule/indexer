@@ -1,0 +1,23 @@
+{
+  "url": "https://willspeak.me/feed.xml",
+  "posts": [
+    {
+      "link": "http://willspeak.me/2026/03/11/scrubbing-up.html",
+      "title": "Scrubbing Up",
+      "description": "One of the key features that makes Scheme such a powerful language is the support for powerful macro transformations. A Scheme program goes through a stage of syntax expansion before the program is bound. Many syntax constructs in Scheme programs are in fact macros. So far in Feersum our macro support has been lacking a core concept however: hygiene. In this post I aim to outline the shape of the new macro system and how it will provide support for hygienic macro expansion. In their 1988 paper “Syntactic Closures” Allan Bawden and Jonathan Rees wrote: One way to avoid capture problems (like or ’s problem with temp ) is to use names so obscure that the macro ’s client is unlikely to discover them accidentally. If we inspect the current source code of Feersum we see that we are in fact being called out by a pair of computer scientists from the 80s: ( syntax-rules () (( or ) #f ) (( or test ) test ) (( or test1 test2 ... ) ( let (( |90a3b246-0d7b-4f47-8e1e-0a9f0e7e3288| test1 )) ( if |90a",
+      "date": "2026-03-11"
+    },
+    {
+      "link": "http://willspeak.me/2022/06/28/on-the-same-page.html",
+      "title": "On the Same Page",
+      "description": "At the end of 2021 GitHub pages deployments moved to using GitHub actions . When a site is deployed you can see the jobs running to generate your site, package it up ready to be deployed, and push it to the GitHub Pages service. Lets try using these actions in a custom GitHub Actions workflow to build and deploy a site without using Jekyll. There are two main steps in the deployment of a site to GitHub pages: An artifact is generated containing the contents of the site to be deployed. This is carried out by the actions/upload-pages-artifact The artifact is published to the GitHub Pages API. This is the job of actions/deploy-pages . First up lets start by creating a skeleton workflow to build our site: name : Build Docs on : [ push ] jobs : build : runs-on : ubuntu-latest steps : - uses : actions/checkout@v3 - name : Install Docket run : | mkdir -p _site/ echo \"<h1>Hello Custom Pages World\" > \\ _site/index.html This creates a simple job which builds what can generously be called a websi",
+      "date": "2022-06-28"
+    },
+    {
+      "link": "http://willspeak.me/2022/06/26/into-the-dark.html",
+      "title": "Into the Dark",
+      "description": "I’ve finally dragged this blog into the 21st century with the addition of Dark Mode . In this post I’ll walk through some of the main tasks, and dig into the approach I took. The first step was to get rid of colours hard-coded into the CSS. The old style-sheet was full of #FFF s and #222 s along with more esoteric tints, tones, and shades. I worked colour by colour to pull them into a single block at the top of the sheet in the :root scope: :root { /* COLOURS */ --col-accent : #16b1c3 ; --col-accent-dimmed : #0d7581 ; --col-light : #FFF ; --col-light-subtle : #FBFBFB ; --col-light-dimmed : #999 ; --col-dark : #222 ; --col-dark-subtle : #333 ; --col-dark-dimmed : #666 ; } My theme was based around a single accent colour of #16b1c3 , and a dimmed variant of that colour. The remaining parts of the site were either wites, or off whites, which I classed as ‘light’ colours; or near blacks which I classed as dark colours. With the colours extracted to the top of the file and their uses replac",
+      "date": "2022-06-26"
+    }
+  ]
+}

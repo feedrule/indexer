@@ -1,0 +1,23 @@
+{
+  "url": "https://srinathshrestha.xyz/rss.xml",
+  "posts": [
+    {
+      "link": "https://srinathshrestha.xyz/blogs/swapvram",
+      "title": "Is it in Swap or RAM",
+      "description": "In the last piece I talked about how, upon a page fault, the kernel first asks two questions: does this address belong to you, and is this kind of access allowed? If both answers are yes, it grabs the page from wherever it lives and lets the program continue. ( The Fault That Isn't ? ) This time I want to get specific about that wherever . zest : When you run an executable from your SSD, the OS creates a process and its virtual address space, reads the ELF metadata, and learns which file ranges should correspond to which virtual-memory ranges. However it does not immediately copy every mapped section into RAM; pages are generally brought into physical frames as they are actually being accessed. Then, while the program runs, it creates data that may not exist anywhere in the original files: heap data, stack data, computed values, or privately modified file-backed pages. If RAM gets tight and the kernel wants to evict one of those pages, it cannot simply throw it away because there may b",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://srinathshrestha.xyz/blogs/page-fault",
+      "title": "The Fault That Isn't ?",
+      "description": "Last time: the MMU reads a PTE, and the valid bit is 0. The hardware cannot proceed, so it stops and hands the whole mess to the kernel. That's a page fault. ( The TLB ) # The name ? A page fault is not an error. It is the normal, routine, designed mechanism by which memory gets loaded, and your machine is servicing thousands of them a second right now, this exact second, while you read this. \"Fault\" here means \"the hardware hit a wall it can't get past alone and needs software to take over\" - not \"something broke.\" Same word English uses for \"it's not your fault,\". (Small tangent, because I fell for this exact thing for a month or two of writing C: I used to think a page fault and a segfault were basically the same event with two names. They're not, and the difference is the entire point of this post. Anyway.) # Three questions, in order When the fault lands, the kernel runs through a fixed sequence of instruction or rather you can say interrupt, and where you fall out of that sequenc",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "https://srinathshrestha.xyz/blogs/tlb",
+      "title": "The TLB",
+      "description": "Last time we translated 0x03d4 with a table lookup and a concatenate. That has to run on every load and store, so it has to be nearly free. Except the table lives in memory. To read one byte you first go to memory for the PTE, then go to memory for the data. Every access became two. ( Pages ) # The extra trip You've doubled the cost of memory, which is a spectacular way to destroy performance. The fix is the TLB , translation lookaside buffer. It's a small, highly associative cache of recently used PTEs, and critically it sits inside the MMU itself , on the SoC , not in RAM, and not in L1 either. Separate structure. Tiny. Fast. Before walking the page table, check the TLB: TLB hit: the translation is already on-chip. No page-table access at all. TLB miss: walk the page table, then cache the result for next time. If the TLB is set-associative, the VPN splits the same way any cache key does: TLBI (index: which set) and TLBT (tag: did we get the right entry). Many L1 TLBs are so small the",
+      "date": "2026-08-26"
+    }
+  ]
+}

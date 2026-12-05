@@ -1,0 +1,23 @@
+{
+  "url": "https://fuzzix.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://fuzzix.org/bandlimited-square-waves-four-approaches",
+      "title": "Bandlimited Square Waves: Four Approaches",
+      "description": "Introduction I will preface this, as always, with a warning that I have no idea what I am talking about. I am a digital signal processing (DSP) novice. With this in mind, let's proceed (recklessly). A square wave oscillator is one of the commonly available oscillator types found in analogue synths (or, as described here, virtual analogue synths). You'll be familiar with the slightly-hollow sounding bloops a square wave produces if you've heard the simple tunes and sound effects created by late-70s and early-80s video game machines. Square waves are employed on this class of low powered hardware because they're very cheap to produce — flipping a bit on-and-off at the desired frequency is just about enough to make a noise. (Note, this is different to a 1-bit DAC which uses very high samplerates and filtering to produce high-fidelity audio). In virtual analogue applications (e.g. digital synthesis of analogue waveforms), such \"perfect\" square waves have effectively infinite bandwidth, whi",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://fuzzix.org/perls-datachecks-and-tagged-types-of-a-sort",
+      "title": "Perl's Data::Checks and Tagged Types, of a Sort",
+      "description": "Introduction Data::Checks and its associated ecosystem of attributes allows for convenient definition of runtime value constraint assertions. An example provided in its documentation offers a nice, succinct overview of the capabilities on offer: use Data::Checks qw( Str ); sub greet ( $message :Checked(Str) ) { say \"Hello, $message\"; } greet( \"world\" ); # is fine greet( undef ); # throws an exception The interface for checks is also nice and simple, requiring just a check() method which returns true for valid values passed to it. This makes the attributes compatible with the existing Types::Standard ecosystem. This is great for asserting appropriate values for parameters at the borders of your application, as part of the interface contract. I think we can take it just a little further with two small additions. The first is a continuous assertion that a variable contains an appropriate value - assignment and mutation will reject inappropriate values. The second is a type-tagging system",
+      "date": "2026-08-22"
+    },
+    {
+      "link": "https://fuzzix.org/slackware64current-multilib-and-perlbrew",
+      "title": "Slackware64-current, multilib, and perlbrew",
+      "description": "Slackware64-current is multilib capable by default. System native libraries are in, e.g. /usr/lib64, with 32-bit alternatives in, e.g. /usr/lib. I encountered an issue where DynaLoader was locating 32-bit libraries instead of 64-bit ones - many XS/FFI type dists failing to build. DynaLoader's set of library paths was prioritising the 32-bit lib directories: $ reply 0> use DynaLoader 1> @DynaLoader::dl_library_path $res[0] = [ [0] \"/usr/local/lib\", [1] \"/usr/lib\", [2] \"/lib64\", [3] \"/usr/lib64\", [4] \"/lib\", [5] \"/usr/local/lib64\", ] This array is sourced from, among other places, a Config variable named libpth, which looks like this in my perlbrewed perl: 2> use Config 3> $Config{libpth} $res[1] = \"/usr/local/lib /usr/lib /lib64 /usr/lib64 /lib /usr/local/lib64\" The system perl does not exhibit this behaviour: $ /usr/bin/perl -MConfig -E'say $Config{libpth}' /usr/local/lib64 /usr/lib64 /lib64 /usr/local/lib /usr/lib /lib Checking out the build script for Slackware's system perl, we can",
+      "date": "2026-07-29"
+    }
+  ]
+}

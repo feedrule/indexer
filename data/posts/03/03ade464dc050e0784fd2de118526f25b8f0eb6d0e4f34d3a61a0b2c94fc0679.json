@@ -1,0 +1,23 @@
+{
+  "url": "https://holyblackcat.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://holyblackcat.github.io/blog/2026/09/05/escaping-createprocess-arguments.html",
+      "title": "Escaping CreateProcess() arguments on Windows",
+      "description": "TL;DR: On Windows, to start a process, you have to pass the executable and its arguments to WinAPI as a single string, escaped and quoted in a very particular way. I got nerd-sniped into researching this. Messing up the escaping can lead to vulnerabilities . This post explains how to do the escaping and quoting correctly. Skip to the escaping algorithm. Intro As you may know, unlike on POSIX (Linux, etc), on Windows the command line arguments ( argv ) are internally represented as a single long string. There is a WinAPI function to split it to an argv -style array, and the C runtime splits it for you when calling your main() , but you can still access the original combined string, and interpret it differently if you want. Most applications respect the stock split. Starting a new process ( CreateProcess() ) requires you to provide a single string, not an array. So when you run ./my_program arg1 arg2 in a shell on Windows (at least in CMD, the legacy Windows shell; might no longer be tru",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "https://holyblackcat.github.io/blog/2026/04/02/announcing-mrbind.html",
+      "title": "Announcing mrbind, an automatic C/C#/Python binding generator for C++",
+      "description": "Intro After about 1-1.5 years of solo full-time development, I’m proud to announce mrbind . Mrbind parses C++ headers using Clang libraries , and automatically generates bindings for them for other languages, currently C , C# , and Python . It’s currently used in production for MeshLib , which is a relatively large C++ library with 28k+ lines of headers that get parsed. Features The main features are: Parsing C++ headers directly. There are no interface files (compared to e.g. SWIG). Any annotations are done directly in the input headers (such as excluding individual functions from the bindings, or listing arguments for templates). Proper support for standard library classes. We have custom bindings for standard containers, for std::function (accepting lambdas from other languages), and so on. Proper support for templates. We try to agressively instantiate all encountered templates (with all template arguments they’re seen being used with), including recursively instantiating members o",
+      "date": "2026-04-02"
+    },
+    {
+      "link": "https://holyblackcat.github.io/blog/2026/03/09/compiling-modules.html",
+      "title": "The compilation procedure for C++20 modules",
+      "description": "Intro I finally got around to looking into C++20 modules, but I don’t just want to throw them into a black box (called CMake) which would handle them for me, I want to understand how the build process works. So I’ve looked into how different compilers handle modules, and documented it all here. This post could be useful to build system implementers, and to makefile enjoyers who want to avoid more complex build systems. An example makefile (of questionable readability) is provided, that handles modules on Clang, GCC, and MSVC, including all of the Clang’s module compilation strategies, import std support, and non-cascading changes . References: Clang modules manual. List of GCC module-related flags. List of MSVC module-related flags. (Note that at least one flag is missing from this page, namely /ifcMap .) Pre-C++20 compilation model For completeness, here is the pre-modules compilation model. Each .cpp file is compiled independently (possibly in parallel). As a byproduct of the compila",
+      "date": "2026-03-09"
+    }
+  ]
+}

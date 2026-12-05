@@ -1,0 +1,23 @@
+{
+  "url": "https://modularmoose.org/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://modularmoose.org/blog/2026-10-21-building-and-sharing-models-with-moosenexus/",
+      "title": "Building and sharing Moose models with MooseNexus",
+      "description": "Building a Moose model is often only the first step of an analysis. We also need to know which source project produced it, which dependencies were used, which tools extracted it, and how another person can build or retrieve the same model. MooseNexus brings these steps into one repeatable workflow. It builds Moose models, records how they were produced, stores them as versioned artifacts, and can share them through an artifact registry. This post first uses the MooseNexus API from a Moose image, then performs the same kind of build with the command-line interface. The final section explains how an artifact registry can store and distribute the resulting models and images. What MooseNexus does MooseNexus sits between a source project and the Moose model that we want to analyze. From source project to versioned model artifact: MooseNexus records the result locally and can publish it to a shared artifact registry. A build starts with two pieces of information: the directory containing the",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://modularmoose.org/blog/2026-10-06-setup-mooseci-with-github-actions/",
+      "title": "Setup MooseCI on your repository with GitHub Actions",
+      "description": "Setup MooseCI on your repository with GitHub Actions What is MooseCI? MooseCI is a tool that runs automatic analyses on your code. It looks for code quality problems and writes a report for you. MooseCI is built on top of Moose. It can run in headless mode, so you can use it on a CI server. You can use MooseCI in two ways: as a command line tool, with Docker inside a CI, with its GitHub Action for example For now, MooseCI supports Java and Python. MooseCI runs its analyses on the Famix model of your project, not on the FAST model. Run MooseCI with Docker The easiest way to try MooseCI is with Docker. First, pull the image for your language. For Java, use the latest image, and for Python, use the python image: docker pull ghcr.io/moosetechnology/moose-ci:latest docker pull ghcr.io/moosetechnology/moose-ci:python Go to the folder you want to analyze, and create a configuration file with the init command: docker run -v \" $( pwd ):/src \" ghcr.io/moosetechnology/moose-ci:latest init This cr",
+      "date": "2026-10-05"
+    },
+    {
+      "link": "https://modularmoose.org/blog/2026-09-29-ssa-python/",
+      "title": "Implementing a Static Single Assigment (SSA) in FAST-Python",
+      "description": "Implementing the SSA of Python in FAST-Python What is SSA? Static Single Assignment is a program representation where every variable is assigned exactly once . The same logical variable x is renamed into several versions x_1 , x_2 , … — one per assignment — and each use points to the version that can actually provide its value. The goal is to make data flow explicit in the AST: instead of “this x is assigned somewhere before”, we get “this x is exactly the value produced by that assignment”. x = 2 # x_1 print ( x ) # uses x_1 x = 3 # x_2 print ( x ) # uses x_2 The hard part starts when the value of a variable can come from several assignments depending on the control flow: if z > 3 : x = 2 # x_1 else : x = 3 # x_2 print ( x ) # uses phi(x_1, x_2) After the merge of the two branches there is no single assignment that produced x : we say x has a phi version phi(x_1, x_2) , a virtual assignment stating “the value is x_1 if we came from the first branch, x_2 if we came from the second”. An",
+      "date": "2026-09-29"
+    }
+  ]
+}

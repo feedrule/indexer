@@ -1,0 +1,23 @@
+{
+  "url": "http://blog.sigfpe.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://blog.sigfpe.com/2026/11/derivative-flipping.html",
+      "title": "Derivative flipping",
+      "description": "Well this is awkward. Due to a possible conflict of interest I'm taking this down. I hope to return it when everything is resolved.",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "http://blog.sigfpe.com/2026/04/introduction-i-want-to-return-to.html",
+      "title": "Some type constructors are tensor products",
+      "description": "Introduction I want to return to something I've mentioned a couple of times in the past - the fact that applying certain type constructors performs a tensor product. First some admin stuff: > {-# LANGUAGE DeriveFunctor #-} > {-# LANGUAGE FlexibleInstances #-} > {-# LANGUAGE MultiParamTypeClasses #-} > {-# LANGUAGE UndecidableInstances #-} > {-# LANGUAGE TypeApplications #-} > {-# LANGUAGE KindSignatures #-} > {-# LANGUAGE ScopedTypeVariables #-} > {-# LANGUAGE AllowAmbiguousTypes #-} > import Data.Proxy > import Data.Kind (Type) > infixr 7 ⊗ Suppose you define a type like so: > data Complex a = C a a > deriving (Eq, Show, Functor) > instance Num a => Num (Complex a) where > fromInteger n = C (fromInteger n) 0 > C a b + C c d = C (a + c) (b + d) > C a b - C c d = C (a - c) (b - d) > C a b * C c d = C (a * c - b * d) (a * d + b * c) > negate (C a b) = C (negate a) (negate b) > abs = error \"abs doesn't make sense here\" > signum = error \"signum makes no sense here\" It seems straightforward",
+      "date": "2026-04-27"
+    },
+    {
+      "link": "http://blog.sigfpe.com/2023/03/constructing-clifford-algebras-using.html",
+      "title": "Constructing Clifford Algebras using the Super Tensor Product",
+      "description": "Google have stopped supporting the Chart API so all of the mathematics notation below is missing. There is a PDF version of this article at GitHub . Some literate Haskell but little about this code is specific to Haskell... > {-# LANGUAGE DataKinds #-} > {-# LANGUAGE TypeFamilies #-} > {-# LANGUAGE TypeOperators #-} > {-# LANGUAGE UndecidableInstances #-} > > import GHC.TypeLits Introduction This is a followup to Geometric Algebra for Free and More Low Cost Geometric Algebra . In those articles I showed how you could build up the Clifford algebras like so: type Cliff1 = Complex R type Cliff1' = Split R type Cliff2 = Quaternion R type Cliff2' = Matrix R type Cliff3 = Quaternion Cliff1' type Cliff3' = Matrix Cliff1 type Cliff4 = Quaternion Cliff2' type Cliff4' = Matrix Cliff2 type Cliff5 = Quaternion Cliff3' ... I used CliffN as the Clifford algebra for a negative definite inner product and CliffN' for the positive definite case. It's not a completely uniform sequence in the sense that C",
+      "date": "2026-04-23"
+    }
+  ]
+}

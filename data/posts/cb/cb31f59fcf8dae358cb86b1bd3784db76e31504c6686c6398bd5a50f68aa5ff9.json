@@ -1,0 +1,23 @@
+{
+  "url": "https://pauladamsmith.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://pauladamsmith.com/blog/2026/12/announcing-pqc.html",
+      "title": "Announcing pqc, a post-quantum readiness checker",
+      "description": "The NSA put out some public messaging today , urging operators of sensitive computer systems to immediately adopt post-quantum cryptography when securing communications and information. As Filippo Valsorda, an engineer who has built open source cryptography systems and often writes in public about security, explained in a quickly published blog post , the implication of the NSA's guidance is that 256-bit elliptic curves (EC) are not to be relied on any longer. This is a big problem, because they are in wide use by a lot of different kinds of systems. For example, the default SSH key type these days (a bare ssh-keygen with no -t ) is Ed25519, a 256-bit EC. In general, a lot of public-key crypto, including TLS/HTTPS, VPNs, messaging (like Signal Protocol's identity keys), will have new weaknesses to address. Security researchers, distro maintainers, and engineers who have been paying close attention have been working on a move to post-quantum. Suffice it to say, for the rest of us, it ha",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://pauladamsmith.com/blog/2026/02/introducing-jjq-a-local-merge-queue-for-jj.html",
+      "title": "Introducing jjq, a local merge queue for jj",
+      "description": "jjq is a CLI tool that lets you, or more likely, a coding agent, submit a change to be considered for landing on the trunk of a jj repository. Think of it like a local version of a merge queue from a hosted forge. jjq will automatically test to see if the change can be cleanly rebased or merged on the trunk commit, and run a user-configurable check command (think: a command you might run in CI, like make test , cargo clippy ) on the candidate new trunk revision. If the check passes, the new revision becomes the new trunk, and the bookmark (usually main , etc.) is moved to it. paulsmith/jjq - local merge queue for jj jjq helps with the problem of having many agents working on new features, bug fixes, and refactorings in parallel, and attempting to land their changes concurrently on the trunk. We assume that the trunk is the head of a timeline in the repo that is \"always green\" or \"blessed\", where the tests always pass and there are no lints to fix. If we want to keep trunk that way and",
+      "date": "2026-02-24"
+    },
+    {
+      "link": "https://pauladamsmith.com/blog/2026/01/my-first-contribution-to-the-jj-project.html",
+      "title": "My first contribution to the jj project",
+      "description": "I added support for the -m|--message flag to the jj workspace add command, so you can set a message for the new commit that jj creates associated with the workspace. With the current release as of this writing, when you add a workspace in a jj repo, an empty commit with no description is created. $ jj workspace add /tmp/example Created workspace in \"/tmp/example\" Working copy (@) now at: xouyultn fbf52c12 (empty) (no description set) Parent commit (@-) : vvyvvnsr d55579fd Initial Added 1 file, modified 0 files, removed 0 files It's simple enough to add a message after the fact with jj describe . (You can do this without changing directories to the workspace by using the workspace's name suffixed with the @ symbol as the optional revset argument, eg., jj describe -r 'example@' -m \"...\" .) But I'm using jj more and more in automation contexts where it's nice to be able to do as many atomic operations as possible to minimize race conditions (and jj has transaction semantics for many of it",
+      "date": "2026-01-23"
+    }
+  ]
+}

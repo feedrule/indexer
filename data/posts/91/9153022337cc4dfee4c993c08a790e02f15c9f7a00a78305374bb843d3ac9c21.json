@@ -1,0 +1,23 @@
+{
+  "url": "https://www.corsix.org/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.corsix.org/content/precedence-levels-are-dead",
+      "title": "Precedence levels are dead; long live precedence sets",
+      "description": "It was recently pointed out on lobste.rs that Zig has overhauled how its parser does operator precedence. The related documentation contains this cute little flowchart of the new operator precedence rules: ┏━━━━━━━━━━━━━━━━━━━┓ ┃(expr) ┃ ┃x() x[] x.y x.* x.?┃ ┃E!T ┃ ┃x{} ┃ ┃!x -x -%x ~x &x ?x ┃ ┗━━━━━━━━━▲━━━━━━━━━┛ ┌─────────────┬──────┴───────┬───────┬──┬──┬─┐ │ │ │ │ │ │ │ ┏━━━━━━┷━━━━━┓╭Non╌Chaining╮ ╭Non╌Chaining╮┏┷┓┏┷┓┏┷┓│ ┃* *% *| / ||┃╎ % ╎ ╎ > ╎┃&┃┃^┃┃|┃│ ┗━━━━━━▲━━━━━┛╰╌╌╌╌╌╌▲╌╌╌╌╌╯ ╰╌╌╌╌╌╌▲╌╌╌╌╌╯┗▲┛┗▲┛┗▲┛│ ┏━━┷━━━━━━━━━━━━━┷━┓ ┌────┴───────┴──┴──┘ │ ┃+ - +% -% +| -| ++┃ │ │ ┗━━━━━━━━━━━▲━━━━━━┛ │ │ ╭┴╌Non-Chaining╌┴╮ │ ╎== != = >╎ │ ╰╌╌╌▲╌╌╌╌▲╌╌╌╌╌╌╌╯ ┌──────┬─────┘ ┏━┷━┓┏━┷━┓ ┏━━━┷━━┓┏━━┷━━┓ ┃and┃┃or ┃ ┃orelse┃┃catch┃ ┗━▲━┛┗━▲━┛ ┗━━━▲━━┛┗━━▲━━┛ ╭╌╌┴╌╌╌╌┴╌╌╌╌╌╌╌╌╌╌╌╌╌╌┴╌╌╌╌╌╌┴╌╮ ╎ Any expression location ╎ ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯ If you're not familiar with Zig, some of these operators might be foreign to you. By removing some of the more exotic operators, and doin",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://www.corsix.org/content/using-a-lookup-table-to-correct-an-approximation",
+      "title": "Using a lookup-table to correct an approximation",
+      "description": "I often find myself writing (by which I mean generating) functions to convert enums to strings. A naïve implementation of such a function might look like: const char* dxgi_format_to_string(unsigned x) { switch (x) { case 0: return \"UNKNOWN\"; case 1: return \"R32G32B32A32_TYPELESS\"; case 2: return \"R32G32B32A32_FLOAT\"; case 3: return \"R32G32B32A32_UINT\"; case 4: return \"R32G32B32A32_SINT\"; case 5: return \"R32G32B32_TYPELESS\"; case 6: return \"R32G32B32_FLOAT\"; case 7: return \"R32G32B32_UINT\"; case 8: return \"R32G32B32_SINT\"; case 9: return \"R16G16B16A16_TYPELESS\"; case 10: return \"R16G16B16A16_FLOAT\"; case 11: return \"R16G16B16A16_UNORM\"; case 12: return \"R16G16B16A16_UINT\"; case 13: return \"R16G16B16A16_SNORM\"; case 14: return \"R16G16B16A16_SINT\"; case 15: return \"R32G32_TYPELESS\"; case 16: return \"R32G32_FLOAT\"; case 17: return \"R32G32_UINT\"; case 18: return \"R32G32_SINT\"; case 19: return \"R32G8X24_TYPELESS\"; case 20: return \"D32_FLOAT_S8X24_UINT\"; case 21: return \"R32_FLOAT_X8X24_TYPEL",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://www.corsix.org/content/encoding-vcmpps-vcmppd",
+      "title": "Encoding vcmpps and vcmppd",
+      "description": "The x86 / x86-64 instruction sets have many instructions for comparing IEEE754 floating-point numbers. Casey Muratori recently asked about two of them: It would be great if someone from Intel would share the rationale behind the immediate bit pattern of the AVX CMP instructions (eg., vcmppd, vcmpps). I've stared at it many times and it just seems \"pure banacakes\", as Jeff would say. I can attempt to explain the immediate bit pattern of vcmpps and vcmppd, but it makes most sense to start somewhere else: the comiss and ucomiss instructions. These instructions compare two floats (say A and B) and then set flags based on the result. IEE754 floats have the convenient property that exactly one of these four statements is true: A > B A == B A BA == BA B, the one-bit result is b1. If A == B, the one-bit result is b2. If A B, the one-bit result is b2. If A == B, the one-bit result is b2 ^ !b0. If A B, set b2 to this. Set b0 such that b2 ^ !b0 is the result you want when A == B. Set b1 such that",
+      "date": "2026-08-17"
+    }
+  ]
+}
