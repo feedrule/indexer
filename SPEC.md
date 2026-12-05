@@ -1,0 +1,62 @@
+# Output files
+
+The data files of the `output` branch, for apps and scripts. A tutorial with examples is on the
+[API page](https://feedrule.github.io/indexer/api/). `<h>` is the SHA-256 (hex) of the feed
+URL in UTF-8; `<h:2>` is its first 2 characters.
+
+- `topic/topics.txt`: the published topic names, one per line, most feeds first.
+- `topic/<slug>/links.txt`: the topic's feed URLs, one per line, most recently active first (at
+  most 50,000).
+- `topic/<slug>/feeds.opml`: OPML 2.0, the 500 most recently active feeds of the topic.
+- `all/links.txt` and `all/feeds.opml`: the same for every listed feed, with a topic or not.
+- `previews/<h:2>/<h>.json`: one JSON file per listed feed (see below).
+- `stats.json`: the numbers of the statistics page.
+- `docs/search/`: a full-text search index, from each word to the `<h>` of the feeds containing it (experimental: its format may change, see below).
+
+Topic names are lower-case `a-z`, `0-9`, `-`, `_`, `+` and `#` (`rust`, `web-development`,
+`c++`). A topic's `<slug>` is its name with `+` spelled `plus` and `#` spelled `sharp`
+(`c++` -> `cplusplus`, `c#` -> `csharp`).
+
+## Previews
+
+- `url`: the feed URL.
+- `title`, `subtitle`: the feed's title and description.
+- `site`: the feed's website (`http(s)` only).
+- `bytes`: the feed's size at the last successful check.
+- `last`: the date of the newest post, `YYYY-MM-DD`.
+- `languages`: the languages detected in its posts, as ISO 639 codes (may be empty).
+- `topics`: topic names, most relevant first, at most 5 (may be empty). Only those in
+  `topic/topics.txt` have a folder.
+- `source`: the list the feed was found in: `name` (e.g. `kagisearch/smallweb`, or `null`) and
+  `license` (e.g. `MIT`).
+- `posts_url`: the feed's posts file (see below).
+
+Every field except `url`, `languages` and `topics` may be `null`.
+
+## Posts
+
+The `posts` branch (`https://raw.githubusercontent.com/feedrule/indexer/posts/`) has one JSON file
+per feed at `data/posts/<h:2>/<h>.json`, holding the latest posts seen:
+
+- `url`: the feed URL.
+- `posts`: up to 3 of its most recent posts, newest first, each with `link`, `title`,
+  `description` (the start of the post) and `date` (`YYYY-MM-DD`, UTC). Any of them may be `null`.
+
+Titles, subtitles and posts come from the feeds: treat them as untrusted plain text, never as
+HTML.
+
+## Search index
+
+It maps each word to the feeds that contain it, as the `<h>` of their URLs (the same `<h>` as their
+preview and posts file). Served by GitHub Pages at `https://feedrule.github.io/indexer/search/`. It
+covers the feeds with a posts file. To look up a word: find its shard in `shards.json`, read its two
+id lists in that shard, then each id's `<h>` in `ids/`.
+
+- `shards.json`: the first word of each words shard, in sorted order (by UTF-16 code unit).
+- `words/<n>.json`: `{word: [about, mentions]}`, the ids of the feeds about the word (in their
+  title, subtitle, URL host or topics), then of those that only mention it (in a post). Each list
+  is ascending and delta-encoded: the first id, then each id minus the previous one.
+- `ids/<n>.json`: the `<h>` of ids n×1000 to n×1000+999. Ids are given most recently active first.
+
+Words are the runs of letters, digits and spacing or enclosing marks after NFKC, lower-casing, NFKD
+and removing the nonspacing marks (accents), at most 40 characters.
