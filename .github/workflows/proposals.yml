@@ -82,6 +82,15 @@ jobs:
       - name: Migrate schema
         run: docker compose run --rm --no-deps -T liquibase
 
+      - name: Get the proposal filter
+        run: | # train.yml's model, from the binaries branch; none, the proposals have no score
+          mkdir -p data/models
+          git fetch -q --depth 1 origin binaries
+          if git cat-file -e FETCH_HEAD:data/models 2>/dev/null; then
+            git archive FETCH_HEAD data/models | tar -x
+          fi
+          ls -l data/models
+
       - name: Find feeds to propose
         run: |
           mkdir -p output data/models data/proposals

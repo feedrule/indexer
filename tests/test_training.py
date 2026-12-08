@@ -15,11 +15,12 @@ from indexer.proposals.files import render_entries
 from indexer.proposals.run import Proposal
 from indexer.proposals.training import (
     TrainingError,
-    cached_model,
     model_path,
     parse_proposals,
     read_examples,
     reviewed_text,
+    store_model,
+    stored_model,
     tokens,
     train_model,
     training_files,
@@ -212,49 +213,56 @@ def test_rejection_reasons_do_not_change_the_model(tmp_path: Path) -> None:  # t
     assert models[0].threshold == models[1].threshold
 
 
-def test_the_stored_model_is_reused_until_a_review_changes(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+def test_a_stored_model_is_loaded_never_trained(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(5))
     config, models = tmp_path / "training.toml", tmp_path / "models"
     config.write_text('files = ["a.yaml"]\n')
-    first = cached_model(config, models)
-    stored = model_path(config, models)
-    assert [p.name for p in models.iterdir()] == [stored.name]
+    assert stored_model(config, models) is None  # nothing stored: no score, no training
+    first = train_model(config)
+    path = store_model(first, config, models)
+    assert [p.name for p in models.iterdir()] == [path.name] == [model_path(config, models).name]
 
     def no_training(config: Path) -> None:
-        raise AssertionError("trained although the model is stored")
+        raise AssertionError("trained instead of loading")
 
-    with monkeypatch.context() as m:
-        m.setattr(training, "train_model", no_training)
-        loaded = cached_model(config, models)
-    assert loaded.vocab == first.vocab and loaded.threshold == first.threshold
-    assert (loaded.weights == first.weights).all()
+    monkeypatch.setattr(training, "train_model", no_training)
+    loaded = stored_model(config, models)
+    assert loaded is not None and loaded.vocab == first.vocab
+    assert (loaded.weights == first.weights).all() and loaded.threshold == first.threshold
+    assert (loaded.accepted, loaded.rejected, loaded.trained_at) == (5, 5, first.trained_at)
 
+    # A changed review: the old model is still used, with a warning.
     (tmp_path / "a.yaml").write_text(labelled_file(5).replace("reason: unsafe\n", "", 1))
-    assert model_path(config, models) != stored  # a changed review: a new name, trained again
-    cached_model(config, models)
-    assert [p.name for p in models.iterdir()] == [model_path(config, models).name]
+    caplog.clear()
+    assert stored_model(config, models) is not None
+    assert "out of date" in caplog.text and "run the train workflow" in caplog.text
 
 
-def test_a_model_that_cannot_be_stored_is_still_used(tmp_path: Path) -> None:
+def test_storing_again_replaces_the_old_model(tmp_path: Path) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(5))
-    config = tmp_path / "training.toml"
+    config, models = tmp_path / "training.toml", tmp_path / "models"
     config.write_text('files = ["a.yaml"]\n')
-    (tmp_path / "models").write_text("not a directory")
-    model = cached_model(config, tmp_path / "models")  # trained, but the store fails
-    assert model.vocab == train_model(config).vocab
-    assert (tmp_path / "models").read_text() == "not a directory"
+    old = store_model(train_model(config), config, models)
+    (tmp_path / "a.yaml").write_text(labelled_file(6))
+    new = store_model(train_model(config), config, models)
+    assert old != new and [p.name for p in models.iterdir()] == [new.name]
+
+
+def test_an_unreadable_model_is_not_used(tmp_path: Path) -> None:
+    (tmp_path / "proposals-0123456789abcdef.npz").write_text("not a model")
+    assert stored_model(tmp_path / "training.toml", tmp_path) is None
 
 
 def test_training_logs_its_start_end_duration_and_examples(
     tmp_path: Path, caplog: pytest.LogCaptureFixture
 ) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(10))
-    config = tmp_path / "training.toml"
+    config, models = tmp_path / "training.toml", tmp_path / "models"
     config.write_text('files = ["a.yaml"]\n')
     caplog.set_level(logging.INFO, logger="indexer.proposals.training")
-    cached_model(config, tmp_path / "models")
+    store_model(train_model(config), config, models)
     started, ended, stored = caplog.messages
     assert re.fullmatch(
         r"proposal filter: training started at \S+ \S+Z on 10 accepted and 10 rejected feeds"
@@ -266,14 +274,14 @@ def test_training_logs_its_start_end_duration_and_examples(
         r" on 10 accepted and 10 rejected feeds: \d+ terms",
         ended,
     )
-    path = training.model_path(config, tmp_path / "models")
+    path = model_path(config, models)
     assert re.fullmatch(rf"proposal filter: stored in {re.escape(str(path))} \(\d+ KB\)", stored)
     caplog.clear()
-    cached_model(config, tmp_path / "models")
+    stored_model(config, models)
     (loaded,) = caplog.messages
     assert re.fullmatch(
-        rf"proposal filter: loaded from {re.escape(str(path))} \(\d+ terms, \d+ KB\),"
-        " not trained",
+        rf"proposal filter: loaded {re.escape(str(path))} \(trained at \S+ \S+Z on 10 accepted"
+        r" and 10 rejected feeds; \d+ terms, \d+ KB\)",
         loaded,
     )
 

@@ -21,9 +21,8 @@ from indexer.proposals import run as proposals_run
 from indexer.proposals.scoring import sort_by_score
 from indexer.proposals.training import (
     TRAINING_CONFIG,
-    TrainingError,
-    cached_model,
     show_training_log,
+    stored_model,
 )
 from indexer.proposals.wat import CommonCrawlError
 
@@ -57,9 +56,9 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         "--training",
         type=Path,
         default=TRAINING_CONFIG,
-        help="score each proposal with the model trained on the reviewed proposal files listed"
-        " here, drop the lowest-scoring and list the rest best first; skipped if the file is"
-        f" missing (default {TRAINING_CONFIG})",
+        help="the reviewed proposal files the stored model (data/models/, from `indexer train"
+        " --save`) should have been trained on: a warning if it is out of date; it scores each"
+        f" proposal and lists them best first (default {TRAINING_CONFIG})",
     )
     parser.add_argument(
         "--report",
@@ -137,12 +136,11 @@ async def run(args: argparse.Namespace) -> int:
     new = result.rows
     steps = files.funnel(result, args.slice_mb, args.active_days)
     rejected = files.rejections(result)
-    if new and args.training.exists():
-        try:
-            show_training_log()
-            model = cached_model(args.training)
-        except (OSError, ValueError, TrainingError) as exc:
-            print(f"warning: proposals not sorted: {exc}", file=sys.stderr)
+    if new:
+        # The model the train workflow stored (never trained here: it is slow); none, no score.
+        show_training_log()
+        if (model := stored_model(args.training)) is None:
+            print("warning: proposals not sorted: no proposal filter stored", file=sys.stderr)
         else:
             new = sort_by_score(new, model, result.crawl, started.date())
     # Of every feed URL the slice advertised (the "feed URLs" step above), however far the run

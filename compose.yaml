@@ -80,7 +80,7 @@ services:
     volumes:
       - ./data:/work/data:ro
       - ./proposals/data/proposals:/work/data/proposals # the proposal files, and the new one
-      - ./data/models:/work/data/models # the proposal filter it trains once per review (git-ignored)
+      - ./data/models:/work/data/models:ro # the proposal filter train.yml stored (binaries branch)
       - ./output:/work/output # the pull request report
     command: ["proposals", "--report", "output/proposals.md"]
 
@@ -182,6 +182,26 @@ services:
       - ./published/data/posts:/work/posts:ro # the posts branch's data/posts/
       - ./data/clusters:/work/data/clusters # what it writes
     command: ["clusters", "--posts", "posts"]
+
+  # Trains the proposal filter on the reviewed proposals of a checkout of the proposals branch in
+  # ./proposals and stores it in data/models/ (train.yml pushes it to the binaries branch, where
+  # proposals.yml gets it). No database, no network; slow.
+  #   mkdir -p data/models && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm train
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: indexer:0.1.0
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    user: "${HOST_UID:-10001}:${HOST_GID:-10001}" # owns what it writes
+    volumes:
+      - ./data:/work/data:ro
+      - ./proposals/data/proposals:/work/data/proposals:ro # the reviewed proposal files
+      - ./data/models:/work/data/models # what it writes
+    command: ["train", "--save", "data/models"]
 
   # Deletes every indexer table and all data (needs --yes); the next liquibase run recreates
   # them empty:  docker compose run --rm drop-tables drop-tables --yes

@@ -47,8 +47,7 @@ There is no other backend server.
   the feed activity (published recently) and other content quality checks (heuristics + inference).
   The proposal files are `<yyyymm>/<dd-HHMMSS>.{yaml,opml,summary.md}`.
   Each feed in the `.yaml` file has a `score` by the TF-IDF + logistic regression model
-  that learns from the old decisions on proposals. It is trained when the pipeline starts if its
-  training data or code changed, otherwise loaded from a git-ignored cache.
+  that learns from the old decisions on proposals.
   
 ## Miscellaneous pipelines
 

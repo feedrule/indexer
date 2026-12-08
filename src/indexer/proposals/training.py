@@ -1,7 +1,8 @@
 """A score for proposals, learned from past reviews: the reviewed proposal files listed in
-data/proposals/training.toml are read as labelled examples, a small model is trained on them
-(up to a minute) and kept in data/models/ (not committed; `cached_model`), and `indexer
-proposals` writes the new proposals best first by its score. It drops none (since 2026-11-28:
+data/proposals/training.toml are read as labelled examples, a small model is trained on them by
+`indexer train --save data/models` (the train workflow, by hand only: it is slow; `store_model`,
+kept on the binaries branch), and `indexer proposals` loads it (`stored_model`, never training)
+and writes the new proposals best first by its score. It drops none (since 2026-11-28:
 a dropped feed was never seen, so wrong drops could not be measured).
 
 A proposal file (proposals/files.py) holds one YAML document per feed: what the reviewer
@@ -24,13 +25,14 @@ and 12% of the accepted feeds. One class per reason scored the same within noise
 0.816 vs 0.812) but needs a reason on every reject; two classes learn from plain reviews. Training
 is deterministic, so every run on the same files gets the same model.
 
-The stored model's file name is a hash of the config, every listed file and this module: a file
-that is there is up to date by construction, and any change to a review or to the code makes a
-new name, so `indexer proposals` trains again (once) instead of using an old model.
+The stored model's file name is a hash of the config, every listed file and this module, and
+the file keeps when it was trained and on how many accepted and rejected feeds. `indexer
+proposals` uses the stored model even when the reviews or the code changed since (the name no
+longer matches): an older model still sorts, and it warns to run the train workflow.
 
 Training logs (INFO, shown by `indexer proposals` and `indexer train` without -v) when it starts
 and ends, how long it took, how many accepted and rejected examples it learned from and the
-model's size (terms); `cached_model` logs the stored file's size, or a model loaded instead.
+model's size (terms); storing logs the file's size, and loading what the model was trained on.
 """
 
 import hashlib
@@ -52,7 +54,7 @@ import numpy.typing as npt
 from indexer.sources import SourceError, proposal_documents
 
 TRAINING_CONFIG = Path("data/proposals/training.toml")  # on the proposals branch
-MODEL_DIR = Path("data/models")  # the stored model (git-ignored)
+MODEL_DIR = Path("data/models")  # the stored model (git-ignored here, on the binaries branch)
 CUT = 0.30  # the threshold's quantile: about this share of proposals score below it
 # Why a feed was rejected, as a reviewer may note it (`reason:`, optional; not used by the model,
 # which only learns accepted or rejected).
@@ -169,6 +171,9 @@ class ProposalModel:
     threshold: (
         float  # about CUT of proposals score below it (printed by indexer train, not applied)
     )
+    accepted: int = 0  # the examples it learned from
+    rejected: int = 0
+    trained_at: str = ""  # UTC, when training ended
 
     def scores(self, texts: Sequence[str]) -> list[float]:
         """Each text's probability of "accepted"."""
@@ -225,10 +230,18 @@ def train_model(config: Path = TRAINING_CONFIG) -> ProposalModel:
         w = _fit(x[seen], y[seen], len(CLASSES))
         held_out[~seen] = _softmax(_with_bias(x[~seen]) @ w)[:, 0]
     # Step 4, the real model: trained on every example, since more examples make better weights.
-    model = ProposalModel(vocab, idf, _fit(x, y, len(CLASSES)), float(np.quantile(held_out, CUT)))
+    model = ProposalModel(
+        vocab,
+        idf,
+        _fit(x, y, len(CLASSES)),
+        float(np.quantile(held_out, CUT)),
+        accepted,
+        len(examples) - accepted,
+        _now(),
+    )
     log.info(
         "proposal filter: training ended at %s, took %.1f s, on %s: %d terms",
-        _now(),
+        model.trained_at,
         time.monotonic() - started,
         counts,
         len(vocab),
@@ -258,47 +271,82 @@ def model_path(config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR) -> P
     return directory / f"proposals-{digest.hexdigest()[:16]}.npz"
 
 
-def cached_model(config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR) -> ProposalModel:
-    """The model trained on `config`: loaded from `model_path` if that file is there, else trained
-    and stored there (older proposals-*.npz files removed). A store that fails (e.g. a read-only
-    directory) is only logged: the trained model is still returned."""
+def store_model(
+    model: ProposalModel, config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR
+) -> Path:
+    """Write the model trained on `config` to its `model_path` (older proposals-*.npz files
+    removed) and return the path."""
     path = model_path(config, directory)
-    if path.exists():
-        try:
-            with np.load(path, allow_pickle=False) as data:
-                vocab = {str(t): i for i, t in enumerate(data["terms"])}
-                log.info(
-                    "proposal filter: loaded from %s (%d terms, %s), not trained",
-                    path,
-                    len(vocab),
-                    _kb(path),
-                )
-                return ProposalModel(
-                    vocab,
-                    np.asarray(data["idf"], dtype=np.float32),
-                    np.asarray(data["weights"], dtype=np.float32),
-                    float(data["threshold"]),
-                )
-        except (OSError, ValueError, KeyError) as exc:
-            log.warning("retraining: cannot read %s: %s", path, exc)
-    model = train_model(config)
-    try:
-        directory.mkdir(parents=True, exist_ok=True)
-        partial = path.with_suffix(".partial.npz")
-        np.savez_compressed(
-            partial,
-            terms=np.array(list(model.vocab)),
-            idf=model.idf,
-            weights=model.weights,
-            threshold=np.float64(model.threshold),
+    directory.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".partial.npz")
+    np.savez_compressed(
+        partial,
+        terms=np.array(list(model.vocab)),
+        idf=model.idf,
+        weights=model.weights,
+        threshold=np.float64(model.threshold),
+        accepted=np.int64(model.accepted),
+        rejected=np.int64(model.rejected),
+        trained_at=np.array(model.trained_at),
+    )
+    partial.replace(path)
+    log.info("proposal filter: stored in %s (%s)", path, _kb(path))
+    for old in directory.glob("proposals-*.npz"):
+        if old != path:
+            old.unlink()
+    return path
+
+
+def stored_model(
+    config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR
+) -> ProposalModel | None:
+    """The model stored in `directory` by `store_model` (the train workflow), never trained here:
+    None, logged, if there is none or it can't be read. One trained on other files or code than
+    `config` and this module now is still returned, with a warning that it is out of date."""
+    found = sorted(directory.glob("proposals-*.npz")) if directory.is_dir() else []
+    found = [f for f in found if not f.name.endswith(".partial.npz")]
+    if len(found) != 1:
+        log.warning(
+            "proposal filter: %s stored model in %s",
+            "no" if not found else "more than one",
+            directory,
         )
-        partial.replace(path)
-        log.info("proposal filter: stored in %s (%s)", path, _kb(path))
-        for old in directory.glob("proposals-*.npz"):
-            if old != path:
-                old.unlink()
-    except OSError as exc:
-        log.warning("proposal filter not stored in %s: %s", directory, exc)
+        return None
+    (path,) = found
+    try:
+        with np.load(path, allow_pickle=False) as data:
+            model = ProposalModel(
+                {str(t): i for i, t in enumerate(data["terms"])},
+                np.asarray(data["idf"], dtype=np.float32),
+                np.asarray(data["weights"], dtype=np.float32),
+                float(data["threshold"]),
+                int(data["accepted"]) if "accepted" in data else 0,
+                int(data["rejected"]) if "rejected" in data else 0,
+                str(data["trained_at"]) if "trained_at" in data else "",
+            )
+    except (OSError, ValueError, KeyError) as exc:
+        log.warning("proposal filter: cannot read %s: %s", path, exc)
+        return None
+    log.info(
+        "proposal filter: loaded %s (trained at %s on %d accepted and %d rejected feeds;"
+        " %d terms, %s)",
+        path,
+        model.trained_at or "?",
+        model.accepted,
+        model.rejected,
+        len(model.vocab),
+        _kb(path),
+    )
+    try:
+        current = model_path(config, directory).name
+    except (OSError, TrainingError) as exc:
+        current = f"unknown ({exc})"
+    if path.name != current:
+        log.warning(
+            "proposal filter: out of date, the reviews or the code changed since it was trained"
+            " (now %s): run the train workflow",
+            current,
+        )
     return model
 
 

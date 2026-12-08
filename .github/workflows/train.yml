@@ -1,0 +1,60 @@
+# Trains the proposal filter on the reviewed proposals (the proposals branch's
+# data/proposals/training.toml) and pushes it to the `binaries` branch (data/models/), where
+# proposals.yml gets it. By hand only: training is slow, so run it after merging reviews.
+#
+# The container reads checked-out files only: no database, no network, no token. The push to
+# binaries happens on the runner: it keeps the branch's other files, replaces data/models/, and
+# force-pushes the result as one new commit (the branch has no history).
+name: train
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # to push the binaries branch
+
+concurrency:
+  group: binaries # shared with clusters.yml: both force-push the binaries branch, keeping the other's files
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          persist-credentials: false
+
+      - name: Check out the proposals branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: proposals
+          path: proposals
+          persist-credentials: false
+
+      - name: Build image
+        run: docker compose build train
+
+      - name: Train
+        run: |
+          mkdir -p data/models
+          HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T train
+
+      - name: Push to the binaries branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q --depth 1 origin binaries
+          git worktree add -q --detach binaries FETCH_HEAD
+          rm -rf binaries/data/models
+          mkdir -p binaries/data/models
+          cp data/models/proposals-*.npz binaries/data/models/
+          cd binaries
+          git checkout -q --orphan next
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Train the proposal filter, $(date -u +%F), proposals $(git -C ../proposals rev-parse --short HEAD)"
+          git push --force -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" next:binaries

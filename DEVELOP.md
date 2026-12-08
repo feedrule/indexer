@@ -574,8 +574,8 @@ the same clusters. It writes `data/clusters/`:
 These files are not committed to develop (`.gitignore`): `clusters.yml` (Mondays, or by hand)
 checks out the posts branch into `published/` and the proposals branch into `proposals/`, runs the `clusters` service (no
 network, no database, no token) and pushes the files to the `binaries` branch. That branch mirrors
-the repository's paths and has no history: each run keeps its other files, replaces
-`data/clusters/`, and force-pushes one new commit. To use them in a checkout of develop:
+the repository's paths and has no history: each run keeps its other files (such as `train.yml`'s
+`data/models/`), replaces `data/clusters/`, and force-pushes one new commit. To use them in a checkout of develop:
 
 ```sh
 git fetch origin binaries && git checkout origin/binaries -- data/clusters
@@ -623,6 +623,7 @@ waits for any running job that writes to the database (same concurrency group).
 | `undo` | when `data/undo.txt` changes | deletes the feed URLs listed there from the database and reports which were deleted and which were not found |
 | `embeddings` | when the topic list changes | recomputes the MiniLM embedding sets in `data/embeddings/` (today the topic names') and commits them |
 | `clusters` | Mondays | clusters the sentences of recent posts and publishes them on the `binaries` branch (experimental, not used yet) |
+| `train` | by hand only | trains the proposal filter on the reviewed proposals and pushes it to the `binaries` branch, where `proposals` gets it |
 | `drop-tables` | by hand only | deletes every table and all data, after confirmation |
 
 The workflows in `.github/workflows` run everything through docker compose, exactly as
@@ -632,9 +633,10 @@ The database settings in `compose.yaml` default to the local database and are ov
 the environment (`LIQUIBASE_COMMAND_URL`, `LIQUIBASE_COMMAND_USERNAME`,
 `LIQUIBASE_COMMAND_PASSWORD`, `DATABASE_URL`, `PGPASSWORD`). The workflows that use the database
 share one concurrency group, so they never overlap (publish and proposals, read-only on it, queue in
-their own; embeddings and clusters, with no database, have theirs). They use a read-only repository token,
+their own; embeddings has its own, and clusters and train, with no database, share `binaries`,
+the branch they both force-push). They use a read-only repository token,
 except those that push: `publish.yml` (`output`, `posts`), `proposals.yml`
-(`proposals-<timestamp>`), `embeddings.yml` (`data/embeddings/` to develop) and `clusters.yml`
+(`proposals-<timestamp>`), `embeddings.yml` (`data/embeddings/` to develop), `clusters.yml` and `train.yml`
 (`binaries`), and `compact-posts.yml` (force-pushes `posts`, in publish's concurrency group). They
 pin the checkout action by commit SHA. They need these repository secrets:
 
@@ -778,16 +780,24 @@ with `learn: false`, which is left out of the training whatever its label (propo
 `training.REJECT_REASONS`: commercial, seo, press, republished, machine, forum, notices, unsafe,
 other) is an optional note for people: it is checked but the model doesn't use it. Its text is what the reviewer saw (title,
 about, categories, recent posts' titles and descriptions; not the language, dates, the WAT file,
-links or a score), read from those fields. `indexer proposals` trains the classic cheap text classifier on
-them (up to a minute) and keeps it in `data/models/proposals-<hash>.npz` (git-ignored; never
-committed, so the repo doesn't grow with each retrain). The hash covers `training.toml`, every
-listed file and `proposals/training.py`: a stored file is up to date by construction, so later runs load it
-instead of training, and a changed review or code gets a new name and is trained once (older
-files are removed; a directory it can't write to only costs the training time). TF-IDF over words and pairs
+links or a score), read from those fields. **Training is its own pipeline**, `train.yml`, by
+hand only (it is slow): run it after merging reviews. It runs the `train` service (`indexer train
+--save data/models`; no network, no database, no token), which trains the classic cheap text
+classifier on them and stores it in `data/models/proposals-<hash>.npz`, with when it was trained
+and on how many accepted and rejected feeds, and pushes it to the `binaries` branch (like
+`clusters`: the branch's other files kept, one force-pushed commit, so the repository doesn't
+grow with each retrain; the two workflows share the `binaries` concurrency group so neither
+drops the other's files). `proposals.yml` takes `data/models/` from `binaries` and `indexer
+proposals` loads the model (`training.stored_model`), never training: with none stored, the
+proposals have no score and keep the crawl's order. The hash covers `training.toml`, every listed
+file and `proposals/training.py`; when it no longer matches (reviews merged or code changed since
+training), the stored model is still used and a warning says to run `train`. Locally:
+`docker compose run --rm train` (after `mkdir -p data/models`), or `git fetch origin binaries &&
+git checkout origin/binaries -- data/models`. TF-IDF over words and pairs
 of neighbouring words, then a logistic regression over accepted and rejected, in numpy. Training
 is deterministic: the same files always give the same model. Its threshold is the 30th percentile
-(`training.CUT`) of the examples' cross-validated scores. `indexer train` trains it the same way
-and prints its size and threshold. Both log when training starts and ends (UTC), how long it took, how many accepted and rejected feeds it learned from and the model's size (terms, and the stored file's KB), or that the stored model was loaded instead (INFO lines shown without `-v`; in the workflow, `data/models/` starts empty, so every run trains). `scripts/proposal_auc.py FILE ...` (standalone, PyYAML only)
+(`training.CUT`) of the examples' cross-validated scores. `indexer train` prints its size and
+threshold (and stores it only with `--save`). Training logs when it starts and ends (UTC), how long it took, how many accepted and rejected feeds it learned from and the model's size (terms, and the stored file's KB); `indexer proposals` logs what the loaded model was trained on (INFO lines shown without `-v`). `scripts/proposal_auc.py FILE ...` (standalone, PyYAML only)
 measures how well it ranked a reviewed file: the AUC of each feed's `score` against its `accept`,
 every feed counted (`learn: false` as rejected); the scores were written before the review, so it
 is a held-out measure (28-161818: 0.860 over its 41 feeds with 1,000 characters of post text). Until 2026-11-28 proposals below the threshold were dropped
