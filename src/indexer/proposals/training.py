@@ -29,8 +29,8 @@ that is there is up to date by construction, and any change to a review or to th
 new name, so `indexer proposals` trains again (once) instead of using an old model.
 
 Training logs (INFO, shown by `indexer proposals` and `indexer train` without -v) when it starts
-and ends, how long it took and how many accepted and rejected examples it learned from;
-`cached_model` logs a model loaded instead.
+and ends, how long it took, how many accepted and rejected examples it learned from and the
+model's size (terms); `cached_model` logs the stored file's size, or a model loaded instead.
 """
 
 import hashlib
@@ -227,10 +227,11 @@ def train_model(config: Path = TRAINING_CONFIG) -> ProposalModel:
     # Step 4, the real model: trained on every example, since more examples make better weights.
     model = ProposalModel(vocab, idf, _fit(x, y, len(CLASSES)), float(np.quantile(held_out, CUT)))
     log.info(
-        "proposal filter: training ended at %s, took %.1f s, on %s",
+        "proposal filter: training ended at %s, took %.1f s, on %s: %d terms",
         _now(),
         time.monotonic() - started,
         counts,
+        len(vocab),
     )
     return model
 
@@ -238,6 +239,10 @@ def train_model(config: Path = TRAINING_CONFIG) -> ProposalModel:
 def show_training_log() -> None:
     """Let this module's INFO lines (training started, ended, loaded) through without -v."""
     log.setLevel(logging.INFO)
+
+
+def _kb(path: Path) -> str:
+    return f"{path.stat().st_size / 1000:,.0f} KB"
 
 
 def _now() -> str:
@@ -262,7 +267,12 @@ def cached_model(config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR) ->
         try:
             with np.load(path, allow_pickle=False) as data:
                 vocab = {str(t): i for i, t in enumerate(data["terms"])}
-                log.info("proposal filter: loaded from %s, not trained", path)
+                log.info(
+                    "proposal filter: loaded from %s (%d terms, %s), not trained",
+                    path,
+                    len(vocab),
+                    _kb(path),
+                )
                 return ProposalModel(
                     vocab,
                     np.asarray(data["idf"], dtype=np.float32),
@@ -283,6 +293,7 @@ def cached_model(config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR) ->
             threshold=np.float64(model.threshold),
         )
         partial.replace(path)
+        log.info("proposal filter: stored in %s (%s)", path, _kb(path))
         for old in directory.glob("proposals-*.npz"):
             if old != path:
                 old.unlink()

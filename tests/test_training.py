@@ -255,7 +255,7 @@ def test_training_logs_its_start_end_duration_and_examples(
     config.write_text('files = ["a.yaml"]\n')
     caplog.set_level(logging.INFO, logger="indexer.proposals.training")
     cached_model(config, tmp_path / "models")
-    started, ended = caplog.messages
+    started, ended, stored = caplog.messages
     assert re.fullmatch(
         r"proposal filter: training started at \S+ \S+Z on 10 accepted and 10 rejected feeds"
         r" from 1 file",
@@ -263,15 +263,19 @@ def test_training_logs_its_start_end_duration_and_examples(
     )
     assert re.fullmatch(
         r"proposal filter: training ended at \S+ \S+Z, took \d+\.\d s,"
-        r" on 10 accepted and 10 rejected feeds",
+        r" on 10 accepted and 10 rejected feeds: \d+ terms",
         ended,
     )
+    path = training.model_path(config, tmp_path / "models")
+    assert re.fullmatch(rf"proposal filter: stored in {re.escape(str(path))} \(\d+ KB\)", stored)
     caplog.clear()
     cached_model(config, tmp_path / "models")
-    assert caplog.messages == [
-        f"proposal filter: loaded from {training.model_path(config, tmp_path / 'models')},"
-        " not trained"
-    ]
+    (loaded,) = caplog.messages
+    assert re.fullmatch(
+        rf"proposal filter: loaded from {re.escape(str(path))} \(\d+ terms, \d+ KB\),"
+        " not trained",
+        loaded,
+    )
 
 
 def test_the_training_log_shows_without_verbose() -> None:
