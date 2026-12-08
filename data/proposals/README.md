@@ -1,6 +1,6 @@
 # Feeds from Common Crawl
 
-This branch holds the accepted proposed feeds to the [Feedrule Indexer](https://github.com/feedrule/indexer)
+This folder holds the feeds proposed to the [Feedrule Indexer](https://github.com/feedrule/indexer)
 from Common Crawl, and the review decision on each one.
 
 [Common Crawl](https://commoncrawl.org) provides free dumps of billions of web pages. You're
@@ -29,11 +29,11 @@ proposals.
 
 ## What's here
 
-- `data/proposals/<yyyymm>/<dd-HHMMSS>.yaml`: one merged proposal, each feed with its `score` and
+- `<yyyymm>/<dd-HHMMSS>.yaml`: one merged proposal, each feed with its `score` and
   `accept` decision.
 - The `.opml` next to it holds the same feeds, to try them in a feed reader, and the
   `.summary.md` (newer proposals) describes the run.
-- `data/proposals/training.toml`: which reviewed proposals the scoring model learns from.
+- [`training.toml`](training.toml): which reviewed proposals the scoring model learns from.
 
 ## How to review
 
