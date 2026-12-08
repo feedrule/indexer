@@ -19,7 +19,12 @@ from indexer.net.fetch import FetchConfig, open_fetcher
 from indexer.proposals import files
 from indexer.proposals import run as proposals_run
 from indexer.proposals.scoring import sort_by_score
-from indexer.proposals.training import TRAINING_CONFIG, TrainingError, cached_model
+from indexer.proposals.training import (
+    TRAINING_CONFIG,
+    TrainingError,
+    cached_model,
+    show_training_log,
+)
 from indexer.proposals.wat import CommonCrawlError
 
 NAME = "proposals"
@@ -134,6 +139,7 @@ async def run(args: argparse.Namespace) -> int:
     rejected = files.rejections(result)
     if new and args.training.exists():
         try:
+            show_training_log()
             model = cached_model(args.training)
         except (OSError, ValueError, TrainingError) as exc:
             print(f"warning: proposals not sorted: {exc}", file=sys.stderr)

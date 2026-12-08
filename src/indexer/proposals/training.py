@@ -27,15 +27,21 @@ is deterministic, so every run on the same files gets the same model.
 The stored model's file name is a hash of the config, every listed file and this module: a file
 that is there is up to date by construction, and any change to a review or to the code makes a
 new name, so `indexer proposals` trains again (once) instead of using an old model.
+
+Training logs (INFO, shown by `indexer proposals` and `indexer train` without -v) when it starts
+and ends, how long it took and how many accepted and rejected examples it learned from;
+`cached_model` logs a model loaded instead.
 """
 
 import hashlib
 import logging
 import re
+import time
 import tomllib
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
@@ -180,6 +186,17 @@ def train_model(config: Path = TRAINING_CONFIG) -> ProposalModel:
     """The model trained on every example of the files `config` lists, in memory; TrainingError
     unless both accepted and rejected examples occur."""
     examples = read_examples(config)
+    accepted = sum(p.accepted for p in examples)
+    counts = f"{accepted} accepted and {len(examples) - accepted} rejected feeds"
+    files = len(training_files(config))
+    log.info(
+        "proposal filter: training started at %s on %s from %d file%s",
+        _now(),
+        counts,
+        files,
+        "" if files == 1 else "s",
+    )
+    started = time.monotonic()
     # Step 1, the answers: y holds what reviewers decided, one number per example (0 accepted,
     # 1 rejected). The whole job of training is to find weights that reproduce these answers.
     y = np.array([_label(p) for p in examples], dtype=np.int64)
@@ -208,7 +225,23 @@ def train_model(config: Path = TRAINING_CONFIG) -> ProposalModel:
         w = _fit(x[seen], y[seen], len(CLASSES))
         held_out[~seen] = _softmax(_with_bias(x[~seen]) @ w)[:, 0]
     # Step 4, the real model: trained on every example, since more examples make better weights.
-    return ProposalModel(vocab, idf, _fit(x, y, len(CLASSES)), float(np.quantile(held_out, CUT)))
+    model = ProposalModel(vocab, idf, _fit(x, y, len(CLASSES)), float(np.quantile(held_out, CUT)))
+    log.info(
+        "proposal filter: training ended at %s, took %.1f s, on %s",
+        _now(),
+        time.monotonic() - started,
+        counts,
+    )
+    return model
+
+
+def show_training_log() -> None:
+    """Let this module's INFO lines (training started, ended, loaded) through without -v."""
+    log.setLevel(logging.INFO)
+
+
+def _now() -> str:
+    return f"{datetime.now(UTC):%Y-%m-%d %H:%M:%SZ}"
 
 
 def model_path(config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR) -> Path:
@@ -229,6 +262,7 @@ def cached_model(config: Path = TRAINING_CONFIG, directory: Path = MODEL_DIR) ->
         try:
             with np.load(path, allow_pickle=False) as data:
                 vocab = {str(t): i for i, t in enumerate(data["terms"])}
+                log.info("proposal filter: loaded from %s, not trained", path)
                 return ProposalModel(
                     vocab,
                     np.asarray(data["idf"], dtype=np.float32),

@@ -787,7 +787,7 @@ files are removed; a directory it can't write to only costs the training time). 
 of neighbouring words, then a logistic regression over accepted and rejected, in numpy. Training
 is deterministic: the same files always give the same model. Its threshold is the 30th percentile
 (`training.CUT`) of the examples' cross-validated scores. `indexer train` trains it the same way
-and prints its size and threshold. `scripts/proposal_auc.py FILE ...` (standalone, PyYAML only)
+and prints its size and threshold. Both log when training starts and ends (UTC), how long it took and how many accepted and rejected feeds it learned from, or that the stored model was loaded instead (INFO lines shown without `-v`; in the workflow, `data/models/` starts empty, so every run trains). `scripts/proposal_auc.py FILE ...` (standalone, PyYAML only)
 measures how well it ranked a reviewed file: the AUC of each feed's `score` against its `accept`,
 every feed counted (`learn: false` as rejected); the scores were written before the review, so it
 is a held-out measure (28-161818: 0.860 over its 41 feeds with 1,000 characters of post text). Until 2026-11-28 proposals below the threshold were dropped

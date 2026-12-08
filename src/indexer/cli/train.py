@@ -4,7 +4,12 @@ import argparse
 import sys
 from pathlib import Path
 
-from indexer.proposals.training import TRAINING_CONFIG, TrainingError, train_model
+from indexer.proposals.training import (
+    TRAINING_CONFIG,
+    TrainingError,
+    show_training_log,
+    train_model,
+)
 
 NAME = "train"
 HELP = (
@@ -24,6 +29,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 
 async def run(args: argparse.Namespace) -> int:
+    show_training_log()
     try:
         model = train_model(args.training)
     except (OSError, ValueError, TrainingError) as exc:

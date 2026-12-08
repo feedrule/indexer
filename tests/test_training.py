@@ -1,6 +1,7 @@
 """The proposal filter: examples from reviewed proposal files, the model trained on them, its
 scores and cut-off."""
 
+import logging
 import re
 from dataclasses import replace
 from datetime import UTC, date, datetime
@@ -244,3 +245,40 @@ def test_a_model_that_cannot_be_stored_is_still_used(tmp_path: Path) -> None:
     model = cached_model(config, tmp_path / "models")  # trained, but the store fails
     assert model.vocab == train_model(config).vocab
     assert (tmp_path / "models").read_text() == "not a directory"
+
+
+def test_training_logs_its_start_end_duration_and_examples(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    (tmp_path / "a.yaml").write_text(labelled_file(10))
+    config = tmp_path / "training.toml"
+    config.write_text('files = ["a.yaml"]\n')
+    caplog.set_level(logging.INFO, logger="indexer.proposals.training")
+    cached_model(config, tmp_path / "models")
+    started, ended = caplog.messages
+    assert re.fullmatch(
+        r"proposal filter: training started at \S+ \S+Z on 10 accepted and 10 rejected feeds"
+        r" from 1 file",
+        started,
+    )
+    assert re.fullmatch(
+        r"proposal filter: training ended at \S+ \S+Z, took \d+\.\d s,"
+        r" on 10 accepted and 10 rejected feeds",
+        ended,
+    )
+    caplog.clear()
+    cached_model(config, tmp_path / "models")
+    assert caplog.messages == [
+        f"proposal filter: loaded from {training.model_path(config, tmp_path / 'models')},"
+        " not trained"
+    ]
+
+
+def test_the_training_log_shows_without_verbose() -> None:
+    logger = logging.getLogger("indexer.proposals.training")
+    level = logger.level
+    try:
+        training.show_training_log()
+        assert logger.isEnabledFor(logging.INFO)
+    finally:
+        logger.setLevel(level)
