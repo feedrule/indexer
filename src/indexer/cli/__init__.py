@@ -12,6 +12,7 @@ Commands, in pipeline order:
   languages    the languages of some text (no feed, no database): to try the language model
   train        train the proposal filter on the reviewed proposals (data/proposals/training.toml)
   review       apply a model's review (prompts/review-proposals.md) to a proposal file
+  review-cycle Haiku reviews a proposal file, then Opus double-checks it; each pass pushed
   clusters     cluster the sentences of recent posts (posts branch, rejected proposals) with k-means
   search-index build the sharded JSON search index from previews and posts (proof of concept)
 """
@@ -32,6 +33,7 @@ from indexer.cli import (
     load_inputs,
     proposals,
     review,
+    review_cycle,
     run,
     search_index,
     stats,
@@ -66,6 +68,7 @@ COMMANDS: tuple[Command, ...] = (
     embeddings,
     train,
     review,
+    review_cycle,
     languages,
     clusters,
     search_index,

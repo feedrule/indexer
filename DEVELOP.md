@@ -308,6 +308,28 @@ uv run indexer review proposals/data/proposals/202611/19-041105.yaml   # from th
 git -C proposals diff
 ```
 
+**The review cycle.** `indexer review-cycle FILE` (`proposals/cycle.py`) runs the whole first
+pass and its double-check, from a checkout of the proposal's branch with an upstream and the
+file committed as it is:
+
+1. Haiku reviews every feed, as above; the file is committed (`Proposals <dd-HHMMSS>: Haiku
+   review, …`) and pushed.
+2. Opus, with the same prompt, reviews every feed Haiku accepted twice: a semi review, each post's
+   description cut to its first 100 characters (`for_reviewer`'s `truncate`, `…` marking a
+   cut), and a full review. Both accept: accepted; both reject: rejected; they disagree: unsure
+   (`learn: false`).
+3. Opus reviews in full the top 20% (`--reject-share`, rounded up) of the other feeds by
+   `score`, where Haiku and the proposal filter disagree; its verdict replaces Haiku's.
+4. The file is committed (`Proposals <dd-HHMMSS>: Opus review of …`, with the counts) and pushed.
+   Merging into `proposals` stays by hand.
+
+Each answer is appended to a trace as soon as it comes, one file per pass in `review-traces/`
+(git-ignored, `--trace-dir`): `<yyyymm>-<dd-HHMMSS>.{first,semi,full,rejects}.txt` in the
+answer's format, problems, usage and a failure as `# ` lines, and `.final.txt`, the answer of
+steps 2 and 3 with both notes. A failure stops the cycle before its commit and loses no answer;
+there is no resume, but an answer can be applied by hand (`indexer review FILE ANSWER`, which
+needs a line per feed). `--trailer` adds a trailer to both commits.
+
 The branch has no workflows of its own, so a merge starts nothing: the daily input job checks
 the branch out too and loads the accepted feeds (source `proposals`, `format = "proposals"`, the
 glob `files = ["proposals/*/*.yaml"]`, license `LicenseRef-CommonCrawl-ToU`, ranked last). Feeds loaded before the move keep their old source,
@@ -850,7 +872,7 @@ Source layout (`src/indexer/`):
 | `sources.py` | data/sources.toml and loading the lists into inputs |
 | `net/` | fetching untrusted URLs: `fetch.py` (the guarded fetcher), `validate.py` (URL rules, URL files), `resolver.py`, `ippolicy.py`, `urls.py`, `domains.py` |
 | `check/` | `runner.py` (one check per URL), `feed.py` (parsing RSS/Atom) |
-| `proposals/` | `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`, `<meta>` and `<script>` elements and the links of each HTML page in a WAT slice; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (ordering proposals by the trained model's score), `training.py` (training that model on reviewed proposals) |
+| `proposals/` | `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`, `<meta>` and `<script>` elements and the links of each HTML page in a WAT slice; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (ordering proposals by the trained model's score), `training.py` (training that model on reviewed proposals), `review.py` (a model's review of a proposal file), `cycle.py` (`review-cycle`: Haiku, then Opus, each pass committed and pushed) |
 | `text/` | models on plain text: `topics.py`, `language.py` (fastText), `embeddings.py` (MiniLM and the embedding sets in data/embeddings/) |
 
 ```sh

@@ -14,7 +14,8 @@ for the file (`--save-answer`, or one given by hand, `parse_decisions`) is one l
 by hand may also say `unsure`, or give a reject its reason. The note (optional) is kept in the
 answer for the person who checks the review, never written to the file.
 
-`apply_decisions` sets only the `accept`, `learn` and `reason` keys of each feed: accept gives
+`apply_decisions` sets only the `accept`, `learn` and `reason` keys of each feed (with
+`partial`, of the feeds decided, the others left as they are): accept gives
 `accept: true` and `learn: true`, reject `accept: false`, `learn: true` and the reason if any,
 unsure `accept: false` and `learn: false` (no reason; a feed nobody could judge doesn't teach the
 proposal filter). Every other line of the file stays as it was, byte for byte.
@@ -40,6 +41,9 @@ The reviewer answers in JSON (`--output-format json`): the answer is its `result
 counts and cost are added up over every call, retries included, and printed at the end, even when
 the review fails (it stops at the first feed that fails). A reviewer that prints plain text is
 read as the answer, its usage unknown.
+`review_file` may ask about some feeds only (`urls`), cut each post's description to its first
+characters (`truncate`), and hand each feed's line to `record` as soon as it is answered (and a
+failed call's problem, and the usage, as `# ` lines), so a failure loses no answer already given.
 """
 
 import json
@@ -49,7 +53,7 @@ import subprocess
 import sys
 import tempfile
 import threading
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -81,6 +85,7 @@ REVIEWER = (
     "--system-prompt-file",
     PROMPT_PLACEHOLDER,
 )
+MODEL_INDEX = REVIEWER.index("--model") + 1  # where the model's name is in REVIEWER
 ACCEPT_FROM = 3  # the lowest score the model gives that accepts a feed
 PARALLEL = 4  # feeds reviewed at once
 RETRIES = 1  # more calls for a feed whose answer doesn't decide exactly that feed
@@ -220,8 +225,14 @@ def _decision(fields: list[str], number: int) -> Decision:
     return Decision(verdict, None if reason == "-" else reason, note)
 
 
-def apply_decisions(text: str, decisions: Mapping[str, Decision]) -> str:
-    """The proposal file's text with every feed's review keys set from its decision."""
+def reviewer_with(model: str) -> list[str]:
+    """REVIEWER asking another model (a Claude Code model name or alias, like opus)."""
+    return [*REVIEWER[:MODEL_INDEX], model, *REVIEWER[MODEL_INDEX + 1 :]]
+
+
+def apply_decisions(text: str, decisions: Mapping[str, Decision], partial: bool = False) -> str:
+    """The proposal file's text with every feed's review keys set from its decision (with
+    `partial`, a feed without a decision stays as it is)."""
     starts = [m.start() for m in _DOCUMENT_START.finditer(text)]
     if not starts:
         raise ReviewError("no feed in the file")
@@ -235,7 +246,10 @@ def apply_decisions(text: str, decisions: Mapping[str, Decision]) -> str:
             raise ReviewError(f"{url} is in the file twice")
         seen.add(url)
         if url not in decisions:
-            raise ReviewError(f"no decision for {url}")
+            if not partial:
+                raise ReviewError(f"no decision for {url}")
+            pieces.append(original)
+            continue
         edited = _edit(original, decisions[url])
         expected = {k: v for k, v in feed.items() if k not in _KEYS} | _keys(decisions[url])
         if _feed(edited) != expected:
@@ -246,11 +260,11 @@ def apply_decisions(text: str, decisions: Mapping[str, Decision]) -> str:
     return "".join(pieces)
 
 
-def apply_file(path: Path, answer: str) -> dict[Verdict, int]:
+def apply_file(path: Path, answer: str, partial: bool = False) -> dict[Verdict, int]:
     """Apply the model's answer to the proposal file at `path` (atomically: a failure leaves it
-    as it was) and count the verdicts."""
+    as it was) and count the verdicts. With `partial`, the answer may decide some feeds only."""
     decisions = parse_decisions(answer)
-    edited = apply_decisions(path.read_text("utf-8"), decisions)
+    edited = apply_decisions(path.read_text("utf-8"), decisions, partial)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(edited, "utf-8")
     os.replace(tmp, path)
@@ -309,16 +323,20 @@ REVIEWER_FIELDS = (
 REVIEWER_POST_FIELDS = ("link", "date", "title", "links", "sponsored", "description")
 
 
-def for_reviewer(feed: Mapping[str, Any]) -> str:
+def for_reviewer(feed: Mapping[str, Any], truncate: int | None = None) -> str:
     """A feed as the model reads it: one YAML document of the REVIEWER_FIELDS it has, each post
-    with its REVIEWER_POST_FIELDS and its description joined into one line. Written by
-    yaml.safe_dump, so feed text is quoted as in the file."""
+    with its REVIEWER_POST_FIELDS and its description joined into one line (with `truncate`, its
+    first `truncate` characters, and … if it was longer). Written by yaml.safe_dump, so feed text
+    is quoted as in the file."""
     shown: dict[str, Any] = {k: feed[k] for k in REVIEWER_FIELDS if feed.get(k) is not None}
     posts = []
     for post in feed.get("recent_posts") or []:
         kept = {k: post[k] for k in REVIEWER_POST_FIELDS if post.get(k) is not None}
         if isinstance(kept.get("description"), list):
             kept["description"] = " ".join(str(line) for line in kept["description"])
+        if truncate is not None and isinstance(kept.get("description"), str):
+            text = kept["description"]
+            kept["description"] = text[:truncate] + ("…" if len(text) > truncate else "")
         posts.append(kept)
     if posts:
         shown["recent_posts"] = posts
@@ -327,13 +345,25 @@ def for_reviewer(feed: Mapping[str, Any]) -> str:
     )
 
 
-def reviewer_feeds(text: str) -> list[tuple[str, str]]:
-    """The proposal file's feeds, each as `for_reviewer` writes it, with its URL."""
+def proposal_feeds(text: str) -> list[dict[str, Any]]:
+    """The proposal file's feeds, in file order."""
     starts = [m.start() for m in _DOCUMENT_START.finditer(text)]
     if not starts:
         raise ReviewError("no feed in the file")
-    feeds = [_feed(text[a:b]) for a, b in zip(starts, [*starts[1:], len(text)], strict=True)]
-    return [(for_reviewer(f), f["url"]) for f in feeds]
+    return [_feed(text[a:b]) for a, b in zip(starts, [*starts[1:], len(text)], strict=True)]
+
+
+def reviewer_feeds(
+    text: str, truncate: int | None = None, urls: Collection[str] | None = None
+) -> list[tuple[str, str]]:
+    """The proposal file's feeds (those in `urls` only, if given), each as `for_reviewer` writes
+    it, with its URL."""
+    feeds = proposal_feeds(text)
+    if urls is not None:
+        if unknown := sorted(set(urls) - {f["url"] for f in feeds}):
+            raise ReviewError(f"not in the file: {', '.join(unknown)}")
+        feeds = [f for f in feeds if f["url"] in urls]
+    return [(for_reviewer(f, truncate), f["url"]) for f in feeds]
 
 
 def review_file(
@@ -343,11 +373,17 @@ def review_file(
     parallel: int = PARALLEL,
     retries: int = RETRIES,
     run: Run | None = None,
+    *,
+    truncate: int | None = None,
+    urls: Collection[str] | None = None,
+    record: Callable[[str], None] | None = None,
 ) -> str:
-    """The model's answer for the whole file, one call per feed, in file order."""
+    """The model's answer for the whole file (or the feeds in `urls`), one call per feed, in file
+    order. `record`, if given, gets each line as soon as it is answered, in any order."""
     call = run or _run
     usage = Usage()
-    feeds = reviewer_feeds(text)
+    note = record or (lambda line: None)
+    feeds = reviewer_feeds(text, truncate, urls)
     prompt_dir = tempfile.TemporaryDirectory(prefix="indexer-prompt-")
     prompt_file = Path(prompt_dir.name) / "prompt.md"
     prompt_file.write_text(prompt, "utf-8")
@@ -374,9 +410,12 @@ def review_file(
                 print(
                     f"feed {index + 1}/{len(feeds)}, try {attempt + 1}: {problem}", file=sys.stderr
                 )
+                note(f"# {url}, try {attempt + 1}: {problem}")
                 continue
             print(f"feed {index + 1}/{len(feeds)}: reviewed", file=sys.stderr)
-            return _line(decision, url) + "\n"
+            line = _line(decision, url)
+            note(line)
+            return line + "\n"
         raise ReviewError(f"feed {index + 1}/{len(feeds)}: {problem}")
 
     pool = ThreadPoolExecutor(max_workers=max(1, parallel))
@@ -388,6 +427,7 @@ def review_file(
         pool.shutdown(wait=True, cancel_futures=True)
         prompt_dir.cleanup()
         print(usage, file=sys.stderr)
+        note(f"# {usage}")
 
 
 def _line(decision: Decision, url: str) -> str:
