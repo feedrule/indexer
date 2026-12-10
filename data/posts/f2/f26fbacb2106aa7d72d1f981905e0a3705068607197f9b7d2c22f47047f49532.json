@@ -1,0 +1,23 @@
+{
+  "url": "https://copperlang.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://copperlang.wordpress.com/2026/03/17/for-ever/",
+      "title": "For-ever",
+      "description": "Over the past two days, I worked on and added for-loops to APLFN, giving it one more feature that Copper never had. Of course in Copper, you could easily write a function object that acted as a for-loop, but the syntax wasn’t clean. For comparison, the many for-loops of Copper: for_members = [parent action] { ml = member_list(parent) mllen = length(ml:) i = 0 loop { if ( equal(i: mllen:) ) { stop } action(member(parent item_at(ml: i:))) ++(i:) } } for_list = [items action] { len = length(items:) i = 0 loop { if ( equal(i: len:) ) { stop } action(item_at(items: i:)) ++(i:) } } for = [count action] { i = 0 loop { if ( gte(i: count:) ) { stop } action(copy_of(i)) # copy_of prevents modding i # ++(i:) } } Usage was pretty ugly: my_list = list(0 1 2 3) for_list( my_list []( item ) { print( item: ) }) By comparison, the for-loop of APLFN Standard, which only iterates through an Object that has a length member and a get() member function: for ( var i in object ) { print(i) } I chose not to us",
+      "date": "2026-03-17"
+    },
+    {
+      "link": "https://copperlang.wordpress.com/2026/02/23/revisiting-the-fractal-test/",
+      "title": "Revisiting the Fractal Test",
+      "description": "Way back when I had thought I had completed Copper, I created a “bridge” that linked Copper with Irrlicht, and I used that to test the speed of Copper by having it render a simple mandelbrot fractal. The test revealed a number of bugs in the Copper engine, which I managed to work out. Once I ran the test with a fixed Copper, I got the results. For a 300×300 pixel image, Copper rendered the fractal in a dismally slow 150~180 seconds. That left me very disappointed, and it was one of the reasons I wanted to create a new language. Here was the original Copper code: for = [count do] { i = 0 loop { if ( gte(i: count:) ) { stop } do(copy_of(i)) # copy_of prevents modding i # ++(i:) } } complex = [ data = [ real = 0.0 imag = 0.0 ] add = [ a b ] { ++(a.real: b.real:) ++(a.imag: b.imag:) } sbtr = [ a b ] { –(a.real: b.real:) –(a.imag: b.imag:) } mult = [ a b ] { real = a.real: a.real = -(*(real: b.real:) *(a.imag: b.imag:)) a.imag = +(*(real: b.imag:) *(a.imag: b.real:)) } divd = [ a b ] { d =",
+      "date": "2026-02-23"
+    },
+    {
+      "link": "https://copperlang.wordpress.com/2026/02/12/aplafon-arises/",
+      "title": "Aplafon Arises",
+      "description": "A couple of years ago, in 2024, I was disappointed with the speed of Copper and decided to start from scratch to build an even faster, easier to use, and more powerful interpreted programming language system. Thankfully, I succeeded! The resulting language system I call APLFN (“Aplafon”). Let me compare / contrast APLFN with Copper. Speed When I last worked on Copper, I had a slower computer than I have now, but upgrading I’m sure would not change its speed as there was nothing about Copper that could take advantage of different hardware. The main bottleneck with Copper was that it had to look up the variable name every single time a variable was accessed. Which means checking if the variable was a local variable, a global variable, a built-in function, or an extension function. That was really slow and there was nothing I could do about that particular problem. I did manage to gain some improvement by adding a Nil object and having that return by default from functions, which I wrote",
+      "date": "2026-02-12"
+    }
+  ]
+}

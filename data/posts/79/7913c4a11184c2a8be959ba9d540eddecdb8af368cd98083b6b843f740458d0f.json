@@ -1,0 +1,23 @@
+{
+  "url": "https://etc.octavore.com/rss/",
+  "posts": [
+    {
+      "link": "https://etc.octavore.com/2026/12/disposable-chrome-claude/",
+      "title": "disposable chrome, claude",
+      "description": "I was working on splitting up my ~/.zshrc config into a platform-agnostic part and mac/linux parts, and thought I'd share a couple of fun zsh functions I've found useful for creating clean, throwaway Chrome and Claude instances. chromy This runs a clean, disposable instance of Chrome. Sometimes I need to debug a website without any extensions or my usual strict privacy settings. This alias starts Chrome with an empty tempdir as its user data dir, a fresh instance with nothing loaded. The temporary folder is automatically cleaned up on exit thanks to the trap calls. This alias works in both zsh and bash . chromy () ( tempdir=\"$(mktemp -d \"/tmp/chromium-XXXXXX\")\" || exit trap 'rm -rf \"$tempdir\"' EXIT trap 'exit 1' TERM HUP echo \"Running chrome with user-data-dir=$tempdir\" /Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome \\ --user-data-dir=\"$tempdir\" \\ --no-default-browser-check \\ --no-first-run \\ --incognito \\ \"$@\" >/dev/null 2>&1 ) clare This is the same but for Claude Code",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://etc.octavore.com/2026/12/nyc-subway-trivia/",
+      "title": "nyc subway route trivia",
+      "description": "Often while taking the subway from Brooklyn into Manhattan, I see a train pull up next to mine at some station platform along the way, and if it's headed in the same direction, I invariably wonder I should switch trains. So over Thanksgiving break I built mta.octavore.com to help me compute and compare the travel times between stations. Try it! It was a lot of fun messing around with the UI, and there was a ton of data to explore from the MTA and city APIs. It's a little janky, though. What I found out in working on this project is that there's a lot of variability in train service patterns, even across relatively short spans of times. This makes it less than straightforward to compare two routes, because at any given time there might be trains on the same route serving different platforms. Still, the site worked well enough for the trains that I take, so solving that will be a design problem for another day. Here's some other fun things I learned: Routes, i.e. a label and a color, are",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://etc.octavore.com/2026/09/clml-rust-string-color-library/",
+      "title": "clml, a rust string coloring library",
+      "description": "I've been using color-print for most of my Rust projects because I like the HTML-ish cprintln!(\"<red>error:</red> oops\") syntax for adding color to terminal output. Unfortunately, color-print doesn't detect non-interactive environments where color codes don't make sense, for example when piping the output to a file or another program. So I forked color-print to clml (short for command-line markup language) to add support for anstream . It takes advantage of anstream 's terminal capability detection to be smarter about when to emit the color terminal codes. Bonus: since I was making changes, I also added support for indoc -esque multiline strings and terminal hyperlinks to clml . fn main() { let name = \"world\"; let count = 3; cprintlndoc!(\" <green,bold>Hello, {name}!</> <dim>Indented one level further.</> You have <yellow>{count}</> new messages. See <link(https://example.com)>the docs</>. \" ); } Check it out! crates.io docs source code As a side note, this was the first crate I've ever",
+      "date": "2026-09-24"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.duy.dev/rss/",
+  "posts": [
+    {
+      "link": "https://blog.duy.dev/audit-logs-integrity-boundary/",
+      "title": "Audit Logs Need an Integrity Boundary",
+      "description": "A table called audit_log is useful for investigation, but its name does not make it trustworthy. If the same compromised application account can update business records and rewrite the corresponding audit rows, an attacker can change the event and its supposed evidence together. Integrity comes from a boundary: which component can append events, which component can alter history, and where an investigator obtains an independent expectation of what history should exist. Hashes can support that boundary, but they cannot create it by themselves. Define the evidence you need An audit event should identify an actor, action, target, outcome, and the relevant time or operation identity. The actor may be a service acting on behalf of a user, so preserve that relationship when it matters. Use structured fields with a documented schema rather than relying only on a prose message that changes between releases. Separate an attempted action from a committed result. A log written before a transactio",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://blog.duy.dev/configuration-changes-rollout-protocol/",
+      "title": "Configuration Changes Need a Rollout Protocol",
+      "description": "A service reads its timeout setting, starts work, and reads its retry setting a moment later. An operator changes configuration between those reads. The request now uses a combination that never existed in any reviewed configuration. Both individual values are valid, yet together they exceed the intended latency allowance. Configuration changes alter running behavior as surely as code deployments do. They need validation, version identity, an adoption boundary, and a rollback story. A shared dictionary updated one field at a time provides none of those properties by itself. Publish a complete candidate Build a candidate configuration separately from the active version. Parse types, reject unknown fields when appropriate, validate ranges, and check relationships between settings. An attempt count and timeout may each pass their own checks while their combined allowance violates an operational limit. Distinguish syntactic validation from environmental validation. A URL can be well formed",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://blog.duy.dev/circuit-breakers-recovery-probe/",
+      "title": "Circuit Breakers Need a Recovery Probe",
+      "description": "A dependency starts timing out. Every request keeps calling it, and retries add more attempts. A circuit breaker can stop some of that work by temporarily refusing calls after enough eligible failures. The difficult moment comes later: when the waiting period ends, how much traffic should the application release to discover whether the dependency has recovered? If every waiting caller is admitted at once, the recovery check becomes another burst. If no caller is ever admitted, the breaker cannot observe recovery. A useful design treats the transition back to normal operation as a bounded experiment, with explicit ownership of the recovery probe. Define failures before counting them Choose the operation and dependency boundary protected by the breaker. A shared breaker for unrelated endpoints can turn one failing operation into a wider outage. A separate breaker per arbitrary request identifier can create unbounded state. The scope should reflect a failure domain, with bounded cardinali",
+      "date": "2026-11-13"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://xingzhi.dev/blog/rss/",
+  "posts": [
+    {
+      "link": "https://xingzhi.dev/blog/2026-advent-of-code-day-1-oneliner/",
+      "title": "2026 Advent of Code day 1 oneliner",
+      "description": "This is an extremely cursed piece of code, but I had fun writing the solution for both parts as a oneliner, with my own bare hands. Visit adventofcode.com . // https://adventofcode.com/2026/day/1 // oneliner solution lmao await Bun.file('./01/01.ids.txt').text().then((list) => list // parse input as text .split('\\n') .filter(item => item.length > 0) // get rid of blank values .reduce((table: Record<string, number>, current) => ({ // count intances ...table, // ...yea, using reduce is extremely inefficient way to handle objects [current]: (table[current] ?? 0) + 1 // ...yea, ik, its cursed }), {})) .then(table => Object.entries(table).sort(([, countA], [, countB]) => countB - countA)) // sorting and parsing .then(arr => [arr.slice(0, 3),arr.slice(-3)]) // making two arrays to multiply, for part 1 and 2 .then(arr => arr.map(vals => vals.reduce((a, b) => parseInt(a) * parseInt(b))).map(ans => console.log(ans)))",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://xingzhi.dev/blog/telescreen-download-articles/",
+      "title": "Downloading articles for a flight with Linkding, SingleFile and a throwaway container",
+      "description": "I have a flight coming up and wanted reading material offline. Minimal wifi on planes, no scrolling algorithmic feeds, just a folder of articles on my phone, curated by me, available anywhere. Here's how I pulled it off with tools already running in my homelab, and a disposable container that did all the heavy lifting. The tools The latest iteration of my vibe coding tool, telescreen working on four projects side by side in parallel and sandboxed. Telescreen Telescreen is my opinionated dev-in-a-box. It's a Docker container that gives you a fully loaded workspace with one docker run : tmux, Neovim, Crush (an AI coding assistant that lives in your terminal), Tailscale SSH, ripgrep, fzf, jq, Node.js, and more. I built it to be disposable: spin it up, do the work, throw it away. Nothing persists except what you explicitly mount. In this case, I needed a workspace that could talk to my Linkding instance over Tailscale and run a script to download everything. Linkding I run a self-hosted Li",
+      "date": "2026-05-17"
+    },
+    {
+      "link": "https://xingzhi.dev/blog/what-you-get-with-n8n-over-half-a-decade/",
+      "title": "What you get with n8n over half a decade",
+      "description": "With the recent Fireship video about n8n , I feel that there will be a new wave of people trying out my favorite automation tool . I used n8n since 2021, long before the AI boom, so consider this retrospective a collection of tips and tricks from a long-time user and huge fan. My writing on n8n over the years: 2021 Favorite things (2021 December) The joy of making small tools (2025 March) No Algo, a feed to beat doom scrolling with a bit of AI (2025 September) n8n workflow to mange my reading-inbox. Setting expectations I need to set some expectations for readers. If you're not comfortable with the basics of the web ecosystem and various tools, adopting n8n can be a tough journey. Without technical knowledge of how these tools and services operate, it's hard to use them efficiently or secure them properly. What n8n doesn't give you In case I haven't been enough of a downer yet, let's start with what n8n doesn't do for you. n8n is essentially a glue service. You need to run your own ser",
+      "date": "2025-09-30"
+    }
+  ]
+}

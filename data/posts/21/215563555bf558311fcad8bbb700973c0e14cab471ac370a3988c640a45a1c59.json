@@ -1,0 +1,23 @@
+{
+  "url": "https://plug-world.com/index.xml",
+  "posts": [
+    {
+      "link": "https://plug-world.com/posts/2026/thinkpad-e14-gen2/",
+      "title": "Thinkpad E14 Gen2: Linux setup",
+      "description": "Some common fixes for issues I’ve ran into with Arch Linux on the Thinkpad E14 Gen2, regarding hibernate and sleep. This guide assumes you are using BTRFS and the grub bootloader. Fixing unresponsive trackpoint after waking from sleep/hibernate Edit: /usr/lib/systemd/system-sleep/10-trackpoint-reload.sh #!bin/sh case $1 / $2 in post/*) # Reload input drivers after waking from sleep or hibernate /usr/sbin/modprobe -r elan_i2c psmouse /usr/bin/sleep 0.5 /usr/sbin/modprobe psmouse elan_i2c ;; esac Make sure it’s an executable: sudo chmod +x /usr/lib/systemd/system-sleep/10-trackpoint-reload.sh . And it should work! System hibernation Create the swap btrfs subvolume if it doesn’t exist already. sudo mkdir -p /mnt/btrfs-root sudo mount -o subvolid = 5 /dev/mapper/root /mnt/btrfs-root sudo btrfs subvolume create /mnt/btrfs-root/@swap sudo umount /mnt/btrfs-root sudo rm -rf /mnt/btrfs-root Append the following to /etc/fstab: # BTRFS Swap Subvolume UUID =[YOUR_BTRFS_ROOT_UUID] /swap btrfs subv",
+      "date": "2026-08-05"
+    },
+    {
+      "link": "https://plug-world.com/posts/2026/asrock-bc250-the-budget-steam-machine/",
+      "title": "ASRock BC250 - Building the Budget Steam Machine",
+      "description": "My complete guide for setting up the ASRock BC-250. You can’t beat its price for performance, and it’s perfect for those who love tinkering with projects. TL;DR (For those with BC-250 experience) : Use 6GB VRAM allocation: It still dynamically allocates, but some games will have terrible texture quality if you use 512MB. It will take a chunk of your usable system RAM away, but it won’t matter in practice. Disable Steam precached shader downloading: This needs to be recommended more! With it enabled, you download a generic shader cache that doesn’t match the BC-250. Every time you launch a game it redownloads, overwriting any background-processed shader cache the BC-250 generated. Undervolt & Overclock CPU: There is no reason not to! With the 40CU unlock, that leaves extra room for CPU overclocking. Try to get 4.0GHz if you can, (I can only reach 3.8GHz). Bazzite Users- Disable HHD daemon: This causes constant stuttering every couple of seconds. I noticed this issue when basic 2D games",
+      "date": "2026-07-08"
+    },
+    {
+      "link": "https://plug-world.com/posts/2025/fixing-nvidia-hardware-transcoding-in-plex-docker-container/",
+      "title": "Fixing Nvidia Hardware Transcoding in Plex Docker Container",
+      "description": "Recently, I’ve been having major issues with hardware accelerated transcoding in Plex. It seems that no matter what I did, despite Plex seeing the Nvidia card, it refused to use it for transcoding. Heading to the logs only further demonstrated that this was an issue. docker exec -it plex bash -c \"grep -i 'hw' /config/Library/Application\\ Support/Plex\\ Media\\ Server/Logs/Plex\\ Media\\ Serv er.log | tail -20\" Dec 05, 2025 16:07:41.643 [140280869260088] DEBUG - [Req#588/Transcode] Codecs: testing hevc (decoder) with hwdevice nvdec Dec 05, 2025 16:07:41.644 [140280869260088] DEBUG - [Req#588/Transcode] Codecs: hardware transcoding: opening hw device failed - probably not supported by this system, error: Operation not permitted At least now I can confirm that it’s attempting to use nvdec hardware transcoding. A recent update of Nvidia Container Toolkit v1.18, changed the default mode the runtime injection from “legacy” to “just-in-time-generated CDI.” This seemed to have caused some containe",
+      "date": "2025-12-09"
+    }
+  ]
+}

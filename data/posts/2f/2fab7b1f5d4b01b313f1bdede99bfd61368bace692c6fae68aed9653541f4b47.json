@@ -1,0 +1,23 @@
+{
+  "url": "https://ayushsingh.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://ayushsingh.dev/blog/hp-p1108-pclms-driver",
+      "title": "My printer only speaks Windows",
+      "description": "So I have this HP LaserJet Pro P1108 plus. Nice little printer. HP ships a driver for it on Windows and that's it. Nothing for macOS, nothing for Linux, and hplip (the open source HP thing that supports like 3000 printers) has never heard of this exact model. I plugged it into my Linux laptop and it didn't just refuse to print. It turned itself off. Then on. Then off again. Roughly once a minute, forever, like it was breathing. This is the story of one evening of fixing that, which somehow turned into writing a real driver. Everything here is downloadable at the end if you just want the files: hp-p1108-pclms-driver.tar.gz First, what even is a printer driver Not a kernel module. I assumed it was. It's not. On Linux and macOS everything goes through CUPS, and a \"driver\" is honestly just two files: your.pdf | v [ CUPS ] turns your page into a giant grid of dots | v [ a filter ] converts dots into the printer's own language <- this is the driver | v [ a backend ] shoves those bytes down t",
+      "date": "2026-08-29"
+    },
+    {
+      "link": "https://ayushsingh.dev/blog/find-lost-data-in-git",
+      "title": "Find lost data in Git",
+      "description": "This script helped me find lost stashes that contained a lot of important changes, so I wanted to share it here for others who might find themselves in a similar situation. Important : Git's garbage collection eventually deletes unreachable commits (typically after 30 days), so run this script as soon as you realize something is missing. #!/bin/bash # # git-find-lost-code.sh # A script to find lost Git commits, stashes, or other changes. # # This script searches for \"lost\" commits in two places: # 1. Unreachable commits: Commits that are no longer referenced by any branch, # tag, or stash. This is where dropped stashes and hard-resets end up. # 2. The Reflog: A log of all recent movements of HEAD, which acts as a # powerful safety net. # # USAGE: # chmod +x git-find-lost-code.sh # ./git-find-lost-code.sh [optional/path/to/file] # # If you provide a file path, the script will only show commits that modified # that specific file. If you don't, it will show ALL lost commits it can find. #",
+      "date": "2025-11-19"
+    },
+    {
+      "link": "https://ayushsingh.dev/blog/kube-bin-packing",
+      "title": "Kube Bin Packing",
+      "description": "I used the following script to get the sizes of all the pods in the kube cluster. It calculates the total CPU and memory requests for each pod and outputs them in TSV. #!/usr/bin/env bash # Function to parse CPU request (in millicores) parse_cpu() { local cpu_str=\"$1\" if [[ \"$cpu_str\" == *\"m\"* ]]; then # Remove \"m\" and convert to integer echo \"$(echo \"$cpu_str\" | sed 's/m//' | awk '{print int($1)}')\" else # Convert to millicores (e.g., \"2\" -> 2000, \"0.5\" -> 500) echo \"$(echo \"$cpu_str\" | awk '{print int($1 * 1000)}')\" fi } # Function to parse memory request (in Mi) parse_memory() { local mem_str=\"$1\" if [[ \"$mem_str\" == *\"Mi\"* ]]; then echo \"$(echo \"$mem_str\" | sed 's/Mi//' | awk '{print int($1)}')\" elif [[ \"$mem_str\" == *\"Gi\"* ]]; then echo \"$(echo \"$mem_str\" | sed 's/Gi//' | awk '{print int($1 * 1024)}')\" elif [[ \"$mem_str\" == *\"Ki\"* ]]; then echo \"$(echo \"$mem_str\" | sed 's/Ki//' | awk '{print int($1 / 1024)}')\" else # Assume Mi if no suffix echo \"$(echo \"$mem_str\" | awk '{print int",
+      "date": "2025-06-29"
+    }
+  ]
+}

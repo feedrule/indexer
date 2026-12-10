@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.kvit.app/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.kvit.app/posts/two-27b-models-on-single-rtx5090/",
+      "title": "Running Two 27B Models on a Single RTX 5090",
+      "description": "TL;DR Before: Qwen3.8-27B on one RTX 5090, with a 262k-token context, reading prompts at about 10,000 tokens/s and generating about 200 tokens/s for one chat, or about 800 tokens/s in total across eight at once. What I did: extracted the part of Cloudflare’s Clef decision model that differs from Qwen3.8-27B as a LoRA adapter, and patched vLLM so that one copy of the weights serves both Qwen for chat and Clef for decisions. Result: a local decision model running beside Qwen3.8-27B, answering in 150–310 ms on prompts of up to 32k tokens whose start it has seen before (reading a new 32k-token prompt in full takes 4.9 s). The cost to chat: the context drops to 181k tokens, and at most six chats run at once instead of eight, about 570 tokens/s in total instead of 800. Code: the adapter extraction, the vLLM plugin, the decision service and setup instructions are in clef-lora-vllm . I have one RTX 5090 at home, and I want two kinds of model on it: a chat model good enough to drive coding agen",
+      "date": "2026-10-13"
+    },
+    {
+      "link": "https://blog.kvit.app/posts/agent-not-allowed-to-write-prose/",
+      "title": "Claude Isn't Allowed to Write Me Prose",
+      "description": "My global CLAUDE.md has a section called Wording. It bans “honestly”, “genuine”, “landed”, and the phrase “earns its keep”. A later section bans false-contrast pairs such as “This is not theoretical. It is standard engineering.”, runs of short sentences written for punch, and one-line closers. Each rule is there because reading Claude’s prose day after day wore me down. I run about a dozen agents at once, so whether I can read and process a report from an agent in seconds or need several minutes impacts my work speed. Until recently I treated that as a writing style problem: if the reports were still hard to read, style rules were not complete yet. The list kept growing, fastest after Opus 5 came out, when the prose became unbearable.",
+      "date": "2026-09-27"
+    },
+    {
+      "link": "https://blog.kvit.app/posts/ending-a-turn-with-a-choice/",
+      "title": "Reverse Jev: Ending a Reply With a Choice",
+      "description": "Working with Agents I usually have about a dozen terminals with agents (mostly Claude Code) open, because I have multiple projects/tasks running at the same time (trying to use all those credits from my Max subscription). The way my work goes: find an agent that has finished its work and is waiting, read the report it produced, and parse it to understand what is important, what is not, what I should ask the agent to do next, and whether it should stop. With many agents running, that’s a lot of reading and contemplating. Intense sessions like this burn me out quickly. And then Opus 5 came out and I started hating my life: its prose was unbearable! I lost count of how many times I told Claude that I could see its words and sentences, but none of them made any sense.",
+      "date": "2026-09-20"
+    }
+  ]
+}

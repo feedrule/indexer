@@ -1,0 +1,23 @@
+{
+  "url": "https://dionisiydk.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://dionisiydk.blogspot.com/2026/02/bpatterns-rewrite-engine-with-smalltalk.html",
+      "title": "BPatterns: Rewrite Engine with Smalltalk style",
+      "description": "The rewrite engine is an absolutely brilliant invention by John Brant and Don Roberts, introduced with the Refactoring Browser (see “A Refactoring Tool for Smalltalk”, 1997 ). It gives us AST-level matching and rewriting with astonishing power. But let’s be honest: how many people actually remember its syntax? Even the simplest rewrite rule—say, replacing a deprecated message with a new one—usually sends me hunting for examples. During this project I spent a lot of time deep inside the rewrite engine, and even now I cannot reliably recall the exact syntax. Is it something like this? ``@receiver isNil ifTrue: ``@nilBlock -> ``@receiver ifNil: ``@nilBlock Or maybe with single backticks? `@receiver isNil ifTrue: `@nilBlock -> `@receiver ifNil: `@nilBlock In fact, both versions work—but they apply different filters to the target node. Try to remember which one. And that’s only the beginning. Do you know you can wildcard parts of selectors ? `@ receiver `anyKeywordPart: `@ arg1 staticPart:",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "https://dionisiydk.blogspot.com/2026/02/deprecations-as-they-should-be.html",
+      "title": "Deprecations as They Should Be",
+      "description": "With BPatterns, you don’t need a special syntax to search or rewrite code. Any block or any AST node can become a matching pattern. This opens up interesting opportunities to simplify existing users of the rewrite engine. One particularly good candidate is the deprecation mechanism in Pharo . Let’s look at a real example. Deprecations in Pharo Today Consider this recently introduced deprecation in Object : Object>>confirm: queryString self deprecated: 'Use the ConfirmationRequest instead.' transformWith: '`@rcv confirm: `@arg' -> 'ConfirmationRequest signal: `@arg'. ^ConfirmationRequest signal: queryString This method will be removed in an upcoming Pharo version. Users are expected to migrate from #confirm: to raising a ConfirmationRequest . The interesting part is the transformation rule: any sender of #confirm: is automatically rewritten on the fly using the provided rewrite pattern. Run your test suite with good coverage, and your codebase is upgraded automatically. No manual work r",
+      "date": "2026-02-02"
+    },
+    {
+      "link": "https://dionisiydk.blogspot.com/2016/07/magic-with-pharo-reflectivity.html",
+      "title": "Magic with Pharo Reflectivity",
+      "description": "Last days I play with idea of compile time evaluation without special language support. For example in Dolphin Smalltalk there is special syntax for this: ##(100 factorial) Factorial will be evaluated at method compilation time and result will be saved as literal. And this precomputed value will be used during method execution. In Pharo we can do this without special syntax. Thank's to powerful reflection system which called Reflectivity. It allows reflection on the level of AST nodes with different kind of transformations. With Reflectivity we could substitute particular expression with result when method will be executed first time. It is a bit different than compile time evaluation. But after first method execution it will be same: precomputed value of expression will be stored and used as regular literal. And now magic: 100 factorial asMethodConst I was quite impressed when I realize that this approach could work. First I tried to use blocks but it was completely not needed: Object",
+      "date": "2019-01-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://osvaldas.info/rss/blog",
+  "posts": [
+    {
+      "link": "https://osvaldas.info/you-probably-dont-need-behaviour-smooth-in-scrollintoview",
+      "title": "You Probably Don’t Need behavior: smooth in scrollIntoView",
+      "description": "Unconditional behavior: smooth use in scrollIntoView or scrollIntoViewIfNeeded is your website’s accessibility failure for people who prefer reduced motion. Therefore you probably 1 don’t need to… // ✘ node . scrollIntoView ( { behavior : \"smooth\" } ) …because this combination… // ✔︎ node . scrollIntoView ( ) html { @media ( prefers-reduced-motion : no-preference ) { scroll-behavior : smooth ; } } …is an accessible way to do smooth scrolling: default behavior ’s value is auto means : auto: scroll behavior is determined by the computed value of scroll-behavior As a result: no need to run window.matchMedia() for prefers-reduced-motion on every scrollIntoView() call or create a custom wrapper function that does that; single source of truth makes it easier to toggle smooth scrolling when needed, e.g.: html:is(.disable-smooth-scrolling, :has(.html-disable-smooth-scrolling)) { scroll-behavior : auto ; } 1 Generally it is a good default to have, but there might be edge cases where setting beh",
+      "date": "2026-04-06"
+    },
+    {
+      "link": "https://osvaldas.info/modals-with-portal-in-phoenix-liveview",
+      "title": "Modals With <.portal/> in Phoenix LiveView",
+      "description": "The deal with modals is you usually want them to live on the first floor inside <body> . In most cases, not all (we'll talk about one). Reasons for that being a risk of modal getting clipped out of view due to setup of parent elements, e.g. overflow: hidden; position: relative; transform: <...> . Even though position: fixed is the remedy for the most part, but hey, there's this transform dude... I will not cover strategies for showing, hiding a modal, full semantics or accessibility but rather focus on LiveView's built-in <.portal /> : # core_components.ex attr :id , :string , required: true slot :inner_block , required: true def modal ( assigns ) do ~ H \"\"\" <.portal id={\" #{ @id } -portal\"} target=\"body\"> <dialog> {@inner_block} </dialog> </.portal> \"\"\" end # live/home_live.ex def render ( assigns ) do ~ H \"\"\" <Layouts.app> <div class=\"very\"> <div class=\"deeply\"> <div class=\"nested\"> <div style=\" width: 10em; height: 6em; overflow: hidden; position: relative; transform: translateZ(0);",
+      "date": "2026-03-28"
+    },
+    {
+      "link": "https://osvaldas.info/beforeunload-in-phoenix-liveview",
+      "title": "beforeunload in Phoenix LiveView",
+      "description": "Usually beforeunload is pretty straightforward: function formHasChanged ( ) { window . addEventListener ( ` beforeunload ` , ( e ) => { e . preventDefault ( ) } ) } Now just call formHasChanged once form field values have changed. However, Phoenix LiveView is a different case because of its pushState -based navigation nature, which means we need to polyfill this in addition to the browser-native implementation above: const message = ` You have unsaved changes. Are you sure you want to leave? ` function handleWinBeforeunload ( e ) { e . preventDefault ( ) } function handleDocClick ( e ) { const link = e . target . closest ( ` a[data-phx-link] ` ) if ( ! link ) return if ( ! confirm ( message ) ) { e . preventDefault ( ) e . stopImmediatePropagation ( ) } else stop ( ) } function start ( ) { window . addEventListener ( ` beforeunload ` , handleWinBeforeunload ) document . addEventListener ( ` click ` , handleDocClick , true ) } function stop ( ) { window . removeEventListener ( ` beforeu",
+      "date": "2026-03-15"
+    }
+  ]
+}

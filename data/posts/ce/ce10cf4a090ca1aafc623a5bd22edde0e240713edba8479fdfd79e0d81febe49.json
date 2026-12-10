@@ -1,0 +1,23 @@
+{
+  "url": "https://tecnocode.co.uk/feed/",
+  "posts": [
+    {
+      "link": "https://tecnocode.co.uk/2026/08/23/flatpak-repository-key-rotation/",
+      "title": "Flatpak repository key rotation",
+      "description": "In recent weeks, I’ve been working on adding key rotation support to flatpak, so that repositories which sign their commits and summary files with a key with an expiry date have a way to push updates to that key to all the clients which use them. Currently that’s not possible without each client manually having its config updated to use the new key data (even if the change in key data is just to bump the expiry date). In the process I’ve learned a few more things about GPG keys, subkeys, signatures, UIDs, etc., which I thought I might dump here in case it’s useful for someone else (or me, in the future). I don’t claim to be an expert, so I may still be misunderstanding some bits. GPG is complex. One thing which has helped ground things is finding the documentation in RFC 4880 (and related) which defines the GPG packet format. One thing which keeps flatpak’s use of GPG simple is that it doesn’t use any of the web-of-trust features or trust-on-first-use (TOFU). Its use of GPG is limited",
+      "date": "2026-08-23"
+    },
+    {
+      "link": "https://tecnocode.co.uk/2025/11/27/parental-controls-web-filtering-backend/",
+      "title": "Parental controls web filtering backend",
+      "description": "In my previous post I gave an overview of the backend for the screen time limits feature of parental controls in GNOME. In this post, I’ll try and do the same for the web filtering feature. We haven’t said much about web filtering so far, because the user interface for it isn’t finished yet. The backend is, though, and it will get plumbed up eventually. Currently we don’t have a GNOME release targeted for it yet. When is web filterings? What is web filtering? (Apologies to Radio 4 Friday Night Comedy .) Firstly, what is the aim of web filtering? As with screen time limits, we’ve written a design document which (hopefully) covers everything. But the summary is that it should allow parents to filter out age-inappropriate content on the web when it’s accessed by child accounts, while not breaking the web (for example, by breaking TLS for websites) and not requiring us (as a project) to become curators of filter lists. It needs to work for all apps on the system (lots of apps other than we",
+      "date": "2025-11-27"
+    },
+    {
+      "link": "https://tecnocode.co.uk/2025/11/19/parental-controls-screen-time-limits-backend/",
+      "title": "Parental controls screen time limits backend",
+      "description": "Ignacy blogged recently about all the parts of the user interface for screen time limits in parental controls in GNOME. He’s been doing great work pulling that all together, while I have been working on the backend side of things. We’re aiming for this screen time limits feature to appear in GNOME 50. High level design There’s a design document which is the canonical reference for the design of the backend, but to summarise it at a high level: there’s a stateless daemon, malcontent-timerd , which receives logs of the child user’s time usage of the computer from gnome-shell in the child’s session. For example, when the child stops using the computer, gnome-shell will send the start and end times of the most recent period of usage. The daemon deduplicates/merges and stores them. The parent has set a screen time policy for the child, which says how much time they’re allowed on the computer per day (for example, 4h at most; or only allowed to use the computer between 15:00 and 17:00). The",
+      "date": "2025-11-19"
+    }
+  ]
+}

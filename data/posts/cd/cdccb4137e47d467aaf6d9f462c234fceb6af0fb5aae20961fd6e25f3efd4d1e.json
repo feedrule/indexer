@@ -1,0 +1,23 @@
+{
+  "url": "https://time2hack.com/rss/",
+  "posts": [
+    {
+      "link": "https://time2hack.com/run-multiple-aws-cli-commands-in-docker-compose/",
+      "title": "Run multiple AWS CLI commands in Docker Compose",
+      "description": "Recently I started working on modernizing one of the microservice dev setup. I wanted to use of Docker compose to run automatic tasks needed before starting project. As the title suggests, I'm using AWS stack in my project and AWS CLI is the important part of the whole setup. And for local AWS development, there is nothing better than localstack . This it is what a docker compose file looks like using use localstack and AWS CLI for service initialization: localstack: container_name: '${LOCALSTACK_DOCKER_NAME-localstack_main}' image: localstack/localstack:latest ports: - '127.0.0.1:4566:4566' # LocalStack Gateway - '127.0.0.1:4510-4559:4510-4559' # external services port range environment: - DEBUG=${DEBUG-} - DOCKER_HOST=unix:///var/run/docker.sock - S3_DIR=/tmp/s3-buckets - PERSISTENCE=1 volumes: - '${LOCALSTACK_VOLUME_DIR:-./volume}:/var/lib/localstack' - '/var/run/docker.sock:/var/run/docker.sock' - './s3-buckets:/tmp/s3-buckets' healthcheck: test: ['CMD', 'curl', '-f', 'http://local",
+      "date": "2026-01-30"
+    },
+    {
+      "link": "https://time2hack.com/stop-using-react-fragment/",
+      "title": "Stop using React.Fragment",
+      "description": "React apps are so common these days that if you have not heard of it as a front end developer; it is safe to assume that you are living under a rock. React is a well known UI library these days and it is safe to assume its presence as next jQuery (even though it will never reach the same popularity) One of the commonly used term in the react world is Fragment which is similar to DOM fragment. My argument is that you should stop using the Fragment component provided by React. Ok, that was misleading (and sorry for the click bait title); what I am suggesting is not a direct use but a proxied use. Proxied use where we will add few modifications on React.Fragment and export the new fragment. When to use Fragment JSX is an XML compliant syntax and it has some rules. One of the rules says that a components return/render can not have multiple root nodes unless they hay key prop; so not allowed: return ( <span>Hello</span> <span>World</span> ) But it is fine to either wrap it with another node",
+      "date": "2024-09-16"
+    },
+    {
+      "link": "https://time2hack.com/styles-cache-for-webpack-with-style-loader/",
+      "title": "Styles' cache for Webpack with Style Loader",
+      "description": "This is not your everyday scenario. Not even your general scenario of web app development and Webpack usage. But when you face it, I want this article to help you. Scenario When your app works on top of 3ʳᵈ party apps, e.g., customization tools, editors, etc, your app will attach styles on top. In the best case scenario, your app runs fine the 3ʳᵈ party app is not gonna clean up the things on page. But if it does, you would need a way to keep the cache of the styles you have added to the page. So that you can detect what has been removed & re-add to the page. When we see it technically, we use Webpack with style–loader to load & attach the css files in the style tag in the page. Normally you don't need to do anything. But in some cases, when the 3ʳᵈ party app does the cleanup on the page, styles will be lost. JS will be fine as it is loaded by JS and added to the execution context internally. To counter this cleanup of styles from the page, we would need to customize the style loader.",
+      "date": "2024-08-19"
+    }
+  ]
+}

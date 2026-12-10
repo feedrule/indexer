@@ -1,0 +1,23 @@
+{
+  "url": "https://citizen428.net/index.xml",
+  "posts": [
+    {
+      "link": "https://citizen428.net/blog/c-like-bit-flags-ruby/",
+      "title": "C-like bit flags in Ruby",
+      "description": "I recently needed some C-like bit flags in Ruby. There’s the bit_flag gem for this, but I didn’t particularly like its API. I also don’t think such a small feature justifies taking on a dependency. So I decided to roll my own. This is how it works: Permission = BitFlags . for ( :execute , :write , :read ) permissions = Permission . read | Permission . execute Permission . read? ( permissions ) #=> true Permission . write? ( permissions ) #=> false Permission . execute? ( permissions ) #=> true It also works quite nicely with Ruby’s pattern matching through the parse method: case Permission . parse ( int ) in [] then \"none\" in [ :execute , :write , :read ] then \"all\" in [ :execute , :write ] then \"exactly execute and write\" in [* , :read , *] then \"has read\" in [ :execute ] | [ :write ] then \"only execute or write\" end I shared this on Mastodon and people seemed to like it, so I’m releasing the code to the public domain: # SPDX-License-Identifier: CC0-1.0 # See: https://creativecommons.",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://citizen428.net/blog/x-clacks-overhead-gnu-terry-pratchett/",
+      "title": "X-Clacks-Overhead: GNU Terry Pratchett",
+      "description": "It’s no secret that I’m a big fan of Sir Terry Pratchett’s writing. So I was delighted when I found out that the users of /r/discworld came up with an unofficial HTTP Header to commemorate the author: X-Clacks-Overhead: GNU Terry Pratchett # Going Postal In case the above doesn’t immediately make sense, here’s the explanation: In his excellent 2004 novel Going Postal , Sir Terry describes a system of visual telegraph towers, colloquially referred to as “clacks”. As a tribute to fictitious inventor Robert Dearheart’s dead son, John, the message “GNU John Dearheart” is continuously broadcast over the system. This breaks down as follows: G: Send the message to the next clacks tower. N: Do not log it. U: Return the message when it reaches the end of the # X-Clacks-Overhead with OpenBSD’s relayd The server hosting this blog runs OpenBSD. Adding the header is as simple as adding match response header set \"X-Clacks-Overhead\" value \"GNU Terry Pratchett\" to the appropriate http protocol block.",
+      "date": "2026-10-12"
+    },
+    {
+      "link": "https://citizen428.net/blog/writing-ruby-extensions-odin/",
+      "title": "Writing Ruby Extensions in Odin",
+      "description": "Over 15 years ago, I published this short post about how to write a very basic Ruby extension in C. A few weeks ago I got curious what the same extension would look like in Odin , a language I very much enjoy. I just realized that I never published the draft I started back then, so let’s fix that. # Wrapping ruby.h Odin makes it very easy to bind to C . You could do everything in one file, but I decided to split it up and put the wrapper in ext/person/ruby.odin . package person import \"core:c\" // ruby/internal/value.h: VALUE and ID are pointer-sized unsigned integers. VALUE :: uintptr ID :: uintptr // Dummy import: rb_* stay undefined and resolve at dlopen time foreign import ruby \"system:c\" foreign ruby { rb_define_class :: proc ( name : cstring , super : VALUE ) -> VALUE --- rb_define_method :: proc ( klass : VALUE , name : cstring , func : rawptr , argc : c . int ) --- rb_iv_get :: proc ( obj : VALUE , name : cstring ) -> VALUE --- rb_iv_set :: proc ( obj : VALUE , name : cstring ,",
+      "date": "2026-07-21"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://denibertovic.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://denibertovic.com/posts/300-alerts-for-an-image-that-was-already-there/",
+      "title": "300 alerts for a container image that was already there",
+      "description": "This morning my phone blew up with a flood of alerts. Alertmanager had grouped them, but the group kept growing. All of them said: KubeJobNotCompleted , namespace pixbin . By the time I had coffee, the count was well past 300. Nothing about this made sense at first. Pixbin had not been deployed since May(ish) - I was busy with other stuff. The cron jobs that were now failing had run every few minutes for four months without a problem. The only thing that changed was that I pushed a few small commits yesterday and let CI deploy them. The pods were stuck in ImagePullBackOff . That was strange, because the image was already on the node (I checked). The migration job pulls it first, and the web and worker deployments were happily running it. The setup Pixbin runs on a single bare metal NixOS box with Kubernetes on it. The image lives in a private repository on Docker Hub. The Helm chart has a Deployment for the web app, one for the Celery worker, a migration Job, a collectstatic Job, and s",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://denibertovic.com/posts/you-can-just-build-things/",
+      "title": "You can just build things",
+      "description": "Somewhere around summer 2025 I started taking AI coding agents 1 more seriously. I’d been somewhat dismissive of them for a while - the early versions produced code that looked plausible but fell apart rather quickly. They would often get stuck and make silly mistakes. The newer models are different. Not because they magically write perfect code, but because they’re good enough to be directed. You tell them what to build, how to structure it, and they do the mechanical work while you make the decisions. The code is not the most effective and most beatiful but I don’t really care since I can change it so easily. It clicked when I rebuilt the core of pixbin.net in about two hours. Pixbin is a super simple image sharing service I’ve been running since 2012 - drag and drop upload, auto-expiring images, shareable links. The codebase was showing its age and I’ve been putting off a rewrite/upgrade for years. With an agent handling the boilerplate while I focused on architecture and review, th",
+      "date": "2026-02-28"
+    },
+    {
+      "link": "https://denibertovic.com/posts/slopbox-a-sandbox-for-your-ai-slop/",
+      "title": "Slopbox: A sandbox for our AI slop :)",
+      "description": "I don’t normally do this … but … occasionally I want to let an AI agent run unsupervised on a task: to generate a throwaway POC, explore an implementation idea, or hack on something while I’m doing other work. Even with each Agent’s permission system, giving it free rein over my repo feels uncomfortable. One bad rm -rf or overzealous refactor and I’m picking through git reflog trying to recover my afternoon. Not to mention the damange it could do to my environment or access stuff it shouldn’t. So I built a small tool called slopbox for running AI agents in isolated Docker containers and a copy of my repo. This way I’m free to merge changes in (or throw them away) without it affecting my main worktree. It was initially inspired by Dagger’s container-use . This is just much more in tune with my workflow and the tools I use - but also I don’t trust an Agent to do something (consistently) just because it says so in a markdown file. I need stronger guarantees. How it works Slopbox flow diag",
+      "date": "2026-02-04"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://anatolinicolae.com/feed/",
+  "posts": [
+    {
+      "link": "https://anatolinicolae.com/tips-for-safer-claude-coding/",
+      "title": "Tips for safer Claude Coding",
+      "description": "I don’t know what your experience with Claude Code has been so far, but I have run into some things I don’t really like and some things I really need, and my top 3 would include: Claude reading .env files, token optimization, and memory optimization. DON’T LET CLAUDE READ YOUR ENV FILE That was a text-wall post on X I have stumbled upon, so I guess there are others in my same position having their Claude reading sensitive secrets. This actually happened to me during a production incident at thundersquared, and while debugging user login failures on Proxmox VE, Claude just suggested to check out a secrets file to further understand what’s wrong with the user. Of course, I copy pasted the commands and fed it the output not even paying attention at the content. It contained user recovery keys —how cool. Of course, not the end of the world. Rotating credentials should be good practice nonetheless , but feels a bit forced when this guys is like: Besides paying attention at what you paste in",
+      "date": "2026-04-26"
+    },
+    {
+      "link": "https://anatolinicolae.com/failed-to-download-metadata-for-repo-appstream/",
+      "title": "Failed to download metadata for repo ‘appstream’: relocated CentOS mirror",
+      "description": "You’ve installed an older CentOS version and most likely dnf fails to update or install packages. This error is due to CentOS mirror being relocated to the vault instead. [root@av1 ~]# dnf install python3-librepo -y Failed loading plugin \"osmsplugin\": No module named 'librepo' CentOS Linux 8 - AppStream 426 B/s | 38 B 00:00 Error: Failed to download metadata for repo 'appstream': Cannot prepare internal mirrorlist: No URLs in mirrorlist [root@av1 ~ ]# dnf install python3-librepo -y Failed loading plugin \" osmsplugin \" : No module named ' librepo ' CentOS Linux 8 - AppStream 426 B/s | 38 B 00 :00 Error: Failed to download metadata for repo ' appstream ' : Cannot prepare internal mirrorlist: No URLs in mirrorlist In order to fix this error, you’ll have to rename the target mirror as follows: sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-Linux-* sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-Linux-* sed -i ' s/mirrorlis",
+      "date": "2022-04-19"
+    },
+    {
+      "link": "https://anatolinicolae.com/failed-loading-plugin-osmsplugin-no-module-named-librepo/",
+      "title": "New Oracle Cloud instance: failed loading plugin osmsplugin—no module named librepo?",
+      "description": "It’s the nth time that I deploy a CentOS instance on Oracle Cloud just to see osmsplugin nagging about missing librepo module . It’s not a huge deal for sure, but it just annoys the hell of you at every dnf run since it doesn’t actually provide a hint about how to fix the error. [root@av1 ~]# dnf clean all Failed loading plugin \"osmsplugin\": No module named 'librepo' 93 files removed [root@av1 ~ ]# dnf clean all Failed loading plugin \" osmsplugin \" : No module named ' librepo ' 93 files removed The fix for this error is pretty simple. All you have to do is simply install the librepo Python module : dnf install python3-librepo -y dnf install python3-librepo -y After a successful install, the nag should simply disappear: [root@av1 ~]# dnf clean all 93 files removed [root@av1 ~ ]# dnf clean all 93 files removed Photo by Luke Zhang on Unsplash",
+      "date": "2022-04-19"
+    }
+  ]
+}

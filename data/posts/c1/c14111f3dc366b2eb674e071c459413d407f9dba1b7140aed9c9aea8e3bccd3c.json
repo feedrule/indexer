@@ -1,0 +1,23 @@
+{
+  "url": "https://mariusbancila.ro/blog/feed/",
+  "posts": [
+    {
+      "link": "https://mariusbancila.ro/blog/2026/11/11/understanding-cpp26-hazard_pointers/",
+      "title": "Understanding C++26 hazard pointers",
+      "description": "The C++26 standard features a new header called <hazard_pointer> and a new class with the same name, which, together with hazard_pointer_obj_base , provides safe memory reclamation for lock-free data structures. In this article, we’ll see how all this works. The memory reclamation problem To understand why hazard_pointer exists, we first need to look at what makes memory management in concurrent code so difficult. Imagine a container, such as a linked list shared by dozens of threads. Most of them only read it; occasionally one removes a node. Removing the node is easy. Deciding when to free it is not, because another thread may have loaded a pointer to that node a moment earlier and be about to dereference it. The traditional answer is a mutex: hold the lock while reading or modifying the list, and nobody can be inside it when you delete a node. But a lock makes every thread depend on whichever thread currently holds it. If that thread is preempted, page-faults, or stalls for any reas",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://mariusbancila.ro/blog/2026/10/24/the-cpp26-inplace_vector-container/",
+      "title": "The C++26 inplace_vector container",
+      "description": "The C++26 standard features a new container called std::inplace_vector , that sits in between the std::array and std::vector containers. It’s a container with a compiled-time fix capacity – like std::array , but a runtime variable size – like std::vector . In this article, we will discuss how it works and when to use it. A tale of two containers Before we discuss std::inplace_vector , let’s briefly look at the other two mentioned containers: std::array is a container with a fixed size and capacity known at compile time. A std::array<T, N> always holds N elements, not more, not less. When the array is constructed, all the N elements of it are default constructed, no matter how many elements you actually need. This also implies that the type T must be default construcible. Otherwise, you need to use workarounds, such as using std::optional<T> . array stores its elements contiguously in memory. std::vector is a container with a variable size. Its elements are constructed only when they’re",
+      "date": "2026-10-24"
+    },
+    {
+      "link": "https://mariusbancila.ro/blog/2026/10/18/composite-objects-and-cpp26-the-stdpolymorphic-type/",
+      "title": "Composite objects and C++26 the std::polymorphic type",
+      "description": "In a previous article , I discussed the C++ std::indirect type and how it helps implementing the PImpl idiom. However, the std::indirect type was inducted in the standard alongside another type called std::polymorphic . This helps implementing composite classes, where composite means a class composed of member objects in an has-a relation, where the composite own the components which are part of its values. Examples include strategy objects, AST/expression-tree nodes, shapes-style hierarchies, plugin-configured behavior – and you want the owning class to remain a regular, copyable value. In this article, we’ll look at how std::polymorphic can be used for this purpose. The need for std::polymorphic Let us consider the following class hierarchy: struct Event { virtual std::string describe() const = 0; }; struct TemperatureReadingEvent : public Event { std::string describe() const override { } }; struct SmokeDetectedEvent : public Event { std::string describe() const override { } }; struc",
+      "date": "2026-10-18"
+    }
+  ]
+}

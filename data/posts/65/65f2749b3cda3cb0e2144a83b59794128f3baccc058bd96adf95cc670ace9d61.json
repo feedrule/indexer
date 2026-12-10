@@ -1,0 +1,23 @@
+{
+  "url": "https://adamsimpson.net/rss.xml",
+  "posts": [
+    {
+      "link": "https://adamsimpson.net/writing/another-reason-to-love-nixos",
+      "title": "Another reason to love NixOS",
+      "description": "Clearly, I love Nix . So does Birkey Consulting : I love NixOS because it fits especially well with the way I work in the current LLM coding era. Tools are changing very quickly. Coding agents often need very specific versions of utilities, compilers and runtimes. They need to install something, use it, throw it away, try another version and keep going without turning my PC into a garbage dump of conflicting state. Nix fits that model naturally. If I tell a coding agent that I use Nix, it is usually clever enough to reach for nix shell or nix develop to bring the needed tool into an isolated environment and execute it there. That is especially handy because Nix treats tooling as a declared input instead of an accidental side effect on the system. One wrinkle I've found is that Codex will get tripped up if I add a shell.nix file after the session has started. My theory: Codex gets the $PATH value at start and has no way to update it later. Not a huge deal to exit the session, start a ne",
+      "date": "2026-03-28"
+    },
+    {
+      "link": "https://adamsimpson.net/writing/my-typical-shell-nix-file",
+      "title": "My typical shell.nix file",
+      "description": "I use nix to manage packages on macOS and on Linux (nixOS). This is for my future self more than anything to document my \"ideal\" shell.nix file. { pkgs ? import <nixpkgs> {} }: pkgs . mkShell { buildInputs = [ pkgs . go pkgs . gopls pkgs . nodejs ]; hardeningDisable = [ \"fortify\" ]; shellHook = '' DIRECTORY_NAME=\"/tmp/$(basename \"$PWD\")\" mkdir -p $DIRECTORY_NAME/go-cache $DIRECTORY_NAME/go $DIRECTORY_NAME/npm export GOPATH=$DIRECTORY_NAME/go export GOCACHE=$DIRECTORY_NAME/go-cache export NODE_PATH=$DIRECTORY_NAME/npm export NPM_CONFIG_PREFIX=$NODE_PATH export PATH=$DIRECTORY_NAME/go/bin:$PATH:$NODE_PATH/bin '' ; } The goal of shell.nix is to give every project it's own shell where all the needed tools are available and isolate each project from itself, e.g. one project can use a different version of node . I've settled on the convention of /tmp/<project-dir-name> as the location for \"language\" or \"runtime\" dependencies. Meaning, nix handles bringing in node but then node wants to insta",
+      "date": "2026-03-21"
+    },
+    {
+      "link": "https://adamsimpson.net/writing/macbook-neo",
+      "title": "MacBook Neo",
+      "description": "The MacBook Neo feels like the 11\" Air. My top three favorite Macs: PowerBook G4 (12\") MacBook Neo MacBook Air (11\") Any iPad + a keyboard case makes zero sense compared to the Neo. All the iPad's capabilities (M-series CPU, OLED screen, premium everything) are wasted on iPadOS. iPad is also needlessly stuck with a single USB-C port. Is the Neo's second port good? No! But in a pinch it's better than no port. The A18 Pro is great, already compiled a few Xcode projects, listened to multiple sources of audio at once, and even managed my clipboard. Oh, and the Neo actually goes to sleep, like real sleep. No dead battery issues like iPadOS. It's the cheapest, most repairable, and smallest Mac. Win, win, win. Discuss further in my public inbox",
+      "date": "2026-03-19"
+    }
+  ]
+}

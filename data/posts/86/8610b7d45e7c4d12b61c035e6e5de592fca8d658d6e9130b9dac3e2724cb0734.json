@@ -1,0 +1,23 @@
+{
+  "url": "https://mihai.dinculescu.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://mihai.dinculescu.dev/posts/tapo-speaks-tpap/",
+      "title": "tapo speaks TPAP: Third-Party Compatibility can stay off",
+      "description": "Your script has been switching a Tapo plug on and off for months. Then the plug quietly updates its firmware, and the next request comes back with 403 Forbidden . Nothing in your code changed. The cause is a switch called \"Third-Party Compatibility\", tucked away in the Tapo app under Me > Third-Party Services. Since firmware 1.4.0, a plug only talks to third-party clients the way it used to while that switch is on. It has tripped people up again and again. At least nine issues tell the same story, among them #441 , #449 and #473 . As of v0.11.1 of tapo , my unofficial Rust and Python client for TP-Link Tapo devices, the switch can stay off, with minor exceptions that are covered below. That's the headline of nearly four months of work, which landed in three releases within a week of each other: v0.10.0 on 28 September, v0.11.0 on 2 October and v0.11.1 on 4 October. Along the way the library also gained a new family of devices and two features of the Tapo app that people had been asking",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://mihai.dinculescu.dev/til/raise-the-minimum-size-of-an-eks-node-group/",
+      "title": "Raise the minimum size of an EKS node group",
+      "description": "A managed node group's scaling config has three numbers: desiredSize is the number of nodes right now. With the Cluster Autoscaler it moves on its own, up on pending pods and down on idle nodes, and AWS says not to change it by hand . minSize is the floor the autoscaler will not scale below. maxSize is the ceiling it will not scale above. The autoscaler never touches the floor or the ceiling; those are yours. To keep spare capacity around, such as headroom for bursty deployments, raise minSize and the autoscaler stops taking those nodes away. The catch: EKS validates minSize <= desiredSize <= maxSize against the desired size as it is right now. It does not lift the desired size to meet a new minimum the way a bare Auto Scaling group does, which has been an open request since 2022 . Raising the minimum above the current desired size fails: InvalidParameterException: Minimum capacity 100 can't be greater than desired size 60 So the desired size has to go up first, or in the same call: aw",
+      "date": "2026-09-24"
+    },
+    {
+      "link": "https://mihai.dinculescu.dev/posts/two-git-ignore-files-nobody-told-me-about/",
+      "title": "Two git ignore files nobody told me about",
+      "description": "One of my many bad habits is carrying untracked files around in the repositories I work on. I did learn, some time ago, that those files must never contain secrets, because sooner or later they get committed by mistake. I learned it the easy way, by watching a colleague learn it the hard way: furiously rewriting history to cover his tracks, then rotating cloud credentials in a panic. These days the untracked files are harmless. Random markdown notes and, more often than not, agent plans. I haven't started committing those yet. They go stale fast, and I'm not convinced they're worth the effort. So why put up with a permanently dirty working tree? Because until very recently, the only way I knew to ignore a file in git was to add it to .gitignore . And .gitignore gets committed. That's exactly right for things everyone cloning the repo will have, like the classic .env , but pushing the silly filename I picked for my private notes to a remote repository feels unclean. So I did nothing, an",
+      "date": "2026-09-23"
+    }
+  ]
+}

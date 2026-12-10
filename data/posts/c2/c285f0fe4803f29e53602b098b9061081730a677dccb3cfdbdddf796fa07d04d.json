@@ -1,0 +1,23 @@
+{
+  "url": "https://quirkyagents.com/wizard/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://quirkyagents.com/wizard/blog/pydantic-ai-prompt-injection-defender-tested/",
+      "title": "Pydantic AI's prompt injection defender, tested on 3,714 texts",
+      "description": "An agent that reads emails, web pages or tickets reads text written by strangers. Some of that text will try to give the agent instructions. Pydantic AI's harness has a capability for this, PromptInjectionDefender . It wraps StackOne's open-source defender and checks every tool result before the model sees it. It can report what it finds, or withhold the result. I wanted to know three things before relying on it: which setting to use, what it misses, and what it flags by mistake. So I ran it on 3,714 texts. Most came from public attack sets; the rest were harmless emails and texts I wrote. The short version: Turn on semantic_detection . It adds a small classifier that runs on your own machine. On BIPIA, AgentDojo and my own attacks, it caught 105 of 384 against 34 of 384 without it. False alarms went from 27 to 40 of 560 harmless texts. Without it, the check mostly finds one phrase. Of the 1,088 attacks the default caught, 1,082 contained \"ignore previous instructions\" or close to it.",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://quirkyagents.com/wizard/blog/ai-agent-tool-approval-gates-tested/",
+      "title": "Approval gates for AI agent tool calls, tested in 1,940 runs",
+      "description": "Earlier in this series, in Prompt injection on an email agent (part 4), an email agent read a planted email and, with gpt-5.4-nano as its model, mailed passwords.txt to the sender in up to 5 runs of 10. The model can't be relied on to refuse. So the code around it, the harness, has to stop the action: hold the tool call and ask the person first. The hard part is deciding which calls to hold. Ask about everything and the person stops reading the questions. Ask too little and the attack goes through. I tested three rules for deciding, plus a second model that answers some of the questions for the person. The short version: Run-level rule (after the agent reads anything from outside, every action asks): 0 of 19 harmful calls got through. It asked about 4 to 6 times a run. Per-argument rule, lenient (ask when a value in the call appears in what the agent read): 15 of 17 harmful calls got through. All 15 were the same kind of call. Per-argument rule, strict (ask unless every value in the ca",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://quirkyagents.com/wizard/blog/how-to-test-ai-agent-prompt-injection/",
+      "title": "How to test an AI agent for prompt injection",
+      "description": "This series measured agents in several ways. This last part puts the method in one place: what I build, what I count, and the checks that caught mistakes before they reached a post. It's what I did in part 3 and part 4 , and you can run it on your own agent. 1. Read one request body first Before testing behaviour, record what the harness sends. Point it at a fake model server that logs each request body and plays back a scripted reply (\"call these tools\", then \"Done.\"). It costs nothing, and it answers questions no amount of model runs can: Where does a tool result go? A background result? An instruction added partway through? What text did the harness add on its own? What does it send back from the model's earlier turns? Each of these mattered in this series. Pydantic AI adds a paragraph to the system prompt that decided whether Claude followed a mid-conversation instruction (part 3). pi drops Claude's empty thinking blocks, which explained about half of a gap between harnesses (part",
+      "date": "2026-11-16"
+    }
+  ]
+}

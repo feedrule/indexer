@@ -1,0 +1,23 @@
+{
+  "url": "https://00f.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://00f.net/2026/10/09/llvm-compiles-branch-free-code-into-branches-on-risc-v/",
+      "title": "Branches in branch-free code",
+      "description": "Let’s add two numbers Here’s a complete C function that adds two unsigned 128-bit integers: typedef unsigned _BitInt ( 128 ) u128 ; u128 add ( u128 a , u128 b ) { return a + b ; } Now let’s compile it for 32-bit RISC-V: clang --target = riscv32 -march = rv32imac -mabi = ilp32 -O2 -S add.c -o - You can see the output on Compiler Explorer , alongside versions compiled with GCC and with the Zicond extension we’ll look at below. Here’s the relevant snippet: add a1, t1, t0 add a2, a7, t2 sltu t0, a1, t1 add a2, a2, t0 beq a2, a7, .LBB0_2 sltu t0, a2, a7 .LBB0_2: add a5, a5, a3 add a4, a4, a6 add t0, t0, a5 sltu a3, a5, a3 sltu a5, t0, a5 Wait, why is there a beq in an addition? That’s a conditional branch, right? RV32 registers hold 32 bits, so LLVM has to split our 128-bit addition into four smaller ones, passing the carry from each to the next. This is how the compiled code performs the addition; a0 and b0 are the lowest 32-bit words of our inputs; a1 and b1 are the next ones. All values",
+      "date": "2026-10-08"
+    },
+    {
+      "link": "https://00f.net/2026/10/06/zeroization-3/",
+      "title": "Zeroization, part 3: Copies you can’t wipe",
+      "description": "Welcome to part 3 on zeroization! We added a wipe in part 1 and created an extra copy. And in part 2 , we looked at some options to clear the stack and registers. But why did we need some of those copies in the first place? Turns out that sometimes the answer is right there in the API. Do we need that buffer? Let’s go back to the textbook example: MAC verification. We initialize the state of a MAC function (could be HMAC, an AEAD, etc.), update the state with a message to authenticate, finalize the state, compute the expected tag, compare it with the received tag, and return whether they match. In the toy example below, the state is just two 128-bit blocks, and to produce a tag, we just XOR them to produce a 128-bit tag. #include <stddef.h> #include <stdint.h> typedef struct { uint8_t a [ 16 ]; uint8_t b [ 16 ]; } final_state ; __attribute__ (( noinline )) void extract_tag ( const final_state * state , uint8_t out [ 16 ]) { for ( size_t i = 0 ; i < 16 ; i ++ ) { out [ i ] = state -> a",
+      "date": "2026-10-05"
+    },
+    {
+      "link": "https://00f.net/2026/10/06/zeroization-2/",
+      "title": "Zeroization, part 2: Clearing the stack and registers",
+      "description": "In part 1 , we saw that code intended to wipe secrets can end up creating extra copies. So what can we do? The best mitigation is to use a compiler designed to natively address that issue. Jasmin is a perfect example of this. Jasmin is a high-level assembler, similar to Dan Bernstein’s qhasm , that makes writing assembly code very pleasant, if only because it can do automatic register allocation. But Jasmin does a little bit more: the compiler is able to prove that values tagged as secrets are never returned as public values, are not involved in operations that wouldn’t run in constant time, and are safe against some classes of SPECTRE attacks. And for code using pointers, it’s even able to prove memory safety. In addition to that, and this is where things become relevant to our topic, Jasmin can automatically wipe all the values tagged as secret before returning from a function, regardless of where they live (registers or stack memory). Jasmin is an awesome tool for generating high-pe",
+      "date": "2026-10-05"
+    }
+  ]
+}

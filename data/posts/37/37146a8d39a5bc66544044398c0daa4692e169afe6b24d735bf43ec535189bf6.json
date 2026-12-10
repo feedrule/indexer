@@ -1,0 +1,23 @@
+{
+  "url": "https://people.kernel.org/monsieuricon/feed/",
+  "posts": [
+    {
+      "link": "https://people.kernel.org/monsieuricon/gmails-non-compliant-dkim-verifier",
+      "title": "Gmail's non-compliant DKIM verifier",
+      "description": "The short version Gmail fails to verify valid DKIM signatures when both of the following conditions are true: the DKIM-Signature header is folded right after b= , so the signature value starts on the next line, and the value is followed by a ; , i.e. the header ends with ...==; . This perfectly valid DKIM signature fails at Gmail: DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=example.org; s=sel; h=From:To:Subject:Date:Message-ID; bh=...=; b= QQH0CQIUShsLqiZt5ogRFg... ...BkOrlFyCm90Kxrk3tQcHPA==; These pass, even though they differ only in where the line break happens or if the last ; is omitted: s=sel; h=From:To:Subject:Date:Message-ID; bh=...=; b=yWQqOWPUIZHdO ...Xt0M+hbzzbWUm1F/SOr9ztNinrNRaOtKvPvS6jqvwxBv1OLBsEnFceGvZ5hg==; s=sel; h=From:To:Subject:Date:Message-ID; bh=...=; b= QQH0CQIUShsLqiZt5ogRFg... ...BkOrlFyCm90Kxrk3tQcHPA== RFC 6376 allows folding whitespace around the = of a tag ( section 3.2 ) and allows a ; after the last tag. When a verifier computes the header h",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://people.kernel.org/monsieuricon/using-shallow-git-tarballs-for-ci",
+      "title": "Using shallow-git tarballs for CI",
+      "description": "If your CI system starts every job with git clone --depth=1 from git.kernel.org, then you're probably going to get banned. Sorry, not sorry. Every shallow clone makes git build a fresh pack, compress it on the fly, and then keep it in RAM until you're done downloading — and it has to do this again for every job in your swarm. I've previously recommended that you run your own mirror instead, but we now also offer an alternative: every night we publish shallow, single-branch tarballs of mainline and the stable branches here: https://www.kernel.org/pub/linux/kernel/shallow-tar/ These are tarballs of the shallow clone of the git repo, precisely for CI use. They are also fronted by a CDN, so they should be cached at your local Fastly PoP. Important safety warning: using a .git directory that somebody else made bypasses a lot of git's defences, so we recommend a few extra safety steps (they are listed in the .git/shallow-tar.readme inside each tarball): rm -rf .git/hooks .git/config .git/obj",
+      "date": "2026-09-23"
+    },
+    {
+      "link": "https://people.kernel.org/monsieuricon/creepy-crawlies",
+      "title": "Creepy crawlies",
+      "description": "You've probably heard me complain about the “AI crawlers” before, but now I actually have some hard numbers I can put up to show their impact. In a few words, it's bad enough to create a constant “background radiation” of system load, permanently tying up a chunk of capacity spent on producing output that is only useful for a single purpose — feeding a learning model. TL;DR: we spend more CPU cycles rendering commits for scrapers than we spend on all other kinds of legitimate access, including git clones. At any one time, across 5 geo-distributed nodes, there are 14 CPU cores doing nothing but rendering git commits as html. Why is git.kernel.org “interesting” to crawlers Linux development happens in the open — from git repositories you can clone, to discussion archives you can follow in real time. To a large language model, this is a goldmine of learning data, because all of this is not only immediately available, but is easy to filter in order to guarantee pure unadulterated pre-AI co",
+      "date": "2026-08-29"
+    }
+  ]
+}

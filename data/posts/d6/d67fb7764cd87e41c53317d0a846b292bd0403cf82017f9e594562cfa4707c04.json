@@ -1,0 +1,23 @@
+{
+  "url": "https://notesofaprogrammer.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://notesofaprogrammer.blogspot.com/2026/08/merging-two-git-repositories-with.html",
+      "title": "Merging Two Git Repositories with Combined Histories",
+      "description": "This procedure merges two Git repositories while preserving the complete commit history of both repositories. Goal We have: Repo A — the final/main repository Repo B — the repository being imported Repo B should appear inside Repo A under the priorwork/ directory Both repositories use the main branch The final layout should look like: repo-A/ ├── existing files from Repo A └── priorwork/ ├── files from Repo B └── ... Both repositories' Git histories will be preserved. 1. Start with a fresh clone of Repo B Do not run git filter-repo inside Repo A. Clone Repo B into a separate directory: git clone <REPO-B-URL > repo-B cd repo-B Make sure you are on Repo B's main branch: git checkout main 2. Rewrite Repo B so its files live under priorwork/ Run this command inside the fresh Repo B clone : git filter -repo -- to -subdirectory- filter priorwork Because this is a fresh clone, you should not need --force . Verify the result: git ls-tree -r HEAD -- name - only | head - 20 You should see paths",
+      "date": "2026-08-28"
+    },
+    {
+      "link": "https://notesofaprogrammer.blogspot.com/2025/12/dealing-with-windows-update-errors.html",
+      "title": "Dealing with Windows Update Errors",
+      "description": "This is just a bookmark for the following Microsoft resource: Fix Windows Update corruptions and installation failures Windows update errors aren't uncommon. I had some difficult to resolve Windows update errors , and the resource is useful: It lists the error codes and their meaning, It provides common steps to resolve the errors. When all failed, it provides manual steps, such as examining CBS log .",
+      "date": "2025-12-14"
+    },
+    {
+      "link": "https://notesofaprogrammer.blogspot.com/2025/09/updating-texlives-ctan-repository.html",
+      "title": "Updating TexLive's CTAN Repository",
+      "description": "I encountered an error when attempting to install a LaTeX package using tlgmr tlmgr intall Package_Name A solution to address is to change the default repository or declare one on the command line Declaring the repository on the command line can be cubsome. We can reset the default CTAN repository using command tlmgr option repository https://mirror.ctan.org/systems/texlive/tlnet The above command will select one and set it as the default one. However, if you wish to specify which one to use, we can use command tlmgr option repository https://mirrors.ibiblio.org/pub/mirrors/CTAN/systems/texlive/tlnet The mirrors can be looked up from the CTAN mirror page.",
+      "date": "2025-09-24"
+    }
+  ]
+}

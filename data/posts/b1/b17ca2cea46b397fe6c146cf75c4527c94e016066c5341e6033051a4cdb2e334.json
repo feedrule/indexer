@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.tomeuvizoso.net/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://blog.tomeuvizoso.net/2026/10/ethos-u-npu-update-2-executorch-support.html",
+      "title": "Ethos-U NPU update 2: Executorch support",
+      "description": "Over the last few months I have been working on Torx, an ExecuTorch backend in Mesa3D that delegates to the NPU drivers Mesa already contains. Initial Torx support has been merged already, with YOLOX support being currently under review. Torx sits next to Teflon, the existing TensorFlow Lite delegate, and both use the same Gallium ML API. Today Torx works with the ethosu driver. Torx implements the backend API that ExecuTorch provides for running portions of a model's graph on specialized hardware such as NPUs or GPUs. It then uses the Gallium ML API to compile and execute those portions on the available hardware. Unlike TensorFlow Lite, ExecuTorch compiles models in a step separate from execution. The model can therefore be compiled on a different machine from the target, where it is practical to apply more expensive optimizations than edge-class hardware could run. I worked on this alongside Rob Herring from Arm, who supported the effort on the kernel side. Below is a demo of object",
+      "date": "2026-10-01"
+    },
+    {
+      "link": "https://blog.tomeuvizoso.net/2026/08/etnaviv-npu-update-22-yolox-support.html",
+      "title": "Etnaviv NPU update 22: YOLOX support",
+      "description": "We have expanded our open-source NPU support for object detection: YOLOX is now running on the Etnaviv driver. This brings high-performance, open-source AI acceleration to the Vivante VIP line of NPUs, including those found in the NXP i.MX 8M Plus and the Amlogic A311D. Adding YOLOX gives users more options when balancing detection accuracy against available hardware resources. YOLOX is an open-source object detection model developed by Megvii (Apache 2.0). It is particularly well-suited for edge NPUs, but it is significantly more complex than SSDLite MobileDet (our previously supported model). Getting it running required implementing several new operations in the driver. As part of this work, we landed support for: FullyConnected: A new operation that runs directly on the NN (convolution) cores. Reshape, Split, and Concatenate: Handled via metadata changes; these do not execute on the hardware, saving cycles. Fused ReLU: Enables activation function hardware on the output. Absolute and",
+      "date": "2026-08-22"
+    },
+    {
+      "link": "https://blog.tomeuvizoso.net/2026/07/ethos-u-npu-update-1-journey-to.html",
+      "title": "Ethos-U NPU update 1: The journey to a production-ready mainline driver",
+      "description": "Background Among Arm's portfolio of IP blocks is the Ethos-U product line, offering acceleration of neural networks at low power and low latency. Arm calls them micro NPUs and though they indeed contain lower numbers of compute units, in my testing they can match the performance of NPUs with up to six times more compute units. In my opinion this is due to a very clean architecture in which the different sub-blocks fit very well with each other, and an excellent software stack that allows for very decent occupancy rates. Of the SoCs supported by the mainline Linux kernel and containing a Ethos-U NPU, the most popular is NXP's i.MX93, which contains an Ethos U-65 with an advertised 0.5 TOP/s and 640 KB of SRAM. The author's desk got messier by one board Arm's software stack to go with their IP includes on the low-level side a firmware running on a companion Cortex-M core, an out-of-tree kernel driver and a compiler called Vela that lowers a hardware-independent machine learning graph to",
+      "date": "2026-07-14"
+    }
+  ]
+}

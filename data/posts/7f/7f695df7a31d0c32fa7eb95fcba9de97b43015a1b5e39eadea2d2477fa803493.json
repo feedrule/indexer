@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.alves.world/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.alves.world/tpus-for-reinforcement-learning-and-behavioral-modeling",
+      "title": "TPUs for Reinforcement Learning and Behavioral Modeling",
+      "description": "Given that you have created a TPU deployment on GCP , you are now probably trying to figure out how to run your carefully crafted training on this compute. This overview will highlight my learning from working with TPUs and orchestrating training. Once you have a TPU such as a v4-32 deployed in whatever region and zone, I would recommend deploying with the tpu-ubuntu2204-base software version, as it provides the most complete setup for whatever training needs. The next step is to SSH into your machine and check it's still there ;). The process I developed for working with spot instances which might be preempted at any point by the provider starts with a bootstrap run which turns the bare VM into a Ray cluster. This starts with per-heating all the workers in the topology: gcloud compute tpus tpu-vm ssh v4-32-us-spot \\ --zone ZONE --project PROJECT --worker=all \\ --command='python3 -m pip install --user \"jax[tpu]\" \\ -f https://storage.googleapis.com/jax-releases/libtpu_releases.html \\ st",
+      "date": "2026-03-15"
+    },
+    {
+      "link": "https://blog.alves.world/familiar-monitoring-of-tpu-workloads",
+      "title": "Familiar Monitoring of TPU Workloads",
+      "description": "How can I see the usage of my TPU chip? Can I run nvtop on a TPU machine? These were some of the biggest questions I had when I started working with zt for my research. When running code on a TPU based setup, be that inside of Google Colab or via GCP it is helpful to get a better understanding of the current load on the chips you might be using. When you google \"nvtop for TPUs\" not much comes up apart from some issues on GitHub. Looking through the pull requests of nvtop you might come across the way to re-compile the code with support for TPU chips. First, what is a TPU? A Tensor Processing Unit is a specialized chip designed by Google to speed up machine learning workloads, especially neural networks and large matrix operations used in training and inference. I was fortunate enough to work with a large allocation of multiple chips from Google and for the ease of future use, setup a small bash gist: here . This mini-script will install the necessary requirements and fetch the source c",
+      "date": "2026-03-10"
+    },
+    {
+      "link": "https://blog.alves.world/a-reproducible-latex-thesis-workflow-with-ci-cd-and-public-pdf-links-on-your-own-terms",
+      "title": "A Reproducible LaTeX Thesis Workflow with CI/CD and Public PDF Links on Your Own Terms.",
+      "description": "Before I started the heavy work on my thesis, I wanted to make sure down the line I can focus as much on just content and I wont end up spending time fighting with configs and struggling to manage my writing/code. This is why when I started the monorepo of my work, I created a latex template as most people will. I decided that I will not use Overleaf because it's vendor lock-in is something I do not want to deal with and my preference to write in Emacs dose not really align with that either. With the paper/ directory setup I then created a few entries in my Makefile which helps me orchestrate everything else in my research. I have paper.build and paper.watch as targets which help with the day-to-day writing and the watch target will re-compile and render my paper in zathura which I could not recommend more. The beauty of my workflow comes in the CI/CD stage. I want my advisor and stakeholders to always see the updated version of my work in the same place, like you can in Overleaf. I do",
+      "date": "2026-03-08"
+    }
+  ]
+}

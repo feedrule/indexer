@@ -1,0 +1,23 @@
+{
+  "url": "https://laurentschneider.com/feed",
+  "posts": [
+    {
+      "link": "https://laurentschneider.com/wordpress/2026/11/select-from-sessions-and-other-oddities.html",
+      "title": "select * from sessions and other oddities",
+      "description": "I just stumble upon strangest syntaxes in 26ai after the October patching. Watchout out SELECT min(hiredate) BEGIN, max(hiredate) END, COUNT(*), listagg(hiredate,' ') within group (order by hiredate) d FROM SESSIONS( emp , COLUMNS ( hiredate), INTERVAL '1' YEAR ) GROUP BY window_start BEGIN END COUNT(*) D ---------- ---------- ---------- -------------------------------------------------------------------------------------------------------------------------------------------- 1980-12-17 1982-01-23 12 1980-12-17 1981-02-20 1981-02-22 1981-04-02 1981-05-01 1981-06-09 1981-09-08 1981-09-28 1981-11-17 1981-12-03 1981-12-03 1982-01-23 1987-04-19 1987-05-23 2 1987-04-19 1987-05-23 What’s that? It’s the two periods in SCOTT.EMP where there is no gap of more than a year between two hires. And this is introduced in a release update (RU). Not too long ago, Oracle had announced innovation release, like Oracle 20c. It seems it is now continuous innovation, with features flying in every quarter. Wi",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://laurentschneider.com/wordpress/2026/06/where-to-find-ojdbc17_g-jar.html",
+      "title": "Where to find ojdbc17_g.jar",
+      "description": "I haven’t done much JDBC tracing yet, but recently for a Kerberos KCM + ANO case I wanted more traces. In the old doc, on google and myoraclesupport, you’ll often see about the _g suffix. Like using ojdbc8_g.jar and -Doracle.jdbc.Trace=true and -Doracle.jdbc.diagnostic.enableLogging=true. But chance are, you use a recent jar and find no _g one. Here the explanation: You don’t need it any more! You can find more info about Diagnosability in JDBC in the 26ai doc. There are two main differences. First one, while you can activate it with -D or a config file, it is dynamic parameter that can be activate with a mbean and invoke(“enableLogging”). From the doc: Object loader = oracle.jdbc.driver.OracleDriver.class.getClassLoader(); String loaderName = (loader == null ? \"nullLoader\" : loader.getClass().getName()); String name = loaderName + \"@\" + Integer.toHexString( (loader == null ? 0 : loader.hashCode())); System.out.println(\"name = \" + name); javax.management.ObjectName diagnosticMBeanObjec",
+      "date": "2026-06-02"
+    },
+    {
+      "link": "https://laurentschneider.com/wordpress/2026/02/tnsping-and-instant-client-revisited.html",
+      "title": "tnsping and instant client revisited",
+      "description": "You enjoyed my old trick with https://laurentschneider.com/wordpress/2012/11/tnsping-and-instant-client.html ? you will love this one ❤️ sqlplus -p db01 Local Net Naming configuration file: /usr/lib/oracle/23/client64/lib/network/admin/tnsnames.ora Attempting to contact: (description=(address_list=(address=(protocol=TCP)(host=srv01.example.com)(port=1521)))(connect_data=(service_name=db01.example.com))) Ok (1.143 msec) Remark: I first posted ping from within sqlplus, but -p is obviously nice. Thanks Beat Ramseier | LinkedIn via Post | LinkedIn",
+      "date": "2026-02-18"
+    }
+  ]
+}

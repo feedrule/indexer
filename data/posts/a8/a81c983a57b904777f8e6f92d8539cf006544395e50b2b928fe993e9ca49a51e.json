@@ -1,0 +1,23 @@
+{
+  "url": "https://q-funk.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://q-funk.blogspot.com/2026/12/transitioning-openssh-to-pqc.html",
+      "title": "Transitioning OpenSSH to PQC",
+      "description": "One issue I am following with great interest is security advisories on deprecated cryptology, with a particular focus on OpenSSH configuration. I'm been using ssh-audit to keep track of recommended practices, albeit with mixed results. While its author has good intentions, some of the recommendations ssh-audit produces are over the top, plus its proposed configuration options are based on a whitelist, which is not portable on a network running various OpenSSH versions on legacy hardware. Colin Watson recently pointed out the possibility of instead excluding options from the defaults. This turns out to eminently backward-portable. What I am now using in /etc/ssh/ssh*_config.d/hardening.conf : # Exclude P-521 and P-256; DH below Group 15 and Group-Exchange. KexAlgorithms -ecdh-*p521,ecdh-*p256,diffie-*sha256,diffie-*sha1 # Exclude P-521 and P-256; RSA-1024 and DSS. HostKeyAlgorithms -*ecdsa-*p521,*ecdsa-*p256,ssh-rsa-cert*,ssh-rsa,ssh-dss # Enforce AES-256 (FIPS 197) ciphers (no ChaCha20",
+      "date": "2026-12-09"
+    },
+    {
+      "link": "https://q-funk.blogspot.com/2025/01/on-future-of-i386-on-debian.html",
+      "title": "On the future of i386 on Debian",
+      "description": "Before we proceed, let's emphasize a few things: My Testing hardware is i386 simply because I have plenty of leftovers from older days. These are hosts that I can afford to see randomly break due to transitions. Meanwhile, my desktop has been a 64-bit for over 10 years. My laptop for a bit less. Basically, my daily activities don't depend on 32-bit hardware remaining supported. I fully agree that there is no sense in making a fresh install on 32-bit hardware nowadays. I therefore support Debian dropping 32-bit architectures from debian-installer. This being said, I still think that the current approach of keeping i386 among the supported architectures, all while no longer shipping kernels, is entirely the wrong decision. What should instead be done is to keep on shipping i386 kernels for Trixie, but clearly indicate in the Trixie Release Notes that i386 is supported for the last time and thereafter fully demoted to Ports.",
+      "date": "2025-01-02"
+    },
+    {
+      "link": "https://q-funk.blogspot.com/2024/07/dhcpcd-replacing-dhclient-for-trixie-or.html",
+      "title": "dhcpcd replacing dhclient for Trixie... or perhaps networkd?",
+      "description": "My work on overhauling dhcpcd as the prime replacement for ISC's discontinued DHCP client is done. The package has achieved stability, both upstream and at Debian. The only remaining points are bug #1038882 to swap the Priorities of isc-dhcp-client and dhcpcd-base in the repository's override, and swaping ifupdown 's search order to put dhcpcd first. Meanwhile, ifupdown 's de-facto maintainer prompted me to sollicit opinions on which of the 4 ifupdown implementations should ship with a minimal installation for Trixie. This, in turn, re-opened the debate of what should be Debian's default network configuation framework (see the thread starting with this post ). networkd Given how most Debian ports (except for Hurd) ship with systemd , which includes a disabled networkd by standard, many people in the thread feel that this should become the default network configuration tool for minimal installations. As it happens, most of my hosts fit that scenario, so I figured that I would give anoth",
+      "date": "2024-07-22"
+    }
+  ]
+}

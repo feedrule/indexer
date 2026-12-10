@@ -1,0 +1,23 @@
+{
+  "url": "https://igupta.in/feed.xml",
+  "posts": [
+    {
+      "link": "https://indradhanush.github.io/blog/why-i-am-no-longer-letting-claude-code-add-itself-as-coauthor/",
+      "title": "Why I am no longer letting Claude Code add itself as Co-author in my commits",
+      "description": "For the last year or maybe more, I’ve been explicit about adding Claude Code as co-author for each commit (and also wanted others to do the same) that I used it for. And my reasoning for it was simple: as a reviewer or anyone else reading the code, they should know that I used an LLM to build it. However, now it’s obvious and even expected that using LLMs is the way forward and you have to use it at work unless you want to go out the door. Side projects is completely upto you and we have had multiple instances of folks publicly rejecting its use off-late. A carpenter may sign their work. But they don’t add the name of the saw they used to cut wood, do they? Adding the LLM as co-author feels similar. And while I’m still very much using LLMs for both work and side-projects I am not going to add them as co-authors to my commits. My reasoning is quite simple: if the work is under my name, I assume full responsibility for it. A few years ago I’d never have added Google or StackOverflow as c",
+      "date": "2026-08-30"
+    },
+    {
+      "link": "https://indradhanush.github.io/blog/slowing-down-to-go-fast/",
+      "title": "Slowing down to go fast",
+      "description": "Last week I was troubleshooting some odd connection reset issues at work, which turned out to be (no, not DNS) ARP contention because of a kube-proxy misconfig. While I won’t be going into details about that in this post (I may write a separate post about it), this post is instead more “meta” so to ~speak~ write. Unsurprisingly, I was using a coding agent very heavily to debug this issue. And at one point, it was clear and obvious to me that without realtime packet capture on the worker nodes I wouldn’t be getting any more detailed insight than I already had. Now, while I’ve meant to do this sort of a learning exercise for a really long time, it ended up in the “I’ll do this one day” bucket and stayed there, until recently when I needed it to solve a real problem at work. As I repeatedly fine tuned my packet capture filters, downloading and analysing them between each iteration, at one point the agent took more initiative. It fired off a series of tcpdump and tshark commands in quick s",
+      "date": "2026-03-22"
+    },
+    {
+      "link": "https://indradhanush.github.io/blog/TIL-bash-builtin-random/",
+      "title": "TIL: bash builtin RANDOM",
+      "description": "TIL that bash has a builtin RANDOM that can return a random integer between 0 and 32767. This means you can easily simulate printing a random number per second with something like: $ while true ; do echo $(( RANDOM % 10 )) ; sleep 1 ; done This is pretty cool because I’ve frequently used python instead for things like these, which is easy in itself but this is way simpler! While reading about this from man bash , I also came across SRANDOM and turns out that while RANDOM is limited to 16 bit ints only and can be seeded, SRANDOM can generate 32 bit ints and cannot be seeded. This is also very easy to verify. For example: RANDOM=42 for i in 1 2 3; do echo $RANDOM; done 17772 26794 1435 This will give you the same output each time you run it after setting RANDOM=42 for example. But with SRANDOM the output will be different each time! Another interesting thing I observed is that SRANDOM does not work (returns an empty output) on my OSX shell running GNU bash, version 5.2.37(1)-release (aar",
+      "date": "2025-12-17"
+    }
+  ]
+}

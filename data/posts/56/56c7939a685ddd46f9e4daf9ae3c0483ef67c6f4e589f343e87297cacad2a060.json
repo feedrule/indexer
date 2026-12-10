@@ -1,0 +1,23 @@
+{
+  "url": "https://glebbahmutov.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://glebbahmutov.com/blog/use-merged-pull-requests/",
+      "title": "Use Merged Pull Requests To Guide AI Reviews",
+      "description": "Here is a neat little trick to simplify guiding AI code reviews. In addition to maintaining agent instructions for code reviews, tell the agent to find a similar already merged pull request, and apply the code review patterns to the current PR. For example, let's say in my repo, I merged a pull request that adds a console.log statement. In my PR review, I change the simple console.log to console.log(**text**) to mark the text as \"bold\". So let's say we open another pull request with the following change 1 2 3 console.log('**hello**') + console.log('world!') We can give our agent the following instructions via AGENTS.md or copilot-instructions.md file 1 2 3 4 5 6 7 8 9 10 When reviewing a pull request, first try finding a pull request merged within the last 90 days in the same repository with work that modifies the same files or directories and addresses the same type of change (for example, bug fix, refactor, or new feature). If more than one matching pull request is found, use the mos",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://glebbahmutov.com/blog/freeze-network-calls/",
+      "title": "Freeze And Resume Network Calls In Cypress",
+      "description": "Often our tests need to confirm that while the application is loading its data, the web page shows specific information. For example, while the app is using GET /fruit network call to fetch the name of the fruit, the page shows \"loading...\" text. We can slow down the network call using cy.intercept command and confirm the loading text 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 it ( 'shows the loading element' , () => { // delay the network call for 2 seconds cy. intercept ( 'GET' , '/fruit' , () => Cypress . Promise . delay ( 2000 ), ). as ( 'loadFruit' ) cy. visit ( '/' ) // confirm the loading element is visible after visiting the page cy. contains ( '#fruit' , 'loading...' ). should ( 'be.visible' ) cy. wait ( 2000 ) // confirm the network call finishes cy. wait ( '@loadFruit' ) // and the loading element quickly goes away cy. contains ( 'loading' , { timeout : 100 }). should ( 'not.exist' , ) // confirm the right fruit is shown // since we already waited f",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://glebbahmutov.com/blog/branded-phone-type/",
+      "title": "Branded Phone Type",
+      "description": "In my previous blog post Branded Types I have shown a useful technique for representing time durations as \"branded types\" which removes the confusion between seconds and milliseconds. 1 2 3 4 // value is in seconds const duration = 1 // oops, I thought the duration was in milliseconds cy. wait (duration) Let me show an other example: representing user phone numbers using branded types. This solves a common problem in end-to-end tests where the system has to verify the user to avoid scammers: 1 2 3 4 // are these numbers the same? const phoneNumber1 = '+1 (123) 456-7890' const phoneNumber2 = '1234567890' const phoneNumber3 = '0001234567' In our Mercari testing , we use type 2 and type 3 phone numbers to represent real and \"dev-only\" phone numbers. We want to distinguish these phone numbers from regular strings. We want to statically \"catch\" the problem of passing a string where a phone number is required 1 2 3 4 5 6 7 // custom command cy.enterPhoneNumber(phone: string) // cannot check",
+      "date": "2026-11-06"
+    }
+  ]
+}

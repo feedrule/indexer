@@ -1,0 +1,23 @@
+{
+  "url": "https://aweirdimagination.net/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://aweirdimagination.net/2026/12/06/sftp-only-ssh-login/",
+      "title": "SFTP-only SSH login",
+      "description": "The problem # I wanted to give someone access to a server just to upload files to it. The easy way to do that is to just give them an account with SSH access, but I wanted limit them to only file transfers. The solution # To get this working follow these instructions , which will do the right thing. The important detail that tripped me up is that it simplifies the permissions to have a chroot directory that's separate from the user's home directory (i.e. the user will never have access to their home directory). For the example user alice with home directory /home/alice/ uploading to /home/sftp/alice/upload/ , I had the following permissions (the ownership on these seems to be required, the exact permission bits may vary): drwx ------ 3 alice alice / home / alice / drwx ------ 3 alice alice / home / alice /. ssh / - rw ------- 3 alice alice / home / alice /. ssh / authorized_keys drwxr - x --- 3 root root / home / sftp / drwxr - xr - x 3 root root / home / sftp / alice / drwxr - x --- 3",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://aweirdimagination.net/2026/11/22/brainstorming-a-better-calculator/",
+      "title": "Brainstorming a better calculator",
+      "description": "The problem # Before I start: this post will not solve the problem I'm discussing; it's a brainstorm about what a solution might look like that needs more feedback and thought before I go ahead and start working on a prototype. I've had vague thoughts about this problem for a while 1 that are not solidified to the point of being ready to actually implement. The common tools for working out a computation with many steps are spreadsheets and notebooks (e.g., Jupyter ). These systems give the flexibility to write out computations in an order that makes sense to the user and provide ad-hoc notes about those computations in the vein of literate programming . But they aren't able to make use of the higher-level semantics the user writes down about the computations to direct future computations or verify that the computations are actually the intended ones. If more structure is desired, then for many domains, there's domain-specific software like accounting software that provides a structured",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://aweirdimagination.net/2026/11/08/bad-trx-header-when-updating-tomato/",
+      "title": "Bad trx header when updating Tomato",
+      "description": "The problem # When attempting to install the FreshTomato third-party firmware onto a Netgear R6250 (although I found similar reports for other models), it failed whether I tried the \"initial\" firmware required as a transitional step from the default firmware or the full firmware with a message like /tmp/flashkzsT25: Bad trx header This router had not been updated in a long time, so it was running AdvancedTomato, which was last updated in 2017, so this is unlikely to be a common thing to do. Since the issue was so old, I ran into multiple references to similar issues with links to more information that were no longer active. The solution # The solution turned out to be quite simple: as suggested by this forum thread , installing the smaller \"VPN\" variant first worked. Then the full \"AIO\" ( \"all-in-one\" ) variant installed cleanly. While the install guide warns against it, it appeared to work fine to leave the settings intact instead of resetting the configuration after installing FreshT",
+      "date": "2026-11-08"
+    }
+  ]
+}

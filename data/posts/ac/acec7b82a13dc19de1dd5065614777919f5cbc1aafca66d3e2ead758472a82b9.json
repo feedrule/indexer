@@ -1,0 +1,23 @@
+{
+  "url": "https://pablotron.org/index.xml",
+  "posts": [
+    {
+      "link": "https://pablotron.org/2026/11/27/storm-readiness/",
+      "title": "Storm Readiness",
+      "description": "Yesterday a rotten storm came through the DC area. Power was out for several hours. Fortunately we were prepared: Prepared!",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://pablotron.org/2026/11/10/shush-ssh/",
+      "title": "Shush SSH",
+      "description": "The recent *sshole vulnerability has sparked conversation about limiting SSH access. My recommendation for public-facing systems is: Disable root logins, password authentication, and keyboard-interactive authentication. Only accept public key authentication. Block port 22 on external interfaces. Only allow incoming SSH through Wireguard . #1 and #2 protect against password scans , but they leave SSH visible to scanners and don’t protect against SSH daemon vulnerabilities (for example, RegreSSHion ). #3 is harder to set up, but it hides SSH from scanners and protects against SSH daemon vulnerabilities. SSH Configuration Here are the relevant sshd_config settings to disable root logins, disable password authentication, disable keyboard-interactive authentication, and only accept public key authentication: # disable root ssh logins PermitRootLogin no # disable password authentication PasswordAuthentication no # disable keyboard-interactive authentication KbdInteractiveAuthentication no #",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://pablotron.org/2026/10/31/we-have-a-problem/",
+      "title": "We Have a Problem",
+      "description": "Last week folks discovered that eMudhra – a now-defunct certificate authority (CA) – generated eight intermediate CA certificates with weak, one-byte secret keys. The details are here: eMudhra Intermediate CA Compromise . (Not sure what this means? See “Huh?” below). I wrote a SageMath script which finds the secret key for these broken certificates. The script builds a lookup table and reads certificates from the included JSON file. For each certificate, the script extracts the public key, recovers the secret key using the lookup table, and then prints the certificate serial number and secret key to standard output. The script is here: p384-weak-keys Git Repository (Codeberg) Example IMAGE=\"p384-weak-keys:latest\" # clone repo git clone https://codeberg.org/pablotron/p384-weak-keys cd p384-weak-keys # build image podman build -t \"$IMAGE\" . # bind-mount JSON, run in ephemeral container podman run --rm -it -v $(pwd):/src \"$IMAGE\" /src/impacted-intermediates.json [{\"sn\":\"A4AEE678F23362B4C0",
+      "date": "2026-11-01"
+    }
+  ]
+}

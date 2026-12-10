@@ -1,0 +1,23 @@
+{
+  "url": "https://jameshartig.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://jameshartig.dev/2026-looker-pdt-build-error",
+      "title": "Looker PDT Failure Caused by a Simple Typo",
+      "description": "Looker is a BI platform powered by a semantic layer written in LookML. Users can to create dashboards, explore data, and export reports all without needing to involve engineering. However, before that can happen, you need to format your data in a user-friendly way and anticipate usage patterns to speed up queries and reduce execution cost. One way is using a Persistent Derived Table (PDT) , which is esentially Looker’s version of a materialized view. Here’s an example of how you would define a PDT that is incrementally refreshed every hour: view: my_summary { derived_table: { sql_trigger_value: SELECT EXTRACT(HOUR FROM CURRENT_TIMESTAMP()) ;; increment_key: \"inserted_date\" sql: SELECT ... FROM ... WHERE {% incrementcondition %} inserted_time {% endincrementcondition %} ;; } dimension_group: inserted { type: time timeframes: [date, week, month, year] datatype: date sql: ${TABLE}.inserted_time ;; } } You’ll probably want to also define partition_keys , cluster_keys , increment_offset and",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://jameshartig.dev/2026-firestore-health-check",
+      "title": "Debugging Firestore Excessive Reads",
+      "description": "Update : Google noted that the Usage Dashboard is actually to blame and the underlying ListCollectionIds call is being billed correctly. The documentation was updated to add a clarification that listing collection IDs is reported incorrectly on the Usage Dashboard. I’ve been using Firestore for RateRudder because it is simple, free, hosted for me, and supports subcollections. The subcollections are extremely useful in a multi-tenancy schema because every tenant can have their own set of collections under their namespace. Firestore pricing is based on how many documents you read, write, or delete. The free tier includes 50,000 reads, 20,000 writes, and 20,000 deletes per day. The pricing for Writes and deletes are straightforward, but reads are complicated. You’re charged at least 1 read for every document scanned in order to fulfill a query, with a minimum of 1 per query. Additionally, you’re charged 1 read for every 1000 index entries except for specific single-field index queries . Y",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://jameshartig.dev/2026-antigravity",
+      "title": "The Antigravity IDE",
+      "description": "Antigravity is a new VSCode fork from Google designed to prioritize AI-assisted development. It came out in November and I’ve been using it since on personal and professional projects. Day-to-day, I’m consistently having AI write tests or smaller, well-scoped features. I’ve been using a mix of planning and fast mode but I prefer planning mode for anything more than a few lines of code so I can critique the plan before the AI starts generating code. Planning Mode Planning mode starts with the agent generating an “Implementation Plan” and asking for approval before proceeding. You can comment on the plan and have AI iterate on it until you’re ready to proceed. The Antigravity interface for reviewing the plan is great and being able to comment on individual plan items works well for making minor changes to the overall plan. The produced plan follows a general structure of “Proposed Changes”, broken down into “Structure” and “Components”, and then “Verification Plan”, broken down into “Aut",
+      "date": "2026-03-24"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://andycroll.com/index.xml",
+  "posts": [
+    {
+      "link": "https://andycroll.com/uses/hardware/#insta360-link-2-pro",
+      "title": "New in Hardware: Insta360 Link 2 Pro",
+      "description": "The answer to which webcam works really well with a Mac. No terrible, required software to install, so it doesn’t ruin the predictability of your video sources on macOS. Recommended by Jamie Lawrence .",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://andycroll.com/other/homebridge-and-pi-hole-on-a-raspberry-pi-4/",
+      "title": "Homebridge and Pi-hole on a Raspberry Pi 4",
+      "description": "I had a Raspberry Pi 4B I thought might be dead. It wasn’t. I’m having a bunch of building work done and of course, the thermostats do not work with Apple HomeKit. So the Pi now runs Homebridge , which puts our underfloor heating thermostats (and also now Samsung TVs ) in Apple Home. For good measure it also runs Pi-hole , which blocks ads and trackers for every device in the house. Gear required A Raspberry Pi 4B + USB-C power + micro-HDMI A (new) microSD card Raspberry Pi Imager on my Mac An Argon ONE case and a USB SSD I thought the Pi was dead First I checked the cheap parts. SD cards and power supplies fail far more often than the Pis themselves. Removed and replaced the SD card. Used the official power supply. Apparently some early Pi 4 boards are buggy with arbitrary USB-C chargers and cables. Plugged into my TV using HDMI. The light was on but the TV stayed blank. That meant a corrupt bootloader EEPROM , which is allegedly common on a Pi 4. Bootloader recovery In Raspberry Pi I",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://andycroll.com/ruby/escape-like-wildcards-with-sanitize-sql-like/",
+      "title": "Escape LIKE Wildcards with sanitize_sql_like",
+      "description": "When you add a search box backed by a LIKE or ILIKE query, user input can change the pattern. A search for 100% returns every row containing 100 . A bare % returns the whole table. Active Record’s sanitize_sql_like fixes this. Instead of… …dropping the user’s term straight into the pattern: class Article < ApplicationRecord scope :containing_text , -> ( query ) { where ( \"articles.title ILIKE :q\" , q: \"% #{ query } %\" ) } end Article . containing_text ( \"100%\" ) # also matches \"100 days of Rails\" Article . containing_text ( \"snake_case\" ) # also matches \"snake-case vs kebab-case\" Article . containing_text ( \"%\" ) # matches everything Use… … sanitize_sql_like around the term, before you wrap it in your own wildcards: class Article < ApplicationRecord scope :containing_text , -> ( query ) { where ( \"articles.title ILIKE :q\" , q: \"% #{ sanitize_sql_like ( query . to_s ) } %\" ) } end Article . containing_text ( \"100%\" ) # \"Reaching 100% coverage\", not \"100 days of Rails\" Article . containi",
+      "date": "2026-10-12"
+    }
+  ]
+}

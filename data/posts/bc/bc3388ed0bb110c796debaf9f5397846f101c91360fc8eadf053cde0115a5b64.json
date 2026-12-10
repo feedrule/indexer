@@ -1,0 +1,23 @@
+{
+  "url": "https://rwmj.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://rwmj.wordpress.com/2026/02/26/veritasium/",
+      "title": "Veritasium",
+      "description": "I was interviewed on Veritasium about the rise of Linux and the XZ hack .",
+      "date": "2026-02-26"
+    },
+    {
+      "link": "https://rwmj.wordpress.com/2025/05/20/red-hat-sifive-rhel-10-on-risc-v-developer-release/",
+      "title": "Red Hat / SiFive RHEL 10 on RISC-V developer release",
+      "description": "Some colleagues of mine have been working hard on this for a really long time: Red Hat partners with SiFive for a RISC-V developer preview of Red Hat Enterprise Linux 10",
+      "date": "2025-05-20"
+    },
+    {
+      "link": "https://rwmj.wordpress.com/2025/03/26/graphical-differences-between-two-disk-images/",
+      "title": "Graphical differences between two disk images",
+      "description": "I was investigating possible disk corruption when copying a disk image between servers, but needed a way to visualise what might be happening. The disk image is tens of gigabytes, so looking at it in hexdump wasn’t a lot of fun. A little Python to the rescue instead: #!/usr/bin/python3 from PIL import Image, ImageColor import nbd h1 = nbd.NBD() h2 = nbd.NBD() original = \"original.qcow2\"; copied = \"copied.qcow2\"; blksize = 4096 zero_block = bytearray(blksize) width = 4096 output = \"output.png\" red = ImageColor.getrgb(\"red\") green = ImageColor.getrgb(\"green\") blue = ImageColor.getrgb(\"blue\") white = ImageColor.getrgb(\"white\") black = ImageColor.getrgb(\"black\") # Open original disk image. h1.connect_systemd_socket_activation([\"qemu-nbd\", \"-f\", \"qcow2\", original]) # Open copied disk image. h2.connect_systemd_socket_activation([\"qemu-nbd\", \"-f\", \"qcow2\", copied]) assert(h1.get_size() <= h2.get_size()) # Open the output visualisation. height = int(h1.get_size() / blksize / width) + 1 image =",
+      "date": "2025-03-26"
+    }
+  ]
+}

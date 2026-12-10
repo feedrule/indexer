@@ -1,0 +1,23 @@
+{
+  "url": "https://sitegui.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://sitegui.dev/post/2026/11/a-rust-trick-use-method-call-resolution-order-to-implement-trait-fallback",
+      "title": "A Rust trick: use method-call resolution order to implement trait fallback",
+      "description": "Before explaining what the trick is and how it works, I'll take a general example: let's say in a Rust codebase or library you find a better way of doing something, but you still want to keep compatibility with the rest of the codebase or ecosystem. Say you have a new trait Awesome that does what Debug does, but better (for some definition of better). You may want to express code that can consume a value that it either Awesome or Debug like this: fn do_it ( value : impl Awesome or Debug) { if impls!(value, Awesome) { // use Awesome's logic } else { // use Debug's logic } } This syntax is invented, but the idea is: if the caller gives you a type that implements Awesome use its implementation, otherwise fallback to Debug . A concrete example of such a need is the crate maud , that declares the Render trait, which is a better Display because it handles html-escaping more efficiently. A simplifier version of it is: trait Render { /// Append the data to the buffer, /// escaping it as necess",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://sitegui.dev/post/2026/11/type-safe-html-templates-in-rust-with-maud",
+      "title": "Type-safe HTML templates in Rust with maud",
+      "description": "I've refactored this blog and some other web apps in Rust that I maintain from Jinja templates to a type-safe Rust macro. To illustrate the difference, let's start with a concrete Jinja template example: < style > . comment { border-left: thin var (--secondary-bg) solid; padding-left: 10px ; } </ style > < div class =\" comment \"> < p > < strong >{{ name }}</ strong > {% if site %} (< a href =\" https://{{ site }} \" target =\" _blank \">{{ site }}</ a >) {% endif %} </ p > {{ html_content | safe }} </ div > This Jinja template uses variable replacement with {{ ... }} , control flow with {% if ... %}...{% endif %} and some kind of functional transformation (called \"filters\") with ... | ... . It works and the Rust crate minijinja is pretty good. However, as it's common in template languages, the type system is weak and doesn't help catch common mistakes at all! To know which variables are used you have to carefully read the code. Since the IDE cannot understand the usage of struct fields, ac",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://sitegui.dev/post/2026/10/first-jauto-heberge-workshop",
+      "title": "First J'auto Héberge workshop",
+      "description": "I'm organising a workshop around self-hosting next month here where I live: The idea is to help people create and improve their self-hosting setups. From experience, one of the hardest parts of this hobby is to choose where to start and what to do! There are soooo many options for every minutia. That's why I'll be focusing on providing \"good enough\" answers for the more common questions: which system to use, where to run it, how to expose it and how to do backups? I'll be using Yunohost as the base installation, which is an amazing project! It's designed for those people that don't know how or don't want to fiddle so much with their systems. For the other questions, I'm building a wiki with tutorials in https://jauto-heberge.fr (in French, for now). As a \"surprise element\" for people that come to the workshop, I'll bring the very server of jauto-heberge.fr with me: it's a Raspberry Pi 5. I can plug it to my phone in USB tethering mode and use a battery to have a fully mobile server!",
+      "date": "2026-10-28"
+    }
+  ]
+}

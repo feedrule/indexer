@@ -1,0 +1,23 @@
+{
+  "url": "http://tlindner.macmess.org/?feed=rss2",
+  "posts": [
+    {
+      "link": "https://tlindner.macmess.org/how-i-use-claude-code-to-develop-mame-and-coco-software/",
+      "title": "How I Use Claude Code to Develop MAME and CoCo Software",
+      "description": "How I Use Claude Code to Develop MAME and CoCo Software Nov 20, 2026 · tim lindner I use Claude Code as a pair programmer for two jobs: improving MAME’s Tandy Color Computer (CoCo) and Dragon drivers, and writing and debugging CoCo software that I then run in MAME. The short version is that it works best when I treat it like a capable new hire. I write down how my tree works, I let it keep notes, and I give it ways to check its own work without me watching the screen. In the last few weeks that setup produced 6809 interrupt-latency and undocumented-opcode fixes, a timing pass that makes Stewart Orchard’s Dragon test suite pass, a Multi-Pak that takes 1 to 16 slots, and the EMUDSK and Becker ports moved out of the drivers into proper cartridges. This post is about the habits behind that, not the code itself. Building the same setup The whole setup is a MAME fork, a debug build, one instructions file and a few skills. You can have it working in an afternoon. Install Claude Code. I use th",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://tlindner.macmess.org/ensoniq-mirage-measurements-wanted/",
+      "title": "Ensoniq Mirage: Measurements Wanted",
+      "description": "Ensoniq Mirage: Measurements Wanted Why these measurements MAME’s Ensoniq Mirage emulation ( ensoniq/enmirage.cpp , sound/cem3328.cpp ) works, but several of its numbers are estimates from the schematic and datasheets. Each measurement below replaces one of those estimates with a real value. The most valuable are marked priority . Part numbers and pins refer to the DSK-8 main board schematic, drawing 4010003401, sheets 1 (analog, rev G, 1985) and 2 (digital). Please note your board’s revision if it differs. Equipment: a two-channel oscilloscope (20 MHz or better), a multimeter, a MIDI interface, and a Mirage OS boot disk. A frequency counter or a scope with a frequency readout saves time. Safety: the power supply carries mains voltage. Everything here is on the main board’s low-voltage side (+5 V, +12 V, ?8 V). Clip the scope ground to board ground, never to a supply rail. 1. VIA and MIDI clocks (priority) These confirm that the 6522 VIA runs at 2 MHz and that its PB7 output makes the",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://tlindner.macmess.org/one-true-sprite-proposal/",
+      "title": "One True Sprite Proposal",
+      "description": "Here is my second proposal for the authors of GIME FPGA/CPLD devices: here As a reminder the first one was: here This proposes adding a single hardware graphic cursor avaiable in both text and graphics modes. An emulated example is avaiable in this Mame feature branch in my fork: https://github.com/tlindner/mame/tree/ots Here is an example program in BASIC to demo the feature: 10 WIDTH 40 15 ATTR 4,3 17 CLS 20 POKE &HFF97,2 ' SYNC=1: begin shape upload 30 FOR X=0 TO 15 40 READ A 50 POKE &HFF96,A 60 NEXT X ' after 16 bytes, $FF96 auto-reverts to position mode 70 CTRL = &HB1 ' EN=1, FG=palette1, BG=palette2, SIZE=1, (bit 2 now reserved) 80 POKE &HFF97,CTRL ' one-time setup - no need to repeat per move 81 ? \"Hello World!\" 86 PALETTE 1,RND(63) 87 PALETTE 2,RND(63) 88 X = JOYSTK(0)*9:LOCATE0,0 90 POKE &HFF96,X/255 ' X high bits (0-3) 100 POKE &HFF96,X AND 255 ' X low byte - smooth left/right 110 POKE &HFF96,JOYSTK(1)*3 ' Y position 120 GOTO 85 1000 DATA &H80,&H80,&H40,&H80,&H60,&H80,&H70,&H",
+      "date": "2026-08-08"
+    }
+  ]
+}

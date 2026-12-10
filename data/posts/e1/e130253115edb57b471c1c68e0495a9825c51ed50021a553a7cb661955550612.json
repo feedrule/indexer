@@ -1,0 +1,23 @@
+{
+  "url": "https://www.vmunix.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.vmunix.com/posts/ed25519-woah",
+      "title": "ed25519, woah",
+      "description": "Was doing some work in a Rust project and realized I’d somehow ended up with both ed25519-compact and ed25519-dalek in the mix. Which.. didn’t feel ideal, and then Geoff sent me Henry de Valence’s It’s 255:19AM. Do you know what your validation criteria are? . Umm. Woah. I don’t really have a smart conclusion here beyond that. Just one of those posts where you get a few paragraphs in and your confidence in the shape of a thing starts evaporating. “Ed25519” was feeling to me like a much more stable and obvious bucket than maybe it deserves to be in practice. Anyways, ed25519-zebra it is.",
+      "date": "2026-04-08"
+    },
+    {
+      "link": "https://www.vmunix.com/posts/slugr",
+      "title": "slugr - a tiny file renaming tool",
+      "description": "I released slugr tonight. It’s a small Rust CLI with almost no deps that renames files and directories into clean, URL-safe slugs. My Résumé (Final).pdf becomes my-resume-final.pdf . That’s basically it. I built it because I kept running into the same annoyance. Downloads folder full of Screen Shot 2024-01-15 at 3.42.17 PM.png and Invoice (2) FINAL final.pdf and whatever other garbage macOS and the web conspire to produce. I sometimes want to work with these files in the shell and it’s a PITA to escape them, or if I wanted to cleanup a bunch with a sequence of shell one-liners it’s also a PITA since I can never quite remember the incantations and I’m terrified I’ll make a mistake or heaven forbid there’s a shell escape in a filename.. Seemed like a thing that should just exist as a tool. The core of it is a library crate called fileslug that understands filenames. Most slug libraries are built for URLs and will happily turn archive.tar.gz into archive-tar-gz , which is obviously not wh",
+      "date": "2026-02-26"
+    },
+    {
+      "link": "https://www.vmunix.com/posts/vexing-capture-in-the-wild",
+      "title": "The Most Vexing Capture, in the Wild",
+      "description": "TL;DR: A coroutine function can return a value (like Detached{} ) before its body has finished executing. If that function is an unnamed lambda, its captures — whether by reference or by value — live in the closure object, not the coroutine frame. If the closure is a temporary, it’s destroyed while the coroutine is still suspended, and all captures dangle. [&](this auto) -> Coro { ... }() fixes it. David Mazières’ The Most Vexing Capture explains the mechanics. This is a field report of getting bitten by it. I spent a couple of days chasing a coroutine frame data race in a C++23 async RPC library. The fix ended up being a fairly small change to how we manage coroutine handle ownership. Finding it, however, was not small — it was one of those investigations where you end up reading compiler IR and staring at memory orderings until things start making sense. That kind of deep dive puts you in a particular headspace, and from that headspace we wrote a bunch of new stress tests to exercise",
+      "date": "2026-02-07"
+    }
+  ]
+}

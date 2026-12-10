@@ -1,0 +1,23 @@
+{
+  "url": "https://righteousit.com/feed/",
+  "posts": [
+    {
+      "link": "https://righteousit.com/2026/11/03/dealing-with-binary-data-in-the-linux-shell/",
+      "title": "Dealing With Binary Data In The Linux Shell",
+      "description": "My recent foray into the RAID superblock while working on mtt.sh required a great deal of manipulation of binary data. I’ll be the first to admit that the Linux shell is not a great environment for working with this kind of data. But I got through it and I developed a number of tricks that other folks might find useful. “ dd ” is a great tool for extracting binary data, but when the data loads into a shell variable bash has trouble digesting the null bytes. Here is an example of trying to extract the raw RAID superblock into a shell variable. The superblock is a 256 byte structure that sits 4096 bytes from the front of a RAID disk. # superblock=$(dd if=/dev/loop0p1 bs=256 skip=16 count=1 2>/dev/null) bash: warning: command substitution: ignored null byte in input To deal with this issue, encode the data into some “binary safe” encoding. Base64 encoding is one option, but I needed to manipulate this data numerically. So I chose to hex encode the data. # superblock=$(dd if=/dev/loop0p1 b",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://righteousit.com/2026/10/27/linux-software-raid-superblocks/",
+      "title": "Linux Software RAID Superblocks",
+      "description": "My recent work on mtt.sh led me down a bit of a rabbit hole as I struggled to understand the file system metadata for Linux software RAID devices. While I don’t claim to have a complete understanding of all metadata fields, it seems useful to document what I learned for anybody else who might need it. The most helpful documentation I found along the way includes: RAID documentation at kernel.org that gives terse information about various on-disk structures Linux RAID source code, specifically md_p.h which defines the RAID superblock structure, struct mdp_superblock_1 Source code for the mdadm application which includes the struct bitmap_super_s definition for the RAID bitmap superblock as well as the code for the calc_sb_1_csum() function used to calculate checksums for the RAID superblock Note that there have been multiple versions of the Linux software RAID implementation and the metadata placement and content is very different between the various versions. This article only discusse",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://righteousit.com/2026/10/20/mtt-sh-mounting-linux-images/",
+      "title": "mtt.sh – Mounting Linux Images",
+      "description": "Commercial forensic tools often struggle with accessing Linux disk images. To be fair, Linux disk images are often an unholy tangle of Linux software RAID, the Linux logical volume manager, and various different file system types that need to be reconstructed into their original layout. Then add virtual disks that may have been grown incrementally by simply adding new segments as needed. It can be a puzzle putting everything back together. When working with teams on Linux investigations, I’m often called on to deal with the difficult Linux images. But I wanted to give my teammates a self-service option for mounting these images. Developing a tool that would handle automagically mounting as many different Linux image scenarios as possible has become a passion project for me. The result is “ mtt.sh “, a script that can do this: # mtt.sh -d /mnt/test disk1.E01 disk2.E01 Making /mnt/test, hope that is OK # ls /mnt/test/files bin dev home lib64 mnt proc run srv tmp var boot etc lib media op",
+      "date": "2026-10-20"
+    }
+  ]
+}

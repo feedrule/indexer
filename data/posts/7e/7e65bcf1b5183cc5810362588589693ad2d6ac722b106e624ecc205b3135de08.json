@@ -1,0 +1,23 @@
+{
+  "url": "https://soledadpenades.com/feed",
+  "posts": [
+    {
+      "link": "https://soledadpenades.com/posts/2025/fix-files-that-cannot-be-deleted-in-nextcloud/",
+      "title": "Fix files that cannot be deleted in Nextcloud",
+      "description": "I have been happily enjoying my self-hosted Nextcloud installation on an ancient Raspberry Pi for a few months. It's been mostly without issue, but I have noticed that sometimes it struggles with deleting files or with synchronising files that you delete locally (i.e. it somehow isn't aware of the fact that a file has been deleted). Sometimes I've fixed it with a very rudimentary technique that consists in: rename the thing you want to delete, e.g. by adding an underscore, then delete it. Most often than not, that works. Except when it stubbornly didn't. I deleted a thing locally, and it was gone locally, but it kept being displayed on the web view, and in the other devices that synced to my account. I tried force deleting from the web view, but I kept getting an error that the item couldn't be deleted. I logged in via ssh to the raspberry machine, and manually tried to delete the file and the first attempt didn't work: rm: cannot remove 'path/to/file.pdf': Permission denied Denied why",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "https://soledadpenades.com/posts/2025/sudo-with-userid/",
+      "title": "sudo with user id",
+      "description": "I was trying to use the Nextcloud utility script occ , but it refused to run as I invoked it: $ ./occ Console has to be executed with the user that owns the file config/config.php Current user id: 1000 Owner id of config.php: 33 Try adding 'sudo -u #33' to the beginning of the command (without the single quotes) I tried to just do as they said, so I changed my call to use the user id that owns config.php : sudo -u #33 ./occ But I got a different error this time: sudo: option requires an argument -- 'u' usage: sudo -h | -K | -k | -V usage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user] usage: sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt] [-U user] [-u user] [command [arg ...]] usage: sudo [-ABbEHkNnPS] [-r role] [-t type] [-C num] [-D directory] [-g group] [-h host] [-p prompt] [-R directory] [-T timeout] [-u user] [VAR=value] [-i | -s] [command [arg ...]] usage: sudo -e [-ABkNnS] [-r role] [-t type] [-C num] [-D directory] [-g group] [-h host] [-p prompt] [-R directo",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "https://soledadpenades.com/posts/2025/forgejo-with-docker-on-the-raspberry-pi-3/",
+      "title": "Forgejo with Docker on the Raspberry Pi 3",
+      "description": "You know the classic advice about not putting all your eggs in the same basket? The same, but applied to code repositories. It makes me a bit nervous that we somehow have centralised a lot of services in GitHub. Plus, you can reduce latency considerably by working closer to where you are, and publishing only at the end. So I have been wanting to try running Forgejo locally for a while. Since I resuscitated a Raspberry Pi 3 on which I installed Nextcloud , I wondered if it can take this one too. Then I saw the instructions strongly point people towards using Docker! Would an RPi3 take Nextcloud AND Docker? There was only one way to find the answer: trying it out! Update system sudo apt update sudo apt upgrade Install dependencies sudo apt install ca-certificates curl gnupg lsb-release Although I didn't really need to install them, they were already installed in my system. Set up to use Docker's APT repository Some tutorials ask you to pipe the contents of a script in Docker's website to",
+      "date": "2025-04-17"
+    }
+  ]
+}

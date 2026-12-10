@@ -1,0 +1,23 @@
+{
+  "url": "https://ai.thesatyajit.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ai.satyajit.si/articles/anthropic-pretraining-loss-pacing",
+      "title": "Anthropic and OpenAI both published a pretraining loss curve, and they do not say the same thing",
+      "description": "OpenAI's Jakub Pachocki published base-model log-perplexity for 13 models since GPT-3.5 (22 Nov 2026) and proposed common limits on it; Anthropic's Jared Kaplan answered on 4 Dec with Anthropic's own curve, and with three reasons loss alone is a poor limit. I read both pages' embedded data, checked every number the two posts and METR's note lean on, and redid the arithmetic: the pace ratios sit anywhere from 4.6x to 17.1x for OpenAI and 1.4x to 6.6x for Anthropic depending on a floor and a split date nobody published, and loss ranks models the wrong way round in 6 of 105 OpenAI pairs and 6 of 190 Anthropic pairs once an index of capability is the yardstick. The two curves are on different held-out sets and cannot be laid on one axis. Two interactives: the pace of each curve under your own choices, and a loss limit you can set and watch block the wrong model.",
+      "date": "2026-12-07"
+    },
+    {
+      "link": "https://ai.satyajit.si/articles/flung-8b",
+      "title": "FLUNG 8B: a language model that pulls 128 tokens out of noise at once, and what its 6.5 tokens per step counts",
+      "description": "Black Forest Labs' FLUNG 8B is a continuous language flow model trained from scratch on about 1T open tokens: it draws a 128-token block as Gaussian noise over learned token embeddings, refines every position in parallel along a flow, and commits the block by argmax. I read the paper, the model card and the released sampler and config. The recipe holds together: a small fixed embedding radius (c = 1.2) moves the noise level at which a corrupted embedding gives its token away from about 0.85 to about 0.19, and I reproduce the paper's boundary numbers from its Equation 10. Against discrete diffusion the paper's own tables back the claim, and against an autoregressive model of similar size they show a clear gap. The 6.5 tokens per forward pass is the number to read slowly: it counts denoising passes over all 128 positions of a block, leaves out the commit pass after each block, and the card's own demo reports 8.00 tok/fwd for a 180-token reply that took 30 steps. Each step is about 2.3 TF",
+      "date": "2026-12-07"
+    },
+    {
+      "link": "https://ai.satyajit.si/articles/kv-slam",
+      "title": "KV-SLAM: monocular SLAM where the map is a KV cache, rebuilt from old keyframes when coverage drops",
+      "description": "KV-SLAM (Imperial College, Davison's group) runs monocular SLAM on one frozen multi-view geometry model, pi3X, by treating the model's attention keys and values as the local map. Each frame queries a bounded KV cache of active keyframes and never writes to it. When coverage of the current view falls short, the system picks up to 15 historical keyframes by a greedy coverage rule and either rebuilds the cache from them, adding nothing to the map, or adds the frame as a keyframe tied to all of them in a Sim(3) graph. The paper reports the lowest average ATE on TUM RGB-D, 7-Scenes, EuRoC, KITTI and Oxford Spires, and about 35 FPS on 7-Scenes on an RTX 4090. I recomputed the averages, the win counts and the percentages from its tables and they hold, but KITTI is first on only 5 of 11 sequences, the superstore clip is not measured, 'arbitrary frozen model' rests on two backbones, and the code link on the project page is a placeholder today. I ran nothing.",
+      "date": "2026-12-07"
+    }
+  ]
+}

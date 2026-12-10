@@ -1,0 +1,23 @@
+{
+  "url": "https://tylerayoung.com/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Open Sourcing Jump's Credo Checks",
+      "description": "A good portion of my job on the developer experience team at Jump is focused on improving code quality, and writing Credo ¹ checks is a significant part of that. Today, Jump is open sourcing all the Credo checks we’ve built internally which might be of value to the rest of the community. Jump.CredoChecks encodes a lot of very opinionated (hi, have you met me? 👋) knowledge about ways that both production code and tests can go wrong, and how to fix them. We run each of these (in addition to many more checks that are only of interest to us internally, like things that ensure we’re using the right UI components from our in-house design system) on every PR and block merges whenever one fails. As there are 14 checks in the initial release, let me call out a few of my favorites. (Of course, you can check the quite thorough docs for info on the rest.) My favorites AssertElementSelectorCanNeverFail This code has slipped past me too many times in code review: test \"my LiveView\" , %{ conn: conn }",
+      "date": "2026-04-13"
+    },
+    {
+      "link": null,
+      "title": "Fixing Full Recompiles of Elixir Caused by Claude Code",
+      "description": "At work, many of us were having a persistent issue where our Elixir app was having to do a full recompile very frequently, despite not having touched the dependencies, mix.exs , and so on. We were finally able to narrow it down to affecting the people who use Claude Code and Mise together (it may affect ASDF users as well?). The crux of the issue in our case was that Claude’s Bash tool (and it always uses Bash, regardless of your default shell!) doesn’t inherit the Mise configuration. I don’t know why it doesn’t (maybe you do, and you should tell me about it!), because we are configuring Mise in ~/.bash_profile , but the fix for us was to have Claude explicitly set up Mise and ASDF at the start of each session using a “hook” in our .claude/settings.json : { \"hooks\" : { \"SessionStart\" : [ { \"matcher\" : \"\" , \"hooks\" : [ { \"type\" : \"command\" , \"command\" : \"bash \\\" $CLAUDE_PROJECT_DIR/scripts/activate-env.sh \\\" \" } ] } ] } } That script it references is pretty simple: #!/usr/bin/env bash #",
+      "date": "2026-03-11"
+    },
+    {
+      "link": null,
+      "title": "Cat and Mouse: Challenges in Adversarial Web Scraping",
+      "description": "This is the talk I gave at ElixirConf 2025, titled “Cat and Mouse: Challenges in Adversarial Web Scraping.” Description: The time comes in every developer’s career when they need to scrape a web page. If you’re lucky, a simple HTTP request gets you what you need, or maybe you have to spoof some browser headers. But if that’s not enough, what can you do? And from the other side, as a site operator, how can you prevent your site from being scraped by any script kiddie who knows what a user agent is? In this talk, we’ll explore the dark art of scraping the web from both perspectives: the bots, and the services that try to confound them. We’ll look at a number of techniques for detecting non-human traffic, and show how a respectful, ethical scraper might get around them. (Hint: You can’t use OTP’s built-in HTTP stack for this!) We’ll also look at the gold standard for bot detection, and test the limits for how sites can prevent automated access. View the Google Slides Download the PDF (160",
+      "date": "2025-08-29"
+    }
+  ]
+}

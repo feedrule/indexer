@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.karmacomputing.co.uk/rss/",
+  "posts": [
+    {
+      "link": "https://blog.karmacomputing.co.uk/distributed-erlang-basics-how-do-i-ping-other-nodes/",
+      "title": "Distributed Erlang Basics - how do I ping other nodes?",
+      "description": "Books tend to leave this fun bit out. The goal is to use Erlang how it's intended, as a distributed, concurrent system. Making the easy things hard, and the hard things possible. My goal is to quickly setup n nodes (we'll do two here) and have Erlang ping them sucessfully. To simulate that, here's my /etc/hosts file: 127.0.0.1 a.com 127.0.0.1 b.com 127.0.0.1 c.com File: /etc/hosts Now, assuming you've read the \"Useful reading\" you know that the erl command accepts a -name argument, which refers to something called the \"longname\". The format of the node name is an atom name@host where name is the name given by the user and host is the full host name if long names are used, or the first part of the host name if short names are used. - 13.2 Distributed Erlang Docs Nit: As far as I can tell, the shortname is not useful if you want to communicate accross nodes, or at least mixing them isn't supported since: A node with a long node name cannot communicate with a node with a short node name.",
+      "date": "2026-06-07"
+    },
+    {
+      "link": "https://blog.karmacomputing.co.uk/nvidia-smi-failed-to-initialize-nvml-driver-library-version-mismatch-nvml-library-version-535-247/",
+      "title": "nvidia-smi Failed to initialize NVML: Driver/library version mismatch NVML library version: 535.247",
+      "description": "Alternative title: \"Help I upgraded my Debian/Ubuntu Linux server and now my expensive GPU does not work, at all, why is that? Also I don't want to reboot. How can I fix this without rebooting?\" Faced with the following error: $ nvidia-smi Failed to initialize NVML: Driver/library version mismatch NVML library version: 535.247\" Short answer: You may have inadvertently, during your routine installation of updates/patched ( apt get upgrade etc) your Nvidia kernel module drivers in the process. The loaded kernel module is older than the one on risk, and nvidia-smi is trying to protect/warn you of this fact. How do I fix it? Verify your hardware is actually OK using lspci lspci | grep -i nvidia If it shows in the output (e.g. 01:00.0 ...) \"This means the hardware is alive but the software isn't talking to it\". You could simply reboot, after which, your new dynamicially loaded (newer) nvidia kernel modules will have been loaded. If you don't want/can't currently afford to reboot, then you h",
+      "date": "2026-01-16"
+    },
+    {
+      "link": "https://blog.karmacomputing.co.uk/qemu-system-x86-creating-an-idempotent-vm-with-ssh-enabled-via-cloud-init-and-qemu-monitor-enabled-over-tcp/",
+      "title": "qemu-system-x86 Creating an idempotent VM with SSH enabled via cloud-init and qemu monitor enabled over tcp",
+      "description": "GitHub - chrisjsimpson/qemu-system-x86_64-bootstrap-me-an-ubuntu-vm-idempotent Contribute to chrisjsimpson/qemu-system-x86_64-bootstrap-me-an-ubuntu-vm-idempotent development by creating an account on GitHub. GitHub chrisjsimpson The above repo is the result of needing/wanting to be able to quickly bootstrap an Ubuntu VM in an idempotent way. This is especially useful for validating setups/bootstraps of lower level hardware , and not having to remember every time all the various (powerful) invocation options provided by Qemu . What it does it leave you with a VM running, with SSH enabled/listening using public key authentication (password auth disabled). The disk is expanded by +5G to give you some scratch space, and each time the script is ran the entire setup is blown away (whilst being careful not to re-download an entire cloud-init image once again). To bootstrap ssh access and a valid system user, cloud-init is used- and a 'fake' metadata server runs using pythons built-in basic h",
+      "date": "2026-01-05"
+    }
+  ]
+}

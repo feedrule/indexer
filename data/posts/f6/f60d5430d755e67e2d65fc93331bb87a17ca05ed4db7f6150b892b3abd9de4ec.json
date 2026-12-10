@@ -1,0 +1,23 @@
+{
+  "url": "https://binblog.de/feed/",
+  "posts": [
+    {
+      "link": "https://binblog.de/2026/10/02/meshcore-nach-dem-auspacken/",
+      "title": "Meshcore: Nach dem Auspacken",
+      "description": "Auf den MRMCD 2026 hatte ich mich in einen Vortrag verirrt, in dem LoRa-Meshes vorgestellt wurden. Daraufhin bin ich mit sofortigem und uneingeschränktem Hyperfokus in Meshcore eingestiegen. Yay! Hier einige Themen, auf die ich nun sporadisch angesprochen werde, und zu denen ich mit meinen 3 Wochen Erfahrung gern Auskunft gebe. (Der Post wird mit fortschreitendem Erkenntnisgewinn bearbeitet werden.) Updatehistorie 12.10.2026: ESP32 S3 nicht mehr empfohlen, stattdessen Wio L1. 24.10.2026: Empfehlung, GPS auszuschalten, Hinweis auf Solar/Akkufunktion im Wio L1, von DMs wird eher abgeraten. Meshcore oder Meshtastic, was denn nun? Meshtastic ist ein Verfahren, das wie Meshcore auf LoRa auf 868 MHz basiert. Es ist nicht kompatibel mit Meshcore, nur die Hardware ist meist die selbe. Meshcore ist eine jüngere Entwicklung (seit 2024) und setzt einen größeren Fokus auf Infrastruktur, mit den beiden Hauptrollen “Companion” (Endgerät) und “Repeater”. Companions reden entweder direkt miteinander,",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://binblog.de/2025/12/10/a-late-stage-intro-to-backups-with-restic/",
+      "title": "A late-stage intro to backups with restic",
+      "description": "Some keep talking about restic being the best personal backup system around, while I had to learn that for others, even experienced Linux and MacOS users, it’s an absolute mystery. Here’s a usage scenario I suggest for restic beginners today. The Repository Location The repository is the location where restic will store the backup data. Let’s not go into local backups or where your particular system mounts removable USB devices. For users with experience on the command line, SFTP will be most approachable for their first off-system restic repository. The SFTP repository location for this example shall be: sftp:demouser@backupserver:/home/demouser/restic-repository I save this to ~/.config/restic/restic-url.txt in my home directory. Remember to actually create this directory on the destination before initializing it as a repository. The Repository Password Repository encryption is derived from the repository password. I have now mostly standardized on random passwords that I keep in a p",
+      "date": "2025-12-10"
+    },
+    {
+      "link": "https://binblog.de/2025/11/20/restic-on-windows-with-rest-server-on-linux/",
+      "title": "Restic (on Windows) with REST-server (on Linux)",
+      "description": "As I was intending to create a nice multi-client configuration for Restic’s REST-server, I found that Debian comes with all I needed. Note that this is a configuration that prioritizes automation and availability and at no point relies on interactive entering of passwords or passphrases or an ssh-/putty agent. You MUST however keep note of a) how to access your backup medium and b) the restic repository passphrase. REST-Server (on Linux) For the BACKUP_DIR configuration in /etc/default/restic-rest-server , I’ll go with /var/lib/restic-rest-server : # lvcreate, mkfs, fstab, mount etc... chown restic-rest-server /var/lib/restic-rest-server For good measure, I also add the –private-repos option in /etc/default/restic-rest-server , so every user will only be able to access repositories in the directory hierarchy matching their user name: # TCP or UNIX listen address. #LISTEN = unix:/run/restic-rest-server LISTEN = :8000 # Directory to store backups. # Note: the server will not start unless",
+      "date": "2025-11-20"
+    }
+  ]
+}

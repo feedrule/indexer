@@ -1,0 +1,23 @@
+{
+  "url": "https://alexwlchan.net/notes/atom.xml",
+  "posts": [
+    {
+      "link": "https://alexwlchan.net/notes/2026/royal-mail-domestic-abuse/",
+      "title": "Royal Mail has a separate redirection service for domestic abuse",
+      "description": "Using that service imposes “additional safeguards” on your data and forwarding address. I’m moving house soon, and as part of the prep work, I’m redirecting my mail . This is a service where Royal Mail will redirect any post sent to your old address to your new address, giving you time to update everybody with your new home. As part of the online setup process, Royal Mail asked if my move was related to domestic abuse. I answered “no”, but I was curious what would happen if I said “yes”. What’s the alternative flow? Their website is vague on the topic, probably intentionally so. From the landing page for mail redirections: If you’re moving home as a result of domestic abuse, please call 03457 777 888 to apply. […] Do NOT apply for online or at the Post Office. Please let the Customer Service Agent know you require a Sensitive Redirection. This will allow us to set up the Redirection with additional safeguards. I imagine that if I clicked “yes” in the online form, I’d have been blocked",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://alexwlchan.net/notes/2026/exclude-backblaze-dirs/",
+      "title": "Using bzCLI to exclude directories from Backblaze",
+      "description": "Create a JSON file with the bzdirfilter_add setting, then pass that to bzcli . This is useful if you want to programmatically define exclusions, and seems better supported than my previous approach of manually editing Backblaze’s XML config files. There are two steps: Create a JSON file with a path to the directory you want to exclude, like: // exclude.json { \"settings\" : { \"bzdirfilter_add\" : [ { \"dir\" : \"/Users/alexwlchan/directory/to/exclude/\" , \"whichfiles\" : \"none\" } ] } } Run the bzcli command: $ bzcli configure -j exclude.json The excluded directory should appear in the list of exclusions in the GUI. The bzcli command is bundled in the Backblaze app; see Backblaze’s documentation for details. It was introduced in February , so you may need to update the app to get it. I looked for this command after finding that Backblaze was spending a lot of time backing up my Python virtual environments, which are ephemeral and not worth saving. I could easily recreate them on demand if neces",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://alexwlchan.net/notes/2026/check-url-redirects/",
+      "title": "Finding the target of an HTTP redirect with the Python standard library",
+      "description": "Create an HTTPRedirectHandler that doesn’t follow redirects, then inspect the headers of the “error” you receive from a redirect. I use the Python standard library to do HTTP requests rather than relying on third-party packages. One gap in my toolbox was the ability to inspect the redirect location of a request. I have a lot of redirects on this site, and I want tests to check that they’re working correctly. I’ve now written a function that fetches a URL, checks it got an HTTP 3xx redirect, and returns the URL it redirects to. Here are the key steps: Define an HTTPRedirectHandler that overrides the redirect_request method to always return None , so redirects are never followed. Pass that handler to urllib.request.build_opener . Open the target URL. This function throws an HTTPError if it gets a non-2xx response, which we can catch and inspect. An HTTPError can also be treated as an HTTP response, so we check it has the desired 3xx status code and look for the HTTP Location header . (We",
+      "date": "2026-11-17"
+    }
+  ]
+}

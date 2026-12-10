@@ -1,0 +1,23 @@
+{
+  "url": "https://gregnewman.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://gregnewman.io/blog/trying-ty-for-lsp-in-emacs/",
+      "title": "Trying Ty for my LSP in Emacs",
+      "description": "Astral announced Ty Beta today, the new Rust-based Python type checker. I've been using Ruff and uv for a while now, and they've consistently delivered on the \"rewrite Python tooling in Rust to make it absurdly fast\" promise. So when they claimed Ty is 10-80x faster than Pyright for incremental checking, I had to try it. I've been using basedpyright with Eglot and it works, but I'd be lying if I said the lag didn't bother me. When you're editing and the type checker is half a second behind, you stop trusting the feedback. The squiggly lines show up after you've already moved on to the next thought. The Dual Setup Since Ty just hit Beta, I wasn't ready to completely abandon basedpyright. Instead, I set up a toggle so I can switch between them. Here's my configuration: ;; Python LSP Server Selection (defvar my/python-lsp-server 'ty \"Which Python language server to use: 'basedpyright or 'ty\") (defun my/python-lsp-command () \"Return the LSP command based on selected server.\" (pcase my/pyth",
+      "date": "2025-12-16"
+    },
+    {
+      "link": "https://gregnewman.io/blog/autocommit-org-files-using-just/",
+      "title": "Auto-Commit Your Orgmode Files with Just and fswatch on macOS",
+      "description": "For a while I have used gitwatch to autocommit my Orgmode and Denote files to my private repo but I always manually started gitwatch which means I often forget to start it. I tried to setup a launch agent for it but that fails because of issues with fswatch spawning multiple gitwatch processes which inevitably causes git lock issues. What I ended up doing is using just and fswatch from a launch agent, bypassing gitwatch. Setup Just and fswatch on macOS If you want to automatically commit and push changes to a git repository whenever files change (great for any text-based workflow), here's a simple setup using Just and fswatch instead of gitwatch. Prerequisites brew install fswatch just Step 1: Add a Just Recipe Add this recipe to your justfile : # Auto-commit and push files on change watch-org: #!/bin/bash cd /path/to/your/repo /opt/homebrew/bin/fswatch -0 --recursive \\ --exclude '\\.git/' \\ --exclude '\\.swp$' \\ --exclude '~$' \\ . | while read -d \"\" event; do git add -A if ! git diff-in",
+      "date": "2025-12-08"
+    },
+    {
+      "link": "https://gregnewman.io/blog/speed-up-magit-on-macos/",
+      "title": "TIL Speed up Magit on MacOS",
+      "description": "I've been using Magit in Emacs for many years and on larger (and some smaller) projects there would usually be a 3 to 5 second delay with magit-status and commits. Today I've been refactoring my config and fixing annoyances and learned that setting the git executable explicitly fixed that issue for me - from about 4 seconds down to less than a second. (use-package magit :bind (\"C-x g\" . magit-status) :custom (magit-git-executable \"/opt/homebrew/bin/git\"))",
+      "date": "2025-07-03"
+    }
+  ]
+}

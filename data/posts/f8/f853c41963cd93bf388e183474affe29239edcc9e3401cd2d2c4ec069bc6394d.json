@@ -1,0 +1,23 @@
+{
+  "url": "https://montemagno.com/rss/",
+  "posts": [
+    {
+      "link": "https://montemagno.com/troubleshooting-dotnet-maui-devflow-no-agents-connected/",
+      "title": "Fixing “No agents connected” in the .NET MAUI DevFlow Inspector",
+      "description": "DevFlow is a set of developer tools for connecting to and inspecting a running .NET MAUI app through the CLI and browser-based Inspector. I love it because it gives agents a way to run, navigate, interact with, and validate the app while it is running, making it much easier to debug and understand what is happening on an emulator or device. I hit a really confusing one with the .NET MAUI DevFlow Inspector: the page says No agents connected , but maui devflow agent status happily talks to my app. Both can't be true, right? Turns out they can, because they are two different connections. Here is the quick fix, then why it works. On my Mac (zsh, Android emulator, .NET 10 MAUI app), restarting the broker with IPv6 disabled brought everything back: maui devflow broker stop DOTNET_SYSTEM_NET_DISABLEIPV6 = 1 maui devflow broker start --foreground Leave that terminal open, and in another one run: maui devflow wait --timeout 30 maui devflow list The app showed up right away, and I didn't even ha",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://montemagno.com/how-i-automated-my-podcast-workflow-with-github-copilot-vs-code-and-blazor/",
+      "title": "How I automated my podcast workflow with GitHub Copilot, VS Code, and Blazor",
+      "description": "Every week, Frank and I record Merge Conflict , and Zencastr hands me a ZIP with a transcript, an MP3, and a video. That part is great! What comes next is about an hour of busywork, by hand, every week: renaming files, making a thumbnail and captions, and uploading everything to YouTube, Patreon, and our podcast host... So I sat down with GitHub Copilot in VS Code (specifically the Agents window) and built a little dashboard to do it for me. Now I drop in the ZIP, review what it came up with, and click one button. That's about five minutes of my time. One thing up front: it isn't all automated (yet). There are still a few steps I do myself, and I'll show you which ones. Want to see it in action first? Here's the full demo: Now let's take a look at how it all works! The hour I wanted back Here's what publishing an episode used to look like: None of it is hard. It's just a lot of steps, every single week. So I typed that list into Copilot, attached that week's ZIP and our thumbnail overl",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://montemagno.com/adding-webmcp-to-a-static-hugo-site-on-github-pages/",
+      "title": "Adding WebMCP to a Static Hugo Site on GitHub Pages",
+      "description": "I saw Debbie O'Brien's post about adding WebMCP to her site and thought this could be pretty cool for my own website. She also shared a walkthrough on X , which is worth checking out. My first question, though, was whether it would work on a static website. This site uses Hugo, and GitHub Pages serves the generated files. There isn't an application server sitting behind each page waiting to answer an agent's questions. Turns out, we don't need one! So I added WebMCP to montemagno.com , with six read-only tools backed by a Hugo-generated content catalog. GitHub Pages still serves static files. No new backend, hosted AI model, chatbot widget, or runtime dependency. A compatible client can now use those tools to answer questions like: Which of my apps support macOS? What published posts do I have about GitHub Copilot? Here is a real Copilot CLI run discovering the tools and making those queries through a loopback relay: A real Copilot CLI run through the loopback relay: discovery, success",
+      "date": "2026-11-21"
+    }
+  ]
+}

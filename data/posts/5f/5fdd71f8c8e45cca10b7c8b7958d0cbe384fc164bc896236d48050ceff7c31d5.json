@@ -1,0 +1,23 @@
+{
+  "url": "https://williamw520.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://williamw520.github.io/2025/12/05/back-to-basic-read-file-lines.html",
+      "title": "Back to Basics: Reading a File into Lines in Zig",
+      "description": "Building a Simple API for Reading Lines of a File in Zig (See File Reading with the New IO in Zig for reading a file line by line.) (See Reading Files Fully in Zig for reading an entire file.) A common need in programming is to process the lines of a text file, whether you are parsing configuration files, analyzing logs, or importing data sets. While reading a file line by line is memory efficient for massive files, it can be cumbersome if you need random access to specific lines or need to perform multiple passes over the data. In such cases, it would be convenient to have a simple API that reads the entire file into memory in one shot and makes the lines available afterward as indexable slices. Let’s build this API in Zig. To implement this robustly, we must manage the lifespan of the data. We cannot simply return a list of strings without keeping the underlying file contents alive. We want to achieve the following: Read the file into a buffer. Split the file data into lines. Parse t",
+      "date": "2025-12-05"
+    },
+    {
+      "link": "https://williamw520.github.io/2025/12/04/back-to-basic-read-file-fully.html",
+      "title": "Back to Basics: Reading Files Fully in Zig",
+      "description": "Ways to Read a File Fully with the New IO in Zig (For reading a file line by line, see File Reading with the New IO in Zig .) A common task in programming is file reading, especially reading the entire content of a file. In Zig, there are a number of ways to read an entire file into memory. Let’s look at four distinct approaches for reading a file fully, using the new IO API in Zig. Method 1: The Idiomatic One-Liner ( std.fs.Dir.readFileAlloc ) For most applications, when you just need the entire content of a file and don’t care about internal buffer management, the readFileAlloc function on the Dir struct is the way to go. It handles opening the file, getting the size, allocating the memory, and reading all the bytes in one function call. const std = @import(\"std\"); // Zig 0.15.1 pub fn read_full1(allocator: std.mem.Allocator, path: []const u8) ![]u8 { const content = try std.fs.cwd().readFileAlloc(alloc, filename, std.math.maxInt(usize)); return content; // The caller is responsible",
+      "date": "2025-12-04"
+    },
+    {
+      "link": "https://williamw520.github.io/2025/09/23/back-to-basic-reading-file-in-zig.html",
+      "title": "Back to Basics: File Reading with the New IO in Zig",
+      "description": "Embracing the New Input/Output API in Zig 0.15.1 (For reading an entire file, see Reading Files Fully in Zig .) Zig 0.15.1 introduced a significant overhaul of its standard library’s IO capabilities, unveiling a powerful new set of Reader and Writer APIs. This revamp means many existing code examples and assumptions about file handling are now outdated, with some familiar functions (like readUntilDelimiterOrEof ) having been removed. It’s time to go back the basics and understand how to effectively work with files in this new landscape. This post will walk you through a practical example: reading data from a file and splitting it by a delimiter, all while exploring the essential new APIs along the way. The Example Let’s start by examining the example code. This program demonstrates opening a file, reading its contents, and printing segments separated by a user-defined delimiter (defaulting to a newline). read_lines.zig const std = @import(\"std\"); pub fn main() !void { var gpa = std.hea",
+      "date": "2025-09-23"
+    }
+  ]
+}

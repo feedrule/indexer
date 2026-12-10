@@ -1,0 +1,23 @@
+{
+  "url": "https://www.erikminkel.com/rss/",
+  "posts": [
+    {
+      "link": "https://www.erikminkel.com/2026/01/27/deploy-to-mac-mini-with-kamal/",
+      "title": "Deploy to Mac mini with Kamal",
+      "description": "I'm sure if you're a developer, or on a team with a bunch of developers you might have some old hardware laying around that's still useful. In my case, I've demoted my old M2 variant Mac mini to my \"server\" closet, it's been lightly-to-not used since I put it in there, but recently I decided to push some play projects to it. That took me down the path of having an application deploy directly to it via Kamal. To set the stage its an M2 Pro, fair amount of RAM, I recently installed the hideous Tahoe upgrade and enabled the remote ssh (that's honestly the only reason I installed Tahoe). It's running zsh and orbstack (as a docker replacement). Some minor things I ran into: Kamal runs ssh in non-interactive mode, as it should, so kamal setup command failed with \"docker not available\" To fix this I added a ~/.zshenv file with: export PATH=/usr/local/bin:$PATH , this puts docker in the path and makes it accessible. Then I hit the cp command issues, which I found in an older Kamal repository i",
+      "date": "2026-01-27"
+    },
+    {
+      "link": "https://www.erikminkel.com/2025/12/31/production-sqlite-powered-by-litestream-with-rails-8/",
+      "title": "Production SQLite powered by Litestream with Rails 8",
+      "description": "Let's get into it. Ruby on Rails 8 and SQLite in production. Words only a couple years ago that would get you laughed out of the room. I've been leaning on SQLite since 2018 with alot of folks doing great work in the Ruby community around it. Here's a plan for redundancy utilizing Kamal and Litestream . If you haven't heard of litestream before, its a tool that allows you to fully replicate your SQLite database. It comes with batteries included commands to replicate and restore! Follow one of their excellent sources of documentation to replicate to your preferred service. For me, I'm using S3 ( https://litestream.io/guides/s3/ ) As far as the Kamal goes, I'm using an accessory service that runs litestream's provided docker container ( https://hub.docker.com/r/litestream/litestream ). You'll want to be sure to add a config/litestream.yml file in your Rails application with this contents, the keys are interpolated by Litestream later so we need to ensure they're included in our secrets (",
+      "date": "2025-12-31"
+    },
+    {
+      "link": "https://www.erikminkel.com/2024/06/24/easy-postgres-backups/",
+      "title": "Easy Postgres backups",
+      "description": "An often overlooked area when you're standing up your application infrastructure is what to do in the face of disaster. How will you recover from data loss? What can you do now that your future self will thank you later on? In this post, I'll cover a way to help mitigate loss and aid in getting back online quickly. Kamal helps standing up a majority of your application, fast. You can do everything in this post with a small VPS. This post will go over two different ways to manage Postgresql backups with Kamal. Your recovery ends up being a simple psql command running from your database container. Both of the Docker projects we'll be taking advantage of have a similar approach to running on a schedule to create a backup. Taking it a bit further with Docker volumes and networks allows us to have an easier restoration in the case of database loss. Example 1: Local Backups In the first example, we'll utilize a docker image ( postgres-backup-local ) that will backup based on your schedule an",
+      "date": "2024-06-24"
+    }
+  ]
+}

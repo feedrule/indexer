@@ -1,0 +1,23 @@
+{
+  "url": "https://calculatedcontent.com/feed/",
+  "posts": [
+    {
+      "link": "https://calculatedcontent.com/2025/12/13/ww-pgd-projected-gradient-descent-optimizer/",
+      "title": "WW-PGD: Projected Gradient Descent optimizer",
+      "description": "Announcing: 𝗪𝗪-𝗣𝗚𝗗 — 𝗪𝗲𝗶𝗴𝗵𝘁𝗪𝗮𝘁𝗰𝗵𝗲𝗿 𝗣𝗿𝗼𝗷𝗲𝗰𝘁𝗲𝗱 𝗚𝗿𝗮𝗱𝗶𝗲𝗻𝘁 𝗗𝗲𝘀𝗰𝗲𝗻𝘁 I just released WW-PGD, a small PyTorch add-on that wraps standard optimizers (SGD, Adam, AdamW, etc.) and applies an epoch-boundary spectral projection using WeightWatcher diagnostics. Elevator pitch: WW-PGD explicitly nudges each layer toward the Exact Renormalization Group (ERG) critical manifold during training. 𝗧𝗵𝗲𝗼𝗿𝘆 𝗶𝗻 𝘀𝗵𝗼𝗿𝘁 • HTSR critical condition: α ≈ 2 • SETOL ERG condition: trace-log(λ) over the spectral tail = 0 WW-PGD makes these explicit optimization targets, rather than post-hoc diagnostics. 𝗛𝗼𝘄 𝗶𝘁 𝘄𝗼𝗿𝗸𝘀 Runs weightwatcher (ww) at epoch boundaries Uses ww layer quality metrics to identify the spectral tail Selects the optimal tail guess at each epoch Applies a stable Projected Gradient Descent update on the layer spectral density via a Proximal, Cayley-like step. Retracts to exactly satisfy the SETOL ERG condition Blends the projected weights back in (with warmup + ramping to avoid early instability) In othe",
+      "date": "2025-12-13"
+    },
+    {
+      "link": "https://calculatedcontent.com/2024/12/24/weightwatcher-htsr-theory-and-the-renormalization-group/",
+      "title": "WeightWatcher, HTSR theory, and the Renormalization Group",
+      "description": "There is a deep connection between the open-source weightwatcher tool, which implements ideas from the theory of Heavy Tailed Self-Regularization (HTSR) of Deep Neural Networks (DNNs), and the Wilson Exact Renormalization Group from theoretical physics. In this post, we will explore this unexpected connection and its implication for achieving AGI In this post I summarize the results of our latest work, SETOL: SemiEmpirical Theory of (Deep) Learning . The Renormalization Group (RG) Theory Renormalization Group (RG) theory was developed by old undergraduate physics professor, Ken Wilson . For this amazing work, he won the Nobel Prize in 1982 in Physics. The RG framework fundamentally changed our understanding of how certain physical systems behave at different scales, especially near critical points. • Scale Invariance : RG integrates out “fast” or small-scale degrees of freedom, providing an Effective Interaction or Hamiltonian that captures the relevant physics at each renormalization",
+      "date": "2024-12-24"
+    },
+    {
+      "link": "https://calculatedcontent.com/2024/10/07/fine-tuned-llama3-2-bad-instructions/",
+      "title": "Fine-Tuned Llama3.2: Bad Instructions ?",
+      "description": "Recently, Meta released LLama3.2 1B and 3B Instruct Fine Tuned LLM. To mixed reviews. On the one hand, it’s ranking ~100 on the Chatbot Arena (formerly LMSYS). On the other hand, it outperforms the older Falcon 180B! But there is something more curious about it Llama3.2 is the first *major* fine-tuned instruct model I have seen so far that does not follow the weightwatcher / HTSR theory. (Far more under-trained layers, maybe less over-trained) Here we examples from Llama3.1, Falcon, Mistal7B, Qwen2, and Solar. The smallest Llama3.2 models are shown on the bottom row. WeightWatcher: Diagnosing Fine-Tuned LLMs In previous blog posts, we have examined: What’s instructive about Instruct Fine-Tuning: a weightwatcher analysis , and how to Evaluate Fine-Tuned LLMs with WeightWatche Briefly,when you run the open source weightwatcher tool on your model, it will give you layer quality metrics for every layer in your model. And the fine-tuned component (i.e. the adapter_model.bin, if you have it.",
+      "date": "2024-10-08"
+    }
+  ]
+}

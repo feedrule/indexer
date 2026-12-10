@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.natfu.be/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.natfu.be/validation-in-type-annotations/",
+      "title": "Runtime validation in type annotations",
+      "description": "Motivation I was trying to understand a pattern I've seen in libraries like FastAPI , pydantic or cyclopts ; where type annotations are used for runtime validation via typing.Annotated . You'll also see such examples straight from the Python documentation but without an explicit example in how to implement the validation. Here's what I've come up with as a minimal example. Type annotation metadata We can retrieve type annotations metadata with typing.get_type_hints when applied to a type. import typing as t class A : x : int y : t . Annotated [ int , \" metadata \" ] def __init__ ( self , x : int , y : int ) : self . x = x self . y = y annotations = t . get_type_hints ( A , include_extras = True ) We could also write the shorter, from dataclasses import dataclass import typing as t @ dataclass class A : x : int y : t . Annotated [ int , \" metadata \" ] annotations = t . get_type_hints ( A , include_extras = True ) Which gets you, in both cases, the annotations: { ' x ' : < class ' int ' >",
+      "date": "2026-02-15"
+    },
+    {
+      "link": "https://blog.natfu.be/emacs-in-terminal-ergonomics/",
+      "title": "Emacs in the terminal: keybindings, client and more",
+      "description": "Emacs in the terminal If you've ever tried using Emacs with emacs -nw (no window) in your terminal, you might've faced a frustrating experience: because Emacs binds keys starting with Ctrl and terminal input is first handled by the terminal emulator; some keys might not work as expected. They might provoke an action in the terminal but not in Emacs or be changed on the way. If you're also not using a \"typical\" QWERTY layout or have the bad idea of having accents (thus non ASCII characters) in your language, the problem gets worse. A common issue is trying to use Ctrl+Backspace which should delete a word but instead inserts Ctrl+h instead when used in the terminal. There are also issues for more complex key/characters combinations. Fix The fix consists of using the Kitty Keyboard Protocol in both Emacs and your terminal emulators. I've tried to set a couple variables and tried some terminal emulators; the best experience I've had is with the kkp package and the ghostty terminal emulator",
+      "date": "2025-10-19"
+    },
+    {
+      "link": "https://blog.natfu.be/no-python-dotenv/",
+      "title": "You might not need python-dotenv",
+      "description": "I often see python-dotenv as a dependency in applications where one needs to load the .env and think to myself: 'Why?'. It's a convenient package but the usage most applications have of it can easily be implemented which is what I'll show here. Note that I'm talking about applications, not libraries you'd want to package for others. Another thing that bugs me, is that it keeps easing a pattern I don't think people should use: loading configurations from the environment. Your settings and/or configurations should be immutable Python objects, not read from a global environment that can change under your feet, but I've ranted about that before . Also, python-dotenv provides ways to load the values and not mutate the environment; the reproach is about the most common usage. Building our own dotenv A simple application structure can look like this: . ├── app │ ├── conf.py │ └── main.py ├── .env ├── pyproject.toml ├── tests └── uv.lock Where conf.py is the file of interest. Within, we can st",
+      "date": "2025-09-06"
+    }
+  ]
+}

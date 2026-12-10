@@ -1,0 +1,23 @@
+{
+  "url": "https://pberba.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://pberba.github.io/security/2026/12/01/applescript-emulation/",
+      "title": "Using AppleScript Emulation to Analyze Malware Samples",
+      "description": "TLDR Back in 2025, I started working on an AppleScript decompiler . The project has since grown into an AppleScript emulator, which I am releasing as pberba/applescript-tools , also available on PyPI . The emulator addresses some pain points I’ve had: No macOS sandbox needed. If I analyze samples on a Linux box/container, I can analyze them right there, without spinning up a macOS sandbox. Sandbox reports can be incomplete. Some samples I’ve seen use basic anti-VM checks, so VirusTotal’s sandbox results miss their behaviour and their IOCs. Obfuscation matters less. It gives me a (hopefully) general way to extract IOCs from an AppleScript sample, whatever obfuscation it uses. The rest of the post is structured as follows: A quickstart guide on how to use the tool 5 samples with varying levels of obfuscation and complexity to demonstrate the capabilities of the emulator An overview of how the emulator works and its limitations Usage A quick rundown of the features. Given an AppleScript s",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://pberba.github.io/security/2026/10/20/amos-keychain/",
+      "title": "MacOS Infostealer “adapts” to new Keychain Protection",
+      "description": "TLDR A recent sample I’ve analyzed changed it’s behaviour depending on the macOS version it is running on: < 26.4 : it does the typical fake password dialog flow. >= 26.4 and has Google Chrome: it will use security find-generic-password This is probably as a direct response to Apple’s additional keychain protections on 26.4 which prevents keychains from being decrypted when it copied out of the machine. Background Since the first wave of macOS infostealers in 2023 ( MacStealer , then AMOS ), the macOS malware playbook has been fairly stable. There are a ton of different macOS infostealer families , and the most common set of techniques is: Display a fake password prompt to collect the user’s password Steal the macOS keychain ~/Library/Keychains/login.keychain-db Steal browser cookies and other sensitive files (example: ~/Library/Application Support/Google/Chrome/Default/Cookies ) With the user’s password, the keychain and the browser cookie DB, the attacker would be able to decrypt and",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://pberba.github.io/security/2026/10/14/silent-vscode/",
+      "title": "Silently Install VSCode Extensions",
+      "description": "TLDR On macOS, VSCodium-based IDEs store their config in ~/.(vscode|cursor|antigravity-ide)/ directory. This directory isn’t protected by TCC and has no integrity checks. This allows arbitrary processes to install extensions silently. no command line parameters persistent immediately executed without any IDE restarts or UI prompts spoofed verified badge hidden from regular extension list UI Easy and convenient to install persistence or gain additional privileges in a post-exploitation scenario. I’ve published scripts to perform this in pberba/silent-vscode Overview In the past, I’ve played with asaurusrex/Silent_Chrome to silently install chrome extension and recently, to perform extension hollowing . After looking at VSCodium-based IDEs, I realized that the techniques on Chrome extensions carry over to IDE extensions. VSCode has extensions which can be installed through the Visual Studio Marketplace , and for other VSCodium based IDEs, we have OpenVSX This post will walk through how t",
+      "date": "2026-10-14"
+    }
+  ]
+}

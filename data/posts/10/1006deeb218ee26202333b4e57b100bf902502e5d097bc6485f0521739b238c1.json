@@ -1,0 +1,23 @@
+{
+  "url": "https://evertpot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://evertpot.com/ssh-tunnel-if-unresolvable/",
+      "title": "Using a SSH bastion, but only when I'm touching grass",
+      "description": "I’m a few years into my homelab. (might go into a bit more detail about that at some point!), and I often need to ssh into one of my servers. At home, I can just do this by using a domain name like: ssh ahoy.m.example.ca ssh bread.m.example.ca I have set up Split-Horizon DNS at home using DNSMasq , so these domains resolve but only at home. When I’m outside, I use a a ‘bastion’ server that I can ssh into and hop to another server. It’s on a ‘secret’ port. To automatically tell SSH to go via the bastion server, I have this in my ~/.ssh/config : Host *.m.example.ca ForwardAgent yes User evert ProxyCommand ssh -q -W %h:%p -l evert bastion.example.ca -p 6767 bastion.example.ca does resolve to a real IP (my home IP). The annoyance with this is that if I use one of the above commands, I always go through the bastion whether I’m home or not. I recently found about about the Match and ProxyJump command, and cludged together this: Match host *.m.example.ca exec \"! getent hosts %h >/dev/null\" Fo",
+      "date": "2026-07-21"
+    },
+    {
+      "link": "https://evertpot.com/broadcasting-gps-on-local-network/",
+      "title": "Broadcasting GPS on the local network",
+      "description": "Ever since Mozilla killed its GPS location service , GPS hasn’t been very accurate for me on Linux. The system on linux that handles location on many linux systems is called Geoclue , and this system is used by for example Firefox and Gnome Maps (notably not Chrome). Based on the output of /usr/libexec/geoclue-2.0/demos/where-am-i , it uses a GeoIP database which places me somewhere in Toronto with 25KM accuracy: » /usr/libexec/geoclue-2.0/demos/where-am-i Client object: /org/freedesktop/GeoClue2/Client/1 New location: Latitude: 43.706400° Longitude: -79.398600° Accuracy: 25000 meters Description: GeoIP (ichnaea) Timestamp: Sun 03 May 2026 04:00:10 PM (1777838410 seconds since the Epoch) Note: to install where-am-i , you might need to run: # Fedora sudo dnf install geoclue2-demos # Debian family sudo apt install geoclue-2-demo I could try to find an alternative service (suggestions welcome!), but I have some servers at home, and it made me wonder if there’s something I can run locally.",
+      "date": "2026-05-03"
+    },
+    {
+      "link": "https://evertpot.com/burrow-gopher-client/",
+      "title": "Burrow, a new Gopher client in the browser",
+      "description": "After building a gopher server and website , I couldn’t quite get enough of the Gopher bug, and decided to build a Gopher client in the browser. To be honest, this is actually more like a HTTP proxy for Gopher, but I might at some point turn this into a standalone client or even port it to some native platforms. Anyway, here’s a screenshot: Burrow screenshot And if you want to try it out, go to https://burrow.din.gy/ , and browse Gopherspace! It’s GPL licensed, source code is available on GitHub . Visit my website, at gopher://hole.din.gy/ !",
+      "date": "2026-03-27"
+    }
+  ]
+}

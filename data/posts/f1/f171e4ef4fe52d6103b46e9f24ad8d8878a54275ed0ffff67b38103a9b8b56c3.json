@@ -1,0 +1,23 @@
+{
+  "url": "https://www.malachisoord.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.malachisoord.com/2026/09/20/reset-emqx-admin-password/",
+      "title": "Reset EMQX admin password",
+      "description": "I recently forgot the password for the admin dashboard on my EMQX instance running on Home Assistant OS and needed to reset it. Thankfully EMQX ships a built-in CLI that makes this easy without restarting anything. First, shell into the running EMQX container. Since addons use a unique ID you can look it up by filtering the running containers: docker exec -it $( docker ps --format json | jq -r -c 'select( .Names | contains(\"emqx\")).ID' ) bash Then reset the password for the default admin user: /opt/emqx/bin/emqx ctl admins passwd <new-password> If you don’t know the username to reset, you can create a new one instead: /opt/emqx/bin/emqx ctl admins add <new-username> <password> The change takes effect immediately, so verify by signing in to the dashboard with the new credentials.",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://www.malachisoord.com/2026/07/29/using-tasker-to-automate-toggling-rethinkdns-vpn/",
+      "title": "Using Tasker to automate toggling RethinkDNS VPN",
+      "description": "For years I’ve leveraged Adguard Home on my home network to manage ad and tracker blocking. But once I leave my home network, all that improved internet experience is lost. One option I’d used previously was to use a VPN to connect to my home network, which would route my phone’s DNS through AdGuard again. While that worked, it added the additional overhead and speed limitations of going via my home internet connection. RethinkDNS is an open-source Android app that fills that gap by bringing DNS-level content blocking, a proper application firewall, and anti-censorship capabilities directly to your device. Unlike many DNS-based blockers that only handle DNS resolution, RethinkDNS runs a local VPN on your phone that intercepts all traffic, giving it the ability to both resolve DNS securely and block apps from accessing the network entirely. Automating RethinkDNS with Tasker Since I already run Adguard on my home network for ad and tracker blocking, having RethinkDNS active at home is re",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://www.malachisoord.com/2025/12/24/reset-home-assistant-owner-password/",
+      "title": "Reset Home Assistant owner password",
+      "description": "I recently had to reset the owner account on my Home Assistant instance after forgetting the password. Thankfully Home Assistant provides comprehensive documentation that walks through several recovery options. The notes below capture the exact flow I used on a Home Assistant OS install, where the supervisor runs Home Assistant inside a managed container. Following the container command line documentation , the steps I needed were fairly similar: first SSH to the device (via the SSH add-on ). Once connected, get a shell in the Home Assistant container to call hass : docker exec -it homeassistant bash Then reset the password: hass --script auth --config /config change_password <username> <new-password> Finally, log back to the host by calling exit and then restart Home Assistant: ha core restart Verify by signing in to the UI with the updated password to confirm the change.",
+      "date": "2025-12-24"
+    }
+  ]
+}

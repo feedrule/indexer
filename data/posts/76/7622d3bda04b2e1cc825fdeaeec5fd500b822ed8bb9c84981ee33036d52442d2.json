@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.chlc.cc/index.xml",
+  "posts": [
+    {
+      "link": "https://charlie0129.github.io/blog/p/vm-memory-give-back/",
+      "title": "Making VMs Give Memory Back to the Host Like Containers Do",
+      "description": "The Problem Containers are cheap on memory because they share the host kernel. When a process exits, its pages go straight back to the host’s free list. A VM is not like that. On my Proxmox VE hosts, a guest that touched 4 GiB once keeps 4 GiB of host memory forever, even if the guest is now idle with almost nothing running. The guest kernel knows the pages are free. The host does not. Then I noticed OrbStack, the Docker Desktop replacement on macOS, does not behave this way. OrbStack runs all containers in a single Linux VM, yet when you stop a container, the macOS memory of that VM drops within seconds. So “VMs do not give memory back” is a choice, not a law. I wanted to know how OrbStack does it and how much of it I can get on Proxmox VE. Everything below was measured on a Proxmox VE 9.1 host with an Alpine test guest, and on an OrbStack 2.2.3 VM, with a root shell obtained the usual way: 1 docker run -it --rm --privileged --pid = host justincormack/nsenter1 Why Guests Hold On to Me",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://charlie0129.github.io/blog/p/alpine-image-builder/",
+      "title": "Building Alpine Linux Disk Images Without a VM",
+      "description": "In Minimal Alpine Linux on a 1 GB Btrfs Root Disk I wrote down the recipe I use to build a tiny Alpine instance: boot the ISO in a VM, run setup-alpine with disk=none , partition by hand, setup-disk -m sys /mnt , reboot, then qemu-img convert the disk. It works, and I still use that post as the explanation of why the pieces are the way they are. What I got tired of is the process. Every image costs a VM, a console session, and a sequence of interactive answers, and none of it is reproducible: if I want the same image with ext4 instead of btrfs, I do the whole thing again and hope I remember every step. So I replaced it with a script. It builds the disk image as a file , on any Linux host, with no VM and no prompts. It also fixes the two things I did not like about the old recipe: the image now boots under both BIOS and UEFI , and every choice is configurable. The bundle for this post contains everything: mkalpine.sh — the builder config.example.sh — every knob with comments testboot.sh",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "https://charlie0129.github.io/blog/p/building-audio-insight/",
+      "title": "Building Audio Insight: An Audio Analyzer That Actually Renders Smoothly",
+      "description": "I like audio analyzers. It answers questions that my ears alone cannot answer quickly. Where is that resonance? Is the low end actually mono? How loud is this over the whole track? Is a limiter catching an occasional peak, or working all the time? What I do not like is an analyzer whose interface feels slower than the display it runs on. On my M1 Max, Excite Audio VISION 4X appeared to top out at roughly 30 FPS, with inconsistent frame timing, while consuming about one CPU core. iZotope Insight 2 looked smoother, but in my experience it was comparatively resource-heavy and expensive. These were observations from my own setup, not controlled benchmarks that apply to every machine, host, and plugin version. Still, they were enough to make me wonder: how difficult would it be to build the analyzer I wanted? That became Audio Insight , an open-source AUv2 and VST3 analyzer for macOS. Its first goal is deliberately narrow: show useful measurements, leave the audio unchanged, keep real-time",
+      "date": "2026-08-16"
+    }
+  ]
+}

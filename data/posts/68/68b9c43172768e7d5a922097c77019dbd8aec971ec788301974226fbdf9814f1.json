@@ -1,0 +1,23 @@
+{
+  "url": "https://phil.lavin.me.uk/feed/",
+  "posts": [
+    {
+      "link": "https://phil.lavin.me.uk/2026/09/analysis-of-poor-asterisk-srtp-performance-on-debian-linux/",
+      "title": "Analysis of poor Asterisk SRTP Performance on Debian Linux",
+      "description": "Intro Although I have experience running Asterisk at significant scale, the number of SRTP channels has always been relatively few. However, SRTP is an increasingly growing requirement for Enterprises and Voice Carriers alike… meaning SRTP usage, relative to unencrypted RTP, is growing. But what overhead does it create, on a modern CPU with AES-NI and SHA-NI? For a cypher such as AES_CM_128_HMAC_SHA1_80 experience from 15-odd years in “the industry” tells us that we’d usually assume around +15% CPU overhead. So if we were previously happily processing 2000 concurrent unencrypted channels we should be able to do about 1740 encrypted calls. Alas… when you assume, you make an ass out of you and me. Load Testing When performing a 1000 concurrent call load test the results were quite alarming. Test setup was as follows: Asterisk v20 Debian 12 (Bookworm) AWS c6i.4xlarge instance No media codec transcoding No unnecessary extra processes (log processors, security tooling, etc.) pjsua as the lo",
+      "date": "2026-09-15"
+    },
+    {
+      "link": "https://phil.lavin.me.uk/2025/01/installation-of-bt-openreachs-new-1-6gbps-fttp-service/",
+      "title": "Installation of BT OpenReach’s new 1.6Gbps FTTP Service",
+      "description": "Intro BT OpenReach have fairly recently launched a new FTTP service, which they are offering to ISPs who use the OpenReach FTTP network. This gives a theoretical maximum download speed of 1,600Mbps and an upload speed of 120Mbps. They’re rolling this out across their network and it is quickly becoming available to more customers. I recently upgraded my 900Mbps package to 1.6G and have, below, documented the minor intricacies of this. The Install The install requires a visit from OpenReach, and the usual 5+ week wait time which comes with that. They simply need to swap your ONT for a new one. It would seem sensible if they just posted them out and asked people to do it themselves, but efficiency isn’t in BT’s manifesto. Here’s the new ONT: The ONT I had presumed the OpenReach ONT would come with a 10Gbps Ethernet port on it. It actually comes with a 2.5Gbps copper Ethernet port. I’m ashamed to say, as somebody who was pretty heavily involved in Enterprise and Service Provider networking",
+      "date": "2025-01-26"
+    },
+    {
+      "link": "https://phil.lavin.me.uk/2024/12/wifi-repeaters-vs-juniper-srx-dhcp/",
+      "title": "WiFi Repeaters vs Juniper SRX DHCP = :(",
+      "description": "What’s the beef? It so turns out that most basic WiFi repeaters (i.e. a unit that connects to one WiFi network and broadcasts a new WiFi signal with the same or different SSID) don’t work too well with JunOS. What you will see, after setting up a basic repeater, is that devices connected to it will be able to ping things on the local LAN but will not be able to ping the Juniper device or route traffic to the Internet via said Juniper device. This is because the way that basic WiFi repeaters work is to put their own MAC Address into the packets they send out to the upstream Access Point. If you look in the arp table of a device on the network which can happily ping a device behind the WiFi repeater, you will see the Mac address of it is of the repeater itself and not of the WiFi interface on the device. This is a problem because in newer JunOS releases, DHCP leases are issued with the “JDHCP” server. Unlike the older “DHCP” server implementation, JDHCP creates permanent / static ARP ent",
+      "date": "2024-12-01"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://supun.io/feed",
+  "posts": [
+    {
+      "link": "https://supun.io/ai-coding",
+      "title": "AI Coding Isn't Satisfying",
+      "description": "There's an AI-written PR open in my editor, waiting for a review for 4 days. It's only 3k lines. I have struggled reviewing it. Instead, I seem to prefer playing Manor Lords or writing a blog post like this to vent. This is unprecedented. There were better times when I managed to write and review larger PRs in one sitting. I started using AI for coding a couple of months back, and since then my eagerness to code has plummeted. There used to be mornings when I couldn't wait to sit at the computer to pick up where I'd left off, or sometimes to implement those wild late night ideas. Lately, I have to force myself to code, often with less-than-ideal results. I thought to myself, why isn't AI coding satisfying? I used to think through the problem, solve it, code it, and tweak it until finally it worked. I got that rush most of us call the \"dopamine hit\". Now, I still solve the problem, but tell AI what to do, and it does it. When it works, I feel nothing. Why? Was it never the problem solvi",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://supun.io/tls-mode",
+      "title": "An abstraction for handling TLS in self-hosted applications",
+      "description": "We recently made Hyvor Blogs self-hostable . While working on it, I came up with an opinionated abstraction - a way to reason about TLS handling in self-hosted applications. TLS Mode The core principle is to introduce a TLS_MODE configuration that supports the following values: auto : the application manages TLS external : a reverse proxy terminates TLS manual : the user provides the certificates disabled : TLS is disabled; the application serves HTTP only TLS Mode: auto The application listens on port 443 and handles TLS by itself. It generates a certificate using a service like Let's Encrypt and renews it automatically. This can be handled using an auto-HTTPS server like Caddy. I think it makes sense to keep this as the default option. There is less friction when getting started. The user doesn't have to think about generating TLS certificates. However, to use Let's Encrypt (the ACME protocol), the domain must be public. So, this option by itself doesn't cover all use cases, but it m",
+      "date": "2026-09-09"
+    },
+    {
+      "link": "https://supun.io/symfony-kill",
+      "title": "With --time-limit, does Symfony kill messenger consumers while a message is being handled?",
+      "description": "I was worried about that, and it appears Symfony does not kill messenger consumers while a message is being handled, only after the message is handled . This is true for all --limit , --memory-limit , --time-limit options. Let’s look at the code of the messenger:consume command ( source ): 1 // when --limit 2 $this-> eventDispatcher -> addSubscriber ( new StopWorkerOnMessageLimitListener ( $ limit , $this-> logger )) ; 3 4 // when --memory-limit 5 $this-> eventDispatcher -> addSubscriber ( new StopWorkerOnMemoryLimitListener ( $this-> convertToBytes ( $ memoryLimit ), $this-> logger )) ; 6 7 // when --time-limit 8 $this-> eventDispatcher -> addSubscriber ( new StopWorkerOnTimeLimitListener ( $ timeLimit , $this-> logger )) ; Subscirbers listen to the WorkerRunningEvent to stop the consumer ( source ): 1 class StopWorkerOnTimeLimitListener implements EventSubscriberInterface 2 { 3 // ... 4 5 public function onWorkerRunning ( WorkerRunningEvent $ event ) : void 6 { 7 if ( $this-> endTime",
+      "date": "2026-02-11"
+    }
+  ]
+}

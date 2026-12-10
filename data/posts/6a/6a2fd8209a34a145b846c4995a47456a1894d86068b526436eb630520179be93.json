@@ -1,0 +1,23 @@
+{
+  "url": "https://allanrbo.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://allanrbo.blogspot.com/2026/09/a-jev-like-wrapper-for-llms-including.html",
+      "title": "A Jev-like wrapper for LLMs, including vision models",
+      "description": "I was intrigued by Jev and the self-hostable projects appearing around it, such as OpenJev and SemIf . Reading about them introduced me to a neat trick: reading an LLM's token probabilities. Apparently this is an old trick for some people. See e.g. OpenAI's logprobs cookbook . But it was new to me. I believe the basic idea is to write a prompt like this: State: My order arrived broken and I want a refund. Question: Which team should handle this? [A] billing [B] shipping [C] returns Answer with the letter of the best option only. Then add a few JSON request parameters to a compatible Chat Completions request: { \"max_completion_tokens\": 1, \"logprobs\": true, \"top_logprobs\": 20 } The LLM API will return the letter plus the model's log probabilities for alternative tokens. Repeat for each question. Forcing it to generating only one token avoids a lengthy answer and is super quick, though processing the input still costs time. Though for each of the questions a shared state prefix can be KV-",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://allanrbo.blogspot.com/2023/03/peer-to-peer-voice-over-ip-call-with.html",
+      "title": "Peer-to-peer voice over IP call with pjsua",
+      "description": "I was recently playing around with some voice over IP (VoIP) applications. SIP is a beast of a complex protocol, and I found surprisingly little good simple information on the web. I found the pjsua CLI app to be the least bad SIP client that works on Linux. Unfortunately a prebuilt version isn't available in Ubuntu's repos as of writing. Luckily, it's pretty easy to compile pjsua: # A few deps off the top of my head, but your configure run may reveal you need more... sudo apt install build-essential libasound2-dev libssl-dev git clone --depth 1 --branch 2.13 https://github.com/pjsip/pjproject.git cd pjproject ./configure make dep -j8 make -j8 # Copy the binary to a convenient location of your choice. cp pjsip-apps/bin/pjsua-x86_64-unknown-linux-gnu ~/bin/pjsua For fun, I wanted to make a secure peer-to-peer call between two machines, without any external registration server involved. Here's how I finally managed to do so: # Listen for peer-to-peer calls on local ports UDP 5060, TCP 50",
+      "date": "2023-03-31"
+    },
+    {
+      "link": "https://allanrbo.blogspot.com/2017/05/utility-to-remind-you-to-keep-task-diary.html",
+      "title": "Utility to remind you to keep a task diary",
+      "description": "Here's a program that asks you every hour what you are doing, so you end up with a diary at the end of the day. It saves your input to a text file WhatAmIDoing.txt in the same folder you put the exe. The \"ask every hour\" button creates a Windows Scheduled Task. Note that if you move the location of the exe file, you will need to click the \"ask every hour\" button again. https://acoby.com/utils/WhatAmIDoing.exe",
+      "date": "2022-10-27"
+    }
+  ]
+}

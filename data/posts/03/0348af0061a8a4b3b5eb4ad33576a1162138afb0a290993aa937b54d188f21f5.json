@@ -1,0 +1,23 @@
+{
+  "url": "https://smallhacks.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://smallhacks.wordpress.com/2026/04/28/its-always-dns/",
+      "title": "It’s always DNS",
+      "description": "Problem with mail relay Recently, I found in the Postfix logs on my personal mail server some suspicious temporary rejects, with error Client host rejected: cannot find your reverse hostname [212.132.99.84] The email was eventually delivered after several retries. The root cause needs investigation. The initial assumption was that Postfix was misconfigured. Reproduced the issue locally for further analysis. # nslookup 212.132.99.84 ;; Got SERVFAIL reply from ::1, trying next server ;; Got SERVFAIL reply from 127.0.0.1 ** server can't find 84.99.132.212.in-addr.arpa: SERVFAIL On the second or third try, the call was usually successful. I was also able to reliably reproduce the issue by running rndc flush && 212.132.99.84 . Let’s troubleshoot First guess was that something was very wrong with DNS servers for the 84.99.132.212.in-addr.arpa . However, I did not spot any significant issues with dnsviz.net or dig +trace . The host’s recursive DNS resolver is BIND9 with some configuration cha",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://smallhacks.wordpress.com/2025/01/13/macos-accessing-smart-information-on-usb-nvme-enclosure/",
+      "title": "MacOS: Accessing SMART information on USB NVMe enclosure",
+      "description": "Recently, I purchased an NVMe drive and USB enclosure to do on-site backups of some large files from my Apple M3 Pro. The chipset is JMS-583 . It gives around 1Gb/second transfer speed, which is not as good as new USB4/TB enclosures but fast enough for me. I wanted to see SMART data for the drive inside, but it’s not as easy as it sounds. There are many contributing factors to it: The enclosure itself exposes the device as USB Attached SCSI (UASP). MacOS supports this protocol and automatically detects the device. However, to get SMART data, you must send special commands, and there is no such API for the SCSI layer in MacOS. There is a 3rd party kernel module for SAT devices, but it is outdated and will not work with NVMe where SNT (SCSI-NVME translation) is required. Also, Apple is now deprecating kernel modules, so it will likely stop working if it has not already done so. This should not impact TB3/4 enclosures as they should expose device as NVMe disk, so OS SMART support should b",
+      "date": "2025-01-13"
+    },
+    {
+      "link": "https://smallhacks.wordpress.com/2024/03/26/installing-freebsd-14-on-ionos-vps-hosting/",
+      "title": "Installing FreeBSD 14 on IONOS VPS hosting",
+      "description": "About IONOS VPS IONOS provides cheap Linux VPS hosting with full root access and unlimited traffic. It also provides a KVM console to administer out-of-band if needed. The only problem is that it does not support FreeBSD; the only available options are Linux flavors. However, I found that installing and using FreeBSD 14 using the mfsBSD project is possible. Internally, IONOS uses the Microsoft Hyper-V platform, which FreeBSD supports. Initial setup To install FreeBSD, we must choose any Linux option from the “Images” tab. I have chosen Ubuntu 22.04 ; however, any selection would likely work the same. Once installation is completed, go to the “Servers” tab, select your VPS, and use the “DVD Drive” menu, which allows you to boot the VPS from the recovery CD. Select “Debian 12” ISO and click \"Load DVD.” Once done – open KVM using the “Actions -> Open Remote Console” menu. Go to the shell using the “Advanced Options -> Recovery” menu. Choose “Do not use a root file system” in the filesyste",
+      "date": "2024-03-26"
+    }
+  ]
+}

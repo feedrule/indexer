@@ -1,0 +1,23 @@
+{
+  "url": "https://thinkingeek.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://thinkingeek.com/2026/06/06/compute-vlast-part-3/",
+      "title": "The last bit – Part 3",
+      "description": "In the first instalment of this series, we saw a few alternatives to compute the last bit of a mask. Turns out there is yet another way to do compute it, but it relies on a policy of RVV. Let’s see this approach and use it to talk about why RVV has policies. The last bit Recall, from the first part , that we want to compute the last bit in a mask, that is, the highest numbered element that is set (enabled) in the mask. | element number | | | | 7 6 5 4 3 2 1 0 | vlast.m -------+------------------+----------- mask | 0 0 0 0 0 0 0 0 | -1 | 0 0 0 0 0 0 0 1 | 0 | 0 0 0 0 0 0 1 0 | 1 | 0 0 0 0 0 1 1 0 | 2 | 1 0 0 0 0 0 0 0 | 7 | 1 0 0 0 0 1 0 0 | 7 | 0 1 1 1 0 1 0 0 | 6 | 1 1 1 1 0 1 0 0 | 7 An LLVM intrinsic Due to my day job, I discovered that LLVM has an intrinsic function called llvm.experimental.vector.extract.last.active . This intrinsic receives a vector of values and a mask (a mask, in LLVM parlance, is a vector of i1 , where i1 stands for integer of 1 bit). This function extracts th",
+      "date": "2026-06-06"
+    },
+    {
+      "link": "https://thinkingeek.com/2026/05/30/compute-vlast-part-2/",
+      "title": "The last bit – Part 2",
+      "description": "In the previous part we ended with a nifty way of computing the last bit of a mask using the prefix sum. The key of the approch is based on the fact that the last element of the prefix sum of a mask is either the population count or population count minus one. Let’s prove that using Lean. What we want to prove Given the following two definitions, we want to prove the presented Theorem. 0 \\end{array} \\right. ~ \\\\ ~ \\\\ \\mathbf{Theorem}. k > 0 \\rightarrow w_{k-1} = \\mathrm{popc}~v \\vee w_{k-1} = \\mathrm{popc}~v - 1 --> This is pretty obvious after thinking about it for a bit but we will prove it anyways. Lean Lean is a functional programming language built on top of a powerful formalism called calculus of constructions and supporting a thing called inductive types (types built on top of other types in a systematic way). But the most interesting part of Lean is its capability as a proof assistant. There is ample documentation of the Lean language covering the different users and use cases.",
+      "date": "2026-05-30"
+    },
+    {
+      "link": "https://thinkingeek.com/2026/05/28/compute-vlast-part-1/",
+      "title": "The last bit – Part 1",
+      "description": "The RISC-V Vector Extension (RVV) includes several instructions to operate on masks and compute interesting things. One of them is vfirst.m that computes the lowest-numbered element of the mask that is set. However, there is no vlast.m instruction that computes the highest-numbered element of the mask that is set. The RISC-V Vector Extension The RISC-V Vector Extension (collectively the V extension and shortened to RVV) aims at providing vector compute capabilities to the RISC-V ISA. Compared to other extensions, the V extension is rather sophisticated and provides a large number of instructions. It also features a few unusual features like having a vector length, that specifies how many elements are operated in the vector, and encoding the types of the instructions in RVV-specific architectural registers. This makes the extension rather flexible but also more involved than the more straightforward designs of other ISAs. Typically, SIMD/vector instructions instructions are used when ve",
+      "date": "2026-05-28"
+    }
+  ]
+}

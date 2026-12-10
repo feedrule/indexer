@@ -1,0 +1,23 @@
+{
+  "url": "https://segflow.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://segflow.github.io/post/fast-file-search-go/",
+      "title": "Finding a needle in a 4 GB haystack: from 0.75 GB/s to 49 GB/s in Go",
+      "description": "I had a 4 GiB file that’s almost entirely zeros, exactly one non-zero int64 is hiding at offset Size - 8 (the last aligned slot). The task: find that offset, as fast as possible, in Go on Linux. It’s a deliberately silly problem. There’s no parsing, no indexing, no cleverness on the algorithm side. The only thing it measures is how much data we can pull through a CPU per second. Exactly the kind of micro-task that exposes every layer of the stack: the Go runtime, the standard library, the kernel, the page cache, the memory hierarchy, and SIMD, including Go 1.26’s brand-new simd/archsimd package that lets you write AVX-512 in pure Go. Starting from the most obvious os.ReadFile + for range we get 0.75 GB/s . Thirteen variants later we’re at 49 GB/s , a 66× speedup, and we’ll know exactly which wall we hit and why.",
+      "date": "2026-05-28"
+    },
+    {
+      "link": "https://segflow.github.io/post/no-you-dont-need-ohmyzsh/",
+      "title": "No, you don't need Oh My Zsh",
+      "description": "Don’t get me wrong – Oh My Zsh is an excellent product. It’s well-maintained, feature-rich, and has helped millions of developers enhance their shell experience. But here’s the thing: you don’t need it to have a great zsh experience . When I recently set up a new workstation, I decided to skip Oh My Zsh entirely and configure zsh manually. The result? A lightweight, fast, and fully customized shell that does exactly what I need – nothing more, nothing less.",
+      "date": "2025-06-23"
+    },
+    {
+      "link": "https://segflow.github.io/post/against-utils-packages/",
+      "title": "The case against helper packages named `utils`",
+      "description": "I argued earlier that a function’s signature should never lie , and then that errors are values only if you treat them like values . Both posts circled the same question at different scales: what is this code for? This one closes the loop at the package level. The short version: if your package is named utils , you don’t have an answer.",
+      "date": "2025-01-09"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.claytn.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://claytn.dev/posts-output/2026-05-25-supabase-full-vacuum/",
+      "title": "Supabase free tier and full vacuums",
+      "description": "I learned something fun about the difference between Postgres vacuum and vacuum full today while trying to trim the fat on an Supabase instance that was getting close to the free tier database size limit.When a row is deleted from a Postgres table, the underlying tuple on disk is not actually deleted, but marked as deleted. This is enables all the fun MVCC magic. Then Postgres kindly runs a background vacuum job on some cadence to actually removes those tuples from disk and gives you back all that sweet sweet storage. EXCEPT IT DOESN'T. The autovacuum job just marks those \"deleted\" tuples on disk as \"reusable\". It does NOT give that freed up disk space back to the OS.",
+      "date": "2026-05-25"
+    },
+    {
+      "link": "https://claytn.dev/posts-output/2024-04-05-node-http-request-abort/",
+      "title": "Handling aborted HTTP requests in NodeJS v17+",
+      "description": "I want to know when HTTP requests sent to my Node server are canceled by the user. In the past you could listen to the 'abort' event on a http.ClientRequest, but that event and it's related fields on the request object have been deprecated since node v16.12. You can still listen to this event. It's continued to work for me, but I don't want to rely on an event that's explicitly deprecated.TL;DR",
+      "date": "2024-04-05"
+    },
+    {
+      "link": "https://claytn.dev/posts-output/2022-07-31-writing-gif-player/",
+      "title": "Writing a GIF Player in Go",
+      "description": "I'm reimplementing one of my projects, movemygif, in Go. In short, movemygif is a digital picture frame I've hung on my bedroom wall that plays a GIF and tracks the motion of the viewer looking at the frame. When the viewer moves towards the frame, the GIF plays forward, if they move backwards the GIF reverses. I wanted to benchmark the Go implementation against the original Clojurescript/Javascript solution in hopes of getting much better performance outside of a browser. I'm also learning Go and this project seemed more motiviating than practice problems.For starters, I need a GIF player that lets me rewind, pause, and play a GIF whenever needed. A default GIF viewer like what you'd get from most GUI libraries won't do the trick here. I also haven't been able to find a GUI agnostic GIF player available for Go that I could extend. So, I'm left with the option of writing my own.",
+      "date": "2022-07-31"
+    }
+  ]
+}

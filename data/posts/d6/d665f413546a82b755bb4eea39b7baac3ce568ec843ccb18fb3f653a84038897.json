@@ -1,0 +1,23 @@
+{
+  "url": "http://sebmestre.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://sebmestre.blogspot.com/2026/01/en-intepreter-optimization-shapes-and.html",
+      "title": "[EN] Intepreter Optimization: Shapes and Inline Caches",
+      "description": "Typical implementations of Javascript and other high-level languages don't store objects as hash tables. (although that is the mental model they expose to users) Instead, objects are stored as flat buffers, with a side field-to-offset table (usually called the \"shape\" or \"dynamic type\") that's shared by all the objects with the same shape. To avoid looking up the side table they also keep some space for an offset cache (usually called the \"inline cache\") right in the bytecode/syntax tree, next to any \"field access\" instruction. The cache is usually of size 1 or 2 and is only invalidated when an instruction is run on objects of different shapes. This technique is pretty ancient, coming originally from method lookup in Smalltalk. In my experiments, it gives 12x speedup for object field access.",
+      "date": "2026-01-02"
+    },
+    {
+      "link": "http://sebmestre.blogspot.com/2025/12/least-squares-is-just-maximum.html",
+      "title": "What Least Squares Assumes About Your Data",
+      "description": "In my linear algebra course in college I learned about least squares regression, where it wasn't very motivated outside of \"we square the error because it makes error non-negative, really penalizes outliers, and it's easy to compute\". Recently, I learned about maximum likelihood estimation, where we pick parameters for a model based on whatever maximizes the likelihood of the observed data. For example, if we have a random variable Y = a X + b + E where X ~ U(0, 1) (X uniformly sampled from [0, 1]) E ~ N(0, s^2) (error sampled from a Gaussian distribution) Given some set of samples (X1, Y1), (X2, Y2), ..., (Xn, Yn), omitting some constants for clarity, we can find the parameters (a, b) that maximize the likelihood via: argmax[a,b] of product[i=1...n] of exp(-((Yi - a Xi - b) / s)^2) { taking logarithms, an increasing function } = argmax[a,b] of sum[i=1...n] of -((Yi - a Xi - b) / s)^2 { taking out the constant -s^2 term } = argmin[a,b] of sum[i=1...n] of (Yi - (a Xi + b))^2 Which is ju",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "http://sebmestre.blogspot.com/2025/06/en-approximating-pi-by-binomial.html",
+      "title": "[EN] Approximating pi by Binomial Averaging",
+      "description": "Consider this generator, which implements the Taylor series for arctan(1): function* piTaylor() { let res = 0; let sign = 1; for (let i = 1; true; i += 2) { res += sign / i; sign = -sign; yield 4 * res; } } This function generates successive approximations of pi using the formula: π/4 = 1 - 1/3 + 1/5 - 1/7 + 1/9 - ... Each term alternates between positive and negative, and we multiply the result by 4 to get pi. The sequence converges quite slowly. Here's what the first few terms look like (showing the difference from the actual value of pi): 0 0.8584073464102069 1 -0.4749259869231261 2 0.3250740130768736 3 -0.2463545583516975 4 0.1980898860927471 5 -0.1655464775436166 ... As we can see, the error alternates between being positive and negative, with the absolute value getting smaller. This means that the sequence alternates between being too high and too low, while slowly getting closer to pi. Since the sequence goes up and down, we could conjecture that the average of consecutive terms",
+      "date": "2025-06-10"
+    }
+  ]
+}

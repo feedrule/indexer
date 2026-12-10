@@ -1,0 +1,23 @@
+{
+  "url": "https://murlet.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://murlet.com/blog/finding-your-cameras/",
+      "title": "Murlet now finds your cameras via ONVIF",
+      "description": "Murlet, my macOS network video recorder (NVR), used to require you to supply a cryptic RTSP string for each camera: rtsp://user:pass@192.168.0.125:554/cam/realmonitor?channel=1&subtype=0 How do you even construct one of these? Well, you need three pieces of information. Firstly, you find your camera's IP address, likely by logging into your router and browsing the list of devices, looking for something camera-shaped. Secondly, you probably Google for your camera model's RTSP URL. Finally, you try to find the post-it note where you wrote down your camera's password six months ago. Good news and bad news: I can't help you find your password, but everything else is now automated. During onboarding (and later, from camera settings) we show you a list of discovered cameras: Clicking any of the \"Add\" buttons brings up the password dialog. Once you've added a camera, you can see its status (e.g. \"Online\"). We even attempt to check whether your password is valid before adding the camera. How O",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://murlet.com/blog/hunting-rust-memory-leaks/",
+      "title": "Proving my Rust NVR doesn't leak memory (it did)",
+      "description": "Update, November 2026: Murlet has since been rebuilt as a native Mac app and no longer uses Electron. Its Rust heap still lives in its own malloc zone, so everything here except the Electron specifics still applies. Murlet, my macOS network video recorder (NVR), has to be utterly reliable : an NVR typically runs unattended for weeks at a time, and someone only interacts with it when they need to review an event. If in that moment they discover the NVR crashed three weeks ago... yep, that would be a deal-breaker for me too. One pernicious source of in-the-field failures is data structures that slowly grow without bound, especially those in third-party dependencies. These are invisible to tools such as the macOS leaks command and the Clang LeakSanitizer because the data is still reachable. And when this growth is sufficiently slow, it can be invisible during end-to-end testing, only causing memory pressure after weeks or even months of uptime. (To keep things simple, I'm going to call th",
+      "date": "2026-08-28"
+    },
+    {
+      "link": "https://murlet.com/blog/rendering-wgpu-under-electron/",
+      "title": "Zero-copy wgpu rendering inside an Electron app",
+      "description": "Update, November 2026: Murlet has since been rebuilt as a native Mac app and no longer uses Electron. This post describes the earlier architecture. Murlet, a macOS network video recorder (NVR), displays wgpu -rendered video frames straight into Electron without them leaving GPU memory. This contributes to a great local user experience: when a user \"scrubs\" within a recording, the displayed video is quickly rendered to the screen, giving the sense the output is \"locked\" to the cursor position. Nice, but how is this implemented? This blog post talks about two different approaches: \"hole punching\" and Electron's sharedTexture API, and explains why I chose hole punching. Overview First, a brief overview of the architecture: Murlet is decomposed into an Electron frontend and a Rust backend. The frontend is a thin React layer that is solely responsible for rendering the UI chrome and calling into the backend. The backend is where the business logic lives: it renders video (using wgpu), recor",
+      "date": "2026-08-18"
+    }
+  ]
+}

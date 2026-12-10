@@ -1,0 +1,23 @@
+{
+  "url": "https://tracyatteberry.com/index.xml",
+  "posts": [
+    {
+      "link": "https://tracyatteberry.com/posts/sw_reaction_batching/",
+      "title": "What batching did for Speechwave's reaction limit",
+      "description": "What batching did for Speechwave’s reaction limit In a previous post I measured how many emoji reactions Speechwave can handle at once. The short version: every reaction is pushed to every audience phone, so the work grows with the square of the room, and one core topped out at about 35,000 of those pushes per second. Past that, a database insert would time out inside someone’s page, the page would crash, and their phone would have to reconnect. I ended that post with a list of fix ideas. I’ve now made two of them, and this post covers what I changed, what the numbers did, and a few things that got in my way. What I did and didn’t do The list was to batch the pushes to audience phones, to batch the database writes, and to catch an insert failure so one timeout doesn’t take a page down. I did the first and third. I skipped batching the db writes. SQLite managed about 7,500 inserts per second in my tests, and nothing I measured pointed at the writes as the main problem. Batching them wou",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://tracyatteberry.com/posts/plant_watering/",
+      "title": "A plant watering checklist in one prompt",
+      "description": "The fall 2026 version, with dates filled in --> One of the useful things about AI is how quickly it can build something to fulfill a small need. Today we needed a refrigerator checklist to remind us to water the plants. Nothing too fancy. Now we have one. The checklist is a plant growing out of a pot, with six leaves. Write the date on the line next to a leaf, then put a big checkmark in the circle once the plant has had its drink. The PDF also has fillable date fields, so you can type the dates before you print. Grab the files if you want to use them: plant_watering.pdf is the blank checklist. fall_2026_plant_watering.pdf is the filled-in example. The prompt This is what I gave Claude, typos and all. I would like a plant watering checklist with six slots as a single page pdf document. This should be formatting as a picture of a plant growing out of a pot with six leave on alternating sides of the plant was you go up. The height is the whole page in portrait orientation. Each leaf will",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://tracyatteberry.com/posts/sw_performance/",
+      "title": "How many reactions per second can Speechwave handle?",
+      "description": "How many reactions per second can Speechwave handle? A user recently sent us this question: How many reactions can the audience send at once before the emoji display slows down or drops some of them? It’s a fair question to ask before you put an app in front of a few hundred people at a conference. We haven’t had a reported issue yet, but I realized I had never actually measured it. So I did, and here are the results. If you haven’t seen it, Speechwave is a live emoji reaction app for talks. The audience taps emoji on their phones, and a Chrome extension floats them over the speaker’s slides. The speaker gets analytics afterward. Great expectations I already knew from developing the code that each audience member is limited to one reaction every 3 seconds. So the most any room can send is the number of people divided by 3, per second. A 300-person room tops out at 100 reactions per second, and only if everyone taps the instant their button comes back, and that’s if you get 100% room pa",
+      "date": "2026-11-10"
+    }
+  ]
+}

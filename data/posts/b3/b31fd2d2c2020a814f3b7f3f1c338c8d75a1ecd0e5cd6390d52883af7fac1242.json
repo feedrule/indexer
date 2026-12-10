@@ -1,0 +1,23 @@
+{
+  "url": "https://olivernguyen.io/index.xml",
+  "posts": [
+    {
+      "link": "https://olivernguyen.io/w/jj.zsh.prompt/",
+      "title": "TIL: Show jj change-id and status in your zsh prompt",
+      "description": "I drive several jj workspaces — see my earlier post on working with stacked PRs using jj — and wanted my zsh prompt to show the change-id plus working-copy status, in the main repo and in secondary workspaces, falling back to plain git everywhere else. Three non-obvious things bit me. 1. Use --ignore-working-copy , or the prompt snapshots the repo on every render. jj’s working copy is itself a commit, and most commands snapshot the whole tree first. In a big monorepo that’s slow and creates commit churn. jj’s own docs recommend this flag “in a command prompt”. One read-only call emits everything, tab-separated: jj log -r @ --no-graph --ignore-working-copy -T ' change_id.shortest(8) ++ \" \" ++ commit_id.shortest(6) ++ \"\\t\" ++ if(conflict,\"C\",\"\") ++ if(divergent,\"D\",\"\") ++ if(empty,\"\",\"M\") ' 2. Call command jj , not jj . I wrap jj with a shell function that reroutes jj log through a PR-badge tool. My prompt called the bare jj log , hit the wrapper, the -T template got mangled, and the ent",
+      "date": "2026-06-25"
+    },
+    {
+      "link": "https://olivernguyen.io/w/darken.page/",
+      "title": "TIL: Dim too-bright pages with a Tampermonkey overlay",
+      "description": "I run macOS, every app, and every website in dark mode. But plenty of sites ignore prefers-color-scheme and stay blinding white — or ship a dark theme that still leaves one giant white panel. So I wrote a Tampermonkey userscript that drops a translucent dark layer over near-white pages, with macOS-style hotkeys to nudge the brightness. The whole thing is one trick: a fixed, full-viewport <div> floating on top of everything. The overlay. It’s a position: fixed div covering 100% × 100% at a huge z-index , tinted with a semi-transparent color. The key line is pointer-events: none — clicks, scroll, and text selection pass straight through, so you’re looking through tinted glass, not covering the page with a click-blocker: overlay . style . cssText = ` position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 8, 0, 0.16); // 👉 a hair of warm yellow, not neutral gray pointer-events: none; // 👉 the whole reason this works z-index: 99999999; ` ; The tint is 15, 8, 0 — a",
+      "date": "2026-06-25"
+    },
+    {
+      "link": "https://olivernguyen.io/w/iterm2.colors/",
+      "title": "TIL: Where iTerm2 stores its ANSI colors",
+      "description": "I wanted to review my iTerm2 color scheme from the command line instead of squinting at swatches in the settings UI. The colors live in the prefs plist, under the New Bookmarks array — one dict per profile: ~/Library/Preferences/com.googlecode.iterm2.plist Each color is a dict of float components (0–1), not hex. The ANSI slots are Ansi 0 Color … Ansi 15 Color (0–7 normal, 8–15 bright), plus Background Color and Foreground Color . plutil -convert json choked on the file, so I read it with Python’s plistlib , which parses the binary plist directly: import plistlib with open ( \"/Users/me/Library/Preferences/com.googlecode.iterm2.plist\" , \"rb\" ) as f : prefs = plistlib . load ( f ) def hx ( c ): return \"# %02X%02X%02X \" % tuple ( round ( c [ k ] * 255 ) for k in ( \"Red Component\" , \"Green Component\" , \"Blue Component\" ) ) for p in prefs [ \"New Bookmarks\" ]: print ( p [ \"Name\" ], hx ( p [ \"Ansi 1 Color\" ])) # red The gotcha: my profile named Dark reported a white background. iTerm2 can keep",
+      "date": "2026-06-23"
+    }
+  ]
+}

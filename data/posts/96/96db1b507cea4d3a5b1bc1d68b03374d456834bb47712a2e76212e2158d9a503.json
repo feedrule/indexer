@@ -1,0 +1,17 @@
+{
+  "url": "https://venkat-systems.bearblog.dev/atom/",
+  "posts": [
+    {
+      "link": "https://venkat-systems.bearblog.dev/yali-vs-nvidia-nccl/",
+      "title": "How I Beat NVIDIA NCCL by 2.4x",
+      "description": "TL;DR: I built a 2-GPU NVLink AllReduce library that outperforms NVIDIA NCCL by 1.2x-2.4x with 50x+ more stable tail latency. The key insight: apply principles from high-performance systems to GPU communication. The Problem NCCL is the de facto standard for GPU collective operations. It's battle-tested, supports any topology, any GPU count. But for the common case of 2 GPUs on NVLink , it leaves performance on the table. Why? NCCL's ring algorithm uses NVLink unidirectionally - one direction at a time, sequentially. On a 2-GPU system, this wastes half your bandwidth. The Solution YALI (Yet Another Low-Latency Impl) exploits bidirectional NVLink simultaneously . Both GPUs read from each other at the same time: NCCL Ring (Sequential) YALI (Simultaneous) ====================== =================== Step 1: GPU0 → GPU1 BOTH AT ONCE: Step 2: GPU1 → GPU0 GPU0 reads from GPU1 Step 3: GPU0 → GPU1 GPU1 reads from GPU0 Step 4: GPU1 → GPU0 4 sequential steps 1 parallel step ~78% SoL max ~87% SoL ac",
+      "date": "2026-01-16"
+    },
+    {
+      "link": "https://venkat-systems.bearblog.dev/cpu-gpu-the-basics/",
+      "title": "CPU & GPU - The Basics",
+      "description": "A digestible high-level overview of what happens in The Die Introduction In this article, we'll go through some fundamental low level details to understand why GPUs are good at Graphics, Neural Network and Deep Learning tasks and CPUs are good at wide number of sequential, complex general purpose computing tasks. There were several topics that I had to research and get a bit more granular understanding for this post, some of which I will be just mentioning in passing. It is done deliberately to focus just on the absolute basics of CPU & GPU processing. Von Neumann Architecture Earlier computers were dedicated devices. Hardware circuits and logic gates were programmed to do specific set of things. If something new had to be done, circuits needed to be rewired. \"Something new\" could be as simple as doing mathematical calculations for two different equations. During WWII, Alan Turing was working on a programmable machine to beat Enigma machine and later published \"Turing Machine\" paper. A",
+      "date": "2026-01-14"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://hack8s.com/feed",
+  "posts": [
+    {
+      "link": "https://hack8s.com/532/zig-simd-an-explanation",
+      "title": "Zig – SIMD: an explanation",
+      "description": "Single Instruction Multiple Data: do the same work on several values at once SIMD stands for “single instruction, multiple data”. A CPU with SIMD support can perform the same operation on several numbers in parallel. Suppose we want to add these four pairs: a = [1, 2, 3, 4] b = [5, 6, 7, 8] Scalar code conceptually performs four additions: 1 + 5 2 + 6 3 + 7 4 + 8 With SIMD, those values are grouped into vectors, and the program expresses the operation as one vector addition: [1, 2, 3, 4] + [5, 6, 7, 8] The result is: [6, 8, 10, 12] Zig represents such values with @Vector: const Vec4i = @Vector(4, i32); const a: Vec4i = .{ 1, 2, 3, 4 }; const b: Vec4i = .{ 5, 6, 7, 8 }; const result = a + b; // result is .{ 6, 8, 10, 12 } The type: @Vector(4, i32) means “a vector containing four i32 lanes”. A lane is simply one element of the vector. Zig permits vectors of booleans, integers, floats, and pointers. Their lengths must be known at compile time. Vector operations use SIMD instructions when",
+      "date": "2026-08-30"
+    },
+    {
+      "link": "https://hack8s.com/422/once-again-software-engineering-is-about-managing-complexity",
+      "title": "Once again: software engineering is about managing complexity",
+      "description": "There is a misunderstanding about software engineering that AI is making increasingly visible: we tend to confuse writing code with building software. There is some overlap in certain aspects, but they’re not the same thing. Writing code means translating an idea into instructions a computer can execute. Building software means deciding which instructions should exist in the first place, how they should interact, which constraints matter, what’s the cost of the decisions, which tradeoffs can be considered acceptable, and how the resulting system can evolve without collapsing under its own constraints and limitations. Let’s start from a basic premise: AI is an essential tool because it is remarkably good at the first problem. The second is where software engineering actually begins. The difficult part was never typing the code Consider a relatively ordinary engineering requirement. We need to process incoming events and update some data. And these are some of the first questions that ar",
+      "date": "2026-08-27"
+    },
+    {
+      "link": "https://hack8s.com/413/go1-27-generic-methods",
+      "title": "go1.27: generic methods",
+      "description": "A method in Go is a function attached to a type. A generic method is a method that declares its own type parameters, allowing it to work with types that are not fixed by its receiver. Consider a generic list: type List[E any] []E E represents the type of the elements stored in the list. Say: List[int] List[string] Now suppose we want a method that transforms every element: func (list List[E]) Map[R any](transform func(E) R) List[R] { result := make(List[R], len(list)) for i, element := range list { result[i] = transform(element) } return result } This method uses two type parameters: – E belongs to the receiver, List[E]. – R belongs to the method itself and represents the result type. That distinction is important. A List[int] already determines that E is int, but each call to Map may produce a different type: numbers := List[int]{1, 2, 3} strings := numbers.Map(func(number int) string { return strconv.Itoa(number) }) fmt.Println(strings) // [1 2 3] Here, the compiler infers that R is",
+      "date": "2026-08-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://nathanclonts.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://nathanclonts.com/visualizing-neural-networks/",
+      "title": "Visualizing the connections in neural networks across a variety of modalities",
+      "description": "Gallery What is this? Source Credit Gallery Click each image to go to a higher-resolution image for full effect. ResNet20 · CIFAR-10 · Image classification into 10 categories MNIST MLP · Image classification into 10 digits MobileNetV2 — Image classification into 1,000 categories TinyStories 1M · Text to Text TinyStories 8M · Text to Text EnCodec · 24 kHz · Audio to Audio MusicGen Small · Text to Audio MusicGen Small · Text conditioning across computational stages This view places the text encoder above the audio-token decoder, making it easier to see how the text encoder output feeds into each subsequent decoder stage. What is this? These images are generated from open model weights. The X axis represents computational stages, including layers and other computational operations like residual additions . The Y axis represents the index of the neuron in each stage. The lines are bundles of connections between neurons in each stage (grouped together for clarity), with brightness based on",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://nathanclonts.com/robot-logs-0/",
+      "title": "Robot Logs 0",
+      "description": "Emitting velocity commands too slowly can lead to poor behavior in a face tracking robot. After deploying my face-tracker model to a physical robot (a camera mounted on a pan/tilt servo kit with a Raspberry Pi), performance was not pretty. In sim, the VLA did a great job following the face it was told to. In reality, the robot would vaguely follow a face, then drift until the face was entirely out of frame, and finally get stuck in a \"look up and to the left\" position. Our intrepid adventurer! Initial ideas: maybe training had issues (poor sim-to-real transfer) and we needed more complex or realistic sim environments? Claude proposed we may need to tweak max acceleration or velocity -- but that didn't help at all. The hard-working LLM also suggested hardcoding a bias to move to the right in every velocity command, to offset the pan to the left (novel thinking!). Before starting over with new training data, I looked at the cmd_vel velocity messages from the ROS node. I noticed they were",
+      "date": "2026-04-09"
+    },
+    {
+      "link": "https://nathanclonts.com/we-only-learn-from-error/",
+      "title": "We Only Learn from Error",
+      "description": "We only learn from error. The same could be said for neural networks. I implemented a vision-language-action model trained to follow faces in its viewport, using pan/tilt servos to direct its view. I used a behavioral cloning approach: an oracle tracked the position of the face it was told to follow, and the VLA was trained to imitate the oracle's movement in each frame. The initial sim environment consisted of slowly moving face images. These were followed by the oracle node, which knew the positions, but recorded the \"correct\" movements to make to follow them. It's so... beautiful... I recorded 10,000 episodes of various scenarios. Each scenario selected from about 500 face models that were AI-generated, some of which included specific attributes like glasses or hats. The movement patterns varied by scenario. Language command ranged from \"track the person\" for a single face, to \"track the face with glasses\" and \"look at the right-most person\" for multiple-face scenarios. The VLA mode",
+      "date": "2026-02-27"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://tusacentral.net/joomla/index.php?format=feed&type=atom",
+  "posts": [
+    {
+      "link": "https://tusacentral.net/index.php/mysql-blogs/275-what-the-duck-speeding-up-mysql-analytics-without-a-whole-second-system",
+      "title": "What the Duck? Speeding Up MySQL Analytics Without a Whole Second System.",
+      "description": "In my career I have seen the same pattern many times. A database grows without control, but not evenly. The live dataset, the rows the application really works on, stays relatively small. Next to it, a few huge tables keep growing, kept only because someone needs them for reporting or just because they initially do not care to clean it up. Sometimes a single table holds 80% of the data or, trust me, even worse. The worst case I met more than once is reporting run directly on the OLTP system. A report that scans months of orders competes with the application for CPU, memory and I/O, and the buffer pool fills with old pages nobody else needs. The application slows down, and the report is slow anyway, because InnoDB was never built to scan and aggregate hundreds of millions of rows. There are several ways to act on this scenario, the most common answer to this impractical situation is my database is huge I must use sharding to be able to continue to grow. What normally happens is that onc",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://tusacentral.net/index.php/mysql-blogs/274-just-because-you-can-doesnt-mean-you-should-re-evaluating-galera-node-weights",
+      "title": "Just Because You Can, Doesn't Mean You Should: Re-evaluating Galera Node Weights",
+      "description": "We all know that when using a cluster based on Galera (Codership) such as Percona XtraDB Cluster (PXC), it is recommended to deploy an odd number of nodes. The generic answer to this recommendation is that otherwise the risk of having an inconsistent cluster (like split-brain) is higher. (see Get started with Percona XtraDB Cluster - Percona XtraDB Cluster ) As a reminder, when split-brain occurs, a cluster will stop accepting queries, which is what a safe solution should do while waiting for the DBA to review and decide which of the two nodes is the leader. I do not even want to describe the infamous wsrep_provider_options=\"pc.ignore_sb = yes\", which has been the cause of many, many nights spent trying to reconcile the corrupted datasets. If you have it, remove it. However, in Galera, we also have the setting wsrep_provider_options=\"pc.weight=N\". With it, we can define a specific weight in the quorum calculation for each node. The question naturally arises: if we can assign a differen",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://tusacentral.net/index.php/mysql-blogs/273-the-galera-crossroads-part-2-swap-the-binaries-keep-the-cluster",
+      "title": "The Galera Crossroads, Part 2: Swap the Binaries, Keep the Cluster",
+      "description": "Zero downtime, zero new hardware: converting MySQL Galera Cluster to Percona XtraDB Cluster node by node In my previous blog I have highlighted how the ones that were using the Codership version of MySQL + Galera are at a crossroad and must take a decision about their freedom and future. Percona with the new PXC 8.4.11 had made things very simple for users to keep shifting from the dismissed Codership version to the fully maintained Percona Xtradb Cluster (PXC). While you can get more information about how to cover different cases reading the Percona PXC Manual I am going to focus on a specific case, the one that for me is going to be the most useful when in production, the change in flight. First of all try to upgrade to one of the latest version of Codership/Galera, for this test I was using: Codership MySQL (wsrep) mysql-wsrep-8.4.6-26.24-linux-x86_64.tar.gz Galera galera-4-26.4.24-Linux-x86_64.tar.gz As said for PXC I am on the 8.4.11 release of PXC, specifically Percona-XtraDB-Clu",
+      "date": "2026-11-02"
+    }
+  ]
+}

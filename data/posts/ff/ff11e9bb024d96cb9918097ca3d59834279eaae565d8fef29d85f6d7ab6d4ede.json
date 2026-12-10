@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.sorcery.ie/index.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Adminer - SQLite RCE Regex Filter Bypass (CVE-2026-15686)",
+      "description": "Adminer is a PHP database management tool. It has support for running queries on SQLite databases. In versions 4.2.4 and before it was possible to get RCE using the SQLite functionality by creating a database file with the .php extension and inserting PHP code like this: ATTACH DATABASE 'shell.php' AS lol; CREATE TABLE lol.pwn (dataz text); INSERT INTO lol.pwn ( dataz) VALUES ( '<?php system($_GET[\"command\"]); ?>' ); This would result in a SQLite database called lol.php being created in the same directory as the adminer.php and visiting it would execute the PHP code as the PHP interpeter will ignore the the SQLite binary data surrounding the PHP code. To patch this Adminer was changed to require a password for all database types and they added a regex to block queries using ATTACH in this commit The code is effectively: $pattern = \"~^(?: \\\\ s|/ \\\\ *[\\s\\S]*? \\\\ */|(?:#|--)[^ \\n ]* \\n ?|-- \\r ? \\n )*+ATTACH \\\\ b~i\" ; if ( preg_match ($pattern, $query, $match)){ die ( 'error' ); } PHP’s p",
+      "date": "2026-07-29"
+    },
+    {
+      "link": null,
+      "title": "Embedding Payloads in GIF File Using the Global Color Table",
+      "description": "Some vulnerabilities require you to have a file on the server containing your payload. One common mechanism for this is through image uploads. There is a variety of techniques people use for this such as embedding the payload in EXIF data, image comments or bypassing the upload form by adding a fake GIF header to the start of the file. These techniques work a lot of the time but they may often be hampered by manipulations and optimizations by the target such as stripping exif data, more thorough checking of the image validity, rebuilding the image. This technique is similar to the PNG IDAT chunks method but is more flexible and does not require bruteforcing. Global Color Table The Global Color Table is a series of RGB values that follows the GIF header and the Logical Screen Descriptor at the start of a GIF file. It’s used to store the RGB values used in the rest of the file, this allows for small file sizes as the index in the color table can be used to refer to a color instead of the",
+      "date": "2025-05-02"
+    },
+    {
+      "link": null,
+      "title": "CFOR Exploit - Recovering Deleted and Private Github Commits",
+      "description": "CFOR stands for Cross Fork Object Reference. It’s an information disclosure vulnerability where deleted commits or commits from private forks can be exposed if you know the commit hash, it’s similar to an IDOR. The details about the flaw can be read in this blog post by TruffleSecurity who discovered the issue. After reading that blog post I started writing an exploit script for it to try and find secrets/keys in the wild for bugbounty programs. The biggest problem with exploiting this is the number of requests you would have to do to enumerate all the commits using all the possible short SHAs. This makes it very tedious to exploit taking 12 hours or more to enumerate the commits from a single repo. Due to this I spent some time reading through the Github API docs to find an endpoint that would take more than one commit id and supports short SHAs. I soon realized that the Github GraphQL API is ideal for this as I can form the query myself and not rely on a REST API endpoint to exist. T",
+      "date": "2024-08-03"
+    }
+  ]
+}

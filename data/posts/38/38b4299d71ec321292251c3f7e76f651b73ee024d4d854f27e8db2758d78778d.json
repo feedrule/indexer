@@ -1,0 +1,23 @@
+{
+  "url": "https://wsmoak.net/feed.xml",
+  "posts": [
+    {
+      "link": "http://wsmoak.github.io/2026/11/29/claude-code-langfuse-plugin-egress-proxy.html",
+      "title": "The Langfuse Plugin for Claude Code, Side by Side with OTel, and Behind an Egress Proxy",
+      "description": "In the last post I got Claude Code’s own OpenTelemetry traces into a self-hosted Langfuse, with a small collector config to put prompts and tool output where Langfuse shows them. The one thing missing was Claude’s replies. Langfuse’s plugin rebuilds turns from the session transcript instead, so I installed it next to the OTel setup, sent both into the same project, and compared them. Then I worked out how to roll the plugin out in a shared dev image where Langfuse sits behind an egress proxy. Installing it claude plugin marketplace add langfuse/Claude-Observability-Plugin claude plugin install langfuse-observability@langfuse-observability Then /plugin configure langfuse-observability@langfuse-observability asks for three values. For the local Docker stack from the last post: LANGFUSE_BASE_URL : http://localhost:3000 , the web app, with no /api path LANGFUSE_PUBLIC_KEY : pk-lf-local LANGFUSE_SECRET_KEY : sk-lf-local The secret goes into the macOS keychain. The other options land in ~/.c",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "http://wsmoak.github.io/2026/11/29/claude-code-otel-traces-langfuse.html",
+      "title": "Claude Code OpenTelemetry Traces in Self-Hosted Langfuse",
+      "description": "I wanted to see my Claude Code sessions in Langfuse : every turn, every model call, every tool call, with tokens and cost. Langfuse’s documented answer is a plugin that runs as a Stop hook. After each response it reads the session transcript and ships the turn. That works, but I wanted Claude Code’s own OpenTelemetry export to do the job. It mostly works. Here’s the setup, what arrives, the OpenTelemetry Collector config that fills in most of the blanks, and a logs-to-traces bridge in the same collector that recovers the replies which for some reason are missing from the traces. At the end there’s a short comparison with the plugin, which I ended up running alongside it. The plugin itself gets its own post . Run Langfuse locally The Langfuse repo ships a docker-compose.yml with everything: web, worker, Postgres, ClickHouse, Redis, and MinIO. Headless initialization creates the org, project, API keys, and a login user on first boot, so there’s no clicking through a setup screen. Put thi",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "http://wsmoak.github.io/2026/11/28/repowise-on-devsy.html",
+      "title": "Repowise on a Real Codebase: Exploring Devsy",
+      "description": "In the first post I set up Repowise on a four-file Python project. It worked, but there wasn’t much for it to find. This time I pointed it at Devsy: about 2,800 code files and 430,000 lines, with a Go CLI and agent, a TypeScript/Svelte desktop app, and a docs site. I didn’t have a change in mind, so this post is exploration: what Repowise sets up for Claude Code, what its MCP tools say about Devsy, and where I checked its answers and found them right or wrong. What init sets up for Claude Code repowise init does more than build the index. It also sets Claude Code up to use it, in two places. A CLAUDE.md in the repo’s .claude/ folder. It tells the agent to ask Repowise before grepping or opening files, and lists which tool to call when: Before a rename: get_context(targets=[\"<symbol>\"], include=[\"references\"]) Before editing a file: get_risk , and before changing how it works: get_why Before finishing: get_change_risk(revspec=\"<base>..HEAD\") This file isn’t committed. I keep .claude out",
+      "date": "2026-11-28"
+    }
+  ]
+}

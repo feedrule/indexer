@@ -1,0 +1,11 @@
+{
+  "url": "https://tetracorp.dev/lab/rss",
+  "posts": [
+    {
+      "link": "https://tetracorp.dev/lab/steering-gemma",
+      "title": "Per-request activation steering for Gemma 4 31B with vLLM",
+      "description": "I wanted activation steering that I could change between messages without giving up vLLM throughput. steering-gemma is the resulting system: a Textual client, an OpenAI-compatible FastAPI server, a vLLM inference worker on one H100, and a separate Hugging Face training job for hidden-state extraction. Figure available in the web article A paired H100 benchmark measured 42.8 tok/s with steering and 42.7 tok/s with zero steering . That 0.1 tok/s difference is within run-to-run noise. The model applies a real residual-stream intervention on 30 layers without paying a measurable decode penalty. Three problems took most of the work. The vectors had to remain effective on a heavily instruction-tuned model, mutable request state had to survive Dynamo and CUDA graph capture, and metadata requests had to remain responsive during an H100 cold start. Residual-stream injection across layers 20–49 The actual intervention is small. Each Gemma decoder block updates the residual stream passed to the n",
+      "date": "2026-08-25"
+    }
+  ]
+}

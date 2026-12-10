@@ -1,0 +1,23 @@
+{
+  "url": "https://engseclabs.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://engseclabs.com/blog/things-llms-get-wrong-about-aws-iam/",
+      "title": "Things LLMs get wrong about AWS IAM",
+      "description": "Like many, I’ve been using coding agents to write code. This includes my precious AWS IAM policies. I happen to be particular about AWS IAM, a system so useful and so baroque. Coding agents, as proverbial genies in the bottle misinterpreting your wishes to consternating results, often confuse me with their solutions to IAM problems. When I get confused, I get frustrated. A little emotional, even. Since way back in my writing career, I’ve thought: be the Google search result you want to see. In the LLM era, it seems like the same concept holds - if I help de-confuse the internet, I will de-confuse myself. With this post, I hope to correct the confusing and, in my humblest opinion, wrong IAM patterns that I consistently fought coding agents about. Voilà, my takes: Deny in identity policies I’ve seen a lot of over-zealous AWS IAM policies that use Deny . For reference, the pattern is like, an Allow statement with a Deny next to it to “lock things down”: { \"Version\" : \"2012-10-17\" , \"State",
+      "date": "2026-11-05"
+    },
+    {
+      "link": "https://engseclabs.com/blog/trailtool-1-0-identity-first-sessions/",
+      "title": "TrailTool 1.0: Identity-First Sessions for CloudTrail",
+      "description": "After a round of improvements, I’ve tagged TrailTool 1.0. It’s backwards incompatible, but hopefully more stable. The motivation for these changes is the AWS announcement around OAuth support for the AWS MCP server . OAuth/MCP seems like where “agent identity” is trending for AWS-credentialed agents to me. AWS added a new CloudTrail field for OAuth MCP-based sessions - SignInSessionArn in userIdentity.sessionContext . My original session grouping strategy for CLI/SDK sessions using time-based windowing (i.e. approximating) wasn’t ideal. As I started to unravel the changes needed, I ran into a problem - time-based windowing was baked into my primary key (thanks DynamoDB). I used Claude Mythos and Codex to help work through the rewrite. I used the backwards incompatibility as an opportunity to introduce other improvements, orchestrated with a new issue-flow skill . Rewriting session aggregation TrailTool 1.0 is based on the Identity-First Session Model . It’s complicated, but the gist is",
+      "date": "2026-08-12"
+    },
+    {
+      "link": "https://engseclabs.com/blog/iam-agent-proxy/",
+      "title": "Credential isolation and least privilege for AWS agents",
+      "description": "Two problems come up every time you give an AI agent AWS access: the agent has exfiltratable credentials, and you have to guess what permissions it needs in the form of an IAM policy. iam-agent-proxy is an HTTPS proxy for AWS CLI/SDK calls that validates requests using fake AWS keys and re-signs with real credentials. And because the proxy intercepts every request, it can resolve each one to an IAM action string, generate, and even enforce a least-privilege policy from what the agent actually called. Getting started Start the proxy with whatever AWS profile has the permissions your agent needs: AWS_PROFILE = my-real-profile iam-agent-proxy In a second terminal, point the agent at it: export AWS_PROFILE = iam-agent-proxy export HTTPS_PROXY = http://localhost:8080 The agent gets proxy-issued fake keys — no IAM identity behind them: { \"Version\" : 1 , \"AccessKeyId\" : \"AKIAPROXY0000000001\" , \"SecretAccessKey\" : \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" , \"Expiration\" : \"2026-05-08T15:00:00",
+      "date": "2026-05-08"
+    }
+  ]
+}

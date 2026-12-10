@@ -1,0 +1,23 @@
+{
+  "url": "https://www.ppppp.dev/rss/",
+  "posts": [
+    {
+      "link": "https://www.ppppp.dev/fenwick-tree/",
+      "title": "Fenwick tree",
+      "description": "What is a Fenwick tree? I raise you a better one, who is Fenwick I imagine Fenwick tree to be another version of LSM tree in database (wow, my database background still affecting me), but it doesn't grow It doubles every layer as there are data coming in, the differences is that how it is organizing the data It uses this weird trick: class Fenwick: \"\"\"1-indexed Binary Indexed Tree for prefix sums.\"\"\" def __init__(self, n: int): self.n = n self.tree = [0] * (n + 1) def add(self, i: int, delta: int) -> None: # Walk up: every node whose block covers index i while i <= self.n: self.tree[i] += delta i += i & -i the i += i & -i trick to find the closest block/node that you should be adding it to, and as you can see it walks up/propagate upwards This is a clever way to do prefix sum, where you will need to find sum of range x or x - y making it easier if you just subtract the left and right to get the sum of that range. The runtime should be O(logn) for querying, and updating the sum of a ran",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://www.ppppp.dev/1851-minimum-interval-to-include-each-query/",
+      "title": "1851. Minimum Interval to Include Each Query",
+      "description": "class Solution: def minInterval(self, intervals: list[list[int]], queries: list[int]) -> list[int]: left = intervals[:] # Sorting the intervals by the left left.sort() tq = [] for i, n in enumerate(queries): tq.append((n, i)) tq.sort(key=lambda x: x[0]) output = [-1] * len(queries) h = [] heapq.heapify(h) # keeping track o fthe current interval index that is already in the heap, since we can reuse the intervals for each selecrtion of the intevals for the queryies interval_idex = 0 for j in tq: q, idex = j while interval_idex < len(left) and left[interval_idex][0] <= q: size = left[interval_idex][1] - left[interval_idex][0] + 1 heapq.heappush(h, (size, left[interval_idex][0], left[interval_idex][1])) interval_idex += 1 while len(h) > 0 and h[0][2] < q: heapq.heappop(h) if len(h) > 0: output[idex] = h[0][0] return output Here is the solution to the problem.The flow of this code: we know that we need to find the range of intervals that match the current query, in the following format: lef",
+      "date": "2026-10-12"
+    },
+    {
+      "link": "https://www.ppppp.dev/fun-pet-zsh-theme/",
+      "title": "Fun Pet Zsh theme",
+      "description": "I complain a lot. Mostly at my terminal. Why doesn't it tell me I need to rebase? Why can't it just show me what changed? Why do I have to type out a command every single time I want to see the state of my own repo? Every time I run git status , I question myself. Every time I rebase, I wonder why I had to check first. The information is right there; git knows it. My prompt just doesn't say anything. On top of that, my terminal was bland. So I decided to try building my own zsh theme. I have very limited design experience, and building zsh theme. The goal was simple: keep the moving parts separate (the core code, the ranks, the configuration), and treat everything else as UI. Most of the real work turned out to be picking colors and finding Unicode symbols that display correctly in every terminal. Emoji were out; they rendered inconsistently and looked like too much. What it does The prompt is two lines. The top line shows a pet, and the bottom line shows where I am: ◆ Chaos Pirate Bea",
+      "date": "2026-10-03"
+    }
+  ]
+}

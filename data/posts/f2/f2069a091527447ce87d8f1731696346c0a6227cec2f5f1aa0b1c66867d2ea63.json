@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.hboeck.de/feeds/index.rss2",
+  "posts": [
+    {
+      "link": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "title": "How I almost found the eMudhra d=4 Private Key",
+      "description": "Recently, it was discovered that the private keys belonging to multiple issuing certificates from the certificate authority eMudhra were insecure . While there have been plenty of security incidents affecting WebPKI certificate authorities in the past, something like that has never happened before: a full compromise of private keys able to issue trusted web certificates. The issue itself is easy to understand. The affected keys use the ECDSA algorithm, a commonly used signature algorithm based on elliptic curves, with the curve p384r1. We do not need to understand anything about elliptic curves to understand this vulnerability. It is sufficient to understand that an ECDSA private key is simply an integer number that we call d . Usually it's a large number. The affected eMudhra keys, however, were small, one of them was simply \"4\", the others were all small enough to fit into a single byte. I am developing a tool named badkeys that identifies insecure cryptographic public keys. Finding",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://blog.hboeck.de/archives/909-Mixing-up-Public-and-Private-Keys-in-OpenID-Connect-deployments.html",
+      "title": "Mixing up Public and Private Keys in OpenID Connect deployments",
+      "description": "I am developing a tool to check cryptographic public keys for known vulnerabilities called badkeys . During the Q&A session of a presentation about badkeys at the German OWASP Day , I was asked whether I had ever used badkeys to check cryptographic keys in OpenID Connect setups. I had not until then. OpenID Connect is a single sign-on protocol that allows web pages to offer logins via other services. Whenever you see a web page that offers logins via, e.g., your Google or Facebook account, the technology behind it is usually OpenID Connect. An OpenID Provider like Google can publish a configuration file in JSON format for services interacting with it at a defined URL location of this form: https://example.com/.well-known/openid-configuration (Google's can be found here .) Those configuration files contain a field \"jwks_uri\" pointing to a JSON Web Key Set (JWKS) containing cryptographic public keys used to verify authentication tokens. JSON Web Keys are a way to encode cryptographic key",
+      "date": "2025-02-25"
+    },
+    {
+      "link": "https://blog.hboeck.de/archives/908-Private-Keys-in-the-Fortigate-Leak.html",
+      "title": "Private Keys in the Fortigate Leak",
+      "description": "A few days ago, a download link for a leak of configuration files for Fortigate/Fortinet devices was posted on an Internet forum. It appears that the data was collected in 2022 due to a security vulnerability known as CVE-2022-40684. According to a blog post by Fortinet in 2022 , they were already aware of active exploitation of the issue back then. It was first reported by heise , a post by Kevin Beaumont contains further info. What has not been widely recognized is that this leak also contains TLS and SSH private keys. As I am developing badkeys , a tool to identify insecure and compromised keys, this caught my attention. (The following analysis is based on an incomplete subset of the leak. I may update the post if I get access to more complete information.) The leaked configurations contain keys looking like this (not an actual key from the leak): set private-key \"-----BEGIN ENCRYPTED PRIVATE KEY----- MIGjMF8GCSqGSIb3DQEFDTBSMDEGCSqGSIb3DQEFDDAkBBC5oRB/b9iViG5YoFmw 03T1AgIIADAMBggqh",
+      "date": "2025-01-17"
+    }
+  ]
+}

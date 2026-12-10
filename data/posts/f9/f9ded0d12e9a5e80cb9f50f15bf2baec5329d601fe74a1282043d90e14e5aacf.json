@@ -1,0 +1,23 @@
+{
+  "url": "https://fred.glass/feed/",
+  "posts": [
+    {
+      "link": "https://fred.glass/tool-design/",
+      "title": "Tool Design",
+      "description": "I’ve spent the last few months building a conversational agent focused on improving discovery and reducing the support burden. I know what you’re thinking… another chatbot is exactly what the world needed. You’re welcome. In any case, it has been fun operating at the cutting edge of this AI summer , though development has been a rollercoaster, with traditional software engineering and all its rigour replaced with stochastic parrots and the prompt alchemy that feeds them. Like the agentic latency problems encountered , finding the right tool abstractions proved challenging and required several rounds of iteration. To help others who are exploring this space, I've collated some pithy guidelines for designing toolsets based on my (limited) experience and the (minimal) literature available. Simple Tools should be simple . Avoid cognitive leaps that make it difficult to know when and how to use them. Litmus test: could a human without any expertise use the tool effectively? Prefer concise d",
+      "date": "2025-12-30"
+    },
+    {
+      "link": "https://fred.glass/slow-agents/",
+      "title": "Slow Agents",
+      "description": "We recently upgraded from a RAG workflow to a fully agentic system. We saw significant gains in quality, but unfortunately there is no such thing as a free lunch and our median response time dropped from 3.5s to 14s. This degradation came from tool usage and a model swap from Gemini Flash 2.0 to Claude Sonnet 4 (slower but significantly stronger agentic capabilities). The response time was deemed unsatisfactory for our use case (interactive chatbot), so we kicked off an investigation into how we could reduce it to 7-9s. If you cannot measure it, you cannot improve it: we set up the highest fidelity environment possible and repeated experiments to control for LLM indeterminism and load variability on the model provider's end. We quickly came to the conclusion that output tokens were the bottleneck. As per OpenAI , a 50% reduction in input tokens results in only a 1-5% reduction in latency, whilst the same reduction in output tokens results in a ~50% reduction in latency. This aligns wit",
+      "date": "2025-10-19"
+    },
+    {
+      "link": "https://fred.glass/imperfect-network-calls/",
+      "title": "Imperfect Network Calls",
+      "description": "I recently audited our estate and noticed many inconsistencies in how we make service calls. Who knew there could be such variation for a commonplace task? Some pitfalls include... No Logging No Metrics No Retry Strategy No Response Validation Inconsistent Error Handling No Correlation ID Propagation No Logging In particular, pre-request and post-response logging. Many times I have been debugging a production issue and found it difficult to know what the state of execution was. Did the code reach this point? Did it hang on this network request? Without sufficient logging, these questions can be a pain to answer. Even when the logs are there, contextual information is frequently missing, e.g., request duration and status codes. Consider adding this in a structured way (using structlog in Python) so that the info can be easily parsed if needed. No Metrics Metrics, another pillar of observability. These should be published by default, not in reaction to a production issue. The bare minimu",
+      "date": "2025-05-13"
+    }
+  ]
+}

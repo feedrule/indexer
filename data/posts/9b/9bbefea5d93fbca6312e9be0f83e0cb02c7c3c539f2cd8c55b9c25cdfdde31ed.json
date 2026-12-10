@@ -1,0 +1,23 @@
+{
+  "url": "https://clehaxze.tw/atom.xml",
+  "posts": [
+    {
+      "link": "https://clehaxze.tw/gemlog/2026/11-04-practical-guide-on-out-of-tree-mitigations-on-linux.gmi",
+      "title": "Practical guide on out of tree mitigations on Linux",
+      "description": "Practical guide on out of tree mitigations on Linux My previous blog post was a quick one and a reader from Gemini sent me an email asking what exactly I did for implementing the mitigations. Thanks for asking and sorry for making you ask. This article should explain what is done and how to tweak the recipe. The core principle can be found in my much earlier article: Previous Article: OpenBSD is right on mitigations Principal: Least Privilege, Most Shenanigans I'll assume you are using systemd as the way for you to manage your services, as systemd has been the default of Ubuntu for more than 10 years. Some defenses can be easily implemented with OpenRC or SysV init too. Some would be 3rd party tools like firejail when systemd is not available, which I have much less experience with, or even a new enough (as in, within a few years) Linux kernel. And I am personally very unfamiliar with Docker. Also, critically, security is not one single thing. There's different ways your programs can b",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://clehaxze.tw/gemlog/2026/11-01-openbsd-is-right-on-mitigations-in-light-on-recent-wave-of-serious-vulnerabilities.gmi",
+      "title": "OpenBSD is right on mitigations (in light of recent wave of serious vulnerabilities)",
+      "description": "OpenBSD is right on mitigations (in light of recent wave of serious vulnerabilities) (I started writing this article during the cybersec events, but only had time to finish it now.) The past week has been crazy in cybersec, with several high-severity exploits. The PHP CVE-2026-109618/CVE-2026-109619 was nuts: a very low-level system in PHP was vulnerable, leading to pop-a-shell. Beyond that, libbrotli had CVE-2026-111497 that sits in the decompression path. ALMOST EVERY WEB FRAMEWORK eventually calls libbrotlidec for decompression -- that included Drogon, the C++ web framework I maintain. HOLY it sucks. My Gemini services were all affected by this bug. I asked my AI to read the exploit summary because there was too much noise for me to parse. The exploit is essentially a buffer overflow in the core decoder structure; then people (and their LLMs) found ways to either ROP or overwrite a callback pointer to eventually invoke system() . Poof, RCE. During the weekend, I spent my entire morn",
+      "date": "2026-11-01"
+    },
+    {
+      "link": "https://clehaxze.tw/gemlog/2026/10-19-deploying-on-openbsd.gmi",
+      "title": "Deploying on OpenBSD",
+      "description": "Deploying on OpenBSD Recently with some core changes happening to TLGS (the search engine I run on Gemini), deployment also moved from Ubuntu to OpenBSD -- for many reasons. Northwire Mail still runs on standard Linux because that's where I have the infra for serious data backup. But hardening applictions on Linux is a nightmare. It took me days, even with the help of LLMs, to figure out what exact syscalls it needs and what can be moved before sandbox enforcement (ex: OpenSSL lazy initializes so I need to warm it up and pray the behaviour doesn't change). Plus it's just a lot tricks and code to merely mimic what OpenBSD does by default. Moving to OpenBSD seems the righr decision! Well, is not all sunshine and rainbows. There's some issues that I have to overcome. Ultimately I think the benefit far outweighs the cons. Mitigations and default security You can read my previous article on what is possible on Linux if you try. Linux can do surprisingly well if you take care enabling and ev",
+      "date": "2026-10-19"
+    }
+  ]
+}

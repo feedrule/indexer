@@ -1,0 +1,23 @@
+{
+  "url": "https://www.joachim-breitner.de/blog_feed.rss",
+  "posts": [
+    {
+      "link": "https://www.joachim-breitner.de/blog/819-Vibe-coding_a_debugger_for_a_DSL",
+      "title": "Vibe-coding a debugger for a DSL",
+      "description": "Earlier this week a colleague of mine, Emilio Jesús Gallego Arias, shared a demo of something he built as an experiment, and I felt the desire to share this and add a bit of reflection. (Not keen on watching a 5 min video? Read on below.) What was that? So what did you just see (or skipped watching)? You could see Emilio’s screen, running VSCode and editing a Lean file. He designed a small programming language that he embedded into Lean, including an evaluator. So far, so standard, but a few things stick out already: Using Lean’s very extensible syntax this embedding is rather elegant and pretty. Furthermore, he can run this DSL code right there, in the source code, using commands like #eval . This is a bit like the interpreter found in Haskell or Python, but without needing a separate process, or like using a Jupyter notebook, but without the stateful cell management. This is already a nice demonstration of Lean’s abilities and strength, as we know them. But what blew my mind the firs",
+      "date": "2026-02-25"
+    },
+    {
+      "link": "https://www.joachim-breitner.de/blog/818-Seemingly_impossible_programs_in_Lean",
+      "title": "Seemingly impossible programs in Lean",
+      "description": "In 2007, Martin Escardo wrote a often-read blog post about “Seemingly impossible functional programs” . One such seemingly impossible function is find , which takes a predicate on infinite sequences of bits, and returns an infinite sequence for which that predicate hold (unless the predicate is just always false, in which case it returns some arbitrary sequence). Inspired by conversations with and experiments by Massin Guerdi at the dinner of LeaningIn 2025 in Berlin (yes, this blog post has been in my pipeline for far too long), I wanted to play around these concepts in Lean. Let’s represent infinite sequences of bits as functions from Nat to Bit , and give them a nice name, and some basic functionality, including a binary operator for consing an element to the front: import Mathlib.Data.Nat.Find abbrev Bit := Bool def Cantor : Type := Nat → Bit def Cantor.head (a : Cantor) : Bit := a 0 def Cantor.tail (a : Cantor) : Cantor := fun i => a (i + 1) @[simp, grind] def Cantor.cons (x : Bit",
+      "date": "2026-01-02"
+    },
+    {
+      "link": "https://www.joachim-breitner.de/blog/817-F91_in_Lean",
+      "title": "F91 in Lean",
+      "description": "Back in March, with version 4.17.0, Lean introduced partial_fixpoint , a new way to define recursive functions. I had drafted a blog post for the official Lean FRO blog back then, but forgot about it, and with the Lean FRO blog discontinued, I’ll just publish it here, better late than never. With the partial_fixpoint mechanism we can model possibly partial functions (so those returning an Option ) without an explicit termination proof, and still prove facts about them. See the corresponding section in the reference manual for more details. On the Lean Zulip , I was asked if we can use this feature to define the McCarthy 91 function and prove it to be total. This function is a well-known tricky case for termination proofs. First let us have a brief look at why this function is tricky to define in a system like Lean. A naive definition like def f91 (n : Nat) : Nat := if n > 100 then n - 10 else f91 (f91 (n + 11)) does not work; Lean is not able to prove termination of this functions by i",
+      "date": "2025-09-03"
+    }
+  ]
+}

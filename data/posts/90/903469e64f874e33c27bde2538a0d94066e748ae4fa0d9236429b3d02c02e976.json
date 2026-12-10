@@ -1,0 +1,23 @@
+{
+  "url": "https://ejona.ersoft.org/full.atom",
+  "posts": [
+    {
+      "link": null,
+      "title": "Building Byte-identical MS-DOS 4.00",
+      "description": "MS-DOS 4.00 was open sourced by Microsoft a few years ago. But the sources are corrupted and the git repo is not configured correctly. I saw people having instructions like manually converting line endings, even though git can do that more easily and also won’t show the file changed. And nobody seemed interested in a byte-identical build to the production release. For starters, let’s configure git. Assuming you’ve already cloned https://github.com/microsoft/MS-DOS.git to local disk, in .git/info/attributes (which is like .gitattributes, but not checked in): *.ASM text eol=crlf *.BAT text eol=crlf *.H text eol=crlf *.INC text eol=crlf *.INI text eol=crlf *.MSG text eol=crlf *.PRT text eol=crlf *.SKL text eol=crlf GRAPHICS.PRO text eol=crlf LOCSCR text eol=crlf MAKEFILE text eol=crlf USA.INF text eol=crlf ZERO.DAT text eol=crlf When the line endings change, the working directory is not immediately changed yet won’t show up with git status or be changed by git checkout . I deleted the fil",
+      "date": "2026-09-20"
+    },
+    {
+      "link": null,
+      "title": "Nexus 7 (2013) postmarketOS Install",
+      "description": "The Nexus 7 (2012) was the first tablet I liked a tablet. The small size meant it was similar to a small book and easy to carry (and can fits in men’s jeans front and back pockets). The follow-up Nexus 7 (2013; a.k.a. 2nd gen) was the same but much better hardware (better screen, flash, RAM). To this day I still use the device for e-book reading, but the OS is woefully out-of-date. I’ve been wanting to play with postmarketOS. The 2012 tablet is in pmOS’s community category ( pmOS device asus-grouper ) so it’d be the better candidate, but the one I quickly found wouldn’t turn on after charging. The screen just flashed garbage for a split-second. (Of course, trying now has it booting…) So I tried my hand with the 2013 tablet which is in pmOS’s testing category ( pmOS device asus-flo ). The pmOS chipset Qualcomm APQ8064 page also had some info. I first installed TWRP using the “Fastboot install method” to backup the system. This worked well, as did using USB-OTG with a USB thumb drive for",
+      "date": "2025-10-05"
+    },
+    {
+      "link": null,
+      "title": "Using GPT on eMMC with ODROID-C2",
+      "description": "I wanted to use UEFI with ODROID-C2 and while that is possible with U-Boot on MBR, bootctl install doesn’t work and I lose out on systemd-gpt-auto-generator figuring out the partitions for the specific install. Unfortunately, the bootloader on ODROID-C2 is written to sector 1 which conflicts with the GPT header . Some other boards include SPI flash or the SoC supports eMMC boot0. But testing showed that boot0 didn’t work on the Amlogic S905/GXBB (and this is confirmed by U-Boot’s Amlogic docs ). (It’s also not fun/interesting to mix two of eMMC, SD, or USB for booting.) Introduction A normal GPT disk has an MBR on sector 0, GPT header on sector 1, and the GPT table entries on sectors 2-33. The MBR and GPT header can’t be adjusted, but the GPT table entries can be moved or changed in size. The specification says “A minimum of 16,384 bytes of space must be reserved for the GPT Partition Entry Array,” which is why 32 sectors are used when the sector size is 512. In practice, smaller sizes",
+      "date": "2025-08-05"
+    }
+  ]
+}

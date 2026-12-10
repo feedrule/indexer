@@ -1,0 +1,23 @@
+{
+  "url": "https://gergelykalman.com/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://gergelykalman.com/CVE-2024-40842-xprotectremediatordubrobber-infoleak-on-macos.html",
+      "title": "XProtectRemediatorDubRobber infoleak on macOS (CVE-2024-40842)",
+      "description": "JBO reached out to me, and as it turns out we have collided on the bug I was about to publish, so I won't be doing that until this is cleared up. Instead of that, I will post about a few other things that were already fixed by Apple. The first one of these is an info-leak in XProtectRemediatorDubRobber . This is a fairly trivial (and lame) bug, but it's ideal for a quick blogpost so here it is. Background XProtectRemediatorDubRobber as the name suggests is the remediator binary for the DubRobber malware family. Basically this binary is invoked when a DubRobber infection is detected. I think. The details don't matter all that much, what we need to know is this: It has the entitlement com.apple.private.tcc.allow with kTCCServiceSystemPolicyAllFiles . In case you're unfamiliar, this is the coveted Full Disk Access ( FDA ) entitlement that is equivalent to a TCC bypass . The bug The bug is dead simple . This privileged binary relies on libmagic and Launch Constraints allow us to run it. Si",
+      "date": "2026-07-10"
+    },
+    {
+      "link": "https://gergelykalman.com/state-of-the-apple-security-bounty-program.html",
+      "title": "State of the Apple Security Bounty program",
+      "description": "UPDATE: JBO reached out to me, and as it turns out we have collided on the bug I was about to publish, so I won't be doing that until this is cleared up. However, I will publish about some others bugs, so stay tuned. Introduction I really meant to write a new post about a bug for you guys today, but while doing that I ended up discussing TCC and that led me on a tangent about the \"recent\" changes to the ASB. This is something I wanted to talk about for a while, but I've been busy and waiting for Apple to come out with some clarifications. That hasn't happened yet. I will try to finish the writeup of utmpxpl (CVE-2026-20631) tomorrow, but I have to get this out of my system today. Think of this post as us working through some stuff together. Like group therapy, but less sad. This post won't be a technical one, but it should be interesting to you if you do bug bounties. After all, we all know that it doesn't matter how cool your research is if the vendor is unwilling to pay a fair price",
+      "date": "2026-07-09"
+    },
+    {
+      "link": "https://gergelykalman.com/corrections-regarding-rename.html",
+      "title": "Corrections regarding rename()",
+      "description": "While researching the filesystem training I came across a particularly bad example I have given in my talks and slides about how rename() works, and I felt it's prudent that I own up to this mistake and publish the correction. TL;DR: My provided example of rename(\"./a\", \"./b\") is NOT racy. It is a special case of rename() that is actually (sort of) secure, more on that below. Absolute path rename() s are unaffected: (like rename(\"/Users/test/tmp/a\", \"/Users/test/tmp/b\") ). Relative path renames are unaffected if there is an attacker-controlled subdirectory in CWD (like rename(\"./tmp/a\", \"./tmp/b\") ). In this case if tmp is attacker controlled, the race is still there. It's important to note that . does not result in an actual path resolution, at least not in my latest tests. There are caveats to this as well, more on that below. All in all, I have made the unfortunate mistake of using this special case example that is - quite infuriatingly - a rare case that is not exploitable in real",
+      "date": "2025-03-23"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.davidedmundson.co.uk/feed/",
+  "posts": [
+    {
+      "link": "https://blog.davidedmundson.co.uk/blog/malware-found-disguised-as-3rd-party-plasma-extension-neonova-wallpaper/",
+      "title": "Malware found disguised as 3rd party Plasma Extension: Neonova wallpaper",
+      "description": "It has been brought to the attention of the KDE security team that NeoNova Animated Wallpaper ( https://github.com/abbygraceton1992/NeoNova-KDE-Wallpaper ) is shipping malware. This report came from Serg Star who spotted it reviewing this code. It's great that we have people spotting this stuff, though it may be too late for some. The Malware The package looks very legit, its an animating wallpaper that works as advertised, they even did later commits on top adding configuration options! However since the initial commit the code has been shipping hidden malware. A script (hidden in a base64 string in a base64 string) makes a web request to download an \"image\", which is another bash script which in turn downloads a libary .so file into \".config/Plasma6Library.so\" and launches it via LD_PRELOAD=~/.config/Plasma6Library.so sleep 999999 The payload thus far looks like this: https://github.com/BishopFox/sliver which is designed to allow remote control. If you have installed this wallpaper,",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://blog.davidedmundson.co.uk/blog/whats-happening-in-kde-remote-desktop-improved-unattended-mode-and-more/",
+      "title": "What’s Happening In KDE Remote Desktop – Improved Unattended Mode and More",
+      "description": "Remote desktop has been one of the weaker areas of the transition to Wayland. There's a lot of software written exclusively for X that has a direct Wayland equivalent. Within KDE, we already have a Plasma-native RDP and VNC solution for Wayland, but we're aware that it hasn't yet reached the level we want it to. Throughout the path to Plasma 6.8 it has been an area of focus, with contributions from me, Shouvik Kar, Nick Haghiri, Oliver Beard and Wensheng Tang. Improved Unattended mode There are a few different use cases for remote desktop: Support Mode This is the typical remote session. You see exactly the same thing on the remote client as on the host, with the contents matching the size of the monitors on the host machine. This is great when there's someone at the host machine and someone else remoting in, and you want to work together while both seeing the same content. Unattended mode The above mode isn't so great when there's just you. If I'm connecting to my home PC from a tiny",
+      "date": "2026-08-25"
+    },
+    {
+      "link": "https://blog.davidedmundson.co.uk/blog/wayland-and-kgamma/",
+      "title": "Wayland pain points – kgamma",
+      "description": "In the feedback about dropping X11 support, one very surprisingly common comment is from users saying they \"need\" kgamma, a simple tool that allows the user to adjust the gamma, red, blue and green that gets drawn to the screen operating directly on the X server. On our Wayland session we have colour management that blows simple gamma adjustment out of the water, so on the face of it it seems weird that this would come up. However at the same time, I get it. ICC profiles are very confusing and it's not the same as a few basic sliders that anyone can understand. We want people to have the best transition to Wayland we can offer and this is a relatively easy fix. The new tool I have made a simple tool that edits the relevant part of an ICC profile - VCGTs. \"VCGT (Video Card Gamma Table): An optional, private tag inside an ICC file that stores 1D grayscale/gamma curves loaded directly into your graphics card's hardware Look-Up Table (LUT).\" That's a lot of fancy terms, but the key point i",
+      "date": "2026-08-03"
+    }
+  ]
+}

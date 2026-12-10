@@ -1,0 +1,23 @@
+{
+  "url": "https://ummit.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://ummit.dev//posts/Linux/desktop/hyprland-fixes/",
+      "title": "Hyprland 視窗邊框錯位、Google Meet 彈窗干擾與螢幕分享卡頓完整修復指南",
+      "description": "在日常使用 **Hyprland 0.57（Lua 設定檔 `hyprland.lua`）** 搭配 Proton VPN、Zoom 與 Brave（Google Meet）時，很容易遇到幾個非常影響開會體驗的小問題： 1. **Proton VPN / Zoom 的 Hyprland 邊框比實際視窗還大**，視窗只縮在左上角。 2. **Google Meet 每次切換分頁就自動彈出子母畫面（Auto PiP）**。 3. **螢幕分享時頂部的 `is sharing your screen.` 橫幅擋在畫面上**，還會被一起分享出去。 4. **一個 Workspace 開超過 2 個視窗太擠**，希望第 3 個視窗自動開到新的空白 Workspace。 5. **按分享螢幕時 `Select what to share` 連續彈出好幾次**，且對方看螢幕分享畫面一頓一頓的。 6. **Vesktop 無法在 Wayland 直播 / 一直卡在 `DTLS Connecting` 黑畫面**。 7. **`SUPER + C` 關掉最後一個視窗後留在空 Workspace**，希望能自動跳回上一個有視窗的 Workspace。 這篇文章整理這七個問題的成因與完整解法。 --- ## 環境資訊 - **WM / Compositor**：Hyprland `0.57.2`（使用新版 Lua 設定 `~/.config/hypr/hyprland.lua`） - **Portal**：`xdg-desktop-portal-hyprland` + PipeWire - **瀏覽器**：Brave（Wayland） --- ## 1. 修復 Proton VPN 與 Zoom 邊框比視窗還大的問題 ### 原因 這並不是 Hyprland 邊框壞掉，而是 **Tiling（平鋪）與固定尺寸視窗的衝突**。 像 **Proton VPN**（GTK 固定尺寸視窗）與 **Zoom**（登入視窗、彈出選單、分享工具列）會拒絕被平鋪視窗管理器強行拉大。Hyprland 仍會把整個 Tile 的範圍畫上邊框，但 App 本身只願意在左上角繪製自己的固定大小，導致邊框內出現一大塊空白。 ### 解法 先透過 `.desktop` 檔或 `hyprctl clients` 確認實",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://ummit.dev//posts/Mobile/youtube-revanced-403/",
+      "title": "YouTube 睇到一半卡死、得返 480p：googlevideo HTTP 403 追查全紀錄",
+      "description": "## 一句話結論 ReVanced 的 Spoof video streams 用咗 `Android Reel (no auth)` 做預設 client。 播放中途，YouTube 開始對播放器每一個新 byte-range 請求回 HTTP 403（`er.2004`）， ExoPlayer 當成可重試錯誤，一路 retry，所以畫面凍結但唔會出 loading spinner。 有時更會卡在 480p，揀唔到更高。 將 client 改成 `visionOS` 之後，同一網絡、同一部機、同一條片，403 次數變成 0。 --- ## 症狀 - 開片正常，播大約一分鐘（或四分之一）之後停住。 - 拉時間軸、或者連續「跳跳跳」之後，卡住好長時間。 - 卡住時冇 buffering spinner，只有靜止畫面。 - 有時自動得 480p，畫質選單揀極都轉唔到。 - YouTube 同 YouTube Music 都有同樣情況。 ## 環境 | 項目 | 值 | |---|---| | 裝置 | Google Pixel 9a (tegu) | | 系統 | Android 17 | | Profile | Daily（Android user 11） | | YouTube | ReVanced 20.40.45 | | YouTube Music | ReVanced 8.40.54 | | ReVanced Patches | 6.2.1 | | ReVanced Manager | 2.6.0 | | microG | 0.3.13.2 | | 網絡 | Wi-Fi，5 GHz，`VALIDATED` | | Private DNS | `dns.adguard-dns.com` | | VPN | 未啟用 | ## 版本記錄 全部由 `adb shell dumpsys package ` 及 App 內 `ReVanced → About` 取得（2026-11-27 14:50 HKT）： | 套件 | versionName | versionCode | 狀態（Daily） | 備註 | |---|---|---:|---|---| | `app.revanced.android.youtube` | 20.40.45 | 1557278144",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://ummit.dev//posts/Others/agent-skills-i-use/",
+      "title": "The Agent Skills I Use, With Links to Every Repo",
+      "description": "Agent skills are small folders with a `SKILL.md` file. Claude Code reads the file and loads the instructions when a task matches. I use a handful of them every day, and a few more sit installed for the odd job. This post groups them by what they are for, with one link to the repository that ships each group. | Skill | Group | What it does | |---|---|---| | humanizer | Writing | Rewrites text so it reads less like a chatbot wrote it | | lieflat-less-ai-tone | Writing | Rewrites only the AI-style patterns on its list, leaving the rest word for word | | humanizer-zh-tw | Writing | Polishes Chinese text, removing filler and formulaic phrasing while keeping the facts and voice | | ponytail | Code | Pushes toward the smallest working change, with review, audit, debt, gain, and help modes | | deep-research | Academic | Multi-agent research pipeline, from a quick brief to a systematic review | | academic-paper | Academic | Paper planning, revision, abstracts, literature reviews, citation check",
+      "date": "2026-10-26"
+    }
+  ]
+}

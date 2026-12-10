@@ -1,0 +1,23 @@
+{
+  "url": "https://amitp.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://amitp.blogspot.com/2026/11/find-files-anywhere-updated-for-2026.html",
+      "title": "Find files anywhere, updated for 2026",
+      "description": "Back in 2017 I posted my emacs set up for finding files globally . I tend to work with lots of small projects instead of mainly with one at a time. When I use find-file I have to switch folders quite often. If I've already opened the file I can use switch-to-buffer , but then I have to remember whether I have the file open. If I've opened it recently I can use recentf . If I'm opening something in the same project I can use project-find-file . But a lot of times it's easier to use something based on locate , like icicle-locate or consult-locate . But locate is too broad. I want to find one of my files, not one of the files on my disk. I essentially want to treat my home folder as one big project. In 2014 I was using helm ; in 2016 I had switched to ivy; now I use the vertico+marginalia stack. I'm posting the updated code here: Find files globally 1. Make a list of files The locate command on Linux and the mdfind -name command on Mac produce a list of filenames on the disk that match so",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://amitp.blogspot.com/2025/03/emacs-tree-sitter-custom-highlighting-3.html",
+      "title": "Emacs Tree-sitter custom highlighting, part 3",
+      "description": "In the part 2 I described how, for a particular project with certain naming conventions, I wanted to use emacs tree-sitter font-locking to highlight variables that might be used in the wrong context: I found a way to make it work for simple expressions but it was relying on regular expression matching rather than tree-sitter parse trees. I set a goal of handling these types of expressions: elevation_t[t] // good elevation_t[r] // bug elevation_t[t_from_r[r]] // good elevation_t[r_from_t[t]] // bug elevation_t[obj.t] // good elevation_t[obj.r] // bug elevation_t[t_from_r(r)] // good elevation_t[r_from_t(t)] // bug elevation_t[x.t_fn(x)] // good elevation_t[x.r_fn(x)] // bug elevation_t[x.t_arr[i]] // good elevation_t[x.r_arr[i]] // bug elevation_t[(t)] // good elevation_t[(r)] // bug What are my options for using tree-sitter to handle more cases? I decided to try the :pred feature of tree-sitter font lock. Using M-x treesit-explore-mode , I learned that the subscript expression looks li",
+      "date": "2026-08-16"
+    },
+    {
+      "link": "https://amitp.blogspot.com/2025/03/emacs-tree-sitter-custom-highlighting-2.html",
+      "title": "Emacs Tree-sitter custom highlighting, part 2",
+      "description": "In the part 1 I described my initial attempt at customizing font-lock using Emacs 29 tree-sitter. Regular font locking uses regular expression matching. Tree sitter allows combining regular expression matching with parse tree matching, like \"variable declaration\" or \"function call\". The ideas I came up with were mostly things that I could have implemented with regular expressions alone, but I wanted to experiment with the tree sitter approach. Here's the effect of conventional highlighting, using color for keywords and other syntax: Screenshots showing the use of color for syntax highlighting I wanted to instead mark variable names. In some projects I'm working with geometry, and I sometimes make mistakes putting the wrong variables together. I decided to mark horizontal and vertical variables differently. First, I defined a regular expression to guess that a variable represents something \"horizontal\": ( defvar amitp/regexp-horizontal-identifiers ( rx (seq string-start ( or \"x\" \"dx\" \"w",
+      "date": "2026-08-16"
+    }
+  ]
+}

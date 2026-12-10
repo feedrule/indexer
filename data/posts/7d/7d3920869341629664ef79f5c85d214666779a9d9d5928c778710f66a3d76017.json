@@ -1,0 +1,23 @@
+{
+  "url": "https://www.jimmybogard.com/rss/",
+  "posts": [
+    {
+      "link": "https://www.jimmybogard.com/automapper-17-0-and-mediatr-15-0-released/",
+      "title": "AutoMapper 17.0 and MediatR 15.0 Released",
+      "description": "Today I pushed out AutoMapper 17.0.0 and MediatR 15.0.0. Both are major releases for .NET 11, and in both libraries the main change is which versions of .NET they target. .NET 11 support Both packages now target .NET 11: AutoMapper: .NET 10, .NET 11, .NET Standard 2.0 and .NET Framework 4.7.1 MediatR: .NET 10, .NET 11, .NET Standard 2.0 and .NET Framework 4.6.2. MediatR.Contracts still only targets .NET Standard 2.0. The net8.0 and net9.0 builds are gone. .NET 8 and .NET 9 both reached end of support on November 10, 2026, so I'm no longer building and testing against them. That doesn't mean you can't use these releases on .NET 8 or 9. Both packages still include a .NET Standard 2.0 build, so apps on those versions can install them and get that build instead. I'd still recommend moving to .NET 10 or later. For MediatR, the .NET Standard 2.0 build has the same public API. For AutoMapper, it doesn't include some default interface implementations, so if you implement AutoMapper.Execution.I",
+      "date": "2026-11-12"
+    },
+    {
+      "link": "https://www.jimmybogard.com/automapper-16-3-0-and-15-1-4-released-with-security-fixes/",
+      "title": "AutoMapper 16.3.0 and 15.1.4 Released with Security Fixes",
+      "description": "Today I pushed out AutoMapper 16.3.0 and 15.1.4. Both releases fix two security issues, so if you're on either 16.x or 15.x, you should upgrade. Security Back in March, 16.1.1 fixed a denial of service issue where mapping a deeply nested, self-referential object graph could exhaust the stack ( GHSA-rvv3-g6hj-g44x ). The fix applied a default MaxDepth of 64 to self-referential maps, and setting MaxDepth yourself was the recommended mitigation. It turned out that several mapping paths still didn't enforce MaxDepth . Mapping deeply nested data through any of them could still throw a StackOverflowException . You can't catch that exception, so it takes down the whole process. Constructor parameters ( GHSA-6vhm-j9h7-f9gh ). When the destination is built through its constructor, as with positional records, MaxDepth was ignored completely. That held for both the default and an explicit value. Thanks to @mcambria , who found it while writing a test to confirm the MaxDepth mitigation actually wo",
+      "date": "2026-11-05"
+    },
+    {
+      "link": "https://www.jimmybogard.com/vertical-slice-architecture-webinar/",
+      "title": "Vertical Slice Architecture Webinar",
+      "description": "Next month I'm hosting a free webinar on Vertical Slice Architecture, DDD, and how they fit in with AI-assisted development. I, like a lot of developers, have embraced AI assistance for designing and building systems. While these tools can accelerate the creation of code, they don't necessarily create malleable or maintainable code. This has real-world impacts on the systems we build - burning tokens on long review cycles, introducing bugs, or simply complexity, rather than value-add features. In this webinar, I'll show how VSA can shorten those cycles by reducing side-effects and coupling in your systems. The webinar is next month (August 20th) and you can register for free here: Vertical Slice Architecture: Effective Guardrails for AI Development Hope to see you there!",
+      "date": "2026-07-23"
+    }
+  ]
+}

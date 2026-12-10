@@ -1,0 +1,23 @@
+{
+  "url": "https://jamesoswald.dev/index.xml",
+  "posts": [
+    {
+      "link": "http://jamesoswald.dev/posts/defdel3/",
+      "title": "def∇: An inductive∇ Macro",
+      "description": "Last week I looked at some basic “minification” using a small self-reference macro def∇ in Lean 4. This went so well that I started wondering if I could extend the idea to inductive type constructors. Could I create an inductive∇ that lets constructors refer to the type being defined with ∇ ? In the first post, I defined a simple formula type: inductive Formula where | atom : String → Formula | neg : Formula → Formula | conj : Formula → Formula → Formula That is a lot of Formula references. I want to write the same declaration with ∇ in their place:",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "http://jamesoswald.dev/posts/defdel2/",
+      "title": "def∇: A Drop In def∇",
+      "description": "Yesterday I looked at def∇ , a macro for Dyalog APL like self-referencing functions in Lean. Note Id like to thank my Lisp friend Armin for pointing out Lisp people have also been doing this since time immemorial, and pointing me to Paul Graham’s alambda from his book On Lisp where he does effectively the same thing in Common Lisp. (defmacro alambda (parms &body body) `(labels ((self ,parms ,@body)) #'self)) (alambda (n) (if (> n 0) (cons n (self (- n 1))))) Unfortunately, after using that version of def∇ in practice in a huge project beyond the toy examples I gave yesterday, I quickly realized its largest limitation: it is not a drop in replacement. It turns the body of the definition into a where helper, so proofs that rely on the original definition can break. The ∇ in the body refers to that helper, which closes over the explicit binders rather than calling the function being defined.",
+      "date": "2026-10-08"
+    },
+    {
+      "link": "http://jamesoswald.dev/posts/defdel/",
+      "title": "def∇: An APL-Style Self Reference Macro for Lean4",
+      "description": "I’ve been writing recursive functions over syntax trees a lot recently. I also like my Lean code to be concise, but as things start piling up, this becomes harder and harder. Take the following function over propositional logic formulas as an example: inductive Formula where | atom : String → Formula | neg : Formula → Formula | conj : Formula → Formula → Formula def depth : Formula → Nat | .atom _ => 1 | .neg c => 1 + depth c | .conj c d => 1 + max ( depth c ) ( depth d ) depth is recursive and depth is used three times in its own definition. This is fine for small functions, but it can become cumbersome for larger ones. This is an actual function over description logic syntax from a codebase im working on. (You don’t need to understand the details to see thats A LOT of polarize all all just to handle a pretty simple recursive traversal)",
+      "date": "2026-10-07"
+    }
+  ]
+}

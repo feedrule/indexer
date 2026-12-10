@@ -1,0 +1,23 @@
+{
+  "url": "https://abbbi.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://abbbi.github.io//plugin/",
+      "title": "virtnbdbackup - backup target plugins",
+      "description": "I’ve released a new version of virtnbdbackup . The new version adds a small plugin system layer that allows users to extend the backup targets by creating plugins. Past feature requests asked for backup to S3 or adding encryption features, which i dont need and do not want to maintain within the project scope. Users can now extend the utility with plugins. In the course of implementing this, i had the idea: why not create a plugin thats capable of streaming the backups to a proxmox backup server? This resulted in pypbs , a small python binding for libproxmox-backup-qemu0 that allows to store fixed index images on PBS using python. A first POC implementation of the plugin worked quite well, even tho i don’t know if its worth releasing. A better approach would be to use PBS dynamic index format, but then i might just add a small plugin that wraps the proxmox-backup-client CLI for doing this..",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "https://abbbi.github.io//sync/",
+      "title": "vmsync",
+      "description": "I’ve been asked a few times if it would be possible to use virtnbdbackup as some kind of “replication” utility, to keep cold standby virtual machines on other libvirt hosts. Usually i would tell to use underlying filesystem features (such as zfs send/recv, with incremental snapshots) to keep cold, standby copies on other hosts. As for qcow based virtual machines, using the dirty bitmaps is not only a valid feature to create backups, but to (incrementally) replicate virtual machines, too. I’ve released vmsync . A small golang utility that implements a simple replication tool using the NBD protocol to sync virtual machines to other hosts.",
+      "date": "2026-06-11"
+    },
+    {
+      "link": "https://abbbi.github.io//bl/",
+      "title": "virtnbdbackup 2.46 - bitlocker recovery keys",
+      "description": "I’ve released virtnbdbackup 2.46 which now attempts to extract the bitlocker recovery keys during backup. The windows domains need a working qemu agent installed during backup for this to work. Using the agent, it also extracts the available guestinfo (network config, OS version etc..) from the domain and stores it alongside with the backup.",
+      "date": "2026-03-20"
+    }
+  ]
+}

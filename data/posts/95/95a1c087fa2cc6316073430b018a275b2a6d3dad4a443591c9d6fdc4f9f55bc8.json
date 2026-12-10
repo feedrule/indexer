@@ -1,0 +1,23 @@
+{
+  "url": "https://www.kmjn.org/notes/recent.atom",
+  "posts": [
+    {
+      "link": "https://www.kmjn.org/notes/text_to_meowdio_models.html",
+      "title": "Text-to-meowdio models",
+      "description": "Unimpressed by AI Text-to-audio models take a text prompt as input, and generate audio as output. In principle they take any kind of prompt and generate any type of audio. If you re-prompt them with the same prompt but a different random seed, you should get a new example of audio for that prompt. But as you might imagine, any given text-to-audio model is not equally good at all kinds of audio: nature sounds, animal vocalizations, human vocalizations, music, etc. Furthermore, the range of output is wider in some cases than others: a given model may be able to produce a wide range of thunderclaps but have a relatively narrow range of bird chirps, or vice versa. Generative range analysis Some collaborators and I proposed a methodology for exploratory data analysis of the generative range of text-to-audio models, which is an aspect we don't think has been studied in much detail: Jonathan Morse, Azadeh Naderi, Swen Gaudl, Mark Cartwright, Amy K. Hoover, Mark J. Nelson (2025). Expressive ra",
+      "date": "2026-09-29"
+    },
+    {
+      "link": "https://www.kmjn.org/notes/microgpt_futhark_part3.html",
+      "title": "Porting microgpt to Futhark, Part III",
+      "description": "This is Part III of porting Andrej Karpathy's microgpt to the data-parallel language Futhark . Part I covered the forward pass, and Part II covered training and inference. Now: the external driver program and some benchmarks for how the port scales. At the end of Part II, the Futhark code didn't yet run on its own. Futhark compiles to standalone C or GPU kernels, but to run the pipeline, we need an external driver. The driver program The driver program is a Python script ( demo.py ). It downloads Karpathy's names.txt dataset (32,033 names), tokenizes characters into integers with a vocabulary of 27 (lowercase letters plus a delimiter token), serializes the data to Futhark's standard text format on stdin, and decodes the output tokens back to characters. On the Futhark side, a demo entry point bundles training and sampling into a single call: entry demo [ n_docs ][ max_doc_len ] ( vocab_size : i64 ) ( seed : i32 ) ( docs : [ n_docs ][ max_doc_len ] i64 ) ( doc_lens : [ n_docs ] i64 ) (",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://www.kmjn.org/notes/microgpt_futhark_part2.html",
+      "title": "Porting microgpt to Futhark, Part II",
+      "description": "This is Part II of porting Andrej Karpathy's microgpt to the data-parallel language Futhark . Part I covered the forward pass. Now: training and inference. This part of the port is more involved than Part I, and doesn't map as cleanly 1-to-1, so I won't blog every line of code like I did in Part I, just excerpts. The full code (so far) is on GitHub . Examples of things left out of this post include: some code to do random number generation in Futhark (it's not built in), and some data layout fiddling needed at Futhark external entry points. I note this at the top mostly because if you want to make a fair comparison of how concise the final result is compared to the Python original, you probably do need to take into account the extra bookkeeping that I partly gloss over. Model initialization The first thing is to initialize the model. Ok, this is also basically bookkeeping, but it's at least parallelized. Python: matrix = lambda nout , nin , std = 0.08 : [[ Value ( random . gauss ( 0 ,",
+      "date": "2026-07-28"
+    }
+  ]
+}

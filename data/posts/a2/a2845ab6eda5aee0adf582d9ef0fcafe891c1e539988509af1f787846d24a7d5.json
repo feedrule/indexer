@@ -1,0 +1,23 @@
+{
+  "url": "https://modern-sql.com/feed",
+  "posts": [
+    {
+      "link": "https://modern-sql.com/blog/2026-06/structured-primary-keys",
+      "title": "Structured Primary Keys",
+      "description": "Structured Primary Keys Sometimes I hit a wall when optimizing a client’s query. Over the years, I realized that most cases fall into two categories: (1) unreasonable expectations based on the cloud bill, not on the infrastructure’s power; (2) the primary key design. This article explains how primary keys can put tables into walled gardens so that the database schema falls apart into disconnected pieces, effectively disabling SQL’s set-based powers. I also suggest an alternative approach to primary key design and discuss its pros and cons. I use the term Structured Primary Keys to put emphasis on how it differs from natural and surrogate keys. Customers I’ll will use a small schema for a simple web shop in this article. Let’s start with the core of the customers table: CREATE TABLE customers ( name VARCHAR NOT NULL, email VARCHAR NOT NULL, /* more attributes */ /* TODO: PRIMARY KEY */ ) I kept it short as this article is not about the business attributes. 0 The two shown columns are ju",
+      "date": "2026-06-24"
+    },
+    {
+      "link": "https://modern-sql.com/blog/2026-05/order-by-history",
+      "title": "ORDER BY Has Come a Long Way",
+      "description": "Order by Has Come a Long Way a Limited support in union , except and intersect legs b Expressions must not contain selected columns The order by clause is surely one of the best-known SQL clauses. Yet there are a number of common misunderstandings that are worth clearing up. For that, I’ll walk you through the evolution of the order by clause in ISO/IEC 9075-2:2023—that is, the SQL standard. The 1980s In the beginning, 0 the order by clause had several limitations that were lifted later: (1) it could only refer to columns produced by the corresponding select clause; (2) it did not allow expressions; (3) it did not provide a direct syntax to control ordering of null values and (4) it was only allowed as the very last clause of a query. For example, the following query was invalid until ISO/IEC 9075-2:1999, because the order by clause refers to a non-selected column: SELECT a FROM t ORDER BY b You might wonder why the standard made it invalid to sort on something that is not selected. Bu",
+      "date": "2026-05-14"
+    },
+    {
+      "link": "https://modern-sql.com/blog/2026-03/order-equivalence-over-clause",
+      "title": "Order-Equivalent OVER Clauses",
+      "description": "Order-Equivalent Over Clauses a ⚡Order-equivalent over clause can produce different row orders b Apparently, the framing must be identical too to make over clauses order-equivalent At the heart of this article, there is a simple question: Will the following query always give the same numbering in both columns? SELECT ROW_NUMBER() OVER (ORDER BY x) , ROW_NUMBER() OVER (ORDER BY x) FROM ... I did not hide any relevant information. The two column definitions are absolutely identical. The problem becomes more obvious if I add example data that highlights the crucial point. SELECT ROW_NUMBER() OVER (ORDER BY x) , ROW_NUMBER() OVER (ORDER BY x) , t.* FROM (VALUES (1, 10) , (1, 20) ) t(x, y) Two rows have the same value in the column x , which is used in order by . And that brings us to the core of the question: Is the order of peer rows (equally ranked rows) the same across different over clauses? For example, if you sort chronologically in two over clauses, will the rows that happened at th",
+      "date": "2026-03-10"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.loicb.dev/blog/rss/all-feed.xml",
+  "posts": [
+    {
+      "link": "https://www.loicb.dev/blog/hot-reload-for-clojure-in-unity",
+      "title": "Hot Reload for Clojure in Unity",
+      "description": "One edit cost a full build MAGIC compiles Clojure to .NET DLLs at build time, with its command line nos . Unity loads those DLLs as plugins. Evolution of the MAGIC Compiler explains why the compiler runs at build time. From the end of 2022, the Unity package only loaded compiled DLLs. So the Editor had no compiler. To see one edit, a developer ran a full nos build , and Unity then reloaded all its assemblies. That is a slow loop for a language made for interactive development. Why the Editor and the player differ The Editor and a player do not have the same limits. The Editor runs on Mono, which has a JIT. So a compiler can run inside the Editor, and generate IL while the game runs. A player for iOS, Android or a console is built with IL2CPP. It cannot generate code, so all its IL must exist at build time. That is the job of MAGIC. So hot reload was always possible in the Editor. But MAGIC was not stable enough yet, so the compiler fixes came first. 2023: ClojureCLR in the Editor In Ma",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://www.loicb.dev/blog/porting-a-clojure-library-to-the-clr",
+      "title": "Porting a Clojure Library to the CLR",
+      "description": "Two compilers on the CLR \"Porting a library to the CLR\" can mean two things, because the CLR has two Clojure compilers. ClojureCLR MAGIC Clojure version follows the latest Clojure 1.10 Can ship a Unity game (IL2CPP) no yes Command line cljr nos Dependency file deps-clr.edn deps-clr.edn Test setup a :test alias magic.edn , optional ClojureCLR is David Miller 's port, and it is the reference Clojure on .NET. Public libraries are usually ported for it. MAGIC is the compiler we maintain at Flybot . It exists for one case: Clojure inside a Unity game, where ClojureCLR cannot go (see Evolution of the MAGIC Compiler ). So my advice depends on where the library must run: A general .NET library: port it for ClojureCLR, and test it with cljr , its command line. A library that must run in a Unity game: it must also build on MAGIC. Then it must stay within Clojure 1.10. The rest of this article is the port itself. Each section says which compiler it concerns. Both compilers: one deps-clr.edn A JVM",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://www.loicb.dev/blog/testing-a-clojure-library-on-three-compilers",
+      "title": "Testing a Clojure Library on Three Compilers",
+      "description": "Two CLR compilers, and no way to know which one is wrong Our client's game logic is a set of Clojure libraries. They run on a JVM server, and inside a Unity game. In Unity, our setup was for years: develop with ClojureCLR , ship with MAGIC (see Hot Reload for Clojure in Unity ). So one library had to give the same result on three compilers. A library that passed its tests on MAGIC could still fail in the Editor, on ClojureCLR. And when the two CLR compilers gave different results, nothing said which one was wrong. One CI image: JVM Clojure, MAGIC and ClojureCLR Three compilers need three toolchains, and I did not want to install them in each repository's CI. So I built ci-clj-clr , a public Docker image that holds all of them. Target Compiler Command jvm JVM Clojure clojure -X:test magic MAGIC nos test cljr ClojureCLR cljr -X:test Each image tag pins one MAGIC release and one ClojureCLR build. So a test run is reproducible later, and an upgrade is one tag change. Each MAGIC release shi",
+      "date": "2026-12-05"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ntaylor.ca/feed.xml",
+  "posts": [
+    {
+      "link": "https://dijkstracula.github.io/posts/lean-ltl-6/",
+      "title": "FRP in Lean: Composing invariant-transforming combinators",
+      "description": "Sorry that it’s been awhile since my last post! Big life stuff happening over here! Last time we designed a mechanism to accumulate stateful computation on Signals and Events. This design ended up looking a lot like a tiny version of the step-based reactive systems we designed in part 1, so some of you may have been wondering what the point of doing that is. We’ll answer that today: in this post we’ll see how we can compose such proof-carrying computations using the FRP combinators we already know and love. namespace FRP ... def RSignal . accumulate -- Given a property over some state ... { inv : StateProp β } -- an initial state, ( init : { s : β // inv s } ) -- a transition function when no event fires... ( onNone : { s : β // inv s } → { s' : β // inv s' } ) -- a transition function when an event _does_ fire... ( onSome : α → { s : β // inv s } → { s' : β // inv s' } ) -- and an event... ( ev : Event α ) -- ...produce a single refined value, made up of a `Signal β`, and -- a safety",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://dijkstracula.github.io/posts/lean-ltl-5/",
+      "title": "FRP in Lean: Stateful combinators, safety, and liveness",
+      "description": "Non-pointwise combinators have knowledge of previous timesteps Up to now, every Signal we’ve seen has been stateless. FRP . map and FRP . map2 from last time apply pure functions to the value at each timestep, with no memory of what came before. Real reactive systems have evolving state: the value at time t + 1 depends on the value at time t . In this post, we’ll build up to FRP . accumulate , which is a general-purpose non-pointwise FRP combinator. We’ll see that the point of these combinators is to combine a sequence of discrete Events at various points in time to maintain a running Signal that captures those events changing the Signal value. A warmup exercise: a quick equivalence lemma Last time, we saw how FRP primitives interact with temporal logic types. In case it’s been awhile since you’ve read the previous piece, let’s warm up with a little lemma that will fault in a bunch of the material from before, and that’ll become useful shortly. Suppose I have some Signal β - that is, a",
+      "date": "2026-05-03"
+    },
+    {
+      "link": "https://dijkstracula.github.io/posts/lean-ltl-4b/",
+      "title": "FRP in Lean: Reactive Events and LTL.eventually",
+      "description": "Last time, we introduced Signals, which are time-varying datatypes: at all time steps t , a Signal a produces some value of type a . We also saw that because an a is always available, the type of a Signal a is LTL.always a . So, we can write □ a to refer both to a a -producing Signal, as well as the universally-quantified temporal proposition. An Event occurs at some point in time The dual of a Signal is an Event, which you can think of a stream of values to be consumed by the system at particular moments in time. For an interactive webapp, you might, “right at this moment”, send a “click” Event to a form button, which perhaps triggers other events to fire. Or, maybe, you enqueue an event to fire some point in the future, like registering a timeout on a network call or something. (If you come from an OOP background, an Event is very much like an Observable .) Designing an Event type The second example I gave you, where we just define “at these points in the future, consume these action",
+      "date": "2026-04-24"
+    }
+  ]
+}

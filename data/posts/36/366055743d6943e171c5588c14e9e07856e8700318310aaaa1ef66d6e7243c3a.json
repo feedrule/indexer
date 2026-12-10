@@ -1,0 +1,23 @@
+{
+  "url": "https://rihards.com/index.xml",
+  "posts": [
+    {
+      "link": "https://rihards.com/2026/github-actions-rsync-based-deployments-for-hugo/",
+      "title": "GitHub Actions & rsync based deployments for Hugo",
+      "description": "Let’s start with the full GitHub Actions workflow file and then work our way through it step by step. You can also view the file on GitHub as a gist . This will serve as documentation for myself as well (the next time I’ll need it). 1 name : Build & Deploy 2 on : 3 push : 4 branches : [ main ] 5 workflow_dispatch : 6 7 jobs : 8 deploy : 9 runs-on : ubuntu-latest 10 concurrency : 11 group : ${{ github.workflow }}-${{ github.ref }} 12 cancel-in-progress : true 13 14 steps : 15 - uses : actions/checkout@v7 16 with : 17 submodules : recursive 18 fetch-depth : 1 19 lfs : false 20 21 - name : Setup Hugo 22 uses : peaceiris/actions-hugo@v3 23 with : 24 hugo-version : '0.169.0' 25 26 - name : Build 27 run : hugo --minify 28 29 - name : Deploy 30 uses : burnett01/rsync-deployments@v9 31 with : 32 switches : -avzr --delete 33 path : public/ 34 remote_path : ${{ secrets.REMOTE_PATH }} 35 remote_host : ${{ secrets.REMOTE_HOST }} 36 remote_user : ${{ secrets.REMOTE_USER }} 37 remote_key : ${{ secre",
+      "date": "2026-11-07"
+    },
+    {
+      "link": "https://rihards.com/2026/decade-of-technology-updates/",
+      "title": "Decade of technology updates",
+      "description": "Recap of the last decade It really hasn’t been ten years since I last updated this site. The now page gets updated a few times a year. But it might as well be ten years since the last proper update. Both content wise and technology wise. Last time I wrote about this, I talked about in the HTTP/2, SSL & Hugo post. Which already is a bit of a hint of what was exciting and new, and what were the big changes back in 2016. Updating my server to support HTTP/2, moving from Jekyll to Hugo, and all the trouble involved.",
+      "date": "2026-11-01"
+    },
+    {
+      "link": "https://rihards.com/contact/",
+      "title": "Contact",
+      "description": "Contact me If you’d like to contact me, you can e-mail me at rihards AT pm.me . Alternatively you can find me on these platforms: Github , Mastodon , and Pixelfed .",
+      "date": "2026-10-31"
+    }
+  ]
+}

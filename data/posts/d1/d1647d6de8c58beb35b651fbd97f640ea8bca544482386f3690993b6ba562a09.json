@@ -1,0 +1,23 @@
+{
+  "url": "https://coders-home.de/en/feed",
+  "posts": [
+    {
+      "link": "https://coders-home.de/en/saltstack-not-recognizing-new-branches-even-if-configured-and-salt-master-restarted-1998.html",
+      "title": "Saltstack not recognizing new branches even if configured and salt-master restarted",
+      "description": "When working with Saltstack, it happens that when adding new branches via the salt-master configuration, the branches do not immediately get picked up. IMHO it is an unpractical flaw, but the people remaining to develop Saltstack may have other opinions or deeper knowledge about the constraints the git backends gitpython and pygit2 may impose. I figured two easy options to get the new branches to work immediately: Variant 1: Change config, flush the gitfs caches and restart systemctl stop salt-master && rm -rf /var/cache/salt/master/gitfs/* && rm -rf /var/cache/salt/master/file_lists/* && systemctl start salt-master Variant 2: Change config, restart, commit & push to the new branch, salt-run filesystem.update (or wait for the git update interval) systemctl restart salt-master # Alibi edit something # git commit -m \"Test\" # git push salt-run fileserver.update # Or wait for the git update interval If you run any salt-syndic, apply the same measures there, too.",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://coders-home.de/en/how-does-an-ata-secure-erase-speed-up-old-sata-ssds-1964.html",
+      "title": "How does an ATA Secure Erase speed up old SATA SSD’s?",
+      "description": "I recently came across an interesting quirk that I had tasked myself with investigating and figuring out. I had a couple older model Samsung SSD’s which, ran in conjunction with a PERC H730 controller. Unfortunately, as soon as the 1GB controller cache was full, they tumbled from their 500 MB/s design limitation (SATA-3, 6 Gbps) down to something like 30-40 MB/s, which is a horrible performance value for that hardware. Unaware of the actual reason for this, I started to poke around in the controller, switching between RAID and non-RAID (HBA-mode), retesting, and turning the controller cache on and off. But nothing really helped; they remained slow. As part of poking around I they tried a ATA Secure Erase procedure on one of the disks. The procedure requires 2-3 commands and is described excellently in the Thomas Krenn-Wiki . Result Full speed. The SSD recovered its full writing speed. Reason The Secure Erase procedure did something only it itself can do, or TRIM. My assumption is that",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://coders-home.de/en/grafana-replaces-datasources-from-older-imported-dashboards-with-the-default-datasource-1967.html",
+      "title": "Grafana replaces datasources from older imported dashboards with the default datasource",
+      "description": "… potentially rewriting the dashboard json code in sometimes unexpected and unwanted ways. When importing some old dashboard that used “null” as datasource, newer instances of Grafana do replace this with the default datasource. In my case, where datasources such as Graphite and Prometheus are mixed, this can be very annoying when importing a dashboard that was made for Prometheus. One solution can be to bulk-change the occurrences of \"datasource\": null with sed: sed -i 's/\"datasource\": null/\"datasource\": {\"type\": \"prometheus\", \"uid\": \"${DS_PROMETHEUS}\"}/g' dashboard.json This declares the datasource to be a variable datasource to be chosen by a custom annotation. It also prevents Grafana from removing correct Prometheus queries for panels, which it does, if it things that the datasource is a Graphite datasource.",
+      "date": "2026-09-29"
+    }
+  ]
+}

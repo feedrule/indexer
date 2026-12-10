@@ -1,0 +1,23 @@
+{
+  "url": "https://jamesst.one/rss.xml",
+  "posts": [
+    {
+      "link": "https://jamesst.one/posts/oci-image-static-host",
+      "title": "Serving my blog posts as containers",
+      "description": "I’d always assumed you needed container registry software to docker pull from. TIL: a webserver will do, podman pull ing is just GETs GETs (and some HEADs) : GET /v2/ → 200 (any body) GET /v2/<name>/manifests/<tag|digest> # content-type: the manifest's mediaType, e.g. application/vnd.oci.image.manifest.v1+json GET /v2/<name>/blobs/<digest> # content-type: anything (eg octet-stream ) To serve an image from a webserver you neeed to: Get the image into an OCI layout, either from local podman storage: skopeo copy containers-storage:localhost/hello-world:latest oci:layout:latest or from Docker Hub: skopeo copy --format oci docker://docker.io/library/hello-world:latest oci:layout:latest copy the files to those paths: r = site/v2/hello-world # the repo's URL path: /v2/<name> mkdir -p $r /manifests $r /blobs # the two paths clients GET touch site/v2/index.html # so we get a 200 on /v2/ for f in layout/blobs/sha256/* ; do cp $f $r /blobs/sha256: ${f ##*/ }; done # clients ask for sha256:<hex>,",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://jamesst.one/posts/free-multi-cdn",
+      "title": "A free multi-CDN, jsDelivr style",
+      "description": "jsDelivr does something I have always found neat: it does not use one CDN, it uses several, and for every user it picks whichever one is fastest for them. fastest for them right now. right now, based on RUM. I wanted to see how close I could get to that on free tiers only. Plus the vanity of it is kinda nice. How many people can say their site is served from ~660 340+ Cloudflare, 210+ Gcore and 114 Fastly 340+ Cloudflare , 210+ Gcore and 114 Fastly , as at Nov 2026 data centers globally. The experiment lives at cdn.jamesst.one , which now serves a copy of this site, and you can watch where it is routing at rum.jamesst.one . How a normal CDN works A plain server has one IP address in one place, so every visitor’s packets travel all the way to it. A CDN instead announces the same IP address from hundreds of locations, from hundreds of locations at once (this is called anycast: one address, many machines, and the network decides which one you reach), and internet routing (BGP) delivers ea",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://jamesst.one/posts/best-cuisine",
+      "title": "Empirically, Japanese is the best cuisine",
+      "description": "My girlfriend and I have long debated which country has the best cuisine. It’s such a complicated topic that we often break it down by continent. For example: Which country has the best cuisine in Asia? Which country is the best in Europe? In my opinion, these are the two hardest continents to win. Other continents, such as North America, are quite simple. Mexico wins. For Europe I tend to think Italy, although Greek food is pretty amazing too. For Asia there are too many good choices! Because this is such a subjective topic, I have long wanted to find a way to determine this empirically. I now have the data: # Cuisine Country Index Restaurants found Expected Countries judged Award 1 Japanese Japan 27.1x 21,480 792 12 🏆 Best in Asia 2 Italian Italy 12.4x 48,923 3,934 21 🏆 Best in Europe 3 Greek Greece 9.88x 9,570 969 13 4 Thai Thailand 7.32x 9,648 1,319 22 5 Chinese China 5.33x 55,413 10,399 47 6 Georgian Georgia 4.17x 1,442 346 10 7 Belgian Belgium 3.53x 2,385 676 9 8 American United",
+      "date": "2026-11-26"
+    }
+  ]
+}

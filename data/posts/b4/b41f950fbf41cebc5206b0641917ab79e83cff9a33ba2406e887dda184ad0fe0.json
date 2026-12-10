@@ -1,0 +1,23 @@
+{
+  "url": "https://mastel.org/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://mastel.org/blog/welcome-to-the-new-site/",
+      "title": "Welcome to the new site",
+      "description": "Welcome to the rebuilt mastel.org. If you're reading this, the new static setup is working. Why the change The old site ran on a full CMS. That was useful when I was rolling my own comments, forms, and galleries — but over time I moved each of those into a dedicated, self-hosted app. What was left was essentially a blog and a photo gallery being served by a lot of machinery I no longer needed. So I collapsed it down to what it actually is: Markdown files and a template , built into static HTML. What's under the hood Pelican turns Markdown into HTML. A small custom theme, typhoon-dark , keeps the look I liked from Grav's Typhoon theme — but darker, with a royal-purple accent. The whole thing is served as static files from an Nginx container. # The entire publish workflow pelican content -s publishconf.py docker build -t mastel-web . Visually, the whole pipeline is just: flowchart LR MD[\"Markdown + images\"] --> P[\"Pelican build\"] P --> H[\"Static HTML\"] H --> N[\"Nginx container\"] N --> U[",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://mastel.org/blog/aggregating-using-unpivot/",
+      "title": "Aggregating Using Unpivot",
+      "description": "The most common solution I see to this particular problem is a series of case statements. This can be a huge pain to write and even worse to maintain. Recently, I've learned that Oracle's unpivot functionality can be a better solution. The Problem Recently, I was asked to report on course performance based on student demographics. I have a table that includes many indicators (values are mostly Y or N ) and looks something like this. demographics person_uid oregon_resident_ind us_minority_ind first_generation_ind I need to use this table to build a report has a format that looks something like what's below. course id | course avg grade | course dwfu rate group | avg grade | dwfu rate | Δ course avg grade | Δ course dwfu rate Getting the Course Info This part is pretty easy; a simple group by expression will give me the three values I need to calculate the desired course wide values in report. select course_id , count ( * ) as course_cnt , avg ( final_grade ) as course_avg_grade , sum (",
+      "date": "2017-08-18"
+    },
+    {
+      "link": "https://mastel.org/blog/when-join-order-matters/",
+      "title": "When Join Order Matters",
+      "description": "It's a popular belief that the order of a SQL query's join order doesn't matter so long as the joins are done as an inner join 1 . In a simple world, this is true. Unfortunately, life is rarely so simple. A common question among new SQL query users is \"Does the order of my inner joins matter?\". The answer to that question, like many things in life, tends to be more complicated than one might originally think. Logical Equivalence First we should look at the mathematical point of view. The symmetric property tells us that if $a = b$, then $b = a$. In plain English, that means the results of our query won't change, regardless of how we input our join order. From a logical standpoint, the order of the join won't effect the results. Simple, right? The Optimizer The question gets more complicated in how the query plays out in the RDBMS's optimizer. Most of my work is done with Oracle's RDBMS, so I will focus on their implementation and documentation. Regardless, the information should apply",
+      "date": "2017-07-28"
+    }
+  ]
+}

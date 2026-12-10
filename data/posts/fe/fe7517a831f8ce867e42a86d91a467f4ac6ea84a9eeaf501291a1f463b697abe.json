@@ -1,0 +1,23 @@
+{
+  "url": "https://michaelkupietz.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://michaelkupietz.com/surprise-claudes-memory-fixes-werent-fixes-and-vm-memory-use-fixes-werent-fixes-certificate-renewal-fixes-werent-fixes/",
+      "title": "Surprise! Claude’s memory fixes weren’t fixes, and VM memory use fixes weren’t fixes, certificate renewal fixes weren’t fixes!",
+      "description": "1. Server ran out of memory (about 22:15–22:30) Cause: a scraper posing as Googlebot crawled michaelkupietz.com at up to about 60 requests a minute from 22:15 to 22:21. Each uncached WordPress page needed its own PHP worker (about 125 MB each). \"Balloon memory\" (???) from the host ate half my RAM. At 22:26:42 the kernel killed processes to free memory, including database, causing 504 errors on the site. Done: - Restarted php-fpm to clear about 46 stuck workers. Available memory went from 0.4 GB to 3.3 GB. - Added [database].service.d/oom.conf with OOMScoreAdjust=-1000 (the kernel never chooses satabase when out of memory) and Restart=always, RestartSec=5. Also applied it to the running dtabase process. Not done: pm.max_children left at as is, despite Claude oscillaating between whether it causes problems or not. Tonight's story is that it's correct for my amount of RAM; the real problem is the memory the host app is holding (#2). Set up a Cloudflare WAF rule blocking fake googlebot cra",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://michaelkupietz.com/retrieve-page-timing-via-curl/",
+      "title": "Retrieve page timing via curl",
+      "description": "This is useful for seeing how long a page takes to render, to get a clue if the page is cached or not. curl -sk -o /dev/null -D - --resolve [DOMAIN]:443:127.0.0.1 [URL] -w \"time=%{time_total}s\\n\" | grep -iE \"ktwp-page-cache|time=\" The post Retrieve page timing via curl appeared first on MICHAEL KUPIETZ ARTS+CODE .",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://michaelkupietz.com/brians-theme-reborn/",
+      "title": "Brian’s Theme, Reborn",
+      "description": "\"Brian's Theme\", reborn in Javascript I have resurrected a 47-year-old Apple graphics demo. This is a javascript recreation of “Brian’s Theme,” a classic Apple II graphics demo written by Brian Howard, Apple's 32nd employee, some time around 1979. It was an Applesoft program that drew alternating sets of closely spaced radial lines from a random center point, and let the Apple II’s limited hi-res graphics turn them into interesting moiré patterns. Where the stripes line up just right, some of them turned purple and green, due to the funky way colors were displayed on the Apple II's old CRT displays . Click here to pop this demo out to a full-window view. Click inside the demo first so it gets the keyboard. Then: 1 – 9 change the stripe width (and restart the picture), [ speeds it up, ] slows it down. At some point I'll get this integrated into my website's CLI text browsing mode to properly simulate the full \"running it from an Apple II\" experience, too. The whole thing is about 200 li",
+      "date": "2026-11-28"
+    }
+  ]
+}

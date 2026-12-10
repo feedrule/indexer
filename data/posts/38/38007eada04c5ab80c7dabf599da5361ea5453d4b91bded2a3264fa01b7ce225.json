@@ -1,0 +1,23 @@
+{
+  "url": "https://duckpond.ch/feed.xml",
+  "posts": [
+    {
+      "link": "https://duckpond.ch/meta/2026/01/25/mit-eidechsen-war-alles-besser.html",
+      "title": "Mit Eidechsen war alles besser",
+      "description": "Disclaimer : I am publishing the following article on behalf of a friend who recently wrote it. I found the piece engaging and worth preserving, which is why I decided to share it here. The article reflects the author’s personal views and style; all opinions, interpretations, and conclusions expressed are solely those of the original author and do not represent my own. Ein in der Antike verbreitetes Navigationshilfmittel war neben der Sonne und den restlichen Sternen auch die gemeine Eidechse. Ein leicht zu übersehendes, aber nützliches Reptil. Auch vor Gericht fanden Sie weiträumig Verwendung, wenn jemand einen Eid ablegen musste. Wenn man log, kackte die Eidechse einem sofort auf die Hand. Das war damals genügend Abschreckung, denn Kleenex war noch nicht erfunden. Auch als Politbarometer fanden Eidechsen schon Verwendung, denn häufig kommt die Süd- und Osteidechse eher von rechts. Also rechts vor links, wegen der STVO, insbesondere auch in Italien, seit Meloni und in Deutschland wege",
+      "date": "2026-01-24"
+    },
+    {
+      "link": "https://duckpond.ch/python/2025/08/04/reaping-poison-tasks-in-celery.html",
+      "title": "Reaping Poison Tasks In Celery",
+      "description": "Celery pipelines often work fine until one task brings everything to a halt. For us, the root cause was simple: when Kubernetes OOM-killed a Celery worker during execution, RabbitMQ would redeliver the unacknowledged task. In practice, this meant the same poison task (often memory-intensive) would bounce from worker to worker, gradually stalling the entire pipeline. Task Queue Architecture Our setup uses a one-queue-per-task-type model. Every Celery task is routed to its own RabbitMQ queue. This design ensures: All tasks are treated with equal priority Workers can subscribe to all tasks without any implicit weighting The task-to-queue mapping is created dynamically at startup: for task_name in app . tasks . keys (): queue_name = f \" celery: { task_name } \" task_queues . append ( Queue ( queue_name , ...)) task_routes [ task_name ] = { \" queue \" : queue_name } However, there’s a catch. Even with worker_prefetch_multiplier=1 , Celery fetches one task per queue. If a worker listens to 100",
+      "date": "2025-08-03"
+    },
+    {
+      "link": "https://duckpond.ch/bash/2022/04/20/convert-video-for-chromecast.html",
+      "title": "Convert Video For Chromecast",
+      "description": "Chromecast does only support a selection of audio and video codecs. I have used the following a lot to convert almost any video for streaming on the Chromecast: $ ffmpeg \\ -i input.mp4 \\ -map 0:v:0 \\ -c :v copy \\ -map 0:a:0 \\ -map 0:a:0 \\ -c :a:0 aac \\ -ac :a:0 2 \\ -b :a:0 192k \\ -c :a:1 copy \\ output.mp4 This post is mostly just a copy&paste from stix.id.au . Just reposting this here to preserve the information. All credits to the original author.",
+      "date": "2022-04-19"
+    }
+  ]
+}

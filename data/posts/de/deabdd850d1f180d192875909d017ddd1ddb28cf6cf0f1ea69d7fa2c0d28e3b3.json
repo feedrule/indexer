@@ -1,0 +1,23 @@
+{
+  "url": "https://hegdenu.net/rss.xml",
+  "posts": [
+    {
+      "link": "https://hegdenu.net/posts/max-560-qps/",
+      "title": "max 560 qps",
+      "description": "I had a fun riddle a few months ago, a webserver rewrite from Python to Rust that used half the CPU, but showed the same throughput in performance tests. the setup We've got a Python webserver ( Tornado ) that wraps a C++ library that does pretty much all the work. Python passes in validated request parameters and a pointer to a byte buffer, C++ looks up content in an in-memory index and then writes a protobuf response directly into the buffer. Python then returns the buffer contents as the response body. the original problem This rewrite wasn't for the sake of a rewrite. We had some real performance issues in production. We auto-scale this particular service based on CPU usage. We had to set the target fairly low, because we hadn't been able to achieve very good parallelism, but we had learned to live with this. However, after an increase in the volume of data in our in-memory index and therefore also in responses, we found that when we lost a replica (for example, lost 1 out of 6 rep",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://hegdenu.net/posts/how-big-is-your-future/",
+      "title": "how big is your future?",
+      "description": "I am, of course, talking about std::future::Future . There are two ways of creating a Future in Rust, you can define some struct or enum , and then implement the Future trait on it or via Rust's async keyword. Any async block ( async { .. } ) or async function ( async fn foo() { .. } ) returns a future. If you want to learn more about how this works, have a look at my series of posts on how I finally understood async/await in Rust . In the case of the async block or function, the type is opaque. You, as the developer, don't know anything about it except that it implements Future and so you can pass it into a function that accepts impl Future as a parameter. But the compiler knows much more about it (the compiler built it after all). One critical piece of information that the compiler knows about every future is its size. How many bytes it takes up on the stack. The compiler must know this about anything that can be passed as an impl Trait parameter, because that will be placed on the s",
+      "date": "2024-10-31"
+    },
+    {
+      "link": "https://hegdenu.net/posts/kubernetes-memory/",
+      "title": "kubernetes memory",
+      "description": "I've been trying to get my head around the memory metrics reported by kubernetes and what the numbers mean. Especially since the gaps caused us problems a while back. (Thanks to Maksym and Chris for explaining!) My issue was that I hadn't entirely understood how page caches get represented in the cAdvisor metrics which you get from kubernetes. This is the best analysis I've found (thanks Ellie !): From RSS to WSS: Navigating the Depths of Kubernetes Memory Metrics by Yuval That post is focussed on calculating kubernetes node memory usage. As a user (not an administrator) of kubernetes, this isn't so interesting to me. But it did set me on the right path. That post has a great diagram which attempts to cAdvisor metrics with node-exporter metrics. I have the cAdvisor metrics as I mentioned above, but the node-exporter metrics aren't interesting to me (and I don't have them anyway). It does give a good description of the active and inactive page caches and the difference. From here, I dec",
+      "date": "2024-09-30"
+    }
+  ]
+}

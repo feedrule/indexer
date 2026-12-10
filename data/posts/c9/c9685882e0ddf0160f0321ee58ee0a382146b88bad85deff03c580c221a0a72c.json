@@ -1,0 +1,23 @@
+{
+  "url": "https://ilya-sher.org/feed/",
+  "posts": [
+    {
+      "link": "https://ilya-sher.org/2026/07/06/commonmistakes/",
+      "title": "Common,,Mistakes",
+      "description": "As a programmer / code reviewer, any string manipulation is a red flag and should put you on alert. It’s error prone and mistakes are common. That goes for constructing, parsing, and searching within strings. Avoid string manipulation whenever possible. Rationales, pitfalls, and alternative solutions follow. Concatenation Concatenation usually means having two (or more) separate data items mashed into one. The problems with that are: Syntactically – depending on how this is done, it might be easy, hard, or impossible (guaranteed correctly) to parse the string back into original items. One can think of concatenation as (likely) incorrectly implemented serialization and the corresponding parsing as incorrectly implemented deserialization. Semantically – in many cases string concatenation is semantically incorrect and shouldn’t have been done at all, the items should have been kept separately.￼ Examples follow. Emojis in Log Messages Assume that we have added several methods to our logger",
+      "date": "2026-07-06"
+    },
+    {
+      "link": "https://ilya-sher.org/2026/02/09/common-mistakes0/",
+      "title": "Common Mistakes[0]",
+      "description": "Using the first element of an array without additional checks is a common mistake. function getMyThing() { const things = getMyThings(...); return things[0]; } The code above assumes that there is at least one element in things . Unfortunately, it doesn’t do anything about the situation when this assumption is not true. The following fix (or something similar) is common: function getMyThing() { const things = getMyThings(); if (things.length == 0) { return null; } return things[0]; } Despite the (most likely) intent of getting the only element in the array, the example above fails to handle multiple elements in things . Correct handling of having more than one element is rarely seen. If things are sorted and it’s intentional then there is no problem. This is rarely the case though. Choosing random first element is not the correct or intended behavior in most cases. I do recommend that if you assume having exactly one element in things and you either think it won’t happen or just not re",
+      "date": "2026-02-09"
+    },
+    {
+      "link": "https://ilya-sher.org/2026/01/19/to-assert-or-not-to-assert/",
+      "title": "To assert() or not to assert()?",
+      "description": "Background I’ve noticed that I’m using and recommending to use assert() in our TypeScript projects. Particularly, to be used in runtime, including input validation sometimes, as opposed to the common use case which is in tests. While one colleague was fully onboard, another one noted that use of assert() in runtime is non-idiomatic and is therefore confusing and we should use differently-named function(s). While partially agreed, I didn’t think these statements were so clear cut and started digging. My Opinion … on use of assertions by use case, after some research (see research results below). Tests That’s the natural habitat of assertions and where they should be used freely. I don’t think this idea is a surprise to anybody. Runtime – Programming Errors In context of languages that keep assertions in production (ex: JavaScript/TypeScript)… Yes, I do recommend using assertions for catching programming errors at runtime. Assertions here express the intent clearly and concisely. They ar",
+      "date": "2026-01-19"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://rockorager.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://rockorager.dev/misc/visibility-reports/",
+      "title": "Private Mode for Terminal Visibility Reports",
+      "description": "Terminal applications may perform expensive rendering work even when their output cannot be seen. Focus reports do not solve this problem: an unfocused terminal may remain visible, while a focused terminal may be occluded, suspended, or displayed in a background tab. This specification defines a new DEC Private Mode that enables terminal visibility reports: 2033 - Enable or disable terminal visibility reports Visibility is an advisory, conservative state. It combines the terminal's own knowledge of its tabs, panes, and views with visibility information provided by the host platform. Applications can use the report to reduce expensive visual updates while their terminal view is not visible. Detection and Enabling # Support is detected with a standard DECRQM query: CSI ? 2033 $ p The terminal responds with a DECRPM response: CSI ? 2033 ; Ps $ y A Ps value of 0 or 4 means the mode is not supported. A value of 1 means reports are enabled, and a value of 2 means reports are disabled. Report",
+      "date": "2026-07-25"
+    },
+    {
+      "link": "https://rockorager.dev/misc/bracketed-paste-mime/",
+      "title": "Private Mode for Automatic Paste Notifications",
+      "description": "Terminal applications commonly use bracketed paste mode (private mode 2004) to distinguish between typed input and pasted content. This prevents accidental command execution and allows special handling of multi-line pastes. However, bracketed paste only provides plain text data and no MIME type information. The Kitty clipboard protocol defines a request-response mechanism for reading and writing clipboard data with full MIME type support. However, this requires applications to explicitly request clipboard data, which doesn't integrate naturally with paste events. This specification defines a new Private Mode which causes paste events to trigger unsolicited MIME type listings via the Kitty clipboard protocol: 5522 - Enable/disable unsolicited clipboard MIME type notifications on paste events [!NOTE] This mode requires terminal support for the Kitty clipboard protocol (OSC 5522). Applications can detect support by querying this private mode. Terminals conforming to this specification MUS",
+      "date": "2025-11-04"
+    },
+    {
+      "link": "https://rockorager.dev/misc/osc-9-4-progress-bars/",
+      "title": "OSC 9;4 - Progress Bar Sequence",
+      "description": "This document is provided for ease of visibility. The canonical specification is maintained by ConEmu at https://conemu.github.io/en/AnsiEscapeCodes.html The OSC 9;4 sequence is a terminal escape sequence originally created by ConEmu for displaying progress bars. It has since been adopted by other terminal emulators including Ghostty and Windows Terminal. In supporting terminals, this sequence can display a native GUI progress bar that shows operation progress, completion state, and errors. Sequence Format # OSC 9 ; 4 ; state ; progress ST Where: OSC is \\x1b] (ESC followed by ] ) ST is the string terminator: \\x07 (BEL) or \\x1b\\ (ESC followed by \\ ) state is a single digit 0-4 indicating the progress bar state progress is an optional value 0-100 representing the percentage complete State Values # State Name Description 0 Remove Removes/hides the progress bar 1 Set Sets progress bar to normal state with given progress value 2 Error Sets progress bar to error state (typically red) 3 Indet",
+      "date": "2025-10-27"
+    }
+  ]
+}

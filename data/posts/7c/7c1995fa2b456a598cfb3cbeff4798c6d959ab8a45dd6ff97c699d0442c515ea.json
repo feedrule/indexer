@@ -1,0 +1,23 @@
+{
+  "url": "https://hugovergnes.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://hugovergnes.github.io/jepa-world-model/",
+      "title": "Nothing moved, everything broke: from-scratch world models under visual shift",
+      "description": "TL;DR. I built a small world model trained from scratch with SIGReg on PushT, reproducing the results of LeWM. Then I put it in a world where the colours changed and everything broke. In distribution, it’s excellent. With a 5.5M-parameter encoder trained from scratch, it ties a world model built on frozen DINOv2-S that also gets the agent’s true state (92.1 vs 91.0, n=1000). It plans ~90x faster, and beats the VICReg-based PLDM by ~18 points. Change only the colours and it falls to random on almost every colour shift. PLDM falls the same way, so the cause is training on a single world, not the regulariser. Invariance has to be in the loss. A two-view invariance term brings it level with pixels-only DINO-WM on held-out shifts (51 vs 48), at a cost of ~7 points in distribution. A shift can scramble the embedding map or slide it. Pretraining and two-view largely prevent the scrambling. Nothing I tried prevents the sliding. Figure 1. (a) The training world and five held-out shifts: same po",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://hugovergnes.github.io/little-lm-3-8b/",
+      "title": "Training a 3.8B LLM to 0.384 CORE for $998",
+      "description": "Update v1.1 — 2026-10-03 (Don’t forget 🕒🦾, iykyk) People are talking about us! Thanks to everyone who shared it & for the interesting feedback: hackernews , Vision AI . Reworded a few paragraphs for clarity. Added more ablations and experiments! Somewhere between “nanoGPT toy” and “you need a research lab” there’s a large, under-described region where one person with a few thousand dollars can train a meaningful model. This post is a step into this realm. I wanted to see language and understanding emerge from randomness for myself, and to learn the parts you can only learn by starting from scratch. This project was written in the evenings, debugged on a 5090 and finished on rented B200s. It was heavily inspired by Andrej Karpathy’s nanochat . Go check out this and the rest of his amazing work! The result is a 3.8B-parameter model scoring 0.384 on CORE , trained on 65B tokens in 43 hours for $998 . What follows is what I learned during that journey. Model Params Tokens Hardware Time Cos",
+      "date": "2026-09-04"
+    },
+    {
+      "link": "https://hugovergnes.github.io/xmem/",
+      "title": "Understanding XMem Through Synthetic Benchmarks",
+      "description": "XMem is a video object segmentation model built around an explicit memory system. Unlike an object detector, it does not discover the target from a category prompt. It receives an initial segmentation mask that identifies the object of interest, then propagates that object identity through the rest of the video. The underlying idea is broader than segmentation: preserve a compact, searchable representation of earlier observations so that information can be recovered over long sequences . I wanted to understand what this memory mechanism costs, what the initial mask actually does, and how the model behaves when the target is occluded. I built a small synthetic sequence, ran XMem on my RTX 5090, counted FLOPs across its inference phases, and recorded the IoU before and after occlusion. The main results were: XMem propagated a first-frame target mask without fine-tuning on the synthetic video. It preserved target identity in the presence of a similar-looking distractor. Its predicted mask",
+      "date": "2026-06-15"
+    }
+  ]
+}

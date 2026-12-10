@@ -1,0 +1,23 @@
+{
+  "url": "https://n16f.net/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://www.n16f.net/blog/concurrency-interactivity-mutability-choose-two/",
+      "title": "Concurrency, interactivity, mutability, choose two",
+      "description": "You have a Common Lisp program running, multiple threads listening for network connections, others processing data in the background. You were really careful making sure that there are no data access conflicts. Concurrency, check. You use Emacs and SLIME to connect to your server, inspect its state. Interactivity, check. You realize a global hash table contains an incorrect value; no problem, just evaluate a simple REMHASH expression. Mutability, check. Unfortunately another thread happens to read the hash table while the form is being evaluated. Game over. You want concurrency, loosely defined as “having multiple execution threads making progress in the same unit of time”, because it allows for faster programs, processing more data faster. But now your programs are much more complex because you need to protect data accesses to avoid deadlocks, starvation, memory corruption and other unpleasant consequences. You want interactivity, because it is so convenient to be able to inspect and",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "https://www.n16f.net/blog/working-with-common-lisp-pathnames/",
+      "title": "Working with Common Lisp pathnames",
+      "description": "Common Lisp pathnames, used to represent file paths, have the reputation of being hard to work with. This article aims to change this unfair reputation while highlighting the occasional quirks along the way. Filenames and file paths The distinction between filename and file paths is not always obvious. On POSIX systems, the filename is the name of the file, while a file path represents its absolute or relative location in the file system. Which also means that all filenames are file paths, but not the other way around. Common Lisp uses the term filename for objects which are either pathnames or namestrings, both being representation of file paths. We will try to avoid confusion by using the terms filenames, pathnames and namestrings when referring to Common Lisp concepts and we will talk about file paths when referring to the language-agnostic file system concept. Pathnames Pathnames are an implementation-independent representation of file paths made of six components: an host identify",
+      "date": "2025-04-26"
+    },
+    {
+      "link": "https://www.n16f.net/blog/controlling-link-opening-in-emacs/",
+      "title": "Controlling link opening in Emacs",
+      "description": "Multiple Emacs modes recognize URIs so that you can follow them in a web browser, usually with a mouse left click. In modes that do not support it, one can still call browse-url-at-point interactively with the cursor positioned on a URI. I wanted to make link handling more convenient for some time; this is what I ended up with. Key bindings There is no global Emacs concept of following links, so modes deal with them differently. I wanted to use the same key binding everywhere; I went for C-o (“o” for “open”) since I never use open-line . I also wanted the ability to use Eww —the Emacs builtin web browser— when it is convenient. So I added a function to select the secondary browser when the prefix is set. This way C-o opens Firefox, and C-u C-o opens Eww. (setq browse-url-secondary-browser-function 'eww-browse-url) (defun g-browse-url-at-point (arg) (interactive \"P\") (let ((browse-url-browser-function (if arg browse-url-secondary-browser-function browse-url-browser-function))) (browse-u",
+      "date": "2024-08-11"
+    }
+  ]
+}

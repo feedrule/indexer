@@ -1,0 +1,23 @@
+{
+  "url": "https://mackow.ski/feed/",
+  "posts": [
+    {
+      "link": "https://mackow.ski/blog/cot-v08-lazily-transactional/",
+      "title": "Cot v0.8: Lazily Transactional",
+      "description": "Following up on our previous announcement , Cot v0.8 is here! This is one of the biggest releases so far: the ORM gets transactions, ordering, pattern matching, raw SQL, and migration rollbacks, the router has been rewritten from scratch, and the CLI got a lot smarter. Let’s dig in. What’s new? Transactions Transactions were one of the most requested ORM features, and they’re finally here. Call Database::begin to start one, then pass it anywhere you’d normally pass the database - insert , save , the query! macro, and so on: async fn transfer ( db : & Database ) -> c o t :: Result < ( ) > { let mut transaction = db . begin ( ) . await ? ; let mut alice = query! ( Account , $id == 1 ) . get ( & mut transaction ) . await ? . unwrap ( ) ; let mut bob = query! ( Account , $id == 2 ) . get ( & mut transaction ) . await ? . unwrap ( ) ; alice . balance -= 100 ; bob . balance += 100 ; alice . save ( & mut transaction ) . await ? ; bob . save ( & mut transaction ) . await ? ; // Both updates ar",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://mackow.ski/blog/cot-v07-lazily-thorough/",
+      "title": "Cot v0.7: Lazily Thorough",
+      "description": "Following up on our previous announcement , Cot v0.7 is here! This release packs in a wide range of improvements across forms, the ORM, security, and developer ergonomics. Let’s dig in. What’s new? Richer HTML form attributes Forms are central to almost every web app, and in v0.7 we’ve made Cot’s form system more expressive. All the major field types: String , Password , Email , Url , number, and float fields, now expose a much larger set of HTML attributes that you can configure through field options: placeholder - hint text shown when the field is empty readonly - prevents user edits without disabling the field autocomplete - controls browser autofill behaviour autocapitalize - controls auto-capitalisation on mobile keyboards dir and dirname - text direction for RTL language support list - connects the field to a <datalist> for suggestions min_length , size - input sizing controls step - for numeric/date fields The FileField gets the new capture attribute, letting you specify whether",
+      "date": "2026-07-13"
+    },
+    {
+      "link": "https://mackow.ski/blog/cot-v06-lazy-underneath/",
+      "title": "Cot v0.6: Lazy Underneath",
+      "description": "Following up on our previous announcement , Cot v0.6 is finally here! This release is all about major “under the hood” improvements that set the stage for a more modular and performant future. Let’s dive into what’s new. What’s new? Introducing cot-core The most significant architectural shift in this release is the extraction of our core logic into a dedicated crate: cot-core . This new foundation handles the essentials—HTTP request handling, error management, extractors, and other fundamental building blocks. By decoupling the core from the rest of the framework, we’ve achieved a cleaner codebase and slightly faster build times. This is just the beginning; our long-term goal is to extract the ORM into its own crate as well, making it available for use in projects outside of the Cot framework. Stay tuned! Custom migrations One of the long-awaited change in the ORM was the custom migrations. What is that, you might ask? Previously, the main way to create migrations was to change the Ru",
+      "date": "2026-03-18"
+    }
+  ]
+}

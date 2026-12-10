@@ -1,0 +1,23 @@
+{
+  "url": "https://oldmoe.blog/feed/",
+  "posts": [
+    {
+      "link": "https://oldmoe.blog/2026/11/08/tinybits-0-8-0-released/",
+      "title": "TinyBits 0.8.0 Released",
+      "description": "New TinyBits Release I have just released version 0.8.0 of TinyBits which brings bug fixes, adds features and improves performance! Let’s have a quick look at these What’s New [BUG] Fix a lingering off by 1 error in blob encoding [FEATURE] Support keys as symbols in Ruby [PERF] Better hash distribution for faster dedupe strings search [PERF] Native dictionary support The last point is big! since we introduced dictionary support it resulted in much better sizes for smaller documents but since it was done completely in Ruby, it made the performance suffer. Now we have the best of both worlds! Quick Benchmarks We used the same set of 11 large JSON documents we used in previous benchmarks , for testing smaller ones we extracted a record from each into its own document. For the dictionaries, we used a pretty standard dictionary for each document based only on its keys. Gems Compared JSON 3.1.0 MsgPack 1.8.6 TinyBits 0.8.0 Document Size To the left we see the averages of the documents from t",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://oldmoe.blog/2026/10/02/its-about-time/",
+      "title": "It’s about time!",
+      "description": "TL;DR Rails is slow, but Ruby can be fast. A lean Ruby stack works very well, 10x more throughput than Rails in my own benchmarks, and LLMs can help maintain it for you. What’s up? A lot of discussion and, sometimes heated, debate arose from DHH’s latest Rails World keynote presentation. His new found love for both LLM generated code and fast, efficient runtime seem to come as a surprise to many. Especially when combined with what “seems” to be a ditching of Ruby on Rails at 37Signals. Many are applauding the bravery, many are questioning the audacity of ditching Rails in the Rails World keynote and some are providing a different perspective. Sam Ruby’s Roundhouse and Matz’s Spinel together are offering an argument for Rails in this new, agentic coding world. I want to offer my own perspective based on my past and current experience writing both Rails and vanilla Ruby applications. Rails is dog slow I think this is the core issue in all this. Rails is dog slow. When first released, it",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://oldmoe.blog/2025/05/16/tinybits-are-now-more-tiny-with-dictionary-support/",
+      "title": "TinyBits are now more tiny with dictionary support",
+      "description": "Introduction TinyBits, as presented in the previous blog , is promising to be a fast and extremely space efficient serializer. Multiple compression techniques contribute to that efficiency, but I reckon that the biggest contributor is the string deduplication feature. The string deduplication removes repeated strings (up to 256 strings per document, between 2 and 128 bytes in length each) and replaces the repetitions with back references to the first occurrence in the packed buffer. String deduplication works very nicely for arrays of maps with repeated map keys, or with things like tags or enums. Check the following example: [ {name: \"Alice\", age: 30, roles: [\"employee\", \"manager\", \"mentor\"]}, {name: \"Anwar\", age: 29, roles: [\"employee\", \"mentee\"]}, {name: \"Samir\", age: 34, roles: [\"employee\", \"director\", \"mentor\"]} ] The structure above lends itself very well to string deduplication, the strings “name”, “age”, “roles”, “employee”, “mentor” will all be written once, saving ~46 charact",
+      "date": "2025-05-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://mwop.net/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://mwop.net/blog/2026-12-06-identifying-earliest-tag-containing-commit.html",
+      "title": "Identifying the Earliest Tag Containing A Commit Using the Git CLI",
+      "description": "I'm reviewing some security reports for Laminas, and needed to identify the earliest branch to patch. The GitHub UI has become so incredibly slow, and requires so many different clicks to get at the information that I decided to see if I could do it from the command line. As such, I learned a couple of git commands I'd not used previously. We pin to explicit PHP minor versions in our composer.json files. As such, I needed to determine when the line with the PHP dependency was changed such that it's minimum PHP version matches the current earliest supported PHP version (8.2 at the time of writing). I identified the line number using grep and assigned it to a variable: php_constraint_lineno=$(grep -E -n '\"php\":\\s*\".*?\\|' composer.json | cut -d':' -f 1) Once I had the line number, I could review the git history. The \"-L\" flag to git log allows you to provide a line range and a file: git log -L \"${php_constraint_lineno},${php_constraint_lineno}:composer.json\" This opens up a pager, and fro",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://mwop.net/blog/2026-12-02-timing-long-processes.html",
+      "title": "Timing Long-Running Processes on Linux",
+      "description": "In my homelab, I've been setting up a number of scheduled jobs for things like backups, RAID consistency scans, and more. Some of these take longer than others, and some will actively impact others if they run at the same time. In some cases, I'd put in timeouts... and am hitting them, because I underestimated the time required. So, I needed to determine how long they were running. And I realized this after I'd started a process, so I needed to learn how to identify when it started, and when it would end. Finding when it starts is the easy part. The ps utility has a number of options for emitting custom fields in its output. I first ran ps in order to identify the PID I was interested in, and then ran: ps -eo pid,stime -p The \"-p\" flag lets you specify one or more PIDs for which to return information, while the \"-o\" flag allows you to specify the fields to return in the formatted output. Here, I'm returning the PID and the start time. Now for the harder part: I wanted to know when the",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://mwop.net/blog/2026-09-18-webmentions.html",
+      "title": "Web men tion support",
+      "description": "I've known about webmentions for years, as well as microformats; I've even included microformats in my markup for probably close to a decade at this point. But accepting and sending webmentions, while it seemed like a great idea, just never really made it to my priority list. Until it did. Inspired by James Titcumb and Owls, I started investigating how to implement webmentions, and ended up going down the rabbit hole myself. There has long been a PHP API for Microformats (php-mf2). It's not been updated in 4 years — largely because it's complete — and uses PCRE for finding microformats and validating URIs. Here's the thing: the last two releases of PHP (8.4 and 8.5 at the time I write this) have included some amazing features that make things like this both far simpler and more accurate. These include the new HTML5 parser included in PHP 8.4 — which even provides querySelector() and querySelectorAll() implementations — and the Uri extension included in PHP 8.5, which provides robust, s",
+      "date": "2026-09-18"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://kalomaze.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://kalomaze.bearblog.dev/rl-for-knowledge-awareness/",
+      "title": "Reinforcement Learning for Knowledge Awareness",
+      "description": "Intro If you're active at all when it comes to language model research these days, you almost certainly have an implicit mental model for what kinds of training have been useful for capability improvement in the post-o1 era. The paradigmatic shortlist is essentially as follows: Pretraining , which targets diverse conditional prediction on natural webtext (or its synthetic derivatives). Mid-training , which targets concentrated, high quality data mixes, typically followed by a learning rate annealing stage. Supervised finetuning , for getting a model to land in a reasonable starting basin in terms of general problem solving and conversational assistance. RL on verifiable outcomes , for teaching goal-oriented problem solving for things like agentic software engineering where task performance can be automatically measured with strong guarantees. RL on soft outcome rewards , as mediated by an external judge model for teaching goals with weaker guarantees. What is weird about this is the 20",
+      "date": "2026-05-07"
+    },
+    {
+      "link": "https://kalomaze.bearblog.dev/dont-exclude-rl-rollouts/",
+      "title": "Don't Exclude Rollouts From Your RL Training Runs",
+      "description": "I think there is a serious anti-pattern that sometimes shows up in papers doing online reinforcement learning at scale. DAPO is a paper from ByteDance that proposes something that, on the surface, seems fine and practical; overly long samples during RL are undesirable, so we should mask them out from contributing to the loss. This is secretly introducing something that you never want to introduce; systematic train/test bias. In the deployment case, the user of the language model is (typically) not doing filtering or exclusion rules for things orthogonal to the training objective, such as length, repetition, etc. When you selectively reinforce an objective over a subset of the \"true distribution\" of rollouts, rather than the standard distribution of possible outcomes, you are not directly creating pressure against the thing you don't want . Most telling is how the verl docs (bless your soul if you're using verl in 2026 btw) describe DAPO: \"Most experiments in the paper, including the be",
+      "date": "2026-02-20"
+    },
+    {
+      "link": "https://kalomaze.bearblog.dev/rl-lora-ddd/",
+      "title": "RL Learning with LoRA: A Diverse Deep Dive",
+      "description": "Hi! This is kalomaze. In this post, I'll be covering LoRA training and its recent incorporation into prime-rl for both SFT and RL finetuning, including practical implementation details & experimental training results for some of our RL environments. When to use LoRA? A recent blogpost from John Schulman caught the attention of many prominent reinforcement learning practitioners; that is, \"LoRA Without Regret\" (released by him in collaboration with other members of the Thinking Machines Lab). The blogpost presents some important practical evidence on where LoRA training works vs. where it can't be used as effectively: LoRA finetuning is most significantly bottlenecked by the intrinsic density of the learning signal , or more specifically, the fundamental \"new\" information that is present in the batch. This can be a problem for some instances of SFT finetuning that are inherently information rich and introduce fundamentally \"high rank\" changes to the model. A practical example of this mi",
+      "date": "2025-11-09"
+    }
+  ]
+}

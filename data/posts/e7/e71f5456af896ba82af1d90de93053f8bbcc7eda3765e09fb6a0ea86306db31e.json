@@ -1,0 +1,23 @@
+{
+  "url": "https://alessandroferrari.live/feed.xml",
+  "posts": [
+    {
+      "link": "https://alessandroferrari.live/rust-networking-inside-xv6/",
+      "title": "Rust Networking for xv6",
+      "description": "Intro In my previous post I explained how to compile and link Rust modules for the x86 target, showing how to print a simple message from rust to the xv6 console. In this guide I will expand on the framework explained above, implementing interrupt-driven networking with a single TCP socket (similar to *BSD) in the xv6 kernel, fully written in Rust, using the Intel e1000 network card. On top of this, this project is built on the public xv6 source (instead of my school’s private xv6 fork) meaning that I can show the full repo . I will then show this functionality by telling ChatGPT 5.1 what syscalls it has access to and making it write a userspace HTTP server. e1000 xv6 Driver layer There are a lot of great guides explaining how the e1000 works and how to interface to it in xv6. On a very basic level: You first initialize the card by sending it a series of numbers over PCI. On the internet you’ll find very extensive docs explaining exactly what everything does, but ChatGPT does a good jo",
+      "date": "2025-12-05"
+    },
+    {
+      "link": "https://alessandroferrari.live/rust-inside-xv6/",
+      "title": "Rust Inside xv6",
+      "description": "Writing a Rust module for the xv6 kernel (x86) In this short guide I will go over adding Rust “modules” to a base xv6 kernel for the x86 target (although it could be adapted to RISC-V with minimal changes). While xv6 doesn’t really support “modules” in the same way that the Linux kernel does, here I describe a module simply as a subsystem of the kernel that in this case will be completely done in Rust. Why? With this approach you gain memory safety in all the code you abstract to Rust, and only stay unsafe in: The handoff of data from C to Rust and back. MMIO and DMA whenever it’s used. Gaining: No out-of-bounds memory access. No dangling pointers. No double-free. Setup This approach uses: A standalone Rust crate ( rustmod/ ) A static library ( librustmod.a1 ) CMake glue to build Rust before linking the kernel A minimal C → Rust → C FFI interface Rust crate Inside of the root xv6 project, create a rustmod crate: mkdir rustmod cd rustmod cargo init --lib Cargo And make this your Cargo.t",
+      "date": "2025-11-26"
+    },
+    {
+      "link": "https://alessandroferrari.live/install-displaylink-fedora39/",
+      "title": "How to install the Displaylink drivers on Fedora 40",
+      "description": "Setup First off, make sure to remove previously install displaylink and evdi packages. sudo dnf remove displaylink 'evdi-*' And install tools to build packages from source. sudo dnf groupinstall 'Development Tools' Building evdi Now build and install the evdi modules. git clone https://github.com/DisplayLink/evdi cd evdi export CPLUS_INCLUDE_PATH=\"/usr/include/python3.12:$CPLUS_INCLUDE_PATH\" make sudo make install Installing displaylink Now, download the right displaylink RPM version from the displaylink github . Both the built and src rpm should work, but this guide is going to use the x86_64 version. sudo dnf install '/path/to/rpm/fedora-40-displaylink-1.14.4-1.github_evdi.x86_64.rpm Finally reboot. Now displaylink should work. This guide works for Fedora 38, 39, and possibly any new version, given that you pull the latest evdi version, and download the correct displaylink driver rpm.",
+      "date": "2024-04-20"
+    }
+  ]
+}

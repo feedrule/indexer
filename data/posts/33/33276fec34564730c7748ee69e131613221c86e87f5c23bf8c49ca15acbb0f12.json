@@ -1,0 +1,23 @@
+{
+  "url": "https://taf.codes/atom.xml",
+  "posts": [
+    {
+      "link": "https://taf.codes/2026/05/03/podcasts-2-trends.html",
+      "title": "Podcast Trend Analysis -- Part 1",
+      "description": "tl;dr: I can start doing real analysis of trends in semantic-space, but slowly. It turns out that the queries I’m interested in are not necessarily suited to ANN-based approximations. What? By now, I’ve started to amass a decently large index of podcast content, enough to compute interesting statistics. Here are several examples of trends that my system is sensitive to. The current implementation is naive: for a given query, the database scans every chunk of content and computes a relevance score for each, then these go into the statistics. This is slow, but it’s easy to reason about and performs predictably. A significantly faster way to do something similar would make use of the HNSW index to get the top-k approximate nearest neighbors to the query vector, then compute statistics exclusively from those k most relevant chunks, ignoring the “irrelevant” chunks entirely. Indeed, that had been my plan from the beginning. With the exact queries working as expected, I could create their ap",
+      "date": "2026-05-03"
+    },
+    {
+      "link": "https://taf.codes/2026/04/14/podcasts-1-filtering-ads.html",
+      "title": "Podcasts - Filtering Advertisements from Transcripts",
+      "description": "tl;dr: The podcast content I’ve been indexing was diluted with advertisements. I’ve eliminated the majority of them fairly quickly with a basic prompt-based classifier. Design Considerations The main factors in play here are my time, inference costs, and the filter’s performance in terms of precision/recall. If I were aiming for the absolute best performance possible from an LLM-based classifier, without regard for my time or the inference cost, I would probably intervene before my chunking process. At that point, any given podcast is a list of timecoded speech segments, like this: { \"timestamp\" : [ 4324.08 , 4326.5 ], \"text\" : \"Buy a product from one of our wonderful sponsors today.\" } { \"timestamp\" : [ 4327.08 , 4330.5 ], \"text\" : \"We're back! The largest squid can weigh in excess of 1000 pounds,\" } These segment boundaries impart non-negligible information. They correlate strongly with pauses and transitions between different speakers. They’re also more finely grained than my (~512",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://taf.codes/2026/04/05/podcasts-0-ingestion-and-search-interface.html",
+      "title": "Searching Podcasts - The First Step Towards Trends Analysis",
+      "description": "tl;dr: I’ve been processing podcast audio to build a semantic index. Currently my index has limited coverage over a subset of popular podcasts. I’m working towards trend analysis tooling, and have started by making a search frontend. How? Springboarding off of some tools I created earlier , I made a podcast tracker, started tracking ~100 popular feeds 1 , and wired up an ingestion pipeline . This produces many segments of podcast content and their corresponding embedding vectors. That data is pushed into Postgres, where it’s indexed. That vector index is enough to drive core similarity-search functionality. I say core functionality because this does not include re-ranking nor any lexical searching. I’m not currently aiming at making a good search or RAG system, rather I’m trying to validate and understand the primitive (similarity) that I will use for analyzing trends. I have been wanting to try Phoenix , so I used that to build a search interface: As you can see, I’m getting results r",
+      "date": "2026-04-05"
+    }
+  ]
+}

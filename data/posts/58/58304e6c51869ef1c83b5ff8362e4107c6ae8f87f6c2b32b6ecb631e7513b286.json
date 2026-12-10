@@ -1,0 +1,23 @@
+{
+  "url": "https://dave.cheney.net/feed",
+  "posts": [
+    {
+      "link": "https://dave.cheney.net/2026/12/07/avent-of-tinygo-go-inline",
+      "title": "Avent of TinyGo: //go:inline",
+      "description": "Inlining is a key optimisation because it allows a compiler to see beyond the function as written. This extra visibility allows the compiler to then prove parameters are constant, return values do not escape their caller, the outcome of conditions becomes known, the bounds of array accesses become provable, and many more. Like its bigger sibling, TinyGo supports automatic inlining because LLVM provides strong support for it. This post explores how the various optimisation flags tinygo offers, and the two inlining pragmas, impact the inlining decisions LLVM makes. //go:inline vs //go:noinline Before I discuss the details of optimisation flags, I need to set the stage. Big Go, and thus TinyGo, support the former's //go:noinline pragma. As its name suggests, when attached to a function, the compiler will not inline that function, period. This is mostly used in testing or debugging, but is occasionally useful in convincing the compiler to not hoist common, small, cold helpers. In 2020, as",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://dave.cheney.net/2026/12/06/please-excuse-our-mess",
+      "title": "Please excuse our mess",
+      "description": null,
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://dave.cheney.net/2025/12/18/pop-quiz-what-time-was-it",
+      "title": "Pop quiz: what time was it?",
+      "description": "Here’s a small quiz derived from some incorrect advice from an AI coding assistant. package main import ( \"fmt\" \"time\" ) func main() { fmt.Println(time.Now()) defer fmt.Println(time.Now()) time.Sleep(10 * time.Second) } This program prints two timestamps; will they be a. Roughly the same time (ie, the same second) b. Roughly 10 seconds apart c. Something else Answer after the fold The answer is a, the timestamps will be approximately the same (modulo the tiny amount of time between two sequential calls to time.Now() ). But why? In Go, the arguments to any function are evaluated before the function is called. When applied to defer statements, the second time.Now() is evaluated immediately, then printed after the delay. To cause the time.Now() evaluation to be deferred until the defer block runs, this syntax should be used defer func() { fmt.Println(time.Now()) }() This is a trivial example, but a more common occurrence of this bug can show up in logging and metrics collection, for examp",
+      "date": "2025-12-18"
+    }
+  ]
+}

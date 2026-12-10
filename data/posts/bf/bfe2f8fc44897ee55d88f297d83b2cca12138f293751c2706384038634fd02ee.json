@@ -1,0 +1,23 @@
+{
+  "url": "https://linus.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://linus.dev/posts/kiesel-devlog-15/",
+      "title": "Kiesel Devlog #15: Release 0.4.0",
+      "description": "This week I completed the update to Zig 0.17 and released Kiesel 0.4.0! It contains 64 commits across 2.5 months, see the changelog for the full list of user-facing changes. Kiesel.args / Kiesel.env I mostly build rather than use this project, and it shows — beyond the core language implementation only a few APIs needed for real-world programs are available. We did have file I/O for a while, and with the addition of arguments and environment reading a simple cat(1) clone becomes feasible: #!/usr/bin/env kiesel const [ _exe , _script , ... files ] = Kiesel . args ; if ( files . length === 0 ) { const contents = Kiesel . readStdin ( ) ; Kiesel . print ( contents , { newline : false } ) ; } else { for ( const file of files ) { const contents = Kiesel . readFile ( file ) ; Kiesel . print ( contents , { newline : false } ) ; } } $ ./cat.js cat.js Even More Iterator Helpers Over the last few years JS has rapidly advanced the usability of iterators from just providing the basic protocol at th",
+      "date": "2026-10-08"
+    },
+    {
+      "link": "https://linus.dev/posts/kiesel-devlog-14/",
+      "title": "Kiesel Devlog #14: Release 0.3.0",
+      "description": "It's a lovely day 1 at Electromagnetic Field and I spent a few hours between talks and watching Hackers (1995) to release Kiesel 0.3.0! It contains 76 commits across two months, see the changelog for the full list of user-facing changes. Performance This release is a big leap for real-world JS performance in Kiesel — mostly thanks to object layout improvements and a basic implementation of fast local variables, the v8-v7 benchmark runs 33% faster and uses 42% less memory: Benchmark 1 (3 runs): kiesel-0.2.0 v8-v7.js measurement mean ± σ min … max outliers delta wall_time 88.5s ± 2.68s 87.0s … 91.6s 0 ( 0%) 0% peak_rss 388MB ± 305KB 388MB … 388MB 0 ( 0%) 0% cpu_cycles 555G ± 17.3G 545G … 575G 0 ( 0%) 0% instructions 1.07T ± 21.9G 1.05T … 1.09T 0 ( 0%) 0% cache_references 12.2G ± 427M 11.7G … 12.5G 0 ( 0%) 0% cache_misses 1.55G ± 55.2M 1.50G … 1.61G 0 ( 0%) 0% branch_misses 561M ± 20.9M 539M … 581M 0 ( 0%) 0% Benchmark 2 (3 runs): kiesel-0.3.0 v8-v7.js measurement mean ± σ min … max outli",
+      "date": "2026-07-17"
+    },
+    {
+      "link": "https://linus.dev/posts/kiesel-devlog-13/",
+      "title": "Kiesel Devlog #13: Human After All",
+      "description": "Hi! It's been a while. Exactly one year to be precise . Don't worry, the project is alive and well, and so am I! Unfortunately, the world around us is not. JS itself has always been the target of ridicule — in some communities more than others — so I'm used to just doing my own thing. But now that people are instructing GPUs to shit out entire JS engines and other people are cheering them on I mostly lost interest in sharing progress myself. No GitHub links to not throw anyone under the bus, but it's dire. Old man yells at Claude , I suppose. More than ever I want to remind people that it's fine to build things just for fun , on your own terms, for free . Kiesel does not have a purpose beyond that. It's a combined technical and creative work made by a human, for no one. Anyway, let's move on to the fun stuff! A Year's Worth of Changes 608 commits (two of those from new contributors), 26,539 lines of code, and an 18.3% increase of the test262 score. Way too much to cover it all but we'l",
+      "date": "2026-04-28"
+    }
+  ]
+}

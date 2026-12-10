@@ -1,0 +1,23 @@
+{
+  "url": "https://www.rutschle.net/feed.xml",
+  "posts": [
+    {
+      "link": "http://www.rutschle.net/2026/11/29/birthdays.html",
+      "title": "Importing birthday ICS created from VCF contact data",
+      "description": "I recently moved away from Nextcloud, and now use Baikal instead. One feature I miss is the birthday calendar, that automatically creates events for each contact. With a bit of fussing it’s possible to do that more or less manually, using cadaver to get and put files directly on Baikal, and a Python script that creates ICS files (events) from VCF files (contact sheet). git clone https://github.com/FoxP/VCF-to-ICS Retrieve all the contacts: cadaver https://chaton.mysite.com/baikal/dav.php/addressbooks/yves/default mget *.vcf From each contact that contains a birthday entry, create an ICS with the birthday. for i in `grep -l BDAY *`; do python3 ~/src/VCF-to-ICS/vcf_to_ics.py -i $i -o `basename $i .vcf`.ics --name Birthdays; done The event dates are not the right format; you need to turn this: DTSTART:20101225 Into that: DTSTART:20101225T000000 and at best also add the year in the summary, lest it becomes invisible in some interfaces. With a vi macro: vi *.ics qa/DTSTART<CR>f:vlllyAT00000",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "http://www.rutschle.net/2025/09/10/sslh-v2.3.0.html",
+      "title": "sslh v2.3.0 release",
+      "description": "I realised I haven’t advertised new releases of sslh on here for a very, very long time. sslh-v2.3.0 has just been released, with many new things, in particular support for Proxy-protocol and the ability to limit the number of connections.",
+      "date": "2025-09-09"
+    },
+    {
+      "link": "http://www.rutschle.net/2023/08/31/sslh-v2.0.html",
+      "title": "sslh v2.0.0 release",
+      "description": "After about a year as release candidate and one vulnerability discovered, here is sslh-v2.0 .",
+      "date": "2023-08-30"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://dizzy.zone/index.xml",
+  "posts": [
+    {
+      "link": "https://dizzy.zone/2026/02/11/Pangolin-Private-Resources-With-Domain-Https/",
+      "title": "Pangolin Private Resources With Domain Https",
+      "description": "I’ve been moving slowly away from Cloudflare tunnels and into a self hosted solution. For this, I use a self hosted instance of Pangolin . Pangolin allows to expose services from my homelab for the whole world to see, should I wish to do so. However, not all services are created equal and there are some that I’d like to only be accessible via VPN. Thankfully, Pangolin allows for this via its private resources. You can define a resource that is only accessible when you’re connected to the network via the pangolin client. It also allows setting a DNS alias for the resource in question, so you can point a subdomain like frigate.example.com to the internal resource. When connected via the client, the DNS will be resolved by a private DNS server running in the client and pointed in the right direction. This poses a small issue though - while Pangolin will happily pass ACME domain challenges for public resources, there’s no such mechanism at the moment for private resources. What this means",
+      "date": "2026-02-11"
+    },
+    {
+      "link": "https://dizzy.zone/about/",
+      "title": "About",
+      "description": "Hello! I’m Vik, a software developer. I mostly work with Go on backend, implementing APIs, services and handling messages. I enjoy digging into infrastructure as well - be it K8S, CI/CD, observability, databases, messaging brokers and general automation. This blog is my personal space where I share my thoughts, perhaps a tutorial or two and some general ramblings. Contact Feel free to reach out: Email: info@dizzy.zone Bluesky: @dizzyvik.bsky.social Or drop a comment under one of the posts. Here’s my github . Oh, and you can also subscribe to the RSS feed . Thanks for stopping by!",
+      "date": "2025-10-02"
+    },
+    {
+      "link": "https://dizzy.zone/2025/09/24/Redis-is-fast-Ill-cache-in-Postgres/",
+      "title": "Redis is fast - I'll cache in Postgres",
+      "description": "There are books & many articles online, like this one arguing for using Postgres for everything. I thought I’d take a look at one use case - using Postgres instead of Redis for caching. I work with APIs quite a bit, so I’d build a super simple HTTP server that responds with data from that cache. I’d start from Redis as this is something I frequently encounter at work, switch it out to Postgres using unlogged tables and see if there’s a difference. The setup I’ll run the experiment on my homelab’s k8s cluster. The idea is to run Postgres or Redis on one node, limiting it to 2CPUs via k8s limits, as well as 8GiB of memory. On another node, I’ll run the web server itself and then spin a pod for the benchmark executed via k6 on the third. Both postgres and redis are used with the out of the box settings for the following images: Postgres - postgres:17.6 Redis - redis:8.2 I wrote a simple webserver, with 2 endpoints, a cache and a “Session” struct which we’ll store in the cache: var ErrCach",
+      "date": "2025-09-24"
+    }
+  ]
+}

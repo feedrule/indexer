@@ -1,0 +1,23 @@
+{
+  "url": "https://satishdotpatel.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://satishdotpatel.github.io/kubernetes-cilium-with-bgp-to-expose-loadbalancer-services/",
+      "title": "Kubernetes Cilium with BGP to expose LoadBalancer Services",
+      "description": "With BGP integration, Kubernetes nodes establish peering relationships with network routers (edge routers). The cluster advertises service IPs (VIPs) via BGP, and routers learn these routes to send traffic directly to Kubernetes nodes. Lab Setup Infrastructure: k8s-m01 - Master node k8s-w01/02 - Worker nodes R1/R2 - Edge routers connected with ISP using eBGP, serving 203.0.113.0/24 public IP subnet SW1/2 - Layer 2 switches Install Kubernetes Install Kubernetes dependencies and kubeadm package on all 3 nodes: ## Load modules sudo modprobe overlay sudo modprobe br_netfilter # Make sure it reboot persistence cat << EOF | sudo tee /etc/modules-load.d/k8s.conf overlay br_netfilter EOF ## systemctl config flags cat << EOF | sudo tee /etc/sysctl.d/k8s.conf net.bridge.bridge-nf-call-iptables = 1 net.ipv4.ip_forward = 1 net.bridge.bridge-nf-call-ip6tables = 1 EOF # Reload sysctl sudo sysctl --system ## Run following command to install containerd sudo apt install -y containerd sudo mkdir -p /etc",
+      "date": "2026-03-18"
+    },
+    {
+      "link": "https://satishdotpatel.github.io/containerized-jobs-in-hpc-using-slurm-and-pyxis/",
+      "title": "Containerized Jobs in HPC using Slurm and Pyxis",
+      "description": "Slurm (Simple Linux Utility for Resource Management) is a widely used, open-source cluster management and job scheduling system for large and small Linux clusters. Pyxis extends Slurm functionality by providing container integration, allowing users to submit containerized workloads directly through Slurm commands using parameters like --container-image . Enroot serves as the lightweight container runtime underlying Pyxis, converting Docker and OCI images into SquashFS format for rapid HPC deployment. Benefits of Containerized HPC Jobs Complete dependency encapsulation - All libraries, runtimes, and tools bundle within single images Simplified deployment - Users bring their own environments without requiring administrator installation Security model - Pyxis runs containers without giving users root inside the container Efficient caching - Image layers cache across users and jobs for faster startup times Installation Process Prerequisites Working Slurm cluster installation Enroot install",
+      "date": "2026-03-02"
+    },
+    {
+      "link": "https://satishdotpatel.github.io/lightweight-containers-with-enroot/",
+      "title": "Lightweight Containers with Enroot",
+      "description": "Enroot is a very lightweight tool that lets you run container images (like Docker images) as if they were little isolated environments, but without needing a big container system or special privileges. It’s particularly useful on shared or High-Performance Computing (HPC) systems where users lack root access. Download For Ubuntu, download the .deb packages: $ VERSION=4.1.1 $ cd /tmp $ curl -LO https://github.com/NVIDIA/enroot/releases/download/v${VERSION}/enroot_${VERSION}-1_amd64.deb $ curl -LO https://github.com/NVIDIA/enroot/releases/download/v${VERSION}/enroot+caps_${VERSION}-1_amd64.deb Installation $ apt update -y $ apt install /tmp/enroot_4.1.1-1_amd64.deb $ apt install /tmp/enroot+caps_4.1.1-1_amd64.deb ## Optional if any dep issue $ apt --fix-broken install Validation $ enroot version 4.1.1 Test containers Download ubuntu:latest container using the following command: $ enroot import docker://ubuntu:latest [INFO] Querying registry for permission grant [INFO] Authenticating with",
+      "date": "2026-03-01"
+    }
+  ]
+}

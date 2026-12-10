@@ -1,0 +1,23 @@
+{
+  "url": "https://neospe.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://neospe.github.io/notes/off-load/",
+      "title": "One interface for 43 hate speech datasets",
+      "description": "Research on hate speech and offensive language has produced dozens of datasets, and nearly every one comes in its own shape: CSV or TSV, JSON lines, tweet IDs to rehydrate, labels as strings or integers, sometimes in a separate file, sometimes split into parts with different columns. Combining a few of them for training, or testing a model on a dataset it wasn’t trained on, starts with an afternoon of format wrangling, every time. off-load is that afternoon done once: Python loaders for 43 datasets in 18 languages, all returning the same thing.",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://neospe.github.io/notes/setfit-without-pytorch/",
+      "title": "Serving a SetFit model without PyTorch",
+      "description": "A SetFit model is two things: a sentence-transformers embedding fine-tuned on pairs of examples, and a small classifier on top of the embeddings, usually scikit-learn’s logistic regression. Training needs PyTorch. Serving doesn’t, and leaving it out makes the serving image smaller, faster to start and easier to reason about. This is how autofit2 does it, after replacing its old TorchServe setup. Everything at serving time: a tokenizer file, an ONNX graph and two NumPy arrays per classifier. The classifier is a matrix product A fitted logistic regression is a weight matrix and a bias. Its probabilities are a sigmoid (two classes) or a softmax (more) over one matrix product, so the export saves exactly that, plus the class names, as a NumPy archive:",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://neospe.github.io/notes/cluster-supply-chain/",
+      "title": "Who can put code on your servers? A supply chain for a small cluster",
+      "description": "Every package repository, registry and download URL that a server pulls from is a party that can put code on it. Most setups collect them without noticing: an APT repository per vendor, Docker Hub for every image, a curl | sh in a provisioning script. autoops tries to keep that list short and each entry pinned. This is what that looks like in practice, including the places where it stops. Cluster tools and Docker packages pass through the admin machine and are checked there; Debian packages and base images come straight from their sources. The inventory of sources Software Source Pinned by wesher, Garage, traefik-kop release downloads version in the Makefile, SHA-256 in assets/SHA256SUMS Docker .deb files from download.docker.com version in docker.py your services built on the hosts from your Dockerfiles your Dockerfiles base system, CrowdSec Debian Debian Writing this table down is the first step, and probably the most useful one. It’s the answer to “what do we have to trust”, and it’",
+      "date": "2026-11-26"
+    }
+  ]
+}

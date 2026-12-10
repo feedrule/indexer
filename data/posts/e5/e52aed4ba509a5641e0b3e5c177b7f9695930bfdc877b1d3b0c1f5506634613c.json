@@ -1,0 +1,23 @@
+{
+  "url": "https://raphting.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://raphting.dev/remove-elliptic-curve-from-dkim/",
+      "title": "Remove Elliptic Curve from DKIM",
+      "description": "Yesterday I explained which challenges the email community faces, especially self-hosters, in the light of the latest push to Post Quantum Cryptography (PQC). If you use Stalwart, under Settings -> Outbound -> Sender Authentication -> DKIM -> DKIM Signing , you can remove ed25519 signatures. I stopped signing my outgoing mails with ed25519 (but keep RSA signatures active). I’ll wait 7 days. Then remove the ed25519 public keys from DNS. Changing DNS later will prevent slowly traveling mails from arriving with an unverifiable signature. I also removed prepared code for DKIM ed25519 signing in Postern, the Mail Delivery Agent I wrote. Postern defaults to 2048-bit RSA signatures. The code I removed existed to enable ed25519 signing one day. This unused code became obsolete now. Postern also already signs emails with DKIM2 and RSA 2048-bit. I don’t want to rush things here. In the coming days I will check if and how I can enable PQC for DKIM2 in Postern, and I will also check if 4096-bit si",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://raphting.dev/post-quantum-email-tls-dkim/",
+      "title": "Post Quantum Email, TLS, DKIM",
+      "description": "Cryptography is an important part for email delivery, used to keep emails confidential during transmission, and authenticated so that receivers can verify the sender domain. Cryptography is in the news this week, because the NSA gave a Post Quantum Cryptography (PQC) advisory in December 2026 . For email self-hosters, this raises the question of how to stay up-to-date. When it comes to email encryption during transmission, most self-hosters rely on Let’s Encrypt. In their latest statement from 3rd December 2026, Let’s Encrypt announces to aim for being post quantum ready in February 2027. This is a mix of cryptography that I am not willing to make strong claims about, but my understanding goes like this: We are much more reliant on good DNSSEC cryptography and DANE than we are on Let’s Encrypt. Up-to-date TLS libraries can do PQC key exchanges, and certificate authentication can be handled via DNSSEC and TLSA DANE. Cloudflare’s 1.1.1.1 supports PQC DNSSEC since 10. September 2026 . Thi",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://raphting.dev/why-you-should-run-your-own-email-server/",
+      "title": "Why you should run your own email server",
+      "description": "Even some experienced self-hosters don’t trust themselves enough to run an email server, as it is considered difficult and error-prone. For most, email is not a toy that can be offline for a while. Usually, email is part of your personal critical infrastructure. Lose access to it, and you can’t log in to websites, reset passwords, receive tickets, and so on. If you hand your email over to a provider Statistically, chances are high that your email is hosted on either Gmail or Outlook. No matter which provider you choose, there are some worst-case scenarios: The provider uses your emails for training LLMs or other data mining. The provider locks you out of your account. There’s a data breach. To be fair, this can happen to self-hosters too. What are typical problems with self-hosting email? One of the most discussed issues is deliverability. What’s difficult is delivering email to other mail hosting providers. It doesn’t even matter much whether they are small or large. This comes down t",
+      "date": "2026-10-23"
+    }
+  ]
+}

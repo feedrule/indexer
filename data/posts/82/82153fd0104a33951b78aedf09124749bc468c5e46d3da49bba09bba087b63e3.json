@@ -1,0 +1,23 @@
+{
+  "url": "https://yingtongli.me/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://yingtongli.me/blog/2026/11/02/drm7.html",
+      "title": "Investigating an early 2000s video game licensing system",
+      "description": "This article explores a video game software licensing system from the early 2000s used in a number of video games. The system operated on the basis of ‘electronic licences’, with licensing data directly exchanged between client and server. Despite promises to purchasers of lifetime licences, the software licensing servers have now become inoperative. Obtaining code for static analysis Opening the video game software licensing interface, we see there is an option for a proxy server. By setting the proxy server to a local address, we can intercept the request made by the client: $ nc -l -p 8080 POST http://foobar.example:80/foobar/getlicense.asp HTTP/1.0 HOST: foobar.example:80 CONTENT-TYPE: application/x-www-form-urlencoded ACCEPT: text/html, text/plain CONTENT-LENGTH: 1024 foobar_emsg=AQBiAQAA[...] The request also yields the following error message on the client: This appears to be a native Windows message box. Using x64dbg , we can set a breakpoint on MessageBoxA to see where this fu",
+      "date": "2026-11-02"
+    },
+    {
+      "link": "https://yingtongli.me/blog/2026/10/28/paeds-vic.html",
+      "title": "Getting on to paediatric training in Victoria",
+      "description": "This post collates some advice that I provide to medical students and junior doctors looking to enter paediatric training in Victoria. This post concerns entry at the Junior Resident Medical Officer (JRMO) level, which is the pathway for doctors with no or minimal paediatric experience. This is based on my experience applying in 2023 as a PGY1 for 2024 entry (obtained unaccredited JRMO position), and applying in 2024 for 2025 entry (obtained accredited JRMO position). Overview Entry at the JRMO level is centralised via the Victorian Basic Paediatric Training Consortium (VBPTC) , which is the only network for paediatric basic training in Victoria. Recruitment, contracts and employment are done by the Royal Children's Hospital on behalf of the VBPTC. The entry pathway and application process is described here , including a link to the most recent recorded information session. JRMO positions are offered on either an accredited basis (accredited for basic physician training, BPT, with the",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://yingtongli.me/blog/2026/08/25/citrix-sigfpe.html",
+      "title": "SIGFPE (Floating point exception) on Citrix Workspace for Linux",
+      "description": "On Linux, Citrix Workspace (wfica; icaclient 26.04.0.105) crashes, printing the following error message to console: *** WFICA CRASH: SIGFPE (Floating point exception) *** Crash log saved to: /home/username/.ICAClient/logs/wfica_crash_1234567_1234567890.log The crash log contains a printout of CPU registers and backtrace, but we will see this below in a debugger, so we omit this detail here. Using gdb , we can debug the cause of the exception: $ gdb --args /opt/Citrix/ICAClient/wfica /path/to/icafile.ica GNU gdb (GDB) 17.2 [...] (gdb) r Starting program: /opt/Citrix/ICAClient/wfica /path/to/icafile.ica [...] Thread 187 \"wfica\" received signal SIGFPE, Arithmetic exception. [Switching to Thread 0x7fff29e816c0 (LWP 3680085)] 0x000055555611cfd7 in EndpointTelmetryDispatcher::DispatcherCoreLogic() () (gdb) info reg rax 0x1 1 rbx 0x55555b2e3010 93825090334736 rcx 0x0 0 rdx 0x0 0 rsi 0x81 129 rdi 0x55555b2e3020 93825090334752 rbp 0x7fff29e801a0 0x7fff29e801a0 rsp 0x7fff29e80130 0x7fff29e80130",
+      "date": "2026-08-25"
+    }
+  ]
+}

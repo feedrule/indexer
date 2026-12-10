@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.verbum.org/feed/",
+  "posts": [
+    {
+      "link": "https://blog.verbum.org/2026/12/03/ai-is-not-me/",
+      "title": "AI is not me",
+      "description": "As I’ve said in previous posts, if I could un-invent LLMs, I would. But that’s not possible, and we should use them to accelerate human work – especially to defend our software systems. It’s been humbling to see LLMs find flaws in software I wrote (by hand) long ago and thought reasonably secure; also on a daily basis pointing out new flaws in designs. It’s still the case that a tuned harness can generate reasonable quality code much, much faster than I could type it. I still believe for “core” software it’s very important to ensure we retain human oversight and knowledge. LLMs today in my experience still have some incredibly bad failure modes that humans are better at spotting (and vice versa!). Anyways, this post is about my evolution in how I use LLMs – under a separate identity , or where that’s not possible, with a very clear delineation between what I wrote (prompted, etc) vs what was generated, and with what level of review/oversight. Run LLMs as a separate account Most of my s",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://blog.verbum.org/2026/08/27/1936/",
+      "title": "For agentic code execution, generic tools + skills and sandbox",
+      "description": "If your agentic workload involves the agent being able to run arbitrary code (like bash or equivalent), then you should not use a “LLM as part of your app” framework like LangChain , BeeAI , OGX etc. Instead, run OpenCode , goose , or another general coding agent inside a sandbox such as OpenShell . Sandboxing limits what the agent can access directly. For privileged effects, it is best augmented with a pattern like safe outputs : the agent emits a structured, unprivileged request that separately trusted code validates and applies. A compact decision tree Can it run bash or arbitrary code? ├─ Yes → Run a generic agent in a sandbox └─ No → Are you *really* sure *all* of your tool calls (MCP or builtin) don't accidentally expose \"execute arbitrary code\"? ├─ Yes → OK, maybe LangChain or equivalent makes sense └─ No → Goto start I also think the builtin sandboxing in most agent tools (like Claude Code and Gemini CLI) is a bad idea, and it’s better to just ensure the entire thing is sandbox",
+      "date": "2026-08-27"
+    },
+    {
+      "link": "https://blog.verbum.org/2026/08/21/agentic-ai-and-software-forges/",
+      "title": "Agentic AI and software forges",
+      "description": "In my last post , I talked about the value GitHub provides to FOSS, while arguing that we should avoid deep dependency on it. Now let’s talk about agentic AI (LLMs). TL;DR: I think GitHub Agentic Workflows is a new minimum quality bar that anyone having hosted agents operate on a git repository should strive to meet. It’s FOSS (unlike the built-in Copilot stuff) and pretty well designed in my opinion especially from a security point of view. One background opinion I have here is that agentic AI is a strong reason to go even more deeply into “git-ops” style workflows. Having the ability to audit, verify (CI) and include a rationale for changes to things that aren’t necessarily software even (like a team’s travel budget) make even more sense in a world of agents. OK you’re using git already, now let’s say you want to use agentic AI. There are rather a lot of solutions to this =) I want to narrow in first on “hosted” workflows (as opposed to just spinning up opencode/claude/codex/whatever",
+      "date": "2026-08-21"
+    }
+  ]
+}

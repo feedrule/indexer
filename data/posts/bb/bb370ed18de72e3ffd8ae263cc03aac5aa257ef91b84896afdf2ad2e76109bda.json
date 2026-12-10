@@ -1,0 +1,23 @@
+{
+  "url": "https://lukelau.me/feed.xml",
+  "posts": [
+    {
+      "link": "http://lukelau.me/2026/10/17/table-lookups.html",
+      "title": "Cracking a popcount benchmark",
+      "description": "Last month I woke up to a fresh regression on llvm-test-suite where the automotive-bitcount benchmark was 46% slower on RISC-V. What had happened was that SLP began vectorizing the following sequence in a hot loop: andi a3 , a1 , 0xf slli a4 , a1 , 0x38 slli a5 , a1 , 0x34 srli a4 , a4 , 0x3c add a3 , a3 , s4 add a4 , a4 , s4 srli a5 , a5 , 0x3c slli a6 , a1 , 0x30 add a5 , a5 , s4 srli a6 , a6 , 0x3c add a6 , a6 , s4 slli a7 , a1 , 0x2c srli a7 , a7 , 0x3c lbu a3 , 0x0 ( a3 ) lbu a4 , 0x0 ( a4 ) lbu a5 , 0x0 ( a5 ) lbu a6 , 0x0 ( a6 ) add a7 , a7 , s4 slli t0 , a1 , 0x28 slli t1 , a1 , 0x24 srli t0 , t0 , 0x3c srli t1 , t1 , 0x3c add t0 , t0 , s4 add t1 , t1 , s4 lbu a7 , 0x0 ( a7 ) lbu t0 , 0x0 ( t0 ) lbu t1 , 0x0 ( t1 ) srliw t2 , a1 , 0x1c add t2 , t2 , s4 add a3 , a3 , a4 lbu a4 , 0x0 ( t2 ) add a5 , a5 , a6 add a7 , a7 , t0 add a3 , a3 , a5 add a7 , a7 , t1 add a3 , a3 , a7 add a2 , a2 , a4 addi a1 , a1 , 0xd add a2 , a2 , a3 bne a1 , a0 , 0xaf8 < main + 0x2b0 > To this indexed g",
+      "date": "2026-10-16"
+    },
+    {
+      "link": "http://lukelau.me/2026/01/26/closing-the-gap-pt2.html",
+      "title": "Closing the gap, part 2: Probability and profitability",
+      "description": "Welcome back to the second post in this series looking at how we can improve the performance of RISC-V code from LLVM. Previously in part 1 we looked at how we can use LNT to analyze performance gaps, then identified and fixed a missed fmsub.d opportunity during instruction selection, giving a modest 1.77% speedup on a SPEC CPU 2017 benchmark. In this post we’ll be improving another SPEC benchmark by 7% by teaching the loop vectorizer to make smarter cost modelling decisions. It involves a relatively non-trivial analysis, but thanks to LLVM’s modular infrastructure we can do it in just a handful of lines of code. Let’s get started. Analysis Just like last time, all fruitful performance work begins by analysing some workloads. In the last post we had already run some comparisons of SPEC CPU 2017 benchmarks on LNT, so we can return to those results and pick another benchmark to focus on. Here’s one that’s 12% slower than GCC: 531.deepsjeng_r is a chess engine that tied first in the World",
+      "date": "2026-01-25"
+    },
+    {
+      "link": "http://lukelau.me/2025/12/10/closing-the-gap-pt1.html",
+      "title": "Closing the LLVM RISC-V gap to GCC, part 1",
+      "description": "At the time of writing, GCC beats Clang on several SPEC CPU 2017 benchmarks on RISC-V 1 : LLVM developers upstream have been working hard on the performance of generated code, in every part of the pipeline from the frontend all the way through to the backend. So when we first saw these results we were naturally a bit surprised. But as it turns out, the GCC developers have been hard at work too. Sometimes a bit of healthy competition isn’t a bad thing, so this blog post is the first in a series looking at the work going on upstream to improve performance and catch up to GCC. Please note that this series focuses on RISC-V. Other targets may have more competitive performance but we haven’t measured them yet. We’ll specifically be focusing on the high-performance application processor use case for RISC-V, e.g. compiling for a profile like RVA23. Unfortunately since we don’t have access to RVA23 compatible hardware just yet we’ll be benchmarking on a SpacemiT-X60 powered Banana Pi BPI-F3 wi",
+      "date": "2025-12-09"
+    }
+  ]
+}

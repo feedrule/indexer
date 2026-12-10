@@ -1,0 +1,23 @@
+{
+  "url": "https://www.nocentino.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.nocentino.com/posts/2026-11-17-mongodb-expand-replica-set-everpure-fusion/",
+      "title": "Expanding a MongoDB Replica Set with Everpure Fusion",
+      "description": "So far in this series I’ve been rebuilding members on arrays I already had. In my reseed post , I rebuilt aen-mongo-06 from a replicated snapshot of the primary. This time I wanted to grow the replica set onto a fourth array. That’s usually where you open a storage ticket, wait for someone to pick an array and carve some volumes, and then start an initial sync that copies every document over the network. Two waits, and the second one gets longer every time your database grows.",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://www.nocentino.com/posts/2026-11-17-mongodb-app-consistent-replica-set-snapshots-flasharrays/",
+      "title": "When You Need fsyncLock: Restoring a MongoDB Replica Set from Local Snapshots on Every FlashArray",
+      "description": "In my reseed post , I spent a lot of time convincing you that you don’t need fsyncLock . One crash-consistent snapshot of the primary, replicated to every array, rebuilt every secondary in the set, under load, with no pause in writes. That’s still what I reach for when I’m rebuilding members. If you need more granularity around a recovery point, then you’re going to have to use fsyncLock . In this post, I’m going to show you how I freeze the primary for writes for a few seconds, snapshot all three arrays, and restore every member back to the exact document count I recorded under the lock. Then I’ll show you what happened when I ran the same test without the write lock, because it came back consistent, just not at a point I chose. There are some subtle nuances around the recovery point when you use app consistent snapshots with fsyncLock and when you use crash consistent snapshots. We’ll dive into those here. Let’s go.",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://www.nocentino.com/posts/2026-11-17-mongodb-reseed-replica-between-flasharrays/",
+      "title": "Replacing the MongoDB Replica Set Initial Sync with FlashArray Snapshots",
+      "description": "In my last post , I restored every member of a replica set from one snapshot on the same array. In real life, you usually lose one member: a host dies, someone rebuilds the wrong VM, a member’s data gets damaged. And each member of a replica set is most likely on a different array. MongoDB rebuilds a member from nothing with an initial sync, the job every DBA dreads, and I wanted to see how much of that job I could hand off to the storage tier.",
+      "date": "2026-11-17"
+    }
+  ]
+}

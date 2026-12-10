@@ -1,0 +1,23 @@
+{
+  "url": "https://zamundaaa.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://zamundaaa.github.io/kde/2026/11/27/how-to-bug-report.html",
+      "title": "How to: Make a useful bug report",
+      "description": "My initial motivation for writing this was a need to vent about LLM-generated bug reports… but that doesn’t really help anyone, so let’s see how we can do better instead! This is primarily about KDE bug reports, but it applies pretty universally outside of KDE, too. Where does the bug report go? Before anything else, it’s important to mention that if you get this wrong, it’s not a big deal! Maintainers are generally happy to tell you where to file the bug report instead if necessary, or even create bug reports for lower level components themselves directly. If the problem is new, check for recent updates. If for example you recently updated graphics drivers or the kernel and are hitting some graphical problem, the bug tracker of your graphics vendor is a good place to start. If the problem has been around for a while and you’re not sure where to file it, it’s best to ask for help from your distribution. For KDE’s bugzilla specifically, there’s also the “I don’t know” option when you cr",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://zamundaaa.github.io/wayland/2026/07/31/fixing-multi-gpu.html",
+      "title": "Fixing Multi-GPU performance, part 1",
+      "description": "Performance on “secondary” GPUs has historically been suboptimal on Linux, especially with external GPUs. Let’s take a look at why it’s slow, and how we’re finally fixing it. How Multi-GPU even works To know how things work with multiple GPUs, we first need to look at how applications present images in single GPU systems. With Wayland, the linux-dmabuf protocol is used for sharing images from applications to the compositor. The compositor advertises which GPU it’s using, and a list of drm formats 1 and format modifiers 2 it can make use of. The application then allocates a dma-buf (direct memory access buffer) for each image with one of the supported formats + modifiers on the GPU of the compositor, and sends the compositor file descriptors for these buffers to share them. This works quite well, but only for single GPU systems. In linux-dmabuf version 5, the compositor can only advertise one GPU as being usable! The app could still attempt to pass the buffer of any GPU to the composito",
+      "date": "2026-07-31"
+    },
+    {
+      "link": "https://zamundaaa.github.io/wayland,/graphics/drivers/2026/06/24/display-next-hackfest.html",
+      "title": "Display Next Hackfest 2026",
+      "description": "This year, there was another display next hackfest, this time in Nice, France. This was a very productive hackfest, so I’ll focus just on my personal highlights here. KMS backlight property As mentioned in the blog post about the last hackfest, the current backlight API on Linux is a total mess. To remind you, the kernel exposes backlight devices through sysfs, which has several problems: this API doesn’t tell you which display the backlight is for. Effectively, only one backlight is supported some of the backlight devices don’t actually work, it’s up to userspace to figure out which one to use you need root privileges to change the backlight brightness there’s no proper minimum. On some displays, backlight level zero turns the backlight off, on others that’s the minimum brightness. In some cases, non-zero but very low levels result in wrong colors there’s no information on how long it takes to apply brightness changes The new KMS API adds a backlight property to connectors of built-in",
+      "date": "2026-06-24"
+    }
+  ]
+}

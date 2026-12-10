@@ -1,0 +1,23 @@
+{
+  "url": "https://zaerl.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://zaerl.com/2026/07/18/updating-mojibake-to-unicode-18-0-0/",
+      "title": "Updating Mojibake to Unicode 18.0.0",
+      "description": "I’ve updated Mojibake to Unicode 18. The beta period is over, and I don’t think there’s any need to wait for the latest summer fixes. My library generates all the files automatically, so I’m confident the generator script will not crash in September. New emojis, like the U+1FADD (PICKLE), a meteor, and others, you say. But those are not a problem until you add something. When you change something is the problem. But fortunately, the Unicode standard is pretty backward compatible. Step 1: analysis The news can be found in the draft document at https://www.unicode.org/versions/Unicode18.0.0/ with my initial thoughts. Unicode 18.0 adds 13,047 characters, for a total of 172,848 characters: not a problem. The library’s size will increase slightly. Four new scripts: it’s ok; enums are automatically generated JurchenSources.txt , SealSources.txt : not used right now. Will check later. See https://www.unicode.org/reports/tr60/tr60-2.html#Modifications Other UTS have been updated accordingly: n",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://zaerl.com/2026/09/25/the-mojibake-library-runs-on-kandelo/",
+      "title": "The Mojibake library runs on Kandelo",
+      "description": "The Mojibake library runs its +4,500,000 unit tests on Linux, macOS, FreeBSD, OpenBSD, NetBSD, Haiku, Windows 11, and, of course, WASM. So it’s time to add support for Kandelo . Kandelo is a POSIX-compatible multi-process kernel for WebAssembly that runs command-line tools, server stacks, and early graphical demos in the browser or Node.js with syscall-level compatibility. So it has everything I need; Mojikake tests use a small subset of C functions. Setup and first test I already have Nix, so nothing to do except ./run.sh setup and wait for end. So the only thing to do is move the Mojibake amalgamation and the “Hello World” code to run it. mojibake.h mojibake.c mojibake-example.c I then wrote a small script in examples/mojibake/build.sh that run wasm32posix-cc . zaerl@zaerl kandelo % scripts/dev-shell.sh bash examples/build-mojibake.sh kandelo dev shell — LLVM 21.1.7, Rust (pinned via rust-toolchain.toml), Node 24, Erlang 28 (minimal), SDK on PATH kandelo dev shell — LLVM 21.1.7, Rust",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://zaerl.com/2026/11/04/moving-mojibake-ci-to-namespace/",
+      "title": "Moving Mojibake CI to Namespace",
+      "description": "GitHub’s service isn’t top-notch these days ( incident history ), right? I moved Mojibake’s CI to Namespace to see how it handles a real, awkward matrix like mine: 27 jobs, four operating systems in QEMU, and big-endian emulation. Jobs ran a quarter faster overall , and the macOS test ran three times faster. Getting the BSD and Haiku VMs to boot took three fixes. Important thing to consider before reading this post: The one thing holding up the whole PR was the Namespace trial plan’s concurrency limit . The Team plan doubles that to 64 Linux and 24 macOS vCPUs, which should remove most queuing. I haven’t measured it yet. For 21 of the 25 jobs, I only changed the runner label. The BSD and Haiku VM jobs needed the fixes described below. Mojibake runs tests also on all BSD OSes + Haiku, which you don’t see every day when Windows + Linux + macOS cover almost everything. TLDR, the PR is here: https://github.com/zaerl/mojibake/pull/156 Here is what I measured, what I had to fix, and what I’d",
+      "date": "2026-11-30"
+    }
+  ]
+}

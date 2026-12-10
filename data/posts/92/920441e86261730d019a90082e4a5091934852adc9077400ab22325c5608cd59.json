@@ -1,0 +1,23 @@
+{
+  "url": "https://dfir.ru/feed/",
+  "posts": [
+    {
+      "link": "https://dfir.ru/2026/09/09/two-conference-talks-slides/",
+      "title": "Two conference talks (slides)",
+      "description": "Vulnerabilities in Full-Disk Encryption Systems ( PDF ) Plaintext disclosure (re)discovered in BestCrypt Volume Encryption ( NotCVE-2026-0004 , not fixed). Multiple BitLocker bypasses ( CVE-2024-43513 dubbed “bitlockpick ”, CVE-2025-21202 dubbed “ bitlockpick 2 ”, CVE-2026-20928 dubbed “ cold boot attack without cold and boot ”, CVE-2025-21210 dubbed “CrashXTS” , CVE-2025-21214 – a bug from the 90’s). CVE-2025-21215 – turning the Windows boot loader into the keylogger to capture the BitLocker’s PIN. CVE-2025-4382 in GRUB. One security vendor distributing a .reg file that disables the encryption of hiberfil.sys when using third-party software (like VeraCrypt). Our future: wide-block ciphers & modes, authenticated encryption ( operating systems are not ready here! ). I’ll hack you via a SYN packet ( PDF ) CVE-2026-10817 in the TCP stack of NetScaler ADC and Gateway. Yes, attackers can leak decrypted data via a truncated TCP timestamp!",
+      "date": "2026-09-09"
+    },
+    {
+      "link": "https://dfir.ru/2026/06/29/mark-of-the-web-the-rules-changed-the-tools-didnt/",
+      "title": "Mark-of-the-Web: the rules changed, the tools didn’t",
+      "description": "There are many CVE IDs assigned for various issues resulting in missing or improper Mark-of-the-Web (MOTW) propagation when extracting files from archives ( #1 , #2 , #3 , #4 , #5 , #6 , and so on). Some of these issues are disputed using the same template (inserted by MITRE): Mark-of-the-Web propagation can increase risk via security-warning habituation – in other words, users are tired of such warnings; the intended control sphere for file-origin metadata (e.g., HostUrl in Zone.Identifier) may be narrower than that for reading the file’s content – simply propagating the “Zone.Identifier” alternative data stream isn’t enough to adhere a possible security policy, although I haven’t seen any real-world examples of this not being enough, security policies (not to be confused with hunting rules) aren’t bound to fields other than “ZoneId”. Microsoft treats MOTW in their software as a defense-in-depth feature which isn’t serviceable. Although bypasses observed in-the-wild get CVE IDs (e.g.,",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://dfir.ru/2026/01/26/windows-event-logs-were-cleared-but-resurrected-in-another-file/",
+      "title": "Windows event logs were cleared, but resurrected in another file!",
+      "description": "TL;DR: The Windows Event Logging Service contains a bug (use of uninitialized memory) that sometimes results in recently deleted (cleared) log entries being stored in other (unrelated) *.evtx journal files. This happens once a rarely-updated *.evtx journal file is cleared: it’s newly allocated and empty (i.e., containing zero log entries) ElfChnk area is filled with remnant data from memory of the event logging service, which may include “resurrected” log entries from other (recently cleared) journals. After the first log entry is allocated in that area, the remnant part is wiped: so, “resurrected” log entries are lost right after the first log entry is stored in that journal file — this is why the bug can be practically observed in rarely-updated journal files only. In one DFIR case, I found that all C:\\Windows\\System32\\winevt\\logs\\*.evtx journal files were cleared by intruders on multiple machines. When further examining *.evtx files collected from one of those machines, I noticed th",
+      "date": "2026-01-26"
+    }
+  ]
+}

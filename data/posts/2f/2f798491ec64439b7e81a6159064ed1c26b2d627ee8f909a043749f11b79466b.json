@@ -1,0 +1,23 @@
+{
+  "url": "https://www.fratepietro.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.fratepietro.com/2026/lasa-jailbreak-transfer-fine-tuned-llms/",
+      "title": "Do Jailbreaks Transfer to Fine-Tuned LLMs? Building a Lineage Attack Surface Analyzer",
+      "description": "Most fine-tuned models people deploy start from the same few open-weight checkpoints. A Qwen or Llama Instruct model gets fine-tuned for code, for a language, for routing, for a customer’s support tickets. If you own five of those derivatives, you can’t red-team all of them deeply every time. You have to pick where to look first. The base model is the obvious place to start. You have the weights, you can run gradient-based attacks on it, and every derivative carries some of it inside. So I wanted to know: if I find jailbreaks on the base model, does that tell me which ones will still work on the fine-tunes? That question became LASA , short for Lineage Attack Surface Analyzer . The name is the idea: a fine-tuned model has a lineage (the base model it came from), and LASA analyzes how much of the base model’s attack surface, the jailbreaks that work on it, comes down that lineage. It’s a defensive research harness with a preprint . This post covers what it does, why the controls matter,",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://www.fratepietro.com/2026/moe-layout-megatron-pipeline-planner-mtp/",
+      "title": "One Stage Sets the Pace: Planning Megatron Pipeline Layouts for MoE Models with MTP",
+      "description": "When you train a model with pipeline parallelism, its layers are split across GPUs and every training step waits for the slowest one. Megatron-LM lets you choose the split with a single flag, --pipeline-model-parallel-layout , but you write that string by hand. For Mixture-of-Experts models with multi-token prediction (MTP), the default split is badly uneven. The last stage gets its share of decoder layers, plus the output layer, plus the MTP layer. On a 4-stage pipeline I measured it doing 2.3x the work of the other stages. The other three GPUs spend most of every step waiting. So I wanted to know: can two short profiling runs replace the trial and error of writing that string by hand? That became moe-layout . It measures what each part of the model really costs, simulates Megatron’s pipeline schedule for every split Megatron accepts, and prints the fastest layout that fits in memory. On 8x H200, at the scale of the reference recipe in Hugging Face’s MoE Training Handbook , its pick r",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://www.fratepietro.com/2026/rust-inference-engine/",
+      "title": "Rust Inference Engine: How to Run AI Models in Rust",
+      "description": "A Rust inference engine runs a trained model from Rust code: an LLM, an embedding model, a classifier or a recommender. You give it weights and input, and it gives you tokens, vectors or scores back. (This post is about machine learning inference. If you came here for the compiler’s type inference, that is a different topic.) Rust has become a common choice for this layer. Most teams still train in Python, then look for something faster, smaller and easier to deploy to serve the result. I spend most of my time on that serving side, and I have been building Frink , a pure-Rust LLM inference engine, since the summer. Building one taught me which of the usual claims about Rust hold up and which need a footnote. This post covers what an inference engine does, where Rust helps, the main ways to run models in Rust today, and how to choose between them. What an inference engine does Whatever the model, a call goes through the same stages. For an LLM behind an API, it looks like this: The path",
+      "date": "2026-11-06"
+    }
+  ]
+}

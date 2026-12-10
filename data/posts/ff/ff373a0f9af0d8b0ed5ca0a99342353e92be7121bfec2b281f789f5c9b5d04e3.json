@@ -1,0 +1,23 @@
+{
+  "url": "https://benigninteroperability.com/feed/",
+  "posts": [
+    {
+      "link": "https://darrendevitt.com/50-security-labels-not-honored/",
+      "title": "#50. Security labels not honored",
+      "description": "Knowledge of security labels is not optional. If you’re handling FHIR data, you’re expected to understand them and act on them. You can’t plead ignorance. You’ll find them in the meta.security element of any FHIR resource. Each one tells you something about how that data has to be handled. Some are about confidentiality, from unrestricted to very restricted. A very restricted label might mean a VIP patient, or psychiatric notes that can’t be shared without explicit permission. Some are about purpose of use. An example is clinical trial data that shouldn’t be treated like regular clinical data. Some tell you what to do with the data. If it’s labeled delete after use , you shouldn’t store it – not even in an audit trail. Some identify AI-generated resources, and others are custom labels created and used internally for specific purposes such as multi-tenancy. The FHIR server won’t do any of this for you. It stores the labels and returns them as part of a FHIR resource. That’s it. Most app",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://darrendevitt.com/12-referential-integrity-taken-for-granted/",
+      "title": "#12. Referential integrity taken for granted",
+      "description": "POST an Observation with a subject of Patient/123 and you’d expect the FHIR server to check that Patient 123 exists. Not all servers do. Some will accept the Observation and return a 201 status, even if that Patient has never existed. This is referential integrity, and not every FHIR server enforces it. A CapabilityStatement can say whether it does, through referencePolicy , but few people look. Some servers do not populate this element at all, and you have to work out the policy through trial and error. I’ve worked with teams who never checked this, assuming referential integrity was the default when it wasn’t. When the server doesn’t enforce it, the work falls to the implementation team. If they don’t manage it in code, invalid data can go into the server without any errors being thrown. POST requests are the obvious risk, but PUT requests are just as exposed. A bug in an update can point a reference at a resource that does not exist or has been deleted, and the server accepts it. DE",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://darrendevitt.com/63-using-polling-instead-of-subscriptions/",
+      "title": "#63. Using polling instead of Subscriptions",
+      "description": "Most FHIR servers support Subscriptions. A small number do not, and not every server supports every channel. When an app needs to know that something has changed, such as ServiceRequests marked as completed or an Encounter that’s finished , the alternative is polling. The app runs the same search query every few minutes and looks for what’s different. Teams choose polling for a number of reasons. A previous vendor didn’t support Subscriptions, so they assume this one won’t either. They don’t know how Subscriptions work. They don’t want to build what’s needed to receive notifications – a rest hook endpoint, retry monitoring and handling for failed notifications. Or their solution is on-prem and can’t expose an endpoint, and they don’t realize Subscriptions also support websockets. Where Subscriptions are an option, they’re almost always the better choice. Polling can mean a significant delay in finding out that something has happened – it’s far from real-time. Each poll requires a searc",
+      "date": "2026-12-05"
+    }
+  ]
+}

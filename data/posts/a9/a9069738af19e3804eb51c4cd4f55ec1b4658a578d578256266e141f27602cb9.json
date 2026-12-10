@@ -1,0 +1,23 @@
+{
+  "url": "https://oscar.forner.es/index.xml",
+  "posts": [
+    {
+      "link": "https://oscar.forner.es/blog/2026-06-04-unit-test-with-http-client-in-golang/",
+      "title": "Unit test with HTTP client in Go",
+      "description": "Introduction In this post we will explore an example of how to test code with unit test that uses an HTTP client. Code with HTTP Client The following code is a typical example of a function that uses an HTTP client to do some requests. package main import ( \"context\" \"errors\" \"fmt\" \"io\" \"log\" \"net/http\" \"strings\" ) var ( ErrFailedToCreateRequest = errors . New ( \"failed to create request\" ) ErrFailedToPerformRequest = errors . New ( \"failed to perform request\" ) ErrFailedToReadBody = errors . New ( \"failed to read body\" ) ErrStatusCodeInvalid = errors . New ( \"invalid status code\" ) ErrBodyDoesNotContainWololo = errors . New ( \"body does not contain wololo\" ) ) func GetValuesAndProcessThem ( ctx context . Context , client * http . Client ) ([] byte , error ) { req , err := http . NewRequestWithContext ( ctx , \"GET\" , \"http://wololo:1234/\" , nil ) if err != nil { return nil , ErrFailedToCreateRequest } res , err := client . Do ( req ) if err != nil { return nil , ErrFailedToPerformReque",
+      "date": "2026-06-04"
+    },
+    {
+      "link": "https://oscar.forner.es/blog/2023-10-10-go-embed-for-migrations/",
+      "title": "Go embed for migrations",
+      "description": "Introduction In this post we will explore an example of a Go binary that combines features such as Go Embed and Go-Migrate to have a self-contained binary that runs the appropriate migrations before starting any actual work. What is embed? Go Embed was introduced in Go 1.16 as a core library that allows binaries to contain external files embedded and they are accessible from inside the binary. There are multiple ways to benefit from this amazing feature, from packing your whole webapp with all its assets, to having binaries containing their DB migrations to always have the correct DB schema to interact with. Note: I do not recommend to serve all webapp assets from the binary for webapps with high traffic load. Using Nginx, or a CDN would be a better way to do it. Go-Migrate to run migrations Go-Migrate is a library to handle all aspects of DB migrations in Go. It is both a CLI tool , and a library . Go-Migrate CLI tool Install $ go install -tags 'postgres' github.com/golang-migrate/mig",
+      "date": "2023-10-10"
+    },
+    {
+      "link": "https://oscar.forner.es/blog/2021-04-03-image-manipulation-in-terminal/",
+      "title": "Image manipulation in the terminal",
+      "description": "Introduction Lately I have been in need of cropping some images, the easy thing to do would have been to install Gimp and do it there, but that is not fun. I end up using ImageMagick to do some basic image manipulations. Since it took me few searches to find what I needed I decided to write a post in my blog so whenever I need it again, I know where I can find it easily. Crop Images The most important part of the crop command is where the measures and offsets are provided. In the example below the output image will be of 600px by 500px with 10 offset from the X-axis and 20 offset from the Y-axis. convert input_file.png -crop 600x500+10+20 output_file.png Add Transparency If the image has a uniform background it can be replaced with an alpha-channel (transparency) with the following command. The mention of the color white in the command makes reference to the current background color that you want to replace with the transparency. convert input_file.png -transparent white output_file.pn",
+      "date": "2021-04-03"
+    }
+  ]
+}

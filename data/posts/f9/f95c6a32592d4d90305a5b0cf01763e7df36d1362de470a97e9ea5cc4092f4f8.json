@@ -1,0 +1,23 @@
+{
+  "url": "https://samthor.au/rss.xml",
+  "posts": [
+    {
+      "link": "https://samthor.au/2026/base64-is-fast/",
+      "title": "Base64 Is Fast Now, Actually",
+      "description": "Base64 Is Fast Now, Actually This is a short post. I was wondering recently, if I had to send a binary file across a text stream to a browser - i.e., embedded in JSON - what would be the fastest way to do that. Clearly, base64'ing the content is a valid approach and always has a 4/3 overhead. However, one thought I had is that JS strings are fundamentally just arrays of unsigned 16-bit integers (or []uint16 , if you're writing lots of Go, like me). So we can actually just convert any kind of data to a JS string and then encode it again as UTF-8 without risk of loss. The Thesis What we do is basically take a Uint8Array (\"native bytes\"), reinterpret it as a Uint16Array , then convert it to a JS string. The code looks a bit like: function encode ( raw: Uint8Array ): string { const u16 = new Uint16Array (raw); const s = new TextDecoder ( 'utf-16le' ). decode (u16); return JSON . stringify (s); } …this actually doesn't work for two reasons: our data might have an odd number of bytes TextDec",
+      "date": "2026-04-07"
+    },
+    {
+      "link": "https://samthor.au/node-releases/",
+      "title": "Major Node Changes",
+      "description": "Major Node Changes This document is a short list of changes in Node.js' major releases. It does not cover point releases, just e.g., v13, v14 and so on. v25 (2025) v8 14.1 Supports Uint8Array base64/hex helpers Type stripping for TS support enabld by default This does not transform types, you may still need --experimental-transform-types v24 (2025) v8 13.6 Adds Float16Array , RegExp.escape Adds explicit resource management, aka, the using keyword Improves AsyncLocalStorage (async context tracking) performance Modifies the test runner to automatically wait for subtests URLPattern is now a global v23 (2024) Better support for require(esm) in more places, for interopability Mark --run as stable v22 (2024) v8 12.4 Including Array.fromAsync , additional Set methods Experimental support for require() on ESM Node itself can --run <script> from \"package.json\" Native WebSocket Glob functions inside node:fs Support for --experimental-transform-types to run TS inside Node v21 (2023) Experimental",
+      "date": "2025-11-26"
+    },
+    {
+      "link": "https://samthor.au/2025/why-will-wikipedia-wither/",
+      "title": "Why Will Wikipedia Wither?",
+      "description": "Why Will Wikipedia Wither? aka: in the age of AI, what is the role of summarizers Wikipedia is the world's free encyclopedia. Some definitions: an encyclopedia summarizes knowledge—let's call this primary sources—in a useful, digestable format. And primary sources are, well, primary! Research papers, quotes, police reports, press releases, survey data, photos, stats on Pokémon, medical records, …the list goes on. So maybe you can see where this is going. 👀 Wikipedia intends to be an unbiased, representative summary of primary source data. (Whether it is or not is a different post, but let's go with this.) I have this theory that, as we as a society head down the infinite slippery slide of all-knowing AI, anything that 'summarizes'—not just Wikipedia, but also literal journalism—has no utility in a world where an AI can just do this for you . Star Trek There's a famous memable scene from Star Trek: The Voyage Home, released in 1986, a few months after I was born. Scotty tries to talk to",
+      "date": "2025-05-25"
+    }
+  ]
+}

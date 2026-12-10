@@ -1,0 +1,23 @@
+{
+  "url": "http://smalldatum.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://smalldatum.blogspot.com/2026/06/cpu-bound-sysbench-on-large-server.html",
+      "title": "CPU-bound sysbench on a large server: Postgres 12 to 19 beta1",
+      "description": "This has results from sysbench on a small server with Postgres versions 12 through 19 beta1. Sysbench is run with high concurrency (40 connections) and a cached database. The purpose is to search for changes in performance. Postgres remains boring, it is hard to find performance regressions. tl;dr for Postgres 17 to 19 there are no regressions throughput on the read-only-count test improves by ~3X in 19 beta1 thanks to a better query plan tl;dr for Postgres 12 to 19 there are few regressions, throughput might have dropped by up to 5% on a few range query tests there are a few large improvements for read-only tests there are many large improvements for write-heavy tests Builds, configuration and hardware I compiled Postgres from source for versions 12.22, 13.23, 14.23, 15.18, 16.14, 17.10, 18.4 and 19 beta1. I used a 48-core server from Hetzner an ax162s with an AMD EPYC 9454P 48-Core Processor with SMT disabled 2 Intel D7-P5520 NVMe storage devices with RAID 1 (3.8T each) using ext4 12",
+      "date": "2026-06-20"
+    },
+    {
+      "link": "http://smalldatum.blogspot.com/2026/06/the-insert-benchmark-on-small-server-io.html",
+      "title": "The insert benchmark on a small server, IO-bound workload : Postgres 19 beta1",
+      "description": "This has results for Postgres versions 19 beta1, 18.4 and 17.10 with the Insert Benchmark on a small server using a cached and CPU-bound workload. I also used MySQL 8.4.8 to see where performance was different. Postgres continues to be boring in a good way. It is hard to find performance regressions. tl;dr create index (the l.x step) is faster in Postgres 19beta1. A Postgres expert told me that the sort algorithm was changed to be more CPU efficient the write heavy steps (l.i1, l.i2) are 15% and 9% faster in 19 beta1 vs Postgres 17.10 the second write heavy step (l.i2) is more than 20X faster in MySQL 8.4.8 vs Postgres thanks to the CPU overhead from get_actual_variable_range. I have written about this before. Builds, configuration and hardware I compiled Postgres from source using -O2 -fno-omit-frame-pointer for versions 19 beta1, 18.4 and 17.10. I compiled MySQL 8.4.8 from source as well. The server is an Beelink SER7 with a Ryzen 7 7840HS CPU with 8 cores and AMD SMT disabled, 32G o",
+      "date": "2026-06-17"
+    },
+    {
+      "link": "http://smalldatum.blogspot.com/2026/02/hammerdb-tproc-c-on-large-server.html",
+      "title": "HammerDB tproc-c on a large server, Postgres and MySQL",
+      "description": "This has results for HammerDB tproc-c on a small server using MySQL and Postgres. I am new to HammerDB and still figuring out how to explain and present results so I will keep this simple and just share graphs without explaining the results. The comparison might favor Postgres for the IO-bound workloads because I used smaller buffer pools than normal to avoid OOM. I have to do this because RSS for the HammerDB client grows over time as it buffers more response time stats. And while I used buffered IO for Postgres, I use O_DIRECT for InnoDB. So Postgres might have avoided some read IO thanks to the OS page cache while InnoDB did not. tl;dr for MySQL With vu=40 MySQL 8.4.8 uses about 2X more CPU per transaction and does more than 2X more context switches per transaction compared to Postgres 18.1. I will get CPU profiles soon. Modern MySQL brings us great improvements to concurrency and too many new CPU overheads MySQL 5.6 and 8.4 have similar throughput at the lowest concurrency (vu=10)",
+      "date": "2026-06-13"
+    }
+  ]
+}

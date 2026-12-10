@@ -1,0 +1,23 @@
+{
+  "url": "http://www.rabbitfarm.com/cgi-bin/blosxom/index.rss",
+  "posts": [
+    {
+      "link": "http://www.rabbitfarm.com/cgi-bin/blosxom/2026/07/25#prolog_pwc383",
+      "title": null,
+      "description": "The Weekly Challenge 383 (Prolog Solutions) The examples used here are from the weekly challenge problem statement and demonstrate the working solution. Part 1: Similar List You are given three list of strings. Write a script to find out if the first two list are similar with the help the third list. The third list contains the similar words map. Our solution is short and will be contained in a single file that has the following structure. \"ch-1.p\" 1 ≡ ⟨ utilities 2 ⟩ ⟨ similar 3 ⟩ ⟨ similar DCG 4 ⟩ ◇ First we’ll define a couple of helper predicates for constructing pairs from the given input lists. These pairs will be used as a data structure for the given mappings. ⟨ utilities 2 ⟩≡ make_kv(K, V, K-V). make_kv(L, KV):- L = [H|T], maplist(make_kv(H), T, KV1), reverse(L, LR), LR = [HR|TR], maplist(make_kv(HR), TR, KVR), append(KV1, KVR, KV). make_kvs([], []). make_kvs([H|T], [KV|KVs]):- make_kvs(T, KVs), make_kv(H, KV). ◇ Fragment referenced in 1 . Now we’ll compare the lists. First is",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "http://www.rabbitfarm.com/cgi-bin/blosxom/2026/07/25#pwc383",
+      "title": null,
+      "description": "Similar and Nearest but in No Way Clearest The examples used here are from the weekly challenge problem statement and demonstrate the working solution. Part 1: Similar List You are given three list of strings. Write a script to find out if the first two list are similar with the help the third list. The third list contains the similar words map. The code can be contained in a single file which has the following structure. The different code sections are explained in detail later. \"ch-1.pl\" 1 ≡ use builtin q/true/, q/false/; ⟨ build map 2 ⟩ ⟨ check similar 4 ⟩ ⟨ main 5 ⟩ ◇ Some preliminary work is needed, to build the map given into a useful data structure. Given the relatively short lists involved we’ll just use a multi-valued hash. That is, a hash whose value is an array reference. ⟨ build map 2 ⟩≡ sub build_map{ my($m) = @_; my $h = {}; { my $l = pop @{$m}; my $k = shift @{$l}; for my $x (@{$l}){ $h->{$x} = $k; } redo if @{$m}; } return $h; } ◇ Fragment referenced in 1 . Uses: $m 4 .",
+      "date": "2026-07-25"
+    },
+    {
+      "link": "http://www.rabbitfarm.com/cgi-bin/blosxom/2026/04/12#macppc_9-4_qemu",
+      "title": null,
+      "description": "NetBSD/MacPPC 9.4 Installation on a QEMU emulated PowerPC Macintosh Summary Apple last used PowerPC chips about twenty years ago, then transitioned to Intel based chips until 2020 with the introduction of ARM based systems. For many years the older PowerPC based systems could be inexpensively purchased on the used market. As time continues to pass these are increasingly rare to find at all, much less in good working order. For the time in which they could be easily obtained cheaply they were a good source of reasonably powerful systems that could be leveraged for research and hobby usage via open source operating systems, mainly NetBSD and Debian Linux. These operating systems continue to support the PowerPC architecture. Indeed the platform is far from dead and continues to see advancement and usage, albeit it mostly in niche contexts. QEMU supports PowerPC emulation of a nice representative variety of systems. For our purposes we will only focus on emulation of PowerPC Apple Macintos",
+      "date": "2026-04-13"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.hardill.me.uk/feed/",
+  "posts": [
+    {
+      "link": "https://blog.hardill.me.uk/2026/11/26/quick-docker-port-hack/",
+      "title": "Quick Docker Port Hack",
+      "description": "I have a docker compose file that contains a bunch of containers that make up an application. Most of the application is exposed by a Nginx reverse proxy so the only 2 ports exposed are 80 and 443 for HTTP(S) and includes being able to pass MQTT over Websockets. This works well most of the time, but if I want to debug something in the MQTT broker I need to access it’s web console. I don’t expose the web console port either directly or via the Nginx proxy as I don’t want to present any larger attack surface than required. The easiest answer would be to just edit the docker-compose.yml file to expose the extra port, I could bind it the loop back interface on the docker host machine to prevent it being accesses externally, but this does require restarting the whole stack which will loose some of the state in the MQTT broker I need to debug the problem. The solution I came up with was to add a temporary extra proxy container. Socat socat is a tiny linux utility that basically copies data f",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://blog.hardill.me.uk/2026/11/15/one-syslog-to-rule-them-all/",
+      "title": "One Syslog To Rule Them All",
+      "description": "While playing with my new Thread Border Router I needed to capture it’s logs to send to the support team, luckily it came with built in remote Syslog support. To get the logs I needed I installed rsyslog on one of my Raspberry Pis and configured it to accept remote log messages by first uncommenting the following lines to make it listen for external connections # provides UDP syslog reception module(load=\"imudp\") input(type=\"imudp\" port=\"514\") # provides TCP syslog reception module(load=\"imtcp\") input(type=\"imtcp\" port=\"514\") And then by adding a file at /etc/rslog.d/otbr.conf if $fromhost-ip startswith '192.168.1.60' then /var/log/192.168.1.60/syslog.log & ~ This says that any input from a remote machine with IP address 192.168.1.60 should be written to the file /var/log/192.168.1.60/syslog.log . This got me what I needed and after a little back and forth with the maintainer things are now all working properly. But it did get me thinking a bit more about collecting logs from all my di",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://blog.hardill.me.uk/2026/11/01/pulling-on-a-thread/",
+      "title": "Pulling on a Thread",
+      "description": "I’ve had a couple of IKEA ALPSTUGA CO2 sensors for a while now. They been running, one in my office and on in the bedroom, so I can keep an eye on the levels both while working and before sleeping. They are part of IKEA’s second generation of smart devices, so they have Thread radios rather than Zigbee, which means that they can’t be used with either the old IKEA Trådfri Hub or with Zigbee2MQTT. When Trådfri Hub shipped I got one and had a play at reverse engineering access which wasn’t too hard as it was basically a COAP server. I will use the Trådfri Hub for a few lights that I have linked to Google Home but I also have a Zigbee2MQTT instance that I use with the older IKEA VINDSTYRKA Air Quality Sensors and some Movement sensors feeding into Node-RED. Threading the Needle Thread is a system that uses 6LoWPAN to run a IPv6 network over low power radios, which means that with a bridge device to link to the WiFi/Ethernet network devices on both networks can talk to each other. These are",
+      "date": "2026-11-01"
+    }
+  ]
+}

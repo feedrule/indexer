@@ -1,0 +1,23 @@
+{
+  "url": "https://aivarsk.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://aivarsk.com/2026/11/26/hisstrace-my-own-strace/",
+      "title": "Hisstrace - my own strace",
+      "description": "strace was my go-to black-box debugging tool for many years. I used it to understand how applications written in C, Python, Java, Go work, where they froze, which files they are using, and many other questions. It had the annoying string cutting and formatting and I often had to write throw-away parsers of its output. Until I made my own strace in Python called hisstrace . The most powerful feature is that it uses Python’s coroutines to control the tracer: you await syscall entry or exit and act on that. For example, we can wait for establishing a connection on port 80 (the connect syscall) and then wait for all bytes sent and received for that file descriptor only by catching data before sendto syscall and after recvfrom syscall until the file descriptor is closed with the close syscall: from hisstrace import any_of , post , pre async def scenario (): call = await pre . connect () # curl probes Unix sockets first if call . sockaddr ( \"addr\" ). port != 80 : return # not the HTTP connec",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://aivarsk.com/2026/11/18/tuxedo-on-modern-linux/",
+      "title": "Running Oracle Tuxedo on modern Linux",
+      "description": "I resumed working on several of my side projects. One of them is tuxedo-python library for writing Oracle Tuxedo servers and clients in Python. While I did manage to install Tuxedo after several attempts, the modern glibc>=2.41 (I have 2.43, check with ldd --version ) no longer lets you dlopen() shared objects that are requesting an executable stack (RWE). This is the error message I got: an ImportError: libengine.so: cannot enable executable stack . That’s OK, my Ubuntu is not on the supported OS list. But I still want to run Tuxedo on it. And this is how I solved it and have not run into any issues. Yet. First you need to install the patchelf utility: sudo apt install patchelf After that you can clear the executable-stack flag on the PT_GNU_STACK header: it is changed from RWE to RW . I suspect it’s because Tuxedo 12.2 was built with an old toolchain. Fine for Tuxedo 12.2, but a bit surprising that the latest Oracle Tuxedo 22.1 needed the same treatment. Among other things it reduces",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://aivarsk.com/2026/11/13/python-gc-and-async/",
+      "title": "Python GC and async",
+      "description": "Python’s GC is quite simple and it’s good (easy to understand) and bad (continue reading) at the same time. I did a 5-minute lightning talk about it before . Let’s look at Python 3.12. There are two kinds of objects: primitive ones with just the reference counter and GC-collectable containers that may contain other objects. Allocation and deallocation of GC-collectable objects keep a gauge ticking. Once it goes over 700 (new object allocations minus deallocations), the 0th generation is collected. 10 0th generation collections trigger the 1st generation collection and 10 1st generation collections trigger the full GC (2nd generation). It says so in the default thresholds: >>> import gc >>> gc . get_threshold () ( 700 , 10 , 10 ) >>> 700 is a very small number for a modern JSON API with Pydantic models. Now add concurrent requests with asyncio (hello, FastAPI, my old friend) and you reach 700 quickly and start collecting next generations. Add an OTEL SDK to the mix that collects spans,",
+      "date": "2026-11-13"
+    }
+  ]
+}

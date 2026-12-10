@@ -1,0 +1,23 @@
+{
+  "url": "https://www.ahmsec.io/atom.xml",
+  "posts": [
+    {
+      "link": "http://ahmsec.github.io/blog/2025/11/30/rce-in-vscode-arduino-extension/",
+      "title": "RCE in vscode-arduino Extension",
+      "description": "Intro This is the backstory to CVE-2024-43488 , which disclosed an RCE vulnerability in vscode-arduino . vscode-arduino was a VSCode extension that added Arduino support. It was developed by Microsoft and had over 2 million installs. I found and reported this vulnerability 1-2 years ago. The extension was deprecated shortly after reporting. Extension design Users interact with extension UI , which sends requests to a local web server , which executes Arduino CLI , which handles hardware interaction. All three software components are bundled with the extension. Vulnerability details Underpinning the exploit are a few design issues. The extension runs an unauthenticated local webserver, which could be accessed by untrusted websites loaded in the user’s browser. The webserver exposes access to a CLI tool that was not designed to handle untrusted input. As a result, remote attackers are exposed to unintended attack surface: bugs and functionality in both Arduino CLI and extension webserver",
+      "date": "2025-11-30"
+    },
+    {
+      "link": "http://ahmsec.github.io/blog/2020/08/09/risks-of-clicking-links/",
+      "title": "Risks of Clicking Links",
+      "description": "We’re often advised not to click untrusted links, but less often told why. This post will outline a few things that can go wrong when you simply click a link. In brief, clicking a link can lead to exploitation of vulnerabilities in your environment. These vulnerabilities can be in your apps, computer, local network, web browser, or even in your psyche. Web app vulnerabilities A link click can exploit vulnerabilities in web applications you use. The click can send a malicious payload directly to the target web app, or it can load a malicious website, which then sends the payload. A successful attack can result in theft or modification of data from the target web app. Examples: XSS leading to compromise of Apache Foundation PortSwigger’s top 10 techniques, published each year HackerOne feed of unending web app vulnerabilities Local service vulnerabilities Your computer may be running local services like web servers or custom protocol handlers. These could be installed by users or by apps",
+      "date": "2020-08-09"
+    },
+    {
+      "link": "http://ahmsec.github.io/blog/2019/01/12/csrf-token-leak-in-lastpass-website-client/",
+      "title": "CSRF Token Leak in LastPass Website Client",
+      "description": "Here is a bug I reported to LastPass, copied below with some edits. They shipped a fix within 4 business days and paid out a $1k bounty. One takeaway is the need for defense-in-depth. While our development standards may prohibit sensitive tokens in URLs, it can still happen due to human error. We can mitigate this by adding a strict Referrer Policy like <meta name=\"referrer\" content=\"no-referrer\"> . A second takeaway is the importance of secure defaults. In this scenario the top-level frame actually had an origin Referrer Policy. However, it did not prevent the vulnerability because the browser didn’t inherit the policy to child iframes. A more secure default could perhaps be for browsers to inherit Referrer Policy to child iframes if they’re on the same origin and don’t specify their own policy. LastPass Bug Report Summary The website client ( https://lastpass.com ) leaks CSRF tokens to saved websites. This happens because the iframe containing “Launch” buttons has the CSRF token embe",
+      "date": "2019-01-13"
+    }
+  ]
+}

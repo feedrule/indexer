@@ -1,0 +1,23 @@
+{
+  "url": "https://maknee.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://maknee.github.io/blog/2026/CudaMemcpy/",
+      "title": "cudamemcpy-tuner: cudaMemcpying up to 5x faster on a B300",
+      "description": "I built cudamemcpy-tuner , a tool that can improve pageable copies between the CPU and GPU up to 5x faster without requiring any modifications to the original application No AI was used in writing. AI was used for visualizations and graphs . Here are some instances where one can see a speedup: # Copying tensors a = np . zeros (( 1024 , 3 , 224 , 224 ), dtype = np . float32 ) b = torch . from_numpy ( a ). to ( \" cuda \" ) c = jax . device_put ( a ) # Huggingface model loading model = AutoModel . from_pretrained ( \" Qwen/Qwen3-8B \" , device_map = \" cuda \" ) size_t size = 1024 * 1024 * 1024 ; // 1 GB void * a = malloc ( size ); cudaMalloc ( & b , size ); cudaMemcpy ( b , a , size , cudaMemcpyHostToDevice ); // or cudaMemcpy(b, a, size, cudaMemcpyHostToDevice); Here are the results on a B300 node: Pageable HtoD Copy Bandwidth (Higher is better) Speedups on various workloads with cudamemcpy-tuner Here’s a link to ask ChatGPT or Claude for a TL;DR of this article. Main takeaways Pageable copy",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://maknee.github.io/blog/2026/Cuda-Checkpointing/",
+      "title": "Making CUDA Checkpointing 15x Faster on a B300: A Worklog",
+      "description": "Henry Zhu and Vimarsh Sathia GPU Checkpointing GPU checkpointing lets an application save its GPU state and later pick up where it left off. This gives us more flexibility in how we run application on top of GPUs. An inference service can release them during quiet periods and resume when traffic returns Modal: Serverless GPU scaling Doubleword: Faster SGLang cold starts Cedana: GPU checkpointing and migration with CRIU . We wanted to see how far we could push GPU checkpointing and restore out of curiousity and to learn a couple things along the way. We began with the cuda-checkpoint implementation on a B300 and spend some time understanding how it works and to understand where the bottlenecks lay. Then we’ll try different ideas to make it faster and see what did and didn’t work. Time reduction with optimizations checkpointing and restoring GLM5.3 on vLLM (Lower is better) gVisor cuda-checkpoint is often paired with another program such as CRIU CRIU: GPU checkpointing or gVisor gVisor:",
+      "date": "2026-11-02"
+    },
+    {
+      "link": "https://maknee.github.io/blog/2026/NVIDIA-TileIR-Internals-from-CuTile-to-MLIR-LLVM-to-SASS/",
+      "title": "NVIDIA TileIR Internals: from CuTile to MLIR/LLVM to SASS",
+      "description": "In this post, we’ll dig deep into how TileIR works, from how it generates instructions to analyzing its different passes. We’ll trace how a Mixture-of-Experts (MoE) kernel written in CuTile gets compiled down through cuda_tile → nv_tileaa → nv_tileas → NVVM → LLVM → SASS. Here’s what to expect: What is CuTile? — The tile-centric programming model Running Example — An MoE kernel we’ll trace through every stage The Dialects — From cuda_tile through nv_tileaa and nv_tileas to NVVM/LLVM The Passes — TileIR passes: what they do and when they run Based on CUDA 13.1. Some details are undocumented and may change in future releases. What is CuTile? CuTile separates user responsibility (splitting work into blocks and tiles) from system responsibility (mapping to threads) (Image source: GPU MODE ) CuTile is NVIDIA’s new “tile-centric” programming model for modern NVIDIA GPUs. This abstraction is powerful: CuTile lets the programmer think in terms of tiles rather than threads, while the compiler h",
+      "date": "2026-01-30"
+    }
+  ]
+}

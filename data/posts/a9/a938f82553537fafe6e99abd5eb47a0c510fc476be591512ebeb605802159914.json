@@ -1,0 +1,23 @@
+{
+  "url": "https://danburzo.ro/posts.xml",
+  "posts": [
+    {
+      "link": "https://danburzo.ro/notes/web-page-to-custom-size-pdf/",
+      "title": "Printing a web page to a custom-sized PDF on macOS",
+      "description": "Creating a custom-sized PDF document from a web page using standard browser features is still somewhat tricky. For a recent project, I was curious to find adequate workflows for all major browsers on mac OS . I’ve used two simple test pages, one for each page orientation: landscape (64cm × 36cm) and portrait (36cm × 64cm) . The relevant CSS bits to configure the print output: @page { /* landscape page size */ size : 64cm 36cm ; /* portrait page size */ /* size: 36cm 64cm; */ /* disable page margins */ margin : 0 ; } html { /* maintain colors and backgrounds */ print-color-adjust : exact ; /* page background */ background : #eee ; } There are a few ways to produce PDF s in mac OS browsers: File → Print , then choose the Save as PDF destination (Firefox/Chrome); File → Export as PDF (Safari); File → Print , then Open PDF in Preview (Chrome); File → Print , then Print using system dialog… (all browsers), with custom page size definitions that match the designs. The results of applying the",
+      "date": "2026-04-12"
+    },
+    {
+      "link": "https://danburzo.ro/notes/no-vary-search-vs-canonical/",
+      "title": "On the off-label benefits of No-Vary-Search",
+      "description": "While working on HTTP caching, a refresher , I learned about a recent development that immediately piqued my interest. Authored by Domenic Denicola and Jeremy Roman at Google, the No-Vary-Search HTTP response header field proposal enables a server to declare that some aspects of the URL ’s query string are irrelevant for the purposes of caching. Its syntax can express that the order of parameters doesn’t matter, or that some (or all) of the parameters haven’t influenced the content of the response. Barry Pollard has recently explained how that works in Fixing the URL params performance penalty but, in short, a typical response would look like: HTTP/2 200 No-Vary-Search: params=(\"utm_campaign\" \"utm_source\") Cache performance is all well and good, but I’m more enthusiastic for the header’s potential to fix other things. I’ve written before that I’m not a fan of <link rel=canonical> and the way browsers have decided to use it to inappropriately override the original URL , introducing seve",
+      "date": "2025-12-28"
+    },
+    {
+      "link": "https://danburzo.ro/http-caching-refresher/",
+      "title": "HTTP caching, a refresher",
+      "description": "This is a fresh reading of RFC 9111 (2022), the latest iteration of the HTTP Caching standard. The standard defines the Cache-Control HTTP header as a way to prescribe how caches should store and reuse HTTP responses, with regard to not just the browser cache, but to any other intermediary caches, such as proxies and content delivery networks, that may exist between the client and the origin server. The Cache-Control header accepts a set of comma-separated directives, some of which are meant to be added to HTTP requests, and others to HTTP responses. A typical response header: HTTP/2 200 Cache-Control: max-age=0, must-revalidate Some of these directives specifically target shared caches , that is intermediary caches that serve the same cached responses to many users, while others also apply to private caches such as the browser cache. The RFC is written from the perspective that HTTP caching is desirable and widely on by default. It saves the strongest prescriptions — MUST and MUST NOT",
+      "date": "2025-12-22"
+    }
+  ]
+}

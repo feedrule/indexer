@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ameri.coffee/feed/",
+  "posts": [
+    {
+      "link": "https://blog.ameri.coffee/making-macos-tahoe-usable",
+      "title": "Making macOS Tahoe Usable",
+      "description": "A follow up to my previous post updated for Tahoe. Apple Intelligence background processing eats battery — leave it off unless you want it. Most blocks need a process restart to take effect — there's a single killall block at the end. A handful (keyboard repeat, lock screen, firmware-level) need a logout or reboot. Finder # Show all file extensions, including ones macOS hides by default defaults write NSGlobalDomain AppleShowAllExtensions -bool true # Show dotfiles and other normally-hidden files in Finder defaults write com.apple.finder AppleShowAllFiles -bool true # Show the breadcrumb path bar at the bottom of every Finder window defaults write com.apple.finder ShowPathbar -bool true # Show the item-count / free-space status bar at the bottom of Finder windows defaults write com.apple.finder ShowStatusBar -bool true # Skip the \"are you sure?\" warning when changing a file's extension defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false # Default new Finder windo",
+      "date": "2026-04-29"
+    },
+    {
+      "link": "https://blog.ameri.coffee/automate-restic-backup-to-s3-backblaze-using-a-systemd-service",
+      "title": "Automate restic backup to S3/backblaze using a systemd service",
+      "description": "This assumes that you want to backup a location on the system such as /mnt/backup to a S3 compatible storage such backblaze. .env file Create a file such as restick-backup.env to store your sensitive data AWS_ACCESS_KEY_ID=YOUR-KEY-ID AWS_SECRET_ACCESS_KEY=YOUR-SECRET-ACCESS AWS_DEFAULT_REGION=us-west-004 RESTIC_PASSWORD=THE-PASSWORD-FOR-RESTIC-REPO-ENCRYPTION RESTIC_REPOSITORY=s3:https://s3.us-west-004.backblazeb2.com/YOUR-BUCKET RESTIC_COMPRESSION=max GOMAXPROCS=2 BACKUP_DIR=/mnt/backups SNAPSHOT_TO_KEEP=7 Change the values so suit your environment and needs. systemd service Now create a service such as restic-backup.service with content similar to: [Unit] Description=Restic backblaze Backup Service After=network-online.target Wants=network-online.target [Service] Type=oneshot Environment=\"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\" Environment=\"RESTIC_CACHE_DIR=/var/cache/restic\" EnvironmentFile=-/opt/homelab-scripts/scripts/pbs-scripts/restic-backup.env ExecS",
+      "date": "2025-10-26"
+    },
+    {
+      "link": "https://blog.ameri.coffee/flac-to-aac-conversion",
+      "title": "Flac to AAC Conversion",
+      "description": "Wrote a simple fish script which converts flac files to AAC. I recently bought a Shokz OpenSwim Pro headphone to listen to music while swimming. The unfortunate thing about water is that electromagnetic waves, especially around the 2.4 Ghz frequency which Bluetooth uses, don't travel at all through it. So you can't really use bluetooth while swimming, which means I've had to go back to the old fashioned way of copying music files manually to my music player. Most of my music in in FLAC, and while the Shokz headphones do support FLAC, I don't really need lossless high quality audio while swimming. So to make use of the limited storage space I wanted to convert my FLAC files to a lossy format. Unfortunately the Shokz headphones don't support Opus (boo!) so I decided to use AAC instead (patents be damned). So here is a simple fish script which looks at the current directory and converts all the FLAC files in it or in any of its subdirectories to AAC. Its main features are: Support for var",
+      "date": "2025-09-22"
+    }
+  ]
+}

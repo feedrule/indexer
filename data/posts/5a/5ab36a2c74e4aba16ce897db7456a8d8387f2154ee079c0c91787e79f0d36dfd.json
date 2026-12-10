@@ -1,0 +1,23 @@
+{
+  "url": "https://nerden.de/index.xml",
+  "posts": [
+    {
+      "link": "https://nerden.de/elgato_4k_x_usb_bos_quirk/",
+      "title": "Capturing 4K60 on Linux is now easy (my first kernel patch)",
+      "description": "Capturing 4K60 on Linux used to be a mess. As of Linux 6.19 you plug in an Elgato 4K X , open OBS, and get clean 4K60 with the in-kernel driver and no extra software. What fixed it is a small USB quirk i got into the kernel. i needed this for my daughter Karolina’s YouTube channel, Karo’s Gaming World , which records clean 4K60 Nintendo gameplay. Shameless plug: if you like that kind of thing, leave her a sub. :)",
+      "date": "2026-05-30"
+    },
+    {
+      "link": "https://nerden.de/bazel_frontend_vite/",
+      "title": "Frontend builds in Bazel with Vite and rules_js",
+      "description": "i build my frontends as SPAs with Vite inside a Bazel workspace alongside Go backends. bazel build //... builds everything. The output is one JS bundle, one CSS file, and an index.html. The Go server serves it as static files, with index.html returned for any path that doesn’t match a file on disk (so client-side routing works on refresh). i don’t use Next.js or any SSR framework. Why Vite, not Next.js # The frontend runs in the browser. The browser runs JavaScript. So you write JavaScript for the browser and ship it as static files. The backend is Go, serving APIs over ConnectRPC or plain HTTP. Clean separation. The Go server serves the SPA as static files. Done.",
+      "date": "2026-05-09"
+    },
+    {
+      "link": "https://nerden.de/nogo_bazel/",
+      "title": "Go linting with nogo in Bazel",
+      "description": "i use nogo instead of golangci-lint for Go linting in Bazel. nogo is a rules_go feature that compiles Go analyzers into the build. Lint errors become build errors. Bazel caches results per package, so incremental builds only re-lint what changed. golangci-lint has its own cache, but it doesn’t share between CI and local, so you duplicate work. Setup # You enable nogo in MODULE.bazel by pointing go_sdk.nogo at a nogo() target: 1 go_sdk = use_extension ( \"@rules_go//go:extensions.bzl\" , \"go_sdk\" ) 2 go_sdk . from_file ( go_mod = \"//:go.mod\" ) 3 go_sdk . nogo ( nogo = \"//:nogo\" ) go_sdk.from_file reads the Go version from your go.mod , so you don’t duplicate it. You can also use go_sdk.download(version = \"1.24.5\") if you want to pin it explicitly.",
+      "date": "2026-03-11"
+    }
+  ]
+}

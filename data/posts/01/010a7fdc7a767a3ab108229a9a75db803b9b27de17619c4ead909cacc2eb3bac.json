@@ -1,0 +1,23 @@
+{
+  "url": "https://rezhajul.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://rezhajul.io/posts/a-faster-cache-made-my-app-slower/",
+      "title": "A Faster Cache Made My App Slower",
+      "description": "I have an Android app project that tracks what I'm watching. It pulls my library from Simkl: TV shows, anime, movies. The main screen has bottom navigation tabs, and each tab shows a grid or list of posters from that library. Switching tabs felt slow. Tap, wait a beat, then the screen appears. I noticed it every time. The obvious suspect The tabs read the library from a local Room database. A query returning the whole library on every tab switch sounds like the problem, so the first theory was that the read is slow and needs a cache. The first fix was a small in-memory cache keyed by the library's version. If nothing changed, the screen gets the data instantly without hitting the database. Reads became instant, and the app felt worse . What was actually happening The screens rendered the library like this: Column(modifier = Modifier.verticalScroll(rememberScrollState())) { items.forEach { row -> LibraryRow(row) } } A Column in Compose composes all of its children, eagerly and synchrono",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://rezhajul.io/posts/why-i-am-building-nextframe/",
+      "title": "Why I Am Building NextFrame",
+      "description": "I track what I watch on Simkl: TV shows, anime, movies. On my phone I use an Android client that is fast, with a UI that looks a few years old. I like Trakt's look, and I like Simkl's own website. So I wanted a client with the speed of the one I have and the face of the site. That is the whole reason NextFrame exists. It is an Android app for my own Simkl library. How it started It began with a question. I wanted to know whether an AI assistant could build an Android app if I gave it an emulator to test on. I asked it for ideas, and the Simkl client was the one I picked. I already pull Simkl data into the Almanac on this blog, so I knew the API a little. I started with Trakt as the reference, then changed my mind and told it to copy the look of Simkl's web UI instead. The colors come from the site: near-black background, red for actions, amber for ratings. Home today: an Up next card, Continue watching, and a row from my Simkl library. TV shows, Trending, Today. A poster grid, with a P",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://rezhajul.io/posts/country-blocking-without-wordfence-premium/",
+      "title": "I built my own country blocking instead of paying for Wordfence Premium",
+      "description": "import CountryBlockFlow from \"@/components/CountryBlockFlow.astro\"; I run Wordfence free on my WordPress site. One feature kept nagging me: country blocking. It sits behind Premium, which is $149 a year, and I did not want to pay for a whole plan just for that. So I did what I usually do first. I downloaded the plugin and read it. What Wordfence actually gates Wordfence 9.0.2 is GPLv3, one zip for free and paid users, no obfuscation. Your license is a hex API key. The plugin sends it to noc1.wordfence.com on almost every API call, and the server sends back whether the key is paid, what tier it is, and how many days are left. The client caches those answers in its own database table. Country blocking lives in that client code. The block creation code has no paid check. The enforcement code does: if the key is not paid, a country block returns no match. That is the whole gate for this feature. Other premium features are different. The real time threat feed, the malware signatures, and th",
+      "date": "2026-11-26"
+    }
+  ]
+}

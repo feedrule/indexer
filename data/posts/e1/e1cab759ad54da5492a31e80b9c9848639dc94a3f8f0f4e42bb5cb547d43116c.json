@@ -1,0 +1,23 @@
+{
+  "url": "https://laurentsv.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://laurentsv.com/blog/2025/12/21/golang-gripes.html",
+      "title": "Summary of my issues with Go (golang)",
+      "description": "Go is so far my favorite programming language. But that doesn’t mean I love everything about it. What my gripes are comes up from time to time and I tend to forget some or it is scattered among my 2 other posts about the language ( my thoughts: part Ⅰ and in particular the newer part Ⅱ , I repeat a number of the issues listed there here) so I decided to gather a list in one place that I can share: Having added a useless digit to the go line on go.mod. go line should have remained the language version not a specific patch level that everybody now needs to set to .0 anyway. golang.org/x forcing cascading updates by bumping said go line even without any other change actually using the new features. Libraries shouldn’t force upgrades without benefits (which isn’t to say you shouldn’t use a stable/supported version to build final binaries) completely useless toolchain in go.mod and go mod tidy adding it / making unnecessary changes. Enums (or at least whitelisted go:generate for stringer an",
+      "date": "2025-12-26"
+    },
+    {
+      "link": "https://laurentsv.com/blog/2024/06/25/stop-the-go-and-docker-madness.html",
+      "title": "Go docker images: small and simple",
+      "description": "Ok folks, I’m writing this a bit in anger from seeing people struggle with making very small and very safe docker images, and also overly complicated go project structures…. Stop the madness! Background: go is an ideal language and platform for making multi OS multi cpu architecture tools and servers - and when you deploy or share your servers through a Docker image (to be used in, say, kubernetes with containerd ), the smaller the image the better, additionally the fewer files also the better, in particular not having any shell, etc… makes images that much more secure So while using multi stage builds and FROM scratch (which means empty/nothing in the image to start with) as the last stage is not new at all (blogs from 8 years ago mentioned it, that’s when I started using it), it has become harder to find an up to date yet terse example. So here we go, minimal stuff: # This as of this update will pick up 1.24.9 - consider adding sha for security FROM golang:1.24 AS build WORKDIR /buil",
+      "date": "2025-10-23"
+    },
+    {
+      "link": "https://laurentsv.com/blog/2024/09/26/golang-7-years-later.html",
+      "title": "My thoughts on Go, part Ⅱ, 7 years later",
+      "description": "7 years ago I had just started learning go and wrote down my thoughts: part Ⅰ , it may be useful you quickly scan that previous post as I’m going to go in the same order more or less. So let’s go over what I learned since, what changed and newer thoughts from many years of professional as well as OSS golang experience: Tab vs spaces: gofumpt on save in vscode: life is good! Global variables: well they are to be avoided but the language does make it a bit too easy to write bad code some times. Visibility through casing of first letter: you get used to it, it’s convenient/expressive, yet still annoying to change - but vscode does a good job at renaming symbols (but it does make for big diffs when you do) One binary per directory is still annoying and makes people use that horrible cmd/ convention (yes I don’t like it! I’ll make another post about overly complicated repo layout later but see references meanwhile - EDIT: I did, see No nonsense guide to go package layout ) No const: that on",
+      "date": "2025-05-31"
+    }
+  ]
+}

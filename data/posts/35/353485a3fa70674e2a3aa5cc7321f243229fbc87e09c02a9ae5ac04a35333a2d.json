@@ -1,0 +1,23 @@
+{
+  "url": "https://netzro.github.io/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://netzro.github.io/posts/2026/Oct/12/understanding-linux-file-system-part-2-inodes-links-permissions/",
+      "title": "Understanding the Linux File System — Part 2: Inodes, Links, and Permissions",
+      "description": "Understanding the Linux File System — Part 2: Inodes, Links, and Permissions In Part 1 I walked the directory tree: what lives in /etc , why /proc isn't real storage, where your logs go. This part goes underneath the tree. Because the tree is a lie of convenience. A directory is not a container holding your files. It's a list of names mapped to numbers, and those numbers point somewhere else entirely. Once that clicks, links and permissions stop being trivia and start being obvious. What an inode actually is Every file on a Linux filesystem has an inode : a numbered record holding everything about the file except its name and its contents. $ ls -li demo.txt 4033239 -rw-------. 1 u0_a362 u0_a362 6 Oct 11 09 :21 demo.txt That leading 4033239 is the inode number. Ask for it directly: $ stat -c '%n inode=%i links=%h type=%F' demo.txt demo.txt inode = 4033239 links = 1 type = regular file The inode stores the file's size, owner, group, permission bits, timestamps, and the pointers to where",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://netzro.github.io/posts/2026/Oct/11/exit-codes/",
+      "title": "Exit Codes: The Numbers Your Terminal Won't Show You",
+      "description": "Exit Codes: The Numbers Your Terminal Won't Show You Every command you run ends by handing your shell a number. Almost nobody looks at it, which is a shame, because when something fails silently that number is usually the only witness. The one rule everything follows Zero means success. Anything else means failure. That convention is backwards from how most languages treat numbers. In C, 0 is false; here, 0 means everything is fine. You've been seeing this number all along, whether you noticed it or not. It lives in a shell variable called $? : $ true $ echo $? 0 $ false $ echo $? 1 $? only holds the last command's status. It gets overwritten by the very next thing you run, including the echo you used to print it. That's why you save it immediately if you need it: $ ls /nonexistent ls: cannot access '/nonexistent' : No such file or directory $ code = $? $ echo \"exit was $code \" exit was 2 The codes you'll actually meet Here's what I see day to day, all verified on this machine: Code Me",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://netzro.github.io/posts/2026/Sep/23/understanding-linux-file-system-part-1-structure-walkthrough/",
+      "title": "Understanding the Linux File System — Part 1: Structure Walkthrough",
+      "description": "Linux keeps everything under one root — / . No drive letters, no C: or D: . Every storage device, every file, every configuration lives somewhere under this single tree. Once you get the layout, navigating any Linux system feels obvious. The Root Directory / Everything starts here. / is not your home directory — it's the top of the entire filesystem. Disks, partitions, and virtual filesystems all branch off from here. ls / You'll see the standard directories that make up the Filesystem Hierarchy Standard (FHS). Each one below. /bin — Essential User Commands Binaries every user needs, even in single-user mode. ls , cp , mv , cat , grep , bash — all here. Statically linked or depending only on /lib , so they work even if other filesystems aren't mounted. ls /bin | head -20 # cat /bin/bash # don't do this, it's binary /etc — Configuration \"Et cetera\" — and that's roughly what lives here. Network settings ( /etc/network/ ), user accounts ( /etc/passwd , /etc/shadow ), cron jobs ( /etc/cron",
+      "date": "2026-09-22"
+    }
+  ]
+}

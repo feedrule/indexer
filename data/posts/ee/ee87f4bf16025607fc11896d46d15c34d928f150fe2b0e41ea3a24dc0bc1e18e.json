@@ -1,0 +1,23 @@
+{
+  "url": "https://boringsql.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://boringsql.com/posts/how-postgresql-branching/",
+      "title": "One Postgres branch after another",
+      "description": "PostgreSQL 18 clones a 6 GB database in 212 milliseconds with file_copy_method = clone , but CREATE DATABASE refuses to run while even one idle session is connected to the source. So I patched the check out. Every clone came out fine, which proved less than it looked like. The check is really about writes: commit status lives in the cluster-wide pg_xact , so a transaction that commits after the copy shows up in the clone too. Copying a database that keeps writing takes the whole cluster, and a second Postgres that comes up through crash recovery. Running one per pull request is mostly about everything around the copy: 351 lines of scripts around a single zfs clone . Continue reading on boringsql.com (15 min)",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://boringsql.com/posts/analyze-mostly-null-column/",
+      "title": "ANALYZE on a mostly-NULL column",
+      "description": "One production table is 172 GB and autovacuum analyzes it three times a day. Its n_distinct estimate for a column that is NULL in 99.8% of rows moves with every ANALYZE, and about four runs in ten call the column unique. Continue reading on boringsql.com (10 min)",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://boringsql.com/posts/planner-cost-and-buffers/",
+      "title": "Your biggest tenant runs someone else's plan",
+      "description": "This one started with RegreSQL. Since The tests passed. The plan didn't. I've been loading production statistics into empty databases to see how much the plans alone can tell about a real workload. One paginated endpoint in a multi-tenant app wouldn't line up. Its plan was cheap, a cost of a few hundred and an estimate of one row, while pg_stat_statements in production had the same query reading thousands of buffers per call to return about eight rows. Continue reading on boringsql.com (11 min)",
+      "date": "2026-11-19"
+    }
+  ]
+}

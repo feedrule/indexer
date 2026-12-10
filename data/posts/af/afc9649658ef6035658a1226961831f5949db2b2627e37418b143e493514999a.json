@@ -1,0 +1,23 @@
+{
+  "url": "https://paperless.blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://paperless.blog/post-quantum-github-ssh-on-nixos",
+      "title": "Post-Quantum GitHub/GitLab SSH on NixOS",
+      "description": "tl;dr: NixOS configuration which passes the tests in Paul Bauer’s excellent Post-Quantum GitHub SSH for both GitHub and GitLab. How do I use this? The ultra-condensed version, once you’ve read and understood the article: Create an ecdsa-sha2-nistp384 key with ssh-keygen -t ecdsa -b 384 . Copy the NixOS system-wide SSH client configuration to your own. As a standalone Nix file: { config . programs . ssh . hosts = { \"github.com\" = { KexAlgorithms = \"mlkem768x25519-sha256,sntrup761x25519-sha512\" ; order = 100 ; }; \"gitlab.com\" = { KexAlgorithms = \"mlkem768x25519-sha256,sntrup761x25519-sha512\" ; order = 101 ; }; }; } Copy the Home Manager user-specific SSH client and Git configuration to your own. As a standalone file, where you have to replace the email and public key: { config . programs = { ssh . settings = { \"Host github.com\" . IdentityFile = \"~/.ssh/id_ecdsa\" ; \"Host gitlab.com\" . IdentityFile = \"~/.ssh/id_ecdsa\" ; }; git . settings . gpg . ssh . allowedSignersFile = toString ( pkgs .",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://paperless.blog/comments-are-not-contracts",
+      "title": "Comments are not contracts",
+      "description": "In Design for Understandability , Jonathan Schuster argues that “[w]e can use ideas like design by contract, class invariants, modularity, and more to create systems that we can understand one piece at a time […]”. Fully agree. However, the author then suggests to implement this using plain text comments in code. That’s baffling: We have tools and languages to actually test, enforce or even prove such guarantees. Comments are not contracts. To follow up on the last point, the main example in the article is about this function: // Implements binary search int binarySearch ( String [] list , String t ) { ... } That’s the starting point, the “bad” code, which doesn’t provide any guarantees. The “good” code looks like this: // If the list is sorted, returns the index of the first // occurence of t in the list, or -1 if not found. // Behavior is undefined for unsorted lists. int binarySearch ( String [] list , String t ) { ... } Wat. The only difference is in the plain text informal English",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://paperless.blog/what-i-wish-i-d-known-before-installing-lineageos",
+      "title": "What I wish I’d known before installing LineageOS",
+      "description": "Moving to LineageOS was hopefully the last step before finally deleting my Google account. But the process involved much more than just installing an operating system. This article outlines these tasks, and tries to answer some questions you might have before attempting the installation. This is not intended as a replacement for the official documentation ; refer to it to perform the installation on your device. Assumptions Your operating system shouldn’t really matter. Linux, Mac, or Windows, all of them should work. I used Linux, which is why the log includes common Linux commands and syntax, but the documentation explains things in an OS-agnostic fashion. You need to be at least somewhat familiar with running command-line tools. For example, if you don’t know what a relative directory is, you might want to have someone looking over your shoulder to make sure your phone doesn’t end up unusable, even temporarily, by not being able to complete the process. This assumes no familiarity w",
+      "date": "2026-10-14"
+    }
+  ]
+}

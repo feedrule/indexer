@@ -1,0 +1,23 @@
+{
+  "url": "https://vladfilippov.com/feed/",
+  "posts": [
+    {
+      "link": "https://vladfilippov.com/playwright-ai-2-0/",
+      "title": "playwright-ai 2.0",
+      "description": "I open-sourced playwright-ai back in 2023 as an experiment: point a CLI at a URL and have an LLM write Playwright tests for it. It worked, but the models it talked to are long gone. Claude 2 and the text completions API are retired, and the OpenAI side relied on an unofficial package. So I rewrote it. Version 2.0 is on npm now: npm install -g playwright-ai What’s new Current models. Claude goes through the Messages API and defaults to Claude Opus 5.5. OpenAI uses the official SDK with GPT-5.5. Aliases like --model sonnet or --model haiku work, and any claude-* or gpt-* id is accepted. It renders the page. If Playwright is installed in your project, the URL is loaded in headless Chromium first, so single-page apps produce real markup instead of an empty <div id=\"root\"> . Smaller prompts. Scripts, styles, SVG paths, inline handlers and base64 blobs are stripped before the HTML reaches the model. Most of a page’s bytes carry no selector information. It knows your project. The CLI reads te",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://vladfilippov.com/python-dependencies-with-uv/",
+      "title": "Python dependencies with uv",
+      "description": "Modern Python dependency management has a clear best-in-class answer for new projects: uv . It’s fast, it handles your entire toolchain, and it produces reproducible environments that behave identically across every developer’s machine, every CI run, and every deployment. I’ve been looking for something to solve the Python dependency problem for many years and I’m very happy to see uv succeed. In this post, I’ve documented the day-to-day workflow for a uv-based project, as well as common operations that uv helps you solve. If you’re maintaining an existing project built around requirements.txt , there’s a section at the end on interoperability. A typical Python team used to need: pyenv or asdf to manage Python versions virtualenv or venv to create isolated environments pip to install packages pip-tools to compile and lock the full dependency graph pip-audit for security scanning uv replaces all of them with a single tool, written in Rust , that runs 10–100x faster than pip . It manages",
+      "date": "2026-03-25"
+    },
+    {
+      "link": "https://vladfilippov.com/playwright-ai/",
+      "title": "playwright-ai CLI tool",
+      "description": "Recently open-sourced the playwright-ai project – a tool to generate LLM-based Playwright functional tests. Try it out via the docs at: https://github.com/vladikoff/playwright-ai Still early, but it is useful for web projects that have zero functional tests! It has some fun stuff like support for OpenAI and Anthropic models in the CLI and self-healing tests through re-prompting. Hopefully more features soon… Supported models: Anthropic’s Claude – configure API key with an ANTHROPIC_API_KEY . OpenAI’s GPT3 and GPT4 – configure API key with an OPENAI_API_KEY . Quick start Make sure you have the most basic Playwright installation with npm init playwright@latest . See https://playwright.dev/docs/intro#installing-playwright for details. Install the CLI: npm -g playwright-ai Obtrain the API key for the LLM model of your choice: Anthropic or OpenAI . Execute the CLI from project directory: playwright-ai --endpoint=https://example.com --model=claude --tests=1 After the CLI is done, it will gen",
+      "date": "2023-12-08"
+    }
+  ]
+}

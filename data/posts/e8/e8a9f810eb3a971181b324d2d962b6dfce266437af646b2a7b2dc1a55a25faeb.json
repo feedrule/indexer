@@ -1,0 +1,23 @@
+{
+  "url": "https://rjp.io/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://rjp.io/blog/2026-07-19-how-much-do-registers-matter",
+      "title": "How much do register counts matter?",
+      "description": "The other day I started thinking about registers for some reason (I need more exciting hobbies). How important are register counts to the performance of a machine? What would happen if you took architectural registers away from a modern PC? Various papers have looked into this in the past, but new processors have far more physical registers and deep rename buffers so I was curious how relevant it was today. I had Claude prepare a write-up to see what the current state is. It uses gcc's -ffixed-<reg> , which permanently removes a register from the allocator's pool, to starve nine small kernels one register at a time, counting the spills and timing each build. While register count matters, there's definitely a point of diminishing returns, once your hot regions sit in registers there's not much left to gain. This is another one of those areas where \"ask the agent to mock this out for me\" has dropped the activation energy low enough that I'm more likely to just try it out.",
+      "date": "2026-07-19"
+    },
+    {
+      "link": "https://rjp.io/blog/2026-07-19-register-deprivation",
+      "title": "Register deprivation: spills and runtime under forced register scarcity",
+      "description": "Intel Xeon E-2236 @ 3.40GHz · gcc 15.2.0 · 2026-07-13 We compiled nine small kernels while progressively reserving registers with gcc -ffixed-<reg> , then measured spills and runtime on one machine. Reserving registers reliably increases spills, but the static spill count is a weak predictor of the runtime cost, and one kernel gains 23 spills with no slowdown at all. Code is at https://github.com/rjpower/spillbench ; the numbers behind every figure below are in results.json . TL;DR Removing registers slows 8 of 9 kernels by 14–76% at the tightest budget; the ninth (SipHash) does not move. Results are bit-identical at every budget, so the reservation only changes generated code, not the computation. Added spill instructions correlate weakly with slowdown (Pearson r = 0.55 over 105 points). The cost of one added spill ranges from about 0%/spill (SipHash) to 2.2%/spill (FIR filter), a ~30× spread. The effect is specific to the register file the kernel uses. Reserving XMM registers on SHA-",
+      "date": "2026-07-19"
+    },
+    {
+      "link": "https://rjp.io/blog/2026-07-10-the-unreasonable-effectiveness-of-an-agent-in-a-directory",
+      "title": "The Unreasonable Effectiveness of an Agent in a Directory",
+      "description": "Like many others, I've played around with the \"remote\" functionality of various agents. For the most part, I found the utility somewhat uninspiring versus, say, a tmux session. In practice, for work , I just found I often wanted to be at my computer anyway. Then I decided the other day that I might want to have an editor for this blog, but I kept forgetting to add it, so I just added a Claude remote session for my site root at some point so I could get to it later. That's when I realized that having the agent sitting there meant I could build anything . Not just add a blog editor but, you know, edit the blog posts. Or build a silly feed organizer for websites . Or a Japanese vocab app . It's all just apps and Docker containers at the end of the day, and now agents are so good that I don't need to be deeply involved to get something more than good enough for my pet projects. It's such a blast to sit there playing with your app on the phone and just tell Claude to add a new feature and s",
+      "date": "2026-07-10"
+    }
+  ]
+}

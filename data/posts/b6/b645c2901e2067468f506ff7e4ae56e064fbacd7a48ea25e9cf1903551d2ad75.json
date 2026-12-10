@@ -1,0 +1,23 @@
+{
+  "url": "https://artjomplaunov.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://artjomplaunov.github.io/2026/02/09/pretty-printing-the-art.html",
+      "title": "Pretty Printing the ART (Adaptive Radix Tree) in DuckDB",
+      "description": "In this post I’m going to give a very casual overview of the ART (adaptive radix tree) 1 data structure used for indexing in DuckDB. 2 This is mainly to give a feel of the data structure as a whole without any concerns for how it is integrated into the database. I haven’t written in a while, so I thought showing a pretty printer would be a fun and easy post to write :-) I made the pretty printer by prettifying some existing printing code that was in the code base, although it’s grown into its own thing and now even has a struct, ToStringOptions associated with it that controls how to pretty print the tree. What started as a weekend project learning aid turned out to be really useful for quickly pinpointing bugs with large reproducers, which was very cool! Since this is a very informal post, I’m going to give a very informal description of the ART: I just think of an ART as a trie that saves space. It saves space vertically, by not having multiple nodes for singly linked lists (just sto",
+      "date": "2026-02-09"
+    },
+    {
+      "link": "https://artjomplaunov.github.io/ocaml/networking/systems/2025/05/08/ocaml-tcp-2.html",
+      "title": "TCP/IP in OCaml Part 2 - Concurrency Design with OCaml Multicore and EIO",
+      "description": "In the last two sections, we went over how TUN devices work, and I showed some local network setup that allows two tun devices to forward packets between each other. In this section, I will go over an overarching sketch of the concurrency architecture for my TCP stack, and create the skeleton for the client/TCP program interaction. Overarching Design My TCP implementation will have a big initial constraint: it will be a user space program embeddable within a client program, that is, an entire TCP instance is created for each client that needs to use it. We can compare this to a typical kernel level TCP implementation, that has to multiplex between multiple user programs that can be using TCP. My TCP implementation will only be concerned with the client that instantiated it. Also, it will only handle one connection at a time. The rationale is that I wont test the infrastructure for multiple connections until I have successfully implemented a single TCP connection. Before getting to mult",
+      "date": "2025-05-08"
+    },
+    {
+      "link": "https://artjomplaunov.github.io/ocaml/networking/systems/2025/04/21/ocaml_tuntap.html",
+      "title": "TCP/IP in OCaml Part 1 - TUN/TAP and IP Packet Parsing",
+      "description": "As I set out to implement TCP in OCaml, I ran up against a very simple problem: where should it go? There is an existing kernel space tcp, and I want to implement my own as a user space program. The solution to this is TUN/TAP. TUN/TAP allows you to implement a user space program that can read IP packets over a virtual network device. [note] This post is a very intuitive overview as someone learning this stuff for the first time. It can be seen as the mental hurdles I faced trying to learn what tun/tap was about, and how I filled them in. This was also inspired by two other blog posts that explained using tun/tap to write a custom TCP, so I wanted to provide my own explanation of its use (references down below). Why not raw sockets? TCP is a protocol that provides guarantees on top of an unreliable packet delivery protocol (IP). The initial idea I had for implementing TCP as a user space program was to use raw sockets. Raw sockets allow user space implementation of a protocol on top of",
+      "date": "2025-04-21"
+    }
+  ]
+}

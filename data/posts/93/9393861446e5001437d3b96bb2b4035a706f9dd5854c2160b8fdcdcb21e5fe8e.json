@@ -1,0 +1,23 @@
+{
+  "url": "https://hexproof.dev/datagrams/index.xml",
+  "posts": [
+    {
+      "link": "https://hexproof.dev/datagrams/build-images-stack-canary/",
+      "title": "Python Wheels Inherit Their Build Image's Hardening",
+      "description": "The same C source gets a stack canary (a guard value checked before a function returns) or not, depending on the image that builds it. chard 0.2.1 read what gcc and clang apply at -O2 with no other flags on 2026-11-29 across 414 configurations: distributions’ own images, containers, Oracle Cloud images, GitHub’s runners, and the build images (manylinux, CI vendors’ images). Code You Build Yourself Gets the Compiler’s Defaults, Not the Distribution’s Flags has the method and what four distributions’ package builds pass beside it.",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://hexproof.dev/datagrams/cc-is-not-the-package-build/",
+      "title": "Code You Build Yourself Gets the Compiler's Defaults, Not the Distribution's Flags",
+      "description": "A distribution passes hardening flags when it builds its packages. Almost none of those flags are defaults of the compiler it ships. Code you build yourself in that image, without passing those flags, gets only the toolchain’s defaults. On Debian 13, Fedora 44 and CentOS Stream 10 cloud images with gcc and clang installed, both compilers at -O2 with no hardening flag build a binary with no stack canary, no fortify (bounds-checked libc calls), no stack-clash protection (stack probing) and only partial RELRO, where full RELRO makes the GOT read-only. On Debian both apply PIE (an executable the kernel can load at a random address). Some distributions’ compilers apply the four themselves. On Ubuntu 24.04 (gcc 13.2.0 as first shipped, 13.3.0 in 24.04.5), gcc applies all four to an executable ( LP#2078989 : its specs attach -z now to -pie ), and Ubuntu’s clang applies PIE alone. On Wolfi clang applies all four, and gcc does when the image’s default PATH finds the wrapper (a script that adds",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://hexproof.dev/datagrams/bleichenbacher-oracle-survey/",
+      "title": "Many RSA Libraries Leave the Bleichenbacher Oracle Open",
+      "description": "Companion to An Ok/Err Result Is a Bleichenbacher Oracle . It showed that one library’s Ok / Err decrypt result is a deterministic Bleichenbacher oracle. That Ok / Err reveals the bit : was the PKCS#1 v1.5 padding valid? This post surveys which other implementations leak it. That bit leaks more than one way, and has since Bleichenbacher’s 1998 paper: in the response itself (behavioral, as ROBOT re-found across TLS servers), or through a side channel the code failed to close, by timing ( Marvin ) or by cache ( 9 Lives ). This post is about the behavioral channel, where the bit is in the result, no statistics required. Implicit rejection closes that channel: on bad padding, return a deterministic synthetic message instead of an error, so there is no Ok / Err to read ( CFRG draft , Alicja Kario). It is a stopgap, since the fix is to stop using RSA v1.5 encryption. A “closed” verdict means that success/error bit is gone; a “removed” verdict means a library dropped v1.5 decryption.",
+      "date": "2026-06-06"
+    }
+  ]
+}

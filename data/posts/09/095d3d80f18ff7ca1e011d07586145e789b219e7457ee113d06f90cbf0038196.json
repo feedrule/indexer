@@ -1,0 +1,23 @@
+{
+  "url": "https://n0w0n.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://n0w0n.com/post/libmseed_in_go_without_cgo",
+      "title": "How I Kept the Original C Library and Dropped CGO: Porting libmseed to Go with wazero",
+      "description": "If I hand you a minute of ground motion sampled at 100 Hz, you have 6,000 numbers. Write them to a miniSEED file and read them back, and you should still have 6,000 numbers, from the same station, starting at the same time. What you shouldn't need is my C compiler. libmseed already knows how to read and write these seismic waveform records. I wanted that implementation in a Go program without asking everyone who builds the program to install a C toolchain for their target platform. Rewriting the decoder would solve the build problem by giving me a much bigger problem: now I'm responsible for getting the decoder right. So in mseedio-wasm , I kept the C code. I compiled libmseed to WebAssembly, embedded the module in a Go package, and called it using wazero . The interesting part wasn't getting a C function to run. It was getting its result back as a Go value I could safely keep. One C Build on My Side There are two builds here. The one I do when updating libmseed needs Emscripten and ma",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://n0w0n.com/post/seiscomp_plugin_impl_in_go",
+      "title": "No C, No Python, No Problem: Writing a SeisComP Plugin in Pure Go",
+      "description": "It has been a few months since I left Seeed Studio and started working on my own business, AnyShake Project , a open-source project targeted at Raspberry Shake and other similar products. As part of building a complete seismograph solution — both hardware and software — I knew from the beginning that integration with SeisComP was a must. It's one of the most widely used tools in professional seismology for real-time monitoring, data acquisition, and event detection. However, most SeisComP plugins are traditionally written in either C++ or Python. And to be honest, after years of juggling build systems, header hell, and Python dependency management, I decided: not this time. The Challenge SeisComP's plugin system is designed with C, C++, and Python in mind. There's no official plugin SDK for Go — actually, no SDKs at all — and the documentation is painfully sparse when it comes to writing custom data sources. To be honest, after getting used to modern developer tools and documentation w",
+      "date": "2025-09-24"
+    },
+    {
+      "link": "https://n0w0n.com/post/the_60000_usd_patch_is_a_triumph",
+      "title": "The $60,000 Patch: A Newcomer's One-Week Triumph",
+      "description": "In mid-October, after three rounds of assessments and interviews, I finally get a work from a company that specializing in open-source IoT and embedded development. As an application engineer at this company, my responsibilities include building libraries, maintaining product documentation on the wiki, and creating customized demos for various edge computing devices. Just a few days into the role, I learned about a legacy issue with one of the products. Specifically, the RS485 interfaces had a critical flaw that prevented the port from properly switching the data direction. The R&D team had previously attempted to address this issue at the application layer by developing a utility tool called rs485_DE using C. This tool would open the original RS485 port (e.g., /dev/ttyAMA2 ), then create a new virtual serial port, and monitor data on the virtual port. It would then automatically toggle the chip's $\\overline{\\text{RE}}$ pin based on the data flow direction. However, this approach intro",
+      "date": "2025-01-21"
+    }
+  ]
+}

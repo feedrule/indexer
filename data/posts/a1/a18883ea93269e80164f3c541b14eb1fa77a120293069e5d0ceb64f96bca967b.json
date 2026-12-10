@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.foryou.club/atom",
+  "posts": [
+    {
+      "link": "https://blog.foryou.club/3n3l2ly53mc2k",
+      "title": "Jetstream staleness",
+      "description": "View post on Bluesky us-west endpoints are 8 hours behind: $ for h in jetstream1.us-east.bsky.network jetstream2.us-east.bsky.network jetstream1.us-west.bsky.network jetstream2.us-west.bsky.network; do echo \"=== $h ===\" websocat -n \"wss://$h/subscribe?wantedCollections=app.bsky.feed.post\" 2>/dev/null \\ | jq -c --unbuffered 'select(.kind==\"commit\" and .commit.operation==\"create\") | {time_us: (.time_us/1e6 | strftime(\"%Y-%m-%dT%H:%M:%SZ\")), rkey: .commit.rkey, createdAt: .commit.record.createdAt}' \\ | head -n 2 done === jetstream1.us-east.bsky.network === {\"time_us\":\"2026-12-01T01:04:17Z\",\"rkey\":\"3n3l2hk6chs2e\",\"createdAt\":\"2026-12-01T01:04:16.836Z\"} {\"time_us\":\"2026-12-01T01:04:17Z\",\"rkey\":\"3n3l2hjk4xk2e\",\"createdAt\":\"2026-12-01T01:04:16.174Z\"} === jetstream2.us-east.bsky.network === {\"time_us\":\"2026-12-01T01:04:18Z\",\"rkey\":\"3n3l2hlusmc2t\",\"createdAt\":\"2026-12-01T01:04:18.622Z\"} {\"time_us\":\"2026-12-01T01:04:18Z\",\"rkey\":\"3n3l2hlazu32k\",\"createdAt\":\"2026-12-01T01:04:17.556Z\"} === jetstrea",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://blog.foryou.club/3mt4pirfqpk2a",
+      "title": "Re-balancing For You",
+      "description": "In Making For You pay more attention to your older likes I tried to address a common complaint about For You - that it was too reactive to recent likes. You like one cat post and your For You is now all cats. The solution was to give less weight to your most recent likes. Specifically, 10x less weight compared to the oldest likes. Problem solved? Not completely. I still get feedback that the feed is too reactive and not diverse enough. How do we improve it? If you recall, For You is not an ML powered algorithm - there is no model behind it that makes predictions. Instead, For You uses a graph based heuristic where users and items are nodes and the likes are the edges connecting them: For You finds people who liked the same posts as you, and shows you what else they’ve liked recently. As a consequence of this \"follow the likes\" approach, For You does not \"understand\" content. It cannot really tell if the posts it comes up with are too similar. Can we solve this purely from the graph of",
+      "date": "2026-08-15"
+    },
+    {
+      "link": "https://blog.foryou.club/3mm2fbh4vp22r",
+      "title": "Reducing \"show less like this\" by 11% with NSFW filtering",
+      "description": "Two weeks ago I started an experiment to use adult content labels in the For You algorithm with the goal to reduce the amount of unwanted content: NSFW in For You - For You notes Today I'm sharing the results of the experiment: 4.6% fewer users press \"show less like this\" on a given day. This is statistically significant at the 95% confidence level. 11% fewer total \"show less like this\" interactions: 72,397 -> 64,446 = -8K. That's a huge reduction! 0.1% more likes (+6.5K) 0.4% fewer feed loads per user - somewhat concerning, but given the number of likes increased it means we probably reduced impressions of unwanted content The new logic filters nsfw content based on whether the user liked nsfw content in the past. And so it is interesting to see how much this change affected For You for people who have never liked any nsfw posts vs people who did. Let's first look at the segment of users who have liked only posts with no adult content labels: These users now mostly see posts with no a",
+      "date": "2026-05-17"
+    }
+  ]
+}

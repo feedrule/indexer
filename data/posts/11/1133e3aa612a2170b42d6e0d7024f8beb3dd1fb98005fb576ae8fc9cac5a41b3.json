@@ -1,0 +1,23 @@
+{
+  "url": "https://feeds.feedburner.com/Who-t",
+  "posts": [
+    {
+      "link": "http://who-t.blogspot.com/2026/07/libei-and-graphics-tablets-stylus.html",
+      "title": "libei and graphics tablets stylus support",
+      "description": "While you (yes, you! no, not you, the one behind you) have been sweltering in the heatwaves of the northern hemispheres (Assisted-by: AI), I've been busy adding graphics tablet support to libei. This is scheduled for the soon to be released libei 1.7.0. The initial work was done by Jason Gerecke and Josh Dickens from Wacom, I've been extending, polishing and testing it for the last few weeks. Also, upfront: this only covers the stylus part of a tablet, we do not yet have an implementation for the \"pad\" part (the buttons, dials, rings, strips). libei is, of course, the library for Emulated Input, a good-enough transport layer for sending logical input events between processes. We're already using libei as part of the XDG Portal Remote Desktop and Input Capture portals where we've been busy hurtling key and pointer events between the participating parties (and soon gesture events and text ). In the next release of libei, we will now also have \"ei stylus\" capabilities, i.e. the ability to",
+      "date": "2026-07-22"
+    },
+    {
+      "link": "http://who-t.blogspot.com/2026/07/libei-and-gesture-events.html",
+      "title": "libei and gesture events",
+      "description": "/me gestures vaguely at everything Oh, hey, this works now? Great! libei 1.7.0 (to be released soon) comes with a new interface: \"ei_gestures\" which, creatively, will allow for gestures to be sent between a libei client and an EIS implementation (typically: a Wayland compositor). I'm not going to go too deeply into how pinch, swipe and hold gestures work, suffice to say we've had those in libinput (for touchpads) for years now so compositors and toolkits should already support those. And since libei and libinput have vaguely equivalent API layers integrating gestures for libei devices in compositors should be fairly straightforward. The plumbing layers in the portals exist already too, so adding gestures to libei means that - once the compositors support it - we can have gestures support in remote desktop and input capture implementations without needing to update anything else. Hooray! Join in with me. Hooray! Louder! HOORAY! For testing I had a (vibe-coded and thus immediately abando",
+      "date": "2026-07-22"
+    },
+    {
+      "link": "http://who-t.blogspot.com/2026/07/libei-and-keysymtext-events.html",
+      "title": "libei and keysym/text events",
+      "description": "If you've been paying attention (and I know you have, because it'd be embarrassing for you if you didn't) you'd have noticed that libei 1.6 (May 2026) added support for keysym and text events. libei sends logical events between a libei client and an EIS implementation (typically: a Wayland compositor) but the keyboard interface it had was designed like real keyboards: key codes together with an (XKB) key map. You press one key, the keymap decides what that key means on the compositor side and off we go. This is easy but not always useful. As of 1.6.0 libei now also supports an \"ei_text\" interface. A compositor may choose to provide you[0] with a device that supports this interface and that gives you two really nice opportunities. First, you can now send a key sym. Instead of sending the KEY_Q key code and hoping it actually translates to 'q' (and if there's e.g. a frenchman^Wfrenchperson lurking behind the keyboard it may mean 'a'), you can now send 'q' as actual keysym. Or 'Q' instead",
+      "date": "2026-07-22"
+    }
+  ]
+}

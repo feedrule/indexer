@@ -1,0 +1,23 @@
+{
+  "url": "https://postwave.blog/rss",
+  "posts": [
+    {
+      "link": "https://postwave.blog/posts/postwave-015-released",
+      "title": "Postwave 0.1.5 Released",
+      "description": "Postwave 0.1.5 has just been released with a few updates and a new frozen_slug feature. Frozen Slugs When you run postwave build your post filenames (which control the post slugs) get updated based on the title. If you would like to use a slug that is not related to the post title you can now include a frozen_slug: use-this-slug field in the post header. For example: title: A New Title! date: 2022-01-01 tags: frozen_slug: keep-this-slug The filename will remain 2022-01-01-keep-this-slug.md after running postwave build (rather than updating to 2022-01-01-a-new-title.md ). Note that the date part of the filename still comes from the date field. Other Updates An error is thrown during the build process if the post title is blank. A .tags file is created in new blogs in the /_posts/meta/tags directory so that this directory is picked up by Git even when you don't have any tags. If this is causing an issue in existing blogs, just add an empty .tags file to that directory. This blog was just",
+      "date": "2026-01-21"
+    },
+    {
+      "link": "https://postwave.blog/posts/q--a",
+      "title": "Q & A",
+      "description": "What happens if I use the same post title on the same day? postwave build will handle this just fine. It will rename your files yyyy-mm-dd-title.md and yyyy-mm-dd-title-1.md . What happens if I use non alphanumeric characters in my post title? You tell me Can Postwave generate an RSS feed? It sure can ! Will updating the post title update the slug (and path) for the post? Yep, so be careful if you're worried about an update breaking links to an old post. If you want to freeze the slug you can use the frozen_slug: slug-you-want field in the post header. Will updating the post date update the slug (and path) for the post? Nope, but it will update the Markdown file name. Why the name \"Postwave\"? I'm a big fan of the Blue Meanies . Seriously, another blog engine? WHY?! Honestly, it scratches an itch I have. I wanted to write posts in a specific way and then build them into my site, rather than have my site be bolted on to a pre-built blog. After years of hacking together similar solutions",
+      "date": "2025-09-10"
+    },
+    {
+      "link": "https://postwave.blog/posts/how-to-display-posts",
+      "title": "How To Display Posts",
+      "description": "Now that you've written some posts you can display them on your site by using Postwave's built in Ruby client. Start By Including the Client In Your Project require 'postwave/client' Then Create a Postwave Client postwave_client = Postwave::Client.new(\"path/to/config/postwave.yaml\") If you'd like to preload all the posts: postwave_client = Postwave::Client.new(\"path/to/config/postwave.yaml\", preload: true) You Can Get a Single Post Pass in the stub (the filename without the date and '.md') for the post. post = postwave_client.post(\"my-great-post\") # , tags=[\"tag1\"], body=\"bla bla bla\"> puts post.title # \"My Great Post\" puts post.body # \"bla bla bla\" puts post.body_html # uses Redcarpt to convert body Markdown to HTML # \" bla bla bla \" puts post.body_preview(8) # an HTML free preview of the post with optional `limit` and `ellipsis` params # \"bla bla...\" Or Get a Collection of Posts This will give you a list of posts for displaying on a page. You can also filter by tags and specify offse",
+      "date": "2025-03-13"
+    }
+  ]
+}

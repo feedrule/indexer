@@ -1,0 +1,23 @@
+{
+  "url": "https://work.njae.me.uk/rss/",
+  "posts": [
+    {
+      "link": "https://work.njae.me.uk/2026/12/03/advent-of-code-2026-day-3/",
+      "title": "Advent of Code 2026 day 3",
+      "description": "Day 3 needed a little bit of thinking to convert general ideas into concrete implementation, mainly to ensure precision in what you meant. Representation This is the same as 2025 day 4 , using a Set of V2 objects to represent the trees. I return the bounds of the forest as well. type Tree = V2 Int -- r, c type Forest = S.Set Tree readGrid :: String -> (Forest, Tree) readGrid text = (S.fromList forest, V2 rMax cMax) where rows = lines text rMax = length rows - 1 cMax = (length $ head rows) - 1 forest = [ V2 r c | r <- [0..rMax], c <- [0..cMax] , rows !! r !! c == '#' ] Part 1 The basic idea is that I can construct a candidate square if I know the top-left corner of the square and its width (a four-element Set of Tree ). That square exists in the forest if all four trees are in the forest, that is the candidate isSubsetOf forest . That means if I filter the list of candidates by presence in the forest, the length of the survivors is the answer. That means I need to generate a list of can",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://work.njae.me.uk/2026/12/02/advent-of-code-2026-day-2/",
+      "title": "Advent of Code 2026 day 2",
+      "description": "Day 2 already had me leaning on the type system to help me keep things straight. Representation I started by defining a data type for waypoints, to keep things organised. data Waypoint = Red | Orange | Yellow | Green | Blue | Violet deriving (Show, Eq, Ord, Enum, Bounded) readWaypoint :: Char -> Waypoint readWaypoint 'r' = Red readWaypoint 'o' = Orange readWaypoint 'y' = Yellow readWaypoint 'g' = Green readWaypoint 'b' = Blue readWaypoint 'v' = Violet readWaypoint _ = error \"Invalid waypoint code\" That means reading the input is as simple as readWaypoint <$> text . Part 1 The key is to find the step size between successively-visited waypoints. I could create an explicit list of all the waypoints (using cycle to create the infinite list), but I didn't need it. All I need is the step size, and I can get that from the ordering of the Waypoint type. The step size is roughly (there - here), but wrapping around the cycle of waypoints. For example, the step size between Red and Green is Green",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://work.njae.me.uk/2026/12/01/advent-of-code-2026-day-1/",
+      "title": "Advent of Code 2026 day 1",
+      "description": "And we're back to Advent of Code for another year! Day 1 is the usual gentle warm-up, and this problem has a shape that fits nicely into Haskell's model. We take a list of numbers, apply some manipulations to it, and read the result. In this case, the steps are (for part 1): Sort the numbers sort Group them group Transform each group into a pair of (group length, first item of group) fmap ... Sort the groups sort Reverse order (the three largest size) reverse Take the first three take 3 Find the IDs fmap snd Multiply them product Each step is annotated with the function that does it. Function application goes from right t0 left, to this is written as part1 ids = product $ fmap snd $ take 3 $ reverse $ sort $ fmap (\\g -> (length g, head g)) $ group $ sort ids Part 2 is the same, only without the reverse step. Code You can get the code from Codeberg .",
+      "date": "2026-12-01"
+    }
+  ]
+}

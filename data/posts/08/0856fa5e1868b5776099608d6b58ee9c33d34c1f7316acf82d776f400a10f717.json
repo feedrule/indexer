@@ -1,0 +1,23 @@
+{
+  "url": "https://swingbit.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://swingbit.github.io/quackmate-duckdb-2/",
+      "title": "The Update That Made Quack-Mate Slower: DuckDB 1.5 -> 2.0",
+      "description": "Image generated with Google Gemini Almost from the moment I started building Quack-Mate, I held one comforting belief about its design. In the original write-up I described it as a deliberate separation of concerns: JavaScript orchestrates the search, and DuckDB does 100% of the heavy lifting — all the move generation, validation, evaluation, and minimax back-propagation live in SQL, expressed as relational operations. That boundary felt like a promise. If the logic lives in the data-access layer as standard SQL, then the application’s performance is, to a large degree, the database’s performance. Improve the database, and the application improves for free. You don’t touch a line of chess code. You just upgrade the engine underneath it. So when DuckDB 2.0 landed, the plan was genuinely as lazy as it sounds: run npm update , and Quack-Mate gets faster. The release notes were full of reasons to believe it. A new SQL parser. A rewritten recursive-CTE engine that DuckDB claimed was ~40× fa",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://swingbit.github.io/dirty_pages/",
+      "title": "The Dirty Pages Surprise: When a Read-Only Query Writes Terabytes",
+      "description": "Image generated with Google Gemini For years I had a comfortable explanation for the occasional slow analytical queries on large data with MonetDB: the data doesn’t fit in memory, the database is doing random I/O on disk (over a memory-mapped file) . It is a reasonable story, and it is often true. But a few days ago I finally looked at the numbers behind that story, and they did not add up. A read-only query was pushing terabytes to disk. That is not random I/O. That is the Linux kernel writing back dirty pages that nobody will ever read. How MonetDB uses memory To follow the rest of this, it helps to know one thing about MonetDB’s design. MonetDB is a column-oriented database built around the idea of a main-memory database : its performance model assumes the working set lives in RAM. Rather than managing a buffer pool of its own, it stores each column in a file and mmap s that file into the process’s address space. Reads and writes then go through ordinary memory accesses, and it is t",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://swingbit.github.io/quackmate/",
+      "title": "Pure SQL Chess Engine in DuckDB: Quack-Mate",
+      "description": "Image generated with Google Gemini I know what you’re thinking: SQL is a terrible language for a chess engine. And you’re right. It is inherently designed for set-based data retrieval, not for the highly branching, depth-first search of chess engines. My intention with Quack-Mate wasn’t to dethrone Stockfish, but to explore a single, slightly mad question: just how far can we push a modern analytical database to play chess? TL;DR: Is it possible to build a playable chess engine in pure SQL? Though it’s not trivial, the answer is “yes, with conditions”. Quack-Mate explores the inevitable collision between the set-based execution models of database engines and the sequential, depth-first reasoning required for efficient chess. A playable compromise between these two opposing forces requires trading off both the algorithmic superiority of traditional engines and the raw data-crunching throughput of modern analytical databases. The result is a functional engine that proves an ‘unsuitable’",
+      "date": "2026-05-20"
+    }
+  ]
+}

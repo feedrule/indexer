@@ -1,0 +1,23 @@
+{
+  "url": "https://yuexunj.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://yuexunj.com/native-macos-updates-in-tauri/",
+      "title": "Native macOS Updates in Tauri",
+      "description": "Four Tauri projects. Four times I wrote the same update dialog. Download progress bar. Markdown release notes. \"Remind Me Later\" button. Same code, copied across repos, maintained separately. By the fourth project, I was done. The Problem Tauri's built-in updater downloads binaries and verifies signatures. It has a basic dialog: release notes, two buttons, that's it. No download progress. No \"Remind Me Later.\" No background checking. You want any of that, you build it yourself. Meanwhile, every native macOS app uses Sparkle. Raycast. CleanShot. Countless others. Same dialog. Same flow. Users recognize it immediately. Sparkle handles everything I kept rebuilding: background checks, phased rollouts, localization. All the edge cases I'd never think to handle. So why was I still writing custom update UI? The Answer Sparkle is Objective-C. Tauri is Rust. Bridging them isn't trivial. But \"not trivial\" isn't \"impossible.\" The Plugin So I built one. tauri-plugin-sparkle-updater wraps Sparkle's",
+      "date": "2026-01-18"
+    },
+    {
+      "link": "https://yuexunj.com/why-mcp-matters/",
+      "title": "Why MCP Matters",
+      "description": "\"MCP is a fad.\" I've seen this take floating around. Too complex. Security holes everywhere. Just another wrapper around function calls. I disagree. The Problem No One Solved Every protocol we use today was designed with the same assumption: a human sits in the middle. REST. GraphQL. gRPC. A human reads the docs. A human writes the integration. A human debugs when things break. Agents don't work that way. They can read documentation, sure. But they can't interpret what's missing from it. They need structured, machine-readable contracts. Capabilities they can discover at runtime. Error semantics they can actually parse. This is what MCP actually solves. Not \"a better way to call functions.\" The first protocol that treats agents as first-class citizens. A Different Mental Model The obvious answer is \"tools for AI.\" That's not it. MCP is bidirectional. Servers can request LLM completions from the host. The tool asks the agent for help. This isn't RPC. It's a conversation. REST can't expre",
+      "date": "2026-01-11"
+    },
+    {
+      "link": "https://yuexunj.com/how-to-make-your-tauri-dev-faster/",
+      "title": "How to Make Your Tauri Dev Faster",
+      "description": "Tauri is great. Small bundles. Low memory. Not Electron. But tauri dev can be painfully slow. Change one line of Rust, wait a minute. Watch dependencies recompile for no apparent reason. Wonder if you made a terrible technology choice. You didn't. The tooling is just fighting itself. Here's how to fix it. The Problem Watch your terminal next time you run tauri dev . Notice how it recompiles dependencies that haven't changed? That's not normal. Something is triggering unnecessary rebuilds. The culprit: MACOSX_DEPLOYMENT_TARGET . Tauri reads bundle.macos.minimumSystemVersion from your config and sets this environment variable during builds. If you haven't set it, it defaults to 10.13 . Meanwhile, rust-analyzer runs cargo check in your editor — without that variable set. Different environment means different build cache. Every time you save, both tools invalidate each other's work. One minute per change. Unacceptable. The Fix Make them agree. Add this to your editor settings: { \"rust-anal",
+      "date": "2025-05-01"
+    }
+  ]
+}

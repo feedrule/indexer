@@ -1,0 +1,23 @@
+{
+  "url": "https://lattice-substrate.github.io/feed",
+  "posts": [
+    {
+      "link": "https://lattice-substrate.github.io/blog/2026/09/04/governed-lawful-substrates/",
+      "title": "Lawful Substrates: A Constitutional Eighth Strategy for Computational Worlds",
+      "description": "A substrate should not be defined by the nouns visible in its demonstration. A document is not a substrate law. Neither is a spreadsheet, database, canvas, notebook, object image, browser DOM, application model, or runtime. Each may be an excellent computational medium. Each may embody a coherent substrate for a domain. None is general merely because many things can be encoded inside it. The deeper question is constitutional: What remains invariant when computational worlds acquire new subjects, tools, domains, owners, implementations, and peers? This article proposes a law- and relation-centric answer. A lawful substrate is an underlying computational constitution whose laws govern identity, typed relations, authority, admission, transition, observation, isolation, effects, lineage, finite closure, extension, and federation. Domain systems elaborate their operations into that constitution. They do not rewrite it. Concrete implementations realize the constitution. They do not become it",
+      "date": "2026-09-04"
+    },
+    {
+      "link": "https://lattice-substrate.github.io/blog/2026/03/05/multiprecision-to-fixed-width-schubfach/",
+      "title": "From Multiprecision to Fixed-Width: Replacing Burger-Dybvig with Schubfach",
+      "description": "Part 1 of this series implemented the Burger-Dybvig algorithm for IEEE 754 to decimal conversion. The implementation uses math/big.Int for exact multiprecision arithmetic, produces the shortest round-trip decimal string, and applies ECMA-262 even-digit tie-breaking. It is correct. It allocates on every call. This article describes what happens when you replace it with the Schubfach algorithm (Giulietti, 2022), implemented from scratch in Go with the same ECMA-262 conformance contract, validated against the same 286,362 oracle test vectors. The result: 31.3% geometric mean throughput improvement across all API workloads (n=6, p=0.002 for every number-dense comparison), with zero conformance regressions. The performance gain concentrates where the algorithm change predicts it should (number-dense payloads), and disappears where it should (string-dominant payloads). What Burger-Dybvig Actually Costs The Burger-Dybvig implementation from Part 1 does four things per number. It initializes f",
+      "date": "2026-03-05"
+    },
+    {
+      "link": "https://lattice-substrate.github.io/blog/2026/03/04/fma-go-floating-point-determinism/",
+      "title": "IEEE 754 Compliance Does Not Mean Platform Independence",
+      "description": "In December 2025, the DoltHub team found that their Go database was producing different query plans on ARM Macs and x86 Windows machines. The trace led to a single expression in the query planner’s cost model: return lBest * seqIOCostFactor + selfJoinCard * ( randIOCostFactor + seqIOCostFactor ), nil On ARM, the Go compiler emitted a Fused-Multiply-Add instruction for this expression. On x86, it did not. The FMA rounded once instead of twice, producing a result that differed by one unit in the last place. That was enough to flip a less-than comparison between two nearly identical plan costs and select a different join order. The values: 3.09928472e+06 on one platform, 3.0992847200000007e+06 on the other. Both IEEE 754 compliant. Both correct. Different bits. The DoltHub team documented the discovery and the fix on their blog. The fix is interesting because it reveals a deliberate design choice in the Go compiler, and that design choice has implications for any Go program whose correctn",
+      "date": "2026-03-04"
+    }
+  ]
+}

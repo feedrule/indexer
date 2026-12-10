@@ -1,0 +1,23 @@
+{
+  "url": "https://irreducible.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://irreducible.io/blog/porting-doom-to-wasm/",
+      "title": "Porting DOOM to my Web Assembly VM",
+      "description": "Recap Around this time last year I wrote about my experience writing a WebAssembly VM in C (for fun). At that point in time it was effectively a prototype. It could decode the WebAssembly binary format and execute some simple hello world programs. I've continued to work on the project in my free time, and I'm happy to share that it has come far enough that it passes the full WebAssembly 2.0 core specification test suite (minus the SIMD instructions). Getting this far involved a full rewrite in Rust. This allowed me to move much faster and restructure my code with confidence. The overall architecture of the C prototype and the Rust port is largely similar. For the most part my code directly mirrors the semantics in the core specification. I'm not doing any kind of lowering, register allocation, or optimization -- besides precomputing relative jump offsets and other stack metadata during module validation to aid in the handling of control flow. I am using a pretty liberal amount of unsaf",
+      "date": "2026-01-26"
+    },
+    {
+      "link": "https://irreducible.io/blog/my-wasm-interpreter/",
+      "title": "I Wrote a Wasm Interpreter in C",
+      "description": "For the last 6 months, I've been spending my (limited) free time on evenings and weekends writing a WebAssembly VM in C. After repeatedly throwing away small side-projects, this was an extremely productive experience for me as an engineer. I'm writing this in order to put together some take-aways and organize my thoughts on what I learned. What is WebAssembly? WebAssembly is a standardized instruction set and bytecode format for a virtual stack machine that is designed to run untrusted client-side code in Web browsers at near-native speed. The WebAssembly standard evolved out of the Emscripten C/C++ to Javascript compiler . Emscripten transpiled LLVM IR to Javascript in order to allow C and C++ code to run on the Web. Over time, browser developers worked with the Emscripten project to restrict its generated code to a simple subset of Javascript that could be optimized for performance. This subset of Javascript was standardized as asm.js . Eventually, a standalone bytecode format was de",
+      "date": "2025-01-26"
+    },
+    {
+      "link": "https://irreducible.io/blog/intersection-observers/",
+      "title": "Zero Sized Intersection Observers",
+      "description": "A common strategy to implement infinite-scroll is to place a marker element at the end of a scroll container. When the user scrolls to the bottom of the container, the marker element becomes visible and triggers an IntersectionObserver callback, at which point you can fetch the next page of data. <ul> <li>One</li> <li>Two</li> ... <li>Fifty</li> <div id=\"loadMore\"></div> </ul> const target = document.getElementById('loadMore'); const observer = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) { // fetch next page } }); observer.observe(target); Since you usually don't want the marker element to be visible to the user, it is common to leave it empty. Depending on your browser, this will seem to work just fine. However, if we read the IntersectionObserver spec carefully, we see that the default threshold value of 0 signifies an intersection of \"any non-zero number of pixels\". This means that (in browsers that satisfy the spec) our callback will never fire",
+      "date": "2024-04-06"
+    }
+  ]
+}

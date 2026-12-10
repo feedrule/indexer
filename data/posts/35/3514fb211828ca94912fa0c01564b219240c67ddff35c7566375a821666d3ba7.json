@@ -1,0 +1,23 @@
+{
+  "url": "https://davemq.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://davemq.github.io/2026/08/07/run-the-file-in-dired.html",
+      "title": "Run the file in Emacs’ dired",
+      "description": "I started going through the The Rust Programming Language to learn rust. I’m using the rustic package to edit files, run cargo , etc. Having run cargo build in the sample hello_cargo project, I wanted to run the executable file from within Dired. I realized there’s no obvious way to do this in Dired or Dired-X, and that’s probably a good thing. If it was easy I can imagine all sorts of havoc with people accidentally, or intentionally, runnning files out of Dired. Too easy. But it occurred to me that bash has command to run the next word in the command line as a command. I tried ! command in Dired, but since the directory isn’t in the path, it told me /bin/bash: line 1: hello_cargo: command not found Okay, update PATH before running command : ! PATH=.:$PATH command . This actually works, but decades of training give me a queasy feeling about adding . to PATH . How about $PWD instead? ! PATH=$PWD:$PATH command . Yep, that works too. But of course, with rustic , I can use C-c C-p r to run",
+      "date": "2026-08-07"
+    },
+    {
+      "link": "https://davemq.github.io/2026/05/12/remote-linux-dev-with-emacs.html",
+      "title": "Remote Linux kernel development with Emacs",
+      "description": "I work on developing features and fixing bugs in the Linux kernel in areas specific to IBM Power. I use a number of Emacs’ facilities to get my work done. Magit I use Magit extensively with clones of various Git repositories from https://git.kernel.org/ . I keep learning new (to me) things about git and Magit and using them. I’ve found it useful to learn how things work with the command line before attempting to use them in Magit. Compilation This work being with C source code, I make heavy use of M-x compile . I’ve made my life easier by preloading a couple of items in compile-history . I don’t need this everywhere, just in my Linux trees, so I put all of my Linux repositories under ~/linux, and there I’ve created a .dir-locals.el for directory local variables: (( nil . (( compile-history . ( \"nice make -k ARCH=powerpc CROSS_COMPILE=powerpc64le-linux-gnu- -j `nproc` all compile_commands.json gtags\" \"nice make -k ARCH=powerpc CROSS_COMPILE=powerpc64le-linux-gnu- -j `nproc` tarzst-pkg\"",
+      "date": "2026-05-12"
+    },
+    {
+      "link": "https://davemq.github.io/emacs/gnus/url/2026/04/29/visiting-urls-from-gnus-summary.html",
+      "title": "Browsing URLs from Gnus Summary buffer",
+      "description": "I’ve been reading RSS and Atom feeds in Gnus for a few weeks, having moved over from elfeed. IIRC in elfeed it was pretty easy to visit the URL that an entry summarized. I’ve been searching for a while to do the same in Gnus, without much luck. But today I finally hit C-h b while in the Gnus summary buffer, and finally noticed w bound to gnus-summary-browse-url . Aha! This function will “Scan the current article body for links, and offer to browse them.” For many articles, this will get me the one and only link, to the article. For some of the articles, this finds several URLs, so I just have to try to pick the right one. For that, I note If only one link is found, browse that directly, otherwise use completion to select a link. The first link marked in the article text with ‘gnus-collect-urls-primary-text’ is the default. And what is gnus-collect-urls-primary-text ? It’s “The button text for the default link in ‘gnus-summary-browse-url’” and its value is “Link”. Exactly what I’m usual",
+      "date": "2026-04-29"
+    }
+  ]
+}

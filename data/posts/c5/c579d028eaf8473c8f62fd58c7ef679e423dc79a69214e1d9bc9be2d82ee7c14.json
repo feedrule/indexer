@@ -1,0 +1,23 @@
+{
+  "url": "http://erdos.dev/feed.xml",
+  "posts": [
+    {
+      "link": "http://erdos.dev/2026/11/20/better-macroexpand.html",
+      "title": "Better macroexpand-all for Clojure",
+      "description": "Better macroexpand-all for Clojure This is a small note about an aspect of macroexpansion I find keep returning to. According to the docs, what clojure.walk/macroexpand-all does is that it Recursively performs all possible macroexpansions in form. . It is a bit tricky though, because calling this macro does not always give the same result as the macroexpansion step of the Clojure compiler would. Take the following simple expression: ( let [] ' ( -> a b c ))) When evaluated as Clojure code, it expands to (let* [] '(-> a b c)) which evaluates to just (-> a b c) . That is, a list with four symbols. However, when called with macroexpand-all , the expression in the quoted form also gets expanded, so the result will be (let* [] (quote (c (b a)))) . Notice that the -> (also known as thread-first ) macro call disappeared from within the quoted form. But quoted forms should not be macroexpanded. An improvement So it seems like the macro is a bit just too eager to expand everything. Looking at t",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "http://erdos.dev/2024/10/09/vega-with-clojure-graaljs.html",
+      "title": "Vega-Lite charts with Clojure and GraalJs",
+      "description": "Vega-Lite charts with Clojure and GraalJS For a recent side project I needed a charting tool I could operate on the server-side. I initially used gnuplot which was really nice but had some limitations (for example, making plots clickable) and found the DSL somewhat complex. Then I discovered Vega and Vega-Lite and I really liked the elegant style and flexibility. But since these libraries are written in Javascript to be used in the frontend, I had to find a way to be able to integrate them in my backend-heavy Clojure application. This limitation led me to use a Clojure -> GraalJS -> Javascript interop approach to generate charts from the backend. Setup I got a hand on the Javascript files by just copying them from the node packages directly into the resources folder: $ npm install vega vega-lite $ cp node_modules/vega-lite/build/vega-lite.js resources/vega-lite.js $ cp node_modules/vega/build/vega.js resources/vega.js Next, here is a snipped of the contents of what deps.edn looked like",
+      "date": "2024-10-09"
+    },
+    {
+      "link": "http://erdos.dev/2024/07/11/clojure-faster-tree-seq.html",
+      "title": "Faster tree-seq in Clojure with transducers",
+      "description": "Faster tree-seq in Clojure with transducers The tree-seq is one of my favourite functions in Clojure. It can be used to lazily iterate in any tree-like data structure in a depth-first order. The definition of the function goes something like this: ( defn tree-seq [ branch? children root ] (( fn walk [ node ] ( lazy-seq ( cons node ( when ( branch? node ) ( mapcat walk ( children node )))))) root )) Let’s create a big tree and see how it works. Quickly create an n-ary tree of height h where n=4 and h=10 . ( defn ntree [ n h ] ( nth ( iterate ( partial repeat n ) :leaf ) h )) ( def deep-tree ( ntree 4 10 )) How does such a tree look like? Calling (ntree 2 3) gives (((:leaf :leaf) (:leaf :leaf)) ((:leaf :leaf) (:leaf :leaf))) and calling (ntree 3 2) gives ((:leaf :leaf :leaf) (:leaf :leaf :leaf) (:leaf :leaf :leaf)) . Of course, (ntree 4 10) is much bigger. To see how much, run tree-seq , then count all nodes and also see how long it was running: ( ->> deep-tree ( tree-seq coll? seq ) ( c",
+      "date": "2024-07-11"
+    }
+  ]
+}

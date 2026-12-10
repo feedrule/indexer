@@ -1,0 +1,23 @@
+{
+  "url": "https://delicate-pegasus-aac583.netlify.app/feed.xml",
+  "posts": [
+    {
+      "link": "https://delicate-pegasus-aac583.netlify.app/posts/octmode.html",
+      "title": "You probably don’t care about Unix File Mode & octmode bitwise comparison but let’s talk about it anyway",
+      "description": "For some reason during the summer holidays I was browsing the R source code and stumbled upon this piece of code in check_permissions . ## Phase A. Directories at least 700, files at least 400. if ( length (allfiles)) { mode <- file.mode (allfiles) bad_files <- allfiles[(mode & \"400\" ) < as.octmode ( \"400\" )] } And at that exact moment, (mode & \"400\") < as.octmode(\"400\") became a mystery I needed to understand. (And yes, I ended up going to bed later than expected because of that). File mode If you’re unfamiliar with Unix file mode, it’s a way to describe what a user can do with a file (read, write, or execute), depending on its identity: does he own the file and is he a member of the same group as the file owner. It’s usually represented either with a series of characters, for example rwxrw-r-- , where: The first three characters represent what the file owner can do (here r ead, w rite, and e x ecute). The next three what the users of the same group as the owner can do (here only read",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://delicate-pegasus-aac583.netlify.app/posts/webrcli-and-spidyr-whats-new.html",
+      "title": "webrcli & spidyr: What’s new",
+      "description": "Find all my posts about webR here . Note: the first post of this series explaining roughly what webR is, I won’t introduce it again here. In this blogpost, you’ll find some updates about some recent changes made in webrcli & spidyr . What webrcli & spidy wants to achieve In a nutshell, the goal of webrcli & spidyr is to provide an interface for bringing your R functions inside a NodeJS runtime. Think of it as something that wants to achieve the following interation: An R dev writes, builds and shares a package called {rfuns} , which contains a function called hello_world() A NodeJS dev takes this package, can call it with rfuns.hello_world() , access and manipulate the results with JavaScript. An important note With webR & the tools described below, there is no R session running while the NodeJS app is running. spidyr imports an R function converted to a native JS . rfuns.hello_world does not call an R session running somewhere else. That also means that if you build a container contai",
+      "date": "2024-06-14"
+    },
+    {
+      "link": "https://delicate-pegasus-aac583.netlify.app/posts/webrcli-and-spidyr.html",
+      "title": "webrcli & spidyr: A starter pack for building NodeJS projects with webR inside",
+      "description": "Find all my posts about webR here . Note: the first post of this series explaining roughly what webR is, I won’t introduce it again here. Again, a new project? Most of the previous posts have been about poking around with webR inside NodeJS, but nothing stable on how to build an app. That’s something I’m trying to change. Based on the experience gathered building apps in R (in {shiny} with {golem} ) and in JavaScript, I’ve tried to come up with a solution for a starter kit for building what I think will be the perfect skeleton for webR / NodeJS project. The idea is to have one project with inside: One R package One JS app A tool that brings the R package into the NodeJS app and allow to use the R functions inside JavaScript This skeleton needed a toolkit to perform the following task: 1️⃣ From a cli point of view: init the project with a specific skeleton allow to install packages from the webr CRAN to a local webr library, in the spirit of previous post . allow to install the deps fro",
+      "date": "2024-03-06"
+    }
+  ]
+}

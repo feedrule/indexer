@@ -1,0 +1,23 @@
+{
+  "url": "https://danschultzer.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://danschultzer.com/posts/simple-feature-flags",
+      "title": "Simple feature flags in Elixir",
+      "description": "Feature flags are simple ways to control how features are rolled out to users and run A/B tests. Instead of using third-party services or libraries we can easily implement a useful feature flag system in our Elixir app. Calculating feature flags First we set up the feature flags module which calculates the feature flags for users: # lib/my_app/feature_flags.ex defmodule MyApp.FeatureFlags do @moduledoc \"\"\" Context for managing feature flags. An md5 hash combining user ID and the flag is used to determine the rollout of feature flags to users, as md5 is readily available in both Postgres and Elixir. \"\"\" import Ecto.Query alias MyApp.Users.User @flag_ratios %{ \"feature_a\" => 1.0 , \"feature_b\" => 0.5 , \"feature_c\" => 0.0 } @doc \"\"\" Returns the flag ratios. \"\"\" def flag_ratios , do : @flag_ratios @doc \"\"\" Returns the feature flags enabled for a given user based on rollout ratios. ## Examples iex> MyApp.FeatureFlags.list_feature_flags( ...> %MyApp.Users.User{id: \"11111111-1111-1111-1111-111",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://danschultzer.com/posts/html-email-templates-in-phoenix",
+      "title": "HTML email templates in Phoenix",
+      "description": "I have gone through a few iterations of email templates over the years and landed on a fairly straightforward setup using Phoenix templates. The idea is to treat emails as another part of the UI, using Gettext translations and verified routes just like the rest of the app. First, we'll set up the mailer, then go through why we do it this way. Set up the mailer With a fresh Phoenix 1.8 project, you will already have Swoosh and the mailer installed: # lib/my_app/mailer.ex defmodule MyApp.Mailer do use Swoosh.Mailer , otp_app : :my_app end We'll use Premailex to process the HTML emails, so let's add it to our app: # mix.exs defmodule MyApp.MixProject do use Mix.Project # ... def deps do [ # ... { :premailex , \"~> 1.0\" } ] end # ... end I consider email templates part of the UI rather than the business logic. They present information to the user so I keep them alongside the rest of the web components. We'll set up our mail module under mailers/ in web: # lib/my_app_web/mailers/mail.ex defm",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://danschultzer.com/posts/static-blog-post-revision-history",
+      "title": "Static blog post revision history",
+      "description": "The publication date of a post tells us when the post went live, but it doesn't tell you if the code still works. For technical posts, especially ones that depend on third-party libraries, posts can easily become out of date. Some years ago I started detailing how I build this blog with Phoenix 1.7. As I was moving this blog to Phoenix 1.8, I wanted to bring that blog post up to date as well. With a static blog, there's no database to keep track of changes. The metadata exists in the blog post itself or maybe as part of the git commit history. We can add an updated field, but better yet for technical posts, we can add a revision history. Blog post revision history I want to show both when a post was last updated and its revision history. We'll continue from the Atom feed blog post , which allows me to show how to update the AtomXML module. I'll leave out the changes from the preview link image post for simplicity. First, we add a revision history to the blog post's metadata: # priv/pos",
+      "date": "2026-11-03"
+    }
+  ]
+}

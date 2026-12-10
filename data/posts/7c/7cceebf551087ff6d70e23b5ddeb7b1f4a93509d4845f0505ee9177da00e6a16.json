@@ -1,0 +1,23 @@
+{
+  "url": "https://www.tunbury.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.tunbury.org/2026/11/25/jupiter2/",
+      "title": "An RVA23 day10 worker on a Milk-V Jupiter 2",
+      "description": "The Milk-V Jupiter 2 is billed as “The first RVA23-compliant RISC-V SBC”, and I put it to work as a CI worker. Our RISC-V workers are a HiFive Unmatched (carpenter) and a few Scaleway EM-RV1 boxes. They are all RV64GC, which is fine for Ubuntu 24.04, but Ubuntu raised the riscv64 baseline to RVA23 with 26.04, so they are stuck where they are. The Milk-V Jupiter 2 is built around SpacemiT’s K3 and is RVA23 compliant, so it should be able to run the latest Ubuntu release. Getting connected The board came with Bianbu 4.0.1, SpacemiT’s own distribution: Ubuntu 26.04 with their archive, their 6.18 kernel and a full desktop. To connect a screen, you need a monitor that accepts a USB connection. I didn’t have one spare, so I connected the USB console port on my Raspberry Pi, installed adb , and connected using adb shell . The board has a 10G SFP+ port alongside the standard 1000BASE-T port, and I happened to have a Cisco SG300 with two SFP ports, so I tried to connect them via a 10G direct-at",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://www.tunbury.org/2026/11/23/week-47/",
+      "title": "Notes from week 47",
+      "description": "day10 now builds every package offline on all four platforms, matching obuilder; a use-after-free went away by building with OCaml 4.14; banning immutable let rec cycles breaks about 30% of opam-repository until 41 patches are applied; the Windows lazy-writer workaround held up in a controlled trial; and most machines are now patched for last month’s kernel CVE. day10 Builds without network My first approach was to prefetch everything a build might need into each base image: sources, every system package, and any system dependencies, depexts , that might be requested. That got as far as working prototypes on Linux, FreeBSD and MSYS2, and using a patched opam for Cygwin, before I stopped. The issue is that the offline system packages would always be a retrospective view of the packages needed by opam-repository, so if a contributor adds a new conf-* package, the system package they need won’t be in the base because nobody knew to prefetch it. The idea of caching system packages was appe",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://www.tunbury.org/2026/11/16/week-46/",
+      "title": "Notes from week 46",
+      "description": "day10 now builds on every platform obuilder does: Linux, Windows, macOS and FreeBSD; CephFS spent the week being slow; monteverde’s replacement drive has the same fault as the one it replaced; and Greenland is nearly done. day10 System parity with obuilder day10 now supports Linux, Windows, FreeBSD and macOS, and these are running in parallel with the obuilder jobs in opam-repo-ci. The results are better than 90% identical across the platforms. The remaining differences are largely due to the base commit differing between this week, when the day10 job ran, and potentially many months ago, when some of the obuilder jobs ran. FreeBSD was written when day10 started, but wasn’t deployed until now. However, the macOS support was newly written this week. macOS: a VM per build The macOS backend uses a new tool, day10-vm , to run each build in a Virtualization.framework VM. Unfortunately, there is no layered filesystem. There are external mounts, which are basically network shares, but as we h",
+      "date": "2026-11-16"
+    }
+  ]
+}

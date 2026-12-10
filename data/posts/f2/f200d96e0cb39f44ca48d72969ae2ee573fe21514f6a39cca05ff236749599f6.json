@@ -1,0 +1,23 @@
+{
+  "url": "https://fossjon.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://fossjon.wordpress.com/2026/12/07/sv-practically-predicting-the-future/",
+      "title": "SV Practically Predicting The Future",
+      "description": "My life has basically become a mix between Office Space and Groundhog Day…",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://fossjon.wordpress.com/2026/12/05/compile-openssl-openssh-on-macos/",
+      "title": "Compile OpenSSL + OpenSSH On MacOS",
+      "description": "So right now between MacOS and Ubuntu LTS and Ubuntu Latest – SSH PQ keys are a bit of a mess. MacOS and Ubuntu Latest have the postfix @openssh.com appended to the key type name which is rejected by Ubuntu LTS and now OpenSSH has removed that postfix in the latest source code. And to make matters worse, the MLDSA 44 key should really be upgrade to 87 which I believe I read that OpenSSH is also trying to work on now. Anyway, to compile the latest OpenSSH on MacOS to get the latest key types for your servers in the future you can use this script below. SSH PQ: fossjon/2026/12/04/ssh-pq/ #!/bin/bash export SSLTAR=\"$(realpath \"$(ls -td openssl-*.gz 2>/dev/null | head -n 1)\")\" export SSHTAR=\"$(realpath \"$(ls -td openssh-*.gz 2>/dev/null | head -n 1)\")\" tar -xzvf \"${SSLTAR}\" tar -xzvf \"${SSHTAR}\" export SSLDIR=\"$(realpath \"$(ls -td openssl-*/ 2>/dev/null | head -n 1)\")\" export SSHDIR=\"$(realpath \"$(ls -td openssh-*/ 2>/dev/null | head -n 1)\")\" export LIBD=\"${HOME}/lib/ssl\" cd \"${SSLDIR}\" ./",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://fossjon.wordpress.com/2026/12/04/ssh-pq/",
+      "title": "SSH PQ",
+      "description": "# ~/.ssh/config # ssh-keygen -t mldsa44-ed25519 -f ~/.ssh/id_mldsa -C \"no comment\" Host * IdentityFile ~/.ssh/id_mldsa.pem KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com PubkeyAcceptedKeyTypes +*mldsa*",
+      "date": "2026-12-05"
+    }
+  ]
+}

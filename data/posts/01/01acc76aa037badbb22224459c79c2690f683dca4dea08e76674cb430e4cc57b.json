@@ -1,0 +1,23 @@
+{
+  "url": "https://vznjs.github.io/vx/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://vznjs.github.io/vx/blog/one-engine-for-dte/",
+      "title": "We swapped 20 guessed constants in DTE for one engine",
+      "description": "A full run of vx’s own CI used to end about 40 s later than its workers could have finished it. With the new DTE planner it ends 9 to 19 s late. xychart-beta title \"Seconds past the ideal end, full CI runs on main\" x-axis [\"old 194bda2\", \"bb5f317\", \"a427d55\", \"b3d0f14\", \"d58ebaa\", \"3950143\"] y-axis \"seconds\" 0 --> 45 bar [40, 9, 19, 15, 9, 17] vx CI on GitHub runners, 9 Linux + 1 arm + 3 Mac workers, about 200 tasks · 2026-11-18 to 11-20 · new runs: each run’s own ideal footer line · old run: 166.8 s against the 127 s its 9 Linux workers needed, from its profile The old planner was rules on top of rules Section titled “The old planner was rules on top of rules” It placed tasks with best-fit, holds, packing and about twenty constants. Each constant was a guess about the world, and each rule had fixed one slow run. Then they started to move each other. One fix shipped, made runs 8 to 20 s slower in the replay, and was reverted 25 minutes later. flowchart LR H[history: each task's time an",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://vznjs.github.io/vx/blog/a-cache-hit-undoes-your-commit/",
+      "title": "Turborepo, Nx and Vite Task undo your commit on a cache hit",
+      "description": "Commit a file that lives in a task’s output folder, then build. Turborepo puts the old copy back and calls it FULL TURBO : Terminal window $ git log -1 --oneline -- packages/site/out/LICENSE aa424fd v3 $ turbo run build • turbo 2.11.10 • Packages in scope: site • Running build in 1 package • Remote caching disabled site:build: cache hit, replaying logs d02065a43c947846 site:build: $ cat src/*.txt > out/index.txt Tasks: 1 successful , 1 total Cached: 1 cached , 1 total Time: 5ms > > > F U L L T U R B O $ git diff --stat packages/site/out/LICENSE | 2 + - 1 file changed, 1 insertion(+), 1 deletion(-) out/index.txt Tasks: 1 successful, 1 total Cached: 1 cached, 1 total Time: 5ms >>> FULL TURBO $ git diff --stat packages/site/out/LICENSE | 2 +- 1 file changed, 1 insertion(+), 1 deletion(-)\"> Turborepo 2.11.10 · inputs: [\"src/**\"] , outputs: [\"out/**\"] · out/LICENSE committed · setup warnings cut · 2026-11-10 out/LICENSE is source. The build never writes it. The cache kept a copy anyway, and",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://vznjs.github.io/vx/blog/a-task-reads-what-it-depends-on/",
+      "title": "A task reads what it depends on, through node_modules",
+      "description": "One project builds a tool, another runs it. The app reads the tool the way its code would: from node_modules , where the package manager linked it. flowchart LR T[tools#build] -->|out/bin/greet| L[app/node_modules/tools] L -->|read| A[app#build, sandboxed] Depend on the project you read Section titled “Depend on the project you read” app lists tools in its package.json . Its build depends on ^build , so its key holds the key of tools#build : build: { dependsOn: [ ' ^build ' ], exec: { command: ' sh node_modules/tools/out/bin/greet > greeting.txt ' , sandbox: { allow: { read: [ ' . ' ], write: [ ' greeting.txt ' ] } }, }, inputs: { files: [ ' src/** ' ] }, outputs: { files: [ ' greeting.txt ' ] }, cache: true , } greeting.txt', sandbox: { allow: { read: ['.'], write: ['greeting.txt'] } }, }, inputs: { files: ['src/**'] }, outputs: { files: ['greeting.txt'] }, cache: true, }\"> Edit tools/src/greet.sh and build the app. Both tasks run again: Terminal window Tasks status cache ±usual time",
+      "date": "2026-11-07"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://elfnor.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://elfnor.com//2026-07-11-conway-polyhedra-in-geometry-nodes.html",
+      "title": "Conway Polyhedra in Geometry Nodes",
+      "description": "Blender 5.2 has a Mesh Bevel Node !!! This inspired me to revisit my old work on Conway Polyhedron Operators . I’ve had a couple of (unpublished) attempts to implement these in Blender’s Geometry Nodes, but was limited by the lack of a mesh bevel node (and my skill level). Conway Polyhedra are formed by applying various operators to a seed polyhedron such as one of the platonic solids. Some of these are the same as nodes already available , for example, the ortho operator is the same as the Subdivide Mesh Node with Level set to 1. Other operators are easily done in edit mode, for example, the kis operator is the same as Poke Faces on the Face menu. For an overview of the operators see wikipedia To play online with the operators see either polyhédronisme or George Hart . I’ve implemented most of the Conway Operators in a blend file available on GitHub. All the useful node groups are marked as assets and will be available in the asset browser if you save the blend file on an asset librar",
+      "date": "2026-07-11"
+    },
+    {
+      "link": "https://elfnor.com//2026-06-18-poincare-geometry-nodes-part-3.html",
+      "title": "Patterns in the Poincaré Plane - Geometry Nodes: Part 3",
+      "description": "This is the third part of a series on using Blender Geometry nodes to make some pretty patterns on the Poincare disk . Part 1 Part 2 blend file So far I made a tiling of the Poincaré Disk, but for simplicity I drew the tiling edges with straight lines. The edges in the tilings should really be arcs because in Poincaré geometry the shortest distance between two points is a geodesics or circle arc. I found it easiest to replace the edges after constructing the tiling. I used two nested “For Element “ loops. The outer one iterates over every face in the tiling, the inner one over every edge in the face. This duplicates calculations but it’s fast enough, so no optimisation needed. Inner loop The inner loop is simple and just creates a HypSegment through the two points of each edge on the face. Outer Loop The outer loop (optionally) fills the curve with an n-gon. The Curve to Mesh ` Merge by Distance Mesh to Curve` node sequence, merges the extra vertices at the face corners and sorts the v",
+      "date": "2026-06-18"
+    },
+    {
+      "link": "https://elfnor.com//2026-06-17-poincare-geometry-nodes-part-2.html",
+      "title": "Patterns in the Poincaré Plane - Geometry Nodes: Part 2",
+      "description": "Last post I covered drawing geodesic lines (they look like circle arcs) on the Poincaré Disk. This time I’m going to cover drawing hyperbolic tilings. See this blend file for the node groups and assets. Circle Inversion The next maths step is finding the reflection of a point in the geodesic. Inversive geometry - Wikipedia In the above diagram $D^\\prime$ is the point $D$ reflected in the arc-line circle. $D^\\prime$ lies on the line $CD$, where $C$ is the centre of the arc-line circle (coordinates $(x_0, y_0)$). The inversion position of this point along the line is defined such that : \\[|CD| \\cdot |CD^\\prime| =r^2\\] or in coordinate geometry: \\(m = \\frac{r^2}{(x-x_0)^2 + (y-y_0)^2}\\)\\(x^\\prime = x_0 + m(x-x_0)\\) \\(y^\\prime=y_0+m(y-y_0)\\) or in math formula extension syntax: ng reflect_point_circle ( point : vec3 , center : vec3 , radius : float ) -> reflect_point : vec3 { m = radius ** 2.0 / ( dist ( point , center ) ** 2.0 ); d = sub ( point , center ); out reflect_point = center + sc",
+      "date": "2026-06-17"
+    }
+  ]
+}

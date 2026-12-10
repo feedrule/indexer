@@ -1,0 +1,23 @@
+{
+  "url": "http://modern-c.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://modern-c.blogspot.com/2026/12/lua-55-in-pure-go-reference.html",
+      "title": "Lua 5.5 in Pure Go: the Reference Implementation, Translated",
+      "description": "modernc.org/lua is PUC-Rio Lua 5.5.1, the reference implementation, translated to Go by ccgo . There is no cgo, so it cross-compiles like any other Go package. The official Lua 5.5.1 test suite passes on 21 targets, from linux/s390x to windows/arm64, and so do the internal tests that ltests.c builds into the interpreter. On the benchmarks below it takes 2.69 times as long as C Lua. The four most-starred pure Go Lua engines take 3.59 to 13.26 times as long. v0.3.1 is the current release. This post shows how it works, gives the numbers, and lists what I learned. Most of the lessons are about C libraries and shells, not about Lua. Using it m , err := lua . NewVM () if err != nil { panic ( err ) } defer m . Close () if err := m . RegisterFunc ( \"rep\" , strings . Repeat ); err != nil { panic ( err ) } r , err := m . Eval ( `return rep(\"ab\", 3), 2^0.5` ) fmt . Println ( r , err ) // [ababab 1.4142135623730951] <nil> A VM is a Lua state with the standard libraries open. Eval, EvalFile, Call,",
+      "date": "2026-12-07"
+    },
+    {
+      "link": "http://modern-c.blogspot.com/2026/12/thank-you-moderncorgsqlite-in-sqlite.html",
+      "title": "Thank you: modernc.org/sqlite in the SQLite drivers benchmarks, 26.12",
+      "description": "The SQLite Drivers Benchmarks Game compares three database/sql drivers for SQLite on 15 platforms: mattn/go-sqlite3 (cgo), ncruces/go-sqlite3 (SQLite compiled to Wasm, translated to Go) and modernc.org/sqlite (SQLite's C transpiled to Go). The fastest driver in each test gets one point. In the November run (26.11), modernc.org/sqlite came last. In the December run (26.12), with v1.64.0, it came first: 26.11 26.12 modernc.org/sqlite 24 (3rd) 123 (1st) mattn/go-sqlite3 80 57 ncruces/go-sqlite3 104 15 That was not luck. It came from two changes, contributed and worked out by other people, and this post is mostly a thank-you to them. What the points say, and what they don't A point goes to the fastest driver, by any margin, and the README itself warns that totals move by about 10 points from run to run. The machines also changed between the two runs: builder VMs moved to another host, and several operating systems were updated. mattn/go-sqlite3 and ncruces/go-sqlite3 both got 15-18% slower",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "http://modern-c.blogspot.com/2026/02/taming-regex-monster-optimizing-massive.html",
+      "title": "Taming the Regex Monster: Optimizing Massive Literal Alternations",
+      "description": "Update, November 2026: the DFA has since been rewritten as a lazy DFA behind the ordinary Regexp API, with no compile tax. This pattern now matches about 420x faster than the standard library with plain MatchString. See The Regex Monster Revisited: a Lazy DFA for Go's regexp . A recent discussion on the Gophers Slack caught my eye regarding the performance of Go's standard library regexp package when handling massive alternations of literal strings. The user posted the following observation: \"I've been looking at why a certain regexp is slow, and I find that anything with over 500 instructions (maxBacktrackProg) gets run by the NFA engine. However every literal character in the regex consumes an instruction, so this penalizes simple regexps which contain a bunch of long strings.\" The \"Monster\" Regex The user provided an obfusctaed version of the regular expression causing the bottleneck. It is essentially a massive list of pipe-separated literals, wrapped in a dot-star sandwich to sear",
+      "date": "2026-11-30"
+    }
+  ]
+}

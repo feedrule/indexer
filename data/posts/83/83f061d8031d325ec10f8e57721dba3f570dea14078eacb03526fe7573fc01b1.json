@@ -1,0 +1,23 @@
+{
+  "url": "https://kttnr.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://kttnr.net/blog/cpp-float-to-int-conversion-undefined-behavior/",
+      "title": "C++ float-to-int conversion can be undefined behavior",
+      "description": "Converting a float to an int in C++ is undefined behavior when the truncated float does not fit into the destination integer. C++ makes it easy to do this accidentally. Much code gets this wrong. void foo(float f) { int i0 = f; int i1 = int(f); int i2 = static_cast<int>(f); } This code does not generate any warnings, not even with -Wall and -Wextra . -Wconversion only warns about the implicit conversion. Yet each of the three conversions is undefined behavior for some inputs. Cppreference's implicit conversion page, section Floating-integral conversions , states: A prvalue of floating-point type can be converted to a prvalue of any integer type. The fractional part is truncated, that is, the fractional part is discarded. If the value cannot fit into the destination type, the behavior is undefined (even when the destination type is unsigned, modulo arithmetic does not apply). I have seen this mistake many times in the wild. For example, in Microsoft's Guidelines Support Library , which",
+      "date": "2026-07-30"
+    },
+    {
+      "link": "https://kttnr.net/blog/page-down-behavior/",
+      "title": "page down behavior",
+      "description": "The way the page down key scrolls the view downwards could work better near the visual bottom end of the content. When reading content that doesn't fit on one page, I use the page down key to get to the next visual page. Page down moves the view so that what was previously at the bottom of the screen goes to the top. I immediately know where to place my eyes to continue reading. This breaks near the end of the content. If there is only half a screen worth of content left, then page down reaches the end of the article and the next line of content ends up in the middle of the screen instead of the top. I don't know that this is the last page or how much content is left. I don't know where to place my eyes. I have to scan the whole page top to bottom to find where I left off. This is annoying. I wish page down had the same behavior on the last page as it does on the previous pages. Applications could implement this by adding an extra screen's worth of space at the end of the content. This",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://kttnr.net/blog/sandboxing-wayland-applications/",
+      "title": "sandboxing Wayland applications",
+      "description": "I like sandboxing Linux applications. Tools like bubblewrap and Bubblejail make this easy, building on Linux namespaces . This works well for command line applications, but sandboxing graphical applications is harder. A graphical Wayland application needs to access the Wayland socket to handle its windows. The Wayland socket gives access to sensitive data like screen contents. You might want to restrict this. With the security_context protocol, you can. Instead of mounting the normal Wayland socket into the sandbox, mount a socket that has the security context applied. You can create such a socket with way-secure . This makes Wayland applications work safely. I mainly wanted to write about the Wayland socket in this post because there isn't much awareness of the bubblewrap plus way-secure approach. The Wayland socket is not everything. The application can show a window, but other desktop application features are missing. This is the same problem that Flatpak solves with tools like XDG",
+      "date": "2026-05-15"
+    }
+  ]
+}

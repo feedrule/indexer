@@ -1,0 +1,23 @@
+{
+  "url": "https://samwize.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://samwize.com/2026/11/19/i-accidentally-got-claude-code-and-codex-talking/",
+      "title": "I Accidentally Got Claude Code and Codex Talking",
+      "description": "I had another pull request open and asked Codex something like this. Is an agent already working on the other PR? If so, can you ask it to bump the version? I’d been trying to stick with ChatGPT to keep things manageable. I expected Codex to find another chat in its sidebar. Turns out Claude Code had opened the PR. Codex found the idle Claude session and picked it back up. Claude pushed the bump to the same PR, and Codex checked it on GitHub. 1. Resume a saved Claude conversation Codex used the PR branch to find Claude’s worktree and ran this from there. claude --print \\ --resume \"<claude-session-id>\" \\ \"Bump the version.\" Claude continued the saved conversation in a separate process. The worktree gave it the right files, and --print returned the reply in the shell. The request went only to that process. Claude Code can use the same trick to resume a Codex chat. codex exec resume \\ \"<codex-chat-id>\" \\ \"What's left on this PR?\" I checked the reverse syntax in local CLI help. Reaching a",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://samwize.com/2026/11/13/github-pr-attachments-dont-count-toward-repo-storage/",
+      "title": "PR Screenshots Don't Eat Your GitHub Repo's 10 GB",
+      "description": "Our agents attach screenshots to every PR they open. Before and after shots, a screen recording, sometimes 6 files in one PR. So I wondered if we were quietly filling up the repo. We aren’t. Attachments live outside the repo In where to store large files for GitHub repos , I covered what actually counts: the .git folder, which GitHub caps at 10 GB , and Git LFS. PR and issue attachments are neither. Drag a file in and GitHub uploads it to a github.com/user-attachments/assets/... URL. Nothing gets committed, nothing gets billed, and attachments on a private repo stay private. The only limits are per file : 10 MB for images, 10 MB for videos (100 MB if the repo owner pays), 25 MB for anything else. gh uploads them now Uploading used to need a browser. For at least half a year, we had a Chrome-driven computer-use skill whose only job was dragging screenshots into PR descriptions. gh only caught up recently. gh 2.99.0 , released on 1 September 2026, added --attach to gh pr and gh issue : g",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://samwize.com/2026/11/11/claude-code-override-project-claude-md/",
+      "title": "My Claude Code Harness: Swap the Project CLAUDE.md for My Own",
+      "description": "The shared project I work on has a CLAUDE.md of about 12,000 tokens. My replacement is about 900. In Codex, an AGENTS.override.md does the swap . Claude Code has no override file, so I built one from 2 parts: a setting that skips the team’s file, and a hook that loads mine. What loads at startup Claude Code loads ~/.claude/CLAUDE.md , then the CLAUDE.md in the folder you start in and every folder above it. (That’s the instruction side of memory. I wrote about where auto memory lives before.) A subfolder’s CLAUDE.md loads later, only when Claude reads a file in that folder. A folder added as an extra working directory doesn’t load its CLAUDE.md at all, unless you set CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 . So if you start in ~/Workspace/acme/app/ios , the big ios/CLAUDE.md is in context before you type anything. Run /context to see it. The “Memory files” section lists every loaded file with its token count. Step 1: exclude the team’s file Add claudeMdExcludes to ~/.claude/setti",
+      "date": "2026-11-11"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://osr.im/feed.xml",
+  "posts": [
+    {
+      "link": "https://osr.im/notes/brew-greedy",
+      "title": "Upgrade all Homebrew casks with --greedy",
+      "description": "brew upgrade skips casks that update themselves, like VS Code, Zed or Raycast. Add --greedy to make Homebrew upgrade them too. These casks are set to auto_updates true , and Homebrew leaves them to the app’s own updater ( Homebrew FAQ ). To see which casks --greedy adds: brew outdated --cask --greedy Then upgrade them. The flag also picks up casks with version :latest : brew upgrade --cask --greedy To make it the default, add this to ~/.zshrc : export HOMEBREW_UPGRADE_GREEDY = 1 --greedy compares the cask with Homebrew’s install record, not with the installed app. If an app already updated itself, Homebrew reinstalls the cask’s version anyway.",
+      "date": "2026-10-19"
+    },
+    {
+      "link": "https://osr.im/notes/tailscale-truenas",
+      "title": "Tailscale HTTPS certificates on TrueNAS",
+      "description": "I have been using Tailscale in my homelab for over two years at this point, and I use their MagicDNS feature to access my TrueNAS server on the go: https://truenas.tail123456.ts.net . After adding TrueNAS to a tailnet ( official guide ), the browser flags its web UI as not secure, since TrueNAS has no certificate for its ts.net name. Let’s fix that. In reality, the certificate warning matters less on a tailnet, since WireGuard encrypts the traffic between your devices. So in my case, this is more of a “cosmetic” endeavor. Requirements MagicDNS and HTTPS Certificates enabled in the Tailscale admin console: Network → DNS . The TrueNAS Tailscale app is installed and connected. Get the certificate and key You can run the commands below from the Tailscale container shell. From the TrueNAS shell, prefix each command with docker exec ix-tailscale-tailscale-1 (run docker ps if you’re unsure of the container name). 1. Get the certificate Tailscale asks Let’s Encrypt for a certificate for the NA",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://osr.im/notes/claude-code-model-picker-older-opus",
+      "title": "Bring back old Opus in Claude Code",
+      "description": "I still use Opus 4.6 and 4.8 regularly, as I often find Opus 5 too verbose (and Fable too expensive). Here is how to add them back to the /model picker. Add this to ~/.claude/settings.json . The rows appear after the built-in ones: \"modelPicker\" : { \"options\" : [ { \"model\" : \"claude-opus-4-8\" , \"label\" : \"Opus 4.8\" }, { \"model\" : \"claude-opus-4-6\" , \"label\" : \"Opus 4.6\" } ] } Set modelPicker.replaceBuiltInOptions: true to show only these rows.",
+      "date": "2026-09-19"
+    }
+  ]
+}

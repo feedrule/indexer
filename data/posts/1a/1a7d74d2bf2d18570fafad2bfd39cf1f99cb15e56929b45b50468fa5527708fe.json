@@ -1,0 +1,23 @@
+{
+  "url": "https://morgenthum.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://morgenthum.dev/blog/a-first-vertical-slice/",
+      "title": "A first vertical slice",
+      "description": "So my last update on the game was already a while ago. Here is a video of how it looks at the moment. Download the gameplay video (MP4). I implemented a first small chapter as a vertical slice and played around with lighting, LODs, 3D models and sounds, as you can see and hear. The biggest boost for development was using BSN files to make progress in a \"proper\" data-driven way. Based on this, I could build the chapter, the scene, and also the story and NPC behavior, using my existing engine crates (e.g. lod, weather, etc.). I also switched the audio to bevy_seedling and implemented different effects to make everything feel more immersive. Here and there I still have performance problems, but often this is because of things like too many high-resolution 3D models (even at low LOD). Another problem was that I was doing mesh picking on all objects because I ignored the markers. So, lots of stupid problems.",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://morgenthum.dev/blog/weather-tablet-for-quest-planning/",
+      "title": "A weather tablet for quest planning",
+      "description": "Wild Spikes has dynamic weather. Rain, sun, clouds - the conditions change over time and affect the world. Some quests are easier to complete under certain weather conditions. Until now, the player had no way to know what was coming. That changes with the weather tablet. What it does The weather tablet shows a forecast of upcoming weather conditions. The player can pick it up, check what the next hours will look like, and plan accordingly. If a quest requires sneaking past NPCs and rain is coming - which reduces visibility - it might be worth waiting. If the sun is about to come out, it might be a good time to gather resources that only appear in clear weather. It turns weather from a background system into something the player actively thinks about. How it is built The tablet is split into two crates: weather_app is a pure UI application that renders the forecast. It takes weather data as input and displays it. It has no knowledge of the game world, no physics, no 3D. It can run as a",
+      "date": "2026-03-21"
+    },
+    {
+      "link": "https://morgenthum.dev/blog/introduce-layers-into-bevy/",
+      "title": "How to introduce layers into Bevy games",
+      "description": "Wild Spikes is a survival and stealth game with quests, day/night cycles, weather, crafting, and other systems you would expect in a full-fledged game. I'm building it with Rust and Bevy, targeting PC and mobile. As the project grows, keeping things organized becomes critical. In this post I want to share the architecture I use and the thinking behind it. The problem Bevy makes it easy to add systems and plugins. I started the project as one crate, with a few plugins that all lived together, operating on one State, SubState, or ComputedState. It was great for getting something up and running quickly. As the plugins grew, it became harder to keep track of dependencies. The moment I introduced the HUB - a separate screen for opening the inventory and crafting menu - the whole thing became messy. I couldn't test it because everything was wired together, either through direct dependencies or through shared states. Sometimes my character controller blew up, sometimes the HUB exploded, and e",
+      "date": "2026-03-10"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://genbox.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-08.html",
+      "title": "Optimizing .NET: Day 8",
+      "description": "From December 1 through Christmas Eve, I’ll cover one .NET runtime-library optimization a day. TarReader.GetNextEntry() # This method reads the next entry, such as a file or directory, from a TAR archive. C# using System.Formats.Tar; // archiveBytes holds a TAR archive already in memory. using var archive = new MemoryStream(archiveBytes); using var reader = new TarReader(archive); using Stream? payload = reader.GetNextEntry(copyData: true )?.DataStream; // payload is a separate MemoryStream that holds the first entry's data. With copyData: true , TarReader copies a file entry's data into a stream of its own. In .NET, TarHelpers.CopyBytesCoreAsync() fills an empty MemoryStream with a general stream-to-stream copy: C# byte [] buffer = ArrayPool< byte >.Shared.Rent(minimumLength: ( int )Math.Min(MaxBufferLength, bytesToCopy)); try { while (bytesToCopy > 0 ) { // Read up to 4 KiB of the entry into the rented buffer. int currentLengthToRead = ( int )Math.Min(MaxBufferLength, bytesToCopy); M",
+      "date": "2026-12-07"
+    },
+    {
+      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-07.html",
+      "title": "Optimizing .NET: Day 7",
+      "description": "From December 1 through Christmas Eve, I’ll cover one .NET runtime-library optimization a day. NameValueCollection copy constructor # This constructor creates a new collection with the same keys and values as an existing one. C# using System.Collections.Specialized; var headers = new NameValueCollection { { \"Accept\" , \"application/json\" }, { \"Accept\" , \"text/plain\" } }; var snapshot = new NameValueCollection(headers); // snapshot.GetValues(\"Accept\") returns [\"application/json\", \"text/plain\"]. A NameValueCollection can store several strings under one key. The copy constructor in .NET calls Add(NameValueCollection) , which copies one value at a time: C# for ( int i = 0 ; i < n; i++) { string ? key = c.GetKey(i); // Build a temporary array of this key's values. string []? values = c.GetValues(i); if (values != null ) { // Look up the key again for every value. for ( int j = 0 ; j < values.Length; j++) Add(key, values[j]); } else Add(key, null ); } Each Add() hashes the key with the defaul",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-06.html",
+      "title": "Optimizing .NET: Day 6",
+      "description": "From December 1 through Christmas Eve, I’ll cover one .NET runtime-library optimization a day. XAttribute.ToString() # This method returns an XML attribute as text: its name, an equals sign and its quoted value. C# using System.Xml.Linq; var attribute = new XAttribute( \"id\" , \"release-42\" ); string text = attribute.ToString(); // id=\"release-42\" In .NET, XAttribute.ToString() formats one attribute with a full XML writer: C# using (StringWriter sw = new StringWriter(CultureInfo.InvariantCulture)) { // Settings and a writer for a single attribute. XmlWriterSettings ws = new XmlWriterSettings(); ws.ConformanceLevel = ConformanceLevel.Fragment; using (XmlWriter w = XmlWriter.Create(sw, ws)) w.WriteAttributeString(GetPrefixOfNamespace(name.Namespace), name.LocalName, name.NamespaceName, value); return sw.ToString().Trim(); } For PlainIdentifier , that allocates 14,176 B to produce a 37-character string. An unqualified attribute with a plain value can be written by joining its local name, th",
+      "date": "2026-12-05"
+    }
+  ]
+}

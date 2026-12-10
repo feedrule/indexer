@@ -1,0 +1,23 @@
+{
+  "url": "https://alexanderzeitler.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://alexanderzeitler.com/articles/waybar-worldclock-a-simple-world-clock-for-waybar/",
+      "title": "waybar-worldclock - a simple world clock for Waybar",
+      "description": "If you use Waybar on your Linux desktop (for example with Omarchy ), you might want to see the time in different timezones without opening a browser or running extra apps. waybar-worldclock is a small utility that shows your local time in the bar and displays world times in the tooltip when you hover over it. Installation git clone https://github.com/alexzeitler/waybar-worldclock.git cd waybar-worldclock ./install This copies the worldclock script to ~/.local/bin/ and creates a default config at ~/.config/worldclock/zones if none exists. Configuring timezones Edit ~/.config/worldclock/zones with one timezone per line, tab-separated: America/New_York New York Asia/Tokyo Tokyo Europe/London London Australia/Sydney Sydney You can find valid timezone names with timedatectl list-timezones . Waybar setup Replace the built-in clock module (or add alongside it) in your ~/.config/waybar/config.jsonc : \"modules-center\" : [ \"custom/worldclock\" ] Then add the module definition: \"custom/worldclock\"",
+      "date": "2026-04-03"
+    },
+    {
+      "link": "https://alexanderzeitler.com/articles/chrome-devtools-mcp-with-claude-code-on-linux-wayland/",
+      "title": "Setting up Chrome DevTools MCP with Claude Code on Linux (Wayland)",
+      "description": "If you are using Claude Code and want it to interact with a real browser - navigating pages, taking screenshots, clicking elements - the Chrome DevTools MCP server is the way to go. On Linux with Wayland, getting this to work requires a few extra steps. Here is what I learned. The problem The Chrome DevTools MCP server uses Puppeteer under the hood. When you add it to your Claude Code config in ~/.claude.json like this: { \"mcpServers\" : { \"chrome-devtools-npx\" : { \"type\" : \"stdio\" , \"command\" : \"npx\" , \"args\" : [ \"chrome-devtools-mcp@latest\" ] , \"env\" : { } } } } ...and try to use it, you will get an error like: Missing X server to start the headful browser. Either set headless to true or use xvfb-run to run your Puppeteer script. This happens because Puppeteer tries to launch Chrome with X11, but your system is running Wayland. First attempt: connecting to a running Chrome instance One approach is to start Chrome yourself with remote debugging enabled and then point the MCP server at",
+      "date": "2026-04-01"
+    },
+    {
+      "link": "https://alexanderzeitler.com/articles/rails-diff-mcp-server-for-rails-version-diffs/",
+      "title": "Rails Diff MCP - an MCP server for Rails version diffs",
+      "description": "The problem Upgrading a Rails app from one version to the next means figuring out what changed in the default rails new output. You end up tabbing between RailsDiff in the browser, copying file names, and pasting diffs back into your editor. If you are using an AI agent to help with the upgrade, it cannot access that information on its own - you become the middleman. What Rails Diff MCP does Rails Diff MCP is an MCP server that gives your AI agent direct access to Rails version diffs. The data comes from the railsdiff/rails-new-output repository, where each Rails version is tagged with the output of rails new . The server exposes three tools: Tool Description list_rails_versions List all available Rails versions (sorted) compare_rails_versions Compare two versions - returns a list of changed files get_file_diff Get the patch for a specific file between two versions Instead of looking up diffs yourself, you tell the agent \"upgrade this app from 8.0.1 to 8.0.2\" and it can inspect every c",
+      "date": "2026-04-01"
+    }
+  ]
+}

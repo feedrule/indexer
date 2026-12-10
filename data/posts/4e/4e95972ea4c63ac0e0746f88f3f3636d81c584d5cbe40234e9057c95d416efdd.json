@@ -1,0 +1,23 @@
+{
+  "url": "https://yihui.org/index.xml",
+  "posts": [
+    {
+      "link": "https://yihui.org/en/2026/09/knitr-debugging/",
+      "title": "Three New Debugging Aids in knitr",
+      "description": "Note This is one of a few posts on new features from a recent four-day knitr backlog sprint ; see that post for the full details of the sprint. When a document fails to knit, the worst part isn’t the error—it’s the scavenger hunt. Which line, in which chunk, produced this message? In a long report with dozens of chunks, that hunt can eat more time than the actual fix. Three additions this cycle are all aimed at the same thing: telling you where a problem came from, faster. Click the error, jump to the line When a chunk errors, knitr prints a “Quitting from lines …” message with the file and line range. In a terminal that supports hyperlinks—the RStudio IDE, for one—that path is now a clickable link that takes you straight to the offending line: Quitting from report.Rmd:42-45 ← now clickable in RStudio There’s nothing to configure; if your front-end sets the right environment variable (RStudio sets RSTUDIO_CLI_HYPERLINKS ), you get the link, and everywhere else you get the plain path as",
+      "date": "2026-09-21"
+    },
+    {
+      "link": "https://yihui.org/en/2026/09/knitr-sql/",
+      "title": "The knitr SQL Engine Grows Up",
+      "description": "Note This is one of a few posts on new features from a recent four-day knitr backlog sprint ; see that post for the full details of the sprint. knitr ’s sql engine lets you write a SQL query in a code chunk, run it against a DBI connection, and drop the result into your document. It has been a bit bare-bones for a long time. This cycle a group of contributors pushed it a long way forward. If you write reports against a database, several of these are going to feel like they should have existed all along. Show every statement, not just the first A sql chunk with several statements separated by semicolons used to be submitted all at once, and depending on the DBI backend, results after the first statement could silently vanish. The new sql.interlaced option splits the chunk into individual statements, runs them in order, and emits the source and result of each as an alternating sequence of blocks—the way an R chunk echoes each expression next to its output: ```{sql, connection=con, sql.in",
+      "date": "2026-09-21"
+    },
+    {
+      "link": "https://yihui.org/en/2026/09/knitr-tangle/",
+      "title": "Tangling Gets Smarter in knitr",
+      "description": "Note This is one of a few posts on new features from a recent four-day knitr backlog sprint ; see that post for the full details of the sprint. Tangle is the old Literate Programming (e.g., WEB/Sweave) term for pulling the code out of a document and throwing away the prose. In knitr you do it with purl() : give it an .Rmd and you get back a .R script with just the code. It’s a small feature, but people lean on it more than I expected. In this development cycle, it picked up several improvements: Tangling documents that aren’t R purl() has always assumed the code is R. But knitr happily runs Python, Julia, SQL, and a dozen other engines, so why should tangling be R-only? Now, if the first code chunk of a document uses another language, purl() tangles the whole document to a script in that language. A Python-first document gives you a .py file: ```{python setup} import pandas as pd ``` ```{python} df = pd.read_csv(\"data.csv\") df.describe() ``` Run knitr::purl(\"report.Rmd\") on that and yo",
+      "date": "2026-09-21"
+    }
+  ]
+}

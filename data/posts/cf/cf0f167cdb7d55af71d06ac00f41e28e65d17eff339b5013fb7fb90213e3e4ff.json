@@ -1,0 +1,23 @@
+{
+  "url": "http://www.compdigitec.com/labs/feed/",
+  "posts": [
+    {
+      "link": "http://www.compdigitec.com/labs/2026/10/06/pure-terminal-ammonite-replacement-for-scala-3-9/",
+      "title": "Pure Terminal Ammonite Replacement for Scala 3.9",
+      "description": "Ammonite is gone in Scala 3.9 This architecture delegates live values to a global object scope before passing thread control over to the official native compiler shell runner. 1. Define a global “mailbox” object anywhere in the project: package com.example object TerminalDebugBridge: var foo: Any = null var bar: Any = null 2. Update the drop-to-repl invocation: // Replicating Ammonite's drop-in functionality natively if (true) { // 1. Manually map the variables into the global container scope com.example.TerminalDebugBridge.foo = foo com.example.TerminalDebugBridge.bar = bar println(\"\\n=======================================================\") println(\" LAUNCHING NATIVE AMMONITE-LIKE SCALA 3 INTERACTIVE REPL\") println(\" Access fields via: com.example.TerminalDebugBridge._ \") println(\"=======================================================\") // 2. Programmatically invoke stock Scala compiler REPL driver dotty.tools.repl.Main.main(Array(\"-usejavacp\")) } 3. Run it via the Terminal When the",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "http://www.compdigitec.com/labs/2024/11/01/vcd-dumping-in-chisel-6-5-svsim/",
+      "title": "VCD dumping in Chisel 6.5 / svsim",
+      "description": "Since Chisel 5, chiseltest (formerly known as chisel-testers2) is no longer supported and has been replaced with svsim in the default chisel-template . Unfortunately, the new system doesn’t provide an easy way to dump VCDs from tests. On vanilla Chisel 6.5 this ended up requiring two separate hacks against EphemeralSimulator : https://github.com/edwardcwang/decoupled-serializer/blob/master/src/main/scala/VCDHackedEphemeralSimulator.scala#L44 Inserting traceStyle = Some(verilator.Backend.CompilationSettings.TraceStyle.Vcd(traceUnderscore = true)) into the backendSpecificCompilationSettings of the DefaultSimulator . https://github.com/edwardcwang/decoupled-serializer/blob/master/src/main/scala/VCDHackedEphemeralSimulator.scala#L31 The above was not enough as it added support for tracing but did not actually call the functions to enable & start the dumping. Hacking the simulate() method to insert a call to module.controller.setTraceEnabled(true) to actually enable the dump of the .vcd fil",
+      "date": "2024-11-01"
+    },
+    {
+      "link": "http://www.compdigitec.com/labs/2024/06/23/dying-ssd-with-media-and-data-integrity-errors/",
+      "title": "Dying SSD with “Media and Data Integrity Errors”",
+      "description": "Dying SSD which caused system freezes, fsck issues, etc. $ sudo smartctl -x /dev/sda smartctl 7.4 2023-08-01 r5530 [x86_64-linux-6.8.0-35-generic] (local build) Copyright (C) 2002-23, Bruce Allen, Christian Franke, www.smartmontools.org === START OF INFORMATION SECTION === Model Number: TEAM TM8FP6001T Serial Number: 112212210360617 Firmware Version: VC0S036I PCI Vendor/Subsystem ID: 0x10ec IEEE OUI Identifier: 0x00e04c Controller ID: 1 NVMe Version: 1.4 Number of Namespaces: 1 Namespace 1 Size/Capacity: 1,024,209,543,168 [1.02 TB] Namespace 1 Formatted LBA Size: 512 Local Time is: Sun Jun 23 02:15:18 2024 EDT Firmware Updates (0x02): 1 Slot Optional Admin Commands (0x0017): Security Format Frmw_DL Self_Test Optional NVM Commands (0x0054): DS_Mngmt Sav/Sel_Feat Timestmp Log Page Attributes (0x02): Cmd_Eff_Lg Maximum Data Transfer Size: 32 Pages Warning Comp. Temp. Threshold: 100 Celsius Critical Comp. Temp. Threshold: 110 Celsius Supported Power States St Op Max Active Idle RL RT WL WT",
+      "date": "2024-06-23"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.returnbooleantrue.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://www.returnbooleantrue.com/2020/07/nuc6i3-skylake-hackintosh-with-intel.html",
+      "title": "NUC6i3 Skylake Hackintosh with Intel GPU Passthrough on Proxmox",
+      "description": "I recently purchased a NUC6i3 and was wondering if it was possible to install Mac OS on it. After a bit of fiddling I can say that Mac OS Catalina runs on it just fine with one caveat: there are no drivers for the built in wifi card (Intel Dual Band Wireless-AC 8260). That means you have to use the ethernet port or buy a USB wifi adapter. One of my others goals though was to be able to remotely manage a box like this and have Mac OS run in a virtual machine. This makes maintenance much easier as you have snapshotting and backup capability. For this build I wanted the following: Proxmox Virtual Environment 6.2-6 (as of this writing the latest version in the pvetest repository) Mac OS X Catalina OpenCore bootloader Intel HD Integrated Graphics Passthrough The issue with the Intel passthrough is that all the guides seem to state you have to use a legacy bios. I wanted to get it to work with the latest OpenCore using an EFI partition. A huge shoutout to Nick and his guide to get things sta",
+      "date": "2026-01-02"
+    },
+    {
+      "link": "https://www.returnbooleantrue.com/2017/05/mautic-nginx-configuration-and-setup.html",
+      "title": "Mautic Nginx Configuration and Setup",
+      "description": "Just a quick example of how to setup Mautic using Nginx. server { listen 443; server_name mautic.example.com; ssl on; ssl_certificate /etc/letsencrypt/live/mautic.example.com/fullchain.pem; # managed by Certbot ssl_certificate_key /etc/letsencrypt/live/mautic.example.com/privkey.pem; # managed by Certbot access_log /var/log/nginx/mautic_access.log; error_log /var/log/nginx/mautic_error.log; client_max_body_size 50m; gzip on; gzip_proxied any; gzip_types text/css text/plain text/xml application/xml application/javascript application/x-javascript text/javascript application/json text/x-json; gzip_vary on; gzip_disable \"MSIE [1-6]\\.\"; root /home/example/mautic; index index.php index.html index.htm; # redirect index.php to root #rewrite ^/index.php/(.*) /$1 permanent; location / { try_files $uri $uri/ /index.php?$args; } location ~ \\.php$ { try_files $uri =404; fastcgi_split_path_info ^(.+\\.php)(/.+)$; fastcgi_pass unix:/var/run/php/php7.0-fpm.sock; fastcgi_index index.php; include fastcgi",
+      "date": "2017-05-09"
+    },
+    {
+      "link": "https://www.returnbooleantrue.com/2017/01/interview-question-how-would-you.html",
+      "title": "Interview Question: How would you architect Uber?",
+      "description": "There was recently a thread on hacker news about what questions you would ask a software architect. One of the questions was how you would architect Uber: I would probably divide up the architecture into the following pieces: Driver App Passenger App Backend Server Let’s architect out the driver experience first. Drivers need to be onboarded so figure a whole system just for onboarding a driver. Once drivers are in the system we need to be able to track their location whenever they are ready to accept rides. So the app at a bare minimum needs to be able to constantly relay the driver’s current location to the backend server. This needs to be updated in real time. I may look toward a messaging bus/queue for these types of updates so I can throw location updates out if get too behind. I would look at how multiplayer games like Quake implemented reporting real time location to the server as fast as possible and with as little delay as possible. Once the backend server has the location we",
+      "date": "2017-01-24"
+    }
+  ]
+}

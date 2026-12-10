@@ -1,0 +1,23 @@
+{
+  "url": "https://tiim.ch/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://tiim.ch/blog/2026-04-12-letting-claude-improve-my-notes",
+      "title": "Letting Claude Improve my Notes in Obsidian",
+      "description": "Note Even though this blog post is about AI, this text has been fully human written. I have been using Obsidian for my personal notes since the beginning of 2022, so for over four years at the time of writing. I very quickly found that the best organisation system for me was a Zettelkasten approach. A single flat folder where all my notes get stored in, surfaced via links to and backlinks from other notes. At the beginning this was a wonderful concept. I wrote new notes in a _inbox/ folder, linked them up to other notes and when I was happy with it I moved it to the Zettel/ folder. Over time the number of notes grew and grew and I started to open obsidian less and less. When I wrote something down, those notes accumulated in the _inbox/ and I did not have the time or motivation to properly interlink the concepts and process the notes such that i am happy for them to be moved to the Zettel folder. But this changed when I came across an article that introduces a framework for how to let",
+      "date": "2026-04-12"
+    },
+    {
+      "link": "https://tiim.ch/blog/2023-12-03-my-selfhosting-setup",
+      "title": "My Selfhosting Setup",
+      "description": "Note This post is meant as a reference for myself. I only published it in case someone else might find it interesting. I did not spend much time on this post. I do host some services on a few rented VPS servers and on my \"home lab\", which is just an old desktop that is running in the basement. When I got into self-hosting, I decided I would host everything exclusively in docker, which has served me pretty well over the last few years. In the last while I have learned a lot about Kubernetes, and am strongly considering switching my \"simple\" hosting setup for a more complex Kubernetes cluster. So before I do that I want to write down what my current setup looks like. Setup As mentioned, everything is hosted in docker containers. Generally, I try to keep everything in docker-compose, since this allows me to specify the settings of the container once, and easily modify it later. To have multiple services available on port 80 and 443, I use the Traeffik (Software) reverse proxy. I use Traef",
+      "date": "2023-12-04"
+    },
+    {
+      "link": "https://tiim.ch/blog/2023-09-20-ansible-absolute-path",
+      "title": "Getting the Absolute Path of a Remote Directory in Ansible",
+      "description": "I recently had to find a way to delete a folder using Ansible that was being created by Docker. The folder had a path like ~/docker/myservice . Since docker had created it as part of a volume, the folder did not belong to the current user. So deleting the folder using normal permissions failed. Deleting with elevated permission on the command line is easy: The command sudo rm -rf ~/docker/myservice performs the rm operation as the root user. In bash, this will delete the docker/myservice folder in the user's home directory, but when doing the equivalent in Ansible, this won't work! # This does not work! - name: Delete the folder using root permissions become: true ansible.builtin.file: path: \"~/docker/myservice\" state: \"absent\" This code will try to delete the file /user/root/docker/myservice , which is not what we wanted. The bash version works because the shell first resolves the tilde in the argument to the current users' directory before calling the sudo command. In Ansible, we fir",
+      "date": "2023-09-20"
+    }
+  ]
+}

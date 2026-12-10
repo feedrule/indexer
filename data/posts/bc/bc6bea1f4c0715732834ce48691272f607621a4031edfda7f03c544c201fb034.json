@@ -1,0 +1,23 @@
+{
+  "url": "https://janlavicka.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://janlavicka.com/blog/beat-npm-supply-chain-attacks-by-doing-nothing",
+      "title": "Beat NPM Supply Chain Attacks by Doing Nothing",
+      "description": "Another month, another NPM supply chain attack. The latest one hit TanStack , where 42 packages were hijacked through a poisoned CI cache and an extracted OIDC token, then republished with malware that harvested cloud credentials and SSH keys. The interesting part is how short the window was. The malicious versions lived for only a few hours before they were deprecated and pulled from the registry. That short window is exactly what we can use to defend ourselves. The idea Most supply chain attacks rely on speed. A malicious version gets published, automated installs and CI pipelines pull it within minutes, and the damage is done long before anyone notices and the package is removed. So flip it around: refuse to install any version that is less than a few days old. By the time you would touch it, the rest of the ecosystem has already vetted it and the bad releases have been caught and yanked. NPM calls this minimum release age, and as of NPM 11.10.0 you can turn it on with a single line",
+      "date": "2026-05-22"
+    },
+    {
+      "link": "https://janlavicka.com/blog/i-let-a-bot-update-my-dependencies-every-night",
+      "title": "I Let a Bot Update My Dependencies Every Night",
+      "description": "Dependabot ships with GitHub and gets the basics done, but the moment I wanted grouped updates and lock file maintenance, I started fighting it. So I moved this site to Renovate , running it self-hosted on GitHub Actions. No app to install, no third party touching the repo beyond a token I control. Why Renovate A few things Dependabot either can't do or makes painful: More than npm : it updates Docker images, GitHub Actions and more, not just my package dependencies. Grouping : related packages land in one pull request instead of ten. Lock file maintenance : the lock file gets refreshed on a schedule, not only when a dependency bumps. One config file : everything lives in renovate.json , version-controlled and easy to reason about. The workflow I run Renovate as a scheduled action. Create .github/workflows/renovate.yaml : name: Renovate Updates on: schedule: - cron: \"0 0 * * *\" workflow_dispatch: jobs: renovate: runs-on: ubuntu-latest steps: - name: Checkout Repository uses: actions/ch",
+      "date": "2025-08-25"
+    },
+    {
+      "link": "https://janlavicka.com/blog/self-host-your-own-heroku-with-dokku",
+      "title": "Self-Host Your Own Heroku With Dokku",
+      "description": "Like many other developers, I tried to deploy Heroku , and the whole process from setting up the database to push to deploy was a real wow moment. The only negative and quite crucial is the price, which is several times higher than the comparably powerful VPS servers at DigitalOcean, Vultr, Linode and others. Fortunately, there is a solution called Dokku that provides UX of Heroku on its own server in docker containers. Main features Apps and addons concept same as Heroku Support for Buildpacks from Heroku Easy to use CLI interface mirroring Heroku CLI Set of first party plugins/addons mantained by creators of Dokku Support for multi server deployment with Kubernetes or Nomad plugins And of course price, which comes in form of a bill from your favorite VPS provider Apps Apps can be configured throw CLI interface and deployed on git push to server. The build of the app is managed by Heroku Buildpacks and configuration files stored inside of your git repository like app.json and Procfile",
+      "date": "2021-06-05"
+    }
+  ]
+}

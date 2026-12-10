@@ -1,0 +1,23 @@
+{
+  "url": "https://benniemosher.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://benniemosher.com/learning/2026/11/09/error-budget-policy.html",
+      "title": "The Error Budget Policy",
+      "description": "The first three posts in this series covered the budget , the alerts on it , and the runbooks and postmortems that follow an alert. There’s one question left: what do I do differently once the budget is gone? The answer goes in an error budget policy, and without one an SLO is just a graph. flowchart TD A(\"Error budget<br/>100% minus the SLO\") --> B{\"Budget left?\"} B -- yes --> C(\"Ship changes as normal\") B -- no --> D{\"What spent it?\"} D -- \"Outside my control:<br/>power, ISP, a bad probe\" --> E(\"Exception: keep shipping\") D -- \"My deploy, my config,<br/>or a missing alert\" --> F(\"Freeze non-urgent changes,<br/>work on reliability\") F --> G(\"Back within the SLO\") --> C A --> H{\"One incident used<br/>more than 20%?\"} H -- yes --> I(\"Postmortem with at least one P0 item\") What the policy does The SRE book’s chapter on embracing risk says the error budget “removes the politics from negotiations” between the people who want to ship and the people who want to keep the service up. The polic",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://benniemosher.com/learning/2026/10/11/runbooks-and-postmortems.html",
+      "title": "Runbooks and Postmortems",
+      "description": "The last post ended with an alert that pages me. That’s only useful if I know what to do when it goes off, and if the team learns something once it’s over. Those are two different documents, read at two different times: a runbook and a postmortem. flowchart LR A(\"Alert fires\") --> B(\"Runbook<br/>what to do now\") B --> C{\"Incident?\"} C -- no --> D(\"Fix it, note what the runbook missed\") C -- yes --> E(\"Postmortem<br/>what we learned\") E --> F(\"Action items\") F -. \"better alerts, runbooks, and SLOs\" .-> A The runbook A runbook is written before the alert fires and read while it’s firing. The person reading it was just woken up at 3 am and may never have seen this alert before. So it’s short, it starts with what the alert means and who it affects, and it gets to the first checks fast. The SRE book quantifies why it’s worth writing one. Google found that writing down the best practices ahead of time in a playbook “produces roughly a 3x improvement in MTTR as compared to the strategy of ‘wi",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://benniemosher.com/learning/2026/10/08/burn-rate-alerts.html",
+      "title": "Burn-Rate Alerts",
+      "description": "Last time I wrote down what an SLI, an SLO, and an error budget are. An SLO doesn’t do anything on its own, though. Something has to watch the budget and tell you when you’re burning through it too fast. That’s a burn-rate alert, and the part that took me the longest to get was where the time window comes in. Burn rate Burn rate is how fast you’re using up the error budget. If you’re failing at exactly the rate your SLO allows, the burn rate is 1, and the budget lasts the whole period, which is 30 days for my SLOs. If you’re failing twice as fast, the burn rate is 2, and the budget is gone in 15 days. Here are the three formulas: error rate seen = failed requests / total requests burn rate = error rate seen / error rate allowed days to empty = days in the SLO period / burn rate The requests are counted over a window, which I’ll get to in a minute. The error rate allowed comes from your SLO. At 99.9% it’s 0.1%. The SLO period is how long your SLO covers, which is 30 days for mine. A 14-",
+      "date": "2026-10-08"
+    }
+  ]
+}

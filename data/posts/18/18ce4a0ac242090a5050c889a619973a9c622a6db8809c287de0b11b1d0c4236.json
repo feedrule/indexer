@@ -1,0 +1,23 @@
+{
+  "url": "https://mattbrictson.com/blog.atom",
+  "posts": [
+    {
+      "link": "https://mattbrictson.com/blog/postgres-17-homebrew",
+      "title": "Upgrading to PostgreSQL 17 with Homebrew",
+      "description": "Postgres 17 has arrived! For those using Homebrew on macOS, this article offers a quick walkthrough of how to upgrade from 16 to 17, migrating over all existing data. Install PostgreSQL 17 Homebrew distributes Postgres as explicitly version-numbered packages. This allows you to have more than one version installed at a time, which is key for migrating data. First, install the new version (17). brew install postgresql@17 Don’t uninstall the old version (16) yet; you’ll need it for migrating data. For now, stop the service so it is no longer accepting connections. brew services stop postgresql@16 Migrate your databases Next, do a dry-run of the data migration using pg_upgrade with the --check option. $(brew --prefix)/opt/postgresql@17/bin/pg_upgrade \\ -b $(brew --prefix)/opt/postgresql@16/bin \\ -B $(brew --prefix)/opt/postgresql@17/bin \\ -d $(brew --prefix)/var/postgresql@16 \\ -D $(brew --prefix)/var/postgresql@17 \\ --check A “clusters are compatible” message means you are good-to-go: Pe",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://mattbrictson.com/blog/better-bin-dev-script",
+      "title": "Building a better bin/dev script",
+      "description": "Rails 7.2 uses the foreman gem for process management, which has serious limitations when it comes to interactive debugging. The run-pty Node package is an excellent alternative. Rails needs multiple processes Modern Rails apps often need to run multiple processes for local development. These processes include frontend watchers such as: yarn build --watch # prescribed by jsbundling-rails npx tailwindcss --watch # for just-in-time Tailwind compilation bin/vite dev # Vite Ruby's hot-reloading dev server Job processors like these: bin/sidekiq bin/rails solid_queue:start And of course, the Rails process itself: bin/rails server The problem with bin/dev : debugging Rails provides a script to start all of the necessary processes: bin/dev . 1 Inside, it uses the foreman gem to start processes declared in a Procfile.dev file: #!/usr/bin/env sh if gem list --no-installed --exact --silent foreman; then echo \"Installing foreman...\" gem install foreman fi exec foreman start -f Procfile.dev --env /",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://mattbrictson.com/blog/turbo-modal",
+      "title": "Build a modal form with Rails, Turbo, and the dialog element",
+      "description": "I’ll explain the differences and benefits of Turbo Streams vs Turbo Frames in this HTML-first, test-driven tutorial. Only one line of JavaScript needed! Let’s test-drive I find that writing a simple test up front is a useful way to think through the user experience and document a to-do list for the implementation. Let’s write a quick system test to describe the behavior we want to see. require \"application_system_test_case\" class UsersTest < ApplicationSystemTestCase test \"create valid user via modal\" do visit \"users\" click_link \"New user\" within \"dialog\" do # (1) Modal opens fill_in \"Name\", with: \"Matt\" click_button \"Create User\" assert_text \"Email can't be blank\" # (2) Still in the modal fill_in \"Email\", with: \"hello@mattbrictson.com\" click_button \"Create User\" end assert_no_selector \"dialog\" # (3) Modal closes on success assert_text \"User was successfully created.\" # Flash message end end The key takeaways here are: Clicking “New user” opens a modal. Submitting an invalid form re-re",
+      "date": "2026-12-03"
+    }
+  ]
+}

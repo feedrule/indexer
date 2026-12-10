@@ -1,0 +1,23 @@
+{
+  "url": "https://mattiebee.io/feed.rss",
+  "posts": [
+    {
+      "link": "https://mattiebee.io/new-terminal-color-scheme/",
+      "title": "My new terminal color scheme",
+      "description": "I've been poking at this one for a good while. Finally decided to release it. tl;dr: Go download it! The Mitis Iris color scheme, as released today. I discovered Root Loops a long while back (in Internet years). I became enamored with two things: The produced schemes could be really comforting and pleasant to look at. The produced schemes looked great with software assuming an 8- or 16-color palette. Like mine ! So I built one, using somewhat soft colors, and thought \"this is great\". Ham Vocke , creator of Root Loops, also put together a 16-color Vim color scheme , which I promptly installed into my LazyVim setup. Except some stuff came out kinda dark. The core problem was color 8, a.k.a. \"brightblack\" (or, I guess \"gray\", y'all are no fun). It wasn't \"bright\". So I went into the generated Ghostty scheme, pushed 8 up into 7 (\"white\")'s slot, and just did some sloppy RGB fiddling to brighten 7 somewhere between where it used to be, and 15 (\"brightwhite\"). I ran with that for awhile, unt",
+      "date": "2026-09-12"
+    },
+    {
+      "link": "https://mattiebee.io/fix-gpg-with-pty/",
+      "title": "Fix gpg with a pty",
+      "description": "I discovered one weird trick the other day for fixing GnuPG . I sign my Git commits with my OpenPGP key . Which is great, but can be a real pain if I'm logged in to one account and using su . When GnuPG goes to ask for my passphrase, it uses some variation of pinentry . pinentry really wants the tty , and if it can't write to it, it generally blows up. The secret is to allocate a new tty, a pty . ( Setting GPG_TTY is helpful, but doesn't fix the problem--when I'm su-ing, I can't read from the tty--it's still owned by the original user!) So I have this script, which leverages, well, script(1) : #!/bin/sh exec /usr/bin/script -q /dev/null \" ${ SHELL } \" -l script(1) allocates a new pty to do its thing. I'm not using it to make a recording, hence /dev/null . Instead, I'm just using it to get that pty. The new pty will be owned, then, by my user, and pinentry now happily grabs my passphrase from me, signing my commits no matter how I started my session.",
+      "date": "2026-09-12"
+    },
+    {
+      "link": "https://mattiebee.io/dye-template-advisory/",
+      "title": "Security advisory: dye template injection",
+      "description": "Impact Certain dye template expressions would result in execution of arbitrary code. This issue was discovered and fixed by dye's author, and is not known to be exploited. Patches The issue has been patched in version 1.1.1 . Workarounds Do not insert untrusted content into dye template expressions, or do not use dye template expressions. Discussion dye's template support, which debuted in version 1.1.0, is implemented by parsing the template, then taking the contents between double curly braces (\"{{\" and \"}}\") and re-executing them as if they were prefixed with the dye command. For example, this: dye write \"{{red}}text{{reset}}\" effectively executes: dye red printf \"%s\" \"text\" dye reset dye commands output control characters by leveraging tput . Some tput capabilities used have a parameter, such as this to set the color to red: tput setaf 1 Because of this, and to support automatic shutoff of color and emphases, internally, tput capabilities with a parameter are passed to dye_out as t",
+      "date": "2026-04-03"
+    }
+  ]
+}

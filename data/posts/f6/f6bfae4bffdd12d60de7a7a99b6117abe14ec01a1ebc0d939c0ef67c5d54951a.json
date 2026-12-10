@@ -1,0 +1,23 @@
+{
+  "url": "https://nukethebees.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://nukethebees.com/heterogeneous-collections-using-compact-handles/",
+      "title": "Heterogeneous collections using compact handles",
+      "description": "With this enum, and this index, I’ll organise your data, and I’ll optimise it for free! — Q<uint> You’ve got a closed set of heterogeneous types that operate in the same context. What do you use? Polymorphic inheritance or sum types , right? Shared contexts don’t require shared memory layouts. Separate arrays and handles are often a better choice. In pseudocode: struct Entities { cats: Cat[]; dogs: Dog[]; bees: Bee[]; } enum Kind : u8 { Cat, Dog, Bee, } bitfield Handle { kind: Kind, 8; // High bits index: u32, 24; // Low bits } Simple, fast, and debuggable. Separate allocations allow elements to be stored with their native layout. Inline sum types can incur significant waste due to member layouts and the tags. All elements must be sized to accommodate the largest member. Tags and alignment requirements can further increase the size. The code below is an extreme example of inline sum type overheads (assuming natural alignment on x86-64). The tag only needs one byte but we pay eight due",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://nukethebees.com/clang-miss-scalar-mul-opt/",
+      "title": "Clang 23 misses a simple loop optimisation",
+      "description": "Clang 23 misses a seemingly simple optimisation opportunity 1 . This is a reminder not to rely on the Sufficiently Smart Compiler . For performance-critical code, check your assembly. Compiler Explorer In the code below, scale_sum implements ∑ i = 0 n − 1 b a i and scale_sum_2 implements b ( ∑ i = 0 n − 1 a i ) where b = scale and a[i] = foos[i] . auto scale_sum ( unsigned const scale , unsigned const * const foos , unsigned const n ) noexcept -> unsigned { unsigned sum { 0 }; for ( unsigned i { 0 }; i < n ; ++ i ) { sum += scale * foos [ i ]; } return sum ; } auto scale_sum_2 ( unsigned const scale , unsigned const * const foos , unsigned const n ) noexcept -> unsigned { unsigned sum { 0 }; for ( unsigned i { 0 }; i < n ; ++ i ) { sum += foos [ i ]; } return sum * scale ; } With unsigned integers, the transformation is valid even with overflow. The assembly for the inner loop of each function is given below. Clang emits vpmulld instructions within scale_sum ’s loop rather than factori",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://nukethebees.com/driving-unreal-with-cmake/",
+      "title": "Driving Unreal with CMake",
+      "description": "The Unreal Build Tool (UBT) can be driven from the command line, but once you start scripting your builds, tests, and other tools, you’ll rapidly be building an ad-hoc build system. I already have a build system. Unfortunately, it’s CMake . “I love cmake. It’s a brilliant tool… The whole process was a joy.” — mrlonglong , Hacker News “CMake’s only good quality is that it’s better than the alternatives.” — wrosecrans, /r/cpp “I’d rather get shot than go back to cmake or Auto tools.” — volta83 , Hacker News Jokes aside, I quite like CMake. To be clear, I’m suggesting using CMake to drive UBT, not bypass it. CMake lets you describe tasks and their dependencies, then works out what needs to run and in what order. You could run a code generator, build your game and its dependencies, and test them with just: cmake --workflow --preset debug-game I use CMake to drive almost everything in my workflow: Building Unreal through UBT Compiling libraries Testing Formatters Static analysers Generators",
+      "date": "2026-09-16"
+    }
+  ]
+}

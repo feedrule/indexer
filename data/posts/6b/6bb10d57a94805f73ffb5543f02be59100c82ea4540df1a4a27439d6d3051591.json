@@ -1,0 +1,23 @@
+{
+  "url": "https://ivoanjo.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://ivoanjo.me/blog/2026/09/23/updating-a-c-extension-for-a-modern-vm/",
+      "title": "Updating a C extension for a modern VM",
+      "description": "I’ve often blogged about doing weird things to the Ruby VM using C extensions and Ruby’s C extension API, such as what we can learn about our apps or how we can make them go faster. Yet this year I’ve been trying to go deeper on \"How are actually some of these Ruby C APIs implemented, and what constraints do they put on the VM?\". In particular, while Ruby the language has evolved quite a bit from 2.0 (2013) to 4.0 (2025), including several breaking API changes, the C extension API has been extremely stable. By \"extremely stable\" I mean — the API has been extensively improved && extended, yet many old C APIs still work as they did back then, and it’s quite likely that any random old Ruby C 15+ year old extension works out-of-the box on the latest Ruby. In terms of compatibility… this is AMAZING! It means the ecosystem isn’t constantly held back by \"very important dependency X or Y has not been updated to latest Ruby\". Yet… there’s a cost. And that cost is performance! The Ruby VM bends",
+      "date": "2026-09-22"
+    },
+    {
+      "link": "https://ivoanjo.me/blog/2026/09/22/how-a-ruby-profiler-works/",
+      "title": "How a Ruby profiler works",
+      "description": "The stackprof Ruby gem was a trailblazer in low-overhead high-accuracy profiling for Ruby. It influenced the development of a bunch of modern Ruby VM observability APIs, and if you squint at the Datadog Ruby profiler , the vernier profiler , or the pf2 profiler you will see how they heavily borrowed from the ideas in stackprof . And the reason why profiler developers keep looking at stackprof is because stackprof has an extremely elegant and straightforward design. Sitting at around a thousand lines of C code and another thousand lines of Ruby code, it makes for an extremely easy to get started in understanding how one builds a profiler. At the Euruko 2025 conference in my home country of Portugal, I went through all 1000 lines of stackprof on stage (in less than 30 minutes!), explaining how a profiler works in practice. While I hope most people won’t ever need to build their own profiler ( insert joke about instead paying my employer for theirs ), having an understanding of how profil",
+      "date": "2026-09-21"
+    },
+    {
+      "link": "https://ivoanjo.me/blog/2025/07/12/lowlevel-toolkit-ruby-gem/",
+      "title": "Low-level Ruby observability APIs",
+      "description": "When we need to understand what’s going on with our application, it’s common to ( beyond using puts 😉 ) turn to observability tools: tools such as debuggers, profilers, and monitoring tools. But have you ever wondered how they work? These tools often require access to Ruby internals that regular Ruby libraries or applications don’t have (or need). Language runtimes such as the CRuby VM (or the Java VM!) often put in limits on what applications can do, so as to ensure the memory safety, security and integrity of applications. To support use-cases from observability tools, the CRuby VM has a number of low-level APIs that can be used to know more about such things as the state of threads, the global VM lock, object creation, garbage collection, etc. These APIs are: include/ruby/debug.h : TracePoint, postponed job, frame-profiling, debug inspector APIs include/ruby/thread.h : GVL instrumentation, thread specific storage APIs These APIs are provided only to native extensions, and you usuall",
+      "date": "2025-07-11"
+    }
+  ]
+}

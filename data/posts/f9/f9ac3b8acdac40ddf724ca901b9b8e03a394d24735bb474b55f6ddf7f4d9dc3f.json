@@ -1,0 +1,23 @@
+{
+  "url": "https://www.openmymind.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.openmymind.net/Arena-Allocators-and-ArrayLists/",
+      "title": "ArenaAllocators don't play nicely with ArrayLists",
+      "description": "A while ago, we looked at ArenaAllocators and why you should view their free as a noop. The short version is that, in order for a free or destroy to actually return memory to the arena, two conditions need to be met: The freed memory must have been the last allocated memory, and The freed memory must have been allocated on the Arena's current node (which is an internal detail of how the Arena grows) Thus, given this code: var a = try arena.alloc(u8, 100); var b = try arena.alloc(u8, 100); arena.free(b); arena.free(a); We can be certain that the memory for b will be returned to the arena, but can't say what will happen to a 's memory. Why? b is freed because it was the last allocation and, by definition, had to have come from the arena's current node. After b is freed, a satisfies the first requirement: it becomes the last allocated memory. However, we don't know whether the allocation of b caused a new node to be created; the arena's current node may or may not be the one a came from.",
+      "date": "2026-08-04"
+    },
+    {
+      "link": "https://www.openmymind.net/std-io-writer-allocating-ate-my-memory/",
+      "title": "std.Io.Writer.Allocating ate all my memory",
+      "description": "If I told you that the following prints 1665 : var b: std.ArrayList(u8) = try .initCapacity(init.gpa, 1024); try b.appendSlice(init.gpa, \"a\" ** 1025); std.debug.print(\"{d}\\n\", .{b.capacity}); Would you be able to guess what this prints? var w: Io.Writer.Allocating = try .initCapacity(init.gpa, 1024); try w.writer.writeAll(\"a\" ** 1025); std.debug.print(\"{d}\\n\", .{w.writer.buffer.len}); Like me, you might be surprised to see 3204 . What's even weirder is that if you split the write, you get a more reasonable 1668 : var w: Io.Writer.Allocating = try .initCapacity(init.gpa, 1024); try w.writer.writeAll(\"a\" ** 1024); try w.writer.writeAll(\"a\"); std.debug.print(\"{d}\\n\", .{w.writer.buffer.len}); What's going on here? It appears to be a bug in the drain implementation of std.Io.Writer.Allocating . drain is the one method a Writer has to implement, and, besides self , it takes two parameters: fn drain(w: *Writer, data: []const []const u8, splat: usize) Error!usiz It takes a list of values to wr",
+      "date": "2026-07-30"
+    },
+    {
+      "link": "https://www.openmymind.net/On-AI/",
+      "title": "On AI",
+      "description": "I use AI (Claude Code). A lot. I think it's a useful tool and like all tools, its usefulness will vary based on how you use it and what you're trying to do with it. Considering where things stand now, I have a hard time imagining a case where the value doesn't outweigh the cost. I think there's one major factor that will determine how useful these tools are for you: do you enjoy doing code reviews? If you don't, then I imagine the experience will be unpleasant and the result far from ideal. Anecdotally, I feel that most developers aren't too keen on doing code reviews, and that's where a lot of the push-back is coming from. Some of the blame also belongs to Claude Code (and I assume all the other tools, though I have limited experience) for making the review experience awful. Who/What wrote a piece of code doesn't change one obvious fact: the smaller the change, the easier it is to review. Concretely, this means I'm happy to let Claude write a simple feature and then review it in full.",
+      "date": "2026-05-22"
+    }
+  ]
+}

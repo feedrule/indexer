@@ -1,0 +1,23 @@
+{
+  "url": "https://rmdd.net/writing/rss.xml",
+  "posts": [
+    {
+      "link": "https://rmdd.net/posts/2026/escaping-ssh-trivially/",
+      "title": "Trivializing the SSH escape sequence",
+      "description": "Imagine you're enjoying a really premium SSH session when the remote host's network drops out long enough to cause your client connection to hang, and things are past the point of recovery. And, you'll soon remember, Ctrl+c is meaningless to SSH! You have two paths at this point: run a web search for \"SSH escape sequence\", or just close the terminal emulator pane. No shame—I always pick the latter, too. I scored a hanging session again about a day ago and virtuously chose the less trodden path and ended up on a Stack Overflow thread with the solution, typed sequentially: [Enter] ~ . It seems a newline is the leading character sequence in SSH's escape narrative: Supported escape sequences: ~. - terminate connection (and any multiplexed sessions ) ~B - send a BREAK to the remote system ~R - request rekey ~V/v - decrease/increase verbosity (LogLevel) ~^Z - suspend ssh ~# - list forwarded connections ~ & - background ssh (when waiting for connections to terminate ) ~? - this message ~~ - s",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "https://rmdd.net/posts/2026/bind-mounts-nixos/",
+      "title": "Bind mounts are useful on NixOS",
+      "description": "Often, a NixOS module will not surface an option for overriding the default filesystem path for that module's persistence. Labeled dataDir or stateDir , this option is useful for placing stateful data in a known location for backups or other organizational reasons. In the case of the Unifi module there is no such exposed option. Though Nix/NixOS has several solutions to this predicament. In the module definition there is a clear let variable for stateDir already. But, let expressions cannot be overridden by overrideAttrs . And ${stateDir} is called ten times in the module, and frequently interpolated into strings. It would be very annoying to override each calling attribute just to change this path. The right thing to do is to open a pull request against Nixpkgs to surface dataDir as an option, which someone did in January . And it's clean because it only concerns the /data subpath in the modules stateDir root. The rest of the contents in stateDir are not crucial for persistence. BindP",
+      "date": "2026-08-01"
+    },
+    {
+      "link": "https://rmdd.net/posts/2026/civic-inheritance/",
+      "title": "Civic inheritance",
+      "description": "Here in San Luis Obispo, the downtown area's street parking has largely migrated to license plate-tied pay stations and a PayByPhone mobile app . When I began frequenting this area about ten years ago each designated street parking spot had a parking meter like you see above. It accepted coins, cards (chip or strip), and—more recently—contactless forms of payment. A given parking meter represented a one-to-one relationship with its physically adjacent parking spot. Associating a license plate with the parking payment was wholly unnecessary. The spatial association was obvious, and clearly enforceable by the city. PayByPhone isn't a bad mobile app by any means. It even lets you pay for parking without creating an account (!), and remembers your vehicle/license plate history via local device storage. My most salient complaint—outside of its obvious contributions to mass surveillance—is that this license plate and database-driven parking system is anti-social. In the previous era, I could",
+      "date": "2026-04-16"
+    }
+  ]
+}

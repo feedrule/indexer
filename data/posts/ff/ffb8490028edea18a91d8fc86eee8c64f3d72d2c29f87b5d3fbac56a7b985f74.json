@@ -1,0 +1,23 @@
+{
+  "url": "http://qtandeverything.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://qtandeverything.blogspot.com/2026/07/qtmultimedia-612-for-webassembly.html",
+      "title": "QtMultimedia 6.12 for WebAssembly",
+      "description": "QtMultimedia for WebAssembly QtMultimedia for WebAssembly adds the ability for Qt based apps to use audio, camera and play videos in a web app. Deploy once, run everywhere that has a web browser that supports javascript and WebAssembly. There have been some improvements in QtMultimedia for WebAssembly lately. Specifically for the Qt 6.12 release and beyond. Probably the biggest one is that it now supports using WebGL for zero-copy VideoFrames. QML and QSurface::OpenGLSurface surfaces which use webgl canvas behind the scene, can play video and display a camera in a Qt for WebAssembly web app. While QSurface::RasterSurface surfaces like QtWidget will use the previous path with the 2d context canvas that requires the use of copyTo to get the video frame out of the javascript side and into Qt. (Thanks Emscripten!) There have been improvements in displaying two or more video/cameras in the same app, and ease of switching devices. This video shows the dual camera capabilities in a QML app in",
+      "date": "2026-07-22"
+    },
+    {
+      "link": "http://qtandeverything.blogspot.com/2025/12/debugging-qt-webassembly-dwarf.html",
+      "title": "Debugging Qt WebAssembly - DWARF",
+      "description": "One of the most tedious tasks a developer will do is debugging a nagging bug. It's worse when it's a web app, and even worse when its a webassembly web app. The easiest way to debug Qt Webassembly is by configuring using the -g argument, or CMAKE_BUILD_TYPE=Debug . Emscripten embeds DWARF symbols in the wasm binaries. NOTE: Debugging wasm files with DWARF works only in the Chrome browser with the help of a browser extension. C/C++ DevTools Support (DWARF) browser extension. If you are using Safari or Firefox, or do not want to or cannot install a browser extension, you will need to generate source maps, which I will look at in my next blog post. DWARF debugging You need to also enable DWARF in the browser developer tools settings, but you do not need symlinks to the source directories, as you would need to using source maps, as the binaries are embedded with the full directory path. Like magic! Emscripten embeds DWARF symbols into the binaries built with -g by default, so re-building Q",
+      "date": "2025-12-09"
+    },
+    {
+      "link": "http://qtandeverything.blogspot.com/2023/07/qt6-webassembly-qtmultimedia-or-how-to.html",
+      "title": "Qt6 Webassembly: QtMultimedia or, How to play a video in a web browser using Qt",
+      "description": "QtMultimedia in WebAssembly Since Qt 6.5.0, QtMultimedia has support for playing video in a QGraphicsVideoItem and QGraphicsScene , as well as recording from a camera. You can use Qt to play video, access the camera from a web browser, thus simplifying deployment. With anything WebAssembly, there are a few things that work differently from the desktop applications. The javascript function that is used to gather the list of devices, getUserMedia is asyncronous, returning a javascript Promise, so the list is not readily available. This function can take some amount of time, depending on device and browser . I have found that sometimes, it is inexplicitly long. You can connect to the QMediaDevices::audioInputsChanged , QMediaDevices::videoInputsChanged and QMediaDevices::audioOutputsChanged signals to discover when they are available. QPermission Browser permissions are required for accessing the microphone and camera, and a secure https context is a prerequisite for granting them. If thi",
+      "date": "2023-07-10"
+    }
+  ]
+}

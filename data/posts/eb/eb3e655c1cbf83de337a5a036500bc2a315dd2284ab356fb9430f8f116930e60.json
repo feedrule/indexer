@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.n.ichol.ai/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.n.ichol.ai/packaging-latent-reasoning-as-a-real-model",
+      "title": "Packaging Latent Reasoning as a Real Model",
+      "description": "DeepSeek-V4-Flash-0731-Latent-Reasoning. A self-contained model that does thinking in latent space, NVFP4-quantized, with a production vllm form for serving runtime. https://huggingface.co/nmitchko/DeepSeek-V4-Flash-0731-Latent-Reasoning Published on blog.n.ichol.ai Quick overview The goal of this model is to employ latent thinking in an open source model. The idea is to compress thinking tokens and keep them within latent forms not in the output emission. The backbone is quantized down to NVFP4. Model: nmitchko/DeepSeek-V4-Flash-0731-Latent-Reasoning HuggingFace repo: The DeepSeek-V4-Flash-0731 backbone . Roughly 79 GiB of weights per GPU at TP=2 (158–164 GiB total). The DSpark draft block (3 layers), preserved from the source. The trained latent reasoning head . 35.7M params, loaded from a single latent_reasoning_head.safetensors (~152 MB). first evals BBH (BIG-Bench Hard), cot_zeroshot , 27 subtasks: aggregate 0.94 ± 0.008. Measured with lm-evaluation-harness 0.4.12 against an OpenA",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://blog.n.ichol.ai/the-doctor-is-not-the-mother",
+      "title": "The Doctor is NOT the Mother",
+      "description": "Adding a CoLaR Head to DeepSeek Flash v4 for Latent Reasoning with Learned Stop Criteria Published on blog.n.ichol.ai The Riddle A father and his son are driving down the road. They crash. Only the son survives, but he is injured. The son is taken to the hospital where the doctor proclaims, \"I cannot operate on my son!\" ...How is this possible? So the doctor is the boy's mother, not a huge leap to make that conclusion. And this riddle is all over the internet, and certainly in many LLM's training data. But if you turn it around, and the mother is driving, what would AI say. A mother and her son... The correct answer is that the doctor is now the father : the boy has two parents, and his father happens to be the surgeon. Give this riddle to a standard large language model and here's what you get: This is a classic logic puzzle! The answer is: **The doctor is the boy's mother.** The puzzle sets up the expectation that doctors are male, but the doctor is actually the boy's mother. It does",
+      "date": "2026-07-17"
+    },
+    {
+      "link": "https://blog.n.ichol.ai/llm-activation-engineering-an-easy-foray",
+      "title": "LLM Activation Engineering: An Easy Foray",
+      "description": "This is a recap of an old project from May 2024. Credit to Neel Nanda for llm lens and Mihaiiii for llm steer python modules. I've been playing around with steering LLM outputs by manipulating their internal activation vectors rather than just writing better prompts. It's a fascinating technique that sits somewhere between interpretability research and actual control. Here's what I've learned. The Core Idea When you inputs text through an LLM, every layer produces a set of activations. They represent what the model \"thinks\" at the moment . You can capture these activations for a specific concept (say, \"sad\" ) and then add, subtract, multiply them back into the model during generation to force that behavior. Your new layer function looks like this: $$H_{new} = H_{original} + \\alpha * V_{concept}$$ Activation engineering (aka; llm steering, concept edits) are similar to emotional states. Normal AI Interaction: A Simple Technique So to use in practice you'd basically try to activate a spe",
+      "date": "2026-03-31"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://heyvaldemar.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://heyvaldemar.com/dns-exfiltration-air-gapped-vpc/",
+      "title": "DNS Exfiltration From an Air-Gapped VPC: No Route Out Is Not No Way Out",
+      "description": "A VPC with no internet gateway, no NAT gateway and no public address still answered example.com for a pod and for the node it ran on. No route out is not no way out: every VPC carries a resolver that looks up any public name for anything inside it, and whatever a workload writes into that name leaves with the question. That is DNS exfiltration, and the route table never sees it. I proved it on a real AWS account on 21 October 2026, with every address and every public resolver the probes tried already refused, and then proved the fix: a Route 53 Resolver DNS Firewall that answers AWS's own names and refuses the rest. The gap survives because of how egress gets reviewed. The review is a list of routes: no internet gateway, no NAT, no peering, security groups tight. A resolver is not a route, so it is not on the list. A repository of mine, an AI agent built to run with no way out of its cluster, had proven its boundary on kind, where every resolver in the path is one the repository can cu",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://heyvaldemar.com/git-worktrees-parallel-ai-agents/",
+      "title": "Git Worktrees for Parallel AI Agents: Two Writers on One Index Swapped Files",
+      "description": "Two writers committing to one working tree put the other writer's file into 333 of the 333 commits they made. The only difference from a run where 19 commits did was a pause of 200 milliseconds between git add and git commit, and with a git worktree each the same test produced none. Running several AI coding agents in one checkout is the default most setups start from, because it is the checkout that is already open. A working tree has one index, the staging area every git add writes to and every git commit reads, and two agents in one tree share it the way two people would share one clipboard. I run a race in CI that measures what that costs, with two scripted writers, because a race shows up in thousands of tries, not in a dozen agent sessions. What two writers on one index look like The test is public: the workflow , the writer and its counters , and a test that plants each finding before the counters are trusted. Two writers, a and b, start on the same instant in a fresh repository",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://heyvaldemar.com/scheduled-workflow-silence-heartbeat/",
+      "title": "Scheduled Workflows Fail Silently: A GitHub Actions Heartbeat for 122 Repositories",
+      "description": "GitHub disables a scheduled workflow in a public repository after 60 days without repository activity. No run fails and no badge turns red, and the last green run stays on the README for as long as anyone looks. Every scheduled job in my fleet fails loudly when it finds a problem, and none of them can fail when it stops running. The thing I built to close that gap watched 526 live schedules across 122 public repositories on 23 November ( run 45246359660 ). It has also been wrong, on the record, more than once, and each time is a rule now. Nothing can report its own silence. That is not a GitHub defect; it is what a schedule is. A cron fires or it does not, and the job it would have started is the only thing that knew it was due. The same blindness that lets a health check stay green over a core dump lets a daily verification stop in April and keep its badge until somebody asks in June. What a stopped scheduled workflow looks like A workflow that verifies a template daily, and the state",
+      "date": "2026-12-01"
+    }
+  ]
+}

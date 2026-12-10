@@ -1,0 +1,23 @@
+{
+  "url": "https://nothing.pcarrier.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://nothing.pcarrier.com/posts/blitception/",
+      "title": "Blitception",
+      "description": "I've been working on blit , which streams terminals and graphical apps to your browser with very low latency. Naturally, I had to see how deep it goes. This is blit in my browser in France, connected to a server on the US East Coast. The two bottom panes show the same video, arriving through two very different routes. On the left, blit streams a remote Chromium. That Chromium loaded another blit instance, which shows yet another browser playing the video in fullscreen. Every frame is decoded and re-encoded at each hop before crossing the Atlantic. On the right, that same inner blit instance is loaded in an iframe, with its networking tunneled through the outer blit. Same fullscreen browser at the bottom of the stack, one less video hop, one more layer of plumbing. Both panes play smoothly, in sync, with subtitles. Blit all the way down, Rick all the way up.",
+      "date": "2026-08-02"
+    },
+    {
+      "link": "https://nothing.pcarrier.com/posts/vanity-keygen-opencl/",
+      "title": "Vanity SSH keys at 300M/s on OpenCL",
+      "description": "A few years ago I published vanity-keygen , a small Go program that brute-forces ed25519 SSH keypairs until the public key matches a regex. It did about 250k keys per second on my 32-core machine: a minute for love$ , days for [pP][cC][aA][rR][rR][iI1][eE][rR] . This week an LLM rewrote it from scratch in Rust, with all of the cryptography hand-rolled in a single OpenCL kernel. I provided direction, benchmarks on my hardware, and an RTX 4090; every line of code, including the test suite, is its. Kudos Kimi K3! It now does 300 million keys per second, 1200× faster, and my pattern lands in minutes. Everything on the device Each work item derives candidates end-to-end in kernels/vanity.cl , with no library code: SHA-512 of a 32-byte seed, specialized to a single block; clamping, then scalar multiplication against the ed25519 basepoint; field arithmetic mod 2^255−19, donna-style, 5 unsigned 64-bit limbs in radix 2^51; compressed-point encoding, SSH blob, base64; matching against a compiled",
+      "date": "2026-07-18"
+    },
+    {
+      "link": "https://nothing.pcarrier.com/posts/alive/",
+      "title": "I'm alive",
+      "description": "It's been quiet here, but I'm alive! Work is keeping me busy these days, and what's left over is split between building new stuff and writing about it. Writing gets very little. The building side shows over on xmit.dev : cc.me, and found.as grows a contact page and four more utilities on cc.me . Building in public what I need when I need it is super enjoyable. Work also produced blit.sh , terminal streaming to the browser in a single binary. And for my own productivity, I built zz.surf , a tiling browser for iPad, and moo.pcarrier.com , my web-based coding agent. Combined, they allow a nice workflow on an iPad Pro. I also redesigned my home page , now a cleaner map of everything I make, and much lighter to load as I moved from iframe s to baked screenshots, tailored PragmataPro to only the glyphs I need. And I now carry an NFC keyfob that points to found.as/p , so I'm drinking my own champagne. More here when time allows.",
+      "date": "2026-07-15"
+    }
+  ]
+}

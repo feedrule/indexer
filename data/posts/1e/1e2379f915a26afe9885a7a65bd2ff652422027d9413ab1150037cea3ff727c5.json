@@ -1,0 +1,23 @@
+{
+  "url": "http://ptspts.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://ptspts.blogspot.com/2026/10/how-to-trigger-cpu-exception-on-x86-16.html",
+      "title": "How to trigger a CPU exception on x86 16-bit and 32-bit protected mode",
+      "description": "This blog post shows byte sequences in assembly to trigger various x86 CPU exceptions. The CPU must be in protected mode. The CPU may be in any ring (security level). Paging may or may not be enabled. The byte sequences work in both 16-bit protected mode (80286 CPU or later) and 32-bit protected mode (80386 CPU or later). The exceptions not mentioned below are harder to trigger. The reason why triggering an exception deliberately is useful is that some environments (such as PMODE/W) display a register dump upon an unhandled CPU exception, and that can be used for debugging. GDB (the GNU Debugger) can do the same: when you run a program, and it fails with a fatal signal caused by a CPU exception, use info registers to see the register values at the time of the signal, and use bt to see a stack trace. Exception 0: Division Error #DE Byte sequence: db 0d4h, 0 16-bit and 32-bit disassembly: aam 0 Exception 1: Debug #DB Byte sequence: db 9ch, 58h, 80h, 0cch, 1, 50h, 9dh 16-bit disassembly:",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "http://ptspts.blogspot.com/2026/10/how-to-trigger-signals-on-linux-i386.html",
+      "title": "How to trigger signals on Linux i386 without calling a syscall",
+      "description": "This blog post explains how to reliably trigger various signals on Linux i386 using only CPU instructions, without calling a syscall (such as kill(2) ). The signals not mentioned below are harder to trigger. There are many ways to trigger the same signal; minimum-length byte sequences are shown below. Illegal instruction == SIGILL == 4 Byte sequence: db 0fh, 0bh 32-bit disassembly: ud2 Trace/breakpoint trap == SIGTRAP == 5 Byte sequence: db 0cch 32-bit disassembly: int3 Floating point exception == SIGFPE == 8 Byte sequence: db 0d4h, 0 32-bit disassembly: aam 0 Segmentation fault == SIGSEGV == 11 Byte sequence: db 0f4h 32-bit disassembly: hlt",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "http://ptspts.blogspot.com/2024/10/turbo-assembler-5.3-5.4-changes.html",
+      "title": "What has changed in Turbo Assembler (TASM) between versions 5.3 and 5.4?",
+      "description": "TL;DR Nothing significant. Upgrading doesn’t bring any benefits. I’ve done binary analysis on tasm32.exe version 5.3 (2000-01-30, part of C++Builder 5, C++Builder 6 and C++ Explorer 2006) and version 5.4 (2013-12-08, part of RAD Studio XE5, first published on 2009-01-14 as part of RAD Studio 2009), and I’ve found that no functionality has been added, removed or changed (and there were no bugs fixed), except for the version number (both displayed on the console and available in the ??version macro) and the copyright message. More details about changes between versions 5.3 and 5.4: These Win32 program files were analyzed: tasm32.exe version 5.3, part of C++Builder 5 and 6, 188416 bytes, MD5 e6e4dce5bf676419dab8ae09d312d0df, SHA256 27f8374042ead17f0bfbedecdea54686affd53d43252a8d5d3fe356ae19fbd48. tasm32.exe version 5.4, part of RAD Studio XE5, 194936 bytes, MD5 4ffa43fb80e81c962cee8521c6fe715a, SHA256 53be0e0e2cb5d773299d3681ba68d5334a0041fb24283b0ced7af4ce59bbe0db. These aspects are the",
+      "date": "2026-10-05"
+    }
+  ]
+}

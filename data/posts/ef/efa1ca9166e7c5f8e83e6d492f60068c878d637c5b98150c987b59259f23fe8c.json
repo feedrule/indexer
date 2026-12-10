@@ -1,0 +1,23 @@
+{
+  "url": "https://lowleveldesign.wordpress.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://lowleveldesign.wordpress.com/2025/01/11/slow-start-of-a-systemd-unit-implemented-in-net/",
+      "title": "Slow start of a systemd unit implemented in .NET",
+      "description": "In this post I would like to describe my recent experience of troubleshooting a slow-starting systemd unit implemented in .NET. While Linux troubleshooting is still new territory for me, I am gradually learning new tools and techniques. I wanted to share some of my discoveries in the hope that you will find them interesting The faulty application was a usual worker service ( dotnet new worker ), running under a system account (created with useradd –system myservice ) and integrated with systemd through the Microsoft.Extensions.Hosting.Systemd library. Its unit file is straightfoward: [Unit] Description=My service [Service] Type=notify User=myservice ExecStart=/usr/local/bin/myservice [Install] WantedBy=multi-user.target The app was published using NativeAOT, so deployment only required copying the myservice binary to the /usr/local/bin folder. While the application launched instantly when executed from the build directory, running it as a service introduced a multi-second startup delay",
+      "date": "2026-09-25"
+    },
+    {
+      "link": "https://lowleveldesign.wordpress.com/2022/01/17/com-revisited/",
+      "title": "COM+ revisited",
+      "description": "More than ten years ago (how time flies!), when I published the basic sample of a COM+ server and client, I thought that I wouldn’t be touching this subject again. But here we are, in 2022, and I have so much interaction with COM at work that I decided to write a new, updated, and a bit more detailed post about this technology I don’t want to convince you to use COM as the backbone for your new applications. Instead, I want to show you how you may approach and use COM APIs if you need to work with them. We will also do some COM debugging in WinDbg. Additionally, I plan to release a new COM troubleshooting tool as part of the wtrace toolkit . Remember to subscribe to wtrace updates if you’re interested. Today’s post will continue using the old Protoss COM classes , but we will update the code with various modern ideas. As you may remember, Nexus and Probe classes represent Blizzard’s Starcraft game objects. Nexus is a building that may produce Probes ( CreateUnit method in the INexus in",
+      "date": "2026-09-22"
+    },
+    {
+      "link": "https://lowleveldesign.wordpress.com/2021/07/29/new-releases-of-my-open-source-tools/",
+      "title": "New releases of my open-source tools",
+      "description": "I made several updates to my open-source tools in the last four weeks, and I also released one new tool. In this post, I will describe those updates briefly, including some discoveries I made along the way. dotnet-wtrace The biggest news is the release of dotnet-wtrace , a new tool in the wtrace toolkit . I created it because I could not find a tool that would show the runtime (and not only) events in real-time. Dotnet-wtrace does not simply dump the events data but processes it to make the output easily readable. Below, you may see an example screenshot containing GC events from an ASP.NET Core application. Besides GC events, dotnet-wtrace will display exceptions, loader, ASP.NET Core, EF Core, and network events. The documentation also describes its various filtering capabilities. Dotnet-wtrace is entirely implemented in F# and relies on Microsoft.Diagnostics.NETCore.Client and Microsoft.Diagnostics.Tracing.TraceEvent libraries. I must admit I enjoy coding in F# greatly. F# might be",
+      "date": "2026-09-22"
+    }
+  ]
+}

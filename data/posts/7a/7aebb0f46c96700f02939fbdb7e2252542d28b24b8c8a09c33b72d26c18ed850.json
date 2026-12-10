@@ -1,0 +1,17 @@
+{
+  "url": "https://yuetau.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://yuetau.bearblog.dev/netexp-post-mortem-on-vxlan-overlay-and-post-quantum-encryption/",
+      "title": "NetExp: Post-mortem on VXLAN overlay and Post-Quantum Encryption",
+      "description": "Tldr; Tailscale will flap between Clearnet and other tunnels. It is generally not a good idea to overlay tunnels over Tailscale. So one day I was deploy LUX node using VXLAN overlay Tailscale on a minipc (refer to Homelab page) and the fan started going furrrrr then quiet on repeat. Something is wrong. I went on debug adventure, CPU spike every 1 minute. htop shows BIRD and Tailscale are the culprit. BIRD shows Hold Time Exceeded. BIRD dead when flushing routes, that means the links is making the problem. Is it VXLAN generate too many packets and causes Tailscale to have CPU spikes? Yes, and stumble upon Wireguard has always inherit the greatest feature Packet Coalescing . Then let's turn all VXLAN links to Wireguard! Better, but CPU still spike every 5 minute. I break LUX-HKG link and session to let me sleep in peace. (Minipc is in the same room.) OKay, restore the link and session on day two. interface: inter-lux public key: [REDACTED] private key: [REDACTED] listening port: 11514 pe",
+      "date": "2026-06-05"
+    },
+    {
+      "link": "https://yuetau.bearblog.dev/netexp-vxlan-on-tailscale-as-backbone-for-igp/",
+      "title": "NetExp: VXLAN on Tailscale as backbone for IGP",
+      "description": "The network had been alive for quite a few years. WARNING ⚠️ Information below is outdated. Do not attempt unless you know what you are doing. June 5, 2026 It had experienced from ZeroTier (being warned from IX for the crazy ARP packets) to manual Wireguard (painfully configuring each and every node's Pubkey and Privkey) to some hacky Python script to set up mesh for me. [https://github.com/YuetAu-Network/bird] The script works by detecting the hostname of the node and check which other nodes it should be connecting. By using a set of two Pub/Priv keys, it will determine which set it will be using and the other node will be using by the initials of the node. After that, it will try resolve the IP for the other side and create the Wireguard tunnel. However, it is useless for nodes that is behind NAT. Tailscale comes in and helps us paved the road for going past NAT, but since it operates in Layer 3, it cannot forward traffic with IP not assign by them. Hence, in order to be used for bac",
+      "date": "2026-06-05"
+    }
+  ]
+}

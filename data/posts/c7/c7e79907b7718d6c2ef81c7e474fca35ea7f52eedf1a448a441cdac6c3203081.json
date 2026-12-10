@@ -1,0 +1,17 @@
+{
+  "url": "https://maxxedev.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://maxxedev.github.io/2026/08/05/hacking-the-method-name.html",
+      "title": "Hacking the Method Name",
+      "description": "Problem Inspired by a recent post on easily obtaining method parameter name by identifier, here is a technique to obtain a method’s name by method reference. Imagine you have a class with getters that follow typical Java Bean naming convention or Java Record naming convention: class Book { ... public String getAuthor () { ... } public String title () { ... } } How can we easily obtain \"title\" or \"author\" strings? Perhaps you want to directly parse CSV content, database results, or call a REST API: String title = csvContents . get ( nameOf ( Book: : title )); String author = dbQueryResults . get ( beanNameOf ( Book: : getAuthor )); List < Book > books = bookClient . findByAttr ( singletonMap ( nameOf ( Book: : getAuthor ), \"Shakespeare\" )); Solution We can implement such a nameOf(...) functionality in Java 8+ by serializing a method reference to SerializedLambda which lets us easily read the method’s name: Declare a serializable getter functional interface: interface Getter<T, R> extend",
+      "date": "2026-08-05"
+    },
+    {
+      "link": "https://maxxedev.github.io/2021/03/07/mocking-static-methods-and-constructors-with-mockito.html",
+      "title": "Mocking Static Methods and Constructors with Mockito",
+      "description": "Introduction From time to time, we find ourselves needing a way to mock out static methods or constructors when writing tests. This is usually accomplished by introducing a layer of indirection like strategy or factory pattern. Mockito’s static/constructor mocking feature is a compelling alternative and a handy tool to keep in your toolbox, even if it may not be the right way for the purists. In this post, we will show you how to leverage it. Note that a similar feature has long been present in PowerMock , but mockito’s design is arguably more convenient and easier-to-use. Setup Add mockito-inline dependency to your maven pom.xml (or the equivalent in your build system): <dependency> <groupId> org.mockito </groupId> <artifactId> mockito-inline </artifactId> <version> 3.8.0 </version> <scope> test </scope> </dependency> We will also add assertj and junit dependencies. See pom.xml for a complete example. Mocking Static Methods To mock static methods on Foo class, simply call mockito’s mo",
+      "date": "2021-03-07"
+    }
+  ]
+}

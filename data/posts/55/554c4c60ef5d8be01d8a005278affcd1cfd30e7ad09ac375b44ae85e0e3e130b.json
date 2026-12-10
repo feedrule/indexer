@@ -1,0 +1,23 @@
+{
+  "url": "https://c-for-dummies.com/blog/?feed=rss2",
+  "posts": [
+    {
+      "link": "https://c-for-dummies.com/blog/?p=7916",
+      "title": "Comparing Without a Conditional Statement",
+      "description": "Difficulty: ★ ★ ★ ★ The challenge for last month’s Exercise was to generate repeated output without using a looping statement. The solution is to use recursion, though this choice is obvious only to experienced programmers who know about recursion. The challenge for this month’s exercise is far more devious, hence the four stars. A conditional statement in C programming is one that evaluates two expressions. The common one is the if keyword, but the ?: operator also counts. Mixed in are the comparison operators: ==, !=, <, >, <=, and >=. It’s also possible to use if or ?: with a single expression, providing that the expression evaluates TRUE (non-zero) or FALSE (zero). Your task is to write a program that generates a random value, 0 through 99. The program then outputs whether the value is odd or even without using any of the standard comparison tools. Here are a few sample runs from my solution: The value 86 is even The value 19 is odd The value 44 is even The value 19 is odd Working",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://c-for-dummies.com/blog/?p=7906",
+      "title": "Am I Bad at Binary Fractions?",
+      "description": "Short answer: No, I’m not bad at binary fractions. As was explained in the comments from last week’s Lesson , I miscopied the AND mask from a previous lesson, using 0x00EFFFFF instead of 0x007FFFFF. Turns out, everything is okay with my translation; once this error is addressed, my translated output matches. As a review, here is the output from my incorrect code that attempts to generate the binary fraction for 0.825: 0.110 1 00110011001100110011 And here is how this value is stored inside the binary32 format used for a float in C: 0.110 0 00110011001100110011 Yes, that one red digit is due to the ineffective mask in my binout() function. The way the fraction is stored is correct and it matches what I came up with. Once corrected, as shown in the following code, everything works properly. 2026_11_28-Lesson.c #include <stdio.h> #include <stdlib.h> /* output binary representation of the fraction */ void binout(unsigned b) { int x,exponent; /* extract exponent */ exponent = b & 0x7F800000",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://c-for-dummies.com/blog/?p=7895",
+      "title": "Binary Fraction Comparison",
+      "description": "Binary fractions are nutty, yet they’re an important part of understanding how real numbers are stored in a computer. Continuing from last week’s Lesson , here I compare my results of fraction translation with values stored in the binary32 format used by the computer. Doing so requires some manipulation — and some assistance from our old pal, the C language union. The problem with comparing my binary fraction interpretation with what’s present in a real number’s bit pattern is that the bits in the binary32 format are shifted based on an exponent value. Further, the leading ‘1’ is removed from the resulting number. (The leading 1 bit is “assumed” in this format.) For example, here’s output for the fraction 0.375 from the code presented in last week’s Lesson: Enter a positive decimal: 0.375 0.011 The value 0.375 is stored in the binary 32 format as this bit pattern: 00111110110000000000000000000000 Figure 1 shows how these bits sort out. Figure 1. How the fraction is extracted from the b",
+      "date": "2026-11-21"
+    }
+  ]
+}

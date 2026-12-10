@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.daniel-baumann.ch/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.daniel-baumann.ch/posts/20261122-1.html",
+      "title": "Debian: Modernizing iperf/iperf3 and introducing fireperf",
+      "description": "Recently I spend some time on modernizing the packaging of the Internet Protocol bandwidth measuring tools iperf and iperf3 in Debian, as well as uploading fireperf to Debian. Modernizing iperf TL;DR: If you want to run your own iperf server, run sudo apt install -yU iperf-server and you’re done Previously, src:iperf only built iperf . If you wanted to run an iperf server, you had to do it on your own, i.e. there was no systemd service for that. Apart from tidying the Debian package , src:iperf now builds the new iperf-client and iperf-server packages, the latter contains the systemd and ufw integration. iperf-server runs with a dynamic systemd user and systemd service hardening . The iperf package is now a transitional package, that also cleans up any leftovers from before the package split into iperf-client and iperf-server (e.g. when upgrading from trixie to forky ). For historical reasons, iperf2 is packaged in debian as iperf , not iperf2 . Now the iperf packages have provides for",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://blog.daniel-baumann.ch/posts/20260626-1.html",
+      "title": "Debian: Linux Vulnerability Mitigation (PACKET_EDIT_MEME.c)",
+      "description": "The Linux local root exploit of today’s news is PACKET_EDIT_MEME.c [ CVE-2026-46331 ] which is also known as pedit COW. This vulnerability has been fixed as of linux 7.1~rc7 , but also fixed in trixies 6.12.94-1 as well as testing/unstable 7.0.13-1. If you run an older or different kernel you might want to mitigate the vulnerability until you can update and reboot affected systems. The vulnerability can be mitigated by unloading and blocking the act_pedit module, linux-vulnerability-mitigation as of 20260629-1 (uploaded to sid, trixie-fastforward-backports and people.debian.org/~daniel ) does that automatically for you.",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://blog.daniel-baumann.ch/posts/20260520-1.html",
+      "title": "Debian: Linux Vulnerability Mitigation (PinTheft)",
+      "description": "Following the series of various Linux exploits of the last three weeks, the bug of today is PinTheft [ CVE-2026-43494 ] which is local root privilege escalations. The vulnerability can be mitigated by unloading and blocking rds modules, linux-vulnerability-mitigation as of 20260519-1 (uploaded to sid, trixie-fastforward-backports and people.debian.org/~daniel ) does that automatically for you. Updates: default Debian kernels (bullseye, bookworm, trixie, and testing/unstable, experimental) are not directly affected because autoloading of the rds modules is disabled by rds-Disable-auto-loading-as-mitigation-against-local.patch Added references to CVE-2026-43494",
+      "date": "2026-05-20"
+    }
+  ]
+}

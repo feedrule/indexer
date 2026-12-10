@@ -1,0 +1,23 @@
+{
+  "url": "https://logicgrimoire.wordpress.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://logicgrimoire.wordpress.com/2026/10/23/drawing-pretty-pictures-with-the-scheme-prelude-and-other-ideas/",
+      "title": "Drawing Pretty Pictures with the Scheme Prelude, and Other Ideas",
+      "description": "Yesterday (really, over the last couple of days), Opus 5.5 and I implemented a nice little web REPL for interacting with my Scheme Prelude. It is especially fun, because the web REPL is a Crumby App, so it gets an MCP “for free,” to which we added some commands that allow other AI assistants (e.g., Claude) to write Scheme code, send it to the REPL for evaluation, and see the results. The coolest part is that, because the Prelude already included some code for generating XML and SVG, we immediately added support at the REPL for displaying SVGs. And from there we jumped right into drawing some Hilbert curves, and then graphs! It turns out Claude knows all the common graph drawing algorithms, including Harel , Kamada-Kawai , various spring-based ones, etc., and was happy to implement them all. So now we have a web REPL where we can draw beautiful things with code! I am extremely pleased with it. (Oh, and it also added some graph coloring, a simple greedy algorithm, but we’ll get it using",
+      "date": "2026-10-23"
+    },
+    {
+      "link": "https://logicgrimoire.wordpress.com/2026/10/20/hardening-the-trust-base-of-prover-a-simple-proof-checker-over-the-natural-numbers/",
+      "title": "Hardening the trust base of PROVER, a simple proof checker over the natural numbers",
+      "description": "Yesterday, I was pleased to discover that SYNERGY (in its GLM aspect) was not able to find any holes or weaknesses in the kernel of PROVER , our Scheme Prelude module that implements a simple proof checker over the natural numbers . Although Opus 5.5 denied me three times when asked to perform similar duties, it was willing, in the end, to at least read the analysis performed by SYNERGY and to implement the (hopefully small, non-kernel) fixes described therein. One was about the naming of assumptions, and another about introducing errors into the “pin” file, which the “independent checker” test pass uses to verify a proof separately during testing. Now that these improvements are going in, and we’ve done this additional round of testing and hardening, we can feel reasonably sure for the moment that our proof checker’s kernel is working as expected. This feeds nicely into my current project of reading the checker’s trust base, looking for: 1) flaws, obviously; 2) infelicities in languag",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://logicgrimoire.wordpress.com/2026/10/13/adding-conservative-definitions-to-the-core-of-prover/",
+      "title": "Adding Conservative Definitions to the Core of PROVER",
+      "description": "We continue to make progress on PROVER. Yesterday, we added proofs for the irrationality of the square root of 2, and for Gauss’s sum formula. We also started work on “conservative definitions,” whereby we can write recursive procedures and predicates without expanding the “trust base” of the prover. Currently, for example, the proof of Gauss’s sum formula introduces a procedure SUM-TO into the trust base. Our existing proof of Euclid’s infinite primes result also introduced a number of such procedures. This is awkward for obvious reasons. We would like, as we go about proving theorems, to know that the core machinery of our prover is the only code that needs to be trusted, and that everything outside that core is able to be checked by the core separately, rather than blindly accepted into the core for purposes of accomplishing the proof. To resolve this in PROVER, we allow the user to register conservative definitions of the following types: simple recursive definitions on numbers, an",
+      "date": "2026-10-13"
+    }
+  ]
+}

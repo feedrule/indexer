@@ -1,0 +1,23 @@
+{
+  "url": "https://agrim123.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://agrim123.github.io/posts/your-logs-are-lying-to-you.html",
+      "title": "Your logs are lying to you",
+      "description": "Well, not intentionally . But when you have hundreds of services writing freeform strings to stdout, the signal gets buried, and you end up debugging the logging system instead of the actual problem. Every service your team ships generates logs. The auth service logs token validations. The payment service logs charge attempts. The background worker logs job completions. Your API gateway logs every request in and out. By the time you have a handful of services in production, you’re looking at millions of log lines a day, and most of them are noise . The problem isn’t volume, but that the logs were never designed to be queried across a distributed system. They were designed for a world that no longer exists. What your system is actually generating Open any application log in production, and you’ll typically see something like this: You might have JSON logs, still the problem remains the same. 2025-03-04T11:22:07.341Z INFO user session resumed uid=u_9f3c ip=10.0.4.17 region=ap-south-1 202",
+      "date": "2026-03-16"
+    },
+    {
+      "link": "https://agrim123.github.io/posts/kafka-removing-zookeeper.html",
+      "title": "Why is Zookeeper being removed from Kafka?",
+      "description": "If you need a primer on Apache Kafka, I recommend reading Kafka 101 Kafka needed Zookeeper until the community decided to implement their self-managed solution, KIP-500 . The idea was to implement a self-managed metadata Quorum based on Raft protocol. Kafka uses ZooKeeper to store its metadata about partitions and brokers and elect a broker to be the Kafka Controller. Zookeeper had to be deployed as a three-node cluster separately to manage the main Kafka Cluster. Whenever any update in metadata needs to be transmitted from the Controller Node to other nodes, it might be possible for these changes to diverge from what is stored in Zk as compared to what is stored in the Controller’s memory. In the above figure, on the left side, the orange node loads its state from Zookeeper after being elected controller. All the brokers interact with Zookeeper during their lifetime, pushing and pulling changes. On the right side, we see the Zookeeper nodes being replaced by 3 Kafka Controller nodes w",
+      "date": "2025-01-04"
+    },
+    {
+      "link": "https://agrim123.github.io/posts/delayed-message-support-in-kafka.html",
+      "title": "Implementing delayed message support with Apache Kafka",
+      "description": "What if you want to put a message in Kafka and want to consume it after some time, without stopping your consumer or polling and re-pushing again and again? Apache Kafka is a distributed, horizontally scalable, partitioned, fault-tolerant, replicated commit log service, which works great as a queue/message broker/database for in-order retrieval . There are a lot of protocols which support this functionality, for example, Celery and even natively on brokers example, RabbitMQ , but for Kafka there exists no such plugin/protocol. In this article, we explore how we can build a system that can help us schedule a job at a later time (or delayed by a few seconds/minutes/hours). This can be the use case for retries in a system, backoffs, and many more. The building blocks Let’s visualize our use case, we want to delay a message M by N seconds which should be picked by service S after N seconds with Kafka as the underlying broker. We need a black box into which you put this message M with a del",
+      "date": "2024-07-15"
+    }
+  ]
+}

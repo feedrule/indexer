@@ -1,0 +1,23 @@
+{
+  "url": "https://ib-krajewski.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://ib-krajewski.blogspot.com/2026/07/using-some-modern-c-features-to-avoid.html",
+      "title": "Using some modern C++ features to avoid macros",
+      "description": "Recently I had an opportunity to use some non-obvious C++ language features, which in those days doesn't happen that often to me. 😞 To be frank, lately I'm doing more QML and JavaScript programming than pure C++, so I was more than happy to be able to jump into the challenge. The (arguably small) problem I had, was that I had to define a seemingly endless amount of callback functions all doing basically just the same thing: auto callb = [this](std::expected<uint32_t, ErrCode> result) -> void { if (result.has_value()) { emit okNotification(result.value()); logCallback(\"BlaBlaCallback \" + std::to_string(result.value())); } else { emit errorNotification(std::to_underlying(result.error())); logCallback(\"BlaBlaCallback ERROR: \" + std::to_string(std::to_underlying(result.error()))); } }; As you can see, I was working with Qt and I used their signal/slot mechanism. In this context the emit clause sends a signal to all parties that subscribed for it. So basically we need a callback that looks",
+      "date": "2026-07-16"
+    },
+    {
+      "link": "https://ib-krajewski.blogspot.com/2025/08/whats-fuss-about-template-for-and.html",
+      "title": "What's the fuss about template for and :expand: in C++26?",
+      "description": "As reflection was (lately) voted into the C++ language* and we can see more and more blog posts about its usages and advantages**, one cannot help noticing the ubiquitous usage of some obscure expand construct while it is always stated that the template for statement cannot be used at the moment. What's that all about? I was wondering about that for a couple of months, so at last I decided to have a look at it, because I just cannot stand situations where I don't understand something about our beloved C++. 🙂 But to be able to understand this problem, we need at least some basic knowledge of the design of the reflection mechanism in C++26. Thus we will start just with that. 1. General syntax for reflection So, the P2996R13 revision of the Reflection proposal states that following (minimal set of) constructs will be added to C++: - the representation of program elements via constant-expressions producing reflection values (reflections for short) of an opaque type std::meta::info , - a re",
+      "date": "2025-08-21"
+    },
+    {
+      "link": "https://ib-krajewski.blogspot.com/2022/11/why-qt-containers-and-do-we-them.html",
+      "title": "Why Qt containers? And do we ❤️ them?",
+      "description": "I have read the following post titled \"I ❤️ Qt containers! :)\" on the Qt Development mailing list and found it extremely interesting. It is written by Volker Hilsheimer , the current chief maintainer of the Qt project, and elaborates on some design principles Qt libraries are using. The post was was written as a response to more general question of why isn't Qt switching to standard C++ library containers. I hope nobody gets offended that I repost it here - I do it because not everyone can read the archives. I'd also like to be able to find it for myself in case I'd like to ponder on Qt containers and their design. So happy reading (emphasizings and formattings are all mine): \" .... Historically, STL implementations were unusable and unreliable for cross platform development (we supported HP-UX, AIX, SGI, Sun back in those days), and generally incomplete (only a few associative containers pre-C++11). So, 30 or 20 years ago, or perhaps up to C++11 and until we could drop commercial Unix",
+      "date": "2023-01-06"
+    }
+  ]
+}

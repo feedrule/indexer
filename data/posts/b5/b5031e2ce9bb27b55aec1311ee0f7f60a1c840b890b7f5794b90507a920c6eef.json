@@ -1,0 +1,23 @@
+{
+  "url": "https://vitaut.net/index.xml",
+  "posts": [
+    {
+      "link": "https://vitaut.net/posts/2026/complete-to-chars/",
+      "title": "A complete floating-point to_chars in 18 kB",
+      "description": "vitaut.net https://vitaut.net/posts/2026/complete-to-chars/ - libstdc++'s floating-point std::to_chars , every format and precision for float through long double , adds about 256 kB to a statically linked binary. Żmij does the same job in about 18 kB, and formats shortest double s about 7x faster in the benchmark below. std::to_chars for floating point has been in the standard since C++17. It is the low-level, locale-independent, non-throwing primitive that everything else ( std::to_string , std::format , your favorite logging library) is supposed to build on. It took years to land in the major standard libraries, some cases are still not handled correctly, and where it does exist it is more bloated than you might expect for printing a number. So I implemented the whole thing, correctly rounded, in Żmij, a Slavic dragon, because the naming convention in this field is not negotiable. It fits in one source file and two headers, one for the core library and one for the to_chars API, and d",
+      "date": "2026-08-18"
+    },
+    {
+      "link": "https://vitaut.net/posts/2026/yy-dtoa/",
+      "title": "The fastest double-to-string algorithm you’ve never heard of",
+      "description": "vitaut.net https://vitaut.net/posts/2026/yy-dtoa/ - Żmij , the binary-to-decimal conversion library I wrote about a few posts back , started as an optimized port of Schubfach. Later I switched its core to a different algorithm, defined in yy_double.c from yyjson by ibireme . It has no paper, no name beyond the file it lives in (I'll refer to it as yy), and almost no public profile outside the JSON performance crowd. It also happens to be one of the fastest dtoa implementations. This post is a tour of yy through a small visualization, with a close look at one boundary case. Where yy fits in yy is in the Schubfach family. The shared idea, which I covered in an earlier post , is to find the shortest decimal $\\sigma \\cdot 10^{e_{10}}$ that round-trips back to a binary float $v$ by intersecting $v$'s rounding interval with decimal grids of various spacings, and picking the coarsest grid that still has a tick in the interval. yy's trick is doing this very cheaply. The whole algorithm runs on",
+      "date": "2026-08-10"
+    },
+    {
+      "link": "https://vitaut.net/posts/2026/every-float/",
+      "title": "Every float on one page",
+      "description": "vitaut.net https://vitaut.net/posts/2026/every-float/ - In my previous post about Żmij , a high-performance binary-to-decimal floating-point conversion library, I drew a small diagram of a rounding interval around a single floating-point value. That worked well enough for the local picture, but it doesn't say much about the global one. Where do the irregular intervals at powers of two come from? What does the subnormal range actually look like? And how do the binades (the $[2^e, 2^{e+1})$ slices of the real line on which all FP numbers share an exponent) fit together? So I tried to draw that instead: the entire set of representable numbers, laid out so the interesting structure is visible at a glance. A small format that is actually used To draw all the floats you really need a small format. Luckily small formats have recently escaped the textbook: 8-bit floating-point formats are now used in production for AI training and inference. The one we will look at here is E4M3 : 1 sign bit, 4",
+      "date": "2026-05-02"
+    }
+  ]
+}

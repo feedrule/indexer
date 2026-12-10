@@ -1,0 +1,23 @@
+{
+  "url": "https://www.juliendesrosiers.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.juliendesrosiers.com/2026/03/11/track-web-page-views-with-prometheus.php",
+      "title": "Track Web pageviews with Prometheus",
+      "description": "I wanted to try my new Prometheus setup with some useful data, and since I want to learn how to use Prometheus, I thought it would be fun and useful to do this. In case you're not familiar with it, Prometheus is a server app that gathers metrics in a database. Metrics that are then displayed in some specialized web app such as Grafana (the most popular for this usage). I won't go into details of how to install prometheus, since this can be found in many places on the Web. The JavaScript Here's the JS code I've put on all my pages (in all.js at the top): const worker = new Worker('/javascripts/worker.js'); worker.postMessage({ page: window.location.pathname }); and here's the content of my worker.js : self.onmessage = async (e) => { const { page } = e.data; await fetch('/prom_collector.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: page }), keepalive: true, // survives page unload }); }; BTW, why use JavaScript and not the backend (P",
+      "date": "2026-03-11"
+    },
+    {
+      "link": "https://www.juliendesrosiers.com/2025/04/05/minimum-viable-oauth2-login-with-php.php",
+      "title": "Minimum viable OpenID Connect with PHP",
+      "description": "As we've seen in a previous post , you can install your own SSO, using Keycloak. In this post, we'll see how you can connect to that SSO using only one page of PHP. The dependencies Install these composer packages: composer install stevenmaguire/oauth2-keycloak composer install firebase/php-jwt The code Put this in your index.php at the root of your publicly-available web folder: <?php require 'vendor/autoload.php'; use Stevenmaguire\\OAuth2\\Client\\Provider\\Keycloak; use Firebase\\JWT\\JWT; use Firebase\\JWT\\JWK; // error_reporting(E_ALL); // ini_set('display_errors', 1); ini_set('session.gc_maxlifetime', 1440); ini_set('session.cookie_lifetime', 0); ini_set('session.cookie_secure', 1); ini_set('session.cookie_httponly', 1); session_start(); $keycloak_base_url = 'https://sso.yourdomain.com'; $realm_slug = 'family'; $jwksUrl = \"$keycloak_base_url/realms/$realm_slug/protocol/openid-connect/certs\"; $provider = new Keycloak([ 'authServerUrl' => $keycloak_base_url, 'realm' => $realm_slug, 'clie",
+      "date": "2025-04-05"
+    },
+    {
+      "link": "https://www.juliendesrosiers.com/2025/03/22/host-keycloak-server.php",
+      "title": "Host your own Keycloak SSO",
+      "description": "First, you'll need Keycloak. Server specs requirements I'm installing this on Ubuntu 24.04. Look at this page for more details . TL;DR: Have at least 2 vCPU and 2 GB of RAM for a start. Installing Keycloak First need to install the dependencies Start here: https://www.keycloak.org/getting-started/getting-started-zip Basically you'll: # install software sudo apt install openjdk-21-jdk wget unzip -y # get keycloak wget https://github.com/keycloak/keycloak/releases/download/26.1.4/keycloak-26.1.4.zip unzip keycloak-26.1.4.zip cd keycloak-26.1.4 # execute keycloak: # WARNING: this is the development version of keycloak. # DO NOT USE this in production. bin/kc.sh start-dev # When we're ready we'll use this instead: # bin/kc.sh start Now you cana take a look at your host, on port 8080: http://<your-hostname-or-ip>:8080 If you see something like this, that's a good sign: But we won't do the bootstrap-admin command just yet. First, let's make our setup more production-ready instead. TLS You'll",
+      "date": "2025-03-22"
+    }
+  ]
+}

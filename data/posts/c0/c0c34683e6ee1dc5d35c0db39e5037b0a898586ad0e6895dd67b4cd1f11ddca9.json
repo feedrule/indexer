@@ -1,0 +1,23 @@
+{
+  "url": "https://paneflow.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://paneflow.dev/blog/agent-status-osc-7501",
+      "title": "Agent status in Paneflow: from screen rules to OSC 7501",
+      "description": "Since Paneflow 0.17.7 , the sidebar takes an agent's turn state from exactly one place: a status the agent writes into its own terminal. An agent that stops for a permission writes a sequence of this shape (the example comes from the spec): ESC ] 7501 ; state=blocked:kind=permission:app=terraform:msg=QXBwbHkgMyB0byBhZGQs... ESC \\ The usual assumption is that a tool running agents has to watch them from the outside: match the spinner, spot the permission prompt, notice the input box came back. I built that, several times, and deleted it. My position now is that the turn state belongs to the agent, the only process that actually knows it, and that the terminal's job is to carry the declaration without guessing. This is what ships in Paneflow 0.19.0. It covers the agents that emit OSC 7501: Claude Code from v2.1.295, and Codex, which merged support in openai/codex#52725 and #54114 in October. An agent that declares nothing gets no turn state, on purpose. The post follows one Claude Code t",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://paneflow.dev/blog/libghostty-windows",
+      "title": "libghostty-vt on Windows: replacing Alacritty in Paneflow 0.8.1",
+      "description": "About version 0.8.1. This article records the Windows migration in July 2026. The terminal.backend settings below apply to that release. Paneflow 0.19.1 uses Ghostty on all shipped platforms and no longer includes Alacritty. For setup today, see the Windows installation guide . Paneflow 0.8.1 made libghostty-vt the default terminal engine in the official Windows x64 build. New sessions used Ghostty when terminal.backend was omitted or set to auto . The migration followed Linux support in Paneflow 0.8.0 . It changed how Paneflow interpreted terminal output and encoded input, while keeping ConPTY for the shell connection and GPUI for rendering. ConPTY connects the shell, Ghostty interprets the terminal Paneflow opens a Windows pseudoterminal through portable-pty , which uses ConPTY. It passes the shell's UTF-8 output to libghostty-vt . The engine interprets terminal sequences and maintains the screen, cursor, and scrollback. It also handles Unicode characters, line wrapping, text reflow",
+      "date": "2026-07-21"
+    },
+    {
+      "link": "https://paneflow.dev/blog/libghostty-linux",
+      "title": "libghostty-vt on Linux: replacing Alacritty in Paneflow 0.8.0",
+      "description": "Historical announcement (Paneflow 0.8.0). This article describes Paneflow 0.8.0. Its instructions and media belong to that period. Paneflow 0.19.1 uses Ghostty on all shipped platforms, with no Alacritty fallback; the old terminal.backend options below are not current troubleshooting advice. See current Linux installation . Paneflow 0.8.0 now uses libghostty-vt for every new terminal session in standard Linux builds. With terminal.backend left on auto , Linux x86_64 and ARM64 builds select Ghostty by default. This changes the engine that interprets VT data and maintains terminal state, not the workspace around it. Paneflow still owns the PTY, process lifecycle, GPUI renderer, panes, sessions, agent state, diffs, and persistence. macOS and Windows continue to use Alacritty. Ghostty joins Paneflow at the VT engine layer Until Paneflow 0.7.x, terminal sessions were built around the Rust crate alacritty_terminal 0.26. That engine handled escape sequences, the grid, scrollback, input modes,",
+      "date": "2026-07-18"
+    }
+  ]
+}

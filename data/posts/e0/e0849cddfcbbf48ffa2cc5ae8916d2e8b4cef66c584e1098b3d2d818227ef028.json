@@ -1,0 +1,23 @@
+{
+  "url": "https://eradman.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://eradman.com/posts/freebsd-provisioning.html",
+      "title": "FreeBSD Provisioning",
+      "description": "Rather than attempting to overcome limitations of the native FreeBSD installer, it is often much easier to provision systems using a script that may be fetched over HTTP and started from a ramdisk image . This approach is more flexible and straightforward to maintain because each stage executes only the steps required for a particular environment. set -eu mirror = \" http://ai.lan/pub/FreeBSD/releases/amd64/amd64/15.1-RELEASE \" efi = \" /mnt/efi \" root = \" /mnt/root \" rdev = \" nda0 \" # sysctl kern.disks for step in ${ * :- 1 2 3 4 5 } ; do case $step in 1 ) # Partition, format, mount ;; 2 ) # Extract base, install boot loader, write fstab ;; 3 ) # Set timezone, set pkg(8) repo ;; 4 ) # Configure chroot ;; 4+ ) # Final configuration ;; 5 ) # Reboot ;; esac done",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "http://eradman.com/posts/freebsd-pxe-rd.html",
+      "title": "Custom FreeBSD Network-Boot Ramdisk",
+      "description": "Automating a FreeBSD install by fetching a ramdisk image over TFTP can be dramatically improved by building a smaller image. loader.efi 0.7 MB kernel.gz 11.0 MB tmpfs.ko.gz 0.6 MB zfs.ko.gz 1.6 MB mfsroot.gz 26.5 MB By building a custom PXE-boot image we can build a completely custom installer, or use it for system repair.",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "http://eradman.com/posts/vis-editor.html",
+      "title": "The Vis Editor",
+      "description": "Vim/Vim Classic/Neovim provide indispensable improvements over Vi, but they are also massive, and one could spend years finding new features and adjustments in :help . Vis is an editor that is very capable yet the entire user interface can be summarized in about 1000 lines.",
+      "date": "2026-10-16"
+    }
+  ]
+}

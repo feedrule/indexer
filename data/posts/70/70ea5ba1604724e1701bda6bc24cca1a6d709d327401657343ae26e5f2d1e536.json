@@ -1,0 +1,23 @@
+{
+  "url": "https://www.texdev.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.texdev.net/2026/12/03/appending-values-to-keyvals",
+      "title": "Appending values to keyvals",
+      "description": "The LaTeX team have recently extended the keyval implementation in expl3 so that it understands the idea of appending (or adding) to keyvals using the syntax <key> += <value> . A few packages on CTAN use expl3 for key definition and set up their own methods for appending to keys, by creating a pair of keys <key> and <key>+ . We’ve continued to support those (with a few wrinkles ), but it’s now easy to use the build-in abilities. For most keys, programmers won’t need to do anything: anything that sets a tl , clist , int , dim or skip variable will ‘just work’. For other keys, it’s easy to add dedicated code with .append_method:n , which I’ve already done for siunitx : \\keys _ define:nn { siunitx } { input-uncertainty-signs .code:n = { \\tl _ set:Nn \\l _ @@ _ input _ uncert _ sign _ tl { #1 } \\tl _ map _ inline:nn { #1 } { \\tl _ if _ in:NnF \\l _ siunitx _ number _ input _ sign _ tl { ##1 } { \\tl _ put _ right:Nn \\l _ siunitx _ number _ input _ sign _ tl { ##1 } } } } } ... \\IfExplAtLeastT",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://www.texdev.net/2026/09/07/ltx-talk-progress",
+      "title": "ltx-talk: Progress",
+      "description": "The ltx-talk class has now reached v0.6, and we recently ran a workshop at DocEng’26 focussing on accessible presentations using ltx-talk . New features continue to be added, still focussing at the moment on tagging and content, with design something that needs attention as kernel tools develop. Recent additions include breakable frames (for auto-generated content), appendices, frame reuse and footnote support. More people are picking up ltx-talk due to real pressure to produce tagged slides, and with kernel development too, we are now getting pretty good results for a large number of sources. Work is of course continuing, with the issue list collecting up ideas that will hopefully be sorted over time.",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://www.texdev.net/2025/09/22/moving-on-from-achemso",
+      "title": "Moving on from achemso",
+      "description": "The achemso package has provided the standard BibTeX styles following the American Chemical Society (ACS) guidelines since before I started using LaTeX. I’ve looked after achemso since 2008, and took it from a simple BibTeX .bst to a bundle including submission class, a demo document and other goodies. I started the class many years ago, and with hindsight some of it was not such a great plan. More importantly, the ACS have never used LaTeX in production, which has always meant that using a dedicated class was a bit awkward: getting things into a specific class only for them to strip that out again. I’ve therefore recently agreed with the ACS to move from a dedicated class to a simple template, now available on GitHub and soon to appear on the ACS website. Authors can then simply use article with minor adjustments and get something that is suitable for production. At the same time, classical BibTeX styles, whilst still widely used, are better replaced by biblatex methods. That opens up",
+      "date": "2025-09-22"
+    }
+  ]
+}

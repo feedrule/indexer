@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.goeswhere.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://blog.goeswhere.com/2026/02/quooker-cube/",
+      "title": "Failed Quooker Cube",
+      "description": "I received a failed Quooker Cube chiller unit. Upon connection to power, nothing would happen; no lights, no sounds. Slightly weird board layout, with the main voltage conversion \"primary\" situated a significant distance from the mains input \"power supply\": Investigation revealed the voltage on the secondary capacitors was only around one volt. The rectification diodes test fine. Investigating the feedback circuit, I noticed that the diode in red is short circuit; 0 Ohm in both directions. Verified out of circuit. I believe this is D5 for the AP3983R , acting as the main power supply for the chip, from the feedback winding, after R1/R2 provide the bootstrap. By failing, it's pulling the feedback pin high, resulting in limited switching? Removing the diode appears to have improved matters, but I await a replacement before claiming a full fix.",
+      "date": "2026-02-22"
+    },
+    {
+      "link": "https://blog.goeswhere.com/2019/10/spooky-exit/",
+      "title": "Spooky Exit At A Distance",
+      "description": "I am personally opposed to async , futures, promises; whatever you call it. It is almost never appropriate for application or library development, yet widely proposed as a good solution to problems. It also has an almost amusingly terrible history of integration and transition into ecosystems. I plan to explain my complaints properly in a future post. But, we still use it. Let's look at a specific example, in node , which I call \"Spooky Exit At A Distance\". Here, we have possibly the simplest async node application, with the \"logging prelude\" we're going to be using: async function main() { return 5; } main() .then((r) => console.log('returned:', r)) .catch((e) => console.error('erroh!', e)) .finally(() => console.log('application complete!')); This prints the return value ( 5 ), and the application complete! . (This \"prelude\" is here because you can't use await at the top level in node , which is mighty inconvenient here, but I'm sure they have their reasons.) Let's add some \"real\" wo",
+      "date": "2026-02-22"
+    },
+    {
+      "link": "https://blog.goeswhere.com/2017/02/seccomp-tool/",
+      "title": "Playing with prctl and seccomp",
+      "description": "I have been playing with low-level Linux security features, such as prctl no new privs and seccomp . These tools allow you to reduce the harm a process can do to your system. They're typically deployed as part of systemd, although the default settings in many distros are yet to be ideal . This is partly because it's hard to confirm what a service actually needs, and partly because many services support many more things than a typical user cares about. For example, should a web server be able to make outgoing network connections? Probably not, it's accepting network connections from people, maybe running some code, then returning the response. However, maybe you're hosting some PHP that you want to be able to fetch data from the internet? Maybe you're running your web-server as a proxy? To address these questions, Debian/Ubuntu typically err on the side of \"let it do whatever, so users aren't inconvenienced\". CentOS/RHEL have started adding a large selection of flags you can toggle to f",
+      "date": "2026-02-22"
+    }
+  ]
+}

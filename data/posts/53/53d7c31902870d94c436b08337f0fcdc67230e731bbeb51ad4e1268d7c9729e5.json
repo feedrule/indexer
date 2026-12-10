@@ -1,0 +1,23 @@
+{
+  "url": "https://ourcraft.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://ourcraft.wordpress.com/2026/02/18/remap-that-copilot-key/",
+      "title": "Remap that copilot key",
+      "description": "My new laptop has a copilot key instead of a right ctrl key. When you press the copilot key it emits left shift + left Windows key + F23. I wanted to map that back to ctrl in Ubuntu 24.04. Here’s how I did it: # Step 1 - change perms & groups for /usr/local/src sudo groupadd --users=MYUSER usr-local-src # Reboot to pick up group changes, then... groups # Verify I'm in the new group sudo chgrp usr-local-src /usr/local/src sudo chmod g+w /usr/local/src cd /usr/local/src # Step 2 - Build keyd from source git clone https://github.com/rvaiya/keyd cd keyd make && sudo make install sudo systemctl enable --now keyd # Step 3 - configure keyd cat <<- EOF | sudo tee -a /etc/keyd/default.conf &> /dev/null [ids] * [main] # Maps copilot key leftshift+leftmeta+f23 = rightcontrol EOF sudo keyd reload References: https://github.com/rvaiya/keyd Thanks to Tom Anderson and bennofs for explaining a command line way to create a here doc as sudo .",
+      "date": "2026-02-19"
+    },
+    {
+      "link": "https://ourcraft.wordpress.com/2026/01/23/noisy-outlook-calendar-notifications-for-ubuntu-24-04/",
+      "title": "Noisy Outlook calendar notifications for Ubuntu 24.04",
+      "description": "[Updated 2/9/2026 with instructions to create a user-based systemd unit] My experience is that Outlook calendar events don’t make any sound in Ubuntu 24.04 even when configured in OWA. I’m not sure why. It’s fixed in Ubuntu 25.10 (and maybe 25.04), but I can’t go to those versions yet because of compatibility constraints. Here’s how I got sound working by listening to the dbus. 1. In Outlook web mail, go to General -> Notifications and make sure Notifications in Outlook is “On”. 2. In General -> Notifications -> Calendar, make sure event reminders are “On” and that the notification style is “Browser”. (When notification style is “Alert”, I don’t see dbus messages for the notifications.) 3. Create a noisy-calendar.sh script somewhere where you keep your local scripts, let’s say it’s in ~/bin: #!/bin/bash while read line; do if [[ \"$line\" == *\"Outlook\"* ]]; then /usr/bin/paplay /usr/share/sounds/sound-icons/trumpet-12.wav fi done < <(dbus-monitor \"interface='org.freedesktop.Notifications",
+      "date": "2026-01-23"
+    },
+    {
+      "link": "https://ourcraft.wordpress.com/2025/09/18/when-mozilla-firefox-hangs-on-the-print-preview-screen/",
+      "title": "When Mozilla Firefox hangs on the Print Preview screen…",
+      "description": "I’m running Mozilla Firefox, and twice now it’s gotten into a state where the print preview function hangs, making it so I can’t print to printer nor to PDF. (I can still cancel out of print and be back to the web page.) The first time I fixed the issue by uninstalling and reinstalling Firefox. But when the problem happened again this week, within a few months of last time, I wasn’t so keen to reinstall. Here’s how I fixed it: I went to about:config and turned off the “Open previous windows and tabs” setting, then exited the browser. When I loaded the browser again, the problem was gone.",
+      "date": "2025-09-18"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://snehankekre.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://snehankekre.com/posts/writing-to-google-sheets-through-a-browser/",
+      "title": "Writing to a Google Sheet from a script that only has a browser",
+      "description": "I keep a work queue in a Google Sheet: what is waiting on me, what I promised and by when, and what other teams owe. A script rebuilds it every hour from my email and chats. Other people can see the sheet, and I tick items off in it, so the script has to write to it without losing anything a person typed. The job runs unattended under macOS’s launchd. It has no Google API credentials for the account. What it has is a Chrome profile signed in to that account, which Playwright can drive headless. Every write goes through the same web interface a person uses, and that interface can put data in the wrong place without showing an error. How a tab got wiped On 5 November an earlier script imported a CSV into a tab with File > Import > “Replace current sheet”. It opened the sheet at the target tab’s URL, which ends in #gid=<tab id> , and ran the import. The target tab was hidden. Sheets can’t open a hidden tab by URL, so the page stayed on another tab without any error, and “Replace current s",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://snehankekre.com/posts/sheets-day-month-swap/",
+      "title": "A Google Sheet swapped the day and month in 521 of our dates",
+      "description": "At work I inherited a shared Google Sheet that tracks a few hundred customers through a sequence of steps. Each step has a date column, and several people have been typing into it since at least 2022. On my second day I wrote a script to count the steps finished each week, which meant reading those dates with code for the first time. Hundreds of them were in the wrong month, and nobody using the sheet could see it. What Sheets did with the dates people typed The spreadsheet’s locale was United States. The Sheets API reports it as \"locale\": \"en_US\" . I don’t know who set it or why. It may have been the default of whoever created the file. The locale decides how Sheets parses what you type into a cell, and in en_US a date is month first. Everyone who typed into this sheet writes dates day first. When someone typed 5/2/2025 meaning 5 February, Sheets parsed it as May 2, stored May 2, and gave the cell the format mm/dd/yyyy . The cell then displayed 05/02/2025 , the same characters the per",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://snehankekre.com/posts/whatsapp-on-windows-over-cdp/",
+      "title": "Reading WhatsApp on Windows through a debugging port",
+      "description": "I have a script that reads my work WhatsApp every 15 minutes and lists the messages still waiting on a reply. On a Mac it copies the app’s SQLite database, which keeps every message unencrypted . In November I had to make the same script run on Windows, for an always-on laptop. I built it in a Windows 11 virtual machine, and the Mac approach stopped working there. The way in was a debugging port on the running app. Opening it the documented way, with an environment variable, gave Microsoft Teams a debugging port too, and when Teams started first my script read Teams instead of WhatsApp. A registry value that names WhatsApp alone fixed it. On the Windows build I installed on 27 November 2026, the app keeps its data in IndexedDB, Chromium’s LevelDB-backed browser database, under LocalCache\\EBWebView\\Default\\IndexedDB in its package folder. After the first sync it was 18 MB. Chat names and ids were readable in those files. I searched them for 8 messages I knew had arrived between 18:00 an",
+      "date": "2026-11-30"
+    }
+  ]
+}

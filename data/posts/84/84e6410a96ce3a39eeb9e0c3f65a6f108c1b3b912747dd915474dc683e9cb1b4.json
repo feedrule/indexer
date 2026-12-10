@@ -1,0 +1,23 @@
+{
+  "url": "https://openengine.cc/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://openengine.cc/blog/ai-loves-to-produce-slop/",
+      "title": "AI Loves to Produce Slop: Giving Coding Agents an Understanding of Your Codebase",
+      "description": "AI loves to produce slop. Don't get me wrong. AI coding agents are incredible. They can implement features, fix bugs, write tests, and open pull requests faster than ever. But generating code quickly isn't the same thing as maintaining a healthy codebase. We've been experiencing this firsthand while building OpenEngine , an open-source platform for orchestrating AI coding agents. One particularly painful example is a Python file called api.py . At the time of writing, it's 4,776 lines long . That's a lot of code for one file. But the size isn't even the most frustrating part. The problem is that api.py has become a hub for our web application. It handles HTTP endpoints, conversations, streaming responses, thread management, approvals, and more. As we've had multiple AI agents working on different features, they keep finding reasons to modify this same file. One agent adds an endpoint. Another changes how conversations work. A third modifies approval handling. Suddenly, we're resolving",
+      "date": "2026-11-07"
+    },
+    {
+      "link": "https://openengine.cc/blog/test-the-real-thing/",
+      "title": "Why we test OpenEngine against the real thing, with no mocks",
+      "description": "Every piece of OpenEngine had tests. The CLI had tests, the daemon's auth had tests, the GitHub login had tests. Then we ran the whole thing the way a stranger would, from a clean machine, and oe connect gh failed with oe: authentication required . No test had put those pieces together. None of them ran the CLI against a daemon protected by a service token, and that is exactly how the guide tells you to run it. That is the argument for testing agent software against the real thing, and this post is about what that looked like for us and what it found. We are not finished. The benchmark described here runs end to end today, but there is more to build around it. What we run The benchmark starts a fresh Docker container with nothing in it but git, Node, the GitHub CLI, an editor and the coding agents. Then it follows a guide, one terminal command at a time, as a new user would: Clone OpenEngine's latest main , install it and start the daemon. Protect it with a token, open a tunnel so GitH",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://openengine.cc/blog/continuous-security-review/",
+      "title": "Using OpenEngine to continuously discover security vulnerabilities",
+      "description": "Agent capabilities are outstripping human abilities to keep up with security vulnerabilities and patching. In order to keep up, agents must be continuously penetration testing all software for vulnerabilities. Using OpenEngine, we set a budget and instruct agents to continuously penetration test our software in a loop. One agent investigates the public API surface. A different agent tries to disprove its findings with isolated reproductions. The final step turns confirmed findings into scoped GitHub issues that an engineer can pick up and rectify. The result we want is a repair queue. An issue should explain the affected interface, the conditions needed to trigger the problem and the demonstrated impact. A recurring report that nobody can act on would leave the important work unfinished. Start at the boundary For us, review starts with the code behind externally callable interfaces: the graph daemon's /api/v1 , the web API, login and OAuth callbacks, webhooks, tool handlers, streams an",
+      "date": "2026-10-21"
+    }
+  ]
+}

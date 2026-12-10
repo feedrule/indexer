@@ -1,0 +1,23 @@
+{
+  "url": "https://3perf.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://3perf.com/blog/hydration-mismatch/",
+      "title": "Hidden Cost of Hydration Mismatches",
+      "description": "Here’s a common but surprisingly obscure React performance issue that I keep seeing over and over: a single hydration mismatch on a page can take Largest Contentful Paint from green all the way to red. Refresher: what’s a hydration mismatch? Hydration is when React makes server-rendered DOM interactive, going over it, attaching all event listeners ( onClick etc) to the right DOM nodes, and executing useEffect s. Hydration mismatch happens when client-rendered DOM is different from server-rendered DOM – e.g.: function MyButton ( ) { if ( typeof window === 'undefined' ) return < div > Please wait for the app to load ... < / div > ; return < button onClick = { ( ) => console . log ( 'Clicked' ) } > Click me < / button > ; } In this situation, as React walks DOM, it expects to find a button and attach an onClick to it – but finds a div instead. This is a mismatch. Let’s talk about why this happens. To do so, here are three facts (some of which you may already know). Fact 1: Text Resizes Wh",
+      "date": "2026-06-27"
+    },
+    {
+      "link": "https://3perf.com/blog/chrome-throttling/",
+      "title": "Chrome DevTools Throttling Is Not Accurate",
+      "description": "I had several cases this year where someone complained about things being slow in Chrome with network throttling, but a test on a real network didn’t reproduce that. Here’s the explanation for “why” so I can link to it in the future. 12-second hero image A Framer client recently asked why a 20 kB hero image would take 12 seconds to load on a 3G connection. They attached a screenshot from Chrome DevTools: Upon investigation, it turned out that on a close-to-real 3G connection, the image would only take 300-500 ms to load: Sidenote: Close-to-real? This test used WebPageTest , which is the gold standard for network testing. Why such a large difference? Well: Chrome Doesn’t Emulate A Slow Network Well In the real world, the connection is usually slow for one of three reasons: Bandwidth: This is what people usually mean when they say “network speed”. A network with low bandwidth (say, 3G with 780 kbps) can only let so many network packets through every second (~65, if each is 1500 bytes). L",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://3perf.com/blog/packer/",
+      "title": "Performance Archaeology: Packer.js, a JS Minifier from 2004",
+      "description": "Back in 2018, when doing a performance audit for a client, I stumbled upon an unusually-looking piece of code: /*! * Head JS * Copyright Tero Piirainen * License MIT * Version 1.0.3 * * https://github.com/headjs/headjs */ eval ( function ( p , a , c , k , e , r ) { e = function ( c ) { return ( c < a ? '' : e ( parseInt ( c / a ) ) ) + ( ( c = c % a ) > 35 ? String . fromCharCode ( c + 29 ) : c . toString ( 36 ) ) } ; if ( ! '' . replace ( / ^ / , String ) ) { while ( c -- ) r [ e ( c ) ] = k [ c ] || e ( c ) ; k = [ function ( e ) { return r [ e ] } ] ; e = function ( ) { return '\\\\w+' } ; c = 1 } ; while ( c -- ) if ( k [ c ] ) p = p . replace ( newRegExp ( '\\\\b' + e ( c ) + '\\\\b' , 'g' ) , k [ c ] ) ; return p } ( '(7(n,t){\"1A 1B\";7 r(n){a[a.A]=n}7 k(n){m t=31 32(\" ?\\\\\\\\b\"+n+\"\\\\\\\\b\");c.19=c.19.29(t,\"\")}7 p(n,t){C(m i=0,r=n.A;i<r;i++)t.J(n,n[i],i)}7 Y(){m t,e,f,o;c.19=c.19.29(/ (w-|Z-|V-|E-|K-|F-|1C|1a-1C|1D|1a-1D)\\\\d+/g,\"\");t=n.2a||c.33;e=n.2b||n.L.1E;u.L.2a=t;u.L.2b=e;r(\"w-\"+t);p(i",
+      "date": "2025-03-23"
+    }
+  ]
+}

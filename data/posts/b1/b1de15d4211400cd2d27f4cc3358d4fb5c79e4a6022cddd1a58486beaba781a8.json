@@ -1,0 +1,23 @@
+{
+  "url": "https://lf3.gitlab.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://lf3.gitlab.io/blog/kmq-wal-rotation/",
+      "title": "KMQ: WAL retention-by-consumption, a timecode bus and a tape feed",
+      "description": "WAL rotation without a coordinator A design note on KMQ, a homelab message broker built from FIFOs, gawk and Kubernetes primitives. Earlier notes covered the original FIFO pipeline , the ring-buffer block policy , the out-of-band ACK sidecar and the dual-ACK feedback loop with TLS . The private OCI registry and pull-through cache sits behind all of them. The ACK note queued log rotation as future work. The TLS note listed unbounded log growth as one of the remaining boundaries: both append.log and processed.log grew forever, the CRD had retention fields and the implementation was not in tree. This note closes that boundary for append.log and is honest about the part still deferred. It covers two planes of the same work. The mechanism, which is what was built and why, with Kleppmann as the conceptual frame. And the versatility, which is the claim that retention-by-consumption is a deliberate feature rather than a limitation, shown by two unrelated use cases running on the one mechanism.",
+      "date": "2026-05-31"
+    },
+    {
+      "link": "https://lf3.gitlab.io/blog/k8s-image-pulls-without-internet/",
+      "title": "Pulling container images on a node that has no internet",
+      "description": "Fifth in the KMQ series. Second in the homelab infrastructure subseries that runs alongside it. Previous in KMQ: the broker from primitives , the ring buffer and backpressure , the ack sidecar retry loop , the TLS sidecar loop . Previous in infra: a private OCI registry and a pull-through cache . The infra post set up a private registry on a LAN host and a cache for three public registries on the segment router. Both were exercised from a workstation with full internet access. This post extends the same substrate to a kubernetes worker that has none. What this is A two-segment cluster. The control plane sits in the outer segment with internet access. The worker sits in the inner segment behind a default-deny firewall rule. That rule is the point: anything scheduled to that worker, including anything compromised, cannot reach the public internet. The worker still runs pods that reference public registries. registry.k8s.io/coredns/coredns:v1.11.3 . docker.io/library/alpine:3.21 . The pod",
+      "date": "2026-05-16"
+    },
+    {
+      "link": "https://lf3.gitlab.io/blog/kmq-ack-tls-loop/",
+      "title": "From push-and-pray to complete feedback loop: dual sidecar ACK and TLS",
+      "description": "From push-and-pray to complete feedback loop: dual sidecar ACK and TLS Post 03 introduced an out-of-band ack-egress sidecar. It gave the producer a way to ask “has my message been safely persisted?” and turned the unreliable TCP boundary into an application-level at-least-once guarantee. Still missing was the consumer side. A producer that needed evidence that a message had been fully processed, not just stored, remained in the dark. This post closes that final gap. It adds a second sidecar ( ack-ingress ) that answers a different question: “has my message been handled by a consumer?”. The two together form a complete pull-based feedback loop. Because every byte of the loop now carries sensitive application data, the post also describes how TLS was bolted onto all three broker TCP endpoints without modifying a single line of AWK in the hot path and without removing the plaintext listeners that make local debugging trivial. Two questions, two sidecars Sidecar Plaintext port TLS port Que",
+      "date": "2026-05-09"
+    }
+  ]
+}

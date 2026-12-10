@@ -1,0 +1,23 @@
+{
+  "url": "https://techinsights.manisuec.com/index.xml",
+  "posts": [
+    {
+      "link": "https://techinsights.manisuec.com/mongodb/mongodb-in-operator-performance/",
+      "title": "MongoDB $in Performance with Large ObjectId Arrays",
+      "description": "I put one million orders in a local MongoDB, picked 50,000 of their _id s at random and ran a single find({ _id: { $in: ids } }) through Mongoose. It took about 190 ms. The server reported 113 ms of that, so roughly 80 ms went on the Node side: sending a 917 KB filter and decoding 50,000 documents. That is the question behind most “mongoose find $in large array slow” searches. Somebody has a list of ids from a cache or another service, the list has grown from 50 to 5,000 to 50,000, and they want to know where it breaks. I ran the experiments instead of repeating the folklore. Some of it held up and some of it did not. Quick answer $in on an indexed field uses IXSCAN . Cost grows roughly linearly with the list: about 4 µs per id on my machine once the list passes a few thousand. There is no fixed cap on the number of values. The cap is the 16 MiB BSON document size, which at about 20 bytes per ObjectId is roughly 840,000 ids on paper. Batching helps a little, and only if you run the bat",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://techinsights.manisuec.com/mongodb/mongoose-middleware-next-is-not-a-function/",
+      "title": "Fix next is not a function in Mongoose Middleware",
+      "description": "You upgraded to Mongoose 9, or copied a hook from an old answer, and now every save() rejects with TypeError: next is not a function . The fix is almost always the same: in Mongoose 9 a pre hook does not receive next at all. Make the function async , delete the next() calls and throw instead of calling next(err) . Not every occurrence of this error is the Mongoose 9 one, though. A post hook with the wrong signature throws the same message on every version, and an arrow function sends you down the wrong path entirely. I reproduced each case below on Mongoose 8.24.11 and 9.13.1 (Node 24, local mongod ), so the error text you see here is what you will see on your screen. If you want the fundamentals first, start with Understanding Mongoose Pre and Post middleware hooks . Quick answer Find the hook in your stack trace and compare it with this pair. javascript Copy // Broken on Mongoose 9: TypeError: next is not a function userSchema . pre ( 'save' , async function ( next ) { this . email =",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://techinsights.manisuec.com/nodejs/rate-limiting-idempotency-keys/",
+      "title": "Rate Limiting and Idempotency Keys in Node.js APIs",
+      "description": "Rate limiting says: “you’re sending too many requests, slow down.” The well-behaved client responds by retrying. Idempotency keys say: “you already sent this one, here’s what happened.” Without the second, the first one creates duplicate charges, duplicate orders, duplicate emails ; because you told the client to retry and then punished it for doing so. Ship them together or don’t bother. This post builds both in Express with TypeScript: a GCRA rate limiter as one Redis Lua script, layered policies, the IETF RateLimit headers and an Idempotency-Key ledger in Postgres, plus the reaper that handles a process dying mid-payment. It’s part seven of the series on securing a Node.js API. The limiter keys on the identity set up in part three , on JWT access and refresh tokens. Quick answer Rate limiting: use GCRA (or a sliding window counter) in a single Redis Lua script, so the read and the write can’t race. Don’t charge rejected requests against the quota. Key on a verified API key or user I",
+      "date": "2026-11-22"
+    }
+  ]
+}

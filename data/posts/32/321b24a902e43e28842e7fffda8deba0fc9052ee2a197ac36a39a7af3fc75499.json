@@ -1,0 +1,23 @@
+{
+  "url": "https://feeds.feedburner.com/mrhaki",
+  "posts": [
+    {
+      "link": "http://blog.mrhaki.com/2026/12/nushell-niceties-transform-items-in.html",
+      "title": "Nushell Niceties: Transform Items In A List To Markdown Markup",
+      "description": "In a previous post you could see how to transform a table structure into Markdown markup for a table using the to md command. Nushell also supports transforming lists into Markdown markup for ordered and unordered lists. The input into the to md command should be a list of items. This returns by default an unordered list in Markdown markup. With the option --list (or short option -l ) you can specify the value ordered to get an ordered list. With value none the list of items is simply returned which each item on a new line. Finally you can also explicitly use the value unordered to get the default behavior of an unordered list in Markdown markup. The following examples show the output of transforming a list of items into Markdown markup using several options: use std/assert # Sample list with four items. let items = [a b c d] # Use `to md` to get the Markdown markup for # an unordered list (default). (assert equal ($items | to md) (\" * a * b * c * d\" | str trim)) # Use `to md` to get t",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "http://blog.mrhaki.com/2026/12/nushell-niceties-change-order-of.html",
+      "title": "Nushell Niceties: Change Order Of Columns In Tables With move",
+      "description": "Tables are one of the core data structures in Nushell. Each table has columns and rows. You can use the move command to reorganize the order of columns in a table. You can specify one or more columns to be moved and those are specified before the move command. With the options --after and --before you can specify the column that the other columns need to be moved after or before. To move one or more columns to be the first columns of the table you must use the --first option. And to make column(s) the last columns you can use --last . In the following example the move command is used with different options and different number of columns: use std/assert # Sample table. let table = [ [a b c]; [1 a A] [2 b B] ] # Use move to move columns a and b # with option --after. (assert equal ($table | move a --after b) [ [b a c]; [a 1 A] [b 2 B] ]) # Use move to move multiple columns # with option --after. # Ordering of the columns can be changed. (assert equal ($table | move a b --after c) [ [c a",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "http://blog.mrhaki.com/2026/11/nushell-niceties-transform-table-into.html",
+      "title": "Nushell Niceties: Transform A Table Into Markdown Markup Table",
+      "description": "Nushell has built-in support for creating Markdown markup. The to md command can turn several Nushell data structures to Markdown. One of them is the Nushell table. The output is Markdown markup of a table with the contents of the Nushell table. You can add the option --pretty (or shorter option -p ) to have a vertically aligned Markdown table, which gives a more readable Markdown table. Finally you can make certain columns of the table centered horizontally by specifying the --center option. The following example shows how to turn a Nushell table into a Markdown table using several extra options: use std/assert # Sample table with 2 columns and 2 rows. let table = [[a b]; [1 2] [1 3] ] # Using to md to turn a a table into a Markdown table. (assert equal ($table | to md) (\" | a | b | | --- | --- | | 1 | 2 | | 1 | 3 |\" | str trim)) # Using to md --pretty (or -p) to turn a a table into # vertically aligned Markdown table. (assert equal ($table | to md --pretty) (\" | a | b | | --- | --- |",
+      "date": "2026-11-29"
+    }
+  ]
+}

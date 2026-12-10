@@ -1,0 +1,23 @@
+{
+  "url": "https://bartwullems.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://bartwullems.blogspot.com/2026/12/finding-out-how-your-code-is-really.html",
+      "title": "Finding out how your code is really structured with archify Architecture Diagnosis",
+      "description": "In a previous post I explained how the archify skill helps you to create interactive diagrams. A diagram shows how you think your system is built. It doesn't tell you how the code is actually wired together. At some point every architect hits that gap. The diagram says three clean layers. The code says otherwise, but nobody has looked at it in a while. Archify has a feature for exactly this moment: Architecture Diagnosis . Why do we need this? An architecture diagram, however nice and interactive, is an authored artifact. Somebody (or some agent) decided which boxes and arrows to draw. Whatever was left out is invisible. Architecture Diagnosis goes the other way around. It reads the repository and shows what is really there: Dependency cycles : modules that depend on each other, directly or via a longer chain Tightly coupled modules : parts of the code that can't change without dragging others along Complexity hotspots : the places where the code is hardest to reason about Layer-rule b",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://bartwullems.blogspot.com/2026/12/sending-github-copilot-telemetry-to.html",
+      "title": "Sending GitHub Copilot telemetry to Application Insights",
+      "description": "In a previous post I showed how to send the GitHub Copilot OpenTelemetry data to the Aspire Dashboard. Great for \"what just happened on my machine?\", but the data is gone when the container stops. And nobody else on the team can see it. So, the question becomes: how do we get the same data into Application Insights? There are two possible routes we can try: through an OpenTelemetry Collector, or directly to the OTLP endpoint of Application Insights. In this post we focus on the OpenTelemetry Collector. This is probably the easiest one and the one you’ll find in the documentation . We’ll put an OpenTelemetry Collector between Copilot Chat and Application Insights: VS Code Copilot Chat │ OTLP/HTTP ▼ OpenTelemetry Collector │ Azure Monitor exporter ▼ Application Insights The collector receives standard OpenTelemetry data and forwards it using the Application Insights connection string. Create an Application Insights resource Create an Application Insights resource in Azure, then copy its",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://bartwullems.blogspot.com/2026/12/release-annotations-in-application.html",
+      "title": "Release annotations in Application Insights",
+      "description": "You're looking at a failures chart in Application Insights. Exceptions go from nothing to a wall of red at 14:32. The first question is always the same: did someone deploy something? Release annotations answer that question on the chart itself. They put a marker on the timeline for every deployment, so you no longer have to cross-check with the pipeline history. What is a release annotation? A release annotation is a marker on your Application Insights charts that flags a deployment or another significant event. When you select it, you see details like who requested the release, the branch, the pipeline and the environment. You can see them in: Performance and Failures Usage Workbooks (any time-series visualization) Remark: Annotations are not available in the Metrics pane. If you're looking for them there, you won't find them. Option 1: let Azure Pipelines do it If you deploy from Azure Pipelines with one of the standard Azure tasks, you don't have to configure anything. The task crea",
+      "date": "2026-12-01"
+    }
+  ]
+}

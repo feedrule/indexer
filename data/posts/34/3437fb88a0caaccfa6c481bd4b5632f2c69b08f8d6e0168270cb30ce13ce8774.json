@@ -1,0 +1,23 @@
+{
+  "url": "https://nabraj.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://nabraj.com/blog/building-runtime-controlled-ai-agents",
+      "title": "Building runtime-controlled AI agents",
+      "description": "We've all seen what happens when you give an AI agent free rein. It drifts, loses its mind, and goes rogue, burning through your API budget. The problem isn't always the model, it's the lack of guardrails. I wanted to see what happens when AI agents aren't allowed to act like one big general-purpose coding assistant. To test this, I built an experiment where the LLM is stripped of its autonomy and has a small runtime to force the boundaries. Architecture The runtime creates a small workspace and asks agents to build an issue tracker through five fixed milestones. Each milestone has acceptance criteria, and the project can only move forward when an allowed agent closes the current milestone. The important part is that the model does not directly own the project. It proposes actions, and the runtime decides which actions are allowed. Hardcoding these milestones explicitly prevents the model from inventing its own roadmap. When the model owns the plan, it tends to expand the scope or fini",
+      "date": "2026-06-14"
+    },
+    {
+      "link": "https://nabraj.com/blog/react-at-1000-updates-per-second",
+      "title": "React at 1,000 updates per second: Streaming market data",
+      "description": "Financial tickers are a useful stress test for frontend architecture because the data update rate is high, and the failures are visible immediately. The screen has to remain responsive while thousands of quotes arrive to update table cells and paint real-time canvas charts simultaneously. In a typical React application, data flows downward through state updates. When a component receives new data (via hook or prop), React schedules render work, diffs the virtual DOM, and updates the real DOM. This model fails under high-frequency streaming as React tries to trigger 1,000 state mutations per second, consuming the browser's main thread from short-lived state objects. The goal is to separate feed ingestion from rendering, so the browser can receive quotes, but React only renders the latest visible state. Architecture The system is divided into two paths: cold state and hot state. The database (Postgres) owns durable state: instruments, watchlists and initial quote snapshots. It hydrates t",
+      "date": "2026-06-01"
+    },
+    {
+      "link": "https://nabraj.com/blog/codebase-explainer",
+      "title": "Turning source code into queryable system knowledge using LangChain",
+      "description": "Turning codebases into queryable knowledge with LangChain This project takes a GitHub Repository URL and produces four outputs: Architecture summary API summary Onboarding guide Architecture diagram (mermaid) It is built using LangChain, embeddings and a simple multi-agent workflow. ingest → architecture → api → onboarding → diagram What is actually happening? Step 1: Repository is cloned locally First, the repository is cloned using GitPython into a local filesystem. Step 2: Code is split into chunks Using LangChain's RecursiveCharacterTextSplitter , source files are split based on separators (line and paragraph breaks, sentence boundaries etc.). This produces semantically coherent blocks for the context window. Step 3: Chunks are embedded and stored in a vector DB Each chunk is embedded using OpenAI embeddings model ( text-embedding-3-small ) and stored in a vector database (Chroma). Internally, the embedding model tokenizes the input, processes them through a transformer network and",
+      "date": "2026-04-20"
+    }
+  ]
+}

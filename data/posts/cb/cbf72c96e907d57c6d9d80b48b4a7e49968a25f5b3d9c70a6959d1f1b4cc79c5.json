@@ -1,0 +1,23 @@
+{
+  "url": "https://hritik.sh/index.xml",
+  "posts": [
+    {
+      "link": "https://hritik.sh/posts/bad-inheritance/",
+      "title": "What happens when your child inherits a breakpoint",
+      "description": "If a process fork() s while debugging, will the child inherit the breakpoint ? In a rush ? Go to takeaways How does a debugger attach to a running process forking into 2 ? Will it automatically attach to two processes ? What if we change a function while we have a breakpoint, will it affect child and parent both ? Let’s try it out. #include<stdio.h> #include <unistd.h> #include <sys/types.h> void answer(){ // breakpoint int ans = 42; printf(\"the answer to life is %d\\n\", ans); } int main(){ int naptime = 5; printf(\"Hello, program start\\n\"); pid_t cpid = fork(); pid_t mypid = getpid(); printf(\"Child created, pid: %d\\n\", cpid); if (cpid == 0) { printf(\"[%d] I'm the child. cpid: %d\\n\", mypid, cpid); } else { printf(\"[%d] I'm the parent. cpid: %d\\n\", mypid, cpid); } printf(\"Sleeping for %d secs\\n\", naptime); sleep(naptime); printf(\"[%d] Awake!\\n\", mypid); answer(); printf(\"[%d] bye ! \\n\", mypid); return 0; } This simple program creates a child fork, sleeps for 5 seconds, wakes up and then c",
+      "date": "2025-12-25"
+    },
+    {
+      "link": "https://hritik.sh/posts/airtel-ipv6-opening-ports/",
+      "title": "Open ports on local ipv6 devices to the internet",
+      "description": "I remember the days when I used to play with metasploit reverse_tcp but would never be able to get a connection while on the internet. It worked, but always on the local network. I later realized, the reason was CGNAT . My ISP never routed any open ports on my public IP. The world moved forward and IPv6 adoption increased. Now, both Airtel and Jio support IPv6. It is now easier than ever to expose local ports to the internet. Test if ipv6 is working ; curl -6 ipv6.google.com Listen on the ipv6 interface. On python, you could do: ; python3 -m http.server --bind :: Serving HTTP on :: port 8000 (http://[::]:8000/) ... Get your ipv6 address ; curl -6 https://ifconfig.co 2401:4900:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx Allow ipv6 incoming connections on the router firewall. For this, goto http://192.168.1.1/ -> login -> security -> firewall then set PERMIT . It’ll look like this: IPv6 DEFAULTWANv6 ppp111 In Permit ppp111 refers to your WAN interface and br0 is your local bridge interface (192.168.x.",
+      "date": "2025-09-23"
+    },
+    {
+      "link": "https://hritik.sh/posts/rescue-me/",
+      "title": "Rescue me always",
+      "description": "My arch install broke because of a module rename . All I would see was something like Failed to open lvm (initramfs) Cannot open access to console, the root account is locked. See sulogin(8) man page for more details. See journal for logs - yada yada Since root was unable to be mounted, no journal persisted. Hence, I cannot see the journal logs, can I ? Anyway, the fix was simple. Get a rescue boot media like grml and regenerate initramfs using lvm2 instead of sd-lvm2 . Now, I was able to get grml on a pen drive to work on this machine but I’m not always this lucky (all my usb ports are bricked and only work when the shrodinger’s cat meows). Also, I’m too lazy to plug a pen drive next time. Since I just used grml via a pendrive, can I have it boot from the hard disk too ? grml’s website says: no Is it possible to install Grml to harddisk? No. If you want to install a Debian system take a look at grml-debootstrap (or use the Debian Installer instead). Well, not every no is a no. grml us",
+      "date": "2025-09-14"
+    }
+  ]
+}

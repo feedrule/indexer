@@ -1,0 +1,23 @@
+{
+  "url": "https://blokhin.us/rss.xml",
+  "posts": [
+    {
+      "link": "https://blokhin.us/notes/gridcore-gpu-scheduler/",
+      "title": "A GPU Scheduler for Local LLMs: What Broke on Real Hardware",
+      "description": "Several things want my GPU at the same time: the chat I'm typing into, a coding agent, an indexer working through incoming documents, and a model that reads my screenshots. There is one card — an RTX 4060 Ti with 16 GB. Give each app its own llama-server and they know nothing about each other: while memory lasts, they split the GPU evenly, and when it runs out, something crashes. Ollama loads models while they fit and unloads idle ones to make room, but it serves waiting requests in the order they arrived, with no idea that a chat matters more than indexing. So in June I started writing GridCore , a scheduler that sits between applications and the GPU. The video shows what it does. This note is about how it's built — and what only broke once it met real hardware. A control plane, not another inference engine GridCore doesn't run inference itself. llama.cpp does that, one llama-server process per model. GridCore starts and stops those processes, accepts requests over the OpenAI API, and",
+      "date": "2026-10-01"
+    },
+    {
+      "link": "https://blokhin.us/notes/background-agents-without-frameworks/",
+      "title": "Agents in the Background: No LangGraph, No LangChain Required",
+      "description": "Someone recently asked me how I set up agents to run in the background — watching a folder, polling a website — and whether I use a framework like LangGraph or LangChain for it. Short answer: no, neither. My setup is considerably more boring than that, and I think that is exactly why it keeps running for years instead of until the next major version of a framework. Three moving parts Everything I have running in the background comes down to three independent pieces. The agent is a long-lived process on one of my local machines or servers. It does not monitor anything on its own — it knows how to accept a task and carry it out with its tools. Which agent barely matters here: Claude Code in headless mode, Hermes, your own loop over the API, something else entirely. For this scenario any of them will do. The triggers are ordinary scripts and scheduled jobs. One watches a folder and fires when a new file appears; another polls a site or an API on a schedule and compares the response agains",
+      "date": "2026-08-15"
+    },
+    {
+      "link": "https://blokhin.us/notes/claude-code-auto-mode/",
+      "title": "Claude Code Auto Mode: The \"Allow\" Button Was Never Protecting You",
+      "description": "Anthropic is switching Claude Code to Auto Mode by default, and to me this is one of the biggest developer stories of the past few days. The change itself: the agent acts without constant permission prompts, and before each tool call a separate classifier decides whether the action is destructive, outside the scope of the task, or the result of a prompt injection. The change has sparked a heated debate, and a lot of the reaction is negative. As I see it, the whole argument boils down to one question: are we ready to trust an agent with the terminal. But I think that framing is wrong. We already trust it. What changed is not the level of trust — it is who is accountable for it. The numbers that explain everything The most interesting part of the announcement is not the feature but the data Anthropic uses to justify it. According to the research being discussed, the classifier blocked about 89% of dangerous actions. Humans approving manually blocked 13.6%. And that is not even the worst",
+      "date": "2026-08-10"
+    }
+  ]
+}

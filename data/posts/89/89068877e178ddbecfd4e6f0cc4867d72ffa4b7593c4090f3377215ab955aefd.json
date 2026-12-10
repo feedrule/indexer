@@ -1,0 +1,23 @@
+{
+  "url": "https://kmcd.dev/posts/index.xml",
+  "posts": [
+    {
+      "link": "https://kmcd.dev/posts/variable-length-integers/",
+      "title": "Variable-Length Integers in Go",
+      "description": "I’ve run into variable-length integers a few times recently, first when benchmarking Protobuf varints against fixed-width integers and again while implementing QUIC’s framing for HTTP/3 From Scratch . Comparing those two encodings is what pushed me to design a different varint strategy for OmniBuf . I ended up benchmarking six different integer encodings in Go. I was originally interested in the tradeoff between CPU time and wire size, but some of the results were pretty unexpected. For example, sorting the input before encoding it made some of the decoders run three times as fast. Why Variable-Length Integers? So… why do we want to use variable-length integers, anyway? Let’s use the number 300 . In binary, 300 is 1 0010 1100 (9 bits). Send it over the wire as a big-endian, fixed-width 64-bit unsigned integer ( uint64 ), and those bits look like this: 00000000 00000000 00000000 00000000 00000000 00000000 00000001 00101100 That’s 55 bits of nothing. If we’re encoding something like a Pr",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://kmcd.dev/posts/http3-from-scratch-part-3/",
+      "title": "HTTP/3 From Scratch: Part 3",
+      "description": "In Part 1 and Part 2 , we built our HTTP/3 framing, QPACK encoder and decoder, control streams, and HTTP/3 server and client in Go. At the end of Part 2, our code could talk to curl, quic-go , and Chrome, but we were still relying on quic-go to handle the UDP sockets and QUIC streams. In this post, we’ll remove quic-go , build a minimal QUIC layer directly on top of UDP, and use it to fetch https://kmcd.dev/ over HTTP/3. Why UDP? At the end of HTTP/2 From Scratch: Part 4 , I talked about why HTTP/2 only solved head-of-line blocking at the application layer. Since HTTP/2 multiplexes all of its streams over a single TCP connection, it still inherits TCP’s strict sequential packet ordering. Drop a single TCP packet on Stream 0, and the OS sits on data for Stream 4 in the kernel’s TCP receive buffer while waiting for the retransmit: QUIC ( RFC 9000 , which is a pretty sweet RFC number) ditches TCP altogether and runs straight over UDP ( net.ListenPacket(\"udp\", addr) ). Inside a Packet What",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://kmcd.dev/posts/omnibuf/",
+      "title": "OmniBuf",
+      "description": "After my gRPC From Scratch series, I realized how simple the Protobuf binary encoding actually is. My benchmarks comparing varints and fixed-size integers in Go got me experimenting with the binary encoding. I wanted to see what Protobuf would look like with different tradeoffs, more modern encoding techniques, and the ability to blind-decode message values. What if we kept .proto files and services, but swapped out the binary wire format underneath? That experiment turned into an encoding that I call OmniBuf . Protobuf’s schema language and wire format are separate. A .proto file defines messages and services, while an encoding determines how message values are stored or sent. Protobuf already supports other encodings, including ProtoJSON and Text Format. OmniBuf is a self-describing binary wire format built to work with .proto schemas, gRPC, and Connect, as well as plain native types in code. You can keep your .proto schemas and service definitions, though using OmniBuf for RPCs requ",
+      "date": "2026-11-24"
+    }
+  ]
+}

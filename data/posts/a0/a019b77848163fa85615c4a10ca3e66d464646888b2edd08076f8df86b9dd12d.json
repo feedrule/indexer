@@ -1,0 +1,23 @@
+{
+  "url": "https://git-meta.com/blog/feed",
+  "posts": [
+    {
+      "link": "https://git-meta.com/blog/metadata-filters-public-and-private/",
+      "title": "publishing metadata to the right places",
+      "description": "One of the awkward things about metadata is that not all of it wants the same audience. Some metadata is obviously public. Review status, ownership hints, generated documentation notes, compatibility information, provenance for a generated patch. If the repository is public, that metadata can probably travel with it. Some metadata is useful only inside a company. Internal ticket IDs, security scan details, deployment approvals, customer names, private model evaluations, or links to systems that only exist behind the VPN. And some metadata should not leave your laptop at all. Cursor positions, local scratch state, experiments, personal agent notes, temporary import markers. If all of that lives in one pile, pushing metadata becomes scary. So git-meta has serialize filters. The default: publish normal keys By default, metadata serializes to the main local metadata ref: refs/meta/local/main That ref can then be pushed to a remote metadata ref, normally something like: refs/meta/main So if",
+      "date": "2026-05-31"
+    },
+    {
+      "link": "https://git-meta.com/blog/large-files-and-object-storage/",
+      "title": "dealing with large values",
+      "description": "Metadata starts out cute and tiny, right up until somebody decides that the value should be an entire agent transcript, a generated report, or some giant attestation blob. That's when your nice little key/value store starts looking like a junk drawer. Most git-meta values are boring in the best possible way. A model name. A review status. A URL. A short string that says something useful about a commit, branch, path, or project. Those values belong directly in SQLite because SQLite is fast, local, and extremely good at answering questions like \"what is the current value for this target and key?\" But not everything should live inline forever. SQLite is the index, Git is the object store The trick is that git-meta already has two useful storage systems available. SQLite is the local working database. It tracks targets, keys, value types, authors, timestamps, and the current state of the world. That's the stuff you want to query quickly without walking Git history or inflating a bunch of o",
+      "date": "2026-05-29"
+    },
+    {
+      "link": "https://git-meta.com/blog/introducing-git-meta/",
+      "title": "introducing git-meta",
+      "description": "The git-meta project is basically another stab at git notes - a way to attach arbitrary metadata to things in Git without needing to rewrite information. If you're familiar with git notes , you know that it allows you to attach a single blob of data to a single Git object (normally a commit) and use Git push/fetch commands to move them around. They are somewhat rarely used because of a number of shortcomings such as: complexity around merging from two contributors the limitation of one value per commit the inability to attach data to other things like paths or the project as a whole scalability issues and more! The git-meta project was started to address this. With git-meta , you can: attach values to various types of targets in the project (branches, paths, commits, change-ids) have namespaced key/value pairs (ie agent:model on a commit) have rich value types (strings, sets or lists) merge multi-user metadata easily use multiple sharing targets scale to many millions of keys easily an",
+      "date": "2026-05-29"
+    }
+  ]
+}

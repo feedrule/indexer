@@ -1,0 +1,23 @@
+{
+  "url": "https://morningfold.dev/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://morningfold.dev/blog/how-morning-fold-reads-the-developer-web",
+      "title": "How Morning Fold reads 160 developer feeds every hour",
+      "description": "Morning Fold is a news reader that reads every new article for you and tells you in two sentences what's in it. I wrote about why I built it elsewhere. This post is about how it works: what happens between a blog post going live somewhere and a two-sentence summary landing in your brief. The short version: one Go binary, PostgreSQL with pgvector, a small model from Anthropic and a local embedding model. No framework, no queue, no microservices. 1. Fetching The library has around 160 hand-picked sources: official blogs and release notes, engineering blogs, newsletters, people worth reading and a few communities like Lobsters. Every source is fetched once an hour, with ETag and Last-Modified , so most requests end in a cheap 304 Not Modified . A source that fails backs off, from 15 minutes up to a day, and comes back on its own when it recovers. Nobody has to babysit 160 feeds. 2. Getting the actual text A lot of feeds carry only a title and a teaser. You can't summarise a teaser honestl",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://morningfold.dev/blog/read-your-brief-without-a-mouse",
+      "title": "Read your whole brief without touching the mouse",
+      "description": "I read Morning Fold every morning, and somewhere along the way my right hand stopped going to the mouse. j to the next story, r to mark it read, o when something is worth opening. It's the Gmail and Feedly muscle memory most of us already have, and it makes a brief of thirty stories a few minutes' work. Until today there was one place where it broke. At the end of today's brief, Morning Fold offers to keep going: first with today's stories that didn't make your top list, then with the unread ones from yesterday, the day before and so on, up to a week back. That offer was a button. So every morning, right at the end, I had to reach for the mouse and click it. j now keeps going As of today, pressing j on the last story does what the button does: it loads the next batch of unread stories and moves you straight to the first one. At the end of that batch it does it again. When there's nothing left to read, j stays where it is. So the whole loop is now just j and r , from today's top story t",
+      "date": "2026-12-07"
+    },
+    {
+      "link": "https://morningfold.dev/blog/primary-sources-over-aggregators",
+      "title": "I wanted to add an AI newsletter. I added NVIDIA and Mistral instead.",
+      "description": "Today I found AlphaSignal , a popular AI newsletter and news site with an RSS feed. I wanted it in the Morning Fold library, so every reader who follows AI would get it. Here's how that went, and why the library got two new sources instead. 403 from the server, 301 from my laptop Adding a source in Morning Fold starts with a quick check that the site is reachable and has a feed. This one failed with 403 Forbidden . Their robots.txt allows everyone, so it wasn't a polite \"no, thanks\". I ran the same request, with the same User-Agent, from my laptop and from the server: # my laptop $ curl -sI -A \"MorningFold/0.1 (+https://morningfold.dev)\" https://alphasignal.ai/rss.xml HTTP/2 301 # the Morning Fold server $ curl -sI -A \"MorningFold/0.1 (+https://morningfold.dev)\" https://alphasignal.ai/rss.xml HTTP/2 403 Same request, different answer. The difference is the IP address: the site sits behind Cloudflare, and Cloudflare tends to block requests from datacenters. Most likely nobody there deci",
+      "date": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://datamonkeysite.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://datamonkeysite.com/2026/11/27/first-look-at-apache-ossie/",
+      "title": "First look at Apache Ossie",
+      "description": "TL;DR : it is awesome but early days , small demo Update 2026-11-28: there is now a DuckDB extension that reads the Ossie file directly and answers it with plain SQL: https://github.com/djouallah/dax-sql-duckdb As a data analyst, whenever there is talk about semantic models, I get excited. I first played with Ossie about seven months ago. One thing I liked from day one: it describes the model as a whole, with native support for several fact tables, no workaround. I liked Malloy too ( maybe it was ahead of its time), but its concept of a source was a deal breaker for me: every query starts from one root table and extends out. Coming from Power BI, I need to query the model from any table. Ask for the number of stores by country and I want every store, including the ones with no sales, not only the stores the sales table happens to reach. Ossie got this right. What put me off was the focus on converting one vendor’s model to another’s. A conversion only works, beyond a demo, when both mo",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://datamonkeysite.com/2026/10/29/all-you-need-is-a-onelake/",
+      "title": "All you need is Onelake",
+      "description": "Yes, it’s clickbait. Of course you need more, but it’s hard to get anyone to read a blog these days I built OneLake Studio , a free VS Code extension that treats your Fabric tenant as one catalog. Every table gets one unique name, lakehouse.workspace.item.schema.table (or warehouse.… ), and every semantic model is semanticmodel.workspace.model . You explore all of it with SQL and can join across items and workspaces. It’s read only, and what you’ve opened stays cached on your machine. A semantic model (a Power BI .bim or an Apache Ossie .yaml) is a view over its tables. You can pivot it and publish it as a very basic Fabric app. The theory: if you like the app, your coding agent can turn it into a full-blown one. Why VS Code? It handles sign-in for me (you use the account VS Code already has), and it’s where I spend all my time anyway. Authentication is still harder than it should be. I dream of a world where I never have to deal with it. Here’s the tour: browse OneLake, look at a tabl",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://datamonkeysite.com/2026/09/21/iceberg-on-a-single-node-is-coming-together/",
+      "title": "Iceberg on a single node is coming together",
+      "description": "For a long time, whenever I tried to use Iceberg outside the JVM ecosystem, something I needed seemed to be waiting for the next release. It took longer than I hoped, but lately I have been able to get much further with the engines I use. chDB can authenticate to OneLake with a token, Polars now runs all 22 queries in this benchmark, and DuckDB’s cache feels like absolute magic on the second pass. I still ran into bugs, but I could run both reads and writes across several engines against the same Iceberg catalog. I took two of my notebooks and port them to GitHub Actions as python script across DuckDB, Polars, chDB, LakeSail, Spark and Daft. One runs analytical queries; the other reads CSVs and writes Iceberg tables. I wanted to see how each handled the workloads on a small 4-core runner. The data lives in OneLake. Reading through its Iceberg REST catalog is already available; the write support I used is still in private preview. Both benchmarks run on a public 4 vCPU / 16 GB runner. T",
+      "date": "2026-10-09"
+    }
+  ]
+}

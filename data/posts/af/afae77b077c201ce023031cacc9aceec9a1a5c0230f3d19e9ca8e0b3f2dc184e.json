@@ -1,0 +1,23 @@
+{
+  "url": "https://devblogs.microsoft.com/oldnewthing/feed",
+  "posts": [
+    {
+      "link": "https://devblogs.microsoft.com/oldnewthing/20261127-00/?p=112901/",
+      "title": "Could we use the CoreApplication Properties to manage the lifetime of an object that refuses to be marshaled?",
+      "description": "We’ve been looking at why it seems like the Core Application. Properties frees objects when their source apartment shuts down, and why that is just a mirage. But this was all in the context of figuring out how to create a fake agile reference to an object that refuses to be marshaled, so let’s see if any of this helps us. If you have an object that refuses to be marshaled (by implementing INoMarshal ), then we learned that the Ro Get Agile Reference function cannot create an agile reference to it . And since the Core Application. Properties uses Ro Get Agile Reference to store non-agile objects, trying to store such an object in the Core Application. Properties fails with CO_ E_ NOT_ SUPPORTED . So you’re back to square one: You have a non-marshalable object, so how do you create an agile reference to it, while still honoring the promise not to use the object from another apartment? We can proceed with the same solution: Put the non-marshable object inside a marshalable object, and the",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://devblogs.microsoft.com/oldnewthing/20261126-00/?p=112899/",
+      "title": "What happens when you put a non-agile object in the CoreApplication Properties?",
+      "description": "Last time, we noticed that non-agile objects in the Core Application. Properties appear to behave differently from agile objects . I mean, it looks like they behave differently, but that’s only because you are taking too narrow a view. They behave the same if you interpret the rule as “The objects remain alive until there are no more apartments that can access them.” Non-agile objects can be used only from the apartment that created them, whereas agile objects can be used from any apartment. Therefore, non-agile objects expire when their host apartment shuts down, whereas agile objects expire when all apartments shut down. The Core Application. Properties uses Ro Get Agile Reference to wrap the non-agile object so that it can safely be stored. (Really, it just uses Ro Get Agile Reference to wrap all objects, but an agile wrapper around an agile object is a nop.) Internally, Ro Get Agile Reference has a variety of mechanisms for creating the agile reference, depending on the flags you p",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://devblogs.microsoft.com/oldnewthing/20261125-00/?p=112895/",
+      "title": "Why did it seem that the entries in the CoreApplication Properties expired when the source application shut down?",
+      "description": "Last time, we confirmed that entries in the Core Application. Properties are not tied to the lifetime of the apartment that added them . But Luca claimed that they did. Where did this claim come from? While it’s true that the entries don’t expire, the objects might expire. If the object you put into the Core Application. Properties are not agile, then they must be used in the apartment that created them, and therefore when that apartment shuts down, the objects become unusable. When you put a non-agile object in the Core Application. Properties , it says, “Oh no, this object is not agile. I need to create an agile wrapper for it, and put the wrapper in the Properties collection.” It has to do this because the Properties is a global object that can be used from any thread, so it’s possible to retrieve the object from a thread different from the one that the non-agile object belongs to. When you retrieve the object from the Properties , the Core Application unwraps the agile wrapper, and",
+      "date": "2026-11-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://adincebic.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://adincebic.com/2026/11/29/custom-mnemonics-for-bazel-file.html",
+      "title": "Custom Mnemonics for Bazel File Write Actions",
+      "description": "I firmly believe that we developers should always strive to make our software behave as a good citizen of the platform on which it runs. This principle is usually associated with user-facing software, such as iOS or Android apps. Well, this is no less true when writing Bazel rules. A good rule, in my opinion, in addition to being as hermetic as possible, should also give its actions meaningful mnemonics and, where supported, progress messages. Mnemonic on ctx.actions.write(…) While ctx.actions.run(...) and ctx.actions.run_shell(...) have long accepted a mnemonic parameter, which makes their actions easily identifiable when inspecting the action graph with bazel aquery , the same wasn’t possible with ctx.actions.write(...) . File write actions were instead assigned the generic FileWrite mnemonic, regardless of their purpose. Well, starting with Bazel 9, actions created with the native ctx.actions.write(...) API can also be assigned a custom mnemonic, making them easily distinguishable f",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://adincebic.com/2026/11/22/bazel-automatic-output-base-cleanup.html",
+      "title": "Bazel 10: Automatic Output Base Cleanup",
+      "description": "At this point, I feel like every company using Bazel with Git worktrees has rolled its own solution to the ever-growing disk usage caused by accumulating Bazel output bases. Since Bazel creates a separate output base for each workspace , creating and deleting Git worktrees can leave behind quite a bit of unused build data. Fortunately, Bazel 10 introduces a new startup flag that makes cleaning up these output bases much easier. –delete_output_base_on_shutdown To cut to the chase, simply add the following to your .bazelrc : startup --delete_output_base_on_shutdown With this flag enabled, Bazel automatically deletes the output base when its server shuts down. You can see how it works in Bazel 10 pull request . I wouldn’t recommend enabling this unconditionally in your main .bazelrc . Deleting the output base also means losing the incremental build state, which can make subsequent builds significantly slower. Instead, I’d recommend detecting whether you’re running inside a Git worktree fr",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://adincebic.com/2026/11/15/my-opinion-on-bazel-target.html",
+      "title": "My Opinion on Bazel Target Naming",
+      "description": "Bazel’s build style guide explains most of what needs to be said about how targets should be named. However, I do have an opinion that I feel strongly about. Don’t repeat yourself (DRY) It’s kinda funny that we keep trying to apply the DRY principle to every corner of software engineering, but I digress. Anyway, my take is that we should treat package names as namespaces, which means avoiding repeating the package name in target names. Bazel already gives us this namespace through its label syntax: //package:target . The package path provides context, so there’s usually no reason to repeat that context in the target name. Very often, I notice people and AI agents repeating the package name in the target name. For example: WRONG: //ios/app:app_library Correct: //ios/app:library A well-organized app package, in my opinion, looks something like this: //ios/app # ios_application //ios/app:library # swift_library / objc_library //ios/app:resources # apple_resource_bundle //ios/app:xcarchive",
+      "date": "2026-11-15"
+    }
+  ]
+}

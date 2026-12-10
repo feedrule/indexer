@@ -1,0 +1,23 @@
+{
+  "url": "https://fpaul.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://fpaul.dev/writing/reporting-a-redos-to-axios/",
+      "title": "Reporting a ReDoS to axios: The Mutant That Talked Me Out of the Right Answer",
+      "description": "## Eleven weeks of silence I filed the report on June 29th. The fix landed in the axios tree forty-four days later, on August 12th, in commit `d19040bd`, and shipped in axios 1.20.0 on August 24th. The advisory — [GHSA-mghh-pgcx-3jjj](https://github.com/axios/axios/security/advisories/GHSA-mghh-pgcx-3jjj) ([CVE-2026-101906](https://www.cve.org/CVERecord?id=CVE-2026-101906)), reporter credit accepted — went out on September 16th, five weeks after the commit. So for three weeks the bug was fixed in a released version — five, counting from the commit — while nothing publicly said it had ever existed. That is normal coordinated disclosure and it is the right order. It also means the interesting question is not what happened on publication day. It is what the report had to contain for the fix to travel that far ahead of it. Severity is High, CVSS 4.0 at 8.2, and the vector string is the part that matters: `VC:N/VI:N/VA:H`. Availability only. It stalls the Node event loop. It does not read y",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://fpaul.dev/writing/state-of-agents-md-2026/",
+      "title": "The State of AGENTS.md: Scoring the Agent-Makers' Own Instructions",
+      "description": "16 repos. About 1.46 million GitHub stars between them. Zero A grades. `AGENTS.md` has quietly become the cross-tool standard for repo-level agent instructions — a single file that Cursor, Codex, Copilot, Claude Code and a growing list of others read on startup. So I went looking for how the AI-agent ecosystem itself uses the convention it created. I swept 36 of the best-known AI coding-agent and agent-framework repositories, found 16 with at least 20k stars shipping a root `AGENTS.md`, and scored every file with a deterministic engine — no LLM judge, same file same score on every machine, reproducible against the exact commit SHAs at the bottom of this post. The result: mean 70.0, median grade C, not a single A. The repo whose team popularized the convention ranks 13th of 16. And the best `AGENTS.md` I could find anywhere belongs to a library with 170 stars. This is the same scorer I used to [grade my own merged MCP contribution](/writing/scoring-my-own-mcp-contribution) and the one b",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://fpaul.dev/writing/loop-engineering/",
+      "title": "Loop Engineering",
+      "description": "## The Loop That Picked Its Own Bedtime The agent had finished a round of work and now had to answer one small question before going dark: how long to wait before waking up again. It picked 270 seconds. Not because the next task would be ready in 270 seconds, nobody knew when the next task would be ready, but because the prompt cache holds for about five minutes and 270 stays inside that window. The delay was chosen against a cache TTL. The actual work had no opinion about it at all. That gap is the whole job. The loop keyword that scheduled the wakeup is one line. Everything that made 270 the right number instead of 300 lived in the space between two iterations, and that space is what I want to name. Call it Loop Engineering. The loop is the thing that repeats; the engineering is what it carries across the gap, and the decision about when it should stop repeating at all. ## The Loop Keyword Is Trivial Starting a loop costs nothing. `/loop 5m /foo` runs a slash command every five minut",
+      "date": "2026-06-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://railsgrowth.com/rss/",
+  "posts": [
+    {
+      "link": "https://railsgrowth.com/resources/growth-engineering-glossary/",
+      "title": "Growth Engineering Glossary",
+      "description": "I'm in the process of preparing for a new engineering role on a Growth team. I've worked heavily in digital marketing and growth projects, and I've worked in Rails engineering roles, but this is my first engineering role 100% focused on growth team. So, to help me acclimate to the role, I decided to analyze a few hundred top ranking webpages on growth engineering topics and extract out the most commonly used phrases into a Glossary format. Below is a curated version of the output and terms I found helpful, and a helpful outline/mental structure for thinking about grouping these topics. Table of Contents Methodology and Process Terms Role Titles and Team Structures A/B Testing and Experimentation Vocabulary Feature Flags and Rollout Terminology Growth Loops and Growth Model Terminology Network Effects Terminology Viral Mechanics and Referral Terminology PLG (Product-Led Growth) Terminology Activation, Retention, and Engagement Metrics Churn Terminology Funnel Optimization Language AARRR",
+      "date": "2025-12-15"
+    },
+    {
+      "link": "https://railsgrowth.com/articles/cleaning-up-stale-git-branches/",
+      "title": "Cleaning Up Stale Git Branches Locally & On Github",
+      "description": "I've built up tons of stale branches and wanted to clean them up locally and on origin. These commands take care of that. ⚠️ Obviously, if you are working in a repo that might have historical / legacy reasons for keeping all of these branches, maybe don't run these commands without checking the branches you'll be deleting. How to Delete Local Branches That Have Been Deleted From Github / Origin Nowadays in my repos I configure Github to \"Automatically delete head branches\" after we squash and merge. But I didn't used to do that before the feature existed, so we have a lot of branches hanging around on Github that could be deleted. But as far as I can tell, those branches still stick around on my local device. So this first command deletes all local branches that no longer exist on origin, except for my current branch: git fetch -p && git branch -vv | grep ': gone]' | awk '{print $1}' | xargs -I {} git branch -D {} It shouldn't delete: Local-only branches — branches you created but neve",
+      "date": "2025-11-29"
+    },
+    {
+      "link": "https://railsgrowth.com/articles/archiving-rails-database-migrations-by-year/",
+      "title": "Archiving Rails Database Migrations by Year",
+      "description": "We are approaching 400 Rails database migrations in Content Harmony and they are getting a little unwieldy in my editor sidebar. Simon Chiu has a nice rake task he posted that helps archive old database migration, and his post explains some of the reasons for doing so aside from being annoyed by scrolling. His version pushes all files into a single archive, and I wanted a variation I could run that would organize these by year. I also didn't want to archive migrations from the current year, nor did I want this rake task to ever get run in production just in case, so here is a slight update on his rake task that takes those requirements into account: namespace :db do namespace :migrate do desc \"Archive migration files from past years into yearly subdirectories\" task :archive do if Rails.env.production? puts \"ERROR: This task should not be run in production environment.\" return end current_year = Date.current.year migrations_path = Rails.root.join(\"db/migrate\") archives_path = Rails.root",
+      "date": "2025-08-26"
+    }
+  ]
+}

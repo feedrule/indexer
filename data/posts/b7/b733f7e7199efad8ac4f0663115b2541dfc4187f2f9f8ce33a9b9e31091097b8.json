@@ -1,0 +1,23 @@
+{
+  "url": "https://defense.sh/feed.xml",
+  "posts": [
+    {
+      "link": "https://defense.sh//exploiting/2026/08/06/paper.html",
+      "title": "afd5856c26183402eae…",
+      "description": "afd5856c26183402eae1979cb49fc8965c50257b3ac452d0ae6a7da0d21bb49a",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://defense.sh//tpm/2026/02/05/tpm-compute-auth-digest.html",
+      "title": "Building for chaos - Self-Healing TPM State",
+      "description": "TL;DR: Power failures during TPM operations can leave edge devices in an inconsistent state – secure but unusable. This blog post dives into how EVE OS proactively solves this, ensuring reliable self-recovery without compromising security. EVE OS is commonly deployed in environments where reliability of the environment is not guaranteed. We’re talking factories with frequent power losses, remote sites with spotty connectivity, edge deployments where someone might literally unplug the wrong cable. In these scenarios, it needs to survive chaos. In this post, I’ll walk through a specific engineering challenge: handling non-atomic TPM related operations. The TPM (Trusted Platform Module) requires a sequence of commands to perform tasks, and a power failure mid-sequence can corrupt the system state, leading to a device that is secure, but effectively “bricked.” PCR policy updates and the atomicity problem EVE OS gives users the ability to configure which PCRs are used when sealing the vault",
+      "date": "2026-02-05"
+    },
+    {
+      "link": "https://defense.sh//tpm/exploiting/unix/kernel/2025/10/04/tpm-inf-recv.html",
+      "title": "Linux Kernel Vulnerability Lurking for ~20 Years",
+      "description": "While I researching the recently added Linux kernel TPM HMAC protection (read about it here ), I looked around and found a 20-year‑old, straight out of 90’s [4], classic buffer overflow in one of the Infineon TPM drivers [1] [2]: static int tpm_inf_recv(struct tpm_chip *chip, u8 * buf, size_t count) { [...] if (buf[1] == TPM_CTRL_DATA) { /* size of the data received */ size = ((buf[2] << 8) | buf[3]); // <== TPM‑ (or attacker-) controlled size with no bound checking for (i = 0; i < size; i++) { wait(chip, STAT_RDA); buf[i] = tpm_data_in(RDFIFO); // <== write TPM‑ (or attacker-) controlled data to kernel memory } [...] The issue is that the driver reads both size and data from the bus, and because buf is a static TPM_BUFSIZE (4096) bytes, an unchecked size lets a malicious or emulated TPM overflow kernel memory with attacker‑controlled bytes. The TPM interface is not a DMA-capable device, and the hardware was never meant to let a peripheral “exploit” the kernel simply by lying about a l",
+      "date": "2025-10-04"
+    }
+  ]
+}

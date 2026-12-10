@@ -1,0 +1,23 @@
+{
+  "url": "https://bounga.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.bounga.org/projects/2026/11/29/seeing-what-changed-with-kinect-depth-references/",
+      "title": "Seeing What Changed with Kinect Depth References",
+      "description": "I started by inspecting a saved Kinect frame , then made the viewer follow a connected sensor . Once I could look around the live point cloud, I had another question. How could I tell what had changed since I took a reference? Depth colors help me read the shape of the room, but I still have to remember where things were. I added a reference to Kinect Lab so I could capture the room once and compare each new frame with that view. A reference for each ray I keep the Kinect and the scene still while the application collects 30 rectified depth frames. Rectification corrects for lens distortion so each pixel in the resulting grid corresponds to a viewing ray. For each pixel, the reference code gathers the valid depths from those frames. It sorts them and takes the middle value, averaging the two middle values when there is an even number. A few stray readings have less influence on that median than they would on an average of all the readings. I need at least 20 valid readings at a pixel t",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://www.bounga.org/projects/2026/11/28/closing-and-reopening-my-kinect/",
+      "title": "Closing and Reopening My Kinect",
+      "description": "In the previous Kinect Lab article , I mentioned that the first real run streamed, then failed during USB shutdown and could not reopen. I promised the diagnosis separately. In the logs, close reported LIBUSB_ERROR_NO_DEVICE , and a later open refused an interface that appeared to belong to a kernel driver. A screenshot of the cloud said very little about either problem. For the viewer to be useful while I experimented, I needed to stop it and start it again without making reconnecting the cable part of the interface. The investigation led into libfreenect2-metal , the native driver beneath my Rust application. I kept the viewer aside and compared isolated driver variants on the same hardware. There were two USB problems to separate, and removing an old shutdown delay also meant making the end of asynchronous processing explicit. An interface that became available shortly afterwards The driver resets the USB device during opening, then checks ownership before claiming its control/RGB a",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://www.bounga.org/ruby/2026/11/24/where-my-muscle-memory-stopped/",
+      "title": "Where My Muscle Memory Stopped",
+      "description": "When this series started, I said I would build a real application in Hanami 3 with my Rails habits switched on, to find the places where twenty years of muscle memory stops working. The companion app, a small tracker for CTF challenges, will not get new features, and the places where a habit broke are in the posts and in ten tagged checkpoints of its repository. This last post holds what no tag can: what I think of it all. Yes, and gladly Would I use Hanami for a real project? Yes, completely, and with a lot of enthusiasm. The framework feels more rigorous to me. Decisions have to be thought through instead of being made for you. A Rails application puts a lot in your hands straight away, and you follow rules that are very much Rails’ own. Hanami gives you less of that, and asks more. In exchange, it is designed to perform well, and you can feel that the people behind it put a solid architecture in place. What I would keep The direction Hanami takes is what attracted me most, and a han",
+      "date": "2026-11-23"
+    }
+  ]
+}

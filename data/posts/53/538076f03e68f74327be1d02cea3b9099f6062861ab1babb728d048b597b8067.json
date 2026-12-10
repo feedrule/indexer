@@ -1,0 +1,23 @@
+{
+  "url": "https://paagman.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://paagman.dev/lock-away-rails-credentials-key/",
+      "title": "Lock away your Rails credentials key, enter it only when needed",
+      "description": "For years I had config/master.key sitting in every checkout of my apps. Gitignored, so it felt safe enough. But with agents running around in my worktrees these days, some of them in the cloud, a key to my production secrets on disk (or in an ENV var) is a risk I don’t want to take anymore. I’d rather keep the key in my password manager and paste it in when I need to change a credential. Rails doesn’t really let you do that though, so I built a little wrapper for it. The problem Run bin/rails credentials:edit without a key present and Rails doesn’t ask for the key. It happily generates a new key, which of course can’t decrypt the existing file: $ bin/rails credentials:edit Adding config/master.key to store the encryption key: 3f1a... Save this in a password manager your team can access. If you lose the key, no one, including you, can access anything encrypted with it. create config/master.key Editing config/credentials.yml.enc... Couldn't decrypt config/credentials.yml.enc. Perhaps you",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://paagman.dev/can-you-patch-ruby-faster-now/",
+      "title": "Can you patch Ruby faster now?",
+      "description": "Three weeks ago I checked how fast you could actually patch Ruby . For 4.0.9, the official Docker image took almost 16 hours, and some hosting platforms more than four days. Last night, Ruby 4.0.10 fixed seven vulnerabilities in Regexp and String case conversion ( of course it’s regex ). Ruby’s security team confirmed remote code execution was possible for some of them. Exactly the kind of release where every hour counts. Ruby 3.4.13 and 3.3.14 were released at the same time, but I only tracked 4.0.10 here. The base image for Ruby 4.0.10 in Rails’ generated Dockerfile was available 1 hour and 14 minutes after the source tarball went up. For 4.0.9, it took nearly 16 hours. Ruby now triggers the Dockerfile update automatically, and a maintainer still merges the PR that kicks off publication. What improved The official Docker image went from almost 16 hours to 1 h 14 m. On 28 October, Ruby release manager @k0kubun asked the Docker maintainers how Ruby could help, and then added a workflow",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://paagman.dev/postgres-18-database-per-worktree/",
+      "title": "A database per git worktree that barely uses any disk space",
+      "description": "I’ve been using git worktrees a lot lately. Having a couple of branches checked out next to each other (often with an agent working away in one of them) is awesome. Until two of them start running migrations against the same development database and everything gets mixed up. The obvious fix is to give every worktree its own database. But I like to develop against an anonymized copy of production, and copying gigabytes of data for every new worktree is slow and fills up my disk in no time. Postgres 18 quietly shipped a new setting that fixes both: file_copy_method = clone . It’s been there since 18.0 ( changelog ), so if you’re still on an older version, that’s a good reason to upgrade. What it does Postgres has always been able to create a new database from a template. By default it copies the whole database, which takes a while for a big database and doubles the disk space you use. With file_copy_method = clone , Postgres asks the filesystem to clone the files instead. On a copy-on-wr",
+      "date": "2026-11-08"
+    }
+  ]
+}

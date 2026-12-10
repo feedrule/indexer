@@ -1,0 +1,23 @@
+{
+  "url": "https://taylorvtechartlog.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://taylorvtechartlog.bearblog.dev/petal-wing-eyes-in-touchdesigner/",
+      "title": "Petal-Wing Eyes in TouchDesigner...",
+      "description": "Target look: little petal-wings at the outer corners of my eyes that flap when I blink. Soft and glowy, like winged eyeliner that came alive. Why I wanted to make art that moves when I move. Wings opening from the corners of my eyes — the image felt magical, so I sketched it and went looking for how to build it. Most of the MediaPipe work I learned from drives everything off hands or pose. The eye blendshapes sit in the same data stream, already solved, and I hardly ever see them used. TouchDesigner is right for this. It runs live, it reacts to me, and I don't know what I have until it moves. Face tracking via the MediaPipe plugin (Torin Blankensmith / Dom Scott), same as the pinch bloom . Output is a live performance recorded. Step 1: One Petal First goal: one petal that stays on one eye. The plugin gives 478 face landmarks and 52 blendshapes per frame. Landmarks arrive normalized 0–1 across the frame, so I set the camera to orthographic with a width of 2. Screen X now runs −1 to 1, a",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://taylorvtechartlog.bearblog.dev/pinch-driven-bloom-in-touchdesigner/",
+      "title": "Pinch-Driven Bloom in TouchDesigner...",
+      "description": "Target look: a soft orb held between thumb and index, throwing a sparkle trail as it moves, with a flower that blooms open as the pinch releases. Hand tracking is via the MediaPipe plugin (Torin Blankensmith / Dom Scott). Note Camera set to Orthographic with Ortho Width 1 maps world −0.5 to 0.5 across the frame width. Matches a 0-to-1 tracking signal offset by −0.5. Clean 1:1, Trailing Geometry: I wanted particles that follow the pinch and die off behind it. — Particle POP + Copy POP ✓ Size Over Lifespan: GPU, real particle counts. Particle POP takes birth position from its input's P and gives each particle PartAge, PartLifeSpan, PartVel, PartDrag, PartMass, PartId. Copy POP stamps a template shape onto every one. Chain: pointgen → transform (pinch position) → particle → math (size over life) → copy → geo → render. The Flower Petal is a Circle POP with Line Strip connectivity and unequal radii, radial-copied, then two Transform POPs for an inner and outer set. Pinch drives three things",
+      "date": "2026-08-08"
+    },
+    {
+      "link": "https://taylorvtechartlog.bearblog.dev/crafting-the-slime-trail/",
+      "title": "Crafting the Slime Trail",
+      "description": "Once the base shader was in, I started exploring how the slime leaves a mark as it moves. Still experimental — here's what I've tried and where I'm landing. Approach 1 — Decals + Niagara Niagara spawns trail particles, each becoming a Deferred Decal via the Mesh Decal Renderer. Quick to prototype and blends well with detailed masks, easy to art-direct. The downsides are overlap causing overdraw if you're not careful with density, stretching on steep or complex geometry, and needing tight lifetime/culling — distance caps, max active decal limits, and soft fades to keep it clean. Approach 2 — Render Targets (paint into a texture) Stamp particle hits into a TextureRenderTarget2D via Blueprint using Draw Material to Render Target, then sample that mask in the ground material. Really nice for persistent, painterly paths — supports blur, erosion, drying history. Shines in contained spaces like rooms, caves, arenas. Gets tricky at scale though: one RT over a large landscape blurs fast unless",
+      "date": "2026-04-08"
+    }
+  ]
+}

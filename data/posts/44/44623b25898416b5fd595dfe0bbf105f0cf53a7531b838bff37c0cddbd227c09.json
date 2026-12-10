@@ -1,0 +1,23 @@
+{
+  "url": "https://whackylabs.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://whackylabs.com/swift/ios/json/plist/2026/05/14/json-vs-plist/",
+      "title": "JSON vs Plist",
+      "description": "I recently watched an old WWDC video. The actual content of the video is not relevant but there was this one frame in the video that actually caught my eye. It was about parsing speeds between JSON, XML and Plist According to the video parsing plist is ~22 times faster than json and ~43 times faster than parsing XML. Since the video was from 2010 and the world has really moved on ever since. So I had validate for myself how much of this is true in the year 2026. I found a JSON vs Plist benchmarking project and cloned it - mainly for the data set. Then I put 4 parsers provided by Apple today in the arena: JSONSerialization let object = try! JSONSerialization . jsonObject ( with : data ) as! NSDictionary let list = List ( object ) JSONDecoder let list = try! JSONDecoder () . decode ( List . self , from : data ) PropertyListSerialization let object = try! PropertyListSerialization . propertyList ( from : data , format : nil ) as! NSDictionary let list = List ( object ) ! PropertyListDecod",
+      "date": "2026-05-14"
+    },
+    {
+      "link": "https://whackylabs.com/swift/ios/uikit/2026/03/04/simple-uicollectionview-transitions/",
+      "title": "One line to add beautiful transition between UICollectionViews",
+      "description": "UIKit comes with a bag full of techniques to build mind blowing animations and transitions but this one liner has to be my favorite. useLayoutToLayoutNavigationTransitions = true So how do you make it work? Simple first you need to have 2 UICollectionViewController instances in a UINavigationController . Then just before you push the second screen set the useLayoutToLayoutNavigationTransitions = true . And done! Did I say 2 UICollectionViewController ? Sorry I meant one. The only thing that is changing is the collectionViewLayout that is powering the UICollectionView . class TileLayout : UICollectionViewFlowLayout { let scale : CGFloat init ( size : CGSize , scale : CGFloat ) { self . scale = scale super . init () let edge = ( size . width * scale ) - 12 itemSize = CGSize ( width : edge , height : edge ) sectionInset = UIEdgeInsets ( top : 8 , left : 8 , bottom : 8 , right : 8 ) minimumInteritemSpacing = 0 minimumLineSpacing = 8 } required init ?( coder : NSCoder ) { fatalError ( \"init",
+      "date": "2026-03-04"
+    },
+    {
+      "link": "https://whackylabs.com/swift/ios/uikit/dynamics/2026/03/02/juice-it-up-with-uikit-dynamics/",
+      "title": "Juice it up with UIKit Dynamics",
+      "description": "One of my favorite framework on iOS has to be UIKit Dynamics and not enough people talk about it. But this is going to change today. Let’s build a color palette generator and have some fun with UIKit Dynamics along the way. Photo by Bharath Kumar on Unsplash Set up To get started we need a simple UICollectionView that draws a 4 cells per screen with each cell colored as one of the color of the color palette. class ViewController : UIViewController { private static let cellId = \"cell-id\" private static let maxPalettes = 24 private let colors : [ UIColor ] = { // generate a tetradic color palette by generating a random hue value // and 4 corresponding colors from that base hue: [h, h+0.25, h+0.5, h+0.75] ( 0 ..< maxPalettes ) . flatMap { _ in let hueBase = CGFloat . random ( in : 0 ... 1 ) let saturation = CGFloat . random ( in : 0.5 ... 1 ) return ( 0 ..< 4 ) . map { UIColor ( hue : hueBase + ( CGFloat ( $0 ) * 0.25 ), saturation : saturation , brightness : CGFloat . random ( in : 0.5 .",
+      "date": "2026-03-02"
+    }
+  ]
+}

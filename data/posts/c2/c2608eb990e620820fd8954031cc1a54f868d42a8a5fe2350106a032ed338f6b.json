@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.r0rt1z2.com/rss",
+  "posts": [
+    {
+      "link": "https://blog.r0rt1z2.com/posts/unlocking-moto-g05-g15-bootloader/",
+      "title": "Unlock the Motorola Moto G05 / G15",
+      "description": "Introduction Before you start, be aware this won't be a write-up like my previous posts, and most people probably won't find it that interesting. It's just a guide to unlocking the bootloader of the Motorola Moto G05 and G15, for anyone who wants to root their phone or install LineageOS. Requirements You'll need a Windows or Linux PC and the tanuki ZIP for lamu , which is cross-platform. Beyond that, the only thing that differs between the two is the drivers: Windows : install the MediaTek drivers . Linux : no drivers, but add a udev rule so the device is accessible without root (otherwise run the script with sudo ). On Linux , drop the same udev rule mtkclient uses into /etc/udev/rules.d/52-mtk.rules : SUBSYSTEM==\"usb\", ATTR{idVendor}==\"0e8d\", MODE=\"0666\", TAG+=\"uaccess\" Then reload udev and replug the phone: sudo udevadm control --reload-rules && sudo udevadm trigger Unlocking the bootloader The process is identical on Windows and Linux — only the driver setup and the command differ,",
+      "date": "2026-07-12"
+    },
+    {
+      "link": "https://blog.r0rt1z2.com/posts/dissecting-a-mantis/",
+      "title": "Dissecting a mantis - the kamakiri exploit",
+      "description": "Introduction I've known about the \"kamakiri\" 🦗 exploit for a while now, and like many others, I've even used it in practice, but I never really stopped to understand how it actually works under the hood. There are quite a lot of public MediaTek BROM exploits floating around, but despite their availability, there isn't much in the way of clear, detailed explanations of how they function internally. Because of that, I decided it would be a good idea to sit down and dissect one of them. I chose the original kamakiri exploit since it's the one I've used the most. FWIW, this isn't the beginning of a full write-up series on all the MediaTek exploits, I'm just taking notes so I don't forget how any of this works later (future-me is notoriously unreliable lol). Background On MediaTek devices, the BROM, under certain circumstances, exposes a VCOM interface that can be used to unbrick the device with the help of a Download Agent . Naturally, this interface is typically protected by a set of secu",
+      "date": "2026-05-02"
+    },
+    {
+      "link": "https://blog.r0rt1z2.com/posts/reverse-engineering-mediatek-lk/",
+      "title": "How to Reverse Engineer MediaTek Bootloaders",
+      "description": "Introduction I've been working on a lot of projects involving MediaTek bootloaders lately, and they've been getting more attention over time. Because of that, I thought it would make sense to put together a proper guide on how to reverse engineer MediaTek LKs, while keeping it as beginner friendly as possible and adding some visuals along the way. I've written a few guides on this topic before, but I've improved quite a bit since then and started using some new techniques that make the process easier. So instead of leaving everything scattered, this guide brings it all together in one place (or tries to, at least). Requirements This guide assumes you have a computer and at least some basic common sense. Other than that, you'll need: JDK (for Ghidra) Ghidra (this guide uses Ghidra exclusively) lkpatcher Install everything from the official sources linked above, and make sure your Java environment is set up correctly for Ghidra. I'm not going to cover installation here since it's straigh",
+      "date": "2026-03-30"
+    }
+  ]
+}

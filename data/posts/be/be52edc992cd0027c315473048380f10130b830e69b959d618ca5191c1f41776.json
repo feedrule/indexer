@@ -1,0 +1,23 @@
+{
+  "url": "https://fewworddotrick.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://fewworddotrick.com/posts/sft-vs-self-distillation-moving-a-learned-writing-style-into-weights/",
+      "title": "SFT vs self-distillation: moving a learned writing style into weights",
+      "description": "What happened In the last post , a model learned a writing style from feedback and kept what it learned as text: a style guide and a memory of approved pieces. The fine-tuning at the end of that post was one small LoRA adapter (a small set of extra weights trained on top of a frozen model) on my own GPU. This post is about doing that step properly: taking what was learned and putting it into a model's weights, repeatedly, without breaking the model. What I compared I compared two ways of doing it on Tinker , Thinking Machines' fine-tuning service, with two open models, Qwen3-8B and Inkling-Small: Supervised fine-tuning (SFT): train the model on the user's real text, the ordinary way. Self-distillation fine-tuning (SDFT), from Self-Distillation Enables Continual Learning . The paper's claim is that this forgets less than SFT. SDFT works in three steps, and the same model plays both roles. The teacher sees the task and the user's real text. The student sees only the task and writes its o",
+      "date": "2026-09-21"
+    },
+    {
+      "link": "https://fewworddotrick.com/posts/learning-a-writing-style-from-feedback-without-telling-the-model-whose-it-is/",
+      "title": "Learning a writing style from feedback, without telling the model whose writing style it is",
+      "description": "What happened Could a large language model (LLM) learn someone's preferences continuously, using only feedback they would provide anyway? Writing style seemed like a good first test. I did not have hundreds of my own edited drafts, so I simulated a user who writes like Matt Levine, the Bloomberg News finance writer behind Money Stuff . The model had to learn the style without ever being told his name. The process starts with a neutral brief. The LLM drafts a piece, and the simulated user either rewrites it or sends a few sentences explaining what sounds wrong. One critique asked for plainer, more tentative prose, longer source quotations, and fewer polished asides. The system turns that feedback into instructions for the next draft — not a name to imitate. The headline result After 20 rounds of feedback, a style judge shown a real Money Stuff section alongside the model's version of the same story mistook the model's version for the original about 40% of the time. A 50% score would mea",
+      "date": "2026-09-19"
+    },
+    {
+      "link": "https://fewworddotrick.com/posts/euchre-bench-take-two-more-time-more-tools-mixed-results/",
+      "title": "euchre-bench, take two: more time, more tools, mixed results",
+      "description": "What happened In the previous post , seven LLM coding agents each got a fresh sandbox, no web access, and a few hours to build a euchre bot. Nearly all of them converged on the same hand-scoring heuristic, none of them beat the hard bot more than 6 times in 100, and the agent that finished first got there partly by re-running the benchmark until it drew a good score. So I took another crack at things. This time, I ran eight LLM coding agents through the euchre benchmark with a Tavily web-search tool, 12-hour budget, and prompt instructing them to iterate aggressively. ( hard is the API's name for the strongest of the four opponents; I call it difficult in the prose below.) The top score came from GPT-5.5, which took the simplest successful approach with a stateless, 447-line heuristic. Its advantage came largely from running 100-game sessions against medium 50 times and locking in the high draw. The benchmark grades whatever session you ran most recently, and any single session is nois",
+      "date": "2026-05-25"
+    }
+  ]
+}

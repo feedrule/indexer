@@ -1,0 +1,23 @@
+{
+  "url": "https://rtpg.co/feed.xml",
+  "posts": [
+    {
+      "link": "http://rtpg.co/2026/02/03/fitting-some-files-through-a-stdout-shaped-hole/",
+      "title": "Fitting Some Files Through A Stdout-Shaped Hole",
+      "description": "This is a short one, and an obvious one, but I feel like I should have absorbed it much earlier in my \"I'm not an SRE I just need to get my problem solved\" career. The other day I needed to run some command on a production box. The command does some stuff, then spits out a handful of CSVs including records of what it did. You know, for record keeping. So I logged onto the box, ran my_command , pulled out the three CSVs by hand with some kubectl cp calls, and called it a day. A day later somebody comes to me and asks me to run the command on ~100 boxes, and to collect the records. Running the command itself on a bunch of boxes is easy enough. I can just use our internal management tool, do internal-box-mgmt-tool command -f some-filter my_command , and that'll run the command across the boxes matching some-filter . Including nice concurrency control and log collection, so I get box-1.log , box-2.log on my machine as a result. But this person really wants all the CSVs. For record keeping.",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "http://rtpg.co/2025/06/28/checking-out-sys-remote-exec/",
+      "title": "Checking Out CPython 3.14's remote debugging protocol",
+      "description": "From Python 3.14, python -m pdb -p pid lets you connect a pdb session to a running Python process. This post goes into a part of what makes this possible. The barrier to entry for writing general debugging tools for Python programs has always been quite low. Unlike many languages, you're rarely finding yourself working with weird internals. Instead, debugging tools can be built off of pretty straightforward knowledge of the language. This is powered by the languages treating things like exception tracebacks as first class objects, standard library modules like traceback , and of course the power of eval / exec . And thanks to this, tools like pdb can be provided out of the box, and easily customized by people without much (if any) understanding of the internals of the language. Some might comment that the existence of things like pdb have prevented Python programmers from \"simply\" learning how to use more universal debuggers like gdb / lldb . But I believe that loads of excellent REPL-",
+      "date": "2025-06-28"
+    },
+    {
+      "link": "http://rtpg.co/2025/01/10/designing-for-forward-progress/",
+      "title": "Designing Code For Forward Progress",
+      "description": "Sometimes you're looking at a snippet of code, and want to change it. my_data my_data . some_attr When going from the first line to the second, I needed to put my cursor near the end, and then add the attribute access. Especially when working in a REPL where the previous line was just above me, this is pretty nice! my_data . some_attr json . loads ( my_data . some_attr ) This is less nice. I have to jump backwards, add json.loads , and wrap the thing I care about! And here I'm assuming we had import json . This sort of targetting can get annoying in a larger expression, especially if you're not using a fancy structural editor that all the LISPers seem to have access to. do_a_thing ( one_argument = some_stuff , another_argument = json . loads ( my_data . some_attr ) ) This idea of forward progress can be a huge contributor to feeling quick in a language. This is why pipelining in shell scripts can feel so satisfying. ls *.md # look at all the markdown files here ls *.md | xargs wc -l #",
+      "date": "2025-01-10"
+    }
+  ]
+}

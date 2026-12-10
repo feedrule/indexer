@@ -1,0 +1,23 @@
+{
+  "url": "https://tcm.codes/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://tcm.codes/blog/client-server-boundary.html",
+      "title": "The Client/Server Boundary",
+      "description": "Every full-stack app has a line running through it: some code runs on the server, some runs in the browser, and a network sits between them. Most tools make you draw that line yourself. You might split your code into a server/ and a client/ package. You might write \"use server\" and \"use client\" at the top of files. You might write an API route, then a fetch to call it, then types to keep the two in step. All of that is bookkeeping, and it goes wrong in familiar ways. A secret ends up in the browser bundle. A file that imports node:fs gets pulled into the client, and the build blows up. A deploy goes out, and a tab that was already open calls an endpoint that changed shape under it. In tcm, you don't draw the line. tcm works it out from your code. Writing it Here's a whole app: import { readFileSync } from \"node:fs\" ; export async function hostCount () : Promise < number > { return readFileSync ( \"/etc/hosts\" , \"utf8\" ). split ( \" \\n \" ). length ; } export const render = ( n : number )",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://tcm.codes/blog/code-validation.html",
+      "title": "Code Validation",
+      "description": "One thing that representing your code as a graph of values unlocks is far more incremental builds. Packages, files, folders and apps are a poor way to tell whether a piece of code needs to be checked again. Traditional JS An app might be split into packages like these: core/ : shared functionality for the apps components/ : frontend UI apps/dashboard/ : an internal dashboard apps/client/ : the user-facing UI Whenever anything in core/ changes, everything that depends on core/ has to be rebuilt, re-linted and re-tested. Here that means validating every bit of code, even code that didn't change and doesn't use anything that did. Values in tcm In tcm, your code isn't organized into packages, files or apps. Each value is stored individually, and the imports between them form a graph. From that graph, we know exactly which code needs to be validated again. Represented as a graph, the example above might look like this: SomeType someArr ArrayRenderer UserRenderer DashboardApp ClientApp If we",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://tcm.codes/blog/why-files.html",
+      "title": "Why Files",
+      "description": "The core idea behind tcm is that there are no files: your code is stored in a database (called a codebase). But that raises the question: why do we store code in files at all? Well, the answer is kind of obvious: that's just how computers work! But that's not the full story. Files are there because we put them there. Files help us define something, organize similar things into groups, and then group those further into folders. Seems necessary? Maybe not. The downsides of files for code So files and folders are (seemingly) good for organizing our code, but what baggage comes with them? Placement comes with constraints - Putting a bit of code in a package seems simple, right? Not really. That package might only work on the server, so code the client needs can't go there. If you want that code on both the server and the client, you have to set up a third package to hold the shared code. You'll also have to make sure that package stays isomorphic, or else your bundle might blow up or your",
+      "date": "2026-11-08"
+    }
+  ]
+}

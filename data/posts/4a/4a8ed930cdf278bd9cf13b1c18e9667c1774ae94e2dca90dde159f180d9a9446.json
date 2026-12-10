@@ -1,0 +1,23 @@
+{
+  "url": "https://u1f383.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://u1f383.github.io/container/2026/06/23/Apple-Container-Internal.html",
+      "title": "Apple Container Internal",
+      "description": "One day I found Apple has its own container implementation, which is an open source project called apple/container . I was so curious about how it works and then spent a weekend tracing its internals. This post is a simple analysis of it. 1. Overview Basically, the architecture of Apple’s container is quite different from Docker Engine. Because Apple doesn’t provide isolation mechanisms like namespace or cgroup, it leverages Linux VM to run containers, which means every container is running inside its own virtual machine. The hypervisor is not the most common one, QEMU-KVM. Actually, it is Apple’s virtualization framework (a library), which internally uses hardware virtualization . When starting the container manager daemon, an XPC server com.apple.container.apiserver ( container-apiserver ) is listening to manage all containers. When a container is created, another XPC server com.apple.container.runtime.container-runtime-linux.<uuid> ( container-runtime-linux ) is spawned for that con",
+      "date": "2026-06-23"
+    },
+    {
+      "link": "https://u1f383.github.io/container/2026/06/20/Docker-Internal-4.html",
+      "title": "Docker Internal (4)",
+      "description": "Part1: Docker Internal (1) Part2: Docker Internal (2) Part3: Docker Internal (3) Part4: Docker Internal (4) In the final post, we’ll cover how vendors like NVIDIA or AMD integrate their code into the Docker system, including hardcoding in the moby code and designing a runtime. We will also show a vulnerability I found in the NVIDIA runtime to let you know what kind of code patterns may lead to problems. 1. Docker Interface 1.1. Runtime Docker provides a custom runtime implementation. For example, if you run docker run --runtime=aaabbb ubuntu , the JSON config inside the container-creation request body will include \"Runtime\": \"aaabbb\" . The runtime name is used to look up the runtime object in Get() of dockerd (moby/moby). If you don’t provide a runtime name, the default runtime, \"runc\" , is used [1]. // daemon/runtime_unix.go func ( r * runtimes ) Get ( name string ) ( string , any , error ) { if name == \"\" { name = r . Default // [1] \"runc\" } rt := r . configured [ name ] // if you us",
+      "date": "2026-06-20"
+    },
+    {
+      "link": "https://u1f383.github.io/container/2026/06/04/Docker-Internal-3.html",
+      "title": "Docker Internal (3)",
+      "description": "Part1: Docker Internal (1) Part2: Docker Internal (2) Part3: Docker Internal (3) Part4: Docker Internal (4) In the third post, we’ll discuss how the container is loaded. Since the vulnerability I found has not yet been patched 😢, I won’t discuss how the NVIDIA toolkit can work as a replacement runtime in this post. I’ll cover it in a future post once the bug has been fixed. 1. Load a Container If you run docker run --rm -it ubuntu:24.04 , dockerd will receive two HTTP requests. The first is to create a container, which is the same as executing docker create ubuntu:24.04 . POST /v1.54/containers/create HTTP/1.1 Host: api.moby.localhost User-Agent: Docker-Client/29.5.2 (linux) Content-Length: 1711 Content-Type: application/json ... The second is to start the container, which is the same as executing docker start <container_id> . POST /v1.54/containers/17b7029c5b5121a40ef71d91640fff00f20152df0b167a4464c02450c208b8a1/start HTTP/1.1 Host: api.moby.localhost User-Agent: Docker-Client/29.5.2",
+      "date": "2026-06-04"
+    }
+  ]
+}

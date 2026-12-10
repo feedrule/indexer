@@ -1,0 +1,23 @@
+{
+  "url": "https://streambed.dev/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://streambed.dev/blog/postgres-replica-cdc/",
+      "title": "Stream Postgres changes from a replica",
+      "description": "Streambed can now read Postgres changes from a hot-standby replica instead of connecting directly to the primary. Postgres usually has one writable primary. Every application write already passes through that node, so it is the last place you want to add avoidable CPU, I/O, and WAL-decoding work. Postgres 16 added support for logical decoding on a standby. Streambed can use that standby as its CDC source while the primary remains responsible for operations that require a writable connection. Application → Postgres primary → hot standby → Streambed → Parquet This does not remove the cost of CDC. It moves logical decoding and the Streambed replication connection away from the primary’s critical path. How to use it Point --source-url at the replica and --primary-url at the primary: ./streambed sync \\ --source-url = \"postgres://user:pass@replica-host:5432/mydb\" \\ --primary-url = \"postgres://user:pass@primary-host:5432/mydb\" \\ --s3-bucket = my-bucket \\ --s3-prefix = streambed Streambed spli",
+      "date": "2026-09-27"
+    },
+    {
+      "link": "https://streambed.dev/blog/logical-replication-is-postgres-most-important-feature/",
+      "title": "Logical Replication Is Postgres's Most Important Feature",
+      "description": "Logical replication might be one of the most important features in Postgres. But not because it gives you another copy of your database. Because it gives you a way out. I came to this view after building and leading the Postgres platform at Cloudflare from 2019 to 2023, and co-founding Omnigres , which explored Postgres extensions as an application runtime. I spent a lot of time thinking about a related problem: how can you build a sustainable company in the Postgres ecosystem without first persuading customers to replace the database at the center of their architecture? Your Postgres database may start as a single AWS, Azure, or Google Cloud resource. Over time, the provider’s identity system, private network, and operational tooling grow around it. Five years later, moving the database means moving half your architecture. A backup proves that you possess the data. It does not prove that you can move a live system built around that data. Restore a backup somewhere else and it begins g",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://streambed.dev/blog/parquet-postgres/",
+      "title": "Parquet is to file formats what Postgres is to databases",
+      "description": "The more I work with modern data infrastructure, the more I believe this: Parquet is to file formats what Postgres is to databases. When a new database launches, one of the first questions is whether it speaks the Postgres wire protocol. One of the first demos often involves connecting with psql . Existing clients and tools already understand that interface. That does not make every Postgres-compatible database PostgreSQL. Compatibility can stop at the wire protocol, the SQL dialect, or a subset of behavior. But Postgres has become the center of gravity. New databases explain themselves by describing how close they are to it. Parquet increasingly plays the same role for warehouses and lakehouses. A new query engine is expected to read it. DuckDB reads it. Spark reads it. ClickHouse reads it. Snowflake can load it and query it through external tables. Object stores are full of it. If a system works with analytical data, not supporting Parquet now requires an explanation. Postgres became",
+      "date": "2026-09-25"
+    }
+  ]
+}

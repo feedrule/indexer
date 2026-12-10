@@ -1,0 +1,23 @@
+{
+  "url": "https://joshfrankel.me/feed.xml",
+  "posts": [
+    {
+      "link": "http://joshfrankel.me/blog/give-your-capybara-a-bath-decreasing-flaky-tests/",
+      "title": "Give your Capybara a Bath; Decreasing Flaky Tests",
+      "description": "There’s nothing more frustrating than waiting for that last test or CI pipeline to finish, only for it to flake out. This decreases confidence in your test suite, increases spend on CI pipeline runtime, and decreases engineering happiness. Feature tests are especially prone to flakiness, as they rely on directly interacting with the application UI and browser. Adding JavaScript into the mix only increases failure likelihood. I’ve recently refactored a test suite to combat several known flaky patterns which I’ve outlined below. Use Capybara Responsibly When using any feature or acceptance testing framework, minimizing flakes is important to keeping your test suite reliable. Capybara is smart enough to retry finding the link for a brief period of time before giving up and throwing an error. Capybara’s documentation The most important rule you can follow is to use Capybara as it was designed so that it properly waits for elements to be available. When done correctly, you can avoid introdu",
+      "date": "2026-06-08"
+    },
+    {
+      "link": "http://joshfrankel.me/blog/ruby-enumerable-gonna-show-you-how-its-done-done-done/",
+      "title": "Ruby Enumerable Gonna Show You How It’s Done, Done, Done",
+      "description": "I’ve been using Ruby for over 11 years now and along the way I’ve discovered many favorite methods that I keep coming back to. Many of my favorites come from the Enumerable module. I love the simplicity of finding a standard method that does the exact data manipulation. Being able to share these methods with other engineers is fun in of itself. So without further ado, here’s some excellent Ruby Enumerable methods to show you how it’s done, done, done. Table of Contents partition group_by detect / find tally max_by zip all-any-one-none filter_map to_h partition Documentation What is it Splits a collection in two parts When to use it You need to perform different operations on a collection’s subsets. User = Struct . new ( :name , :signed_up_at ) collection = [ User . new ( name: \"Rumi\" , signed_up_at: Time . now ), User . new ( name: \"Mira\" ), User . new ( name: \"Zoey\" , signed_up_at: 1 . day . ago ), User . new ( name: \"Jinu\" , signed_up_at: Time . now ), User . new ( name: \"Mystery Saj",
+      "date": "2026-03-25"
+    },
+    {
+      "link": "http://joshfrankel.me/blog/find-or-create-records-with-preset-attributes-using-create-with/",
+      "title": "Find or Create Records with Preset Attributes using create_with",
+      "description": "I’ve been working heavily with RabbitMQ message broker infrastructure recently to coordinate events between two Rails applications. The event work involves maintaining synchronized data between specific shared data. In the past, I’ve implemented a find_or_create_by style of idempotent backfilling required associations. Today I learned about a separate syntax via create_with for presetting record creation attributes. Below we have a simplified variation of the problem I encountered. This uses the kicks gem to process published RabbitMQ messages. class GroupCreateEventProcessor include Sneakers :: Worker from_queue \"group.create\" def work ( message ) parsed_message = JSON . parse ( message ) creator = retrieve_creator ( external_id: parsed_message [ :external_creator_id ] ) group = Group . create ( external_id: parsed_message [ :external_id ], name: parsed_message [ :name ] creator_id: creator . id ) ack! end private def retrieve_creator ( external_id :) User . find_by ( external_id :) e",
+      "date": "2026-01-12"
+    }
+  ]
+}

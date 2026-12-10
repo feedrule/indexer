@@ -1,0 +1,23 @@
+{
+  "url": "https://happygiraffe.net/feed/",
+  "posts": [
+    {
+      "link": "https://happygiraffe.net/2026/06/06/dev-setup-hints/",
+      "title": "Dev Setup Hints",
+      "description": "I’ve been doing most of my development inside Google … for a very long time. So I’ve sort of forgotten the basics of development outside. I just wanted to note down some things I’ve done to get moving again. First, JJ and 1Password. I previously wrote about using these two together. But I am working in the Linux development environment on a Chromebook, and I didn’t even have ssh-agent running. So, I wasn’t able to make the JJ/git signing work, because 1Password was inaccessible. Thankfully, the fix is easy> $ export SSH_AUTH_SOCK=~/.1password/agent.sock $ ssh-add -l 256 SHA256:... Github Signing Key (ED25519) Why don’t I have ssh-agent running? Because I don’t have anything else to ssh into yet… Anyway, while I was looking at the JJ and Github docs , I noticed another nice new tool: direnv . This allows setting environment variables when you enter a directory. The example given is to enable the use of the github cli . $ cat .envrc export GIT_DIR=$(jj git root) export SSH_AUTH_SOCK=~/.1",
+      "date": "2026-06-06"
+    },
+    {
+      "link": "https://happygiraffe.net/2026/02/14/reimaging-a-raspberry-pi-from-a-chromebook/",
+      "title": "Reimaging a Raspberry Pi from a Chromebook",
+      "description": "I found myself needing to reinstall my trusty Raspberry Pi 3. I’ve left it running at home for years and it mostly just worked. However, something in VS Code said “eh, wrong dependency” so I realised that an upgrade was in order. This was moving from Buster to Trixie . Thankfully, the Raspberry Pi downloads page has OS images available, so it’s simply a question of download, and writing the image to an SD card. Of course, I also backed up my existing data first! This should have been trivial on any real computer, except that for <reasons> I’m present using a Chromebook. No problem, they come with a Linux development environment. Except that didn’t work: I downloaded the Raspberry Pi Imager , ran it from the command line … added the missing libopengl … and it could’t see the SD Card to write to. Poking around it seems I can only expose filesystems already mounted on the Chromebook, not the device itself. Looking at what other folks had done, I came across Andrew Jorgensen’s post Writing",
+      "date": "2026-02-14"
+    },
+    {
+      "link": "https://happygiraffe.net/2026/02/10/git-commit-signing-with-1password-and-jj/",
+      "title": "Git Commit Signing with 1Password and JJ",
+      "description": "I’m presently trying to learn my way around the Jujutsu VCS (aka JJ). I’ve been using it inside Google and it works well for me there. One of the biggest changes when I moved outside was that I have to sign my commits (normally this is all taken care of for me). As a long time user of 1Password I was pleased to see their Sign Git commits with SSH article. The integration is really nice: it sets up the configuration automatically. Then, you make a commit in git, and authorise 1Password to sign it. But for JJ the integration isn’t there yet. But it’s pretty easy to translate! The JJ docs have a section on commit signing . And if you’ve set up git already, you have an example of the correct values you need, if not the syntax. I started with this git configuration: ~/.gitconfig [gpg] format = ssh [gpg \"ssh\"] program = /opt/ 1 Password/op-ssh-sign [commit] gpgsign = true [user] signingkey = ssh-ed 25519 AAAA... After reading the docs, I ended up with this (via jj config edit --user ). ~/.co",
+      "date": "2026-02-10"
+    }
+  ]
+}

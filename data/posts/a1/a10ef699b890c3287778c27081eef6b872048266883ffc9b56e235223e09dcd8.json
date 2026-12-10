@@ -1,0 +1,23 @@
+{
+  "url": "https://ryanguill.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ryanguill.com/duckdb/parquet/sql/2026/11/20/serving-live-pages-from-parquet-with-duckdb.html",
+      "title": "Serving live pages from Parquet files with DuckDB",
+      "description": "If you have spent most of your career building OLTP applications like I have, you have a well-worn model for how an app gets its data. There is a database server, rows go in and out, and when something gets slow you add an index. Files in S3 are for exports, and analytical data lives in a warehouse you query from a notebook, not from a page someone is waiting on. This post is for you if that sounds familiar and you haven’t tried a columnar format like Parquet. We recently shipped an internal, read-only analytics app where the data doesn’t live in a database server at all. It lives in Parquet files in S3, and every API request is a DuckDB query against those files. A quick primer Parquet is a columnar file format. Instead of storing each row’s values together, it stores each column’s values together in compressed chunks, with the schema and min/max statistics in the file. A query that needs three columns out of thirty only reads those three, and a filter can skip chunks whose statistics",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://ryanguill.com/software-engineering/ai/2026/03/02/my-new-reality-of-software-engineering.html",
+      "title": "My New Reality of Software Engineering",
+      "description": "My New Reality of Software Engineering Software engineering as a profession is going through an unprecedented phase shift, not just another tool cycle. In the past month I have written almost no code by hand and still shipped more than ever, because agents now handle large parts of the implementation loop under my direction. That sentence would have sounded like breathless hype even a year ago. It does not now. The models and the tools have crossed a threshold where they are good enough, fast enough, and cheap enough to materially change how teams work and what they can deliver. You do not have to like every part of this, and you can still have serious concerns about cost, quality, jobs, or broader social and economic impact. I do too. But this shift is happening whether we are emotionally ready for it or not, and the economics will keep pushing it forward. The practical question is no longer “is this real?” but “how quickly can I learn to use it well?” The people and teams who invest",
+      "date": "2026-03-02"
+    },
+    {
+      "link": "https://ryanguill.com/postgresql/sql/json/2025/06/24/bulk-insert-using-json.html",
+      "title": "Bulk insert into postgres using a single parameter",
+      "description": "motivation At my job recently we had a need to bulk insert lots of records quickly and efficiently, but we had some limitations we needed to work around. We have been using Prisma for a while, which has a createMany function to insert multiple rows, but something we have changed or upgraded recently (we aren’t sure what exactly) was causing it to actually insert rows one at a time instead. This isn’t too big of a deal if you are only inserting a few rows at a time, but we needed to insert hundreds to tens of thousands of rows at a time and doing them one by one wasn’t going to cut it. We have also very recently started using Prisma’s typedSQL functionality to allow us to write real SQL and still get type safety as well, which is great, except it doesn’t handle a variable number of parameters. So I had the idea to instead send a single parameter into the statement as JSON, an array of objects, then parse that into a recordset, and use that to insert into the database. example Here is wh",
+      "date": "2025-06-24"
+    }
+  ]
+}

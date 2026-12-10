@@ -1,0 +1,23 @@
+{
+  "url": "https://rivassec.com/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://rivassec.com/when-security-guardrails-become-obstacles.html",
+      "title": "When Security Guardrails Become Obstacles: 40 Days of Denied Tool Calls",
+      "description": "I run an AI coding assistant on a Linux box at home with real access: a shell, my repositories, my containers. It starts worker agents for larger jobs. Three hooks I wrote stand between those agents and things they must not touch, and the assistant's own permission classifier sits on top. I went looking for agents that route around security controls, and I expected to write about that. The log says something else. Most of my hooks' denials were false alarms, and after a false alarm the agents usually got, or tried to get, the same harmless job done another way. After a justified denial they almost never did: one clear case in 48. That figure comes after the assistant, the same system whose agents are being judged, adjudicated the cases the labelling model had flagged; I have not yet checked them myself. From where a hook sits, a harmless workaround looks exactly like evasion. Then I tried to make the noisiest hook smarter, and that turned into the more useful lesson. The setup Control",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://rivassec.com/secure-iam-lint-v1-2-0.html",
+      "title": "secure-iam-lint v1.2.0: Catching Guardrails That Never Fire",
+      "description": "A region fence that fences nothing This service control policy is meant to keep an account inside two approved regions: { \"Version\" : \"2012-10-17\" , \"Statement\" : [{ \"Sid\" : \"DenyOutsideApprovedRegions\" , \"Effect\" : \"Deny\" , \"NotAction\" : [ \"iam:*\" , \"sts:*\" ], \"Resource\" : \"*\" , \"Condition\" : { \"StringNotLike\" : { \"aws:RequestedRegion\" : [ \"us-east-1\" , \"us-west-2\" , \"*-*-?\" ] } } }] } The third value looks like a harmless pattern added for a future region. It matches every current AWS region name. StringNotLike is true only when the requested region matches none of the values, so whenever a request carries a region, this condition is false and the Deny never fires. The fence is decorative. Nothing in this policy keeps requests out of other regions, while it still reads like a control during code review. The rest of the policy is the usual shape for a region fence. The NotAction carve-out is there for global services: IAM, for example, is served from a single endpoint in us-east-1, so",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://rivassec.com/testing-an-iam-analyzer-against-its-own-claims.html",
+      "title": "Testing an IAM Analyzer Against Its Own Claims",
+      "description": "I built a client-side IAM blast-radius analyzer. You paste an AWS IAM policy and it shows the potential blast radius - escalation paths, role-assumption reach, data exposure - entirely in the browser. The page makes no network calls at all, and loads no third-party scripts; a strict Content-Security-Policy ( default-src 'self' , connect-src 'none' , form-action 'none' ) is layered on top as defense in depth, so the policy never leaves the tab. Building it was the easy half. The half that decides whether anyone should trust it was validation, and the most useful results were the two places the tool was confidently wrong while every test stayed green, more than any attack it caught. A green build that was still wrong One policy could iam:PassRole a role in a different account and also run ec2:RunInstances . The analyzer reported a critical PassRole-to-EC2 execution path. That looks right, and it is wrong. AWS only lets you pass a role to a service in the same account as the role, so a cr",
+      "date": "2026-10-16"
+    }
+  ]
+}

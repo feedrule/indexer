@@ -1,0 +1,23 @@
+{
+  "url": "https://distributed-computing-musings.com/feed/",
+  "posts": [
+    {
+      "link": "https://distributed-computing-musings.com/2026/06/cloud-bits-bulkhead-pattern-isolate-failures-and-sinkproof-your-services/",
+      "title": "Cloud Bits: Bulkhead Pattern – Isolate Failures and Sinkproof Your Services",
+      "description": "Modern microservices have various integration points in form of external APIs, databases etc. In order to perform these integrations the service needs to maintain connections with these points & these connections tend to be costly. You need to perform authz/authn, do network handshakes(Eg TCP) & also some form of book-keeping around what connections are alive. So normally all applications tend to have a hard limit on number of such active connections & this is where we bring in our problem statement. A single integration point in an application can end up hoarding majority of the connections in case of issues due to high latency, bugs etc & starve other integration points. For eg when we have a limited number of database connections, a slow database query can end up holding database connections for longer amount of time & in turn block all the remaining queries which might have taken a fraction of time. This problem can soon end up choking our applications & in absence of good observab",
+      "date": "2026-06-19"
+    },
+    {
+      "link": "https://distributed-computing-musings.com/2026/06/cloud-bits-dancing-through-failures-saga-pattern-for-resilient-microservicescloud-bits/",
+      "title": "Cloud Bits: Dancing Through Failures – Saga Pattern for Resilient Microservices",
+      "description": "In any software application we generally require talking to multiple microservices to achieve a single business outcome. An example of this outcome can be performing a checkout on an e-commerce application which might require charging the customer’s payment method, reserving an inventory & adding an order record. In a typical monolithic systems these operations can be done in a transactional manner as we are generally dealing with a single database. But as we move to the world of microservices this becomes a big challenge. In this post I will try to explain the challenges involved in performing transactions around microservices & how the Saga pattern can help us in resolving those challenges. Lets dive in. Understanding the challenges with distributed transactions So lets set the stage. You have an e-commerce application where you are trying to perform the checkout by calling an API for order-service . A successful checkout requires following tasks to be done successfully: A record per",
+      "date": "2026-06-02"
+    },
+    {
+      "link": "https://distributed-computing-musings.com/2026/05/cloud-bits-breaking-the-double-write-a-guide-to-distributed-data-consistency/",
+      "title": "Cloud Bits: Breaking the Double Write – A Guide to Distributed Data Consistency",
+      "description": "Once you start dealing with cloud systems, you need to grapple with the reality that failure is a question of when & not if. Nodes go down, network is unreliable & even if everything goes as planned you have stop-the-world GC pause that can cause timeouts. In any application with some amount of complexity you will need to juggle multiple components of your application & will have to ensure that they have some form of consistent state. In this post we will try to understand the challenges around this exact requirement & how transactional outbox pattern helps us in solving these challenges. Lets dive in. Understanding the problem Lets first try to understand what exactly are we trying to solve for. We will start with a very simple use case where we have an application that serves an API. The API has to insert a record into a database & publish a notification. The notification can be published by calling another API. Something like below Now there are 2 operations that are required for th",
+      "date": "2026-05-02"
+    }
+  ]
+}

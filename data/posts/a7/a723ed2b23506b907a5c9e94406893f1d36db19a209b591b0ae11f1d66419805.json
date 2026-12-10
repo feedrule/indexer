@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.mozilla.org/data/feed/",
+  "posts": [
+    {
+      "link": "https://blog.mozilla.org/data/2026/01/20/464/",
+      "title": "This Week in Data: There’s No Such Thing as a Normal Month",
+      "description": "(“This Week in Data” is a series of blog posts that the Data Team at Mozilla is using to communicate about our work. Posts in this series could be release notes, documentation, hopes, dreams, or whatever: so long as it’s about data.) At the risk of reminding you of a Nickleback song, look at this graph : I’ve erased the y-axis because the absolute values don’t actually matter for this discussion, but this is basically a sparkline plot of active users of Firefox Desktop for 2025. The line starts and ends basically at the same height but wow does it have a lot of ups and downs between. I went looking at this shape recently while trying to estimate the costs of continuing to collect Legacy Telemetry in Firefox Desktop. We’re at the point in our migration to Glean where you really ought to start removing your Legacy Telemetry probes unless you have some ongoing analyses that depend on them. I was working out a way to get a back-of-the-envelope dollar figure to scare teams into prioritizing",
+      "date": "2026-01-20"
+    },
+    {
+      "link": "https://blog.mozilla.org/data/2025/12/09/incident-report-a-compiler-bug-and-json/",
+      "title": "Incident Report: A compiler bug and JSON",
+      "description": "It all started rather inconspicuous: The Data Engineering team filed a bug report about a sudden increase in schema errors at ingestion of telemetry data from Firefox for Android. At that point in time about 0.9% of all incoming pings were not passing our schema validation checks. The data we were seeing was surprising. Our ingestion endpoint received valid JSON that contained snippets like this: { \"metrics\" : { \"schema: counter\" : { \"glean.validation.pings_submitted\" : { \"events\" : 1 } }, ... }, ... } What we would expect and would pass our schema validation is this: { \"metrics\" : { \"labeled_counter\" : { \"glean.validation.pings_submitted\" : { \"events\" : 1 } }, ... }, ... } The difference? 8 characters: - \"schema: counter\": { + \"labeled_counter\": { 8 different characters that still make up valid JSON, but break validation. A week later the number of errors kept increasing, affecting up to 2% of all ingested pings from Firefox for Android Beta. That’s worryingly high. That’s enough to d",
+      "date": "2025-12-09"
+    },
+    {
+      "link": "https://blog.mozilla.org/data/2025/05/28/glean-memory-usage-reporting/",
+      "title": "Glean Memory Usage Reporting",
+      "description": "Since Bug 1896609 landed we now have Glean & Firefox on Glean (FOG) memory reporting built into the Firefox Memory Reporter. This allows us to measure the allocated memory in use by Glean and FOG. It currently covers memory allocated by the C++ module of FOG and all instantiated Glean metrics. It does not yet measure the memory used by Glean and its database. How it works Firefox has a built-in memory usage reporter, available as about:memory . Components of Firefox can expose their own memory usage by implementing the nsIMemoryReporter interface. FOG implements this interface and delegates the measurement to the firefox-on-glean Rust component. firefox-on-glean then collects the memory usage of objects under its own control: all user-defined and runtime-instantiated metrics, additional hashmaps used to track metrics & all user-defined and runtime-instantiated pings. It will soon also collect the memory size of the global Glean object, and thus the memory used for built-in metrics as w",
+      "date": "2025-05-28"
+    }
+  ]
+}

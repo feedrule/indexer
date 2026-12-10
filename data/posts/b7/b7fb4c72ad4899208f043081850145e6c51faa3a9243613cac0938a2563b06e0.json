@@ -1,0 +1,23 @@
+{
+  "url": "https://notes.labordata.bunkum.us/feed.xml",
+  "posts": [
+    {
+      "link": "https://notes.labordata.bunkum.us/2026/07/16/duckdb-backend",
+      "title": "DuckDB backend for labordata",
+      "description": "Last month, I switched the backend database for labordata from SQLite to DuckDB for clearer and faster queries. Labordata should be easier to use and much snappier. Unfortunately, some older saved queries may not work because of changes between the SQL dialect. Please get in touch if you need help or have run into any other problems. Dialect Improvements SQLite’s minimalist SQL dialect and loose typing can lead to complicated queries. Here are two queries that both get the upper and lower bound on count of LM20 contracts filed per year. The first is in the SQLite dialect: with most_recent_amendment as ( select * from ( select * from filing order by srNum , beginDate , endDate , formFiled , yrCovered , amendment desc ) group by srNum , beginDate , endDate , formFiled , yrCovered ), new_contracts_lower as ( select yrCovered as year , sum ( repOrgsCnt ) as \"new contracts minimum\" from most_recent_amendment where formFiled = 'LM-20' group by yrCovered ), new_contracts_upper as ( select yrC",
+      "date": "2026-07-16"
+    },
+    {
+      "link": "https://notes.labordata.bunkum.us/2026/06/15/lm30",
+      "title": "LM 30 (and recovered LM 10, 20, & 21)",
+      "description": "Labordata now has LM 30 data . These are forms that union officers and employees are supposed to submit to the Department of Labor if they have a financial interest or dealing that could pose a conflict of interest. I’ve not priortized this data previously, but I had to do some major refactors of the scrapers of the LM 10 , 20, and 21 data (which are now working again), and after those changes it was easy to add the LM 30 data, so I have. Speaking of the LM 20 and 21 data, I was thrilled to see that data used by the Economic Policy Institute and LaborLab in their report estimating that union avoidance is a $1.5 billiion dollar industry . If you have used any data from the Labordata project for external publications or internal analyses, I would be very grateful if you could share that with me!",
+      "date": "2026-06-15"
+    },
+    {
+      "link": "https://notes.labordata.bunkum.us/2026/04/29/labor-parser",
+      "title": "Local union predictor",
+      "description": "One of the difficulties of working with data about the labor movement is that it is often difficult to know which labor organization you are dealing with. labor-union-parser is a new Python package to lookup the a local union’s Office of Management and Labor Standards (OLMS) filing number from short texts like “United Automobile, Aerospace and Agricultural Implement Workers of America, UAW Local 1803” and “LOCAL 6, NEW YORK HOTEL & MOTEL TRADES COUNCIL, UNITE HERE.” Most labor organizations representing private sector workers are required to file an annual financial report with the Department of Labor’s Office of Management and Labor Standards . The Office maintains a more or less consistent filing number for unions across the filings, and so office’s data is the closest we have to a comprehensive gazette for private-sector-representing labor unions. This tool uses a probabilistic model to do the lookup, and it’s pretty accurate. It predicts three things, is a text referring to a union",
+      "date": "2026-04-29"
+    }
+  ]
+}

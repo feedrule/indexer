@@ -1,0 +1,23 @@
+{
+  "url": "https://codelearn.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.bekenev.net/2026/12/05/about-mprotect.html",
+      "title": "About mprotect",
+      "description": "mprotect is a system call that assigns a particular permission to memory pages. The permissions can be READ , WRITE , or EXEC . It’s often used in conjunction with mmap , which can allocate memory for you similarly to malloc . The reason mprotect exists is, as described above, to manipulate the memory permissions. But why would we want to manipulate those permissions in the first place? Here are a couple of use cases: Protect from buffer overflows We can allocate memory for, let’s say, user input and then append a PROT_NONE memory page at the end of it. PROT_NONE means no permissions, as you might have guessed, so any access to this memory (even for reading purposes) will trigger an error. In this case, if too much data gets into the buffer, the program is just killed (by default). #include <stdio.h> #include <sys/mman.h> #include <unistd.h> int main ( void ) { int page = getpagesize (); // Allocate 2 pages: [ writable page ][ guard page ] char * mem = mmap (NULL, page * 2 , PROT_READ",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://blog.bekenev.net/2026/10/26/engineer-value.html",
+      "title": "Keep reducing friction for each other, engineers",
+      "description": "There is a particular way software engineers create value for the company and simplify the life of other engineers around them. When working on a task, one can go and read the code, find high friction bits of it, optimise them so the next engineer who is going to look at it is not feeling the burden of complexity. This behaviour is, of course, often driven by egoism and the changes are made for future self rather than the group, but the value for the group is still there. Value for the company is there too. One engineer essentially saves other engineers from struggling more on a task, reduces the time to complete that task, which in turn, on a big scale, keeps companies moving forward faster without being overwhelmed by complexity. This fundamental, sort of ecosystem, has been threatened recently by generative AI . There is no incentive to optimise or remove the code because engineers don’t struggle reading it anymore, until something is significantly broken or when the fix doesn’t mak",
+      "date": "2026-10-26"
+    },
+    {
+      "link": "https://blog.bekenev.net/2026/09/23/patching-netbsd-kernel.html",
+      "title": "Patching NetBSD kernel",
+      "description": "Goal In this post I want to see how to build NetBSD kernel from source. To do this I plan to edit the kernel’s code to print a message while NetBSD is booting, compile the kernel and boot it. Start with source code As specified in Chapter 32. Obtaining the sources , the source code can be downloaded here . Let’s work with src.tgz only for now. It will be good enough for kernel compilation. Other archives are additions (like xsrc.tgz for X system or syssrc.tgz for sys utils) Create /usr/src folder, chown it to yourself and unpack the src.tgz with tar -xzf src.tgz -C / This part is done. Patch the kernel After you boot NetBSD, the entire boot precess output can be inspected by running dmesg or dmesg | less if you want to scroll it. Here is part of the output of mine: [ 1.000000] Copyright (c) 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, [ 1.000000] 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, [ 1.000000] 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, [ 1.00",
+      "date": "2026-09-23"
+    }
+  ]
+}

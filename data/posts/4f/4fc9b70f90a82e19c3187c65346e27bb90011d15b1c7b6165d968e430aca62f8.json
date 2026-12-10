@@ -1,0 +1,23 @@
+{
+  "url": "https://carlo.zancanaro.id.au/feed.xml",
+  "posts": [
+    {
+      "link": "https://carlo.zancanaro.id.au/posts/splash-issta-2026.html",
+      "title": "SPLASH/ISSTA 2026",
+      "description": "I have just returned from SPLASH 2026, which was colocated with ISSTA in Oakland, California. This was my first academic conference, and I thought it might be worth writing down some initial thoughts from the experience. Talking to people is nice I really enjoyed meeting lots of people working on lots of different things, although I seemed to have an uncanny ability to start conversations with people working on property based testing and/or fuzzing. I was happy with that, because I love property based testing! I've written a few tools in this space before ( stateful-check in Clojure, Properb in Ruby, and in-progress Ferret for Guile Scheme), but I haven't had many opportunities to talk to people who are implementing these sorts of tools before, so that was really nice. I also got to meet lots of people working in programming languages. There were people working on parametric polymorphism with subtyping, but more from the set-theoretic semantic subtyping angle, rather than the nominal t",
+      "date": "2026-10-13"
+    },
+    {
+      "link": "https://carlo.zancanaro.id.au/posts/forgejo-agit-and-pull-request-templates.html",
+      "title": "Forgejo, AGit, and Pull Request Templates",
+      "description": "I've raised a few PRs against the Guix Codeberg repository recently, and each time I've done so with Forgejo's AGit workflow . This workflow is pretty nice, and allows me to raise a PR entirely from within Emacs. To do that, I've been using this code in my Emacs config to add an extra option to the magit-push transient to use the AGit flow to push to the upstream branch: (transient-define-suffix magit-push-current-agit (source target args) :if #'magit-get-current-branch :description (lambda () (concat (magit-push--upstream-description) \" (agit)\")) (interactive (let ((source (or (magit-get-current-branch) (user-error \"No branch is checked out\")))) (list source (magit-get-upstream-branch source) (magit-push-arguments)))) (magit-push-refspecs (magit-get \"branch\" source \"remote\") (concat source \":\" ;; Forgejo uses /refs/for/{branch} to target. Locally, ;; setting the upstream branch sets the \"merge\" config item ;; to refs/heads/{branch}, so we can easily construct what we need (s-replace \"",
+      "date": "2026-02-21"
+    },
+    {
+      "link": "https://carlo.zancanaro.id.au/posts/setting-up-cuirass-locally.html",
+      "title": "Setting Up Cuirass Locally",
+      "description": "Recently I've been trying to get a PR merged with some fixes for Lua . I thought this would be a pretty straightforward thing to merge, but it turns out that modifying the Lua packages leads to 990 packages needing to be rebuilt. This is more than the 300 limit for a merge to master , so instead of merging my changes directly Andreas has kindly pushed them to a lua-team branch and queued it up behind go-team , gnome-team , and rust-team . While I'm waiting for that, I have some more drastic changes that I'd like to try out (e.g. packaging Lua 5.5.0, and using it as the default Lua for building packages). In order to do that, I'd like to be able to test my changes before the lua-team branch gets to the front of the queue. I'm not a committer to Guix, so instead I figured I'd spin up Cuirass on my local machine to help me try things out. Why Cuirass? It's worth spending a moment on why I want to use Cuirass, rather than just doing the builds using Guix directly. guix refresh -l already g",
+      "date": "2026-02-15"
+    }
+  ]
+}

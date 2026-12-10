@@ -1,0 +1,23 @@
+{
+  "url": "https://paika.tech/feed",
+  "posts": [
+    {
+      "link": "https://paika.tech/blog/2026/01/18/llm-on-call.html",
+      "title": "Trusting LLM’s with Root Access",
+      "description": "Working on the Presidential AI mentions made it obvious to me how good LLM agents (particularly Claude Code) were at doing operations. I had the LLM do it all - I just gave it root access to an AWS account, and it created the buckets, SQS queues, ECR, ECS, all the good three letter services. Stitched them all together and I just operated the system via chat (hey add more videos to transcribe, please scale everything down since we’re getting throttled, etc). I think people don’t understand how good the models are at infrastructure because people are scared to give them access. For good reason - 4 months ago I would’ve never given the model access to an AWS account linked to my credit card. But the nature of scaling laws is that the models are getting better, exponentially. By the end of 2026 I’m predicting the best companies will have their LLMs doing operations, particularly incident response. Incident response is a unique part of a software engineer’s role. Most of the day-to-day is j",
+      "date": "2026-01-18"
+    },
+    {
+      "link": "https://paika.tech/blog/2026/01/15/llm-blame.html",
+      "title": "Agents - Who’s to Blame?",
+      "description": "2026 will see the industry roll out large-scale cloud agent orchestration systems at large companies. One of the biggest questions will be - how does identity (authn and authz) work? When something goes wrong, whose responsibility is it to own that failure? We see the issue of identity and ownership with LLMs in the consumer space - if someone prompts a model to generate something bad, evil, illegal, whatever - it’s viewed as a failure of the model’s identity, not the user. It’s quite strange - if the user wrote the words “I am evil and will do bad things!” it’s clearly the user’s fault, but if the user tells the model to say that it’s viewed as a failure of the model. There are an unfolding series of questions, each depending on the answer to the last. The first one is most important - what identity does the agent have? Agent Identity The current status quo is most developers run Claude Code on their laptop, and the agent inherits their file system and permissions. This is part of why",
+      "date": "2026-01-15"
+    },
+    {
+      "link": "https://paika.tech/blog/2026/01/12/distributed-s3-eval.html",
+      "title": "Distributed S3 LLM Eval",
+      "description": "Building on my LLM eval framework , I added a much harder test - build a three node distributed S3 cluster. The eval would run the binaries, and do chaos testing - killing nodes, recovering them, etc. This is a really hard problem - it requires the LLM to implement a RAFT layer (even using a raft rust library, this isn’t trivial), the full S3 API, and storage redundancy. By default, Haiku/Sonnet/Opus were middling - succeeding between 20-80% of the test cases. Occasionally scoring 100% depending on luck. I can’t control the temperature of Claude Code so unfortunately would have to run the evals many times to get statistically sound results (and that would cost hundreds of dollars). What’s interesting is when you add in Ralph Wiggum this got much better - Ralph basically got it 100% of the time, even with Haiku. Building a distributed S3 is a hard problem! I didn’t expect haiku to solve it.. Have I been using LLM agents completely wrong? I’ve usually told Claude to implement a feature,",
+      "date": "2026-01-12"
+    }
+  ]
+}

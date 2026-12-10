@@ -1,0 +1,23 @@
+{
+  "url": "https://tkareine.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://tkareine.org/articles/estimating-probability-of-faults-causing-inconsistent-state.html",
+      "title": "Estimating the probability of faults causing inconsistent state",
+      "description": "How likely are faults leading to bad states in a distributed system? Specifically, I am interested in faults causing the constituent components of the system to enter states that are inconsistent with each other. I have sometimes estimated the likelihood of such faults with a variation of the Drake equation , which was originally invented for estimating the number of active and communicative civilizations in the galaxy. For example, let’s look at a possible fault in a workflow where microservices use HTTP to communicate and where we want to create a user domain object in the User API. Each microservice manages its own state independently of the others. The user object should have an associated user account in the Identity and Management (IdM) service and a workspace object in a third service; here, the meanings of these objects don’t matter as much as their relations. The diagram below shows the expected happy path for user creation at the top and one possible fault at the bottom: The",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://tkareine.org/articles/exclusive-scheduled-jobs-using-db-locks.html",
+      "title": "Exclusive scheduled jobs using database locks",
+      "description": "Using locks implemented as rows in an SQL database enables running scheduled background jobs in an application, providing a best-effort guarantee that only one application instance at a time runs a particular job. This is one possible solution, and it’s an appealing one because an SQL database usually serves as the primary database for the application – you don’t need any additional infrastructure services. The implementation achieves fault tolerance and is easy to understand and operate, but sacrifices load balancing as a trade-off. I describe how to do it and provide SQL operations as examples. Before I go into the solution, it’s worth emphasizing that the characteristics and requirements of running background jobs should drive any design. There are surprisingly many aspects to think about. Among the considerations are how jobs get created (are they triggered by events or a schedule), whether the system should attempt to run a particular job only once, need for fault tolerance, load",
+      "date": "2026-03-10"
+    },
+    {
+      "link": "https://tkareine.org/articles/suppressing-duplicate-requests-in-web-services.html",
+      "title": "Suppressing duplicate requests in web services",
+      "description": "Suppressing duplicate request processing prevents some forms of data corruption, such as data duplication and lost data. Achieving suppression together with client retries effectively establishes exactly-once request processing semantics in the system. 1 In this article, I present an imaginary web service built on the microservice style design, inspect that and its clients together as a system, define the duplicate request processing problem, and the general solution to it. Finally, I’ll show one possible way to implement the solution. The microservices involved use synchronous requests to pull and push data so that any part of the overall state is managed centrally in one place (the conventional approach to microservices communicating with the REST/RPC/GraphQL protocols). Web service as a system The imaginary web service manages education related entities: students, employees, facilities, and so on. 2 Typical management operations are creating, reading, updating, and deleting entities",
+      "date": "2021-12-24"
+    }
+  ]
+}

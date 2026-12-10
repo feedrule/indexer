@@ -1,0 +1,23 @@
+{
+  "url": "https://tomerfiliba.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://tomerfiliba.com/blog/stable-candystore",
+      "title": "A Stable CandyStore",
+      "description": "TL;DR Note: here is Part 1 and Part 2 CandyStore has reached v1.0 – the O(1) key-value store now has true crash consistency, a stable file format, and an overall simpler design. If you haven’t read the previous posts, CandyStore is a pure-Rust, embedded key-value store that relies on hash-based indexing to achieve O(1) lookups, inserts and removals with negligible memory overhead. It was built at Sweet Security where we needed to offload in-memory state to disk without paying the price of LSMs, B-Trees or WALs. Since the initial release and the discussion that followed , two themes kept haunting me: machine-crash consistency and the file format. Both are now addressed properly, and I want to walk you through the changes. How It Works CandyStore extends a hash table onto files: a 64-bit hash is broken into a row selector and a signature . The row selector locates a row in an mmap’ed index table, and the signature is looked up within that row using SIMD instructions. Which bits of the ro",
+      "date": "2026-04-11"
+    },
+    {
+      "link": "https://tomerfiliba.com/blog/consistent-candystore",
+      "title": "CandyStore: the Road to Consistency",
+      "description": "We (Sweet Security) published a post on Reddit to tell the Rust community about CandyStore , our fast key-value store, and I feel there were some recurring themes that I did not address on the first post. I tried answering specific comments, but it’s clear there’s been some misunderstanding around the purpose and the mechanics of Candy, and that’s the purpose of this post. But First First of all, an important update: CandyStore now supports non-blocking compaction . This is an important milestone, as compactions happen rather frequently. Data is only appended to the file, so inserting and removing keys, or updating a key over and over, produces waste. Up until now, the entire shard was locked and compacted: the “surviving” entries were copied to a target shard file and then the original file was atomically replaced with the target. Other shards could still be accessed, but any shard that was ongoing compaction could not. Non-blocking compaction works on a row-level, not on a shard leve",
+      "date": "2024-09-06"
+    },
+    {
+      "link": "https://tomerfiliba.com/blog/candystore",
+      "title": "A Sweet Key-Value Store",
+      "description": "TL;DR Note: here is Part 2 Sweet Security has just released CandyStore - a very fast Key-Value Store in Rust with negligible memory overhead and unique features like lists and queues. The library is meant to be used an embedded database , but in the future we may release a server and C bindings. It’s based on a novel algorithm, not one based on LSMs or B-Trees, and does not require any journal/WAL while still being atomic and crash-safe. Life, the Universe and Everything Well, it’s been ten years since I’ve felt like I have something interesting to share with the world. A short recap of these years would reveal me having two kids (the eldest being 10 y/o… I wonder if it has anything to do with it?). I’ve had my fun time in the storage industry at Weka , where I’ve done everything from developing a super low-latency scheduler and inventing a network protocol, all the way to large-scale distributed algorithms. I’ve also had a taste of corporate life at Facebook Meta and learned that it’s",
+      "date": "2024-08-22"
+    }
+  ]
+}

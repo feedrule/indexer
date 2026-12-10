@@ -1,0 +1,23 @@
+{
+  "url": "https://lalinsky.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://lalinsky.com/2026/11/23/fast-json-and-msgpack-in-zig.html",
+      "title": "Fast JSON and MessagePack in Zig",
+      "description": "My first Zig project ever was msgpack.zig . I had just started rewriting the AcoustID index in Zig, and I needed a binary format for it. In C++, I used to use protobuf, but I didn’t want to generate Zig code from a .proto schema. Zig already has a good way to describe data: its own structs. So I settled on MessagePack , with the protocol defined by Zig types. I still wanted some control over how things are serialized, though. In particular, I wanted protobuf-style numbered fields, so that messages could be compact without losing forward compatibility. JSON came later. I prefer a text format for my internal services, so I didn’t want to use msgpack there. From other languages, I was also used to JSON serialization being faster than I would expect. That was not the case with std.json , so I started applying the lessons I learned from msgpack.zig to JSON and that resulted in json.zig . Both libraries ended up with the same basic design. They only work with statically known Zig types, and",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://lalinsky.com/2026/10/11/type-safe-html-templating-in-zig.html",
+      "title": "Type-safe HTML templating in Zig",
+      "description": "I’ve done a lot of web development over the years. I started around the year 2000, just after PHP 3.0 was released and started taking over the web world. I’ve used all kinds of approaches for generating HTML: raw PHP, string concatenation in Python, Smarty templates in PHP, Template Toolkit in Perl, and Jinja/Django templates in Python. Then, as the world moved on to SPAs and JavaScript frameworks, I stopped working on frontends. Two years ago, I picked up Zig, and I’d never have imagined I’d be considering web development in such a low-level language. But as I was building my own ecosystem with zio and Dusty , I realized it’s not that far-fetched. I built these libraries for API backends, where the output is JSON or MessagePack, but then I saw that with proper use of arena allocators, even web development is actually manageable, since you don’t need to remember to deallocate all the strings that are typically involved. And with Zig’s comptime, you can build very high-level interfaces",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://lalinsky.com/2026/07/17/better-synchronization-primitives-for-zig-std-io.html",
+      "title": "Better synchronization primitives for Zig’s `std.Io`",
+      "description": "Zig’s std.Io interface, introduced in version 0.16, comes with a number of synchronization primitives, from low-level ones like std.Io.Mutex and std.Io.Condition to higher-level ones like std.Io.Queue . These are all implemented on top of the futexWait / futexWake functions in the std.Io vtable. There are three problems with them: 1) They do not work across multiple std.Io instances. It might seem like a made up problem, but in server applications, it’s common to have two layers, one for the networking, and one for computation. In the networking layer, you benefit from async I/O and event loop integration. However, you can’t block the event loop by expensive computation, so you offload it to a thread pool. In terms of std.Io , that means two instances, one std.Io.Evented (once implemented) or zio.Runtime (ready today), and one std.Io.Threaded . And then you have the problem that these two need to be able to communicate. 2) They have race conditions. When a cancellation races with a sig",
+      "date": "2026-07-17"
+    }
+  ]
+}

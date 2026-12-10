@@ -1,0 +1,23 @@
+{
+  "url": "https://shadowhand.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://shadowhand.bearblog.dev/aws-lambda-is-still-my-platform-of-choice/",
+      "title": "AWS Lambda is still my platform of choice",
+      "description": "With the recent security patches that PHP underwent, as well as the *sshole bug in SSH on musl-based Linux, I have been re-evaluating my desire to transition services away from AWS Lambda. Some months ago, I proposed to our company that we move our (public) API services written in PHP to AWS Fargate, using RoadRunner as the server. My thinking was: PHP is not a natively supported runtime on AWS Lambda. While Bref is a great tool to make it feel native, a more traditional execution model might suit us better. RoadRunner has worker mode, so any performance difference would be negligible. But in light of these recent security events, I think Lambda is almost certainly the better choice. There are three reasons for this: Lambda micro vms are read-only by default. The only writable space is /tmp and its contents are lost every time a new Lambda is warmed. Lambda has the absolute minimum tooling available. Every Lambda function is running in a Firecracker micro with no SSH and very little to",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://shadowhand.bearblog.dev/errata-an-api-problem-document-and-middleware-package/",
+      "title": "Errata - an API Problem document and middleware package",
+      "description": "Today, I released Errata , a package for the RFC 9457 API Problem specification. While there are several other packages that support this specification, most of them are outdated and using legacy PHP style instead of modern features. Errata requires PHP 8.4 for property hooks . By using property hooks, we can avoid dealing with getters and setters and just use properties, but with safety checks. Errata also maps out all the standard 4xx and 5xx HTTP status codes as discrete objects, so you can do this: use Errata\\Http\\Client\\PaymentRequired; $problem = new PaymentRequired( details: 'Your account balance of $3.50 is not enough to complete this purchase.', ); It also includes a PSR-15 middleware to catch exceptions throwables, convert them into problems, and return application/problem+json responses.",
+      "date": "2026-10-05"
+    },
+    {
+      "link": "https://shadowhand.bearblog.dev/supply-chain-attacks-and-dependabot/",
+      "title": "Supply Chain Attacks and Dependabot",
+      "description": "Due to recent supply chain attacks, I am starting to take a much more conservative approach to automatic dependency updates. At minimum, my dependabot.yml files will now have the following configuration: cooldown : default-days : 3 The goal is to allow for any compromised supply chain to be repaired, before Dependabot gives me an infected package. This buffer might not even be enough. Seven days might be more appropriate. Additionally, I am adding dependency auditing wherever it is possible. For instance, with Rust apps we can use cargo-audit as part of a continuous integration pipeline to ensure that no vulnerable packages are included in updates. With PHP apps we can use roave/security-advisories . With NPM we can use the built-in npm audit command.",
+      "date": "2026-06-23"
+    }
+  ]
+}

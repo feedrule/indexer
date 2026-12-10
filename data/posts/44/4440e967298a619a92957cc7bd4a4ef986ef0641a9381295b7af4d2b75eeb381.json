@@ -1,0 +1,23 @@
+{
+  "url": "https://jfumero.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://jfumero.dev/posts/2026/06/11/hat-tensors",
+      "title": "Exploiting GPU Tensor Cores from Java using Babylon",
+      "description": "I’ve just published a new technical article proposing an extension to OpenJDK Project Babylon and HAT. The post explores how to unlock GPU Tensor Cores directly from Java for supported hardware, while ensuring cross-platform portability by mapping tensors to loop-tiles for parallel processing on devices without explicit tensor instructions. I also walk through the API choices, as well as compiler and runtime integration, showing how we go from high-level Java straight to emitting explicit NVIDIA HMMA instructions. Besides, this article shows how Java applications can be tuned for GPUs by using the CUDA-generated code by HAT and the NVIDIA profilers. 🚀 📑 Link to the full article: link Abstract Tensor Cores are dedicated hardware on NVIDIA GPUs that can be programmed to accelerate matrix-multiply-accumulate (MMA) operations. Running MMA operations on these cores can increase performance of specific applications dramatically. However, NVIDIA tensor cores are only available for NVIDIA GPUs",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://jfumero.dev/posts/2026/05/15/openjdk-build-docker",
+      "title": "Building the Latest OpenJDK from Source with Docker",
+      "description": "The following Dockerfile builds the latest JDK 27 from source using OpenJDK 26 as base JDK. FROM ubuntu:26.04 RUN apt-get update -q && apt install -qy \\ build-essential git cmake vim maven curl bash unzip zip wget WORKDIR /opt/openjdk/ ## Use JDK 26 as base RUN wget https://download.java.net/java/GA/jdk26.0.1/458fda22e4c54d5ba572ab8d2b22eb83/8/GPL/openjdk-26.0.1_linux-x64_bin.tar.gz RUN tar xvzf openjdk-26.0.1_linux-x64_bin.tar.gz ENV PATH=$JAVA_HOME/bin:$PATH ENV JAVA_HOME=/opt/openjdk/jdk-26.0.1 ## Install OpenJDK Dependencies RUN apt-get update -y RUN apt-get install -y autoconf libfreetype6-dev RUN apt-get install -y file RUN apt-get install -y libasound2-dev RUN apt-get install -y libcups2-dev RUN apt-get install -y libfontconfig1-dev RUN apt-get install -y libx11-dev libxext-dev libxrender-dev libxrandr-dev libxtst-dev libxt-dev ## Configure OpenJDK from source RUN git clone --depth 1 https://github.com/openjdk/jdk WORKDIR /opt/openjdk/jdk RUN bash configure --with-boot-jdk = ${",
+      "date": "2026-05-18"
+    },
+    {
+      "link": "https://jfumero.dev/posts/2026/05/15/openjdk-compilation-ccache",
+      "title": "How to fix ccache error when building OpenJDK from source",
+      "description": "When compiling OpenJDK from source and have ccache enabled, we might get the following error: configure: Using default toolchain gcc ( GNU Compiler Collection ) checking for gcc... /usr/lib64/ccache/gcc checking resolved symbolic links for CC... /usr/bin/ccache configure: Please use --enable-ccache instead of providing a wrapped compiler. configure: error: /usr/lib64/ccache/gcc is a symbolic link to ccache. This is not supported. configure exiting with result code 1 This usually happens when the gcc found in your PATH is not the actual GCC binary, but a ccache wrapper: $ which gcc /usr/lib64/ccache/gcc $ ll /usr/lib64/ccache/gcc lrwxrwxrwx. 1 root root 16 May 12 15:27 /usr/lib64/ccache/gcc -> ../../bin/ccache In this case, /usr/lib64/ccache/gcc is a symbolic link to the ccache executable. OpenJDK’s build system does not support passing a wrapped compiler directly. A possible solution to this without manipulating the system files is to set the CC and CXX env variables with the right loc",
+      "date": "2026-05-14"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.nikosbaxevanis.com/feed",
+  "posts": [
+    {
+      "link": "https://blog.nikosbaxevanis.com/2026/12/04/the-vbr-of-model-files/",
+      "title": "The VBR of Model Files",
+      "description": "I run DeepSeek V4.1 Flash 1017 on an M5 Ultra Mac Studio with 256 GB of unified memory, served by llama.cpp , part of the Same Prompts, Three Macs setup. The file that fits the machine is the official Q2_K_S quant. Choosing it raised a question I keep coming back to: why the official build is not calibrated, and whether a calibrated one is worth the switch. The file that fits DeepSeek V4.1 Flash is a mixture-of-experts model with 748 billion parameters, but only 16 billion active per token. Its two official 2-bit files are Q2_K and Q2_K_S; the latter keeps the routed-down experts in Q2_K instead of MXFP4, so it is smaller. A per-layer embedding table, the Engram , stays on the SSD and is read row by row, so the file is larger than memory on purpose. I measured both on the Mac: Build Write tok/s Read tok/s Wired Slots Q2_K_S 49.9 521 205 GiB 4 Q2_K 49.8 493 235 GiB 1 Q2_K does not fit with four slots; on a second answer it runs out of memory, rereads weights from disk and writes 1.3 tok",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://blog.nikosbaxevanis.com/2026/12/01/same-prompts-three-macs-a-thermal-guard-for-three-macs/",
+      "title": "A Thermal Guard for Three Macs",
+      "description": "Part 5 of Same Prompts, Three Macs . macmon on the M3 Ultra and the M5 Ultra while both generate. Three Macs serve local models to coding agents that run for hours while I am away. Part 2 logged only a thermal pressure level, and needed root for it. The Mac Studios have since moved to a shelf , in a room that reached 37 °C. I wanted degrees per machine and something to act on them. Degrees without root macmon reads the sensors of an Apple silicon Mac without sudo . It draws the view in the screenshot, and macmon serve gives the same readings as JSON over HTTP, so the rule in the sudoers file from part 2 is no longer needed. I take three things from it: The average CPU temperature and the average GPU temperature. I act on the hotter one, which under inference is the GPU. The system power in watts. The fan speed, to look at. In the screenshot both Mac Studios are generating: 167 and 192 W, 62 to 64 °C, fans near 2,500 rpm. The guard The agents run in Docker containers on a Linux host, an",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://blog.nikosbaxevanis.com/2026/11/30/same-prompts-three-macs-a-shelf-for-two-mac-studios/",
+      "title": "A Shelf for Two Mac Studios",
+      "description": "Part 4 of Same Prompts, Three Macs . The same desk as before, with one level for each Mac Studio. Where the Machines Sit ended with the two Mac Studios side by side when there was room: stacked, the upper one ran warmer, at the same speed. There was not room for long. Both now serve models to agents for hours at a time, and the desk also holds a laptop, three SSDs and a UPS. The shelf I sent the dimensions to a carpenter. What came back is a small piece of furniture with one job: Two levels and a top, with 20 cm from one level to the next. Legs at the corners and no back or side panels, so air passes on every side. Room on each level for a Mac Studio and the SSD it restores from. The M3 Ultra sits on the lower level and the M5 Ultra above it, the order they had in the stack. The laptop stays flat on the desk beside them. Open on all four sides. What it reads under load macmon reports temperature and power on each Mac without root. For eight minutes, each Mac Studio served DeepSeek V4 F",
+      "date": "2026-11-30"
+    }
+  ]
+}

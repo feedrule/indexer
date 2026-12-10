@@ -1,0 +1,23 @@
+{
+  "url": "https://codedbearder.com/index.xml",
+  "posts": [
+    {
+      "link": "https://codedbearder.com/posts/nixidy-part-6-ci-workflow",
+      "title": "nixidy part 6: CI integration and the promotion workflow",
+      "description": "Every change we've made so far has been local: edit a Nix file, run nixidy build , inspect result/ , run nixidy switch to copy manifests into the repo, commit, push. That workflow works for one person. It breaks the moment a second person needs to review what's being deployed, because they see a Nix diff, not a YAML diff, and they have to trust that nixidy build produces what they expect. The rendered manifests pattern exists to solve this. CI builds the YAML from the Nix files and commits it to a known location in the repository (a promotion branch, a subdirectory on main, or a separate repository entirely). The reviewer sees a plain git diff of Kubernetes YAML. Argo CD picks up the change and deploys it. The Nix files are the source of truth; the YAML is the review artifact.",
+      "date": "2026-06-08"
+    },
+    {
+      "link": "https://codedbearder.com/posts/nixidy-part-5-assertions-and-warnings",
+      "title": "nixidy part 5: Build-time assertions and warnings",
+      "description": "Type checking catches the wrong shape of data: a string where an integer belongs, a missing required field. But it can't catch semantic errors like a production Deployment with zero replicas, a namespace that isn't being created, or two applications that must always be deployed together. These are invariants about the cluster configuration that no schema can express. nixidy borrows the NixOS assertion and warning system for exactly this. Assertions are build-time hard constraints: if one fails, the build stops. Warnings are advisory, they print to stderr but don't block the build. Both are evaluated during nixidy build , before any YAML reaches the repository or the cluster.",
+      "date": "2026-06-08"
+    },
+    {
+      "link": "https://codedbearder.com/posts/nixidy-part-4-typed-resource-options",
+      "title": "nixidy part 4: Typed resource options and CRD generation",
+      "description": "Every Kubernetes resource we've defined so far (Deployments, Services, Ingresses, Namespaces, ConfigMaps) has been typed. We didn't install anything extra to make that happen, nixidy ships with typed options for all core Kubernetes resources, generated from the official JSON schemas. When I write replicas = 3 , the module system checks that 3 is an integer. When I write replicas = \"three\" , the build fails with a type error naming the exact option and the type it expected. That type checking extends beyond built-in resources too. nixidy includes a code generator that produces typed Nix options from any Custom Resource Definition, so my Cilium network policies, cert-manager certificates, and Prometheus service monitors get the same build-time validation as a plain Deployment. This part covers how the built-in types work under the hood, how to generate types from CRDs, and how to handle resources that don't fit the typed model.",
+      "date": "2026-06-08"
+    }
+  ]
+}

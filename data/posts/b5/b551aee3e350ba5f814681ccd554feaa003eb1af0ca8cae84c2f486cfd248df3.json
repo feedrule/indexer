@@ -1,0 +1,23 @@
+{
+  "url": "https://emergent.unpythonic.net/_atom/hasname=1/name=",
+  "posts": [
+    {
+      "link": "https://emergent.unpythonic.net/01794842303",
+      "title": "PC Shadow Model PCT 5000 Video Terminal",
+      "description": "Through an unlikely series of events, I scored a huge stack of 8\" floppy disks (SS/SD) and a green screen CRT terminal in reasonably good shape except for some dead & dying RIFA caps. It also included a paper manual (now preserved on archive.org) ! Due to the sad state of search engines today, I don't know whether anybody's written down anything about this terminal in the intenet age. Here's what I've pieced together: The terminal is TV925 compatible with a few extensions that are called \"IBM\" mode The manual is © 1985 The Software Link, Inc. The manual mentions The Sofware Link's DOS multitasking software MultiLink repeatedly It essmt that this device was designed to support MultiLink, a package that could multitask DOS text mode applications to terminals & modems . Imagine, running 8 copies of Lotus 1-2-3 on a single PC in 1986! According to Wikipedia, The Software Link, Inc. were the folks who established in US courts the validity of shrinkwrap licensing to disclaim implied warranti",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://emergent.unpythonic.net/01793193912",
+      "title": "Reproducible gzip output, Python 3.11-3.15",
+      "description": "I noticed that in a project of mine a gzip output was not reproducible. Initially I saw that it was larger in Python 3.15 than earlier versions, but it turns out that there were other differences as well. Based on the very good list of changes in the python.org documentation for gzip.compress , I could reverse engineer what was necessary to get a reproducible gzip output across all versions of interest to me (and in fact back to 3.8!): def reproducible_compress(b: bytes) -> bytes: compressed = bytearray(gzip.compress(b, 9, mtime=0)) compressed[9] = 0xFF return bytes(compressed) Here's each thing I had to do: Set compresslevel=9 (it was 9 until 3.15, and then it was changed to 6). You can make your own choice of compresslevel; I had a very short input so the compression time didn't matter. Set mtime=0 (it was defaulted to None, meaning current time, until 3.14) Patch the \"gzip header OS byte\", the 9th byte in the file Back when I adopted compression for this data, I had to decide whethe",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://emergent.unpythonic.net/01791985832",
+      "title": "A one-liner to copy an image to clipboard on Linux",
+      "description": "This uses the standard xclip program (debian package: xclip) and graphicsmagic (debian package: graphicsmagick-imagemagick-compat) to convert most any kind of image to one that can be pasted into programs that accept images. #!/bin/sh convert \"$1\" png:- | xclip -selection clipboard -t image/png -i",
+      "date": "2026-10-14"
+    }
+  ]
+}

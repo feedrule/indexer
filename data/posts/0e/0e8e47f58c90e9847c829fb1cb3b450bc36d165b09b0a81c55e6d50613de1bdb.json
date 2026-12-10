@@ -1,0 +1,23 @@
+{
+  "url": "https://leodido.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://leodido.dev/projects/kfeatures/",
+      "title": "kfeatures",
+      "description": "kfeatures is a pure-Go library that answers this question. It probes kernel capabilities at runtime and returns actionable diagnostics: not just unsupported , but why and how to fix it . if err := kfeatures . Check ( kfeatures . FeatureBPFLSM , kfeatures . FeatureBTF ); err != nil { var fe * kfeatures . FeatureError if errors . As ( err , & fe ) { log . Fatalf ( \" %s - %s \" , fe . Feature , fe . Reason ) // Output: BPF LSM - CONFIG_BPF_LSM=y but 'bpf' not in active LSM list; add lsm=...,bpf to kernel boot params } } The same answers are available from the CLI for CI/CD gating (semantic exit codes), and from --mcp mode for AI agents (JSON-RPC over stdio, every subcommand exposed as an MCP tool with a discoverable input schema). See CLI . Why not cilium/ebpf/features or bpftool ? § cilium/ebpf/features answers: \"Does this kernel support program type X?\" bpftool feature probe answers: \"What BPF features does this kernel have?\" (CLI only, not embeddable in Go) Neither tells you whether you",
+      "date": "2026-02-13"
+    },
+    {
+      "link": "https://leodido.dev/projects/structcli/",
+      "title": "structcli",
+      "description": "Declare your CLI contract once in Go structs. structcli turns it into flags, env vars, config-file loading, validation, organized help, and machine-readable contracts for agents. Less Cobra/Viper boilerplate Better CLIs for humans Better contracts for automation and LLMs Compiles to WASM out of the box Stop writing plumbing. Start shipping commands. ⚡ Quick Start § Start with a plain Go struct: package main import ( \"fmt\" \"github.com/leodido/structcli\" \"github.com/spf13/cobra\" \"go.uber.org/zap/zapcore\" ) type Options struct { LogLevel zapcore . Level Port int } func main () { opts := & Options {} cli := & cobra . Command { Use : \"myapp\" , RunE : func ( c * cobra . Command , args [] string ) error { fmt . Println ( opts ) // already populated return nil }, } structcli . Bind ( cli , opts ) structcli . ExecuteOrExit ( cli ) } Bind creates flags and env vars from your struct and registers it for auto-unmarshal. ExecuteOrExit hydrates the struct from flags, env vars, config, and defaults b",
+      "date": "2024-02-12"
+    },
+    {
+      "link": "https://leodido.dev/projects/traffico/",
+      "title": "traffico",
+      "description": "traffico is a collection of tools to shape traffic on a network using traffic control tc(8) . It can be used via a CLI tool ( traffico ) or as a CNI plugin ( traffico-cni ). For a list of the available programs and what they do see the Built-in programs section. The built-in programs are very opinionated and made for the needs of the authors but the framework is flexible enough to be used for other purposes. You can add programs to the bpf/ directory to extend it to other use cases. Contact § If you have problems, questions, ideas or suggestions, please contact us by posting to https://github.com/leodido/traffico/issues. Download § To download the very latest source do this: git clone https://github.com/leodido/traffico.git Authors § Leonardo Di Donato Lorenzo Fontana Usage § Traffico can be either used standalone or as a CNI plugin. traffico § traffico is a CLI tool that can be used to load and unload the programs. You can choose an interface and choose whether the program will be loa",
+      "date": "2022-05-24"
+    }
+  ]
+}

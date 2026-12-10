@@ -1,0 +1,23 @@
+{
+  "url": "https://wickstrom.tech/feed.xml",
+  "posts": [
+    {
+      "link": "https://wickstrom.tech/2026-08-07-bombadil-race-condition-antithesis.html",
+      "title": "How Antithesis Found and Explained a Bombadil Race Condition",
+      "description": "Disclosure: I’m the original author and lead for the Bombadil project at Antithesis. Carlos Catala , interning at Antithesis and working on testing our webapps, found a strange crash while I was out camping. The tests he works on runs Antithesis’ webapp inside Antithesis and explores it using Bombadil. That surfaced a particular sequence of events leading up to the following crash (logs are simplified for readability): state machine error: unhandled transition: Running(10) + ActionAccepted(Click(\"Filters\")) What does this mean? To understand it, we need to back up a little. The heart of the browser driver is a finite state machine, an abstract model of a tab in Chrome or Chromium, and how we’re interacting with it over CDP. This is necessary due to how you can only invoke certain commands in certain browser states, or it might hang or behave in other confounding ways. In our state machine, some transitions are valid, and those are handled in a big match (state, event) { ... } expressio",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://wickstrom.tech/2026-05-16-coding-on-paper.html",
+      "title": "Coding on Paper",
+      "description": "About three months ago, I bought the Onyx BOOX 25.3” Mira Pro Color , an e-ink monitor for desktop use. I’ve used it as my primary monitor since, and I’ve had a lot of questions about it. This is my experience report, from the perspective of a working, still mostly typing, programmer. This is not a sponsored post, and it is not a product review. I wrote a very similar post about the Daylight DC-1 last year. Neovim in the morning sunlight. As explained in last year’s post, the reason I persist with these monitors is because it makes me energetic and happy. Sunlight, direct or indirect, helps me stay clear and focused during my workday. I find spaces illuminated by natural light beautiful and inspiring. I’m not going to recommend that you buy one of these devices. They’re expensive, about $2000, and the experience is quite different from LCD. Even if this looks cool, it seems to me very possible that most people would not like it in practice. With that said, I am happy with it, and I’ll",
+      "date": "2026-05-15"
+    },
+    {
+      "link": "https://wickstrom.tech/2026-05-13-catching-typos-website-browser-testing.html",
+      "title": "Catching Typos on My Website with Browser Testing",
+      "description": "One neat thing about Bombadil’s specification language is that it’s plain TypeScript, with access to external NPM packages. I’ve written a specification that spell-checks my website — what you’re reading now — and I want to share how that turned out. The inner loop (spell-checking): Bombadil randomly walks the website and collects misspelled words as property violations. The specification uses nspell with American and British English dictionaries and a personal word list in the repository. This is fast and strict . The outer loop (triage): I’m running Claude Code with a spell-checking skill, a triage loop that goes something like this: Run Bombadil against the local development server for 5 minutes and capture the output. If no words flagged, we’re done. Collect each flagged word and the URL it appeared on. Triage each word into one of these buckets: Real typo: fix the markdown source Legitimate common word: add to the custom dictionary Legitimate uncommon or very technical word: mark",
+      "date": "2026-05-12"
+    }
+  ]
+}

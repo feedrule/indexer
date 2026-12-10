@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.gripdev.xyz/feed.xml",
+  "posts": [
+    {
+      "link": "http://blog.gripdev.xyz/2026/01/10/actions-terminal-on-failure-for-debugging/",
+      "title": "Using WebRTC to launch a debugging terminal into GitHub Actions",
+      "description": "Spoiler: I made a free and open-source way to get an interactive web terminal to your GitHub Action when it fails. Try it out here: https://actions-term.gripdev.xyz/ ( code 🔗 ) 1 Your browser does not support the video element. Building it I think we’ve all been there, your build fails in Actions, but the script works fine locally. You now settle into a slow loop of: Push speculative change See if it worked It was in the middle of one of these when I started thinking about how to make it better.",
+      "date": "2026-01-11"
+    },
+    {
+      "link": "http://blog.gripdev.xyz/2025/05/06/ebpf-mystery-when-is-ipv4-not-ipv4-when-its-ipv6/",
+      "title": "eBPF Mystery: When is IPv4 not IPv4? When it's pretending to be IPv6!",
+      "description": "This adventures starts with a simple eBPF program to transparently redirect DNS requests on port 53 for a single program (or docker container). To do this I used BPF_CGROUP_INET4_CONNECT on a cgroup . That lets me inspect and redirect traffic when syscall.connect occurs from within the cgroup . Here is a simplified version 👇 int handle_connect_redirect ( struct bpf_sock_addr * ctx , __be32 original_ip , bool is_connect4 , struct redirect_result * result ) { __be32 new_ip = original_ip ; __be16 new_port = ctx -> user_port ; if ( ctx -> user_port == bpf_htons ( 53 )) { new_ip = const_mitm_proxy_address ; // Our MITM DNS server we're using for intercept new_port = bpf_htons ( const_dns_proxy_port ); } result -> is_redirected = did_redirect ; result -> ip = new_ip ; result -> port = new_port ; return 1 ; } SEC ( \"cgroup/connect4\" ) int connect4 ( struct bpf_sock_addr * ctx ) { struct redirect_result r = { . ip = ctx -> user_ip4 , . port = ctx -> user_port , . is_redirected = false , }; han",
+      "date": "2025-05-06"
+    },
+    {
+      "link": "http://blog.gripdev.xyz/2025/01/31/flipper-feature-flag-discovery/",
+      "title": "Ruby: Flipper Feature Flag Discovery with AST parsing",
+      "description": "So you have Flipper in your ruby codebase for handling feature flags but… now you have used them and need a way to find them and help you pay down the tech debt of cleaning them up. Well good news, you can use AST Parsing to find all the instance. This simple parser walks all the Ruby code looking for calls to Flipper.enabled? and makes a list of the features flags used.",
+      "date": "2025-01-31"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://stffrdhrn.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "http://stffrdhrn.github.io/hardware/linux/embedded/openrisc/2026/01/13/or1k-linux-smp-softlockup-bug.html",
+      "title": "OpenRISC Multicore - SMP Linux soft lockups",
+      "description": "This is the story of figuring out why OpenRISC Linux was no longer booting on FPGA boards. In July 2025 we received a bug report: #168 mor1kx pipeline is stuck in dualcore iverilog RTL simulation . The report showed a hang on the second CPU of a custom multicore platform. The CPU cores that we use in FPGA based SoCs are highly configurable, we can change cache sizes, MMU set sizes, memory synchronization strategies and other settings. Our first step were to ensure that these settings were correct. After some initial discussions and adjustments the user was able to make progress, but Linux booted and hung with an error. The following is a snippet of the boot log: [ 72.530000] Run /init as init process [ 95.470000] rcu: INFO: rcu_sched detected stalls on CPUs/tasks: [ 95.470000] rcu: (detected by 0, t=2102 jiffies, g=-1063, q=3 ncpus=2) [ 95.470000] rcu: All QSes seen, last rcu_sched kthread activity 2088 (-20453--22541), jiffies_till_next_fqs=1, root ->qsmask 0x0 [ 95.470000] rcu: rcu_s",
+      "date": "2026-01-13"
+    },
+    {
+      "link": "http://stffrdhrn.github.io/hardware/embedded/openrisc/2023/08/24/or1k-fpu-linux-and-compilers.html",
+      "title": "OpenRISC FPU Port - Updating Linux, Compilers and Debuggers",
+      "description": "In this series we introduce the OpenRISC glibc FPU port and the effort required to get user space FPU support into OpenRISC Linux. Adding FPU support to user space applications is a full stack project covering: Architecture Specification Simulators and CPU implementations Linux Kernel support GCC Instructions and Soft FPU Binutils/GDB Debugging Support glibc support Have a look at previous articles if you need to catch up. In this article we will cover updates done to the Linux kernel, GCC (done long ago) and GDB for debugging. Porting Linux to an FPU Supporting hardware floating point operations in Linux user space applications means adding the ability for the Linux kernel to store and restore FPU state upon context switches. This allows multiple programs to use the FPU at the same time as if each program has it’s own floating point hardware. The kernel allows programs to multiplex usage of the FPU transparently. This is similar to how the kernel allows user programs to share other ha",
+      "date": "2023-08-24"
+    },
+    {
+      "link": "http://stffrdhrn.github.io/hardware/embedded/openrisc/2023/08/22/or1k-fpu-hw.html",
+      "title": "OpenRISC FPU Port - Fixing Hardware",
+      "description": "In the last article we introduced the OpenRISC glibc FPU port and the effort required to get user space FPU support into OpenRISC linux user applications. We explained how the FPU port is a fullstack project covering: Architecture Specification Simulators and CPU implementations Linux Kernel support GCC Instructions and Soft FPU Binutils/GDB Debugging Support glibc support In this entry we will cover updating Simulators and CPU implementations to support the architecture changes which are called for as per the previous article. Allowing usermode programs to update the FPCSR register Detecting tininess before rounding Simulator Updates The simulators used for testing OpenRISC software without hardware are QEMU and or1ksim. They both needed to be updated to cohere to the specification updates discussed above. Or1ksim Updates The OpenRISC architectue simulator or1ksim has been updated with the single patch: cpu: Allow FPCSR to be read/written in user mode . The softfloat FPU implementatio",
+      "date": "2023-08-22"
+    }
+  ]
+}

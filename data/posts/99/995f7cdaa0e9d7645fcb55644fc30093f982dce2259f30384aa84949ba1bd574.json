@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.tangrs.id.au/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.tangrs.id.au/2026/09/16/exploring-embedded-root-filesystems-using-qemu-and-unshare/",
+      "title": "Exploring embedded root filesystems with QEMU and unshare",
+      "description": "When reverse-engineering Linux-based embedded firmwares, it’s often useful to be able to run the firmware userspace (or other binaries like /bin/sh ) in an emulated environment locally. It’s very common to do so using a combination of QEMU user-space emulation, and chroot . For example: sudo apt install qemu-user sudo chroot /path/to/embedded/rootfs /bin/sh On the Ubuntu version I run, this works because the qemu-user package also installs a systemd service that adds binfmt interpreters that invokes the qemu binaries to emulate execution of non-native binaries. The qemu-user binaries are statically compiled, allowing them to be used even within a chroot . However, using chroot is somewhat sub-optimal because the processes in this environment run as real root on the host. Vendor binaries may end up trashing the state of the host (block devices, network interface states, etc…) as part of how they operate. They may also make other assumptions like init being PID 1. I’ve found that a much",
+      "date": "2026-09-16"
+    },
+    {
+      "link": "https://blog.tangrs.id.au/2026/04/06/exploiting-cve-2026-1668-part-3/",
+      "title": "Getting root on on TP-Link Smart Switches using CVE-2026-1668 - Part 3",
+      "description": "In the previous post , I described how we can exploit CVE-2026-1668 to gain arbitrary code execution. In this post, I go into the details of building a useful exploit payload. The final proof-of-concept exploit code is available at https://github.com/tangrs/cve-2026-1668-poc . Popping a shell The most common exploit payload is one that somehow gives the attacker interactive shell access to the vulnerable system (commonly known as shellcode ). When exploiting remote systems, the most basic form of such a payload on Linux looks something like: Somehow obtain a TCP socket that is connected to the attacker’s machine. Redirect stdin, stdout and stderr (file descriptors 0, 1 and 2) to the socket using dup2 . Exec a shell binary in interactive mode (i.e. /bin/sh -i ). There are two approaches for obtaining a socket to the attacker’s machine: Listen for a TCP connection on an unused port, and wait for the attacker to connect to it. Make a TCP connection to an attacker controlled IP address (i.",
+      "date": "2026-04-06"
+    },
+    {
+      "link": "https://blog.tangrs.id.au/2026/03/24/exploiting-cve-2026-1668-part-2/",
+      "title": "Getting root on on TP-Link Smart Switches using CVE-2026-1668 - Part 2",
+      "description": "In the previous post , I described the details of CVE-2026-1668, and how we’re able to obtain an out-of-bounds write by setting a specific value in the Content-Length header. In this post, we describe how we can use that achieve arbitrary code execution. HTTP server event loop It is first helpful to understand the the high-level architecture of the firmware’s HTTP server. The server is event-driven and can hold state for up to 16 connections simultaneously (though it appears that it can only serve one at a time). The event loop repeatedly loops over all the active connections and services any that are ready. A simplified summary of the event-loop looks roughly like the following: Read all active connection slots and collect socket file descriptors. Call select on the file descriptors with a 5 second timeout. Loop over all the active connections slots. If the associated socket has activity (as indicated by the results of the select call), service the request. Otherwise, check if the las",
+      "date": "2026-03-24"
+    }
+  ]
+}

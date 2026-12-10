@@ -1,0 +1,23 @@
+{
+  "url": "https://obnam.org/blog/index.rss",
+  "posts": [
+    {
+      "link": "https://obnam.org/blog/2026/refactor-unlocked/",
+      "title": "Refactor UnlockedClient type (failed)",
+      "description": "Goal My goal for today is to refactor the UnlockedClient type so that command like backup and restore easy to implememnt. Plan Run tests. Refactor. Notes Unfortunately, I have been lax in keeping up the subplot for Obnam and the try.sh script I wrote to compensate doesn't work today. Before I figure out that, I'm going to fix the logging at startup, because it irritates me. To make sure I can manually test log level setting, I made Obnam log its version at every log level. This results in log spam on every invocation. To fix this, I'll add a special subcommand just to test the log level setting, and add a subplot scenario to verify log level setting works. Did that and adjusted the test suite accordingly. Debugging the actual failure is difficult without data, so I'll add all the logging I need to help with that. The problem is that when decrypting a backup chunk, it seems to actually be a chunk of uncompressed file data. When I obnam chunk inspect the backup chunk it works, because fo",
+      "date": "2026-10-18"
+    },
+    {
+      "link": "https://obnam.org/blog/2026/community/",
+      "title": "Obnam community",
+      "description": "Obnam is going to be an encrypting, de-duplicating, secure, and fast backup software implementation that's easy and convenient to use. I've been developing a new generation of Obnam for a couple of years now. So far I have mostly been exploring architectural and implementation design choices on my own. Obnam is now getting close to actually being able to make and restore backups. In a sense, it's becoming real. Open source software tends to be healthier and more useful to more people for longer if there is a supportive community around it. I would like to build such a community around Obnam. This blog post is the start of that. By community I mean a group of people with a shared interest in the software, who also feel they belong together, and who are interested in nurturing the community and software. I've been been building Obnam for my personal use and also because I can't stop thinking about the many fascinating technical problems of implementing backup software. As long as I'm the",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://obnam.org/blog/2026/chunks-again/",
+      "title": "Rethinking chunks",
+      "description": "Goal Today I want to start addressing the mess of how chunks are implemented in Obnam. They're not entirely consistent, and using them is hard. Plan Write down what I actually want from chunks, and sketch Rust types to support that. Then start implementing. Notes I'm going to first think about chunks from first principles. This is going to repeat much of what I've written previously, but writing it all again will help me think clearly. So far I've implemented chunks mostly from the bottom up, albeit with a long term top-down vision of what they should do. I've also developed Obnam in sessions of about three hours at a time, once a week. This has meant that I've thought of fairly small parts of the problem, from narrow viewpoints, at a time. I've copy-pasted code freely to avoid having to think hard about abstractions and types. None of this is bad, as such, but it has resulted in much code that's similar in many places. I've learned when trying to refactor this that while copy-pasted c",
+      "date": "2026-09-26"
+    }
+  ]
+}

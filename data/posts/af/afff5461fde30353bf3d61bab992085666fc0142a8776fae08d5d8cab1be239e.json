@@ -1,0 +1,23 @@
+{
+  "url": "https://tylerjarjoura.com/feed",
+  "posts": [
+    {
+      "link": "http://tylerjarjoura.com/blog/breaking-kubernetes-service-in-three-ways/",
+      "title": "Breaking A Kubernetes Service in Three Ways And Examining The Raw Packets",
+      "description": "A Kubernetes service is simple conceptually. You get a stable endpoint which load balances traffic across a pool of backend pods. Under the hood it’s implemented by standard Linux kernel features – DNAT iptables rules, virtual bridges, and veth pairs. There’s no separate proxy process implementing the logic for a Kubernetes service, so when it breaks, the errors are just going to be standard Linux networking errors. To demonstrate this, I’m going to intentionally break a Kubernetes service in three different ways, and examine the raw packet captures from each. Set Up For the set up, I created a simple deployment which runs a single instance of socat , and I put a NodePort Kubernetes service in front of it. This is all running on a single node instance of k3d , which means the service is ultimately exposed at <k3d node>:<node port> : apiVersion : apps/v1 kind : Deployment metadata : annotations : labels : app : socat name : socat namespace : default spec : replicas : 1 selector : matchL",
+      "date": "2026-04-24"
+    },
+    {
+      "link": "http://tylerjarjoura.com/blog/demonstrating-kubernetes-race-conditions/",
+      "title": "Demonstrating Kubernetes Race Conditions With A Custom Observability Tool",
+      "description": "I had always assumed that updating Kubernetes deployments was a zero downtime operation, but I recently discovered that isn’t necessarily the case. We had a traefik proxy running inside of a Kubernetes cluster, acting as an API gateway in front of various backend services and we noticed that there would be occasional network errors during rolling restarts of the corresponding K8s Deployment. There were small windows of downtime during deploys. Granted this was small enough not to be noticed most of the time, but it flatly contradicted my previous expectation, and I wanted to understand why this was happening. Some googling led me to this Gruntwork blog post and then this excerpt from Kubernetes In Action which gave a good explanation of the problem. To summarize – the basic problem is that there are two processes that happen in parallel when a pod which is fronted by a Kubernetes service shuts down. The first is that SIGTERM is sent to the actual process running inside the pod containe",
+      "date": "2026-04-17"
+    },
+    {
+      "link": "http://tylerjarjoura.com/blog/assumptions-your-saas-application-makes/",
+      "title": "Assumptions Your SaaS Application Makes That Prevent You From Deploying On-Prem",
+      "description": "SaaS is the default delivery method for many software companies, for good reason, but it can totally shut you out from entire market segments. Organizations in segments like government, healthcare, and finance all have extensive legal regulations which make on-prem a de-facto requirement. They could potentially benefit from your software but need you to package it in a way that works with this on-prem requirement. In order to achieve this, it’s important to avoid certain assumptions that wouldn’t hold in an on-premises environment. Any of these assumptions could end up being a future dealbreaker for a lucrative contract. Here’s a few examples that I used to take for granted when I had unlimited access to whatever cloud services I wanted and had unlimited time to fine-tune the singleton SaaS environment to my liking. The purpose is not to be comprehensive, but just to get you thinking. Network Connectivity Your SaaS offering might assume it has free rein to access the internet. Maybe it",
+      "date": "2026-04-09"
+    }
+  ]
+}

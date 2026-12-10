@@ -1,0 +1,23 @@
+{
+  "url": "https://www.nite07.com/en/index.xml",
+  "posts": [
+    {
+      "link": "https://www.nite07.com/en/posts/gitea-runner-rootless-podman/",
+      "title": "Run a Gitea DinD Runner with rootless Podman",
+      "description": "Gitea Runner can use the host’s rootless Podman to create job containers. Sharing that same Podman socket with jobs also lets workflows manage the user’s other containers, and a job can create a container with a bind mount to read host files that user can access. This socket is a poor fit to share when Gitea and its database run under the same account. gitea/runner:latest-dind runs its own Docker daemon inside the runner container. Rootless Podman manages the outer container; the internal Docker daemon creates job containers and BuildKit builders. No host-installed dockerd is needed. Host rootless Podman ├── Gitea and other production containers └── Gitea DinD Runner └── Internal Docker ├── Job containers └── BuildKit containers created by Buildx The Gitea documentation says these images are designed for Docker and makes no Podman support claim. The configuration below works on x86_64 Arch Linux: setup-qemu , setup-buildx and build-push all run normally. 1. Prerequisites Install Podman",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://www.nite07.com/en/posts/ui-design-iteration/",
+      "title": "ui-design-iteration: Web UI Design Skill",
+      "description": "My own way of designing a UI for a side project has always been to wish for it: one sentence to an AI, “build a web UI for this project”. What comes back is usually the same fragmented design with the usual AI flavor. On the rare draw that looks acceptable, tweaking it becomes its own problem: say “make the cards tighter” and it rewrites the whole block, breaking the parts that were already right. Reviewing from screenshots has the same issue, since dialogs, empty states, and dark mode are nowhere to be seen, so you end up deciding blind. ui-design-iteration is an agent skill that raises the odds on that wish. 1. Do Not Draw Pages From Nothing, Start From a Good Reference List what the page needs to hold first, then pick two or three references from sources like shadcn/ui, Tremor, or Astro themes, and explain why each one was chosen. You make the final call, then it is just waiting for the draw. You can also bring your own link, or pair it with other frontend design skills such as clau",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://www.nite07.com/en/posts/vaultwarden-bitwarden-basic-auth/",
+      "title": "Restoring HTTP Basic Auth Autofill in the Bitwarden Extension: Vaultwarden and Chromium Troubleshooting",
+      "description": "When accessing a website protected by HTTP Basic or Digest Authentication (such as router dashboards or private services behind htaccess), the browser displays a native authentication dialog, but the Bitwarden extension does not respond. Manually clicking the item in the extension popup results in an error: Unable to autofill the selected item on this page. Copy and paste the information instead. . Why Did Autofill Stop Working? Native authentication prompts are not part of the page DOM. Browser extensions cannot inject content scripts to simulate keystrokes and must rely on underlying network APIs ( chrome.webRequest.onAuthRequired ). Upon receiving a 401 response from the server, the extension background silently supplies matching credentials from the vault to the browser to complete authentication. This mechanism had two breaking points: Disabled by default upstream : In earlier versions, as long as a single credential strictly matched the request URI, the extension would automatica",
+      "date": "2026-10-16"
+    }
+  ]
+}

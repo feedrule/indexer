@@ -1,0 +1,23 @@
+{
+  "url": "https://guysrd.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://guysrd.github.io/epoll-uaf-agent",
+      "title": "I handed the epoll UAF to an agent",
+      "description": "In the last post I burned a few weeks on Nicholas’s epoll graph-walker UAF, got a constrained write but I never turned it into anything. That bug was a blind write into a freed eventpoll and I did not try to turn it into an infoleak, so the only strategy I had was PTE corruption and the timing never lined up. So I did something a little different. I took a sibling bug in the same file, pointed Claude at my Pixel 10 over adb, and let it drive. Everything below the entire port to Frankel, every offset, the whole exploit chain up to a root shell in the vold SELinux domain was done by the agent, not by me. I set the goal, kept it honest, and steered twice. This post is what it did, where it went differently than I did, and the parts where I had to yank the leash. I gave Claude the bad epoll x86 repo and let it steer away, there was no Android implementation because the methods, objects, leaks and statistics were not targeted to a hardened environment like Android, so several modifications",
+      "date": "2026-07-13"
+    },
+    {
+      "link": "https://guysrd.github.io/rtmutex",
+      "title": "futex: remove_waiter stack uaf",
+      "description": "This post describes a stack uaf in the Linux futex subsystem, sitting in the code since 2011 and patched in April 2026. It allowed any adversary with an untrusted SELinux context to elevate privileges with the right magic. I did not reach code execution with it, I only managed to trigger it and shared my thoughts on the journey, I hope you’d like it. LLM Technical summary A stack use after free in `remove_waiter()` in `kernel/locking/rtmutex.c`. The function clears `current->pi_blocked_on` but on the proxy lock path (via `FUTEX_CMP_REQUEUE_PI`), `current` is the requeuer, not the waiter. The waiter's `pi_blocked_on` is left dangling into a popped stack frame. Any subsequent PI chain walk through the waiter dereferences the stale pointer. Introduced in v2.6.38 (commit `8161239a8bcc`, January 2011). Fixed in commit `3bfdc63936dd` (April 2026), authored by Keenan Dong, committed by Thomas Gleixner. Backported to stable 6.1.175, 6.6.140, 6.12.86, 6.18.27. Not backported to 5.15 or 5.10. An",
+      "date": "2026-06-13"
+    },
+    {
+      "link": "https://guysrd.github.io/futex-read-once",
+      "title": "The futex READ_ONCE",
+      "description": "A futex is a 32b integer in userspace memory. Uncontended operations are pure userspace atomic ops the kernel is only involved when someone needs to sleep or wake up. PI futexes add priority inheritance, futex word stores the owner’s TID, and the kernel boosts the holder’s priority when a higher priority thread is waiting. If you’ve ever done pwnable.kr and worked on towelroot, you probably remember FUTEX_CMP_REQUEUE_PI . This is how pthread_cond_signal works under the hood. The FUTEX_CMP_REQUEUE_PI syscall takes two userspace addresses: uaddr1 is the condition variable’s futex and uaddr2 is the PI mutex’s futex. A waiter sleeps on uaddr1 and when signaled the kernel moves it to the wait queue behind uaddr2 . If the mutex is uncontested, the kernel can acquire it atomically on behalf of the waiter and skip the requeue entirely. That fast path “lock acquired atomically, just wake the waiter” is where the bug is. It is very rare to see any bugs in this subsystem, having great maintainers",
+      "date": "2026-06-04"
+    }
+  ]
+}

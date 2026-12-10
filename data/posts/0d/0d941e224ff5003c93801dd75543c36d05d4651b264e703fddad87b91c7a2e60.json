@@ -1,0 +1,23 @@
+{
+  "url": "https://www.ralfj.de/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.ralfj.de/blog/2026/03/13/inline-asm.html",
+      "title": "How to use storytelling to fit inline assembly into Rust",
+      "description": "The Rust Abstract Machine is full of wonderful oddities that do not exist on the actual hardware . Inevitably, every time this is discussed, someone asks: “But, what if I use inline assembly? What happens with provenance and uninitialized memory and Tree Borrows and all these other fun things you made up that don’t actually exist?” This is a great question, but answering it properly requires some effort. In this post, I will lay down my current thinking on how inline assembly fits into the Rust Abstract Machine by giving a general principle that explains how anything we decide about the semantics of pure Rust impacts what inline assembly may or may not do. Note that everything I discuss here applies to FFI calls just as much as it applies to inline assembly. Those mechanisms are fundamentally very similar: they allow Rust code to invoke code not written in Rust. 1 I will not keep repeating “inline assembly or FFI” throughout the post, but every time I refer to inline assembly this is m",
+      "date": "2026-03-12"
+    },
+    {
+      "link": "https://www.ralfj.de/blog/2025/12/22/miri.html",
+      "title": "What's \"new\" in Miri (and also, there's a Miri paper!)",
+      "description": "It is time for another “what is happening in Miri” post. In fact this is way overdue, with the previous update being from more than 3 years ago (what even is time?!?), but it is also increasingly hard to find the time to blog, so… here we are. Better late than never. :) For the uninitiated, Miri is an Undefined Behavior testing tool for Rust. This means it can find bugs in your unsafe code where you failed to uphold requirements like “all accesses must be aligned” or “mutable references must never alias” or “there must not be any data races”. Miri’s claim to fame is that it is a practical tool that can find all de-facto Undefined Behavior in deterministic Rust programs . To my knowledge, no other freely available tool can claim this—for any language. 1 We can only talk about de-facto UB because Rust has not yet stabilized its definition of Undefined Behavior. In lieu of that, we carefully check what the compiler does to ensure, to the best of our abilities, that all the UB which a Rust",
+      "date": "2025-12-21"
+    },
+    {
+      "link": "https://www.ralfj.de/blog/2025/07/24/memory-safety.html",
+      "title": "There is no memory safety without thread safety",
+      "description": "Memory safety is all the rage these days. But what does the term even mean? That turns out to be harder to nail down than you may think. Typically, people use this term to refer to languages that make sure that there are no use-after-free or out-of-bounds memory accesses in the program. This is then often seen as distinct from other notions of safety such as thread safety, which refers to programs that do not have certain kinds of concurrency bugs. However, in this post I will argue that this distinction isn’t all that useful, and that the actual property we want our programs to have is absence of Undefined Behavior . Breaking memory safety with a data race My main issue with the division of safety into fine-grained classes such as memory safety and thread safety is that there’s no meaningful sense in which a thread-unsafe language provides memory safety. To see what I mean by this, consider this program written in Go, which according to Wikipedia is memory-safe: package main // Just s",
+      "date": "2025-07-23"
+    }
+  ]
+}

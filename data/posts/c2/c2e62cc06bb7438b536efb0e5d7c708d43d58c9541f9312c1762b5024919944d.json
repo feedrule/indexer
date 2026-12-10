@@ -1,0 +1,23 @@
+{
+  "url": "https://aconz2.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://aconz2.github.com/2026/09/09/muldiv.html",
+      "title": "BOGO div",
+      "description": "I read A faster way to convert a timestamp ➜ Hour, Min, Sec the other day and coincidentally I had been messing around with another problem involving the multiply by a magic number instead of division trick. In my problem I was trying to do this for a u16 in SIMD. AVX2 has mulhi_epu16 but not mulhi_epu32 so then you have to go all the way to mul_epu32 which takes us from 16 lanes down to just 4 if we have to do a full 32x32->64 bit multiply. So I was tinkering around trying to see what the smallest magic number you can use is. You can read the LLVM source for division by a constant, but it didn’t answer my question, so I reached for the Z3 hammer. The problem I was playing around with was actually inspired after reading about the Go Greentea garbage collector, and then seeing in the code that they use a magic number with no shift, whereas in general you need a shift. See the source here . This part wasn’t added by Greentea but it had my mind on SIMD. Go uses this magic shift to turn a",
+      "date": "2026-09-09"
+    },
+    {
+      "link": "https://aconz2.github.com/2026/08/07/Building-Python-Wheels-For-Raspberry-Pi-Zero.html",
+      "title": "Building Python Wheels For Raspberry Pi Zero",
+      "description": "It can be a pain if you need to install python packages on a Pi Zero and there are no wheels available because of the low memory and slow CPU. This is relevant for things that use Cython etc. There are a few things I came across in searching about this problem and here is what works well for me: Setup We’ll use qemu’s binfmt capability to translate binaries on the fly to let us run on amd64 with all our host memory. # I'm not positive qemu-user-static is necessary, I'm writing this up a few weeks afterwards sudo dnf install qemu-user-binfmt qemu-user-static systemctl restart systemd-binfmt.service Build Grab the pi zero .img and build it into a container image with the right CPU set, then build another container on top that has pip . set -e img = 2026-06-18-raspios-bookworm-armhf-lite.img url = \"https://downloads.raspberrypi.com/raspios_oldstable_lite_armhf/images/raspios_oldstable_lite_armhf-2026-06-19/2026-06-18-raspios-bookworm-armhf-lite.img.xz\" if [ ! -f \" $img \" ] ; then curl \" $",
+      "date": "2026-08-07"
+    },
+    {
+      "link": "https://aconz2.github.com/2026/04/15/Normalized-Cross-Correlation.html",
+      "title": "Normalized Cross Correlation",
+      "description": "I spent some time recently on a tool to OCR images which have been rendered (ie. Print To PDF not photographs) with a known font. I call that tool font-ocr or focr. Some fonts are particularly tricky with the difference between 1 (one) and lowercase l (letter el) like Courier or Courier New. So my approach was to take the known font, render each letter, and compare with the input image. Approach 1 My first approach required the user to specify the starting coordinates, font size, line height, and line advance. Then we try rendering each character and comparing the pixelwise sum-of-squares distance and choose the letter that minimizes this distance and add it to our string. We then re-render the entire string with each possible next character and repeat for the whole line. The reason we re-render the entire string is because fonts are complicated and don’t just render in an integer NxM perfect pixel rectangle. Rather they get rendered with sub-pixel precision (I think 26.6 fixed point i",
+      "date": "2026-04-15"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://dor.ky/posts/feed.xml",
+  "posts": [
+    {
+      "link": "https://dor.ky/post/adobe-gates-magento-cloud-patches-behind-ee-entitlement",
+      "title": "Adobe Gates magento-cloud-patches Behind an EE Entitlement",
+      "description": "It is now official. Adobe’s release notes for magento/magento-cloud-patches say you need an Adobe Commerce EE entitlement to download the package, so you cannot use it to patch Magento Open Source any more. Anyone who tried to pull a recent release with an Open Source key has known that for about a month. The documentation has now caught up. That note sits at the top of the cloud-patches release notes on Experience League, last updated on 13 October 2026, the same day 1.1.22 shipped the October security fixes. ¶ Why Community/Open Source Stores Used It On paper, cloud-patches is the package that applies required patches to Adobe Commerce on cloud infrastructure. In practice it also worked on any Magento install, cloud or not, Open Source or not. Add it with Composer, run vendor/bin/ece-patches apply in your build and every monthly isolated security patch for your exact version arrived with a package bump. Your own m2-hotfixes/ directory applied on top. For an agency patching a lot of O",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://dor.ky/post/adobe-october-2026-cloud-patch-magento-248p5-missing-security-fix",
+      "title": "Adobe's October 2026 Cloud Patch for Magento 2.4.8-p5 Is Missing a Security Fix",
+      "description": "The copy of the October 2026 security patch that ships inside magento/magento-cloud-patches 1.1.22 for Magento 2.4.8-p5 was not the same patch Adobe first published in its own patch registry. It left out one file: the change to vendor/magento/framework/Validator/EmailAddress.php . Every other release line in the same package has it. Adobe has since moved that change into a separate patch, 248p5-2026-10-002-CE . If you are on 2.4.8-p5 and you rely on cloud-patches for your security fixes, either because you are on Adobe Commerce Cloud or because your build runs vendor/bin/ece-patches apply , you are not fully patched for October. You can check your own project in a few seconds: # Is your project missing the change? (run from the Magento root after patches are applied) grep -n \"QUOTED_LOCAL_PART_PATTERN\" vendor/magento/framework/Validator/EmailAddress.php \\ || echo \"Missing the October 2026 EmailAddress fix\" If the grep finds nothing, the validator change is not in your codebase. ¶ Fix A",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://dor.ky/post/export-reward-points-per-customer-adobe-commerce-sql",
+      "title": "Exporting Reward Points per Customer in Adobe Commerce",
+      "description": "Adobe Commerce and Magento_Reward provide no native method of exporting reward points. You can however export them with SQL: SELECT ce . entity_id AS customer_id , ce . email , TRIM ( CONCAT ( COALESCE ( ce . firstname , ' '), ' ', COALESCE ( ce . lastname , ' '))) AS customer_name , cg . customer_group_code AS customer_group , sw . name AS website , ce . created_at AS account_created , COALESCE ( SUM ( mr . points_balance ), 0 ) AS points_balance FROM customer_entity ce LEFT JOIN magento_reward mr ON mr . customer_id = ce . entity_id LEFT JOIN customer_group cg ON cg . customer_group_id = ce . group_id LEFT JOIN store_website sw ON sw . website_id = ce . website_id GROUP BY ce . entity_id , ce . email , ce . firstname , ce . lastname , cg . customer_group_code , sw . name , ce . created_at ORDER BY points_balance DESC , ce . entity_id ; That gives you every customer account, with a balance of 0 for the ones who have never earned a point, sorted with the biggest balances first. ¶ Check",
+      "date": "2026-09-17"
+    }
+  ]
+}

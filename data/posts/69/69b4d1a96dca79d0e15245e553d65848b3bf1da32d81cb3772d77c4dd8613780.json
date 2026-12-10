@@ -1,0 +1,23 @@
+{
+  "url": "https://philipm.at/atom.xml",
+  "posts": [
+    {
+      "link": "https://philipm.at/2026/enable-bash-xtrace-for-single-function.html",
+      "title": "TIL: bash command tracing at function level",
+      "description": "some-function () { { local - ; set -x ; } 2>/dev/null some-command \" $@ \" } { local -; set -x; } 2>/dev/null enables set -x (command tracing/xtrace) for just this function, without leaking that setting to the caller. As a result, some-command \"$@\" runs with full -x tracing visible (since the redirect only applies to the group, not to the rest of the function), and the moment the function returns, xtrace (and any other option) reverts to whatever the caller had. The debug tracing is scoped to just this one function, with no side effects on the rest of the script. Breaking it down: local - : local inside a function, given just - , saves the current shell option flags (everything set -o would show) into a function-local scope. When the function returns, bash restores the shell options to whatever they were before the function was called. - is treated as a special variable name by local specifically for this purpose. set -x : turns on xtrace, so every command executed afterward gets printe",
+      "date": "2026-08-19"
+    },
+    {
+      "link": "https://philipm.at/2026/linux-mint-video-hangs-hda-corb-fix.html",
+      "title": "TIL: Fixing no video playing in Firefox on Linux Mint -- broken ring buffer",
+      "description": "The problem: On Linux Mint 22.3 with a Radeon RX 5700 XT (Navi 10) connected via DisplayPort, YouTube videos (and video playback generally) in both Firefox and Chrome would hang indefinitely with a spinning loading cursor — no frame ever rendered, no audio. Interestingly, downloading the same video and playing it locally worked fine, which pointed away from a codec/decode issue and toward something browser-specific. The diagnosis: Hardware video decode (VA-API) checked out fine via vainfo — VP9, H.264, and HEVC all showed as supported. Disabling hardware decode, disabling AV1, and even forcing software WebRender rendering didn’t fix it, which ruled out the GPU compositor and decode pipeline as the direct cause. The real clue came from testing with the video muted: muting made playback work immediately . Browsers sync video playback to the audio clock, so a stalled/broken audio pipeline can leave video frozen on a single frame even though decoding is happening fine in the background (co",
+      "date": "2026-07-05"
+    },
+    {
+      "link": "https://philipm.at/2026/rejecting-working-ai-code.html",
+      "title": "Rejecting working AI code",
+      "description": "Good rules from Vinicius Brasil on When [to] reject AI code even if it works : More and more, I reject AI code for the same reasons: I reject AI code when I can’t explain the approach in my own words. I reject AI code when the diff is bigger than the problem. I reject AI code when it introduces abstractions before proving they’re needed. I reject AI code when it works locally but makes the system harder to reason about. I reject AI code when I’m trusting the output more than my understanding. Aurornis2 on HN reinforces the abstractions point: Even using Fable (while it was briefly available), having it refine a plan, and directing it to make only small incremental changes, I still found reasons to reject its first pass at a lot of work. There was a lot of “You’re right to push back” responses. A lot of incidents where it would creat some giant complex set of abstractions to accomplish something that I could find ways to do much more elegantly and in a more maintainable manner. It’s rea",
+      "date": "2026-06-23"
+    }
+  ]
+}

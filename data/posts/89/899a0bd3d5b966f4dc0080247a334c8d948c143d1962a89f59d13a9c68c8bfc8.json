@@ -1,0 +1,23 @@
+{
+  "url": "https://alnovis.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://alnovis.io/blog/phoenix-vs-clickhouse",
+      "title": "Phoenix vs ClickHouse: Why the Argument Keeps Coming Back",
+      "description": "The Argument The system I work on keeps its sales documents in two databases, and every few weeks the same argument comes back to our standup. One side: \"The data is already in Phoenix. Let's build the monthly report there. Why copy anything?\" The report is a GROUP BY over a few months of documents. It runs for minutes, loads the region servers, and the dashboard times out first. The other side: \"It's one document with the wrong status. Just fix it in ClickHouse.\" The fix is an ALTER TABLE ... UPDATE . It changes one row and rewrites far more than one row, and a day of such fixes leaves a queue of mutations behind it. I have argued both sides, sometimes in the same week. The usual way to settle it is a label. Phoenix is OLTP, ClickHouse is OLAP; one stores rows, the other stores columns; one is an LSM tree, the other is not. The labels are not exactly wrong, but none of them says what a given query will cost, so the argument comes back. This post compares what both engines read and wri",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://alnovis.io/blog/aggregate-is-a-function",
+      "title": "An Aggregate Is a Function, Not a Sum",
+      "description": "Reports Over a Stream of Receipts The system I work on stores sales receipts. Receipts from every cash register arrive through Kafka, and ClickHouse stores them as documents. On top of the raw documents sit the reports people actually look at: totals per cashier shift, totals per hour and per day for a store, revenue grouped by a custom field the merchant puts on the receipt. It looks like a standard ClickHouse use case: insert rows, then aggregate them. It took us four attempts. What makes it hard is not the volume but three properties of the stream: Three properties of the stream that a running sum does not handle. Documents come twice. Kafka delivery is at-least-once. A batch fails halfway, the consumer retries, the same receipt is inserted again. Any total that is \"the sum of what was inserted\" is now wrong. Documents come late. Most receipts arrive within seconds, but a register that was offline for a week sends its backlog when it reconnects. A small but steady share of documents",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://alnovis.io/blog/do-you-need-cs-in-ai-era",
+      "title": "Do You Still Need Computer Science in the Age of AI",
+      "description": "\"Maybe I Should Become a Welder\" A colleague recently told me about a conversation with someone at Amazon. The person described how the company is aggressively pushing AI tools for code generation — management pressure to move faster, ship more, spend less. My colleague, twenty years in the industry, went quiet afterward. \"Maybe I should learn welding,\" he joked. It was only half a joke. I get it. When you've spent twenty years in this profession and keep hearing that any intern with Copilot will soon do the same thing — it hits not your skills, but your identity. The sense that everything you've learned actually mattered. Amazon, like any large company, has plenty of strong engineers who've given years to the craft and understand exactly what's happening. But popular opinion doesn't make distinctions: why learn algorithms if AI will write them? Why bother with design patterns if Claude or Copilot can generate a working service in an hour? Why understand how a hash table works when the",
+      "date": "2026-03-20"
+    }
+  ]
+}

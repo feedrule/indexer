@@ -1,0 +1,23 @@
+{
+  "url": "https://www.mariusb.net/blog/feed/atom/",
+  "posts": [
+    {
+      "link": "https://www.mariusb.net/blog/2026/10/curl-works-reqwest-fails-cloudflare/",
+      "title": "Why curl Works but Rust’s reqwest Gets Blocked by Cloudflare",
+      "description": "I hit a puzzling problem while building a small price tracker in Rust. The same CoinGecko API call, with the same URL and the same API key, behaved completely differently depending on the client: curl returned the correct JSON with the correct values. A Rust program using tokio and reqwest failed with a Cloudflare error. If the request is logically identical, why does one succeed and the other fail? Because Cloudflare doesn’t decide based only on the URL and the key. It looks at how the request is made. Why curl passes and reqwest doesn’t 1. Missing or different User-Agent (the most common cause) curl automatically sends User-Agent: curl/8.x and Accept: */* . reqwest sends no User-Agent at all unless you set one. Cloudflare’s WAF and Bot Fight Mode frequently block empty or suspicious User-Agents, producing errors such as: Error 1010 : browser signature banned Error 1020 : access denied 2. TLS fingerprint (JA3/JA4) Cloudflare fingerprints the TLS handshake: cipher suite order, extensio",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://www.mariusb.net/blog/2026/07/ai-agent-comparison-rust-leap-year/",
+      "title": "AI Agent Comparison",
+      "description": "I ran a little exercise to give the following 5 AI Agents the same prompt and see how they would fare, in my opinion, in completing the task: Claude: Sonnet 5 Medium from Antropic ChatGPT: GPT-5.5 from OpenAI Gemini: Gemini 3.5 Flash from Google Qwen: Qwen 3.7-plus from Alibaba Cloud via Auto Efficient model from Kilo Code Hy3 from Tencent via Hy3 Free model from Kilo Code Except for the Qwen model, which used some Kilo credits (<$0.02), all the models are free to use; there are no subscription plans at all. I was signed in as a registered user for all the agents. Summary (if you do not want to read the whole post) Gave each model a short exercise to produce some Rust code and see how each performs. In the prompt, I asked the models to ask clarifying questions if there is any doubt; do not make any assumptions. Did any model ask, yes 2 did: ChatGPT asked whether the Gregorian calendar leap year should be implemented. Gregorian calendar Kilo Code Auto Efficient Qwen 3.7-plus asked wheth",
+      "date": "2026-07-13"
+    },
+    {
+      "link": "https://www.mariusb.net/blog/2026/07/ai-api-cheat-sheet/",
+      "title": "API Cheat Sheet",
+      "description": "Scenario You have a specific API you want to use but are not sure about the endpoint, the parameters, or whether it is public (no API key required) or private (requires an API key). All you know is the provider, and maybe you have access to the API docs. But as all of us know, reading the documents and finding the exact right API call might be hit-and-miss, leaving you experimenting until you find the right one. What to do? Open your favourite AI client; for me, it is mostly Gemini or even Kilo Code , and enter your prompt. Start by describing how you will use it, as a REST API called via curl, for example or in some programming language, for example, Rust. Specify the provider and what data you want included in the return. Here is an example of a prompt I gave Gemini: Using the CoinGecko API, give me a curl command to get the BTC price in ZAR on the VALR exchange And here is Gemini’s response: If you are using the CoinGecko Free API Tier, run this command curl -X 'GET' \\ 'https://api.",
+      "date": "2026-07-06"
+    }
+  ]
+}

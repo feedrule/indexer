@@ -1,0 +1,23 @@
+{
+  "url": "http://memecode.com/rss.php",
+  "posts": [
+    {
+      "link": "http://www.memecode.com/news.php?id=1545&comments=1",
+      "title": "Vscode remote connection to Windows using Bitvise",
+      "description": "Currently the vscode ssh extension is ASSUMING that your remote ssh server process is 'sshd'. Which is fairly reasonable unless you use the BitVise Server . In which case the setup connect script just doesn't work, it gets stuck before the server is downloaded. But there is hope. You can fix it yourself! Ok ok, yes editing the vscode extension is kinda annoying and difficult but it's a fairly small change. First you are going to want a JS formatter. I used prettier to get the job done. On my local system (Linux) I opened: ~/.vscode/extensions/ms-vscode-remote.remote-ssh-0.124.0/out/extension.js and formatted the file. Then I looked for the string: 'sshd' And what you want to do is change it from: Name -eq 'sshd' To: Name -match 'sshd|BvSshServer' And then assuming you have a working ssh connection to the target Windows machine, you'll be able to connect. I'm totally not saving this here for later.",
+      "date": "2026-08-20"
+    },
+    {
+      "link": "http://www.memecode.com/news.php?id=1544&comments=1",
+      "title": "Faq update",
+      "description": "The FAQ was hilariously out of date, so I've fixed that. Not that anyone much actually asks questions these days.",
+      "date": "2025-07-23"
+    },
+    {
+      "link": "http://www.memecode.com/news.php?id=1543&comments=1",
+      "title": "Scribe updates",
+      "description": "Couple of Scribe related things. Firstly the windows build is a bit broken, in that libpng isn't working out of the box. The fix is to copy the zlib.dll to zlibd1.dll in the folder Scribe is installed to. I will make sure that the build system works better before the next release. Secondly you may have trouble with opening HTML with the Linux build of Scribe because the default browser (say Firefox) is locked down with snap. Scribe writes the HTML to /tmp and then passes that file:// URI to browser which then doesn't have access to /tmp and shows an error message. If you want to revert to a non-snap version of Firefox you'll need to follow these instructions to install the build from Mozilla themselves. And then it all magically works again.",
+      "date": "2025-06-05"
+    }
+  ]
+}

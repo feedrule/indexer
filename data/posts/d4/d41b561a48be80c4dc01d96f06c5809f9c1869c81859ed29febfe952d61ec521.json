@@ -1,0 +1,23 @@
+{
+  "url": "https://alloyed.me/posts/feed.xml",
+  "posts": [
+    {
+      "link": "https://alloyed.me/posts/thumbnails.html",
+      "title": "bash addendum, thumbnails for the terminally lazy",
+      "description": "Short one: here's how i do thumbnails on the site you're looking at right now. My static site generator doesn't have built-in support, and i don't really need it to, because i have the power of shell scripts :0 #!/bin/bash shopt -s globstar for f in www/**/*.{png,jpg}; do f2= ${f/www/dist} f3= ${f2%.*} .thumbnail.webp if [ \" $f \" -nt \" $f3 \" ]; then echo \" $f -> $f3 \" mkdir -p $( dirname \" $f3 \" ) vips thumbnail \" $f \" \" $f3 \" 250 --height 250 --crop attention & fi done Install libvips, which is the thing doing the thumbnailing: $ sudo apt install libvips-tools $ sudo pacman -S libvips I have a tiny build step this is integrated into: build: thumbnails phantomake build www dist --base-url <my-site> watch: thumbnails phantomake watch www --base-url <my-site> thumbnails: ./thumbnails.sh upload: rsync -avzp --exclude '_*' dist/ <secret> And then in my html i can just reference filename.thumbnail.webp and I know that will be in place for me to reference. That's it! this second version is m",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://alloyed.me/posts/no-mvave.html",
+      "title": "Please don't buy an M-Vave FM-1",
+      "description": "this thing, right here: it's a small music toy! i love those! it comes in cute colors! i love that! it's 80$ usd on amazon! everybody loves that! well... The software it runs on is vibe-coded. it's slop, all the way down: This is Ghoulbox , a representative custom firmware almost all custom firmwares, including ghoulbox, are based on a reverse engineering project called felucca : The vanilla firmware doesn't mention if AI is used, but if you have an eye for such things, it's kind of obvious that it is vibecoded: So you don't need to take my word for it, pangram: Like. Just look at their official website. Come on. Turns out, I dislike Gen AI more than i like saving money. consider instead: The Korg Volca FM2 is a cheap and cheerful dx7-compatible synth The Critter & Guittari Organelle is a customizable all-in-one with a keyboard interface and tons of custom-made patches in an easy-to-understand visual language The Dirtywave M8 is a super-nice micro computer for making full songs on the",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://alloyed.me/posts/userbar.html",
+      "title": "Userbar Generator",
+      "description": "Hi! this is a js port of the AmitySource Forum User Bar Geneator as a pure js/css toy. View source (if you dare...) Archive thoughtfully provided by @discatte pattern 4x4 4x4 flipped 3x3 3x3 flipped crosses dots gloss wave top wave bottom wave left wave right ellipse top ellipse bottom gradient horizontal vertical outline glow text text xy image image xy image width",
+      "date": "2026-10-31"
+    }
+  ]
+}

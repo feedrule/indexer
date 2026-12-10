@@ -1,0 +1,23 @@
+{
+  "url": "https://b123400.net/rss",
+  "posts": [
+    {
+      "link": "https://b123400.net/watchfaces/gravity",
+      "title": "Gravity",
+      "description": "b123400 Watch Faces Gravity b123400 Watch Faces Gravity Style Pebble Time 2 Round Background Colour Dot Colour Anti-Gravity Off On Force Intensity 50 Dot Size Small Medium Big Dot Spacing 8 Gravity Time bends, space curves. <noscript> <p>Enable JavaScript to see a live watch face.</p> </noscript> <p>I have no idea what's Relativity, but here's a watch face that bends space with time.</p> <p> There are no hands drawn on this watch face. Instead, each hand is treated as a rod of mass, and the dots in the background are pulled towards it like gravity. The space around the hands gets distorted, and the hands show up as lines where the dots gather. </p> <p> Turn on anti-gravity and it's the other way round, the hands push the dots away, leaving gaps in the shape of the hands. </p> <p> It's available for <a href=\" https://apps.rebble.io/en_US/application/6ae4a20bd0da320009c4591a\">Pebble</a> . </p> <p> You can find the source code <a href=\" https://github.com/b123400/pebble-gravity\">here</a>",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://b123400.net/blog/csv-stream",
+      "title": "データを一気に取り出すのをやめて、DB から HTTP レスポンスまで Stream で繋いだらメモリ使用量が激減した",
+      "description": "b123400 blog データを一気に取り出すのをやめて、DB から HTTP レスポンスまで Stream で繋いだらメモリ使用量が激減した この記事は、採用管理サービス「HERP Hire」の CSV エクスポート機能を、DB のカーソルから HTTP レスポンスまで一本のストリームで処理するように書き換えた話です。実装例は TypeORM ですが、問題そのものは特定の ORM に固有のものではありません。コードは説明のために簡略化・抽象化しています。 TL;DR 大量の行を返す CSV エクスポートが、 「まず全件をメモリに取り出してから加工する」 実装だった（TypeORM の getMany() ） リリース当初は問題なく動いていたが、 データが日々増えるにつれて少しずつ悪化 し、最終的に OOM でプロセスが再起動を繰り返すところまで来ていた 結果として Node.js プロセスのヒープが膨らみ、GC が CPU を占有して、 同じプロセスで動いている無関係なリクエストのレイテンシまで悪化 していた DB のカーソルから HTTP レスポンスまで、一度も配列に戻さずストリームで繋ぐ ように変更（実装は SelectQueryBuilder.stream() + Web Streams の TransformStream ） メモリ使用量は劇的に下がり、可用性が SLO を下回っていた状態から回復。SLO 割れによって発生していたデプロイフリーズも解除できた ストリーム化で新たに踏んだ罠（ ダウンロードのキャンセルで DB コネクションが返ってこない ）と、その対処も書きます 背景：CSV エクスポートがサーバ全体を巻き込んで重くなる HERP Hire には「選考データを CSV でダウンロードする」機能があります。企業ごとに大量の選考（candidacy）データがあり、1 件あたり求人・媒体・担当者など複数のテーブルを JOIN して 1 行の CSV にします。 元の実装は、ざっくりこうなっていました。 // Before: 全件をメモリに載せてから CSV にする const rows = await repository . list ( ) ; // Entity[] が一気に返る const csv = await csvSerialize",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://b123400.net/blog/fp-matsuri-2026",
+      "title": "関数型祭りに参加してきました",
+      "description": "b123400 blog 関数型祭りに参加してきました 会社のスポンサーのおかけで 関数型祭り に参加してきました。 技術系のイベントへの参加はコロナ後すっかり減りましたが、やっぱり楽しいですね。個人的に幾つの思うことがありました。 AI の話題の少なさが面白い。多くの界隈は AI で何かをいかに作ることに精を入れてるが、関数型祭りでは AI の話がほぼなかった。みんな作ってる過程が好きで、応用できたら嬉しいが、できなくても「作り」「研究」自体が楽しい職人気質を感じました。唯一 AI に関係ありそうなのは弊社の社員の LLM に書かせる自作言語 の話で、それも実用性というより研究、応用よりも実験に近い話でした。常に利益や成長を求める社会の中で、趣味と面白さだけで駆動するオアシスのようなところだった。 応用の話ももちろんありました。圏論、代数的エフェクト、証明系など難しい話はたくさんありましたが、応用に関しては「ビジネスロジックに ADT 入れたら色々良くなりました」みたいな、基本に忠実なケースも多かった。HERP は Haskell, OCaml, Cyclejs などの新規採用をやめてる 会社として知られてる中、他社の技術選定のバランスに興味を持ちました。HERP はどうして関数型を諦めたのか（いや、Nix だけはめっちゃ順調に使ってる）って何度も聞かれました 1 し、こちらも他社さんに関数型言語をどうやってうまく長く使えてるのかを聞きました。例えば JaneStreet さんは OCaml を使ってるのが有名ですが、多くのソフトウエアは社内向けで、例えば OCaml で書かれた Web frontend は Wasm にコンパイルされて最適化してても結構なサイズですが、社内のみ配信するなら実はそこまで問題ないという、特殊な環境だからこそ成り立つ部分があったりする。 それ以外にも PHPでも関数型したい 話だったり、 Elixirでプロセスを分散環境でマイグレーション したり、いわゆる Haskell 系ではない関数型の話もあった。個人的にはそっちの方が面白かったです。理論の話よりも、多少現実でできること、できないことを正直に聞けて楽しかったです。よく考えたら Objective-C も関数型では？ valueForKeyPath で map も reduce も",
+      "date": "2026-07-22"
+    }
+  ]
+}

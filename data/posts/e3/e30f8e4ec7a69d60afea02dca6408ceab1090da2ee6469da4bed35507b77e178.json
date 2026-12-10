@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.r6i.it/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.r6i.it/dungeondraft-mcp-bridge-fixes.html",
+      "title": "Driving Dungeondraft with an MCP server (and the bugs hiding in its save button)",
+      "description": "Dungeondraft is a map editor for tabletop RPG battlemaps. dungeondraft-mcp (my fork of brann-dev/dungeondraft-mcp ) lets an LLM such as Claude drive a running Dungeondraft: draw rooms, cut doors, paint terrain, place furniture, then take a screenshot and check its own work. How it works Dungeondraft has no API server, so the project comes in two halves that talk over a localhost socket: The mod opens a TCP_Server inside Dungeondraft and polls it on every frame from the mod's update(delta) hook. Each request is {\"cmd\": ..., params} . It is dispatched to a handler that calls Dungeondraft's own classes ( Objects.CreateObject , Walls.AddWall , PatternShapes.DrawPolygon , …) and answers {\"ok\": true, \"result\": ...} . The Python server (FastMCP) exposes about 40 tools: create, edit, terrain, caves, levels, camera, screenshot and export. Each tool is a thin bridge.request(\"cmd\", ...) call. Because the screenshot and export tools return images, the model can look at what it built and correct it",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://blog.r6i.it/dirigista-letting-agents-delegate-judgment.html",
+      "title": "Dirigista: Stop Asking Your Agent to Judge, Start Asking It to Delegate",
+      "description": "Every agent I have built ends up doing the same thing, sooner or later: making small judgments about text. Is this support ticket about billing or about a bug? How angry is this customer? Does this paragraph actually answer the question? Is this claim true according to the document I was given? We usually let the big model handle these inline. It is right there, it is smart, it costs nothing extra to ask. And it answers — always, fluently, with total confidence. That last part is the problem. A large language model asked to classify something will give you a label. It will not tell you whether that label was a 95% call or a coin flip, because it doesn't really know. If you ask for a confidence, it will write a number, and that number is prose shaped like a probability. If you ask for an explanation, it will produce one — after the fact, rationalising a decision that was never made by reasoning in the first place. dirigista is my attempt to take those judgments away from the generalist",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://blog.r6i.it/typesafe-jev-vs-agentic-loop.html",
+      "title": "Typed Judgments or Agentic Loops? Benchmarking Jev Against a GPT Agent",
+      "description": "I spent last week replacing an agentic pipeline with something that isn't an agent at all, and then measuring what I had actually traded away. The task is product classification: take a product description, walk down a category taxonomy (Amazon, Shopify), and land on a leaf node. The old pipeline was the shape everybody builds in 2025. An LLM agent on gpt-5.2 descends the tree by calling tools, one level at a time, keeping the conversation history. A second LLM acts as a judge on the final path: if it rejects the result, the descent restarts from the top. The new one has no loop and no judge. Every level of the tree is a typed Choice question to TypeSafe's System One model — Jev — which returns a probability distribution over the options instead of text. The judgment is no longer a call: it's a function of those probabilities. Same 50 products, same taxonomies, same Postgres, real models on both sides. Here's what came out. The numbers, up front Per classification Agentic Jev / TypeSaf",
+      "date": "2026-09-21"
+    }
+  ]
+}

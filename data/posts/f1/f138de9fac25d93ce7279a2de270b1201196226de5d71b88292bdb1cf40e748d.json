@@ -1,0 +1,23 @@
+{
+  "url": "https://honk.foo/atom.xml",
+  "posts": [
+    {
+      "link": "https://honk.foo/porffor-alpha/",
+      "title": "Porffor goes alpha August 11th",
+      "description": "Porffor goes from pre-alpha to alpha on August 11th! There will be a launch and meetup in-person in San Francisco at PlanetScale 's HQ! Expect a talk, some live demos, and more. RSVP here! Here are the headlines: Self-hosted . Porffor releases are now Porffor compiled with itself. Not only is this a major compiler milestone generally, it is also a great dogfooding opportunity. I found and fixed at least ten bugs getting it on par. It also lets us ship <5MB release binaries for the full compiler! Complete rewrite . The core of Porffor has been entirely rewritten. Instead of JS -> Wasm and optionally Wasm -> C, we now do JS -> our own IR -> C, always. Wasm is now left to the C compiler instead. This was done primarily because our own Wasm output was slower than compiling our C to Wasm and it was limiting Porffor's acceleration. C output is now ~5x smaller/more efficient! This improves performance plus decreases memory usage and binary size. Compile times are also over twice as fast as be",
+      "date": "2026-07-16"
+    },
+    {
+      "link": "https://honk.foo/porffor-gc/",
+      "title": "Native-only garbage collection",
+      "description": "Porffor now has garbage collection (GC)... somewhat. I propose a likely controversial garbage collector implementation: Wasm builds have no GC and native builds have a tightly integrated tiny GC. No GC for Wasm I imagine this will be controversial and I will preface that this is just my opinion: GC in Wasm is generally poor (compared to native). Your options for implementing GC in Wasm: Wasm GC: neat but very complex and performance is still not that compelling. It would require rewriting a significant part of Porffor and result in a lot of Wasm runtimes being incompatible (it is practically infeasible to support both here). Implementing your own GC: largely performance (and complexity) issues, mostly because of Wasm (rightfully) having tightly managed memory access. Having a performant and minimal GC simply does not align with Wasm's model, which is fine! There are definitely arguments against this but from what I know and my experience, this is generally true. I propose that in most",
+      "date": "2026-05-09"
+    },
+    {
+      "link": "https://honk.foo/profile-guided-dce/",
+      "title": "Profile-guided dead code elimination",
+      "description": "% du -h hello hello_trimmed 168K hello 120K hello_trimmed % du -h hono hono_trimmed 668K hono 296K hono_trimmed % du -h elysia elysia_trimmed 5.9M elysia 1.3M elysia_trimmed % du -h h3 h3_trimmed 508K h3 296K h3_trimmed We can shrink Porffor binary sizes by ~1.5-5x. How? Profile-guided dead code elimination . Dead code elimination is hard in dynamic languages import hugeDependency from 'huge-dependency' ; function foo ( arg ) { if (arg == null ) return true ; return hugeDependency. foo (arg); } const anArgument = // something extremely hard to infer foo (anArgument); Statically, we have to presume hugeDependency.foo is used as we just cannot know statically here. This might mean we have to pull in say, 1 million lines of JS, and as the compiler we cannot do anything about it. This sucks. Unless... Profile-guided DCE As we cannot know statically, what if we just find out at runtime? Assume a spherical cow deterministic program, we can run it once with profiling to collect every function",
+      "date": "2026-05-08"
+    }
+  ]
+}

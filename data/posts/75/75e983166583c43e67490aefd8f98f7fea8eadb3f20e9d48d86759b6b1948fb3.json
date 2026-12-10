@@ -1,0 +1,23 @@
+{
+  "url": "https://gluer.org/rss/",
+  "posts": [
+    {
+      "link": "https://gluer.org/blog/cloning-private-forgejo-repositories-without-nodejs/",
+      "title": "Cloning private Forgejo repositories in Actions without Node.js",
+      "description": "Sometimes cloning a repository doesn't require a complex dependency tree . Plain git is enough! It's possible to leverate the forgejo context for the information needed to clone. The gotcha is that forgejo.server_url contains the protocol (ie. https:// ). You need to strip that before passing to Git: - name : Checkout run : | SERVER=\"${{ forgejo.server_url }}\" git clone --depth=1 --branch \"${{ forgejo.ref_name }}\" \\ \"https://x-access-token:${{ secrets.FORGEJO_TOKEN }}@${SERVER#https://}/${{ forgejo.repository }}\" . Gladly, I run a self-hosted forgejo-runner configured through NixOS 1 . I have added a FORGEJO_DOMAIN environment variable to avoid having to strip the protocol out of FORGEJO_SERVER_URL every time: services . forgejo-runner = { instances . joan = { # ... settings = { runner = { # ... envs = { # hardcode it or pick the domain from the forgejo configuration `config.services.forgejo.settings.server.DOMAIN`. FORGEJO_DOMAIN = \"git.example.com\" ; }; }; }; }; }; Checking out gets",
+      "date": "2026-07-06"
+    },
+    {
+      "link": "https://gluer.org/blog/rethinking-perplex-systems-website/",
+      "title": "Rethinking Perplex Systems website",
+      "description": "Since the inception of Perplex Systems© our website wandered the digital space in a solid but confused outfit. Rocking a black t-shirt with blue denim pants. Sometimes even risking a white t-shirt. It's a clean outfit, timeless and... souless. It might have dressed skinny ripped jeans and chunky shoes once, but not even the comically large foam of its shoe's sole held down the image to be emphasize. Somehow, clarity struck us and it's done looking neutral. It is the cuffed brown trousers with orthopedic leather dress shoes. Unapologetically corporate . Reliable. You might not notice it at first, but it's around. Its steps are nearly silent on the carpet tiles, muted by quarterly goals and irrelevant KPIs. Awkward laughs are getting louder, the expresso aroma invades your personal space. By the time you turn your head, another \" reorg \" is announced. Departments are rearranged. Teams dissolve. The flooring is now compose of Terrazzo tiles. Someone messages you: \"Let's take this offline.",
+      "date": "2026-01-05"
+    },
+    {
+      "link": "https://gluer.org/blog/structuring-standard-ml-projects/",
+      "title": "Structuring Standard ML Projects",
+      "description": "Two years have passed and I still love writing Standard ML code! I've learned one thing and another about structuring the code in order to share it with ease and produce better development experiences. After trying out quite a few build systems, I decided to settle on MLBasis and Makefiles. While MLBasis is not a build system itself, you can use it to define what parts of the code should be exported to other modules or programs. I had a much better experience with it compared to cm or PolyML's own build system. The downside of MLBasis is that not all compilers supports it. As far as I know, you are bound to use MLton , mlkit and LunarML . Which is fine for me, but might not be for everyone. Let's get into the structure that I found the best to use for general libraries and programs: lib.mlb Makefile src/ |-- *.sml `-- sources.mlb tests/ |-- * .sml `-- tests.mlb It all starts with a lib.mlb file at the root of the repository 1 . This file is responsible for defining what modules will be",
+      "date": "2025-12-23"
+    }
+  ]
+}

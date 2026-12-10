@@ -1,0 +1,23 @@
+{
+  "url": "https://www.midnight-coding.de/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://midnight-coding.de/blog/l1vm/software/2026/11/23/L1VM-Lisp.html",
+      "title": "L1VM - Lisp",
+      "description": "I’m developing a new project. A Lisp (subset) to L1VM Brackets compiler. Here is an example Lisp code: ; Compiler test: user-defined functions, recursion and higher-order calls. (define check (lambda (label ok) (if ok (begin (write \"ok \") (write label) (newline)) (begin (write \"FAIL \") (write label) (newline))))) (define double (lambda (x) (* x 2))) (check \"define lambda\" (= (double 21) 42)) (check \"literal lambda\" (= ((lambda (x y) (+ x y)) 3 4) 7)) (defun triple (x) (* x 3)) (check \"defun\" (= (triple 14) 42)) (defun sum3 (a b c) (+ a b c)) (check \"defun 3 args\" (= (sum3 1 2 3) 6)) (defun fact (n) (if (= n 0) 1 (* n (fact (- n 1))))) (check \"recursion\" (= (fact 5) 120)) (defun tail-sum (n acc) (if (= n 0) acc (tail-sum (- n 1) (+ acc n)))) (check \"tail recursion\" (= (tail-sum 10 0) 55)) (define (shorthand x) (+ x 1)) (check \"define sugar\" (= (shorthand 41) 42)) (check \"funcall\" (= (funcall #'double 21) 42)) (define mapped (mapcar #'double '(1 2 3))) (check \"mapcar\" (and (= (car mapped",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://midnight-coding.de/blog/l1vm/software/2026/11/03/L1VM-optimize.html",
+      "title": "L1VM - optimize",
+      "description": "I did develop an assembly code optimizer. It was created with the help of AI. The speedups on the tested code are high. So this can have an impact on execution speed. $ ./l1vm-optimize l1vm-optimize [-O0|-O1|-O2|-O4|-O5|-O6|-O7|-O8|Oz] <assembly> <optimized-assembly> optimizes the L1VM assembly file '<assembly>.l1asm' and writes the result to '<optimized-assembly>.l1asm'. -O0 no optimization -O1 loop and peephole optimizations (default) -O2 additionally promote function local variables to registers -O4 additionally promote plain-suffix locals and reuse their registers -O5 additionally inline small leaf functions -O6 all from -O4 and -O5 plus loop unrolling -O7 all from -O6 plus aggressive inlining and unrolling, constant folding, copy propagation and dead code elimination -O8 all from -O7 with higher limits, repeated up to four rounds until stable, plus strength reduction of multiplications by two -Oz optimze for speed and keep the code compact The 3x1 problem program ran about factor",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://midnight-coding.de/blog/l1vm/software/2026/10/20/vector-db.html",
+      "title": "vector-db",
+      "description": "I searched for a vector database with a C and C++ binding. And could not find one! They had all no C and C++ support! So I decided to create a simple one in C with the help of AI: vector-db GitHub . There are bindings for C, C++, Go, Java, JavaScript, Python and Rust. And it is included as a module in L1VM, also on GitHub! Maybe this project is useful for someone. Have fun!",
+      "date": "2026-10-20"
+    }
+  ]
+}

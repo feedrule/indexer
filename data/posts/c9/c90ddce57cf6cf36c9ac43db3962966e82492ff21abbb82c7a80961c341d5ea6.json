@@ -1,0 +1,23 @@
+{
+  "url": "https://rglinuxtech.com/?feed=rss2",
+  "posts": [
+    {
+      "link": "https://rglinuxtech.com/?p=3543&utm_source=rss&utm_medium=rss&utm_campaign=nvidia-legacy-580-xx-driver-still-fails-with-kernel-7-4-patch-available",
+      "title": "NVIDIA – Legacy 580.xx Driver Still Fails with Kernel 7.4 – Patch Available..",
+      "description": "NVIDIA have released the latest driver 580.196.11 for ‘legacy’ GTX-series GPUs, but it still fails with Kernel 7.4.. Fortunately, thanks to Peter Jung , there is a comprehensive patch available, at https://github.com/CachyOS/kernel-patches/blob/master/7.4/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch .. This is for the previous driver version 580.196.07, but applies cleanly to the latest version.. I have tested this with Kernel 7.4-rc4 , and it compiles/loads OK: ………. ld -r -o nvidia-modeset/nv-modeset-interface.o nvidia-modeset/nvidia-modeset-linux.o nvidia-modeset/nv-kthread-q.o MODPOST Module.symvers CC [M] nvidia.mod.o CC [M] .module-common.o LD [M] nvidia.ko CC [M] nvidia-uvm.mod.o LD [M] nvidia-uvm.ko CC [M] nvidia-modeset.mod.o LD [M] nvidia-modeset.ko CC [M] nvidia-drm.mod.o LD [M] nvidia-drm.ko CC [M] nvidia-peermem.mod.o LD [M] nvidia-peermem.ko make[2]: Leaving directory ‘/home/rgadsdon/NVIDIA-Linux-x86_64-580.196.11/kernel’ make[1]: Leaving directory ‘/usr/src/linux-7",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://rglinuxtech.com/?p=3539&utm_source=rss&utm_medium=rss&utm_campaign=nvidia-new-driver-620-73-04-ok-with-kernel-7-4",
+      "title": "NVIDIA – New Driver 620.73.04 – OK with Kernel 7.4..",
+      "description": "NVIDIA have released driver 620.73.04 , and details are here: https://www.nvidia.com/en-us/drivers/details/285520/ I have tested this with Kernel 7.4-rc3 , and it now compiles successfully: ………….. ld -r -o nvidia-modeset/nv-modeset-interface.o nvidia-modeset/nvidia-modeset-linux.o nvidia-modeset/nv-kth read-q.o MODPOST Module.symvers CC [M] nvidia.mod.o CC [M] .module-common.o LD [M] nvidia.ko CC [M] nvidia-uvm.mod.o LD [M] nvidia-uvm.ko CC [M] nvidia-modeset.mod.o LD [M] nvidia-modeset.ko CC [M] nvidia-drm.mod.o LD [M] nvidia-drm.ko CC [M] nvidia-peermem.mod.o LD [M] nvidia-peermem.ko make[2]: Leaving directory ‘/home/rgadsdon/NVIDIA-Linux-x86_64-620.73.04/kernel’ make[1]: Leaving directory ‘/usr/src/linux-7.4-rc3’ Robert Gadsdon. November 18th 2026..",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://rglinuxtech.com/?p=3534&utm_source=rss&utm_medium=rss&utm_campaign=nvidia-driver-620-70-06-with-kernel-7-4-total-confusion",
+      "title": "NVIDIA – Driver 620.70.06 with Kernel 7.4 – Total Confusion, and a Fix?..",
+      "description": "I have been researching the somewhat confused situation regarding NVIDIA driver 620.70.06 and Kernel 7.4-rc (now 7.4-rc2 ), and this was – to say the least – a bit of a muddle.. One one 7.4-rc system the driver installed and ran successfully with no patches (see https://rglinuxtech.com/?p=3527 ), but on another it failed to compile with several errors.. This makes no sense, but I can only conclude that the byzantine NVIDIA conftest series was confused for some reason? I found an (apparently) AI-generated patch and this installed OK on another system but failed on a third.. I finally found a combination of extracts from several published patches that did work OK on all these systems.. For NVIDIA-Linux-x86_64-620.70.06/kernel/nvidia-drm/nvidia-drm-drv.c + = code to be added.. around line 37: ……………. #include “nvidia-drm-gem-dma-buf.h” #include “nvidia-drm-utils.h” #include “nv_dpy_id.h” +#include <linux/version.h> around line 64: ……………. #if defined(NV_DRM_FBDEV_AVAILABLE) +#if LINUX_VERSI",
+      "date": "2026-11-09"
+    }
+  ]
+}

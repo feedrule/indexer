@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.crossjoin.co.uk/feed/",
+  "posts": [
+    {
+      "link": "https://blog.crossjoin.co.uk/2026/11/29/handling-errors-action-sequences-in-dataflows-gen2/",
+      "title": "Handling Errors Action Sequences In Dataflows Gen2",
+      "description": "Following on from my post two weeks ago about report bursting in Dataflows Gen2 , I’ve learned something new about action sequences in M (thanks to Curt Hagenlocher for this, although it is mentioned in Ben Gribaudo’s post on actions) which deserves its own post. Let’s take the first example I gave in that previous post showing how to send two emails using M in a Dataflow Gen2: let FirstEmail = AlertAction.Send( MicrosoftOutlook.Actions(), [ To = {\"chris@someemail.com\"}, Subject = \"Email 1\", Body = \"This is the first email\" ] ), SecondEmail = AlertAction.Send( MicrosoftOutlook.Actions(), [ To = {\"helen@someemail.com\"}, Subject = \"Email 2\", Body = \"This is the second email\" ] ), CreateSequence = Action.Sequence( {FirstEmail, SecondEmail} ) in CreateSequence This works, but what if the first email address in this sequence is invalid? I replaced the email on line 5 of the code snippet above with some text that is not an email address: To = {\"abcdef\"}, When I tried to refresh the Dataflow",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://blog.crossjoin.co.uk/2026/11/22/combining-fabric-semantic-views/",
+      "title": "Combining Fabric Semantic Views",
+      "description": "One of the most interesting things about Fabric semantic views ( announced this week at Ignite) is the way you can combine multiple semantic views together, allowing you to reuse semantic modelling and metrics easily. This has been a long-standing ask for Power BI semantic models and while composite models were created to solve this problem, and had their uses, they never solved the problem properly – mostly because by building composite models on top of a single, physical semantic model that semantic model became a bottleneck. The documentation for semantic views talks about reuse and combining but I thought it would be good to show a simple example to help you understand what’s possible. First of all, I created a lakehouse called Sales containing three tables: two dimension tables called Employee and Product and a fact table called Sales. I then created a semantic view with the following definition: version : 0.2.0.dev0 name : \"SalesSemanticView\" datasets : - name : Employee source :",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://blog.crossjoin.co.uk/2026/11/15/report-bursting-with-dataflows-gen2-revisited-action-sequences/",
+      "title": "Report Bursting With Dataflows Gen2 Revisited: Action Sequences",
+      "description": "A couple of weeks ago I wrote this post about how you can use the new Send Email action in Dataflows Gen2 to send out email-based reports to a list of recipients. I did it by creating a parameterised Dataflow – which worked but the end result was slow and therefore expensive. So I started thinking about other approaches and it turns out there is indeed another way of solving the problem, using a whole branch of M functions that is not properly documented and which I’ve never used before. They key was understanding that the new Send Email functionality creates something called an action and that Ben Gribaudo wrote a very detailed post on this subject here and which you should probably read before continuing. Specifically, the section on the Action.Sequence function shows how you can compose multiple actions into a sequence. So for example here’s an example of the M code created by the Send Email action: AlertAction.Send( MicrosoftOutlook.Actions(), [ To = {\"chris@someemail.com\"}, Subjec",
+      "date": "2026-11-15"
+    }
+  ]
+}

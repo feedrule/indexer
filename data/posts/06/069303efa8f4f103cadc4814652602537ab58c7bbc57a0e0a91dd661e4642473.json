@@ -1,0 +1,23 @@
+{
+  "url": "https://yanmaani.net/index.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Duress passphrase with untrusted TPM (design)",
+      "description": "Goal : GrapheneOS-style “duress PIN” for LUKS, even if the adversary can restore disk images. Caveat : The TPM might be compromised. In that case, it should have the same properties as regular LUKS (duress trivial to bypass, TPM can’t decrypt alone). Summary TPM has two entries, R and G: R (ratelimit) allows you to check if a key is invalid. G (gambling) is a tripwire that permanently locks if given the duress passphrase. It’s implemented as an entry with 0 retries. In broad strokes: The user types in the passphrase. The TPM answers the question of “is this either the real passphrase or the duress passphrase?” with a rate limit. If it’s one of the two (the TPM doesn’t say which), the OS asks the TPM “this is the real passphrase, right?”. If it wasn’t, the TPM bricks itself forever. If it was, the TPM returns a salt to use to unlock the disk. Definitions H(x[; d]) : some HKDF with domain separation KDF(x; s) : some salted KDF trunc(x; n) : keep n lowest bits tpm_blind(x; d) : destructiv",
+      "date": "2026-10-15"
+    },
+    {
+      "link": null,
+      "title": "\"Failed to decrypt message\" is broken by design",
+      "description": "Certain messaging applications 1 have the ability to produce an error message as such: Failed to decrypt message. or, Message was not encrypted for this device. If your messaging application has the ability to produce this error message under normal operation, it is fundamentally broken. 2 Why? For this message to arise, two conditions must hold: You are trying to decrypt a message for which you do not hold the key This message somehow came into your hands For this to happen (non-maliciously), such a thing as an untrusted key that still gets shared with your counterparties must exist. For a message to wrongfully fail to decrypt, a sender must lack trust in a key which the recipient was meaning to trust. This possibilility also implies something worse: the possibility of trust in a key which the recipient was not meaning to trust. There is no good reason to allow this possibility. The idea that a sender would be better posed to make judgements about which devices of the recipient are an",
+      "date": "2026-07-22"
+    },
+    {
+      "link": null,
+      "title": "On the cult of meetings",
+      "description": "Editor’s note: This is a guest post; views are the author’s. (I’ll publish anything, no matter who wrote it - send me an email!) This was originally written as a company-internal memo; a few details have been redacted for privacy, etc. The author has asked me to stress that their cessation of employment the day after this was shared internally was for different reasons. a rant (this rant represents only the views of the author; no claim of neutrality or even correctness is made) Borges 1 wrote, in his essay On the Cult of Books 2 (trans. Weinberger, 1999, I think?) [For] the ancients[,] the written word was nothing more than a substitute for the spoken word. It is well known that Pythagoras did not write […]. More forceful than Pythagoras’ mere abstention is Plato’s unequivocal testimony. […] [He] recounted an Egyptian fable against writing (the practice of which causes people to neglect the exercise of memory and to depend on symbols), and said that books are like the painted figures",
+      "date": "2026-04-19"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://emacs.dyerdwelling.family/index.xml",
+  "posts": [
+    {
+      "link": "https://emacs.dyerdwelling.family/emacs/20261203120000-emacs--doc-view-follow-keeping-the-last-page-on-the-right/",
+      "title": "Doc View Follow: Keeping the Last Page on the Right",
+      "description": "I read a lot of PDFs in Emacs, and most of the time doc-view is perfectly happy showing me one page at a time. The moment I want two pages side by side, though, the built-in tools run out of road. I tried follow-mode in a doc-view buffer more than once, because it is the obvious thing to reach for, and every time I ended up with two windows showing the same page, or one window refusing to move at all. The reason is simple enough: follow-mode works by juggling window-start and window-end in a text buffer, while doc-view keeps the current page for each window in a per-window overlay. There is no useful text to scroll, so follow-mode has nothing to follow. The package that does the job is doc-view-follow . It is the document equivalent of follow-mode : split the frame, open the PDF, and the left window shows page N while the right shows page N+1; n and p keep the pair moving together. Setup is two lines: (global-doc-view-follow-mode 1) ( setopt doc-view-follow-hijack t) The second line is",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://emacs.dyerdwelling.family/emacs/20261126120000-emacs--two-kinds-of-auto-save-in-emacs/",
+      "title": "Two Kinds of Auto-Save in Emacs: Giving Up on the Perfect Save Key!",
+      "description": "For someone who spends as much time in Emacs as I do, it is faintly ridiculous how much of my configuration time goes on the save keybinding. I have tried the stock chord, a shorter prefix, function keys, and spare keys; each one feels right for a day, and then the search starts again. So I am going to stop optimizing the key and let Emacs save the buffer for me. This post is the setup, not the verdict! Here are the options for a built in automatic saving, so maybe I don't have to focus on any keybindings at all, but can I get used to it? auto-save-mode is on by default in file-visiting buffers. It writes #file# beside the real file (TRAMP copies go to /tmp ) after either 300 input events or 30 seconds of idle time. The original is untouched. It runs auto-save-hook but not before-save-hook or after-save-hook , so no formatter, VC refresh, or file watcher fires. Saving normally deletes #file# ; after a crash, M-x recover-file or M-x recover-session gets it back. It is the only one of th",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://emacs.dyerdwelling.family/emacs/20261024120000-emacs--making-git-changes-obvious-in-the-mode-line/",
+      "title": "Making Git Changes Obvious in the Emacs Mode Line",
+      "description": "Emacs already tells you when a version-controlled file has local changes, but it does it with a punctuation mark: a clean file shows Git-master in the mode line, and a modified file shows Git:master . The only difference is the separator, and if the theme leaves the VC state faces unspecified there is not even a colour change. I wanted something I could see without stopping to parse the mode line, without adding another package or another Git subprocess. The result is a single bold status letter at the start of the mode line: M for modified, A for added, D for deleted, U for a conflict, and L for a lock. The built-in vc integration puts a backend/state string in the mode line. For Git it looks like this: State Mode line Indicator Clean Git-master - Modified Git:master : Added Git@master @ Conflict/removed Git!master ! Missing Git?master ? Hovering over the string gives the full description (\"Locally modified file under the Git version control system\"), and clicking it opens the VC menu",
+      "date": "2026-11-13"
+    }
+  ]
+}

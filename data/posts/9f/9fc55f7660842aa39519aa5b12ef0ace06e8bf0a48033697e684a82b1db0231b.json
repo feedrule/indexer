@@ -1,0 +1,23 @@
+{
+  "url": "https://www.romainthomas.fr/index.xml",
+  "posts": [
+    {
+      "link": "https://www.romainthomas.fr/post/26-10-frida-stalker-detection/",
+      "title": "Detecting Frida Stalker",
+      "description": "Introduction Techniques to detect that a function is hooked by Frida (or by any other hook engine) are well documented, and asking an AI about them provides meaningful and relevant answers. Sometimes, a hook is not enough to understand the purpose of a function and we need to take a closer look at what it executes. This is where Frida’s Stalker comes into play: it traces the code at the instruction level by running an instrumented copy of it, while the original instructions stay untouched. Detecting the Stalker is more challenging, and a well-designed DBI resists most detections. This blog post shows a detection that a function can run on itself to find out whether it is being stalked by Frida. The Detection Any DBI needs scratch registers for its rewriting rules. QBDI picks a register that the instrumented code does not use. For instance, the rule that rewrites an arm64 RET instruction is: # RET rewriting by QBDI temp := LR DataBlock[PC] := temp which could be lowered into: mov x11, l",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://www.romainthomas.fr/post/26-01-dexprotector/",
+      "title": "A Glimpse Into DexProtector",
+      "description": "Introduction DexProtector is a comprehensive security solution providing a complete set of features to protect mobile apps (Android/iOS) against different threats including reverse engineering and malware. Its core capabilities include: Obfuscation, Encryption, and Virtualization RASP (Runtime Application Self-Protection) Anti-Tampering and Integrity Control This protector renewed my interest when I noticed that Revolut is using this solution to protect their apps. Interestingly, I also found that the solution was used by Live Net TV , a dubious IPTV application. This post synthesizes my findings from a deep dive into DexProtector. You can download the original LiveNet APK for reference here: com.playnet.androidtv.ads.5.0.1.apk 1 Bootstrap DexProtector uses a complex loading chain designed to hinder static/dynamic analysis and memory dumping. It all starts with a custom class named Protected<suffix> which is injected in the main package of the application and referenced in the AndroidM",
+      "date": "2026-01-04"
+    },
+    {
+      "link": "https://www.romainthomas.fr/post/25-04-windows-arm64-qbdi-fuzzing/",
+      "title": "Fuzzing Windows ARM64 closed-source binary",
+      "description": "Introduction Coverage-guided fuzzing is a well-known technique that improves the efficiency of a fuzzer by providing runtime feedback This blog post explores this concept on Windows ARM64, using QBDI for code instrumentation and LLVM’s libFuzzer as the fuzzing engine. In addition to the fact that QBDI is based on LLVM and libFuzzer is under the LLVM umbrella, the support for Windows ARM64 ( arm64-pc-windows-msvc ) in LLVM is sufficient for cross-compiling executables and libraries from Linux. All the LLVM components mentioned in this blog post are based on LLVM 20.1.3 (2025-04-16) libFuzzer 101 First, let’s consider that we have access to the source code of the function that we want to fuzz: int fuzzme ( const uint8_t * data , size_t size ) { if ( size > 0 && data [ 0 ] == 'Q' ) { if ( size > 1 && data [ 1 ] == 'B' ) { if ( size > 2 && data [ 2 ] == 'D' ) { if ( size > 3 && data [ 3 ] == 'I' ) { if ( size > 4 && data [ 4 ] == '!' ) { __builtin_trap (); } } } } } return 0 ; } extern \"C\"",
+      "date": "2025-04-28"
+    }
+  ]
+}

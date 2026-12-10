@@ -1,0 +1,23 @@
+{
+  "url": "https://uucode.com/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "AI code review, round 13",
+      "description": "I’m in the 13th round of AI code review of my Rust library (codecs, WIP), and each round has forced non-trivial changes. Some findings take an effort even to understand. Some reveal architectural problems. Annoying, but I keep learning things I never had a reason to think about. Two interesting cases. Is the buffer stable? I use the trait AsMut to access a byte buffer. My silent assumption: the buffer doesn’t change as long as there are no mutable operations on the wrapping object. Therefore, a saved position stays valid between calls. This property is reasonable to expect, and only an adversarial object would behave differently. But still, it is not promised. I asked on the forum: Is AsMut<T> stable across repeated calls? The discussion is still ongoing. Meanwhile, the review agents are instructed that I know what I’m doing: reasonable implementations don’t misbehave. Is EOF final? After some interrogation, Claude Code formulated an issue as: The reader’s Ok(0) is treated as EOF, and",
+      "date": "2026-10-27"
+    },
+    {
+      "link": null,
+      "title": "Workation FOMO, Locally",
+      "description": "Let’s add a human touch to my technical changelog. Workation (a mix of work and vacation) is trending. I understand the appeal: take a laptop, go somewhere nice, maybe to an ocean coast and sandy beach, make nice photos, and call it both work and rest. Having some FOMO, I tried the local version. Practical question for people who do workations on the beach: how do you fight the sun? I can barely see the laptop screen outdoors on a sunny day, even at maximum brightness. Local photos Separate from the workation experiment, the local version had one useful side effect: I looked around more carefully. Not exotic, but good enough to notice that nearby places are also worth photographing. Eventually I should add the river Rur, its small waterfalls, the northern Eifel border hills, and a panoramic view from them, with the river included.",
+      "date": "2026-10-08"
+    },
+    {
+      "link": null,
+      "title": "Durable AI Agents: A Pre-Pitch",
+      "description": "Why to care A durable agent is an agent that does not fail, or, at least, can recover when it does. The clearest example is a long task. Imagine a workflow with one hundred steps. If the agent fails at step 98, it would be a shame to lose the whole process. The loss is not just tokens and money: the agent may no longer be able to reach its goal, because some of the things it needed may no longer be there. Existing approaches How can we prevent that? Several approaches already exist, and Temporal is probably the best known. But our goal is different: we want to build a different kind of foundation, a framework for building agent frameworks, based on reliable execution. At this basic level, it does not matter whether the agents are AI agents or normal software agents. What matters is being able to run a long workflow with many steps, some of which may not always behave the same way, while still surviving failures and recovering from them. Several other agent frameworks already exist, but",
+      "date": "2026-09-25"
+    }
+  ]
+}

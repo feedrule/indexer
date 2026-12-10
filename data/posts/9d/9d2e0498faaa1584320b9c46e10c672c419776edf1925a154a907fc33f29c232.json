@@ -1,0 +1,23 @@
+{
+  "url": "https://tomodachi94.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://tomodachi94.github.io/blog/nixpkgs-jj-fix/",
+      "title": "Automatically formatting your nixpkgs commits using Jujutsu VCS",
+      "description": "A bit of a shorter one: Jujutsu VCS (jj) is an alternative Git-compatible version control system (VCS). Among its many features, there is a command called jj fix which can automatically reformat your mutable commits. We can take advantage of this in nixpkgs by configuring jj to use treefmt . Open your repository-specific config using jj config edit --repo (or your global config if you use treefmt everywhere) and add this to it: 1 [fix.tools.treefmt] 2 command = [ \"nix\" , \"develop\" , \"--command\" , \"treefmt\" , \"--no-cache\" , \"--tree-root\" , \"$root\" , \"--stdin\" , \"$path\" ] 3 patterns = [ \"glob:'**'\" ]",
+      "date": "2026-08-29"
+    },
+    {
+      "link": "https://tomodachi94.github.io/blog/tekkit-recommended-config-changes/",
+      "title": "Recommended configuration changes for Tekkit 1.6.4",
+      "description": "These are changes I recommend for Tekkit, a Minecraft modpack for 1.6.4 by Technic. This post will be continuously updated as I discover new client-side mods, configuration options, and other tweaks. Exclaimation point emoji (❗) indicate urgency, mostly pertaining to things that a malicious user could exploit. Bug emoji (🐛) fix minor bugs and other annoyances. Sparkles emoji (✨) indicate features that introduce quality of life (QOL) improvements for players. All of these changes can be applied to clients and servers; some of them will only have an effect on one or another. ❗❗Install SerializationIsBad (clients and servers) SerializationIsBad fixes a remote code execution (RCE) vulnerability caused by insecure usage of serialization APIs . The mod is available on Modrinth and CurseForge . Make sure to read these instructions to properly configure the mod . ❗Disable Pink Slime page from Mystcraft (servers) Pink Slime is a liquid added by MineFactory Reloaded. When placed on the ground, i",
+      "date": "2026-07-24"
+    },
+    {
+      "link": "https://tomodachi94.github.io/blog/grsecurity-nixpkgs-paxmark/",
+      "title": "grsecurity in Nixpkgs: an obituary (or: what was 'paxmark'?)",
+      "description": "This post aims to provide a bunch of historical background around PaX and grsecurity support in Nixpkgs. It is fairly abstract and can probably be digested by non-Nix people with ease. This post is mostly focused on the implementation in Nixpkgs; I am not an expert in PaX/grsecurity (so if I’ve gotten something wrong, please correct me). I’m also partially writing this so that people know what paxmark was, in case they encounter a reference to it. Background PaX was an ecosystem of Linux patches and command-line tools which aimed to improve the security of Linux systems by making it more difficult to abuse arbitrary code injection attacks . Development was initially started by the PaX team in 2000 , eventually being adopted into the grsecurity project. Development of standalone PaX ceased sometime in 2013, eventually becoming integrated into grsecurity. grsecurity ceased providing free Linux kernel patches and other grsecurity software in April 2017 . The rise: patches submitted to Nix",
+      "date": "2025-02-11"
+    }
+  ]
+}

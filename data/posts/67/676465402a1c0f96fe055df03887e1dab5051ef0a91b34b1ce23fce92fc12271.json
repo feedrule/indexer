@@ -1,0 +1,23 @@
+{
+  "url": "https://carteakey.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://carteakey.dev/blog/local-inference/running-qwen4-35b-a3b-on-an-rtx-4070/",
+      "title": "Running Qwen4-35B-A3B on an RTX 4070: ~119 tok/s With Full Q8_0 PLE",
+      "description": "Alibaba shipped Qwen4-35B-A3B today, and it's essentially Qwen3.8-Flash-Next shrunk down to 35B total parameters (~3.8B active per token) with native vision, MTP, and a 20 GB n-gram table. I wanted it running on 🧠 yeti-cachy (12 GB RTX 4070 and 64 GB DDR5) without giving up quality on aggressive low-bit packs. So I grabbed Unsloth's UD-Q4_K_XL weights and paired them with the Q8_0 PLE table on NVMe, plus the Q8_0 MTP drafter and BF16 vision projector. On a fresh llama.cpp build, it ran at 37 tok/s decode. Switching to Strata 0.1.74 (the v0.2.26 tree) with MTP and elastic K8V4 cache jumped straight to ~119 tok/s steady decode (peaking around 128 tok/s) and 3,024 tok/s prefill, all inside 12 GB of VRAM. Decode · Qwen4-35B-A3B (UD-Q4_K_XL + Q8_0 PLE) · RTX 4070 12 GB From 37 tok/s on llama.cpp to ~119 tok/s on Strata 0.1.74 t/s 0 24 48 72 96 120 36.95 llama.cpp b12999 534 t/s pp2k, no MTP 116.5 Strata defaults --spec 4, 4 runs 115.7–117.1 118.9 --spec 3 2 runs, 110 t/s sampled Steady-stat",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://carteakey.dev/blog/local-inference/optimizing-inkling-2-mini-on-an-rtx-4070/",
+      "title": "Optimizing Inkling 2 Mini on an RTX 4070: From 5.9 to 109.6 tok/s",
+      "description": "November 28 update: 109.6 tok/s with GSQ-RCO IQ3_S and DFlash 2 2026-11-28 Four days after I published this, ISTA-DASLab released a 3.5-bit GSQ-RCO IQ3_S quant and DFlash 2 drafting landed in Strata and PolyStrata. On the same 12 GB card, PolyStrata with DFlash 2 now reaches 109.6 tok/s decode and 2,431 tok/s prefill at 256k context - see the IQ3_S and DFlash 2 shootout below. I still keep the 4-bit UD-Q4_K_XL build beside it as inkling-2-mini-q4 . I downloaded Thinking Machines Lab's Inkling 2 Mini (the 4-bit Unsloth Dynamic quant, 16.4 GiB plus its vision projector and DSpark drafter) onto 🧠 yeti-cachy expecting a quick drop-in on my 12 GB RTX 4070 and 64 GB of DDR5. It wouldn't even boot at first. Unsloth's prebuilt binary only knew the older architecture name, while the Hugging Face upload had already switched to the looped layout. A fresh llama.cpp master build loaded the file, then OOM'd right away because passing -ngl 99 alongside --fit on aborts the fitter without warning. Once",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://carteakey.dev/blog/local-inference/unsloth-dynamic-vs-gsq-quants/",
+      "title": "Unsloth Dynamic vs GSQ-RCO: Testing Qwen3.8-Flash-Next on an RTX 4070",
+      "description": "Yesterday Unsloth published their Dynamic V3.1 quants for Qwen3.8-Flash-Next, claiming double-digit gains on code reasoning benchmarks over standard GSQ-RCO quants at the same file size. I've been running the ISTA-DASLab GSQ-RCO IQ3_XXS quant as my daily driver on 🧠 yeti-cachy since October (~70 tok/s steady decode in Strata with native MTP and an unquantized Q8_0 n-gram table on NVMe). I pulled Unsloth's weights, patched my local strata-lean fork to boot them, and measured how the new layout behaves on the 12 GB card. Sizing by file size, not bit names # Unsloth's Dynamic quants don't match standard GGUF bit labels. Critical routing gates and attention projections stay at higher bits, sensitive down projections use Q5_0, and the bulk of the MoE experts drop to 2-bit. You have to compare them by total memory footprint rather than the name on the file: Unsloth's published benchmarks by total model size. At ~76 GB, UD-IQ2_XS recovers 99.4% of the 12-benchmark BF16 baseline and scores 58.",
+      "date": "2026-11-05"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://frn.sh/index.xml",
+  "posts": [
+    {
+      "link": "https://frn.sh/postgres-io/",
+      "title": "A short history of read streams in Postgres",
+      "description": "This post is a small collection of things I found out while reading about read combining in Postgres. I did some tests in production, and I was really surprised by how a page already in shared buffers could affect read combining. If that page is in the middle of a range, Postgres splits what could have been one big read into two smaller ones. This bothered me. So I decided to investigate and found an interesting sequence in the mailing list.",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://frn.sh/pagetables/",
+      "title": "Page table memory consumption",
+      "description": "The other day I was reading Linus Torvalds punch some people over hashed page tables. His argument: in a tree, the entries of neighboring pages are adjacent, which means one cache-line fills several TLB entries at once. A hash table, on the other hand, scatters neighbors in buckets: The fact is, you just don’t know what GOOD actually is. I’ll tell you: t a good TLB fill should pre-populate the TLB with all the entries it can fit in one cache-line.",
+      "date": "2026-10-01"
+    },
+    {
+      "link": "https://frn.sh/go-gc/",
+      "title": "A 40ms Go GC pause caused by swap",
+      "description": "I’m writing this so you don’t slap your forehead like I almost did when I decided to run swap in production to absorb memory spikes. I had a cgroup with two processes: one is a Go process that calls io.ReadAll and then proto.Unmarshal, creating a blob and then a graph struct (which is marked as scan by Go’s allocator). The other process is an HTTP server that mostly stays quiet.",
+      "date": "2026-09-13"
+    }
+  ]
+}

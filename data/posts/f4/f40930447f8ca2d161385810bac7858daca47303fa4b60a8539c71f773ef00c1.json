@@ -1,0 +1,23 @@
+{
+  "url": "https://musings.yasyf.com/rss/",
+  "posts": [
+    {
+      "link": "https://yasyf.com/writing/aneta-is-joining-poetic/",
+      "title": "Aneta is joining the Poetic team!",
+      "description": "The Aneta team is joining Poetic to work on the final boss of AI software: a vertically integrated programming environment for agents to run reliably, accurately, securely at scale. I wanted to take a moment to reflect on everything I learned building Aneta, and why I’m so excited about a future at Poetic. I’ll focus on three main lessons we’re bringing with us from two years working at the forefront of agent harnesses. 1. Don’t ‘Bitter Lesson’ yourself At Aneta, we set out to build the world’s best harness for long-running research. We coined Long Research : a set of novel techniques, tools, and architectures that allowed us to run agents for days on end against a particular research task without sacrificing quality. A particular focus of ours was leaving context length limitations of existing frontier models in the dust. We achieved SOTA on ScholarQABench and LifeSciBench through carefully crafted prompts, a cache-aware compilation pipeline for context, and hand-tuned parsers & retri",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://yasyf.com/writing/give-your-llm-more-dsls/",
+      "title": "Give your LLM more DSLs!",
+      "description": "It’s been thoroughly shown at this point that having LLMs author prompts for themselves (free-form that is, not DSPy-style) is disastrous, and that LLM-authored skills actually make things worse , but writing code is what these next-token-predictors excel at ! There’s a frequently-used trick for getting LLMs to do out-of-band tasks, which is: come up with a thoughtful DSL, capture your current state as a DSL, get the LLM to manipulate the DSL, then translate that back to your domain. It turns out this works pretty well for in -domain tasks too. A great example of this is the continuous improvement loop in captain-hook : getting the LLM to scan transcripts for corrections the user made, then tracking and codifying those using a DSL over Claude Code hooks gives you a nice anti-slop flywheel. I let the model edit block_command rules instead of nested JSON. One hook takes 16 lines in .claude/settings.json and 5 in the DSL. To stop pnpm install at the repo root, the model adds a second rule",
+      "date": "2026-09-21"
+    },
+    {
+      "link": "https://yasyf.com/writing/less-prompts-more-guardrails/",
+      "title": "Less prompts, more guardrails",
+      "description": "Please don’t rm … One of the unfortunate externalities of prompt engineering working so damn well is we often forget to reach for other tools in our toolbox. The canonical example is the AGENTS.md with “do NOT run rm on any potentially empty variable”… only to watch codex rm -rf \"$DEFINITELY_NOT_EMPTY/*\" . This seems like a bit of a strawman but it’s exactly what we saw back in July . Of course, this is why the (oft-under-appreciated) hooks system exists. We’ll use Claude Code in our examples, since its hooks are the most robust and familiar, but this applies to any harness. Implementing a hook blocking any command with rm is pretty simple: { \"hooks\" : { \"PreToolUse\" : [ { \"matcher\" : \"Bash\" , \"hooks\" : [ { \"type\" : \"command\" , \"if\" : \"Bash(rm *)\" , \"command\" : \"echo 'Blocked: rm is not allowed' >&2; exit 2\" } ] } ] } } This covers our asses, but it’s restrictive and adds little beyond simple sandboxing. What we’d really like is a DSL that adds some sugar on top of this raw JSON and ba",
+      "date": "2026-09-09"
+    }
+  ]
+}

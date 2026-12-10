@@ -1,0 +1,23 @@
+{
+  "url": "http://odi.ch/weblog/atom.php",
+  "posts": [
+    {
+      "link": "http://www.odi.ch/weblog/posting.php?posting=763",
+      "title": "[Code] greetd with tuigreet",
+      "description": "The old SDDM display manager was the only thing still running X11 on my Gentoo. And I never got its Wayland support working. It's a bit odd to require X11 to run Wayland though. So I replaced it with something much simpler: greetd and tuigreet The Gentoo wiki has an article for the basic setup. The only thing not working was shutdown and reboot from tuigreet. I fixed that by using loginctl and a polkit rule that allows the greetd user to do that. /etc/greetd/config.toml: command = \"tuigreet --sessions /etc/greetd/sessions -t -r --user-menu --power-shutdown 'loginctl poweroff' --power-reboot 'loginctl reboot'\" /etc/polkit-1/rules.d/49-greetd-power.rules: polkit.addRule(function(action, subject) { if ((action.id == \"org.freedesktop.login1.power-off\" || action.id == \"org.freedesktop.login1.power-off-multiple-sessions\" || action.id == \"org.freedesktop.login1.reboot\" || action.id == \"org.freedesktop.login1.reboot-multiple-sessions\") && subject.user == \"greetd\") { return polkit.Result.YES; }",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "http://www.odi.ch/weblog/posting.php?posting=762",
+      "title": "[Reviews] Restic is my favorite backup tool",
+      "description": "Restic deserves a shoutout. Only recently I have discovered this outstanding backup solution. It's simplicity is ingenious. It allowed my to replace my 10 year old Bacula solution in just 15 minutes! Now I have a reliable automate backup with no clicky UI, no central database that uses minimal resources. The coolest feature is its git-like storage. Files are only stored once. There is no need to distinguish between full, incremental or differential backups. Every backup is a full backup, but stores files efficiently only once. That makes backup management a dream. Restic's key features that make it so cool: No database, no central infrastructure: the backup is the database. No configuration necessary: just decide where to put the backup and choose a passphrase. Everything else is optional and honestly not really necessary. High throughput by using parallel compression/encryption and no database limits what you can do: I was genuinely blown away by the speed. Deduplication and efficient",
+      "date": "2026-05-03"
+    },
+    {
+      "link": "http://www.odi.ch/weblog/posting.php?posting=761",
+      "title": "[Code] Creating a kernel source diff",
+      "description": "When you roll your own kernel and frequently update it to the current stable version from git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git , then this script may be helpful. It creates the diff from the currently running kernel version to the latest stable one. You can easily apply it to your build source tree with: patch -p1 <~/patch.diff #!/bin/bash REPO=~/code/linux-stable OUT=~/patch.diff cd \"${REPO}\" || exit 1 [ -d .git ] || { echo \"${REPO} is not a git repo\" >&2 exit 1 } CUR=$(uname -r) MAJ=$(echo \"${CUR}\"| sed 's/\\\\.[^.]*$//') MIN=$(echo \"${CUR}\"| sed 's/[0-9]\\\\+\\\\.[0-9]\\\\+\\\\.//') if [ \"${MIN}\" = \"0\" ]; then # strip .0 CUR=\"${MAJ}\" fi BR=$(git branch --show-current) echo \"Using git repo: ${REPO}\" echo \"Current kernel: ${CUR}\" echo \"Major version: ${MAJ}\" echo \"git branch: ${BR}\" if [ \"${BR}\" != \"linux-${MAJ}.y\" ]; then echo \"linux-stable on branch ${BR} which is not compatible with kernel ${CUR}\" >&2 EX=$(git branch | fgrep linux-${MAJ}.y) if [ -z \"${EX}\" ];",
+      "date": "2022-06-09"
+    }
+  ]
+}

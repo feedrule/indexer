@@ -1,0 +1,23 @@
+{
+  "url": "https://jon.sprig.gs/blog/feed",
+  "posts": [
+    {
+      "link": "https://jon.sprig.gs/blog/post/8241",
+      "title": "EFS-CSI-Driver and the curse of the missing (deleted) PVC in #Kubernetes",
+      "description": "A colleague at work mentioned seeing this log in some security logs: User: arn:aws:sts::123456789012:assumed-role/eks-cluster-efs/1111111111111111111 is not authorized to perform: elasticfilesystem:DeleteAccessPoint on the specified resource I thought “Oh, that’s simple, it must be that the IAM policy we applied to the assumed role for the EFS driver was missing that permission”. It’s never that simple. When I checked the logs for the efs-csi-controller pods, specifically the csi-provisioner container, I saw lots of blocks like this: I0210 08:15:21.944620 1 event.go:389] \"Event occurred\" object=\"pvc-aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb\" fieldPath=\"\" kind=\"PersistentVolume\" apiVersion=\"v1\" type=\"Warning\" reason=\"VolumeFailedDelete\" message=\"rpc error: code = Unauthenticated desc = Access Denied. Please ensure you have the right AWS permissions: Access denied\" E0210 08:15:21.944609 1 controller.go:1025] error syncing volume \"pvc-aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb\": rpc error: code = Un",
+      "date": "2026-02-10"
+    },
+    {
+      "link": "https://jon.sprig.gs/blog/post/8184",
+      "title": "Meetup with my tech community of the 2000-2010s – Catching up with GeekUp",
+      "description": "Last night, I met with a group of friends that I’d not seen for probably 10 years, and it was glorious. In 2006, I was relatively fresh-faced in the North-West Tech Community . I’d moved North in 2002, spent a couple of years finding my feet, and finally ended up hearing about GeekUp . GeekUp had been a mash-up of a few different Web Developers community groups, and was, for many years, my “geeky home”. It met monthly in a room above a bar, under a bar, and for a period of time, in a small nook on a balcony over a bar. Organised by Andrew for much of it’s time, and spread from Manchester to Leeds, Preston, Sheffield, Liverpool and further afield, it was a safe place for anyone who worked in Tech to come and realise that life wasn’t so bad all the time, or… at least, that’s how it felt to me. It was the first place I gave a talk outside of work, and a place where I finally felt like I’d found my “tribe”. In 2011, my eldest was born, and I found it progressively harder and harder to get",
+      "date": "2025-10-31"
+    },
+    {
+      "link": "https://jon.sprig.gs/blog/post/8177",
+      "title": "Getting an asset from a Github Release in Bash",
+      "description": "A few years ago, I wrote an Ansible role to download the latest version of a file from a Github release. Around the same point, I also wrote a bash script to do the same thing. For some reason, I never released either of them (or if I did, I can’t find them), so here’s the Bash one, as I needed to reuse it today :) #!/bin/bash AGENT=\"\" TRY_WGET=1 TRY_CURL=1 if [ \"$TRY_WGET\" == \"1\" ] && command -v wget >/dev/null 2>&1 then AGENT=wget elif [ \"$TRY_CURL\" == \"1\" ] && command -v curl >/dev/null 2>&1 then AGENT=curl fi if [ -z \"$AGENT\" ] then echo \"Error: No HTTP agent (curl and wget tested)\" >&2 exit 1 fi DEBUG() { echo \"$@\" >&2 } GET() { URL=\"$1\" TARGET=\"${2:-}\" if [ \"$AGENT\" == \"curl\" ] then if [ -z \"$TARGET\" ] then DEBUG curl --silent \"$URL\" curl --silent \"$URL\" elif [ \"$TARGET\" == \"ORIGIN\" ] then DEBUG curl --silent -LO \"$URL\" curl --silent -LO \"$URL\" else DEBUG curl --output \"$TARGET\" --silent \"$URL\" curl --output \"$TARGET\" --silent \"$URL\" fi else if [ -z \"$TARGET\" ] then DEBUG wget -q",
+      "date": "2025-09-24"
+    }
+  ]
+}

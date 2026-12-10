@@ -1,0 +1,23 @@
+{
+  "url": "https://orlp.net/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://orlp.net/blog/utf8-dfa/",
+      "title": "A Better UTF-8 Automaton",
+      "description": "Without wasting your time, here it is: Any edge not shown goes to an error state. If you can start in ACC , follow the edges for each byte in your input and end up back in ACC , your string is valid UTF-8. Some C code implementing the above DFA is as follows. It highlights some of the neat features that our new automaton supports, namely quick branchless transitions as a shift-DFA , trivial parallel evaluation, and instant error recovery. #include <stddef.h> #include <stdint.h> enum { DFA_ACCEPT = 2 , DFA_SYNC = 16 }; static const uint32_t DFA[ 256 ] = { [ 0x 00 ... 0x 7f ] = 0x cae2bb8a , [ 0x 80 ... 0x 8f ] = 0x aef05f22 , [ 0x 90 ... 0x 9f ] = 0x bff05f22 , [ 0x a0 ... 0x bf ] = 0x bf905f22 , [ 0x c0 ... 0x c1 ] = 0x c6318cbb , [ 0x c2 ... 0x df ] = 0x cb8dc637 , [ 0x e0 ] = 0x c6565dd9 , [ 0x e1 ... 0x ec ] = 0x c8c7771d , [ 0x ed ] = 0x c63318cc , [ 0x ee ... 0x ef ] = 0x c8c7771d , [ 0x f0 ] = 0x cbbaeeeb , [ 0x f1 ... 0x f3 ] = 0x c8c97725 , [ 0x f4 ] = 0x c6546551 , [ 0x f5 ...",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://orlp.net/blog/black-box-hashdos/",
+      "title": "Black-Box HashDoS: Attacking Hash Tables Without Knowing the Hash Function",
+      "description": "In this article I will describe a novel technique that allows an attacker to pass attacker-chosen string keys to a hash table implementation such that each lookup query takes $O(n)$ instead of the expected $O(1)$ work. The attack takes $O(n \\log n)$ interactive steps with the hash table to prepare, and does not require knowledge of the hash function used by the hash table. Instead, the technique directly targets the underlying structure of the hash table. Luckily these attacks as described are quite niche (requiring lookup , insert and clear access on a table without interference from others), and mitigations are possible. However, the attack isn’t purely theoretical, I construct a working attack against Rust’s standard library hash table implementation below. Since not everyone might be on the same page on hash table terms & notation, or are aware of previous attacks, I will describe those first, and then my attack. Hash table basics Hash tables are nifty data structures that use hash",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://orlp.net/blog/two-stack-sliding-window-aggregation/",
+      "title": "Two-Stack Sliding-Window Aggregation",
+      "description": "An aggregation is some kind of summary of a set of data. This can be the sum, length, minimum, etc. It is quite common to want to calculate such a summary repeatedly, e.g. “the maximum noise level in dB for the past 30 seconds” for a nuisance detector. In such a case we say there is a sliding window over our data, and we want to aggregate over our window. If our aggregation is a binary operator with an inverse, like integer sums, there is a very easy solution using a double-ended queue: from collections import deque class SlidingWindowSum: def __init__(self): self.sum = 0 self.elems = deque() def push(self, x): self.sum += x self.elems.append(x) def pop(self): self.sum -= self.elems.popleft() def eval(self): return self.sum But what if our operator has no inverse? This is actually the case for most interesting summaries such as minimum, quantile, approximate unique count (for example using HyperLogLog ), etc. In fact, even something as simple as a floating-point sum suffers from the fa",
+      "date": "2026-10-02"
+    }
+  ]
+}

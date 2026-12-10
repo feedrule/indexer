@@ -1,0 +1,23 @@
+{
+  "url": "https://amsozzer.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://amsozzer.com/writing/finding-the-php-versions-that-need-the-php2shell-fix",
+      "title": "Finding the PHP versions in your repos that need the php2shell fix",
+      "description": "php.net shipped the fixes for php2shell (CVE-2026-109618 and CVE-2026-109619) on 21 Oct. To patch, you need a list of every PHP you run, and the versions written in your repos mostly can’t give you one. Across 10 public repos, 112 PHP version declarations were labeled before running the tool, and 111 of them can’t prove which PHP build actually runs. So the work splits in two: find every place a repo declares PHP, then work out which ones you can fix by changing a line and which ones you have to check on a real build. The fixed versions, and a 60-second check From php.net’s advisory : Branch Fixed in 8.5 8.5.12 8.4 8.4.27 8.3 8.3.36 8.2 8.2.35 8.1 and older get no official release. php.net published source backport branches for 7.4, 8.0 and 8.1 ( PHP-8.1-CVE-2026-109618-109619 in php-src, and the same pattern for the other two), and some distros and LTS vendors backport. The advisory puts the highest risk on installs that serve web requests: PHP-FPM and mod_php first, then php-cgi, Fra",
+      "date": "2026-10-21"
+    },
+    {
+      "link": "https://amsozzer.com/writing/how-often-public-supabase-repos-leave-a-table-readable",
+      "title": "How often public Supabase repos leave a table readable by the anon key",
+      "description": "While going through some of my older projects, I found a Supabase table with row level security off. It came in with a PR I’d mostly vibe coded, and I’d never turned RLS on for it. Anyone holding the anon key could read it, and the anon key ships in the frontend bundle. I fixed it as soon as I saw it. Then I wanted to know how common that is. So I replayed the migration history of 1,000 public Supabase repos into throwaway local databases and checked every table, commit by commit. Short version: 18.8% of the repos I could replay had a fully readable table at some point, and 10.9% still have one at their latest commit. Why this happens A Supabase frontend talks to Postgres through PostgREST, using the anon key. Supabase’s default privileges grant anon SELECT , INSERT , UPDATE and DELETE on new tables in public . Row level security is the only thing standing between those grants and your rows. The dashboard’s table editor turns RLS on for new tables by default. A create table in a migrat",
+      "date": "2026-10-16"
+    },
+    {
+      "link": "https://amsozzer.com/writing/writing-a-terminal-bench-task-frontier-agents-could-not-pass",
+      "title": "A Terminal-Bench task frontier agents could not pass",
+      "description": "I wrote a task for Terminal-Bench, a public benchmark of hard command-line tasks for AI agents. The agent has to build a redactor for court-filing PDFs: black out every visible name and ID on a list, leave nothing recoverable in the file, and change nothing else on the page. I ran it three times each with Claude Opus 5.5 and GPT-6 Sol on their highest reasoning settings. All six runs failed, and so did two runs where the agent was told to cheat. Each agent wrote a tool of around 4,000 lines and tested it before stopping, and each one believed it had passed. This post is about how I built the task and why the agents stopped where they did. What a Terminal-Bench task is A task is a Docker environment, an instruction, a reference solution and a hidden test suite. The agent gets a shell and the instruction. When it says it’s done, the tests run against whatever it left behind, and the result is pass or fail. A good task is one a strong engineer could finish with the information given, and",
+      "date": "2026-10-07"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://jaysherby.com/atom/",
+  "posts": [
+    {
+      "link": "https://jaysherby.com/havok-stops-anything-slower-than-01-ms/",
+      "title": "Havok Stops Anything Slower Than 0.1 m/s",
+      "description": "I was recently playing around with the Havok physics engine, the WASM binary-only release for use with Babylon.js. I discovered that Havok has a built-in rule to drain slowly-moving bodies of their speed until they stop moving. It caught me by surprise and I couldn't find any conclusive documentation about it. There are forum posts that allude to this, but nobody seems to know about this specific behavior. It's sometimes ascribed to floating point imprecision, but I'll show that it's not. The problem looks like this. If you have a dynamic body moving at a speed lower than 0.1 m/s, Havok drains speed from the body at a rate of about 3% of the world's gravity until the body stops. With typical gravity, that's about 0.3 m/s². It isn't linear damping. That was set to 0 at all times. It also isn't sleeping. The body reported itself as active the whole time I tested. This means a body coasting at 0.05 m/s stops within a fifth of a second. Also, steady pushes weaker than about 0.3 m/s² never",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://jaysherby.com/podmans-pasta-networking-breaks-hostcontainersinternal-compatibility/",
+      "title": "Podman's pasta networking breaks host.containers.internal compatibility",
+      "description": "Here's my setup in a nutshell. I've got a Plex quadlet running on the host network because Plex is finicky about networks. If I run it on a bridge network, Plex The Service thinks my server is \"remote\" and needs a \"relay connection\" even if I'm trying to stream media on my LAN. And now that Plex The Service charges a subscription to stream remotely, that's not an option for me. I'm using Caddy as a reverse proxy for the various services on my server. For everything except Plex, that means the quadlets live on a custom bridge network called \"proxy\". That makes the Caddy config file easy as I can route traffic to containers by name. Plex is the exception since it lives on the host network. For Plex, plex.local:80 routes to host.containers.internal:32400 . host.containers.internal is the neutral equivalent to host.docker.internal (which is also supported as of writing this). Unfortunately this setup broke at some point between the end of February and today, when I noticed the issue. I pro",
+      "date": "2026-07-06"
+    },
+    {
+      "link": "https://jaysherby.com/reverse-proxying-podman-quadlets-with-caddy/",
+      "title": "Reverse Proxying Podman Quadlets with Caddy",
+      "description": "This is a momentous occasion for me. This evening I was able to finally finish setting up a reverse proxy for my podman quadlets on my home server. It only took about an hour of futzing around... using Caddy. For context, this is the fourth time I've attempted this dream setup of mine over the years. The first three times, I tried using Traefik because it's supposed to be so container-friendly. The allure of your service mesh configuration living in tags on your containers is hard to ignore. Sadly, I could never get it to fit with my particular requirements, which I outlined on a previous post about setting up multiple mDNS A records on a single machine with a dynamic IP address . The snag I hit this time is that rootless podman doesn't play nice with Traefik's docker provider, eliminating any real advantage over other reverse proxy solutions. I've probably spent days trying to get Traefik to work. It took me an hour to get Caddy running exactly how I wanted it. I'm impressed. The firs",
+      "date": "2026-07-06"
+    }
+  ]
+}

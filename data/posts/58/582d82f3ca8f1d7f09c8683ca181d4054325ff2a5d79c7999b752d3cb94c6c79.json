@@ -1,0 +1,17 @@
+{
+  "url": "https://mewtwo.bearblog.dev/atom/",
+  "posts": [
+    {
+      "link": "https://mewtwo.bearblog.dev/wormhole-autograd-p1/",
+      "title": "return to the trenches",
+      "description": "thank you marty, jush, oxmer, colman, and fleetwood for review howard is my tenstorrent dev box - 4 N300 cards, 8 wormhole chips, 512 tensix cores, 96gb of gddr6, and an amd epyc to babysit it all. he'd been sitting idle for months. then jim keller appeared in my dream and scolded me for wasting resources. so i'm back in the metal trenches. the setup 4 N300 cards (8 wormhole b0 chips) in an AMD EPYC 7282 host with 257gb ram. each chip has 64 tensix cores enabled and 12gb gddr6, so up to 512 cores and 96gb total. the cards form two isolated 2x2 meshes, each wired internally with 100gbe links: Mesh A (chips 0,1,4,5) Mesh B (chips 2,3,6,7) ====================== ====================== ┌───────┐ 100G ┌───────┐ ┌───────┐ 100G ┌───────┐ │Chip 0 │◄────►│Chip 1 │ │Chip 2 │◄────►│Chip 3 │ │(PCIe) │ │(PCIe) │ │(PCIe) │ │(PCIe) │ └───┬───┘ └───┬───┘ └───┬───┘ └───┬───┘ 100G 100G 100G 100G ┌───┴───┐ ┌───┴───┐ ┌───┴───┐ ┌───┴───┐ │Chip 4 │◄────►│Chip 5 │ │Chip 6 │◄────►│Chip 7 │ │Remote │ 100G │Rem",
+      "date": "2026-01-06"
+    },
+    {
+      "link": "https://mewtwo.bearblog.dev/the-3-ish-week-bug/",
+      "title": "the 3-ish week bug",
+      "description": "i've been writing an operating system called zestos . it is based on mit's xv6 and written in zig for the riscv64 architecture. 3 weeks ago, a bug came up during the kernel's memory initialization phase, stemming from an oversight in extending the size of kernel stacks for each process. in zestos, there are 64 processes, each with a kernel stack occupying two pages: a guard page: blocked to trigger a storage fault (stack overflow) on any writes. the actual data page: grows downward by convention until it hits the guard page. for the machine to locate these pages, they must be mapped from physical memory into virtual memory. if this sounds confusing, let's break down the key components involved. processes a process is an executing instance of a computer program. the kernel's primary function is to manage processes, creating the illusion that each is the sole program on the machine. while this analogy isn't entirely accurate, it effectively conveys the kernel's purpose. processes interac",
+      "date": "2025-12-26"
+    }
+  ]
+}

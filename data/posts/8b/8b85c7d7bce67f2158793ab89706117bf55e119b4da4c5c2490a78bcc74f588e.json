@@ -1,0 +1,23 @@
+{
+  "url": "http://cweiske.de/tagebuch/feed/",
+  "posts": [
+    {
+      "link": "http://cweiske.de/tagebuch/insta360-link2c-protocol.htm",
+      "title": "Insta360 Link 2C USB protocol",
+      "description": "I use a Insta360 Link 2C webcam for video conferencing. It has in-built AI gesture detection and follows your head movement. USB IDs are 2e1a:4c03, the Link 2 has 2e1a:4c04. Before gesture detection works, it needs to be enabled - with the Insta360 Link Controller software, available for Windows and MacOS - but not Linux. To get around that problem I booted up a Windows 11 virtual machine, installed the camera software and used Wireshark + usbmon to record the commands flowing over the USB cable. After I had enough traces, I let the Claude LLM inspect them with tshark and write a protocol documentation. The result is in my insta360ctrl git repository: An extensive protocol documentation document, and a insta360ctrl.py python script that lets me: Read camera info: serial number, firmware version, board and sensor temperatures Read and configure the AI gesture recognition modes (autoframing, whiteboard, desk view). Set the camera mode (autoframing, whiteboard, desk view) Enable and confi",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "http://cweiske.de/tagebuch/make-copy-exclude.htm",
+      "title": "make: Copy many files excluding some",
+      "description": "While preparing the v0.10.0 release of my self-hosted pastebin software phorkie, I decided to replace the build system phing with make. phing version 3 broken the creation of .tar files, and since PHP started to ship the phar CLI tool I had no real reason to continue using phing. When building a release, I have to copy many files and directories into a temporary directory build/phorkie-1.2.3/. This directory and all contents will later be zipped into a tar.bz2 archive with tar. The big question was how to copy some files and some directories from the main directory, while excluding some other files and subdirectories inside those directories. Example: phorkie/ + build/ + data/ | + config.default.php | + config.php | + config.php.dist | + templates/ | + base.htm | + delete.htm + dist/ + lib/ | + cweiske/ | + mime_type_plaindetect/ | + .gitignore | + composer.json | + data/ | + programming.magic + www/ + setup.php + test.phar The solution I came up with uses rsync with some trickery rega",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "http://cweiske.de/tagebuch/wp2static-6-url.htm",
+      "title": "WP2Static 6.6.5: Broken PLACEHOLDER.wpsho URLs",
+      "description": "I have a Wordpress site that is for security reasons only accessible behind HTTP basic authentication. To make the content accessible to everyone I use the WP2Static plugin that generates a static export of all files, which can then be served without any PHP. I can sleep much better with that setup, given Wordpress' security track record. Some time ago the export broke: All URLs (links, image and CSS references) on the site were http://PLACEHOLDER.wpsho/, and had no paths. I traced the cause back to a URL2.php (of the Net_URL2 PEAR package) that WP2Static had copied and shipped with its source code. In it, _encodeData uses the following code: return preg_replace_callback( '([\\x-\\x20\\x22\\x3C\\x3E\\x7F-\\xFF]+)', array($this, '_encodeCallback'), $url ); The problematic code is \\x-\\x20, which means \"byte value ranging from 0x00 to 0x20\". \\x was once allowed, but then libpcre2 released version 10.45 in 2025-02-05 which removed support for the shorthand, requiring people to always write out th",
+      "date": "2026-11-30"
+    }
+  ]
+}

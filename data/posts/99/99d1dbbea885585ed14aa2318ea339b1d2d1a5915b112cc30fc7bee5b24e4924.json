@@ -1,0 +1,23 @@
+{
+  "url": "https://lucvandonkersgoed.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://lucvandonkersgoed.com/2026/07/01/i-replaced-my-github-runners-with-lambda-microvms-and-maybe-you-should-too/",
+      "title": "I replaced my GitHub runners with Lambda MicroVMs, and maybe you should too",
+      "description": "AWS recently released Lambda MicroVMs: ephemeral, isolated VMs with a lifetime of up to eight hours and very fast startup times. As an experiment I tried to use them as GitHub Actions runners and came away pleasantly surprised. TL;DR – Lambda MicroVMs can absolutely be used as GitHub runners. The primary benefits are customisability of the runners and the fact that they run in your own AWS account. These allow for optimisations you can’t do in hosted runners. The downside is that you need to run and maintain your own infrastructure. The infrastructure itself isn’t very complicated – it includes an API gateway, two Lambda functions, two SQS queues, some SSM secret parameters and the Lambda MicroVM runners themselves. Builds are triggered by listening to GitHub webhook events. I published a working CDK project of the infrastructure on GitHub: GitHub Runner Orchestrator . Feel free to clone it for reference, inspiration, or scaffolding your own MicroVM runners. The use case I run a lot of",
+      "date": "2026-07-01"
+    },
+    {
+      "link": "https://lucvandonkersgoed.com/2026/03/31/introducing-semantic-content-search-to-aws-news/",
+      "title": "Introducing semantic content search to AWS News",
+      "description": "The AWS News Feed always had literal title search. Literal search returns exact matches and does not consider the articles’ contents. This limits the value of the search feature, especially when searching for capabilities like video streaming or scaling Kafka brokers . The solution is semantic content search . In this article we will explain how we implemented content search using S3 vector buckets, and how semantic search fits into the larger AWS News Feed architecture. Embeddings – the tech at the heart of semantic search Semantic search (searching for things that have similar meaning) is very different from literal search. With literal search, the exact sequence of letters in the search term must match the content (i.e. the word dog is found in the phrase who let the dogs out , but feline isn’t found in the phrase who let the cat out of the bag ). With semantic search, phrases don’t get a literal true-or-false value if they match, but instead get a similarity score. In cosine simila",
+      "date": "2026-04-03"
+    },
+    {
+      "link": "https://lucvandonkersgoed.com/2025/06/06/end-to-end-email-testing-with-ses-and-sqs/",
+      "title": "End-to-end email testing with SES and SQS",
+      "description": "The AWS News Feed has an extensive end-to-end testing suite. Broad test coverage allows us to move fast without breaking things. But email validation has always been a challenge – how do you know emails were correctly sent, and how can you make your end-to-end tests respond to the contents of the emails, such as clicking a validation link? In this post I will describe how I solved these problems with SES and SQS. The testing environment For every pull request an ephemeral stack is created in my test environment. When the stack is deployed, the E2E test suite runs against the live resources. You can see this process in the GitHub Actions workflow below. The E2E test suite itself is written in behave using the Gherkin natural language syntax to describe the test cases. An example can be seen below: this test validates that an unauthenticated user is successfully blocked from accessing protected endpoints. At this moment the test suite tests 60+ scenarios in about 5 minutes. This gives me",
+      "date": "2025-06-06"
+    }
+  ]
+}

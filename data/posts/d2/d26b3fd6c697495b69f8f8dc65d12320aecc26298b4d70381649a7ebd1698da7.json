@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.laragent.ai/rss/",
+  "posts": [
+    {
+      "link": "https://blog.laragent.ai/new-in-laragent-automatic-provider-failover-and-smarter-tool-development/",
+      "title": "New in LarAgent: Automatic Provider Failover and Smarter Tool Development",
+      "description": "LarAgent v1.0 marked the package as production-ready. Now, v1.1 and v1.2 push things further — with automatic provider failover, smarter tool development using DataModels, and flexible identity management for multi-tenant apps. Let's dive into what's new. 🔄 Multi-Provider Fallback What happens when OpenAI goes down or you hit a rate limit? Before v1.2, your agent would fail to single, global fallback provider. Now, LarAgent automatically switches to the next provider in your list. How it works Define multiple providers in order of preference — first is primary, others are fallbacks: class MyAgent extends Agent { protected $provider = ['openai', 'gemini', 'claude']; public function instructions() { return 'You are a helpful assistant.'; } } Need different settings per provider? No problem: class MyAgent extends Agent { protected $provider = [ 'openai', 'gemini' => ['model' => 'gemini-2.0-flash'], 'claude', ]; } Or set it globally in config/laragent.php : 'default_providers' => [ 'openai",
+      "date": "2026-02-05"
+    },
+    {
+      "link": "https://blog.laragent.ai/laragent-v1-0-production-ready-ai-agents-for-laravel/",
+      "title": "LarAgent v1.0 - Production-Ready AI Agents for Laravel",
+      "description": "This major release takes LarAgent to the next level - focused on structured responses, reliable context management, richer tooling, and production-grade agent behavior. Designed for both development teams and business applications where predictability, observability, and scalability matter 🛠️ Structured Outputs with DataModel LarAgent introduces DataModel-based structured responses, moving beyond arrays to typed, predictable output shapes you can rely on in real apps. What it means Type-safe outputs — no more guessing keys or parsing unstructured text Responses conform to a defined schema, you receive DTO-like object as response as well as tool arguments Easier integration with UIs, APIs, and automated workflows Full support for nesting, collections, nullables, union type and everything you need to define structure of any complexity Example use LarAgent\\Core\\Abstractions\\DataModel; use LarAgent\\Attributes\\Desc; class WeatherResponse extends DataModel { #[Desc('Temperature in Celsius')]",
+      "date": "2026-01-22"
+    },
+    {
+      "link": "https://blog.laragent.ai/how-to-build-a-self-refining-content-agent-with-laragent/",
+      "title": "How to Build a Self-Refining Content Agent with LarAgent",
+      "description": "We've all been there: you ask an AI to write a LinkedIn post, and it gives you something... okay. Not great, just okay. It's a bit generic, maybe too enthusiastic, or it misses the nuance of your brand voice. So you rewrite the prompt. \"Make it punchier.\" \"Don't use emojis.\" \"Sound more professional.\" You're doing the work of a supervisor-reviewing, giving feedback, and asking for revisions. But what if you could automate that supervision? What if you could build a system where one AI writes the content, and another AI reviews it against your specific rules, giving feedback until it's perfect? That's exactly what we're going to build today. In this tutorial, I'll show you how to create a self-refining content agent using LarAgent. We'll build a complete orchestration system where a \"Writer Agent\" and a \"Reviewer Agent\" work together in a loop to produce high-quality content that meets your exact standards-automatically. We'll cover: The \"Supervising Pattern\" for AI workflows Building s",
+      "date": "2025-11-20"
+    }
+  ]
+}

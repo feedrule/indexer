@@ -1,0 +1,23 @@
+{
+  "url": "https://vcsjones.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://vcsjones.dev/ml-dsa-ruby-openssl/",
+      "title": "ML-DSA with ruby/openssl",
+      "description": "Ruby’s openssl gem is more or less the de facto source of cryptography in Ruby. It supports largely unopinionated bindings on top of OpenSSL’s EVP_PKEY . While ruby/openssl has many helpers for classical algorithms like RSA and ECDSA, its generic bindings on top of EVP_PKEY make most ML-DSA functionality available. Since ruby/openssl provides Ruby bindings on top of OpenSSL, using ML-DSA requires building the gem against OpenSSL 3.5 or later. Version 3.2 of the ruby/openssl gem is also required for some of the key import and export APIs. Some quick notes: I’ve omitted the require 'openssl' in snippets. I’m showing ML-DSA-44, but you can change it to ML-DSA-65 or ML-DSA-87 for other parameter sets. Generating a Key key = OpenSSL :: PKey . generate_key ( \"ML-DSA-44\" ) Importing a Seed seed = \" \\x01 \" * 32 # Example seed key = OpenSSL :: PKey . generate_key ( \"ML-DSA-44\" , hexseed: seed . unpack1 ( \"H*\" )) ⚠️ Note: Take care to ensure hexseed is not nil or \"\" (empty string). OpenSSL inter",
+      "date": "2026-07-10"
+    },
+    {
+      "link": "https://vcsjones.dev/one-shot-crypto/",
+      "title": ".NET's Cryptographic One-Shots",
+      "description": "Over the past few releases in .NET, formerly .NET Core, there has been progress on making cryptographic primitives like AES, SHA, etc. better for developers to use. “Better” is an interesting point of conversation with cryptographic API design. To a developer, better may mean more throughput, less allocations, or a simply less cumbersome API. To a framework or library author, it means thinking about how developers will use, or mis-use, an API. Let’s look at AES encryption as it was in the .NET Framework days: using System.Security.Cryptography ; byte [] data = default ; using ( Aes aes = Aes . Create ()) { byte [] key = default ; // Get a key from somewhere byte [] iv = default ; // Get a unique IV from somewhere using ICryptoTransform transform = aes . CreateEncryptor ( key , iv ); byte [] encrypted = transform . TransformFinalBlock ( data , 0 , data . Length ); } This may only be a dozen or so lines of a code, but not all of it is straight forward. What is a “transform”? What is a “b",
+      "date": "2021-12-30"
+    },
+    {
+      "link": "https://vcsjones.dev/stackalloc/",
+      "title": "Dos and Don'ts of stackalloc",
+      "description": "In .NET Core 2.1 a small but well-received feature was the ability to “safely” allocate a segment of data on the stack, using stackalloc , when used with Span<T> . Before Span<T> , stackalloc required being in an unsafe context: unsafe { byte * data = stackalloc byte [ 256 ]; } The use of unsafe , along with the little number of APIs in .NET that could work with pointers, was enough to deter a lot of people from using it. As a result, it remained a relatively niche feature. The introduction of Span<T> now means this can be done without being in an unsafe context now: Span < byte > data = stackalloc byte [ 256 ]; The .NET team has also been working diligently to add Span<T> APIs where it makes sense. There is now more appeal and possibility to use stackalloc . stackalloc is desirable in some performance sensitive areas. It can be used in places where small arrays were used, with the advantage that it does not allocate on the heap - and thus does not apply pressure to the garbage collect",
+      "date": "2020-02-24"
+    }
+  ]
+}

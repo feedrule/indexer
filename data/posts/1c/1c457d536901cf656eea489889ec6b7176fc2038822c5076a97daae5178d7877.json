@@ -1,0 +1,23 @@
+{
+  "url": "https://gonsoloblog.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://gonsoloblog.wordpress.com/2026/12/01/the-riemann-hypothesis-drawn/",
+      "title": "The Riemann hypothesis, drawn",
+      "description": "As a computer graphics guy I always think in pictures. So when I read that Levent Alpöge had proved the Riemann hypothesis, with Claude, and that Lean had checked it, I wanted to see it. The original proof is about 17 million lines of Lean. Five days later Luke Sernau and colleagues at Anthropic got it down to 76,000 lines, and about 25,000 of those are the actual argument. The rest is background that mathlib doesn’t have yet. I tried to get a feeling for the proof, but 25,000 lines of automorphic forms and theta lifts are not something you just read. So I started very simple, at the very beginning: Euler, 1737. I have always liked Jonathan Shewchuk’s „An Introduction to the Conjugate Gradient Method Without the Agonizing Pain“, with lots of pictures and few equations, so I asked Claude to explain Euler’s proof in that style. Then we went one step further and tried to draw the new proof too. So here are two pages, both made together with Claude. 1. Euler’s Product, Drawn https://claude",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://gonsoloblog.wordpress.com/2026/11/16/what-it-takes-to-fit-moana-into-12-gib/",
+      "title": "What it takes to fit Moana into 12 GiB",
+      "description": "TLDR: The whole Moana island, every one of its 39.3 million instances and 5.4 million curves, renders on an RTX 3060 with 12 GiB at about 8 frames per second at 720p. This post is about where the bytes go, why the driver’s acceleration structures don’t fit, and what checking the result against pbrt-v4 turned up. A paper with all the details will follow on arXiv; the code is on GitHub . In October I wrote that Gonzales shows the island interactively on a 12 GB card. Since then I measured everything again, compared the whole island with pbrt-v4, and corrected a few things I got wrong (at the end). Where the 12 GiB go Every device allocation of the renderer now goes through one function that counts the requested bytes, and the renderer prints the count after each upload step. At 1280×720 (MiB): MiB Bottom-level structures (310 of them) 3909 Top-level structure (39.3 M instances) 2900 Primitive-id table 335 Per-pixel buffers (one sample in flight) 663 Software BVH (curves only) 580 Texture",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://gonsoloblog.wordpress.com/2026/10/12/moana-on-a-12-gb-graphics-card/",
+      "title": "Moana on a 12 GB graphics card",
+      "description": "Update (16 November 2026): New measurements, corrections to this post and a comparison with pbrt-v4 are in What it takes to fit Moana into 12 GiB . TLDR: the whole Moana island now renders interactively on my RTX 3060. In 2021 I rendered Disney’s Moana island in 26 hours. In 2023 it took 78 minutes with Embree. Today it runs interactively on a 12 GB RTX 3060: about 7 fps at 1280×720, and a fullscreen window at 1920×1080 works too (about 4 fps). The island has 39 million instances of 309 objects. The scene data in memory was the hard part, not the speed. Most of the work was making things smaller: My own acceleration structures for the RT cores, built in Mojo. They are smaller than what I started with: denser triangle blocks, instance records shared with the top-level structure, and a compact id table. Some arrays stay in pinned host memory and the sky map is half resolution when memory runs short. Only one sample per pixel is in flight. The scene and the RT structures are cached on dis",
+      "date": "2026-10-12"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ozzs.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://ozzs.dev/when-shared-components-stop-being-shared",
+      "title": "When a Good Abstraction Starts to Rot (and How HOCs Saved It)",
+      "description": "Recently at work, I found myself fighting an abstraction that used to feel perfectly fine. We're working on a visually complex feature built with React Flow - a graph of nodes and edges that represents workflows. The same nodes are rendered in two different places: Builder view (where users can edit the workflow) Run view (where users just observe execution) At some point, I needed to add a small feature to the builder: a toolbar on each node (delete, test, etc.). Sounds harmless. It wasn’t. The Problem: A “Shared” Component That Isn’t Really Shared We had a component that acted as a base UI for all nodes: export function WorkflowNode({ title, icon, status, children }) { return ( <div className=\"node\"> <div className=\"header\"> {icon} {title} </div> {children} </div> ); } Clean. Simple. Reusable. But then came the toolbar. The builder view is wrapped with a React context (for things like executing nodes, deleting them, etc.). The run view isn't. Normally, calling the builder hook outsid",
+      "date": "2026-04-10"
+    },
+    {
+      "link": "https://ozzs.dev/beyond-javascript-abstractions",
+      "title": "How JavaScript Really Works Under the Abstractions We Rely On",
+      "description": "As developers, we spend most of our time in the “Top Layer” of the frontend, relying on built-in methods like map , filter , and forEach . Usually, these abstractions are perfect. They let us write clean, readable code without worrying about what’s happening in the engine. But as applications scale, abstractions eventually leak. You might notice it when a simple forEach fails to handle a high-concurrency async task, or when you find yourself wondering why a primitive string, which technically isn't an object, somehow has access to a library of methods like .split() . To build resilient systems, we have to occasionally dive below the surface. Today, we’re tracing the thread from the fundamental mechanics of the Prototype Chain to the complex world of Async Concurrency Managers . The \"Everything is an Object\" Paradox Let’s start with a foundational paradox: the \"Everything is an Object\" claim. In JavaScript, strings are primitives. If you check typeof \"Ozz\" , it’s a \"string\" . By definit",
+      "date": "2026-01-11"
+    },
+    {
+      "link": "https://ozzs.dev/premature-vs-unnecessary-abstraction",
+      "title": "Understanding Premature vs. Unnecessary Abstraction: Lessons from the Codebase",
+      "description": "As developers, we’re often taught to write reusable, maintainable code. However, in our enthusiasm to “do the right thing,” we sometimes over-engineer solutions, introducing abstractions too early or where they’re not needed at all. This can lead to code that’s harder to maintain, not easier. In this post, I want to explore the difference between premature abstraction —where we anticipate future needs before they arise—and unnecessary abstraction —where the abstraction itself offers no tangible benefit, even in the long run. I’ll illustrate these concepts with real-world examples from my own work. Premature abstraction Let me know if this sounds familiar… You’re working on a large feature and notice repeated code across smaller sub-problems. To avoid duplication, you create an abstraction. But as you continue, each new variation requires tweaking the abstraction. Repeat this a few times, and before long, the abstraction becomes complex, hard to follow, and brittle—trying to handle too",
+      "date": "2024-10-26"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://aorith.github.io/atom.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "neovim",
+      "description": "I started using neovim when v0.5.0 was released, that version was the first to introduce init.lua as your starting point. I was happy with vim, but always found vimscript cumbersome to use. I like to customize my editor a bit, nothing really complicated or defying the defaults, but you know, some QoL mapping here, a time-saving function there... and vimscript was setting me back. Lua is a very simple language and contrary to vimscript, I don't need to be constantly searching how to properly create a function, iterate a table or interact with my system like I did with vimscript. It has been a long time since neovim v0.5.0 , we are as of the time I'm writing this on the v0.12.2 release. This release is the first one that makes me realize that neovim is becoming a really stable editor (at last!). One such feature is a proper built-in package manager, thanks to the help of multiple contributors but specifically echasnovski since it was based on mini.deps which is part of mini.nvim . I have",
+      "date": "2026-04-24"
+    },
+    {
+      "link": null,
+      "title": "blocking ips with nftables",
+      "description": "Internet is plagued with bots searching for security vulnerabilities, often this involves running a port scan of some sort to discover services on remote hosts. I run a small VPS to host some services and while most of them are only listening on the wireguard interface I wanted a system that automatically blocked such port scans. In the process I also wanted to switch the system to fully utilize nftables and learn about it along the way. logging connection attempts to suspicious ports I thought about setting a rule that would log all connection attempts to ports where I don't even have any service listening on. This was pretty straightforward with nftables: tcp dport { 22, 3306 } log prefix \"PORTMON: \" After applying the rule I could see some connection attempts: $ journalctl - k | grep PORTMON: | tail - 1 Jan 18 19:04:26 arcadia kernel: PORTMON: IN=enp1s0 OUT= MAC=96:00:03:06:75:d1:d2:74:7f:6e:37:e3:08:00 SRC=X.X.X.X DST=Y.Y.Y.Y LEN= 40 TOS= 0x00 PREC= 0x00 TTL= 247 ID= 54321 PROTO=TC",
+      "date": "2026-01-18"
+    },
+    {
+      "link": null,
+      "title": "pre-pulling k8s images",
+      "description": "I was surprised to learn that Kubernetes doesn't include a built-in mechanism to pre-pull images before initiating a deployment rollout. In my mind, it makes perfect sense to pull the image before any other action. Of course, this choice aligns with the Kubernetes philosophy of managing stateless, ephemeral workloads where multiple replicas and nodes are expected to mitigate the impact of pod startup times. However, in real-world scenarios, conditions are often less than ideal. I'm sure that this won't be the last time that I encounter a single-replica application with frequent updates that requires the fastest possible pod startup time. common solutions I've seen people run DaemonSets to pre-pull the images, use cache registries or even deploy operators that manage multiple-image caches. Here are some examples: kube-fledged kubernetes-image-puller naive implementation using a DaemonSet I want to demonstrate now how to implement an image pre-puller using a DaemonSet , mainly because it",
+      "date": "2024-11-13"
+    }
+  ]
+}

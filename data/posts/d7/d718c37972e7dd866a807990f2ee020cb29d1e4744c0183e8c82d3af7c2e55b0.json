@@ -1,0 +1,23 @@
+{
+  "url": "https://octet-stream.net/b/scb/atom.xml",
+  "posts": [
+    {
+      "link": "https://octet-stream.net/b/scb/2026-11-29-take-care-redacting-webp-images.html",
+      "title": "Take care redacting WebP images",
+      "description": "Suppose you are sharing an image and you want to redact the sensitive data first. You have to be careful if that original image was saved in a lossy format—the pixels of the redacted information can spread across the image as a result of the compression process. This is fairly well-known for JPEG , where the solution is also quite simple: the influence of the redacted content extends at most within 8x8 pixel blocks, so you are safe provided you maintain a minimum 8px buffer around the content you’re redacting. I was curious to try this out with WebP, and it turns out there is no such convenient 8x8 pixel containment. Here is a synthetic example. The original JPEG had a large word “YES”; this was saved at quality 50. That image then had the YES painted over with a black box—a narrow box that extends only 2px past the glyphs—with the result saved as a lossless PNG. If you do the same process to an image that actually contained the word “NO”, the ring of artifacts outside the redaction bo",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://octet-stream.net/b/scb/2026-10-11-stumbling-over-a-cheat-exploit-in-armagetron-advanced.html",
+      "title": "Stumbling over a cheat/exploit in Armagetron Advanced",
+      "description": "On a lark, I recently set up a couple of dedicated game servers in Australia for old favourites of mine, Teeworlds and Armagetron Advanced . If you’re unfamiliar with Armagetron, it’s a rather fun Tron-inspired action game that looks like this: I didn’t have any particular security concerns about these servers since both are safely contained in their own VM. Still, being generally suspicious of C++ code, on another lark I asked my local LLM to do a non-specific search for vulnerabilities. Qwen3.8-27B didn’t find anything. When I later upgraded to Qwen3.8-Flash-Next and repeated the scan, it did. The exploit was nothing exciting like an RCE, nor was it memory corruption despite the C++. Incorrect access controls meant that one client could “destroy” objects belonging to another client. Basically you could delete an opponent and turn them into a spectator. A script kiddie could cause some noisy DoS. The developers thought it was significant enough to ship a hotfix, so if you’re running a",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://octet-stream.net/b/scb/2026-10-11-a-slop-inbox.html",
+      "title": "A slop inbox for open source projects",
+      "description": "Maintainers are having problems with slop contributions, especially if they like to keep their codebase human-written. Meanwhile, people like me are finding and fixing more bugs than ever because we can just direct our agents to do it. How can a software project manage this while upholding their values and staying sane? Today, when I fix something I have a few options. Just use it locally and keep the patch to myself. Create a fork and put it on a git forge somewhere, with no particular expectation of maintaining it, probably falling behind upstream. Try to send the fix upstream so that other people can benefit. Upstreaming sounds most beneficial but it tends to be a bunch of work. Unless the project is already heavily into LLM workflows, maintainer time is a scarce resource and you want to do a lot of reading and verifying before you send something in. That’s assuming they’re open to including code that was AI-assisted in the first place, which is sometimes not the case. I find myself",
+      "date": "2026-10-11"
+    }
+  ]
+}

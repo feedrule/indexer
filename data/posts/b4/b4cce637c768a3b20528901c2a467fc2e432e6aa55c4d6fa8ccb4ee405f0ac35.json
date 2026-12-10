@@ -1,0 +1,23 @@
+{
+  "url": "https://randomtechnicalstuff.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://randomtechnicalstuff.blogspot.com/2026/04/demystifying-libreoffice-vcl-coordinate.html",
+      "title": "Demystifying the LibreOffice VCL Coordinate Pipeline",
+      "description": "I've been looking fairly closely at the coordinate system of VCL. I understood it fairly well, but as I have a Pro subscription of Gemini, I asked it to look at it for me to tell me how it thinks it works. Here is what it came up with: If you’ve ever worked on a complex UI rendering engine, you know that placing a single pixel on the screen is rarely as simple as draw(x, y) . A single coordinate actually exists in several different \"realities\" simultaneously. In LibreOffice’s VCL (Visual Components Library), a coordinate has to travel through up to five distinct spatial dimensions to get from the mathematical purity of a document model to the physical LED pixels on your monitor. If you get an offset wrong or apply a scaling factor out of order, your text disappears off the page, your borders render fuzzy, or your PDF exports break entirely. To fix these issues and modernize the rendering stack, we have to establish a strict, predictable pipeline. Here is a deep dive into the five coord",
+      "date": "2026-04-19"
+    },
+    {
+      "link": "https://randomtechnicalstuff.blogspot.com/2024/11/the-mess-that-is-vcl.html",
+      "title": "The mess that is the VCL",
+      "description": "Let me count the ways, in no particular order and in no way exhaustive: OutputDevice is the base class for printing, windowing and PDFs. It doesn't just do output. OutputDevice has GetOutDevType() because the base class needs to know what child class is using it. Ugh. OutputDevice drawing primitives not only draw, but they record a metafile. There are literally functions that turn off drawing and just let it record the metafile. I made an attempt at seperating the concerns, but it got nowhere. VCL relies on DrawingLayer and DrawingLayer relies on the VCL. There is a concept of a VirtualDevice, which is derived from OutputDevice. VirtualDevice does a bunch of things, but one of which is alpha-handling. In OutputDevice, there is a member which is a VirtualDevice. Each drawing function in Outputdevice calls upon the correlated drawing function in this member VirtualDevice. Bitmaps don't get modified via the Bitmap class. Instead, you have to use BitmapInfoAccess, BitmapReadAccess and Bitm",
+      "date": "2024-11-29"
+    },
+    {
+      "link": "https://randomtechnicalstuff.blogspot.com/2021/09/seperating-metafile-processing-from.html",
+      "title": "Separating metafile processing from rendering in OutputDevice",
+      "description": "The OutputDevice class is what we use for rendering a whole host of different things, and other classes inherit from it to do their rendering. Notably a little while ago Noel Grandin separated OutputDevice from Window, which is a huge boon for the codebase! In an attempt to further separate the concerns of OutputDevice, I noticed a long time ago that not only does it do rendering, but it records actions in a metafile. These are two related and yet quite separate things. My goal is to shift out the rendering into a RenderContext class. I have already got a PoC on GitHub , which has already done much of the work, albeit in a messier way (basically it was a test to see if this was even feasible). Obviously migrating rendering functionality into its own class is not something to take lightly, so I have been writing smaller patches that test out the code. When I say \"small\", I really mean this. Currently I am testing out a bunch of code that sets state in OutputDevice, which can be found in",
+      "date": "2021-09-08"
+    }
+  ]
+}

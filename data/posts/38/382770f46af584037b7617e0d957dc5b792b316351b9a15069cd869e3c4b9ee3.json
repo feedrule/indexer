@@ -1,0 +1,23 @@
+{
+  "url": "https://garajau.com.br/feed.xml",
+  "posts": [
+    {
+      "link": "https://garajau.com.br/2026/06/gpg-agent-forwarding-over-ssh",
+      "title": "Forwarding your GPG agent over SSH",
+      "description": "If you keep your GPG keys on a smartcard (like a Yubikey as I do), you can use them on a remote host over SSH without ever copying a private key off the card. The signing and decryption happen on your local computer, driven by the remote; and the keys never leave the hardware. This is GPG agent forwarding , and it’s very useful for signing commits or decrypting files on a remote computer. The problem is that almost every guide, including GnuPG’s own example tells you to forward the agent’s restricted (called extra) socket. On recent GnuPG (2.4.x) that silently breaks signing and decryption. Here’s the setup that actually works. Forwarding locally gpg is just a front-end; the secret-key operations live in gpg-agent , which talks to your card over a Unix socket. Forward your local agent’s socket onto the remote and the remote’s gpg talks to your agent (and your card). If configured, the PIN prompt (and any touch) happen locally. Add this to your ~/.ssh/config : Host devbox # Host <yourho",
+      "date": "2026-06-14"
+    },
+    {
+      "link": "https://garajau.com.br/2026/05/debugging-firefox-startup-delay-on-kde-wayland",
+      "title": "Debugging Firefox’s 8-second startup delay on KDE Wayland",
+      "description": "Every time I opened Firefox, there was an awkward 8-to-10-second wait before anything appeared on screen. No splash, no window, just a spinning cursor and blind faith that something was happening. It was consistent, reproducible with a brand-new profile, and annoying enough to be worth investigating properly. This is the story of that investigation. First steps: the obvious culprits My first instinct was to look at things known to cause slow GTK application startups on KDE: XDG Desktop Portals, the accessibility bus (AT-SPI), and GDK’s Wayland backend initialization. I tried disabling each in turn with environment variables — GTK_USE_PORTAL=0 , NO_AT_BRIDGE=1 , GTK_A11Y=none , even GDK_BACKEND=x11 to force X11 mode. None of them made any difference. Firefox about:config ’s own widget.use-xdg-desktop-portal toggle also had no effect. Getting serious: perf and strace I ran perf record during startup and spotted g_dbus_proxy_new_for_bus_sync — a synchronous D-Bus proxy creation — in the c",
+      "date": "2026-05-16"
+    },
+    {
+      "link": "https://garajau.com.br/2025/12/how-to-make-systemd-units-depend-on-specific-hardware",
+      "title": "How to make systemd units depend on specific hardware",
+      "description": "Sometimes you need a systemd service to wait for a specific hardware device to be available before starting. For instance, when starting an X11 session as a service, you want to ensure the GPU is ready. By default, systemd only creates device units for block and network devices. Other devices, like /dev/dri/card0 , aren’t exposed as units you can depend on. The solution involves two steps: first, tell udev to tag the device for systemd, then use that device as a dependency in your service. Creating a udev rule Create a udev rule that tags the device with systemd : /etc/udev/rules.d/99-dev-dri-card0.rules ENV { DEVNAME }== \"/dev/dri/card0\" , TAG += \"systemd\" The TAG+=\"systemd\" is what makes systemd dynamically create a device unit for this device. Without it, systemd won’t know about the device. After creating the file, reload udev rules: sudo udevadm control --reload-rules sudo udevadm trigger Using the device as a dependency Now you can reference dev-dri-card0.device in your service u",
+      "date": "2025-12-27"
+    }
+  ]
+}

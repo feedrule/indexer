@@ -1,0 +1,23 @@
+{
+  "url": "https://thebsdbox.co.uk/rss.xml",
+  "posts": [
+    {
+      "link": "http://thebsdbox.co.uk/2026/01/14/Adding-a-gateway-to-kube-vip/",
+      "title": "Adding a gateway to kube-vip",
+      "description": "<p>So …</p> <div class=\"twitter-wrapper\"><blockquote class=\"twitter-tweet\"><a href=\"https://twitter.com/thebsdbox/status/1860044871702290553\"></a></blockquote></div><script async defer src=\"https://platform.twitter.com/widgets.js\" charset=\"utf-8\"></script> <p>That was over a year ago, and well I didn’t write a service mesh (in the traditional sense) although I did write some interesting bits and finally did some <code>MutatingWebHook</code> stuff. With my initial idea being to use sidecars to implement all of the magic proxy stuff. Although I largely ended up getting stuck with some issues around Kubernetes v1.33 and <code>EphemeralContainers</code> which has largely been fixed at this point. So given the Christmas break I decided to have another crack at it!</p> <p><code>tl;dr</code> where’s the code -&gt; <a href=\"https://github.com/kube-vip/kube-gateway\">https://github.com/kube-vip/kube-gateway</a></p> <h2 id=\"kube-gateway-v0-0001\"><a href=\"#kube-gateway-v0-0001\" class=\"headerlink\"",
+      "date": "2026-01-14"
+    },
+    {
+      "link": "http://thebsdbox.co.uk/2025/07/17/egress-v2-in-kube-vip/",
+      "title": "Egress v2 in kube-vip",
+      "description": "<p>I’m not sure if it was my time working for <a href=\"https://docker.io/\">Docker</a> or just the general confusion around what various companies and startups are doing around container images, <strong>but</strong> I’ve always opted to go <code>FROM scratch</code> where possible. Several years ago we (me) wanted to implement <code>egress</code> control within <a href=\"https://kube-vip.io/\">Kube-vip</a>, although up to that point I didn’t really want to be involved in the datapath I decided to go for it. My main concern about the datapath is that people get very upset when their packets arrive backwards or get lost 😱. However after a bit of research and seeing what the rest of the world was doing, I decided to opt for a slightly different (if not weird approach) which was to tie the service to a pod and map the external address 1:1 with a pod. There is a ton of detail about that in this blog post 👉 <a href=\"https://thebsdbox.co.uk/2024/11/03/Egress/\">https://thebsdbox.co.uk/2024/11/03/E",
+      "date": "2025-07-17"
+    },
+    {
+      "link": "http://thebsdbox.co.uk/2024/12/02/Continuing-building-your-service-mesh/",
+      "title": "Continuing building your service mesh",
+      "description": "<p>In a previous post I detailed (in my head at least) the “shopping list” of bits needed to implement a simple service mesh, you can read that here <a href=\"https://thebsdbox.co.uk/2024/11/30/Building-your-own-service-mesh/\">https://thebsdbox.co.uk/2024/11/30/Building-your-own-service-mesh/</a>. Whilst that post covered some of the theoretical bits and the eBPF 🐝 magic, my aim is to wrap up all of the other pieces needed here.</p> <h2 id=\"The-proxy\"><a href=\"#The-proxy\" class=\"headerlink\" title=\"The proxy\"></a>The proxy</h2><p>In this “build your own” service mesh, the proxy will live next to the application that we care about. </p> <p>OMG a sidecar 😱</p> <p><img src=\"/Images/sidecars.jpg\"></p> <p>How that sidecar gets there can be an interesting discussion, so lets look at the choices.</p> <ol> <li>You maintain some yaml, basically your deployments will need to have the sidecar added to to them. This has to be <strong>before</strong> you deploy as you can’t add a sidecar to an existi",
+      "date": "2024-12-02"
+    }
+  ]
+}

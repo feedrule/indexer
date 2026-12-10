@@ -1,0 +1,23 @@
+{
+  "url": "https://mrgecko.org/blog.atom",
+  "posts": [
+    {
+      "link": "https://mrgecko.org/blog/2026/enable-us-5g-xperia-1-vi-from-linux",
+      "title": "Re-enabling US 5G on a SEA Xperia 1 VI from Linux",
+      "description": "I run a Southeast Asia Xperia 1 VI (XQ-EC72) on T-Mobile in the US. Sony never sold a US model, so the SEA firmware ships a modem band policy that leaves most US 5G NR off. The old workaround was the DSDS toggle in *#*#4636#*#* . I wasn't able to get that to work, so I ended up trying a different approach: editing the modem's band policy directly. Every firmware flash wipes it, because the flash rewrites modemst1 and modemst2 , so this is a thing I now have to redo after every update. The XDA guide by htcmage covers the file changes, but it drives the phone with Windows QPST EFS Explorer. I don't run Windows. This post is the Linux path, start to finish, and it worked on 69.2.A.4.110. What actually changes Three XML files live in the modem's EFS filesystem under /policyman : band_set_01.xml defines which LTE and NR bands the modem will use. plmn_mcc_supported_01.xml maps carriers (MCC/MNC) to those band sets. policies.xml sets the execution order so the changes take effect. The replace",
+      "date": "2026-08-27"
+    },
+    {
+      "link": "https://mrgecko.org/blog/2026/reformatting-hp-3par-hgst-ssds",
+      "title": "Reformatting HP 3PAR HGST SSD1600MR SSDs to 512/4096 byte sectors",
+      "description": "HP 3PAR arrays format their drives with 520 byte sectors, which are incompatible with standard operating systems. There are many guides online for reformatting 520 byte drives to 512 using sg_format , but HP 3PAR HGST drives with FIPS encryption (model HSCP0920S5xnFMRI) are particularly stubborn. The custom 3PAR firmware ( 3P02 ) blocks FORMAT UNIT and SANITIZE commands, and the FIPS TCG Enterprise encryption adds another layer of write protection on top of that. After a lot of research and failed attempts, I found the solution. The key is sedutil-cli --PSIDrevertAdminSP which reverts only the Admin Security Provider. The commonly referenced --yesIreallywanttoERASEALLmydatausingthePSID attempts a full TPer revert which these drives reject. Examples of errors I came across before finding a solution sg_format with Data Protect: # sg_format -v --format --size=512 /dev/sdi Format unit: Fixed format, current; Sense key: Data Protect Additional sense: Access denied - no access rights FORMAT",
+      "date": "2026-03-11"
+    },
+    {
+      "link": "https://mrgecko.org/blog/2024/add-btrfs-support-to-rocky-and-alma-linux",
+      "title": "Add BTRFS support to Rocky and Alma Linux",
+      "description": "RedHat Enterprise Linux, and distrobutions based on it such as Rocky and Alma Linux, do not come by default with a kernel that supports BTRFS. This is easily added via a Special Interest Group (SIG) kernel repository, which supplies both a newer kernel release and the needed btrfs-progs package. Steps to install is simple: # Install the SIG RPM key. sudo rpm --import https://www.centos.org/keys/RPM-GPG-KEY-CentOS-SIG-Kmods # Install the repository. cat > /etc/yum.repos.d/centos-kmods-kernel-latest.repo <<'EOF' [centos-kmods-kernel-latest-repos] name=CentOS $releasever - Kmods - Kernel Latest - Repositories metalink=https://mirrors.centos.org/metalink?repo=centos-kmods-sig-kernel-latest-$releasever&arch=$basearch&protocol=https,http #baseurl=http://mirror.stream.centos.org/SIGs/$releasever/kmods/$basearch/kernel-latest gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Kmods gpgcheck=1 repo_gpgcheck=0 metadata_expire=6h countme=1 enabled=1 EOF # Update the kernel to the latest from t",
+      "date": "2024-08-19"
+    }
+  ]
+}

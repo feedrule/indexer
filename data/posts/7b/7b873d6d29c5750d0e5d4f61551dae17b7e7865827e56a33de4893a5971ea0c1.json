@@ -1,0 +1,23 @@
+{
+  "url": "https://docsgoblin.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://docsgoblin.com/blog/26-10-29-panslopticon.html",
+      "title": "build yourself a panslopticon",
+      "description": "Since LavaCon, I've been thinking about how I keep AI agents from producing slop, and how to scale from just my little team and well-controlled outputs to a whole company. I don't want to just detect bad output after the fact, but I want to build systems that make it harder for bad output to escape in the first place. This has led me to a concept I call the Panslopticon , because apparently starting the (very fake) Slop Prevention & Control Agency wasn't enough bureaucracy for me. My idea is to build an observability system for the outputs of agentic workflows. It's not another LLM that reads your agent's output and decides whether it's good or whatever, but something that collects evidence about what the agent actually produced and hopefully work on the catch-and-correct side of slopaganda countermeasures. So like, did it run Vale? Did the tests pass? Did it actually create that customer record? Did a human review the result? Did the artifact change after approval? Is any of this shit",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://docsgoblin.com/blog/26-10-17-jev-and-embeddings.html",
+      "title": "CT's eldritch horror search and chat design",
+      "description": "I've written about benchmarking Voyage and Cohere embeddings and about using Jev in my authoring agent , but I never wrote down how the search and chat in Shoalrun actually fit together, or why I built them this way. The short version: I designed it so that no single piece has to be trusted, cause I don't trust AI . Keyword search works out of the box, with nothing else turned on -- no round trips to space and back. Embeddings are an optional layer on top of that. Then a yes/no decision model is another optional layer on top of that. LLM-enriched chat comes last. If any layer fails the one below it still works fine. (Disclaimer: I'm not an AI researcher, this is another installment of CT's Folk AI Science Power Hour.) start with the dumbest piece Shoalrun's normal build doesn't call an LLM. Indexing for search is a separate command I run after the build, and the keyword search that ships with the site needs no account and no keys -- it's just a regular, boring-ass lexical search. I did",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://docsgoblin.com/blog/26-10-07-authoring-agent.html",
+      "title": "building my own authoring sidekick",
+      "description": "I'm building a doc compiler called Shoalrun . Right now it's just a functional art project I'm using to blow off steam, but everything present on the site actually works like it says it does. It's complete enough that I'd be comfortable standing up my next doc project with Shoalrun. I've been thinking about how I can make it a great tool for running docs using AI, and I've also been learning LangGraph -- so naturally I ended up building an agent whose job is to work within Shoalrun to document stuff when you ask. LangGraph helps with the workflow's branching logic and state management so I don't have to code everything (poorly) from scratch. Because you can't trust LLMs to generate docs without a lot of oversight, I designed it to have a human in the loop and to present the human with evidence for all of the LLM's claims, which are judged by Jev before the human operator is brought back in. Jev is basically a fast-as-hell decision-making model. I wanted to include it for cost and speed",
+      "date": "2026-10-07"
+    }
+  ]
+}

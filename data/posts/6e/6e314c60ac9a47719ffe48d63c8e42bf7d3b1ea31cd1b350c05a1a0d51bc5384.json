@@ -1,0 +1,23 @@
+{
+  "url": "https://www.chadduffey.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.chadduffey.com/linux/security/2026/11/28/shirudo-shield.html",
+      "title": "Trying Shirudo from WSL2",
+      "description": "A quick note: I’m just trying this stuff out for myself and writing down what I learned along the way to help it sink in. If I’ve got anything wrong, please give me a shout so I can fix it. it’s not official documentation, not written for work, and i dont work directly on the team who are working on/with this technology If you’re not familiar with eBPF, here’s the oversimplified version: Linux can load and run small BPF programs at specific points inside its kernel without a reboot. Here we’re interested in security hooks that work like checkpoints. When a process tries an operation, a BPF program attached there can inspect it and tell Linux to refuse it. Shirudo is a BPF security platform built around that Linux feature. Its admin tools turn a BPF program into a signed file called an upatch , containing the program and its loader. On the target machine, a kernel with Shirudo’s signed-loader support checks the loader’s signature before it installs the BPF program. Each successful upatc",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://www.chadduffey.com/windows/windbg/security/2026/11/23/debugger-quits-before-stage.html",
+      "title": "Why does my program exit right away when WinDbg is attached? What did it check?",
+      "description": "Nothing new in this post, but I wanted to try this for myself and kept notes along the way. In this lab, the EXE runs from PowerShell, but quits in WinDbg before doing the interesting bit. The tl;dr: this app uses two common debugger checks, IsDebuggerPresent and CheckRemoteDebuggerPresent . Examples from real malware: Cisco Talos found IsDebuggerPresent and CheckRemoteDebuggerPresent in an October 2026 Windows implant that exited silently on detection. Kaspersky found the same pair in GenieLocker ransomware in July 2026, along with a tricky watchdog that kept checking for debuggers and changes to its code. In this post, we’ll use a small program built for this experiment. It makes both checks, then decodes and runs six bytes of harmless code. Get set up Use an x64 Windows machine with WinDbg and Visual Studio C++ Build Tools. Save GuardedStage.cpp , Build-Lab.ps1 , and the README in C:\\Lab\\DebuggerEvasionLab . Open PowerShell: Set-Location C:\\Lab\\DebuggerEvasionLab . \\Build-Lab.ps1 Th",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://www.chadduffey.com/windows/powershell/windbg/2026/11/11/script-hanging.html",
+      "title": "My script is hanging after the command finished",
+      "description": "For this one, assume your script runs a command and captures the output. Normally it takes a second. This time the last progress message stays on screen for ages. The CPU looks quiet, and nothing comes back. To take a look, we’ll attach to PowerShell and find the call that hasn’t returned. Get set up You’ll need Windows 11 x64 and WinDbg . Use Windows PowerShell 5.1 , powershell.exe , for the commands below. It runs on .NET Framework; PowerShell 7 uses a different runtime. Extract the lab ZIP to C:\\Lab\\ScriptHangLab . It includes the native source, executable, matching PDB, and PowerShell scripts. The README covers rebuilding and downloaded-script policy. No administrator access is needed. The helper exits after 15 minutes if left running. Open two PowerShell windows in that directory. In the first: Set-Location C:\\Lab\\ScriptHangLab . \\Run-Lab.ps1 -Mode inherited-writer -RunDirectory C:\\Lab\\ScriptHangLab\\runs\\broken Use a new or empty directory just to be safe. In the second window, al",
+      "date": "2026-11-11"
+    }
+  ]
+}

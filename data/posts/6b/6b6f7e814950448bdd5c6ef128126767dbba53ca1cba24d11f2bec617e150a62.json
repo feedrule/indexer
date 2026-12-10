@@ -1,0 +1,23 @@
+{
+  "url": "https://karla.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://karla.io/2026/09/23/inference-provider-fallbacks.html",
+      "title": "Staying up when inference providers go down",
+      "description": "At Lorikeet , we rely heavily on inference providers – OpenAI, Anthropic and open-weight model providers. They often offer lower reliability guarantees than we want, so our product needs to stay up when one goes down. For each prompt, we choose fallback providers based on intelligence, speed, region and cost. We might try OpenAI’s Sol 5.6, then Anthropic’s Opus 4.8, then Google’s Gemini 3.1, creating a fallback “ladder”. Initially, we used manual feature flags to fail away from a provider experiencing an outage. But that limited our response speed to a human’s. We upgraded to a rolling, weighted error rate that increasingly shifted traffic away from degraded model/provider combinations. This state started process-local, then became shared across the fleet. That worked reasonably well, but provider failures rarely fail fast for us. Instead of a quick 500, we often wait 15 or 30 seconds for junk or a 5xx. Every request sent to a failing provider adds customer-facing latency. So we introd",
+      "date": "2026-09-23"
+    },
+    {
+      "link": "https://karla.io/2026/08/28/postgres-timestamp-typecast.html",
+      "title": "Speeding up Postgres queries 1000x with a single typecast",
+      "description": "People like to talk about how AI is making software engineers think less, but I’ve been finding exactly the opposite at Lorikeet . When I find an unusual problem, AI often teaches me something I would never have had time to learn otherwise. This week’s example: speeding up some Postgres queries by up to 1000x with a single typecast. We use Prisma, which by default turns JS DateTimes into Postgres timestamp fields, though they can be annotated to timestamptz instead. Despite the name, timestamptz doesn’t actually store a timezone: both types use eight bytes, but timestamptz converts between your session timezone and UTC. While speeding up our ticket processing, I found some very simple queries taking seconds: owner = 'foo' AND createdAt > NOW () - INTERVAL '7 days' We had a btree index on (owner, createdAt) , so this should have been almost entirely answerable from the index. Postgres was even choosing that index, which was super strange. But it was a lie: the database was using just th",
+      "date": "2026-08-28"
+    },
+    {
+      "link": "https://karla.io/2021/04/26/putting-it-all-together.html",
+      "title": "Equity taxes: Putting it all together",
+      "description": "Now that we’ve covered source taxation , US taxation , and Australian taxation , we can finally talk about all the exciting edge cases you hit when trying to file equity-related taxes after moving internationally. Some of these problems are from lack of clarity in one or the other of the domestic tax systems, but most come about from the quirks of how domestic tax systems interact with international tax law. These edge cases are necessarily quite tied to the countries in question – the US and Australia in this case – but I hope that they’re illustrative enough to show you where you might need to be careful with other countries. More so for this post than for the others, we start to reach the edge of what’s clearly defined in the law, and move into “this behavior is undefined, but a reasonable way to think about it might be…”. This leaves a lot of scope for interpretation, and as ever, I’m not a tax professional. If something seems off, send me an email , I’d love to hear about it! 🏠 Ta",
+      "date": "2021-04-26"
+    }
+  ]
+}

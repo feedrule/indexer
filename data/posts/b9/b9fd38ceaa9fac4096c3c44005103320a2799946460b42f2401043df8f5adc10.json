@@ -1,0 +1,23 @@
+{
+  "url": "https://m-compressors.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://m-compressors.github.io/2026/zstd-cve-2026-124851-mzstd/",
+      "title": "CVE-2026-124851 in the Zstandard decoder, and why mzstd is not affected",
+      "description": "On 23 November 2026 Meta released zstd 1.6.0 and published CVE-2026-124851 , an information disclosure in the decoder of the C Zstandard library. It was announced on oss-security the same night. This post covers how the leak works, who needs to upgrade, and why mzstd , our Zstandard codec in Rust, and ngx_mzstd , our NGINX module, are not affected. What the CVE says ID CVE-2026-124851 Product Zstandard, decoder ( lib/decompress/zstd_decompress_block.c ) Affected 1.5.1 to 1.5.7 Fixed 1.6.0 (23 November 2026) Weakness CWE-226 Sensitive Information in Resource Not Removed Before Reuse Severity no CVSS score in the record as of 25 November 2026 Fix meta/zstd#5023 by Nick Terrell The record says that crafted data can “expose the contents of an internal buffer through decompressed output”. The buffer “is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context”, and “an attacker who can sub",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://m-compressors.github.io/2026/formal-verification-mbrotli-mzstd/",
+      "title": "Towards formal verification: mbrotli and mzstd",
+      "description": "mbrotli and mzstd now carry machine-checked proofs in Lean 4 that parts of their code follow RFC 7932 and RFC 8878. They are not verified codecs yet, and this post is not an announcement that they are. It covers why we took this road, how the proofs are tied to the Rust code, what has been proved in the first few days, and what is left. What our tests show, and what they do not Both crates promise to write the same bytes as their C references: Google Brotli 1.2.0 at qualities 0–11 and zstd 1.5.7 at every level. Everything we built to keep that promise compares against C: differential tests run the Rust and the vendored C encoder and decoder on the same input and compare the results, across levels, parameters, streaming schedules and buffer sizes; AFL++ and ClusterFuzzLite targets feed random and mutated input to both sides; Miri and AddressSanitizer check that nothing reaches memory it should not, including the unsafe code in our dependencies; forbid(unsafe_code) in both crates rules o",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://m-compressors.github.io/2026/brotli-cve-2026-111497-mbrotli/",
+      "title": "CVE-2026-111497 in the Brotli decoder, and why mbrotli is not affected",
+      "description": "On 22 October 2026 Google published CVE-2026-111497 , an out-of-bounds write in the decoder of Google Brotli , the C library behind most Brotli decompression in browsers, runtimes and servers. Brotli 1.0.10, 1.1.1 and 1.2.1, released a day earlier, fix it. This post covers what the bug is, who needs to upgrade, and why mbrotli , our Brotli codec in Rust, and ngx_mbrotli , our NGINX module, are not affected. What the CVE says ID CVE-2026-111497 Product Google Brotli, decoder ( c/dec/decode.c ) Affected 1.0.3 to 1.0.9, 1.1.0, 1.2.0 Fixed 1.0.10, 1.1.1, 1.2.1 (21 October 2026) Weakness CWE-787 Out-of-bounds Write, CWE-252 Unchecked Return Value Severity CVSS 4.0 base score 9.2, Critical Vector AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H Found by OpenAI Codex Security: Khai Tran and Sylvie Mayer In the words of the record, a crafted Brotli stream lets “a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or p",
+      "date": "2026-10-24"
+    }
+  ]
+}

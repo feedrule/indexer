@@ -1,0 +1,23 @@
+{
+  "url": "https://www.naiquev.in/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://www.naiquev.in/controlling-a-youtube-video-from-emacs.html",
+      "title": "Controlling a YouTube video from emacs",
+      "description": "Last week I shipped a YouTube section looper in Captrice , the guitar practice app I'm building. It's meant for learning songs by ear — you mark a section of the video to loop, play/pause, rewind as well as adjust playback speed. Besides being a looper, it's also a keyboard-driven controller for the YouTube video player embedded in the app so that you can operate it easily while playing guitar. Here's a short preview: That's not what this post is about though. Building this functionality in Captrice made me wonder if it'd be similarly possible to control a YouTube video playing in a browser from inside emacs using keybindings. I have a simple use case — I use org-roam to take notes while learning. If the learning material is a YouTube video, I split the screen with the browser on one side and emacs on the other. The problem is that pausing or rewinding the video involves switching to the browser window, interacting with the player, and then switching back (and the same steps in reverse",
+      "date": "2026-07-03"
+    },
+    {
+      "link": "https://www.naiquev.in/tagref-can-now-be-used-with-org-mode-files.html",
+      "title": "tagref can now be used with org-mode files",
+      "description": "I recently contributed a patch to tagref that makes it play nicely with Emacs org-mode files. The PR has already been merged and the feature is available since version 1.12.0. In this post I want to explain what the PR improves and show how tagref can be used in a project where internal/developer documentation in written in org-mode. But first, let me briefly introduce tagref. What is tagref? tagref is a command-line tool that helps manage \"tags\" and \"references\" in a project. The idea is based on cross-referencing code and documentation, inspired by the GHC notes system described in the Glasgow Haskell Compiler (§5.6) chapter of the AOSA book . In short, you can annotate code (or text in any file) with a tag inside a comment: 1 2 3 4 5 // [tag:rare-edge-case] function handleRareEdgeCase () { ... ... } The tag can then be referenced elsewhere in the repository, such as a doc that explains why the particular edge case might happen or what the developer specifically needs to consider bef",
+      "date": "2026-05-21"
+    },
+    {
+      "link": "https://www.naiquev.in/handling-rust-errors-elegantly.html",
+      "title": "Handling Rust errors elegantly",
+      "description": "Rust doesn't have exceptions. Instead, functions and methods have to return a special type to indicate failure. This is the Result type which holds either the computed value if everything goes well, or an error otherwise. Both, the value and error have types. So it's definition is Result<T, E> , an enum that can be instantiated using one of it's two variants Ok and Err . 1 2 3 let r1 : Result < bool , String > = Ok ( true ); let r2 : Result < bool , String > = Ok ( false ); let r2 : Result < bool , String > = Err ( \"No clue\" . to_string ()); When a function returns a Result, it becomes mandatory for the caller to handle it, otherwise it's impossible to extract the value it holds, which is what the caller is interested in most of the time 1 . The easiest way to get the value out of a Result is to call it's unwrap method, but there will be a panic in case of an error. It can be thought of as an equivalent of an \"unhandled\" exception. Calling unwrap is not necessarily a bad thing though.",
+      "date": "2026-03-07"
+    }
+  ]
+}

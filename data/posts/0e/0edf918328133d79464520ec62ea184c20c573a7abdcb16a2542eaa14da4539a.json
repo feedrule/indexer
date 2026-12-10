@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.famzah.net/feed/",
+  "posts": [
+    {
+      "link": "https://blog.famzah.net/2026/04/02/how-to-limit-the-download-speed-of-a-docker-container/",
+      "title": "How to Limit the Download Speed of a Docker Container",
+      "description": "TL;DR: if a container uses the usual Docker bridge networking , you can often limit its download speed from the host with tc and a TBF qdisc . The useful detail is that the container is typically connected through a veth pair , so traffic that is incoming (download) for the container is outgoing (upload) on the host-side veth . Limiting upload is trivial because Linux shapes egress directly. Limiting download is more awkward, because the packets are already arriving from the outside world and you can’t control how fast a remote host sends packets. But with the usual Docker bridge setup, the host is effectively the last router hop before the container. Once the packets are about to cross from the host namespace into the container namespace, they are host egress and container ingress at the same time. That is the point where we can apply the limit. This is not meant to be a universal recipe for every Docker setup. It is a short working example for the common case where the container sits",
+      "date": "2026-04-02"
+    },
+    {
+      "link": "https://blog.famzah.net/2026/03/29/speed-up-ssh-connections-by-splitting-known_hosts-per-host/",
+      "title": "Speed up SSH connections by splitting known_hosts per host",
+      "description": "For a while, my mpssh runs were getting slow. I use it daily against about 1400 Linux hosts, and a trivial true command across 999 parallel SSH sessions had drifted to roughly two minutes. During the run, my desktop would get a sharp CPU spike, and the mpssh executions started interfering with interactive work. I started wondering whether newer OpenSSH packages, the growing host count, or even ssh-agent were to blame. It turned out that the biggest win was splitting my 2.1 MB ~/.ssh/known_hosts into one small file per host. The ssh_config(5) documentation says that UserKnownHostsFile accepts runtime tokens such as %h , so a path like ~/.ssh/known_hosts_single/%h is valid. I did not prove the exact lookup algorithm OpenSSH uses internally, so I will not speculate too much there. But the benchmark was clear enough: once I stopped feeding SSH a monolithic known_hosts file, the runtime dropped from about two minutes to about thirty seconds with the same host list and the same default 50 ms",
+      "date": "2026-03-29"
+    },
+    {
+      "link": "https://blog.famzah.net/2025/11/23/fix-lcp-issues-caused-by-cookiebot-on-mobile/",
+      "title": "Fix LCP issues caused by Cookiebot on Mobile",
+      "description": "Recently we added Cookiebot to our corporate website for better GDPR and privacy compliance. Immediately after that, the PageSpeed Insights Performance score for Mobile dropped from Good (green) to Needs Improvement (orange). The Desktop score was not affected at all. Digging into the details, the Largest Contentful Paint (LCP) metric was suddenly marked as Poor (red). The strange part: in reality, the website still felt just as fast as before — including the Cookiebot banner. Everything appeared quickly, and users wouldn’t notice any slowdown. It felt like Lighthouse was “wrong”: it was measuring something that didn’t match the actual user experience. Here is what the PageSpeed Insights test showed: Why it only happens on mobile My theory: The mobile viewport is smaller , so the Cookiebot consent dialog text block occupies a big portion of the screen. That makes the Cookiebot banner the largest element in the viewport , so it becomes the LCP candidate. In the Lighthouse mobile test, C",
+      "date": "2025-11-23"
+    }
+  ]
+}

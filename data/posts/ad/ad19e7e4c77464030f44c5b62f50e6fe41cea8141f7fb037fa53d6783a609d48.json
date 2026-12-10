@@ -1,0 +1,23 @@
+{
+  "url": "https://www.visruth.com/index.xml",
+  "posts": [
+    {
+      "link": "https://www.visruth.com/blog/20261129-01/",
+      "title": "My Ideal LLM Harness",
+      "description": "I was reading a little about DeepSeek Harness (DSH) a few weeks ago and never got to writing everything I wanted to out about harnesses. DSH looks very cool, but there’s a specific model I want to use with it that I haven’t bothered spinning up yet. This post is just a description of that. To rehash some known facts, LLMs work best with the most tools; the most tools means the most danger. The Simon Willison’s lethal trifecta describes the danger. Broadly then, the problem is that LLMs need sandboxes. There are many different softwares to help you sandbox different things to various degrees (so specific, I know), here are the ones I can list off the top of my head: Apple Containerization , Microsoft MXC , Incus , Qubes OS , Docker , Podman , Firecracker , gVisor , and Bubblewrap . These all do very different things for very different usecases. In the context of sandboxing an LLM so it can go wild and probably not do anything dangerous with your actual stuff, the most pertinent are prob",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://www.visruth.com/blog/20261113-01/",
+      "title": "Mise en place, c'est neato!",
+      "description": "I like my NixOS box a lot but I mostly work on my laptop, which is still on Windows and will probably stay there. I don’t like Windows, which I’ve written about a decent bit, but to be more constructive, one of the main things I like about NixOS is declarative configuration. The small QOL thing this gets is that I know exactly what tools I have on my system since I can just read my dotfiles and make a new generation to update/remove/modify/etc. (which is extra nice when it’s coupled with impermanence , which I need to get to). On Windows I’ve been using some weird mix of winget, Scoop, Chocolatey, and normal installers, and winget sucks. I was familiar with mise for a while, having heard about it in passing, but I never bothered to take a closer look. I have now swapped to mise to manage all my global tools, a bunch of random CLIs which don’t update themselves. mise use -g installs globally and writes to a config file like so: 1 [ tools ] 2 \"aqua:quarto-dev/quarto-cli\" = \"latest\" 3 bat",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://www.visruth.com/blog/20261106-01/",
+      "title": "Quasi-likelihood GLMs and Bayesian Models",
+      "description": "I’m currently taking a course on GLMs and we just learned about quasi-likelihood (QL) models and had a few thoughts I wanted to sketch out. QL allows you to model over/underdispersion and loosen the distributional assumptions of a GLM by specifying the mean-variance relationship without requiring a full likelihood. You can then estimate a scaling factor atop the specified variance structure. In short: Var ( y i ) = ϕ f ( μ i ) where f ( μ i ) is your specified variance structure (e.g., f ( μ i ) = μ i for quasi-Poisson) and ϕ is the learnt dispersion parameter. The Pearson statistic for a GLM (which you could use somewhat informally for model selection) is defined as: X 2 = ∑ i = 1 n ( y i − μ ˆ i ) 2 f ( μ ˆ i ) Note that this depends on your choice of f , which I’ll come back to later. It seems to me that it should be possible (and even relatively easy) to then construct a Bayesian nonparametric model (BNP) which behaves very similarly, yielding the desired variance relationship: all",
+      "date": "2026-11-06"
+    }
+  ]
+}

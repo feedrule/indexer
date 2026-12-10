@@ -1,0 +1,23 @@
+{
+  "url": "https://www.npopov.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.npopov.com/2026/01/31/This-year-in-LLVM-2025.html",
+      "title": "This year in LLVM (2025)",
+      "description": "It’s 2026, so it’s time for my yearly summary blog post. I’m a bit late, but at least it’s still January! As usual, this summary is about my own work, and only covers the more significant / higher-level items. Previous years: 2024 , 2023 , 2022 ptradd I have been making slow progress on the ptradd migration over the last three years. The goal of this change is to move away from the type-based getelementptr (GEP) representation, towards a ptradd instruction, which just adds an integer offset to a pointer. The state at the start of the year was that constant-offset GEP instructions were canonicalized to the form getelementptr i8, ptr %p, i64 OFFSET , which is equivalent to a ptradd . The progress this year was to canonicalize all GEP instructions to have a single offset. For example, getelementptr [10 x i32], ptr %p, i64 %a, i64 %b gets split into two instructions now. This moves us closer to ptradd , which only accepts a single offset argument. However, the change is also independently",
+      "date": "2026-01-31"
+    },
+    {
+      "link": "https://www.npopov.com/2026/01/11/LLVM-The-bad-parts.html",
+      "title": "LLVM: The bad parts",
+      "description": "A few years ago, I wrote a blog post on design issues in LLVM IR . Since then, one of these issues has been fixed fully (opaque pointers migration), one has been mostly fixed (constant expression removal), and one is well on the way towards being fixed (ptradd migration). This time I’m going to be more ambitious and not stop at three issues. Of course, not all of these issues are of equal importance, and how important they are depends on who you ask. In the interest of brevity, I will mostly just explain what the problem is, and not discuss what possible solutions would be. Finally, I should probably point out that this is written from my perspective as the lead maintainer of the LLVM project: This is not a list of reasons to not use LLVM, it’s a list of opportunities to improve LLVM. High level issues Review capacity Unlike many other open-source projects, LLVM certainly does not suffer from a lack of contributors. There are thousands of contributors and the distribution is relatively",
+      "date": "2026-01-11"
+    },
+    {
+      "link": "https://www.npopov.com/2025/01/05/This-year-in-LLVM-2024.html",
+      "title": "This year in LLVM (2024)",
+      "description": "Another year has passed, so it’s once again time for my yearly summary blog post. As usual, this summary is mostly about my own work, and only covers the more significant / higher level items. Previous years: 2023 , 2022 ptradd I started working on the ptradd migration last year, but the first significant steps towards it only landed this year. The goal is to move away from the type-based/structural getelementptr (GEP) instruction, to a ptradd instruction, which does no more and no less than adding an offset to a pointer. The value of that offset is computed using normal mul/add instructions, if necessary. The general implementation approach is to gradually canonicalize all getelementptrs into getelementptr i8 representation, which is equivalent to ptradd , at which point we can remove support for specifying other types. The first step was to canonicalize constant-offset GEPs . For example, getelementptr i32, ptr %p, i64 1 becomes getelementptr i8, ptr %p, i64 4 , removing the implicit",
+      "date": "2025-01-05"
+    }
+  ]
+}

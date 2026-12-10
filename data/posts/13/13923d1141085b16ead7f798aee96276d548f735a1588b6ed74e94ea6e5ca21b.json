@@ -1,0 +1,23 @@
+{
+  "url": "https://msj.prose.sh/rss",
+  "posts": [
+    {
+      "link": "https://msj.prose.sh/does-rust-support-inheritance",
+      "title": "Does Rust Support Inheritance? Yes, No, and Maybe, All in the Same File",
+      "description": "C started with plain structs: bags of fields without attached behavior. C++ added methods and class inheritance on top, letting a Derived class reuse Base fields and virtual methods while overriding only what differed. For many developers, that transition from struct to class hierarchy defines what object orientation looks like. Rust has structs and traits. Traits look enough like interfaces that developers frequently ask whether Rust supports inheritance the way C++ or Java does. While maintaining epdsi , a no_std driver crate for e-paper displays, I ran into concrete examples of yes, no, and maybe all within the same codebase. What inheritance actually buys you # In Java, if Ssd1680Controller and Ssd1681Controller are two chips in the same family that share almost all of their init sequence and differ only in how they trigger a refresh, you would write them as a hierarchy: 1 abstract class Ssd168xController implements EpdController { 2 protected Ssd168xVariant variant ; 3 4 public vo",
+      "date": "2026-09-13"
+    },
+    {
+      "link": "https://msj.prose.sh/epaper-retained-state-followup",
+      "title": "Follow-up: My E-Paper \"Retained State\" Post Blamed the Wrong Layer",
+      "description": "Larry Bank emailed me after reading the retained-state post . He's spent years debugging SPI and parallel e-paper panels, and he pushed back on three specific claims. He was right about most of it. Here's the follow-up. Since writing that post I replaced the XIAO ESP32-C3 I'd been testing on. The old one turned out to be degraded hardware. On a known-good board, every panel that \"locked up\" now runs clean. Same driver, same code. Zero of the failures I wrote about. The lockup wasn't a controller flaw # I claimed a hardware reset couldn't clear the latched-busy state, and only removing power did. That framing is wrong. Underneath the bad board sat three real driver bugs: No POWER_ON before each refresh, so the charge pump dropped and the next DISPLAY_REFRESH was silently ignored. A BUSY poll that ran before the controller had actually asserted the line, a genuine race condition. A reset pulse at 2 ms, too short to latch reliably. Some vendor drivers use 30 ms for the same controller. Fi",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://msj.prose.sh/vibe-coding-fritzing-parts-for-epaper-adapters",
+      "title": "I'm Not a Graphic Designer, So I Vibe-Coded My Own Fritzing Parts",
+      "description": "I write Rust drivers for e-paper displays. I do not own Illustrator, have never opened Illustrator, and have no intention of ever opening Illustrator. That turned out to be a problem, because I wanted to publish proper wiring diagrams for the two adapter boards I drive most of my panels through, Good Display's DESPI-C02 and Pervasive Displays' EXT3-1, and neither one exists in Fritzing's library. They're a little too niche. The obvious fix is Fritzing's custom part editor: pick an existing part, clone it, redraw the board. I opened it, and Edit/Clone were greyed out. Turns out the editor needs an open sketch and a part actually placed on the canvas before it'll let you touch anything — not documented anywhere obvious, just a thing you're supposed to know. Fine. I got that far, looked at the drawing tools, and confirmed what I already suspected: I was not going to hand-draw a PCB silkscreen with a mouse. The part that changed my mind # Then I asked what a Fritzing part actually is , and",
+      "date": "2026-09-06"
+    }
+  ]
+}

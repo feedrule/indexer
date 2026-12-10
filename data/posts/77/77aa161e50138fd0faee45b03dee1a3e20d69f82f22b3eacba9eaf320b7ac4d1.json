@@ -1,0 +1,23 @@
+{
+  "url": "https://percentes.ai/feed.xml",
+  "posts": [
+    {
+      "link": "https://percentes.ai/writing/2026/i-sigkilled-vllm-on-an-l40-under-load-it-served-again-after-42-seconds/",
+      "title": "I SIGKILLed vLLM on an NVIDIA L40 under load – it served again after 42 seconds",
+      "description": "When a vLLM server process dies under load, what do its clients see, and how long is it gone? On 2 October I killed one five times while it served steady traffic, and recorded what happened to every request. Traffic kept coming while it was down, and no failed request was retried. The server ran Qwen/Qwen2.5-7B-Instruct on a single NVIDIA L40 GPU, inside a Docker container set to restart whenever its process fails. Each kill was a SIGKILL (signal 9, which a process can neither catch nor clean up after), sent from the host to the vLLM server process. This test is a single-machine variant of a larger experiment: one container, with no Kubernetes and no second replica to take over. Docker restarted the same container in place, which keeps its files, vLLM's compile cache among them. Kubernetes, after a crash, restarts a container “with a clean state”, losing files written outside a mounted volume ( Kubernetes documentation ); I did not measure that case. The main experiment, which removes",
+      "date": "2026-10-04"
+    },
+    {
+      "link": "https://percentes.ai/writing/2026/calibrating-one-l40-configuration/",
+      "title": "What one vLLM replica on an NVIDIA L40 can carry and how it fails",
+      "description": "The experiment Percentes runs takes one of two serving replicas away under sustained load and measures what the survivor does. Each replica is vLLM, an engine that loads a model and serves requests against it. The published specification (SPEC) fixes the per-replica arrival rate lambda_r at “0.65 of the measured single-replica capacity lambda_max” in section 1 (§1), and §10 measures lambda_max by walking a ladder of arrival rates against recorded pins and a fixed load shape. On 16 September 2026 the procedure ran on one NVIDIA L40 card serving one replica in a container started with Docker on the host, reached at its private address, with no Kubernetes in the path. The procedure ran twice, and on both runs (ramps) the highest passing rung was 4.8 requests a second. At 5.2, the first rung above it, 182 and 134 requests missed the 14 s end-to-end deadline while the sampled waiting queue stayed at or near zero and every first token arrived on time. At twice lambda_r, the whole load a surv",
+      "date": "2026-09-25"
+    },
+    {
+      "link": "https://percentes.ai/writing/2026/one-event-five-status-codes-and-a-class/",
+      "title": "One event, five status codes and a class",
+      "description": "When an inference provider runs out of serving capacity, requests fail while the caller is inside its published limits. Seven providers document that single event under five HTTP status codes, 429, 498, 500, 503 and 529. Where capacity has been bought in advance it also appears as a 5XX class, the 500 to 599 server-error range. At four of the seven, the code that carries capacity exhaustion is also the code for a different event, the caller breaching its own quota or rate limit. DeepInfra and Google's Gemini Enterprise Agent Platform, formerly Vertex AI, put both events, capacity exhaustion and the caller's breach, on 429, and the Gemini API does the same on its Flex inference tier. Fireworks AI uses 429 for the caller's breach on serverless and for capacity exhaustion on dedicated deployments, and OpenAI uses 429 for the caller's breach and, on Flex processing, for capacity exhaustion. Every quotation below was checked against the linked page on 13 September 2026. Provider Capacity ex",
+      "date": "2026-09-13"
+    }
+  ]
+}

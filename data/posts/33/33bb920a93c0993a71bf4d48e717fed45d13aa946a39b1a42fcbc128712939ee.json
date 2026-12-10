@@ -1,0 +1,23 @@
+{
+  "url": "https://willdrevo.com/index.xml",
+  "posts": [
+    {
+      "link": "https://willdrevo.com/2026/03/04/ai-training-run-diagnostic-metrics-what-i-track-for-when-things-break-down/",
+      "title": "Training run diagnostic metrics: what I track for when things break down",
+      "description": "The journey from our loss calculation, to our gradient $G$, to updating our parameters, $P$. And yes, I didn't use $\\theta$ for parameters. Fight me. Also, not to scale. This post talks a little about the metrics I track to characterize quickly what is going right or wrong with my runs, to save myself precious time and GPU 💸. To be clear, when I say “break down” I don’t mean the run crashed. That’s a differnt sort of debugging. This is for when the model trains, but it’s not going the way you want it to. I use Weights & Biases (W&B), but this all applies to similar tools like MLFlow , CometML , and so on. These metrics are basic, but over the years I’ve picked them up to solve different training run issues. They’re much cheaper to collect and log than doing more runs :) At the end, I’ll also contextualize how and when I log them in a pseudocode loop. Great for throwing right into a coding LLM as scaffolding for your own projects. Table of Contents 📚 The basics, must haves 🐾 What is a “",
+      "date": "2026-03-04"
+    },
+    {
+      "link": "https://willdrevo.com/2026/02/16/making-your-own-realtime-audio-ai-training-environment/",
+      "title": "Making your own realtime audio AI training environment",
+      "description": "VJLab audio AI models driving visuals in a live, realtime setting This post is pretty specific, but I haven’t seen anyone else really write about it. So I hope this is helpful to the 20 people in the world that need it (ha!). At VJLab , we train realtime (causal) audio models that understand and listen to music like a human does for use by visual artists in live concert settings. This means our models have to be very fast, robust to noise, and accurate. I’ll share some best practices we’ve found for setting up our environment and avoiding disaster. Table of Contents 💻 Our development & training environments ❓What is causality, and why do we care? ⚠️ The danger: Batch vs realtime ⏱️ Timing constraints 😭 Examples of snags 🧪 Things you MUST test 𝍔 Platform differences 📓 A few other tips 🔊 In closing 💻 Our development & training environments My development process looks like: Develop locally on MacBook Do tiny training tests/runs on my Ubuntu machine w/ 4090 card (if needed) Training run o",
+      "date": "2026-02-16"
+    },
+    {
+      "link": "https://willdrevo.com/2025/09/09/introducing-a-musical-mel-transform-in-pytorch/",
+      "title": "Introducing: a Musical Mel Transform",
+      "description": "I’m open sourcing a useful tool in our realtime audio AI toolbox here at VJLab , a Musical mel transform . It’s written in PyTorch and can be ONNX-compatibile with a convolutional FFT (with use_conv_fft=True ). If you’ve ever wanted audio features that directly represent semitones (or quarter tones!) this is the package for you. Why have a mel transform centered on musical notes? In general, the mel transform has the following benefits: Better featurization for perceptually relevant frequencies for human ears Dimensionality reduction Some noise robustness (since mel transforms average or smooth over multiple FFT bins) And what I’m calling a “musical” mel transform, where the mel bins are aligned to pitch centers, has additional advantages if: Your task is transcription or musical note related Your case is realtime/speed critical and care about low-end discrimination (vs say, a CQT that would do well on low frequencies but is very slow) You’re comparing against a completely learned filt",
+      "date": "2025-09-10"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://kichik.com/feed/",
+  "posts": [
+    {
+      "link": "https://kichik.com/2026/05/17/overengineering-security-for-fun-and-no-profit/",
+      "title": "Overengineering Security for Fun and no Profit",
+      "description": "Confronted with lack of budget for proper security tooling, I decided to just create my own. We occasionally ran Prowler manually. The results were mostly ignored. There was no ownership tracking, no history, no breakdown by account or team, and no good way to correlate findings over time. Basically the standard “we technically do security scans” setup. So I built something myself. The actual application itself is honestly not that interesting. It’s mostly a CRUD app written in Go and HTMX. It handles the usual things. Launch and schedule scans Store and display findings Track ownership Send Slack notifications Group findings by team/account/repository Show some basic graphs The interesting part was the security model around the scanners themselves. Because the more I worked on it, the more I realized something uncomfortable: the scanners were actually some of the highest risk components in the entire environment. Think about what these tools normally get: Unrestricted read access to A",
+      "date": "2026-05-17"
+    },
+    {
+      "link": "https://kichik.com/2026/05/13/lazy-secret-rotation-with-cdk/",
+      "title": "Lazy Secret Rotation with CDK",
+      "description": "A few years ago, I needed periodic rotation for MongoDB Atlas API keys. We had a pretty well established CDK project with linting, cdk-nag , diffs on PRs, automatic deployments on merge to main, the works. Everything was reasonably locked down with least privilege, backups, automatically rotating secrets, hardened containers, and the kitchen sink. So obviously when adding MongoDB Atlas to the mix, I wanted to apply the same principles and build secure automated deployment with CDK. Luckily for me, MongoDB Atlas has CloudFormation resources and even a CDK library . A lot of the resources are L1, but it’s better than creating custom resources for everything. Creating an API key is something along the lines of: import * as cdk from 'aws-cdk-lib' ; import * as l1_resources from 'awscdk-resources-mongodbatlas/lib/l1-resources/api-key' ; const app = new cdk . App ( ) ; const stack = new cdk . Stack ( app , 'mongo-example' ) ; const apiSecret = new secretsmanager . Secret ( stack , 'API Key S",
+      "date": "2026-05-13"
+    },
+    {
+      "link": "https://kichik.com/2024/09/23/make-aws-deployments-fun-again/",
+      "title": "Make AWS Deployments Fun Again",
+      "description": "I have worked on a bunch of different AWS projects over the past few years. I focus on deployment and automation. Naturally CDK became quite a powerful tool for me. While every project was different, some requirements kept repeating. Me being me, I created some open-source tools to help me with those repeating requirements so I can write less code in my next project. Self-Hosted Runners for GitHub Actions AWS has CodeBuild, CodePipeline, and even CodeCommit ( for now ). But most projects I worked on preferred GitHub Actions for the nicer UI, well integrated features, and out-of-the-box usability. Eventually most needed a way to use self-hosted runners inside AWS to access some internal database, due to security concerns, or simply because they are using GitHub Enterprise Server. After having to spend a few days trying to get actions-runner-controller on k8s due to a documentation bug , I broke down and created my own solution. I created cdk-github-runners . I had fun playing with new A",
+      "date": "2024-09-23"
+    }
+  ]
+}

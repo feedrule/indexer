@@ -1,0 +1,23 @@
+{
+  "url": "https://rollen.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://rollen.io/blog/markdown-rails/",
+      "title": "Rendering markdown views in Rails",
+      "description": "Rails is a fantastic tool for building web applications, with a large set of conventions and \"batteries-included\" libraries guiding the development. One area where Rails does not have great support though is for hosting static Markdown pages along with the rest of the application. Luckily, it's easy to hook into Rails' rendering flow to build out the functionality ourselves. If you want to try this at home, here's a GitHub link to a demo application that follows the blog post below. Each commit corresponds to a section in the post. Why? There's many great ways to create and host static pages. This page is generated using zola , and hosted from an S3 bucket, with AWS cloudfront in front as a CDN. This setup is extremely easy to manage, and cheap. Costs are usually below $2 / month, and deployment is as simple as pushing to a git repo that synchronizes with the S3 bucket through a simple GitHub action . Even so, I recently found myself wanting to host some static pages in my Rails applic",
+      "date": "2026-02-25"
+    },
+    {
+      "link": "https://rollen.io/blog/heisenbug/",
+      "title": "Binding my time: a Heisenbug story",
+      "description": "I recently debugged a failing test where the issue itself was trivial, but the investigation of the bug was surprisingly gnarly because inspecting the bug using a debugger changed its behavior 1 . What? I've created a reproduction of the issue below, but the actual class and methods have been modified, so don't get hung up on the exact semantics of the class. The gist of it is that we have a Rails model with a method that checks some preconditions, returns early if the preconditions are met, and otherwise goes on to perform additional logic. # == Schema Information # # Table name: orders # # id :bigint not null, primary key # canceled_at :datetime # delivered_at :datetime class Order < ApplicationRecord def update_status return if canceled_at.present? || delivered_at.present? # process rest of order, potentially setting the canceled_at or # delivered_at field. end end The failing test indicated that the delivered_at field was not being updated when we expected that it should be, so I a",
+      "date": "2026-02-17"
+    },
+    {
+      "link": "https://rollen.io/blog/resigning-git-commits/",
+      "title": "Re-signing git commits",
+      "description": "Git allows you to sign commits using a GPG key, as a way to prove that a commit that looks like it was made by you was in fact made by you. Perusers of the git history can then verify the signature by running git log --show-signature . On Github, it's even easier to verify, as Github will add a green \"Verified\" stamp next to the commit, giving a quick visual indication that the signature came from a GPG key that you have asserted as your own in the Github settings. You can view the signing history for the git repository of this website here . By default, Github will add that stamp to verified commits, and leave any commits that were not signed without a stamp. However, it's possible to activate \"Vigilant mode\" in the GPG settings of Github, in which case any unsigned commit is flagged with a yellow \"Unverified\" stamp. Since I'm planning on signing all my commits going forward, I've enabled vigilant mode on my account, but now I'm faced with the eyesore of seeing yellow stamps next to a",
+      "date": "2023-08-30"
+    }
+  ]
+}

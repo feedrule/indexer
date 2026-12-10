@@ -1,0 +1,23 @@
+{
+  "url": "https://benmandrew.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://benmandrew.com/articles/trusting-ai-written-proofs",
+      "title": "Trusting AI-Written Proofs",
+      "description": "Formal methods are a way of increasing confidence in the systems we design. These include many tools spread along the cost-benefit curve, from simple type systems to full formal proofs of mathematical properties. Full proofs have historically been out of reach for all but the most critical systems, requiring both rare skills and exorbitant time. However, AI seems to be doing pretty well. Can we use it to write Lean proofs while still trusting the results? We have to be very careful about what exactly we are trusting. In security, trust is a bad thing . Something you trust is something that you can’t verify is right. If it’s wrong, you have no idea. It is an uncomfortable truth of mathematics that all theorems are built from axioms , a fancy word for statements that mathematicians accept without proof. Mathematicians generally want to make this set of axioms as small and intuitive as possible. Similarly, Lean is built around the minimal core of a trusted kernel . The surrounding languag",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://benmandrew.com/articles/what-is-malloc-doing-anyway",
+      "title": "What is malloc doing, anyway?",
+      "description": "malloc has a very nice and simple interface: you ask for a certain amount of memory, and you’re given a void pointer to your block of contiguous bytes that’s been magicked into existence. Once you’re done with it, you call free with the same pointer and the memory disappears into the ether. But what’s actually happening here? Obviously, as we’re running as a userspace program, malloc must be asking the kernel for the memory through syscalls . However, we may be allocating many small blocks, and syscalls are expensive (575 ns for an empty one, as measured below), so some bookkeeping is done in the background. We’ll demonstrate this on GNU libc ( glibc ) with the program snippet below, which calls malloc(16) a thousand times. static void *ptrs[1000]; int main(void) { for (int i = 0; i < 1000; i++) ptrs[i] = malloc(16); } Using strace , we can see that the whole loop makes only two brk syscalls: the first asks where the program break is (the address where the process’s heap ends), and the",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://benmandrew.com/articles/winning-the-categories-game-with-min-cost-flow",
+      "title": "Winning the Categories Game with Min-Cost Flow",
+      "description": "I recently played the Categories Game with a group of friends. You know the one: each person in the circle says a word in the category, starting with the last letter of the previous word. ca t leads to t arantul a , then to a nteater, and so on. And of course, if you repeat a word then you lose. Here, every category is a hypernym : a category a word belongs to. A dog is an animal , alongside pigeons and leopards. With fungi and plants, an animal is likewise a living being . Pretending for a moment that a word belongs to only one category, we can build a hierarchical tree of all words. Well, almost all words. Here I restrict myself to nouns from the WordNet dataset . They have a single root at entity , which splits into 45 905 physical entities and 36 200 abstractions . These count meanings, which WordNet calls synsets . Keeping only the single words in everyday use that name them leaves 40 117 words to play. Playing to Win If you’re allergic to fun and you want to kill the vibes as qui",
+      "date": "2026-10-04"
+    }
+  ]
+}

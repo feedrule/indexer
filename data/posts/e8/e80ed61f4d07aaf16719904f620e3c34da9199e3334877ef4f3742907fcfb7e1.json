@@ -1,0 +1,23 @@
+{
+  "url": "https://jesseleite.com/feed",
+  "posts": [
+    {
+      "link": "https://jesseleite.com/2026/clause-and-effect",
+      "title": "Clause and Effect",
+      "description": "At the end of the last post , I used a multi-clause function to demonstrate the power of pattern matching in Elixir . What are multi-clause functions though, and how is this even possible? In many languages, a function is defined by name only, and you can only have one function with a given name per class or namespace. For example, if you redeclare the same greet() function twice in PHP, it will blow up with a FATAL ERROR : class Message { public function greet(User $user): string { return \"Welcome, {$user->name}!\"; } public function greet(Contact $contact): string { return \"Welcome, {$contact->displayName}!\"; } } # FATAL ERROR - Cannot redeclare Message::greet() As we've learned though, Elixir allows for pattern matching across multiple function clauses with the same name, where you can define the various shapes of data that a function can accept: defmodule Message do def greet(%User{} = user) do \"Welcome, #{user.name}!\" end def greet(%Contact{} = contact) do \"Welcome, #{contact.displ",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://jesseleite.com/2026/pattern-match-made-in-heaven",
+      "title": "Pattern Match Made in Heaven",
+      "description": "In most languages, = is merely an assignment operator. In Elixir , = is actually called the match operator , and it's one of the first things you'll learn in Elixir that might just completely rewire your brain! Of course, we can still use = for basic assignment: name = \"Jesse\" But what's actually happening here is that Elixir is matching the left side against the right side, binding matched variables along the way. This becomes powerful when you start matching against more complex data structures: {:ok, value} = {:ok, 42} # value is now 42 {:error, reason} = {:error, \"not found\"} # reason is now \"not found\" This is not unlike basic destructuring in PHP or JS: const [status, value] = [\"ok\", 42]; Except in JS, a failed destructure silently gives you undefined , not to mention both PHP and JS are quite limiting when it comes to what you can do with destructuring. Elixir's pattern matching is on a whole different level, because Elixir also asserts the shape . For example, when using the =",
+      "date": "2026-02-28"
+    },
+    {
+      "link": "https://jesseleite.com/2025/the-glorious-pipe-operator",
+      "title": "The Glorious Pipe Operator",
+      "description": "One of the first game-changing features people learn about in functional programming is the pipe operator, which allows us to pass and transform data fluently through a pipeline. In Elixir , the |> operator simply takes the result of an expression on the left side, and passes it as the first argument to the next function on the right side: names |> Enum.sort() |> Enum.uniq() This is essentially equivalent to passing the output of sort() directly into uniq() : Enum.uniq(Enum.sort(names)) The most obvious benefit of the pipeline is that it restructures nested funtions from an inside-out to a much more readable left-to-right, or even top-to-bottom fashion: title |> String.trim() |> String.downcase() |> String.replace(\" \", \"-\") It also eliminates the need for creating temporary variables, and helps with debugging and refactoring, etc. If you're coming from Laravel, you're probably familiar with Laravel's fluent collection and string helpers: str($title) ->trim() ->lower() ->replace(\" \", \"-",
+      "date": "2025-09-22"
+    }
+  ]
+}

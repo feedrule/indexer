@@ -1,0 +1,23 @@
+{
+  "url": "https://darrendevitt.com/feed/",
+  "posts": [
+    {
+      "link": "https://darrendevitt.com/12-referential-integrity-taken-for-granted/",
+      "title": "#12. Referential integrity taken for granted",
+      "description": "POST an Observation with a subject of Patient/123 and you’d expect the FHIR server to check that Patient 123 exists. Not all servers do. Some will accept the Observation and return a 201 status, even if that Patient has never existed. This is referential integrity, and not every FHIR server enforces it. A CapabilityStatement can say whether it does, through referencePolicy , but few people look. Some servers do not populate this element at all, and you have to work out the policy through trial and error. I’ve worked with teams who never checked this, assuming referential integrity was the default when it wasn’t. When the server doesn’t enforce it, the work falls to the implementation team. If they don’t manage it in code, invalid data can go into the server without any errors being thrown. POST requests are the obvious risk, but PUT requests are just as exposed. A bug in an update can point a reference at a resource that does not exist or has been deleted, and the server accepts it. DE",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://darrendevitt.com/63-using-polling-instead-of-subscriptions/",
+      "title": "#63. Using polling instead of Subscriptions",
+      "description": "Most FHIR servers support Subscriptions. A small number do not, and not every server supports every channel. When an app needs to know that something has changed, such as ServiceRequests marked as completed or an Encounter that’s finished , the alternative is polling. The app runs the same search query every few minutes and looks for what’s different. Teams choose polling for a number of reasons. A previous vendor didn’t support Subscriptions, so they assume this one won’t either. They don’t know how Subscriptions work. They don’t want to build what’s needed to receive notifications – a rest hook endpoint, retry monitoring and handling for failed notifications. Or their solution is on-prem and can’t expose an endpoint, and they don’t realize Subscriptions also support websockets.Where Subscriptions are an option, they’re almost always the better choice. Polling can mean a significant delay in finding out that something has happened – it’s far from real-time. Each poll requires a search",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://darrendevitt.com/71-inconsistent-canonical-urls/",
+      "title": "#71. Inconsistent canonical URLs",
+      "description": "Every conformance resource you create has a canonical URL. Profiles, extensions, ValueSets, CodeSystems and SearchParameters are all identified by their url . Identifier systems work in much the same way (not always, but often enough). That URL is the resource’s identity. Change it, and as far as FHIR is concerned you have a different resource. Decisions about canonical URLs get made throughout the project’s life cycle, from start to finish. Problem is, over the lifetime of a project many things change. The product gets renamed, sometimes more than once. The old name was in the URL. New resources get the new name, existing resources stay the same, because changing them means changing every app that uses them. New hires pick http or https out of habit or because they think it’s best practice. Linters brought in late in the day force “corrections” to URLs that have to be reversed later. Sometimes the URL sits on a domain or subdomain that the product team doesn’t own or have control over",
+      "date": "2026-12-05"
+    }
+  ]
+}

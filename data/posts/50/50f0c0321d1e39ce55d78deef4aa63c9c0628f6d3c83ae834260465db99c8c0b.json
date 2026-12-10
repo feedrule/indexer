@@ -1,0 +1,23 @@
+{
+  "url": "http://youdidwhatwithtsql.com/feed.xml",
+  "posts": [
+    {
+      "link": "http://www.youdidwhatwithtsql.com/kubernetes-pod-curl-get-secrets",
+      "title": "Get Kubernetes Pod secrets with curl and the Service Account token",
+      "description": "Here’s a simple explainer for how to access secrets a Kubernetes Pod is allowed to access with its default service account. curl --header \"Authorization: Bearer $( cat /var/run/secrets/kubernetes.io/serviceaccount/token ) \" --cacert /var/run/secrets/kubernetes.io/serviceaccount/ca.crt https://kubernetes/api/v1/namespaces/restricted/secrets –header - We set an Authorization header with the token for the service account. –cacert - We also use the ca.crt file provided by the serviceaccount secret kubernetes - The host part of the url is the Kubernetes API service. You could also use the service ClusterIP if DNS isn’t working. restricted/ - This part of the path is the namespace you wish to access secrets/ - This is the object type you want to access To get a specific secret by name… curl --header \"Authorization: Bearer $( cat /var/run/secrets/kubernetes.io/serviceaccount/token ) \" --cacert /var/run/secrets/kubernetes.io/serviceaccount/ca.crt https://kubernetes/api/v1/namespaces/restricted",
+      "date": "2026-01-27"
+    },
+    {
+      "link": "http://www.youdidwhatwithtsql.com/kubernetes-kubectl-apply-vs-create",
+      "title": "kubectl apply Vs kubectl create",
+      "description": "What’s the difference between kubectl apply and kubectl create ? There’s already a whole bunch of good explainers… Difference Between kubectl apply and kubectl create Obligatory Stackoverflow thread YouTube Explainer But what, for example, assuming none of the K8s resources defined in the file exist, would the difference between… kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/tigera-operator.yaml and kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.2/manifests/tigera-operator.yaml be? We should end up with the same result right? Sadly, this is not the case. The apply command will result in a failed deployment and report the following error… ` The CustomResourceDefinition “installations.operator.tigera.io” is invalid: metadata.annotations: Too long: must have at most 262144 bytes ` There’s a Github thread going into detail about this but basically kubectl apply should not be used as it was not designed to handle la",
+      "date": "2025-03-02"
+    },
+    {
+      "link": "http://www.youdidwhatwithtsql.com/kubernetes-cka-cmd-shortcuts",
+      "title": "CKA Exam Command Shortcuts",
+      "description": "Run these commands in your shell to make them available (or put in .bashrc )… Command Example Description alias k=kubectl - Create an alias for kubectl export do=\"--dry-run=client -o yaml\" k create deploy nginx --image=nginx $do Generate YAML for deployment without applying it export now=\"--force --grace-period 0\" k delete pod x $now Force delete a pod immediately These shortcuts can help speed up command execution during the CKA exam.",
+      "date": "2025-02-01"
+    }
+  ]
+}

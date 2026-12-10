@@ -1,0 +1,23 @@
+{
+  "url": "https://pkisensee.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://pkisensee.wordpress.com/2025/12/16/enable-range-based-for-loops-on-your-c-classes/",
+      "title": "Enable Range-Based for Loops on Your C++ Classes",
+      "description": "Range-based for loops make C++ code safer and more concise. Here’s an example using a std::vector of Song objects. std::vector<Song> songs; for( const auto& song : songs ) { song.play(); } You can — and should — enable your own container-like classes to support range-based for loops. Just add begin() and end() methods to your class that return iterator-style objects that support increment, dereferencing, and comparison. Provide begin() and end() For instance, suppose you have a Playlist that stores Songs: class Playlist { private: using Songs = std::vector<Song>; Songs songs_; public: void Add(const Song&); }; Supporting range-based for loops is as easy as adding the begin() and end() methods, because you can leverage built-in std::vector iterators. class Playlist { private: using Songs = std::vector<Song>; Songs songs_; public: void Add(const Song&); Songs::iterator begin() noexcept { return songs_.begin(); } Songs::iterator end() noexcept { return songs_.end(); } }; Playlist playlist",
+      "date": "2025-12-16"
+    },
+    {
+      "link": "https://pkisensee.wordpress.com/2025/12/11/taking-charitable-giving-to-the-next-level/",
+      "title": "Taking Charitable Giving to the Next Level",
+      "description": "This year I became a convert to donor advised funds (DAFs). Here’s why. We love to give to our favorite causes. It’s common for us to sell ETFs or stocks and give the proceeds away. We’ve avoided giving stock directly because smaller nonprofits struggle to deal with equities. A donor advised fund allows you to set aside money that will be used for charitable giving. The biggest financial advantage to a DAF is that capital gains tax doesn’t apply when you contribute to the fund. If you have assets like stocks, mutual funds or ETFs that have significantly appreciated, this is a huge win. Using the money is in your donor advised fund, you initiate grants to your favorite charities. Other DAF benefits: DAF accounts can be invested, and any growth is also tax free, so more money goes to charities. DAFs allow you to schedule recurring grants or make anonymous grants. There’s a single place to manage all of your donations. You get one charitable receipt for the money you contribute to the DAF",
+      "date": "2025-12-11"
+    },
+    {
+      "link": "https://pkisensee.wordpress.com/2025/09/26/an-ai-refactoring-success-story/",
+      "title": "An AI Refactoring Success Story",
+      "description": "In a recent project, I had two overloaded C++ resize() methods in a templated class. The first method called the second: void resize( size_type count ) // fill new slots with default T { return resize( count, T{} ); // calls the method below } void resize( size_type count, const T& value ) // fill new slots with value { if ( count == size() ) // nothing to do return; if ( count < size() ) // shrink { // ... shrink code ... return; } while ( size() != count ) // grow { emplace_back( value ); // note: value is only used if we get here } } This all seemed reasonable until I noticed that the first resize() always creates a temporary T object, but that object is only used by the second resize() if it gets to the last line, which happens less than half the time. That’s wasteful, and could be costly. AI to the rescue. I used Claude. It proposed a number of solutions, including duplicating the code, which is what I wanted to avoid. However, it also proposed the following solution using lambdas",
+      "date": "2025-09-26"
+    }
+  ]
+}

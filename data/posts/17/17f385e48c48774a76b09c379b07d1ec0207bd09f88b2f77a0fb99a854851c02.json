@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.kaving.me/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.kavin.me/blog/tuning-llvms-slp-vectorizer-cost-model/",
+      "title": "Tuning LLVM's SLP Vectorizer Cost Model",
+      "description": "Similar to my last post, this writeup covers how I solved a performance regression on LLVM by analyzing a benchmark from a RISCV target. TLDR A recent LLVM patch introduced ordered vector reductions to replace a chain of scalar fadds, but it triggered a performance regression on a benchmark by failing to account for cost of building the initial vector per iteration . This in turned caused unprofitable code to be deemed “profitable.” PR , Issue The Regression Looking at Igalia’s LNT instance for the BPI-F3, I noticed this particular benchmark with a delta of 89%. Specifically, there was an increase in ~26% issued instructions and a ~48% increase in cycles. I have attached two more pictures right below, with the first one being the assembly of a basic block from the older build and the corresponding assembly from the newer build. Info Bn here refers to Billions of cycles. This basic block is basically taking twice as many cycles to execute. We can see that that newer build of LLVM is per",
+      "date": "2026-05-24"
+    },
+    {
+      "link": "https://blog.kavin.me/blog/tracking-down-a-25-regression-on-llvm-risc-v/",
+      "title": "Tracking down a 25% Regression on LLVM RISC-V",
+      "description": "Similar to the previous post, this post covers my analysis of a benchmark on RISC-V targets. Unlike the previous post, I was able to land a patch to eliminate the performance gap to GCC (for this benchmark)! TLDR A recent LLVM commit improved isKnownExactCastIntToFP to fold fpext(sitofp x to float) to double into a direct uitofp x to double cast, but this inadvertently broke a downstream narrowing optimization in visitFPTrunc that relied on the fpext to narrow a double to float, causing a ~24% performance regression on RISC-V targets, where fdiv.d (33 cycle latency) was emitted instead of fdiv.s (19 cycle latency). My fix extends getMinimumFPType with range analysis to recognize that fptrunc(uitofp x double) to float can be reduced to uitofp x to float , restoring the narrowing optimization. Analysis I was looking at Igalia’s site comparing the performance of LLVM to GCC on RISCV targets, and I noticed this particular benchmark . As shown in the image below, LLVM requires about ~8% mor",
+      "date": "2026-04-09"
+    },
+    {
+      "link": "https://blog.kavin.me/blog/analysing-a-benchmark-on-llvm-riscv/",
+      "title": "Analysing a Benchmark on LLVM RISCV",
+      "description": "This was my attempt at improving a benchmark on LLVM RISCV. Unfortunately, the solution to this problem is kind of out of my league. But the attempt does make for a good blog post. Introduction Recently, I found this blog post by Luke Lau, in which he shows how he was able to make improvements to the middle-end (and ultimately the generated code) in LLVM, resulting in better performance for RISC-V targets on LLVM. He does this by comparing the assembly of LLVM and GCC with the llvm test suite and analysing the cases where LLVM falls behind. I found this whole process of looking at assembly and figuring out where the root issue to be very interesting, and this blog goes over my first thorough attempt at this. I should also note that the company Igalia hosts these benchmarks, and runs periodic updates. You can take a look and see how LLVM compares to GCC on certain RISCV targets. Code Analysis This link will take you to the benchmark, but I have pasted the relevant assembly in the sectio",
+      "date": "2026-04-05"
+    }
+  ]
+}

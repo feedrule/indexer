@@ -1,0 +1,23 @@
+{
+  "url": "https://steve.dignam.xyz/feed.xml",
+  "posts": [
+    {
+      "link": "https://steve.dignam.xyz/2026/09/28/surprises-in-postgres-semantics/",
+      "title": "Surprises in Postgres SQL",
+      "description": "Overview Postgres has a lot of features and behavior that’s not obvious, which I’ve been encountering as I build out Squawk . Aliases Don’t Mask Extra Columns If the table alias has fewer columns than the source table, the extra columns are still passed through. with t as ( select 1 a , 2 b , 3 c ) select * from t as u ( x , y ) | x | y | c | | -- | -- | -- | | 1 | 2 | 3 | We renamed a and b , but c remains untouched. Table or Column? select u from u ; We don’t actually know whether u in the select clause above is a table or a column. If the table u has a column u : create table u ( u text ); Then we’re selecting a column. But if the table doesn’t have a column named u : create table u ( a text ); Then we’re selecting the table itself as a row. | u | | ------- | | (1,2,3) | Function Call Expression and Column Calling There are multiple ways to call functions and select columns in Postgres. With a table like: create table t ( a text ); We can query column a as we might expect: select a",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://steve.dignam.xyz/2026/03/20/lsp-types-and-rust/",
+      "title": "LSP Types & Rust",
+      "description": "Squawk’s language server uses lsp-types , which provides serde-friendly types for the Language Server Protocol (LSP). This avoids us having to implement a lot of boilerplate. Before: A Manual Approach One of the provided types is SelectionRangeRequest , which is used for expanding and shrinking selections in editors. It’s defined in lsp-types as: pub enum SelectionRangeRequest {} impl Request for SelectionRangeRequest { type Params = SelectionRangeParams ; type Result = Option < Vec < SelectionRange >> ; const METHOD : & 'static str = \"textDocument/selectionRange\" ; } This type has the parameters, return type, and method name included in it. Originally Squawk handled this request in the server as: match req .method .as_ref () { SelectionRangeRequest :: METHOD => { handle_selection_range ( & connection , req , & system ) ? ; } _ => (), } fn handle_selection_range ( connection : & Connection , req : lsp_server :: Request , system : & impl System , ) -> Result < () > { let params : Select",
+      "date": "2026-03-21"
+    },
+    {
+      "link": "https://steve.dignam.xyz/2026/03/01/go-to-definition-affordances/",
+      "title": "Go to Definition Affordances",
+      "description": "TypeScript and Rust-Analyzer support a handful of quality of life, code navigation improvements. For example, if you try to go-to-definition on a variable in your IDE, but end up clicking the trailing comma, it still navigates to the variable. let a = 10 // ^ go-to-def destination foo ( a , b ) // ^ go-to-def source We’ll cover additional features below. TypeScript JSX In the following example, go-to-def works even though we’re trying to access the trailing } . function Foo () { const [ state , setState ] = useState () // ^ go-to-def destination return < Bar value = { state } onChange = { setState } /> // ^ go-to-def source } Switch case Go-to-def on the case or default keywords in a switch statement navigates to the switch keyword. switch ( x ) { // ^ go-to-def destination case \" Foo \" : return 1 case \" Bar \" : // ^ go-to-def source return 2 case \" Buzz \" : return 3 default : // ^ go-to-def source return 4 } Const, Let, Function Go-to-def on const , let or function in a variable or fu",
+      "date": "2026-03-01"
+    }
+  ]
+}

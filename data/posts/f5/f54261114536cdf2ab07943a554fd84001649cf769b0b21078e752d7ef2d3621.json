@@ -1,0 +1,23 @@
+{
+  "url": "https://quanttype.net/index.xml",
+  "posts": [
+    {
+      "link": "https://quanttype.net/p/code-review-autumn-2026/",
+      "title": "Code review, autumn 2026",
+      "description": "By autumn, I mean northern-hemisphere autumn, when this was written. At work, we’re talking about code review. Coding agents make it easy to produce so much code 1 that it’s difficult for the reviewers to keep up. Review agents 2 are now starting to produce reviews that are at least half-decent. This leads to questions: what are we trying to achieve with code review? It’s a great question but it leads to you to top-down approach to designing your software development process. In this post, I’m going to ignore it and instead gesture towards a bottom-up way. On what even is review When we talk about reviews, two things get mixed up: Does a human need to review the code produced by an LLM or a coding agent at all? Do we need the practice known as code review where a second 3 human reviews the code? If you answer the second question with a no, do you think humans need to collaborate on code anymore at all? Does pair programming still make sense? On the meta The daily work of software devel",
+      "date": "2026-10-08"
+    },
+    {
+      "link": "https://quanttype.net/p/perfect-dockerfile-for-rust-backends/",
+      "title": "Perfect Dockerfile for Rust backends",
+      "description": "Do you have a backend service implemented in Rust that you’re going to deploy in a Docker container? Not sure how to write the Dockerfile? Start by copy-pasting the one below. # Customization point: set the name of the binary built by Cargo. ARG BINARY_NAME = app FROM rust:1-trixie AS chef RUN --mount = type = cache,target = /usr/local/cargo/registry \\ --mount = type = cache,target = /usr/local/cargo/git/db \\ cargo install --locked cargo-chef WORKDIR /build FROM chef AS planner COPY . . RUN cargo chef prepare --recipe-path recipe.json FROM chef AS builder ARG BINARY_NAME RUN mkdir -p /empty # cargo-chef magic happens here: we build dependencies based only on `recipe.json`, # so changes to source files do not retrigger dependency build COPY --from = planner /build/recipe.json recipe.json RUN --mount = type = cache,target = /usr/local/cargo/registry \\ --mount = type = cache,target = /usr/local/cargo/git/db \\ --mount = type = cache,target = /build/target \\ cargo chef cook --release --reci",
+      "date": "2026-04-24"
+    },
+    {
+      "link": "https://quanttype.net/p/nordic-pgday-2026/",
+      "title": "What I learned at Nordic PGDay 2026",
+      "description": "This week I attended Nordic PGDay 2026 . It’s a one-day PostgreSQL conference that travels between Stockholm, Copenhagen, Oslo, and Helsinki. I don’t know much about PostgreSQL, but since I like databases and the event was close by, I thought I’d pop in. It’s pretty nice to take a tram to a conference instead of an airplane. In this post, I want to share a few things that I learned at the conference. Ants Aasma gave a talk about fixing lock contention in OLTP . He gave a bunch of suggestions for minimizing transaction length such as batching transactions on the application side and using stored procedures to avoid network roundtrips between SQL statements. He had prototyped “eventual durability” for PostgreSQL. Normally PostgreSQL holds lock for a write transaction until the write has been flushed to the disk. Ants’s idea was to release the lock without waiting for the flush so that the next transaction could acquire the lock and start the work speculatively. The first transaction woul",
+      "date": "2026-03-29"
+    }
+  ]
+}

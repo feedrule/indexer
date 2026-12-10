@@ -1,0 +1,23 @@
+{
+  "url": "https://anothermysqldba.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://anothermysqldba.blogspot.com/2026/03/does-every-pxc-node-need-xtrabackup.html",
+      "title": "Does Every PXC Node Need XtraBackup Installed?",
+      "description": "One question that surfaces regularly in the Percona forums: Does every node in a Percona XtraDB Cluster (PXC) need to have XtraBackup installed? It's a fair question, especially when managing a mixed environment or trying to minimize the software footprint on certain nodes. Here is what the actual mechanics and testing confirm. The Short Answer (But Read On) It depends on what you want that node to do. The nuance matters quite a bit here, so it is worth walking through how State Snapshot Transfer (SST) works in PXC and why XtraBackup's presence — or absence — on a given node is significant. A Quick Refresher on SST in PXC When a new node joins a Percona XtraDB Cluster, or when an existing node has been down long enough that Incremental State Transfer (IST) is no longer possible, the cluster performs a State Snapshot Transfer (SST) . This is essentially a full data copy from a donor node to the joiner node. PXC supports multiple SST methods, configured in my.cnf : [mysqld] wsrep_sst_met",
+      "date": "2026-03-01"
+    },
+    {
+      "link": "https://anothermysqldba.blogspot.com/2026/02/mysql-neo4j-for-ai-workloads-why.html",
+      "title": "MySQL + Neo4j for AI Workloads: Why Relational Databases Still Matter",
+      "description": "So I figured it was about time I documented how to build persistent memory for AI agents using the databases you already know. Not vector databases - MySQL and Neo4j. This isn't theoretical. I use this architecture daily, handling AI agent memory across multiple projects. Here's the schema and query patterns that actually work. The Architecture AI agents need two types of memory: Structured memory - What happened, when, why (MySQL) Pattern memory - What connects to what (Neo4j) Vector databases are for similarity search. They're not for tracking workflow state or decision history. For that, you need ACID transactions and proper relationships. The MySQL Schema Here's the actual schema for AI agent persistent memory: -- Architecture decisions the AI made CREATE TABLE architecture_decisions ( id INT AUTO_INCREMENT PRIMARY KEY, project_id INT NOT NULL, title VARCHAR(255) NOT NULL, decision TEXT NOT NULL, rationale TEXT, alternatives_considered TEXT, status ENUM('accepted', 'rejected', 'pen",
+      "date": "2026-02-22"
+    },
+    {
+      "link": "https://anothermysqldba.blogspot.com/2026/02/mysql-80-json-functions-practical.html",
+      "title": "MySQL 8.0 JSON Functions: Practical Examples and Indexing",
+      "description": "This post covers a hands-on walkthrough of MySQL 8.0's JSON functions. JSON support has been in MySQL since 5.7, but 8.0 added a meaningful set of improvements — better indexing strategies, new functions, and multi-valued indexes — that make working with JSON data considerably more practical. The following documents several of the most commonly needed patterns, including EXPLAIN output and performance observations worth knowing about. This isn't a \"JSON vs. relational\" debate post. If you're storing JSON in MySQL, you probably already have your reasons. The goal here is to make sure you're using the available tooling effectively. Environment mysql> SELECT @@version, @@version_comment\\G *************************** 1. row *************************** @@version: 8.0.36 @@version_comment: MySQL Community Server - GPL Testing was done on a VM with 8GB RAM and innodb_buffer_pool_size set to 4G. One housekeeping note worth mentioning: query_cache_type is irrelevant in 8.0 since the query cache",
+      "date": "2026-02-21"
+    }
+  ]
+}

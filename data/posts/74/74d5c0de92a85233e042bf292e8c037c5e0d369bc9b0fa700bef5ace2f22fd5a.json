@@ -1,0 +1,23 @@
+{
+  "url": "https://cyberstan.co.uk/feed/",
+  "posts": [
+    {
+      "link": "https://cyberstan.co.uk/vmxnet3-tso-overflow/",
+      "title": "Guest-to-host heap overflow via integer overflow in VMXNET3 TSO segmentation (CVE-2026-59346)",
+      "description": "September 2026 · ZDI-26-647 / CVE-2026-59346 (CVSSv3 9.3 vendor / 7.5 ZDI) · Fixed in VMware Workstation/Fusion 26H1u1 ( VMSA-2026-0007 ) Broadcom shipped a fix for a VMXNET3 TSO overflow last year, CVE-2025-41236 . The patch adds four bounds checks to the segmentation function. All four bound individual descriptor fields against a fixed ceiling, and none of them go anywhere near the multiply that actually decides how large the allocation is, so the same function still wraps a 32-bit product and still writes guest-controlled bytes off the end of a host heap buffer. I was working through emulated device models at the time, auditing the paths where a guest hands structured input to the host, which is how I came to be reading the VMXNET3 TSO segmentation code in the first place. The four bounds checks sitting in it are the CVE-2025-41236 patch, and it only takes reading what they actually compare to see that none of them touches the value the allocation is computed from. The short version",
+      "date": "2026-09-10"
+    },
+    {
+      "link": "https://cyberstan.co.uk/nginx-rce/",
+      "title": "15-year-old pre-auth nginx RCE across 13 call sites: two-pass capture clobbering (CVE-2026-42533)",
+      "description": "CVE-2026-42533 · Fixed in nginx 1.30.4 / 1.31.3 · Affected: nginx 0.9.6 through 1.30.3 (stable) and 1.31.2 (mainline) · NGINX Plus R33-R36 (fixed in R36 P7) and 37.0.0.1-37.0.2.1 (fixed in 37.0.3.1) · F5 Advisory · Reported by Stan Shaw A note for defenders If you run nginx with map directives that use regex patterns, and any regex capture source ( location , server_name , rewrite , or if blocks) produces captures ( $1 , $2 , named groups) that appear before a regex map variable in the same evaluated buffer, you are potentially affected. The order matters, because the capture reference has to be evaluated before the regex map variable for the clobber to produce a mismatch between passes. The list includes proxy_set_header , proxy_method , proxy_pass , fastcgi_param , uwsgi_param , scgi_param , grpc_set_header , return , add_header , rewrite , set , root , alias , access_log , and others. The capture reference and the map variable do not need to be in the same directive; separate direct",
+      "date": "2026-07-15"
+    },
+    {
+      "link": "https://cyberstan.co.uk/fuse-readdir-oob/",
+      "title": "Unprivileged root via an out-of-bounds write in the FUSE readdir cache (CVE-2026-31694)",
+      "description": "CVE-2026-31694 · Fixed in mainline ( 51a8de6 ), 20 April 2026, Cc: stable · Fixes 69e3455 · Latent since 69e3455 (2018) · Affected: v6.16 through the fix · Reported by Qi Tang and Zijun Hu · Fix authored by Samuel Page In October 2018 Miklos Szeredi added a readdir cache to FUSE, with a bounds check that asked whether a directory entry fits in the space left on the current page and never whether it fits in a page at all. That was fine, because FUSE_NAME_MAX was 1024 at the time and no entry could get anywhere near a page. In December 2024 Bernd Schubert raised FUSE_NAME_MAX to PATH_MAX for entirely unrelated reasons, in a different file, and updated the length checks he could see. He did not touch fs/fuse/readdir.c , because nothing anywhere records that a name-length ceiling three files away was the only thing keeping that check correct. What that combination produces is a controlled 24-byte write past the end of a kernel page, reachable by any unprivileged user on a stock desktop, wh",
+      "date": "2026-06-30"
+    }
+  ]
+}

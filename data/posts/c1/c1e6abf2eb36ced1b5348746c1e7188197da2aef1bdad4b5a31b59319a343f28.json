@@ -1,0 +1,23 @@
+{
+  "url": "https://emavan.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://van-ema.github.io/blog/2026/constant-time-rust-llvm-aliasing/",
+      "title": "Writing Constant-Time Rust Is Not Enough",
+      "description": "Compilers rewrite programs all the time. Rust code becomes MIR, MIR becomes LLVM IR, LLVM runs optimization passes, and eventually machine code comes out. The usual contract is simple: the optimized program should compute the same result as the original one, only faster or smaller. Constant-time cryptography asks for one more thing. It is not enough that the program returns the right value. It also matters which addresses the CPU touches while computing that value. Two executions can return the same answer and still behave differently in the cache. That creates an interesting question: Can Rust code look constant-time at the source level, but compile into a binary whose memory access pattern depends on a secret? The investigation starts from a standard constant-time selection idiom: load both candidate values first, then let the secret choose only between values already in registers. Then aliasing is made relevant, the optimized assembly is checked, and the timing behavior is measured.",
+      "date": "2026-06-07"
+    },
+    {
+      "link": "https://van-ema.github.io/blog/2025/mir-instrumentation/",
+      "title": "Rust MIR Instrumentation",
+      "description": "Instrumenting Rust MIR with a Custom Compiler Driver Rust’s Mid-level Intermediate Representation (MIR) is one of the most powerful—but least documented—extension points in the compiler. If you want to observe reference creation, track memory, or build dynamic analyses, MIR is usually the right layer. This post explains how to instrument Rust MIR in practice , focusing on three concrete questions: Which rustc APIs to use How to build a custom rustc driver How to link a runtime crate safely (even under LTO) All examples are based on a working multi-crate workspace. 1. Which rustc APIs to Use Nightly and rustc_private MIR instrumentation is not available on stable Rust. You must use nightly and opt into rustc’s internal APIs: #![feature(rustc_private)] extern crate rustc_driver ; extern crate rustc_interface ; extern crate rustc_middle ; extern crate rustc_mir_transform ; extern crate rustc_span ; The optimized_mir Query Rustc exposes MIR through queries . The most useful query for instr",
+      "date": "2025-12-14"
+    },
+    {
+      "link": "https://van-ema.github.io/blog/2025/provenance/",
+      "title": "(Rust) Pointers provenance is real",
+      "description": "Pointers are not integers and Rust made it very clear to everyone. Have you ever heard of pointer provenance? If not, don’t worry—you’re not alone. Even if you’ve been programming for 10 years, you might have never needed to think about it. But here’s the thing: provenance is a bit like those “apparent forces” in physics—it exists because we can observe its effects. And since it’s there, we need to define it to make sense of how things really work under the hood. So, where do we even start? How do we know pointer provenance exists, and how can we find it? Let’s break it down. Provenance in Rust The claim that “pointers are just integers” doesn’t hold up, as demonstrated by counterexample and explained in [RFC3559 of Rust])https://rust-lang.github.io/rfcs/3559-rust-has-provenance.html). But here’s the catch — while provenance exists, we haven’t really had a way to interact with it directly in our code. That changes with Rust 1.84. The stable release introduces new APIs that let develope",
+      "date": "2025-01-20"
+    }
+  ]
+}

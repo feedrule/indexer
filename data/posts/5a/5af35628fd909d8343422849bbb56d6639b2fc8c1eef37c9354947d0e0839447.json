@@ -1,0 +1,23 @@
+{
+  "url": "https://stephennimmo.com/feed/",
+  "posts": [
+    {
+      "link": "https://stephennimmo.com/2026/10/04/quarkus-4-beta-is-out/",
+      "title": "Quarkus 4 Beta is Out",
+      "description": "Quarkus 4.0.0.Beta1 dropped on October 1st, and the final release is planned for the end of November. I’ve been building Quarkus apps since the 1.x days, so I figured I’d kick the tires and give a quick take. Short version: there’s a lot to like here, but this is a big one. Plan accordingly. Tools Used Quarkus CLI (latest) Java 21 (more on that below) Podman An IDE (IntelliJ IDEA, VSCode) Kicking the Tires Let’s spin up a project against the beta using our trusty Quarkus CLI. I’m intentionally using the same stack I used in my Quarkus 3 REST API post, because I want to see what actually breaks for a real app, not a hello world. quarkus create app --wrapper --no-code \\ -P io.quarkus.platform:quarkus-bom:4.0.0.Beta1 \\ -x config-yaml,rest-jackson,hibernate-orm-panache,jdbc-postgresql,smallrye-health,micrometer-registry-prometheus \\ com.stephennimmo:quarkus4-review:0.0.1-SNAPSHOT cd quarkus4-review quarkus dev What I Like Java 21 is the new baseline. Good. Virtual threads become a first-cl",
+      "date": "2026-10-04"
+    },
+    {
+      "link": "https://stephennimmo.com/2026/08/05/quit-shifting-left-pipelines-as-a-service/",
+      "title": "Quit Shifting Left: Pipelines as a Service",
+      "description": "We’ve spent a decade telling developers to shift left. Own your builds. Own your tests. Own your security scanning, your SBOMs, your image signing. It sounded empowering, and for a while it was—but somewhere along the way “shift left” quietly became “shift everything onto the application team.” The result is ten teams each maintaining their own CI/CD pipeline, each reinventing the same build, and each accumulating their own subtle divergence from everyone else. That isn’t empowerment; it’s a tax. So you have ten development teams, and every one of them needs a CI/CD pipeline. They’re all doing roughly the same thing—cloning a repo, building an artifact, running tests, baking a container image, and pushing it to a registry. The naive instinct is to hand each team a pipeline and let them maintain it. Six months later you have ten subtly different pipelines, ten different opinions about how to tag an image, and a platform team that spends its days answering “why does my build work but the",
+      "date": "2026-08-05"
+    },
+    {
+      "link": "https://stephennimmo.com/2026/08/02/your-cluster-name-is-not-your-environment/",
+      "title": "Your Cluster Name Is Not Your Environment",
+      "description": "So you’re about to stand up a fleet of OpenShift clusters. Hub clusters for preproduction and production. A services cluster for your registry and pipelines. Workload clusters for dev, test and prod. Before you provision a single node, you have to answer a question that feels like a bikeshed but absolutely is not: what do you name everything? I say it’s not a bikeshed because cluster names don’t stay put in one tidy place. They get baked into DNS, into TLS certificate SANs, into kubeconfig server URLs, into your ACM ManagedCluster objects, and into your ArgoCD cluster secrets. Once your workloads and pipelines start referencing those names, changing them is a genuinely miserable afternoon. The name you pick on day one is a name you’re going to live with for a long time. This post is about naming a multi-cluster fleet, but really it’s about one decision that matters more than all the rest: whether your environment is a cluster name or a cluster label. I’ll also walk through a tempting s",
+      "date": "2026-08-02"
+    }
+  ]
+}

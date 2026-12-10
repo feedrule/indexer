@@ -1,0 +1,23 @@
+{
+  "url": "https://gary-nebbett.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://gary-nebbett.blogspot.com/2026/11/windows-performance-analyzer-graphing.html",
+      "title": "Windows Performance Analyzer graphing of TCP/IP events",
+      "description": "When a trace file being analyzed by Windows Performance Analyzer (WPA) contains events from the Microsoft-Windows-TCPIP provider, the “Communications” category in the WPA Graph Explorer contains a “Tcpip Events” group consisting of six graphs. There seems to be very little on-line information about these graphs (I found none), but there are both subtleties of interpretation that it might be useful to understand and errors in the parsing of some events. What follows is a discussion of each graph. Throughput over Time The “Throughput over Time” graph uses just 4 of the over 600 event types defined by the Microsoft-Windows-TCPIP provider: TcpDataTransferSend, TcpDataTransferReceive, UdpEndpointSendMessages and UdpEndpointReceiveMessages. The default Graph Configuration (show as per second value) seems to exaggerate variability in the throughput, but this is partly just an artefact of the calculation of “per second” values: Changing the Graph Configuration to “Cumulative over time” gives a",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://gary-nebbett.blogspot.com/2026/06/windows-processor-power-management.html",
+      "title": "Windows Processor Power Management Information from Crash Dumps and ETW Traces",
+      "description": "The starting point for my interest in this topic was the analysis of a DPC_WATCHDOG_VIOLATION bugcheck, reported in a Microsoft Q&A forum. The top of the stack at the time of the crash looked like this: nt!KeBugCheckEx nt!KeAccumulateTicks nt!KiUpdateRunTime nt!KiUpdateTime nt!KeClockInterruptNotify nt!HalpTimerClockInterrupt nt!KiCallInterruptServiceRoutine nt!KiInterruptSubDispatchNoLockNoEtw nt!KiInterruptDispatchNoLockNoEtw nt!KeFlushMultipleRangeTb I recognized nt!KeFlushMultipleRangeTb as a routine that uses the Inter-Processor Interrupt (IPI) mechanism to communicate/coordinate with all of the other processors and a spin loop (including the “pause” instruction) to wait for replies. The debugger “!ipi” command showed that the processor that initiated the crash was waiting on IPI replies from 20 of the 24 (logical) processors in the system. The debugger “!running –I –t” command reported “Idle Processors: (000000000000080c)” and could only retrieve stack traces from two processors",
+      "date": "2026-06-24"
+    },
+    {
+      "link": "https://gary-nebbett.blogspot.com/2026/03/the-mechanics-of-memory-analysis-using.html",
+      "title": "The mechanics of Memory Analysis using Windows Performance Analyzer and Recorder (WPA/WPR)",
+      "description": "When investigating the behaviour of a Windows system, I often use a combination of crash/memory dumps and Event Tracing for Windows (ETW): dumps to view the state and ETW to view the temporal development of a system. I often use WPR (and other trace controllers), WPA, cdb/WinDbg and homebrew tools to view and manipulate the captured data. One area that I had hitherto never explored was most of the “Memory” analysis graphs in WPA – especially the “Resident Set” and “Reference Set” graphs. My intention is to describe the mechanics of using ETW events to generate the “Resident Set” and “Reference Set” graphs rather than how to interpret the resulting graphs from a memory performance perspective. Resident Set The Resident Set graph, in particular, displays “state” information which I would normally have obtained in a list-like form from a dump file; it was the data manipulation abilities of WPA (grouping, sorting, collapsing, etc.) that made it interesting to me, but I wanted to know what",
+      "date": "2026-03-04"
+    }
+  ]
+}

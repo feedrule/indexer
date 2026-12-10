@@ -1,0 +1,23 @@
+{
+  "url": "https://nilesh-agarwal.com/rss/",
+  "posts": [
+    {
+      "link": "https://nilesh-agarwal.com/beyond-lazy-pulling-why-signal-driven-prewarming-is-better-for-gpu-cold-starts/",
+      "title": "Beyond Lazy Pulling: Why Signal-Driven Prewarming Is Better for Cold Starts",
+      "description": "Container image cold starts remain a major challenge in serverless GPU infrastructure. Inference images often contain gigabytes of CUDA libraries, PyTorch dependencies, compiled kernels, and runtime binaries, even though applications may access only a fraction of that data during startup. Nydus addresses this through lazy loading, while Dragonfly accelerates distribution using peer-to-peer caching. Both are useful optimizations. But they raise a more fundamental question: If we know which workloads are about to run, why wait until they start to fetch the data they need? Lazy loading shifts cold-start costs rather than eliminating them Traditional container runtimes download and extract image layers before starting a container. Nydus improves this by fetching filesystem data on demand. This significantly reduces the upfront image-pulling time. However, the data still needs to be fetched eventually. With Nydus + Dragonfly, the container process can start sooner because it does not wait f",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://nilesh-agarwal.com/making-gpu-snapshot-and-restore-faster-2/",
+      "title": "Making GPU Snapshot and Restore Faster",
+      "description": "GPU snapshotting reduces inference cold starts by restoring an initialized process instead of loading weights, initializing CUDA, and rebuilding runtime state on every startup. For Qwen2.5-14B on vLLM, the checkpoint is roughly 56 GB. At that size, extra copies and serial reads become expensive quickly. Design pod-snapshotter separates orchestration from execution. The manager handles the Kubernetes lifecycle, while the node agent performs checkpoint and restore operations on the host. The original paths were: Snapshot: Manager → Kubelet API → containerd → runc → CRIU → TAR Restore: Manager → Placeholder Pod → Node Agent → runc restore Snapshot creation used kubelet's checkpoint API, which ultimately returned a tar archive. Restore already followed a different path because kubelet has no equivalent restore endpoint. The manager creates a placeholder pod for GPU allocation, networking, volumes, and other Kubernetes-managed state, and the node agent restores the process into it. A ~56 GB",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "https://nilesh-agarwal.com/making-ai-argue-with-itself/",
+      "title": "Making AI Argue With Itself",
+      "description": "I've been running background agents overnight, queuing up a list of tasks before bed, and waking up to pull requests in the morning. The code works. But then I spent half the next day arguing with the agent about edge cases, error handling, and structural decisions it made at 3 AM. That kept bugging me a lot. When I write code myself, I have a mental checklist. Am I handling errors? Are there edge cases I'm missing? Is this secure? With AI-generated code, I found myself spending more time reviewing than I saved generating. And the irony is: I was using one AI to write and then manually doing the adversarial thinking myself. That felt backwards. If AI can write code, why can't another AI try to break it? This is the core idea behind adversarial development. Instead of a single AI producing code and hoping for the best, you pit two models against each other — one builds, one attacks — and iterate until the code converges on something solid. The builder has to satisfy the attacker. The at",
+      "date": "2026-05-25"
+    }
+  ]
+}

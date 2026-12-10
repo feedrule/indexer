@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.p-y.wtf/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.p-y.wtf/new-roots-same-square",
+      "title": "New roots, same Square",
+      "description": "Exactly one year ago, after 12 years in San Francisco, I moved back to France. Life since has been a whirlwind: selling the condo, moving a container overseas, rediscovering French culture (I had to relearn to say \"Bonjour\" before talking to anyone), finding a school for the kids, buying a house, renovating it, and finally settling in. Recently I retold the story of how that came to be and I realized I never shared that in writing, so there you go. The decision In 2013 I joined Square and moved from Paris to San Francisco ( story here ). In 2021, when our second kid was born, my wife and I agreed that we would move back to France so that our kids could grow up close to their cousins & grandparents. We gave ourselves a deadline: 4 years later, when our first born would reach 1st grade (CP in France, when kids learn to read). LeakCanary contingency I assumed this would mean the end of my time at Square, and I'd need to find something else to do. One of my silly ideas was to sell backend",
+      "date": "2026-07-02"
+    },
+    {
+      "link": "https://blog.p-y.wtf/parallelism-with-android-sqlite",
+      "title": "Parallelism with Android SQLite",
+      "description": "The SQLDelight documentation provides this example: val players: Flow<List<HockeyPlayer>> = playerQueries.selectAll() .asFlow() .mapToList(Dispatchers.IO) This looks reasonable, right? In the Square Point Of Sale application, we recently discovered that using Dispatchers.IO to run SQLite queries could slow down other application tasks. Let’s dig into SQLite Android internals! Single connection On Android, by default SQLite can open at most one connection per database (source: SQLiteConnectionPool.java ). This means that at most one thread at a time can run an SQL query. If you run two SQLite queries on the same database in parallel using Dispatchers.IO , one thread will block while the other thread is running its query, and your application will consume two threads from the Dispatchers.IO pool. The first thread will be held for the duration of the first query. The second thread will be held for the duration of the first + the second query , as it will first wait for the first thread to",
+      "date": "2025-02-05"
+    },
+    {
+      "link": "https://blog.p-y.wtf/rendering-the-java-heap-as-a-treemap",
+      "title": "Rendering the Java heap as a Treemap",
+      "description": "Exploring heap dumps I have investigated many heap dumps over the years, and I usually switch back and forth between two tools: YourKit Java Profiler to poke around the heap and look for interesting things (ask your company to buy a license!) Shark when I'm trying to perform more complex aggregation questions or queries that YourKit can't answer easily. Side quest: Shark + Graphviz I wanted to show off how the Shark APIs allow you to explore the heap graph in any way you want, so I wrote a Kotlin script that explores & render the view hierarchy of any activity in the heap. It leverages Shark to locate activity instances, traverses all view & view array references via a Breadth First Traversal , then generates a Graphviz .dot file and executes a Graphviz command. I shared it as a gist, it’s fairly short, go check it out ! val visitedObjectIds = traverseReferenceGraph(traversalRoots) { sourceObject -> referenceReader.read(sourceObject).mapNotNull { reference -> val targetObject = graph.f",
+      "date": "2024-09-25"
+    }
+  ]
+}

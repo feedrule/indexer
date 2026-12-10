@@ -1,0 +1,23 @@
+{
+  "url": "https://jcbhmr.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://jcbhmr.com/2026/04/07/any-string-autocomplete-ts/",
+      "title": "‘“one” | “two” | string’ autocomplete TypeScript trick",
+      "description": "Have you ever wanted to suggest some strings but still allow any string? Like \"GET\" | \"POST\" | string ? But then it just doesn't work like you want it to? [TypeScript playground link] // Note how '\"GET\" | \"POST\" | string' gets reduced to just \"string\" since it's the // broadest type of the intersection? That's expected behaviour. type HTTPMethod = \" GET \" | \" POST \" | string // ^? // ^ This should be \"string\" function doHTTP ( method : HTTPMethod ): void { console . log ( method ) // ^? // ^ This should be \"(parameter) method: string\". } doHTTP ( \"\" ) // ^ Press CTRL+SPACE here to try and get autocomplete. You should get nothing. From the compiler's point of view, this is just a very fancy way of writing string . By the time we're looking for suggestions at [HTTPMethod], all the literals are lost. — microsoft/TypeScript#29729 The trick is to fool the type checker into thinking that the | string part of the union type is magically (somehow?) different than the type of the literals -- th",
+      "date": "2026-04-07"
+    },
+    {
+      "link": "https://jcbhmr.com/2025/12/19/node-platform-arch-values/",
+      "title": "Node.js platform/arch possible values",
+      "description": "The official Node.js docs (v25.2.1) say that process.platform can be 'aix' | 'darwin' | 'freebsd' | 'linux' | 'openbsd' | 'sunos' | 'win32' and process.arch can be 'arm' | 'arm64' | 'ia32' | 'loong64' | 'mips' | 'mipsel' | 'ppc64' | 'riscv64' | 's390' | 's390x' | 'x64' . That's not quite true. This is my chronicle for future me. TL;DR: node:process platform & node:os platform() : \"netbsd\" , \"os390\" , \"win32\" , \"darwin\" , \"sunos\" , \"freebsd\" , \"openbsd\" , \"linux\" , \"android\" , \"aix\" , \"os400\" , \"ios\" , \"openharmony\" , \"emscripten\" , \"wasm\" , \"wasi\" , \"cloudabi\" node:process arch & node:os arch() : \"s390x\" , \"arm64\" , \"arm\" , \"ia32\" , \"mipsel\" , \"mips\" , \"mips64el\" , \"ppc64\" , \"x64\" , \"riscv64\" , \"riscv32\" , \"loong64\" node:os machine() : x86_64 , ia64 , i386 , i486 , i586 , i686 , mips , alpha , powerpc , sh , arm , unknown on Windows; ppc64 or any uname -m value on Unix. node:process platform & node:os platform() The Node.js process object is defined across some C++ files as a global ob",
+      "date": "2025-12-19"
+    },
+    {
+      "link": "https://jcbhmr.com/2025/12/14/deno-build-possible-values/",
+      "title": "Possible platform/arch names in Deno.build & node:process",
+      "description": "I did some diving into what the possible values for these string enums are: Deno.build.os Deno.build.arch Deno.build.target node:process platform & node:os platform() node:process arch & node:os arch() node:os machine() Note that the node: -related values that I'm discussing are for Deno's Node.js API polyfills , not the Node.js' implementation of them. That's another deep dive that I might explore later. This is just Deno's platform/arch values -- where and how they are exposed to JS code. TL;DR: Deno.build.os is any possible OS name across all valid Rust targets Deno.build.arch is any possible arch name across all valid Rust targets Deno.build.target is any valid Rust target tuple process.platform is any possible OS name across all valid Rust targets but replace windows with win32 process.arch is \"x64\" | \"arm64\" | \"riscv64\" only ; it throws an Error when run on any other arch os.machine() is any possible arch name across all valid Rust targets but replace aarch64 with arm64 ⚠️ Rememb",
+      "date": "2025-12-14"
+    }
+  ]
+}

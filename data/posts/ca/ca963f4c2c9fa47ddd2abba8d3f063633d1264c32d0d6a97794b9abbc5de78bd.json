@@ -1,0 +1,23 @@
+{
+  "url": "https://himwant.org/rss.xml",
+  "posts": [
+    {
+      "link": "https://himwant.org/posts/ostep-redox-memory",
+      "title": "Memory Management in Redox - Pt. 1 Page Tables",
+      "description": "The final part of the Virtualisation section is Memory Management, I hope you know why we need virtualisation in memory; if not, read OSTEP! I have covered memory management in xv6 <a href=\"/posts/xv6-mem-management\">here</a>. As this topic is quite large, we are going to cover it in parts! Page Tables :::note The file we are going to discuss ( rmm/src/page/table.rs ) is abstracted over different archs, and the only differences (in this file) are the exact values of some data, so we are going to take x86_64 as an example when discussing these values. ::: Definition pub struct PageTable<A> { base: VirtualAddress, phys: PhysicalAddress, level: usize, phantom: PhantomData<A>, } We abstract the PageTable struct over arch A. base contains the start of the range of Virtual Addresses covered by this table. phys gives us the actual physical address of where this particular table is located. level , as evident by the name, stores the level of this table. Level 0 indicates leaf where the entries",
+      "date": "2026-09-20"
+    },
+    {
+      "link": "https://himwant.org/posts/ostep-redox-scheduler",
+      "title": "How does scheduling work on Redox?",
+      "description": "This is the second installment in my ongoing <a href=\"/series/ostep--redox\">series</a> where I read through \"Operating Systems: Three Easy Pieces\" and attempt to map its theoretical concepts directly to the Rust codebase of Redox OS. The first post covered the fundamental abstraction: a Context (or a thread). Chapters 5-6 cover the mechanisms: trap handlers, timer interrupts, and context switching. Although they might appear simple on the surface, the assembly-level mechanics required to safely cross the kernel/userspace boundary are a beast of their own. I am deferring that deep-dive for now, but I will circle back to trap handlers once I've mapped out the higher-level abstractions. Chapters 7-10 cover CPU scheduling, which I actually just spent the entire summer implementing for Redox. You can read the full architectural breakdown in this <a href=\"/posts/redox-eevdf\">post</a>, so I won't repeat myself here. On a personal note, I recently finished reading \"Slaughterhouse-Five\" and hav",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://himwant.org/posts/ostep-redox-intro",
+      "title": "OSTEP & Redox: Introduction & The Process",
+      "description": "Introduction Hi, I am Akshit Gaur. I recently finished my first ever \"internship\" over at Redox OS in the form of their Redox Summer of Code, a project that I am going to be forever grateful for. Redox OS is the reason I learned Rust, the reason I got obsessed with operating systems, and ultimately, the project that gave me my first shot at writing production kernel code. To further my learning, I have decided to read the Operating Systems: Three Easy Pieces book, and as I read through each chapter, I am going to try and document how Redox does it. Hopefully, it should help me in my journey along with providing documentation for Redox as well! The Process In Chapter 4, the authors introduce The Process, the fundamental abstraction of a running Program. In Unix or xv6, this is usually represented by a massive C struct called struct proc . Keep in mind that being an Open Source project with not a very large amount of contributors means that the reason most of the following exist is becau",
+      "date": "2026-09-01"
+    }
+  ]
+}

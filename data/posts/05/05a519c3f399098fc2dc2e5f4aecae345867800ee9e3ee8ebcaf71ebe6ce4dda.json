@@ -1,0 +1,23 @@
+{
+  "url": "https://lepape.me/rss.xml",
+  "posts": [
+    {
+      "link": "https://lepape.me/blog/speed-up-kubernetes-deployments-with-startup-probes/",
+      "title": "Speed up Kubernetes deployments with startup probes",
+      "description": "Hello there 👋 Here is a small trick I use on our Kubernetes applications to make rollouts, autoscaling, and pod replacements a bit faster: I hack the startupProbe usage. If you deploy applications on Kubernetes, this small configuration detail can make your pods serve traffic faster during deployments and scale-ups. The official section from the Kubernetes documentation is called “Protect slow starting containers with startup probes” , and says: Sometimes, you have to deal with applications that require additional startup time on their first initialization. In such cases, it can be tricky to set up liveness probe parameters without compromising the fast response to deadlocks that motivated such a probe. The solution is to set up a startup probe with the same command, HTTP or TCP check, with a failureThreshold * periodSeconds long enough to cover the worst case startup time. I use the same mechanism for a slightly different reason: not only to protect slow starts, but to probe aggressiv",
+      "date": "2026-07-14"
+    },
+    {
+      "link": "https://lepape.me/blog/cloudflare-waf-rule-to-block-bots-probing-your-site/",
+      "title": "The Cloudflare WAF rule I use to block bots probing my site",
+      "description": "If you open the analytics of any site you own, you will see it: a constant stream of requests for paths you never created. /.env , /wp-login.php , /.git/config , /config/.env , /backup.sql . A restless stream of requests trying to hack you. I run a few projects behind Cloudflare, and I got tired of seeing that noise hit my origin and pollute my analytics. So I wrote one WAF custom rule that blocks the whole category of “scanner probing for juicy files” at the edge. On GitNotifier alone, it blocked over 10 000 bot requests over the last 24h . During “calm” days, it’s only ~1000+ bad requests a day. Here is what that looks like in the Cloudflare traffic graph (the orange line is everything mitigated before it ever reaches my app): Below is the rule, a breakdown of what each part does, and the parts you’ll want to tweak for your own stack. TL;DR : I share one Cloudflare WAF custom rule to block most bots here . Copy it below, but read the “to tweak” section before you flip it to Block . W",
+      "date": "2026-06-24"
+    },
+    {
+      "link": "https://lepape.me/blog/how-to-add-posthog-analytics-to-astro/",
+      "title": "How to Add PostHog Analytics to Astro",
+      "description": "This guide shows how to add PostHog analytics to an Astro site, first with the standard script snippet, then with Partytown to move PostHog off the main thread and boost performance (lighthouse score 😁). If you look at the PostHog Astro library guide , the default setup is to add a script tag to the page. It works. But it also means one more third-party script running on the main thread, slightly slowing down the page and hurting your Lighthouse score. Which is not exactly what we want after choosing Astro for performance, right? I am going to show the simple way first (basically what the documentation shows), then the better way with only a tiny bit more effort. Add PostHog to Astro with a Script Tag # The simple version is to add a PostHog.astro component and render it in your layout. Environment Variables # Add these to your .env file: PUBLIC_POSTHOG_KEY = phc_your_project_key PUBLIC_POSTHOG_HOST = https://us.i.posthog.com --- --- // BaseLayout.astro <! doctype html > < html lang =",
+      "date": "2026-06-11"
+    }
+  ]
+}

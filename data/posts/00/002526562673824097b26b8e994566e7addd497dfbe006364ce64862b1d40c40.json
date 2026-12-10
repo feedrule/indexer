@@ -1,0 +1,23 @@
+{
+  "url": "https://jao.io/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://jao.io/blog/geiser-moved-to-codeberg.html",
+      "title": "geiser moved to codeberg",
+      "description": "I've moved the repositories of the geiser packages I maintain to codeberg , so make sure you update your remotes if you access them directly through git. The URLs are already updated in the ELPAs, so nothing changed if you installed them via their packages. Seventeen years and running. Happy hacking! Tags : emacs",
+      "date": "2026-05-04"
+    },
+    {
+      "link": "https://jao.io/blog/mailbox-spring-cleaning-with-notmuch.html",
+      "title": "mailbox spring cleaning with notmuch",
+      "description": "After many years of switching between email systems, service providers, backup and sychronisation strategies, mail folders layouts, protocols and inadvertent replications, i ended up with a sizeable amount of local email folders containing, i was quite sure, lots of duplicates. My current email handling systems of choice, Gnus with nnml and notmuch, are pretty good at hiding them from me in normal operation, but i know those dups are there, lurking in the dark, and periodically look for a way to uncover and kill them. I know about the sophisticated mail-deduplicate utility, but I guess it's too sophisticated for me :) Turns out the solution was in front of my eyes: notmuch knows about duplicates, and can list them easily: notmuch search --duplicate=2 --output=files '*' ` That command will list the full path to the second file in duplicate pairs found by notmuch. So, getting rid of them is as easy as for f in `notmuch search --duplicate=2 --output=files '*'``; do rm $f; done notmuch new",
+      "date": "2025-10-03"
+    },
+    {
+      "link": "https://jao.io/blog/application-badges-at-your-command-line.html",
+      "title": "application badges at your command line",
+      "description": "I've been playing with macOS lately, and needed a quick way of grabbing the number of unread articles in NetNewsWire . So I wondered if I could somehow access its application badge label. The tip Turns out one can: lsappinfo info -app NetNewsWire -only StatusLabel which produces something like: \"StatusLabel\"={ \"label\"=\"6\" } One day I'll learn awk and feel ashamed of what I'm about to write below, but here's how to use grep to get just that count, if you must: lsappinfo info -app NetNewsWire -only StatusLabel | grep -E '[0-9]+' -o and we get only the digits in the output: 6 Hat tip to Alexander's answer to this question , which put me on the right track despite his reservations. Reading the convoluted code in the other answers, I have none at all. The context You won't be surprised to know that the actual place where I wanted to read that badge wasn't the CLI but Emacs, to display it in my little notification centre hosted in the minibuffer . I've been putting together some utilities to",
+      "date": "2025-10-02"
+    }
+  ]
+}

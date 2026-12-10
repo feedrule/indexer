@@ -1,0 +1,23 @@
+{
+  "url": "https://cdouglas.github.io/feed",
+  "posts": [
+    {
+      "link": null,
+      "title": "Inverting Iceberg Snapshots with Compaction Maps",
+      "description": "tl;dr Update Gave a recorded talk at the Apache Iceberg virtual meetup . Slides on rewrites start here . Corollary to compaction maps . No code, yet. Update 2026-09-09 : Exploratory prototype just to see what breaks. More than can be brushed away, but less than expected. See below . Old snapshots in table formats are immutable, referencing the same objects they were derived from until they’re deleted. However, given a compaction map, we can peel back versions to invert delta commits between compactions. By rewriting snapshots to reference later compactions, we can reclaim storage by garbage-collecting the old layouts they pin, and improve cache efficacy by leaving fewer distinct objects to cache, without changing the versions we can address. Compaction maps tl;dr A compaction rewrites a table’s data files into a more efficient layout without changing what the table contains. Compactions are logical noops; they only conflict with concurrent transactions because they change the layout of",
+      "date": "2026-08-31"
+    },
+    {
+      "link": null,
+      "title": "Compaction Maps",
+      "description": "tl;dr Update Gave a recorded talk at the Apache Iceberg virtual meetup . A table format compaction rewrites data files in a more efficient layout. Even though the layout change makes no logical changes to the table, concurrent transactions that refer to the old layout often need to be re-executed because the objects they reference don’t exist in the new layout. A compaction map is a compact data structure that repairs the conflict by remapping references from the old layout to the new one, without re-executing anything. Remapping conflicts takes tens or hundreds of milliseconds (v3) or ~2 seconds (v2) instead of minutes to re-run the compaction or transaction. Compaction maps were presented in the FORMATS workshop at ACM SIGMOD/PODS 2026 last May. This is an overview of the problem and solution, but… c’mon, the paper is only 4 pages. The implementation is here based on Apache Iceberg 1.10.1 and works on v2 and v3 tables. Layout Conflicts If you’re already familiar with compaction and t",
+      "date": "2026-08-28"
+    },
+    {
+      "link": null,
+      "title": "Simulating Multi-Table Contention in Catalog Formats",
+      "description": "tl;dr Update: Corrected simulations 2026-06-09 [ Part 1 ] [ Part 2 ] Table formats like Apache Iceberg were designed before conditional operations were widely available in object stores. These operations are sufficient to support Iceberg’s linearizable table update protocol, but how would they perform? Simulating multi-table commit contention at the catalog suggests: Partitions help throughput and VO tail latency. Distributing a uniform workload across 20 tables roughly doubles aggregate throughput for slower providers (1.5–2.5x) and compresses VO mean latency by 5–8x. With zipfian skew, the most popular table converges to single-table performance, but other tables are mostly unaffected by the hot table’s contention. Provider choice is a larger lever than table count. S3 Express One Zone (S3x) sustains 14.6 c/s on a single table- more per-table throughput than spreading a workload across 50 tables on S3 Standard, even with an “instant” catalog. The entire commit pipeline (CAS + manifes",
+      "date": "2026-03-23"
+    }
+  ]
+}

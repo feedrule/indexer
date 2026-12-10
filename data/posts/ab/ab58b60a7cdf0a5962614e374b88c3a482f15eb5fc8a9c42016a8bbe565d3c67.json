@@ -1,0 +1,23 @@
+{
+  "url": "https://www.jamesbeith.co.uk/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.jamesbeith.co.uk/til/2026-12-04/how-to-access-a-paths-ancestors-with-pathlibs-parents/",
+      "title": "How to access a path’s ancestors with pathlib’s parents",
+      "description": "In a few places in my project, I needed the path to the src/ directory from inside a module. I’d been chaining .parent calls: import pathlib # /Users/jamesbeith/project/src _SRC_DIR = pathlib . Path(__file__) . parent . parent . parent It turns out there’s a parents property, which returns an immutable sequence of the path’s logical ancestors, starting with the immediate parent: >>> list(pathlib . Path(__file__) . parents) [PosixPath( '/Users/jamesbeith/project/src/project/settings' ), PosixPath( '/Users/jamesbeith/project/src/project' ), PosixPath( '/Users/jamesbeith/project/src' ), PosixPath( '/Users/jamesbeith/project' ), PosixPath( '/Users/jamesbeith' ), PosixPath( '/Users' ), PosixPath( '/' )] So the chain becomes a single index: # /Users/jamesbeith/project/src _SRC_DIR = pathlib . Path(__file__) . parents[ 2 ] Since Python 3.10, parents also supports slicing and negative indexes, so parents[-1] gives you the root. “Logical” means pathlib only works with the path’s components. It",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://www.jamesbeith.co.uk/til/2026-02-04/how-to-build-a-simple-event-driven-architecture/",
+      "title": "How to build a simple event-driven architecture",
+      "description": "I recently read this interesting Reliable Django Signals article which left me inspired to have a play with building something similar. I wanted build a simple event-driven architecture where: Publishers can publish an event with a given payload One or many subscribers can subscribe to an event Events are asynchronous (as opposed to the synchronous observer pattern ) I took the opportunity to try out django-tasks and blinker for this. Here’s what I came up with. import dataclasses import functools import pkgutil from typing import Protocol import blinker from django_tasks import task def publish (name: str, / , * , payload: dict[str, object]) -> None : \"\"\" Publish an asynchronous event with the given `payload` for all receivers subscribed to `name`. \"\"\" signal = _get_namespace() . signal(name) for receiver in signal . receivers_for(blinker . ANY): receiver_identifier = _get_receiver_identifier(receiver) _execute_event . enqueue( receiver_identifier = receiver_identifier, name = name, p",
+      "date": "2026-02-04"
+    },
+    {
+      "link": "https://www.jamesbeith.co.uk/til/2025-12-04/how-to-create-a-django-generatedfield-for-extracting-a-timestamp-from-a-uuidv7/",
+      "title": "How to create a Django GeneratedField for extracting a timestamp from a UUIDv7",
+      "description": "I recently read How to use UUIDv7 in Python, Django and PostgreSQL from Paolo Melchiorre . I particularly liked the section demonstrating how to extend the model with a generated column that stores the timestamp extracted from the UUID. from django.db import models class UUIDv7 (models . Func): function = \"uuidv7\" output_field = models . UUIDField() class UUIDExtractTimestamp (models . Func): function = \"uuid_extract_timestamp\" output_field = models . DateTimeField() class Record (models . Model): uuid = models . UUIDField(db_default = UUIDv7(), primary_key = True ) creation_time = models . GeneratedField( expression = UUIDExtractTimestamp( \"uuid\" ), output_field = models . DateTimeField(), db_persist = True , ) As Paolo says: A generated datetime column can be very useful even though UUIDv7 already embeds a timestamp. PostgreSQL computes it at write time, Django manages it declaratively through the ORM and having a proper datetime field makes filtering, ordering, indexing and using th",
+      "date": "2025-12-04"
+    }
+  ]
+}

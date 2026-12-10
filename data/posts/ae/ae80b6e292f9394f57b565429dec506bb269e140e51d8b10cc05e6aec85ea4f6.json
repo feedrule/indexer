@@ -1,0 +1,23 @@
+{
+  "url": "https://larstofus.com/feed/",
+  "posts": [
+    {
+      "link": "https://larstofus.com/2026/11/15/why-copying-badly-named-assets-can-freeze-unreal/",
+      "title": "Why copying badly named assets can freeze Unreal",
+      "description": "Recently I found myself setting up another test project for some potential editor startup optimizations (if you follow my blog for a while now this part probably doesn’t surprise you). For this, I repeatedly duplicated a bunch of small assets in the same folder, because I wanted to see the potential impact of pure asset count on the editor start. But, to my surprise, even before I restarted the editor, performance issues started to show up: Duplicating the assets became slower and slower, the more assets I duplicated at once. While duplicating a handful of assets wouldn’t even take a second, copying hundreds of assets would take multiple seconds. When copying 1000 assets, the editor froze for half a minute! Half a minute to copy a bare megabyte of data? That’s a copy speed of 30 kb/s, my first dial-up internet connection was faster than that. And I just want to copy data locally! Of course there’s always some overhead when copying a lot of smaller files, but even copying the files via",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://larstofus.com/2026/10/11/speeding-up-the-unreal-editor-by-not-using-unnecessarily-secure-hash-methods/",
+      "title": "Speeding up the Unreal editor by… not using unnecessarily secure hash methods",
+      "description": "One good trick when trying to look for ways to optimize software is to stay away from areas that are very likely already quite well optimized, and instead focus on areas that might have been overlooked, either because they are too obscure or don’t show up during regular profiling sessions. This tactic worked well in the past, as shown with my optimization of tooltip creation , or the loading of editor localization files . So when profiling the editor launch (again), this is why I mostly skip over any functions that contain words like “Shader Compilation” or “Shader Source” when I stumble over them in my profiler. The compilation of shaders is a famously long and elaborate process, and I’m pretty sure that very smart people at Epic already spent a lot of time optimizing those areas. That’s the reason why I would, for example, skip the function “Compile Global Shader Map,” even though its runtime would be typically multiple seconds: This was, at least, true until one day I skipped over i",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://larstofus.com/2026/08/16/speeding-up-the-unreal-editor-launch-again-by-not-loading-1585-files/",
+      "title": "Speeding up the Unreal Editor launch (again) by not loading 1585 files",
+      "description": "After writing one article on how to speed up Unreal’s editor launch by not spawning 38000 tooltips and one on how to speed it up further by not opening 5500 files and getting the described fixes merged in for 5.8, I sort of stopped looking into the topic for a while. Surely, the low-hanging fruits were all found by now, right? Finding another substantial optimization wouldn’t be easy. Well, time passed, and my curiosity took the better of me. “Just one short profiling session.” I told myself, while starting up the profiler once again. And after only a minute of looking through the Superluminal trace, I found something that looked like I found gold: Spending up to 8 seconds in one function call? This seems worth investigating, especially since it already sounds like it’s doing a lot of unneeded work. Loading “all culture data”? I’d prefer “loading the minimum amount of culture data needed to get to the editor”, thank you very much. To be fair, after multiple rounds of profiling, it was",
+      "date": "2026-08-16"
+    }
+  ]
+}

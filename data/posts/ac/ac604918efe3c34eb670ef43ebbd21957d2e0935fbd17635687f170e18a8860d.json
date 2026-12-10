@@ -1,0 +1,23 @@
+{
+  "url": "https://filmicworlds.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://filmicworlds.com/blog/adaptive-catmull-clark-subdivision-with-compute-tessellation/",
+      "title": "Adaptive Catmull-Clark Subdivision with Compute Tessellation",
+      "description": "Catmull-Clark subdivision is the standard for smooth surfaces in offline rendering, going back to Geri’s Game in 1997. Catmull-Clark recursively refines a mesh, allowing artists to author a low-poly mesh and subdivide it during rendering. It’s also a well-known tool in modeling for multi-resolution sculpting, particularly with ZBrush and Mudbox. When you export a displacement map from ZBrush, it’s actually the displacement between the sculpted geometry and the subdivision surface. If we want games and real-time rendering to match the quality of film, we need to figure out how to support Catmull-Clark properly. The header image shows Catmull-Clark in action. The left image is the uniform tessellation wireframe, the right is the adaptive tessellation wireframe, and the middle is the adaptive version shaded. In this post, we’re going to discuss a new approach to this problem, as a spiritual descendant of the feature-adaptive subdivision work from Brainerd et al. [2]. The key innovation of",
+      "date": "2026-06-25"
+    },
+    {
+      "link": "https://filmicworlds.com/blog/adaptive-compute-tessellation/",
+      "title": "Adaptive Compute Tessellation",
+      "description": "In the previous post, we talked about ways to tessellate a triangle with adaptive tess factors. Now it’s time to take the next step and actually tessellate a mesh. The goal of this post is to put together a reference solution, a baseline approach that works everywhere. Here you can open the live WebGPU tessellation viewer . Or if you prefer you can download the viewer as a standalone zip . The code is MIT licensed so feel free to use it. We’re going to use vanilla WebGPU (no extensions) with the intention to be scalable to mobile. There are numerous ways it could be improved (mesh shaders!) but we’ll make do with what we have. The algorithm is similar in spirit to Dx11 tessellation but we are making some decisions differently [4]. We’re going to be tessellating edges, choosing barycentrics, and then interpolating with Phong Tessellation [3]. So how do we actually do this with compute shaders? The 1/16th Rule There is an inherent tradeoff in tessellation. On one hand, we can create a ve",
+      "date": "2026-05-21"
+    },
+    {
+      "link": "https://filmicworlds.com/blog/compute-tessellation-with-clamped-parallelograms/",
+      "title": "Triangle Tessellation with Clamped Parallelograms",
+      "description": "Hardware tessellation as we know it today (Dx11-style) had its origins on the Xbox 360, which released in 2005. Time flies, right? It was a natural step in the evolution toward film-quality realtime rendering. After all, tessellation was a key component of the original Pixar Reyes paper [7]. Now that it’s 20+ years later, we have more experience with the algorithm, and hardware tessellation has not become the solution for these use cases. But the core ideas in Dx11-style tessellation are still good ones, and they’re worth revisiting on their own terms. With the benefit of hindsight, we can take those ideas, make different decisions along the way, and see if we can land on an algorithm that satisfies the same constraints with some more desirable properties. The final algorithm, once we get there, is going to look like this. It allows us to transition among all the patterns in the header image without popping. The code is stored as JavaScript, so feel free to use it as you wish (it’s MIT",
+      "date": "2026-05-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.aheymans.xyz/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.aheymans.xyz/post/thinkpad_x61/",
+      "title": "Porting the ThinkPad x61 to coreboot",
+      "description": "An introduction to my IBM/Lenovo ThinkPad addiction Over 10 years ago I got my first ThinkPad x60. I got interested in free software by reading the about GNU page in the GNU Emacs editor. Free software back then and certainly now is quite usable, typically without much closed-source software. One area where free software is lacking is firmware and this led me to want to try libreboot on that ThinkPad x60. A few years forward and I became a coreboot contributor and eventually got a job at 9elements because of this. In that journey I amassed quite a hefty ThinkPad collection. I wanted something that was speedier and 64-bit so I got a ThinkPad x200 which I ran for a few years. I got a ThinkPad x220 a few years later, as the Sandy Bridge chip is substantially faster than the Core 2 Duo inside the x200. To port or improve existing coreboot ports I received a ThinkPad x201 and R500. A few years back someone figured out a way to get past Boot Guard ( deguard ) on Intel Skylake/Kabylake, so I",
+      "date": "2026-06-04"
+    },
+    {
+      "link": "https://blog.aheymans.xyz/post/norbert_log_and_toctou/",
+      "title": "NORbert: SPI bus logging and TOCTOU attacks",
+      "description": "The two things I flagged at the end of the last post – real-time SPI command logging and a time-of-check-time-of-use primitive – are both landed on NORbert now. This post walks through how they work, shows the log wire format, and gives a reproducible TOCTOU demo against an FT4222H driving flashprog. What it looks like spi-flash-tool monitor decodes the bus in real time: TXN# COMMAND ADDRESS INFO ------------------------------------------------------------ 1 0x9F READ_JEDEC_ID 2 0x05 READ_STATUS 3 0x05 READ_STATUS 4 0xBB DUAL_IO_READ 0x001000 end: 4097 bytes from 0x001000 5 0x9F READ_JEDEC_ID 6 0x05 READ_STATUS 7 0x05 READ_STATUS 8 0xBB DUAL_IO_READ 0x001000 ** DOUBLE READ (TOCTOU candidate) !! TOCTOU TRAP #1 FIRED at 0x001000 -- serving replacement data end: 4097 bytes from 0x001000 That's two back-to-back flashprog reads of the same 4 KB region. The first read arms the trap; the second read gets redirected to a completely different address in SDRAM. From flashprog's perspective the f",
+      "date": "2026-04-20"
+    },
+    {
+      "link": "https://blog.aheymans.xyz/post/cs_debounce_ft4222/",
+      "title": "NORbert: chasing a ground bounce through the quad I/O address phase",
+      "description": "Found a weird bug in NORbert last week. Quad I/O reads (0xEB, the 1-4-4 mode) driven by an FT4222 would silently return 0xFF at specific SPI clock frequencies. 1-1-1, 1-1-2, 1-2-2 and 1-1-4 all worked fine. 10, 15 and 20 MHz failed; 12 and 30 MHz worked. Same data, same emulator, only the SPI clock changed. Peak \"this is supposed to be the fun hobby project\" energy. The symptom Flashprog verify run at 10 MHz, quad mode:",
+      "date": "2026-04-20"
+    }
+  ]
+}

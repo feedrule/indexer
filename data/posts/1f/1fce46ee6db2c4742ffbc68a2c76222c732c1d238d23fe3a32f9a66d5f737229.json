@@ -1,0 +1,23 @@
+{
+  "url": "https://00formicapunk00.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://00formicapunk00.wordpress.com/2026/09/05/isolated-vscode-vscodium-development-environment-in-a-virtual-machine/",
+      "title": "Isolated VSCode/VSCodium development environment in a Virtual Machine",
+      "description": "Following the previous steps , we are now interested in getting a graphical environment with a VSCodium, the opensource rebuild of the VSCode IDE. Configuring the display and development environment From the previous steps we had a virtual machine where we can login with a debian user, and we can start configuring a graphical desktop environment. Install Gnome Flashback. Gnome Flashback is a 2D version of the Gnome Desktop, it has a kind of year 2009 feeling but works well enough. We need a 2D desktop, as the Virtio display adapter does not work consistently with 3D enabled. # inside dev-vm # apt install task-gnome-flashback-desktop From the host connect to the VM display using a remote client: $ virt-viewer dev-vm or using the Remote Viewer app: $ remote-viewer spice://localhost:5900 Install the Spice Agent package. The Spice Agent provides a shared clipboard between host and VM, and also adapts automatically the VM display and desktop when the window of the Spice client is resized. #",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "https://00formicapunk00.wordpress.com/2026/08/22/create-a-development-vm-using-debian-cloud-images/",
+      "title": "Create a development VM using Debian cloud images",
+      "description": "Following on the rationale of the previous post , here is how I create a development VM based on ready to use disk images made by the debian cloud team. I could as well install the VM myself using an ISO, but why download a collection of packages in a ISO only to copy them right onto a disk image ? From the list of images available at https://cloud.debian.org/images/cloud/ we will start with the generic qcow2 disk image, it has cloud-init, which allows initial automatic configuration, and snapshots of the VM via the qcow2 disk format. As for the virtualization, I am using virsh virt-install and virt-manager , which are part of the libvirt framework. Libvirt offers an excellent API accessible over qemu/KVM via shell (virsh), GUI (virt-manager) and Web (cockpit) . To use libvirt, properly you need to make sure your standard user is member of the libvirt group, and the libvirt default network is started via virsh net-autostart default . Also make sure you set export LIBVIRT_DEFAULT_URI=qe",
+      "date": "2026-08-22"
+    },
+    {
+      "link": "https://00formicapunk00.wordpress.com/2026/08/21/moving-software-development-to-separate-vm-to-reduce-credential-scavenging/",
+      "title": "Moving software development to separate VM to reduce credential scavenging",
+      "description": "Rationale: I was remembered via https://unit42.paloaltonetworks.com/chaindrop-npm-worm-analysis/ (linked from https://anarc.at/blog/2026-08-18-people-vs-ai-overlords/ ) of the risk of downloading untrusted packages in a dev environment. If you read the blog post above you will see that it is way to easy do have a random npm, or even python package in a dev environment scavenge your long running credentials from your workstation, either on disk, or reading from memory ! I will thus move to the following set up: things running directly in my workstation will require either to come from a trusted source (Debian package that is) or run in a sandboxed infrastructure (Podman rootless is the best thing here, followed by Flatpaks) everything else, will run in a Libvirt VM based on Debian cloud images. For me it will be mostly in the beginning the VSCodium editor , with its myriad of extensions. I am aware of whole blown solutions like QubeOS however I don’t indent to reinstall the whole OS, an",
+      "date": "2026-08-21"
+    }
+  ]
+}

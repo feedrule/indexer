@@ -1,0 +1,23 @@
+{
+  "url": "https://rakhesh.com/feed/index.xml",
+  "posts": [
+    {
+      "link": "https://rakhesh.com/power-platform/trigger-microsoft-fabric-data-pipeline-using-power-automate-logic-app/",
+      "title": "Trigger Microsoft Fabric Data Pipeline using Power Automate/ Logic App",
+      "description": "Go read this post first . That’s what helped me figure out what to do without too much Googling around! Key things are: The URL to call (via POST) is https://api.fabric.microsoft.com/v1/workspaces/@{variables('WorkspaceID')}/items/@{variables('PipelineID')}/jobs/instances?jobType=Pipeline No need for a body, unless the pipeline needs one. Here’s the documentation for the URL being called (there isn’t much!). The example there shows a payload, ignore that example. I realized later that the payload is just an example of parameters being sent to a pipeline. Use the HTTP with Entra ID preauhorized connector. When setting up authentication, use the following: Base URL is https://api.fabric.microsoft.com/ Resource URI is https://analysis.windows.net/powerbi/api Be sure to give whatever account you sign in with here rights to the workspace. In my case it was a service account I use and I gave it Contributor rights. That’s more or less it! Irritatingly, I kept getting an Unauthorized error whe",
+      "date": "2026-03-27"
+    },
+    {
+      "link": "https://rakhesh.com/azure/yammer-admin-unable-to-create-new-communities/",
+      "title": "Yammer Admin unable to create new Communities",
+      "description": "The Engage Administrator role in Viva is known as Yammer Administrator in Entra ID. After assigning that, you will see that the admin is unable to create new communities, for instance. What you have to do to fix this is go to the Admin Portal in Engage itself, and add the user as a Verified admin (the other two roles don’t suffice). Then they can create new communities. Hope the next time you ask GenAI this question it sees this blog post and answers correctly for you. ps. If you added the Verified admin role you won’t be able to remove the user as it is grayed out. You unassign the user from the Yammer Administrator role in this case to remove them from Verified admin. This isn’t an issue for the other two roles as you can modify it from the Engage admin portal itself.",
+      "date": "2026-03-11"
+    },
+    {
+      "link": "https://rakhesh.com/linux-bsd/zed-editor-error-crates-project-src-environment-rs227-capturing-shell-environment-with-opt-homebrew-bin-bash/",
+      "title": "Zed editor: ERROR [crates/project/src/environment.rs:227] capturing shell environment with “/opt/homebrew/bin/bash”",
+      "description": "In case this helps anyone else… not saying what follows below is the solution for such errors. Started to use Zed again earlier this week, and one one of my machines it showsa warning that the environment variables failed to load. Clicking on it opens up the logs, which has a bunch of entries like these: Caused by: login shell exited with exit status: 1. stdout: \"\\u{1b}(B\\u{1b}[m\", stderr: \"bash: cannot set terminal process group (-1): Inappropriate ioctl for device\\nbash: no job control in this shell\\nopen terminal failed: not a terminal\\n\" 2025-12-13T10:09:19+00:00 ERROR [project::git_store] failed to get working directory environment for repository \"/Users/rakhesh/xxx\" 2025-12-13T10:09:19+00:00 ERROR [crates/project/src/environment.rs:227] capturing shell environment with \"/opt/homebrew/bin/bash\" (It seems to be for each of the folders that are git submodules). Trying to get to the bottom of this reminded me that I had encountered a similar issue with VS Code in the past. What happe",
+      "date": "2025-12-13"
+    }
+  ]
+}

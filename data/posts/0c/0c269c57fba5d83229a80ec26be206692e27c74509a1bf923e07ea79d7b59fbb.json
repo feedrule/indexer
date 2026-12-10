@@ -1,0 +1,23 @@
+{
+  "url": "https://jack.bonatak.is/feed.xml",
+  "posts": [
+    {
+      "link": "https://jack.bonatak.is/blah/table-bloat-pg-repack/",
+      "title": "Fixing Postgres table bloat with pg_repack",
+      "description": "Crash Course: Postgres data storage topology Every row in a table in Postgres is stored as a tuple. Tuples are stored in an 8 KB container referred to as a page. A page is a range of space within an actual file on disk, located within the file via an offset. These files exist within a directory for the specific database that they make up, and are up to 1 GB in size. Example: $PGDATA / └── base ├── 16384/ # database OID (example) │ ├── 24576 # table heap (main fork, relfilenode) │ ├── 24576.1 # next 1GB segment (if large) │ ├── 24590 # index relfilenode (e.g. pkey) └── 16385/ # another database OID (example) In the above tree, the directory 16384/ represents a database. The files represent relations (tables, indexes, etc.) and each contain pages. In those pages are tuples. A page looks something like: +-------------------------------------------------------+ | header | line pointers | free space | tuple data | +-------------------------------------------------------+ tuple data area: |",
+      "date": "2026-03-07"
+    },
+    {
+      "link": "https://jack.bonatak.is/blah/differ/",
+      "title": "Differ",
+      "description": "One thing I’ve noticed as I’ve been using AI more and more to build projects and features: there’s often just a lot of code. And not only source code, but tests, specs, docs, diagrams, etc. It can make reviewing PRs…intimidating. A couple examples. Blackbird When adding a recent feature that allows for parent tasks to serve as a review for all child tasks in blackbird ( PR here ), I had to iterate quite a bit. It turned into a pretty large changeset, encompasing 80+ files and ~15k LOC 😅 Now, I’m treating blackbird as an experiment in letting AI do all of the actual implementation. Maybe 80% of blackbird has been built directly from specs -> plans -> blackbird implementation. The other 20% has been me working in Codex to fix bugs, add small features that don’t call for a full spec, etc. But I still like to at least review the code. And man, it’s not easy to approach a PR like that. I admittedly ended up giving it only a cursory look, but one thing I was thinking about was the breakdown",
+      "date": "2026-02-14"
+    },
+    {
+      "link": "https://jack.bonatak.is/blah/killer-context/",
+      "title": "Killer Context",
+      "description": "TL;DR: I theorize that coding agent errors compound over time leading to increasingly worse outcomes as a session continues. I built Blackbird based on this theory, which restarts each task in a plan with a fresh context window, with a new task’s instructions as its starting point. This minimizes deviation from intention leading to better outcomes. Note This post (like all of my posts) was written by a human. The rise of spec-driven development In my circles, spec driven development is all the rage. It seems that tools like OpenSpec and spec-kit are brought up in nearly every other conversation. I am largely on board. If building with coding agents, I think that clearly defining what you want up front is absolutely necessary. My main issue with it, however, is that most spec driven tools stop short. They define the spec, but they offload the execution of that spec to an agent like Claude Code or Codex. You might (reasonably) be thinking, “If you don’t want to have an agent build from t",
+      "date": "2026-02-08"
+    }
+  ]
+}

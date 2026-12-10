@@ -1,0 +1,23 @@
+{
+  "url": "https://ppwwyyxx.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://ppwwyyxx.com/blog/2026/A-Decade-of-CVPR/",
+      "title": "A Decade of CVPR",
+      "description": "2016 年是我第一次参加 CVPR. 我以 FAIR 实习生的身份注册, 在会场和旷视的伙伴们 Tim, 舒畅汇合, 一起搭起了旷视的展台. 那一年, 旷视是 CVPR 的最高等级赞助商, 展台上展览了我参与的量化 CNN 工作 DoReFa-Net ,Scott Gray 还来交流了里面的量化 kernel 要怎么写.DoReFa-Net 是旷视第一次在 FPGA 芯片上跑起 CNN, 这些技术积累成了十年后上市的爱芯元智的雏形. 我们隔壁, 是侯晓迪带着同事们在布置图森的展台. 在那一年的拉斯维加斯, 华人圈子里讨论最多的 gossip 是:\"听说孙剑要去旷视了\". 孙剑中途来旷视的展台跟我们打了个招呼, 懵懂的我当时还并不了解这个名字的含金量. 那一年, ResNet 毫不意外的获得了最佳论文奖. 在 CVPR 后的一个月, 恺明加入了 FAIR, 在公司安排的公寓里和我做了一段时间邻居. 再往后的几年中, 以恺明、Ross、Piotr 等人为核心的这个叫做 \"win vision\" 的团队, 是 CV 界的 best team in the world. 2026 年, 许久不参加 CVPR 的我来了丹佛, 短暂的呆了两天. 在会场中行走, 已不像往年一样能遇到很多熟人, 整个 CV academia 也已经与我熟悉的样子大不一样. \"Old tasks\" 已经不再有人关心: 遇到 FAIR 的同事 Georgia, 我跟她说, I feel like I don't belong to this community.I'm like a ... \"detection person\". 毕竟, 当年我们努力的各种 image understanding 任务, 包括 detection, 都被 Ross 在 CVPR2024 的 talk 中称为 \"parsers\", \" fake tasks \", 他亲自把自己多年的工作埋葬进了历史书. 今年的 CVPR 上, 在 video gen model 的巨大成功下, 有人开始把 3D 任务也视为 \"fake tasks\", 感慨 computer vision as we know it is about to go away .The bitter lesson 在每个经历过这个变革的人心中都是切实的苦涩,",
+      "date": "2026-06-08"
+    },
+    {
+      "link": "https://ppwwyyxx.com/blog/2025/Ref-Cycle-Patterns/",
+      "title": "Common Python Reference Cycle Patterns",
+      "description": "In Python, when a set of objects constructs a reference cycle, none of them would reach a zero refcount.In this case, even if these objects all go out-of-scope and are no longer accessible, they will not be immediately released. The Python ecosystem typically accepts reference cycles as an inevitable issue, and relies on garbage collection (GC) to avoid leaks.A GC is triggered by the Python interpreter from time to time;it will detect all non-reachable objects, and release them regardless of their refcount. However, in high performance deep learning systems, GC is not always a good choice. The GPU memory is so precious that we care a lot about its allocations and deallocations.We want a GPU tensor to be freed as soon as possible,and cannot risk leaving them non-reachable and wait for GC to kick in at a later time. GC causes a random, significant pause of the interpreter.This is not acceptable for large-scale synchronous jobs, because once any worker is running GC, all otherswill have t",
+      "date": "2025-11-20"
+    },
+    {
+      "link": "https://ppwwyyxx.com/blog/2025/wechat-dump-10-years/",
+      "title": "写在 wechat-dump 项目的第十年",
+      "description": "在过年的这几天, 为了从焦虑的工作中换一个心情, 我给我的 wechat-dump 项目添加了几个当年没做出来的功能, 解决了一些遗留问题. 意外的发现这个项目始于 2014 年末, 到今天已经超过十年了. 有多少人会有给自己十年前的代码补充新 feature 的经历呢? 突然有了一些感触想要写下来. 简单介绍一下, wechat-dump 项目就是从一个越狱安卓手机上, 把微信聊天记录尽可能完整的结构化导出 - 包括语音 / 图像 / 视频 / 表情包等 (用时髦话说叫多模态?). 主要的技术难点是逆向: 搞清楚如何获取, 解析微信的各种类型的聊天记录. 这个项目本身倒没什么值得骄傲的: 它不是一个多么有用的东西 -- 有这种需求和设备的人本来就不多; 它的代码也没有写的多好 -- 很多地方是 \"能用就行\" 的, 毕竟也用不了几次; 我并不擅长逆向, 为它花费的精力也远远不如其它我用心做的开源项目. 然而它是唯一一个我开发了超过十年的项目 -- 这里的开发不仅仅指维护, 而是确实有添加新功能, 甚至解决自己曾经没有解决的技术问题. 三件小事 ¶ 这个项目的最初两年, 主要内容还是趁着有空的时间添加对各类消息的支持, 包括: 解析各种类型的消息 (文字, 链接, 文件, 多媒体, 红包, 名片, 等等..) 并做前端渲染 解码音频 (微信先后使用了 AMR 和 SILK 两种格式), 头像 (存储在一个奇怪的格式里), 图片等. 这里大部分功能的实现比较 straightforward. 解码音频用到了两个第三方音频库; 头像的存储格式我一开始没做, 是由社区用户贡献的. 实现了这些之后, 项目就进入了比较长期的维护状态. 后面十年里只做过两次大的更新, 其中有一些有趣的技术进步. SQLCipher 参数 ¶ 微信使用带加密的 sqlite database, 也就是 sqlcipher . 解密的秘钥获取方式早已被破解, 但网上对于解密使用的具体参数一直说法不一. 我在项目中起初使用这样一组参数: PRAGMA cipher_use_hmac = OFF; PRAGMA cipher_page_size = 1024; PRAGMA kdf_iter = 4000; 但几年中时不时看到有人报告说解密不了或者加了其他参数才能成功解密. 2020 年我想解决这个问题",
+      "date": "2025-01-31"
+    }
+  ]
+}

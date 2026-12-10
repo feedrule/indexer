@@ -1,0 +1,23 @@
+{
+  "url": "https://jeanbza.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://jeanbza.github.io/c++/algorithms/memory/2026/10/06/moving-avg.html",
+      "title": "Moving average cache locality and SIMD",
+      "description": "When calculating moving average , two approaches come to mind: simple summation over a sliding window (ring buffer), or an incremental sum, where as new values come in, you add newVal to the total count, and remove oldestVal from it; and when you get the avg, you divide by total count. But, if you have floating point numbers, you’ll lose precision over time as you do those adds. That leads to Kahan summation . Simple summation is O(n), whereas Kahan summation O(1). Kahan summation is obviously better for performance. But, I was mildly curious to see whether naive summation can make up the difference by making use of cache locality and SIMD. It turns out it can not. At all. Or at least, not past a small n . But it was fun exploring cache locality and SIMD and seeing how much performance we can eke out of a doomed battle, anyways. Let’s dive in. Preface: All runs on a Macbook Air M3. Code available here . Implementation Here’s my quick and dirty implementation of the regular summing appr",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://jeanbza.github.io/c++/memory/2026/09/24/allocator-1.html",
+      "title": "An unaligned memory allocator",
+      "description": "When I worked on ObjFS at Google, I had the total honour of working with some C++ legends. Several times, deep in a discussion about some deep-in-the-woods thing, one of them would mention offhand that this was all a lot easier to reason about if you’d written one of these deep-in-the-woods things yourself. That stuck with me. I’ve particularly always had a curiousity to learn more about how memory gets allocated. So, I finally got around to building a memory allocator from first principles. I also figured out how to use ImHex to look at the bytes being allocated, which was a really helpful exercise in making the ideas stick. This article series details the building of that allocator and how you too can look at bytes and go, “Ahh right, that makes more sense now.” Sidenote: “Operating Systems: Three Easy Pieces” , ch. 17 “Free-Space Management” is what I’d consider the best “professional” source of information for most of what I’m going to write about. A working version of all this cod",
+      "date": "2026-09-24"
+    },
+    {
+      "link": "https://jeanbza.github.io/c++/memory/2026/09/24/allocator-2.html",
+      "title": "An aligned memory allocator",
+      "description": "In “An unaligned memory allocator” , we built a memory allocator that allocated memory to unaligned addresses. Is it fun getting nastygrams from clang and lldb about all your misaligned addresses? No. No it is not. In this post, we’ll talk about what that means, why we would want to allocate to aligned addresses, and the code to do so. A working version of all this code can be found here . Here’s what we want our heap to look like. Every header starts at an address that’s a multiple of 16. This is a 16 byte aligned allocator. Note that we’re paying wasted space (internal fragmentation) for alignment, in contrast to our prior allocator which was unaligned but very efficient at byte packing. Memory allocated by the fixed alignment allocator. Less packed, but overall better! Alignment Alignment refers to the fact that memory gets allocated to addresses that are a multiple of the alignment base. With natural alignment , an int gets allocated to memory addresses that are multiples of 4, lon",
+      "date": "2026-09-24"
+    }
+  ]
+}

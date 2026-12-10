@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.joegreen.pl/feed.xml",
+  "posts": [
+    {
+      "link": "http://blog.joegreen.pl/Home-Assistant-Dahua-Camera.html",
+      "title": "Home Assistant and Dahua NVR",
+      "description": "Problem Displaying live video feed from the Dahua camera / NVR in a home assistant dashboard. Using the Dahua integration and the WebRTC card ( custom:webrtc-camera ). The video is delayed or freezes, the “MSE mode” label is displayed in the corner. Solution Disable the MSE mode fallback in the WebRTC card, add mode: webrtc to the card configuration so that it looks like this: - type: custom:webrtc-camera entity: camera.my_camera_sub mode: webrtc Now, if WebRTC connection is not possible, the card will show an error. If the error is webrtc:/offer: streams: codecs not matched: error H265 => VP8, VP9, H264, AV1, OPUS, G722, PCMU, PCMA, S16B, S16L it means that the Dahua camera/NVER encodes the stream using the H.265 codec, while the WebRTC in this particular browser supports only H.264. The solution is to change the stream encoding in Dahua settings to H.264. Please note that if the sub stream is used (which is probably a good choice for live view, as it is smaller), then sub stream sett",
+      "date": "2025-12-05"
+    },
+    {
+      "link": "http://blog.joegreen.pl/python-miio-air-purifier-3.html",
+      "title": "Python-miio + Air Purifier 3",
+      "description": "Problem When python-miio (0.5.4) is used to query status of a Xiaomi Air Purifier 3 ( zhimi.airpurifier.mb3 ) the AQI returned by the library may appear constant and differ from the AQI displayed on the device. import time from datetime import datetime from miio import AirPurifierMiot purifierBedroom = AirPurifierMiot ( \"192.168.1.56\" , \"<<token>>\" ) def log ( str ): now = datetime . now () . isoformat () print ( \"[{}] {}\" . format ( now , str ), flush = True ) while True : log ( purifierBedroom . status () . aqi ) time . sleep ( 3 ) pi@raspberrypi:~/samba/xiaomi $ python3 test.py [ 2021-03-03T19:56:42.091184] 4 [ 2021-03-03T19:56:46.818952] 4 [ 2021-03-03T19:56:51.089959] 4 [ 2021-03-03T19:56:55.088681] 4 ... [ 2021-03-03T19:57:42.908315] 4 [ 2021-03-03T19:57:47.488642] 4 [ 2021-03-03T19:57:51.914245] 4 [ 2021-03-03T19:57:55.887381] 4 Solution Let’s set the aqi-updata-heartbeat property at the beginning of the loop: while True : purifierBedroom . raw_command ( \"set_properties\" , [{ \"d",
+      "date": "2021-03-02"
+    },
+    {
+      "link": "http://blog.joegreen.pl/Scala-argument-for-explicit-types.html",
+      "title": "Scala – An Argument For Explicit Types",
+      "description": "Introduction Scala can automatically infer types of variables so that val x = 5 is equivalent to: val x : Int = 5 When should we use explicit type annotations (as Intellij Idea calls them)? Let’s check the official Scala style guide : Use type inference where possible, but put clarity first, and favor explicitness in public APIs. You should almost never annotate the type of a private field or a local variable, as their type will usually be immediately evident in their value So it basically says that we should use explicit types in public APIs and when we believe it improves code clarity. I guess the compiler has to infer all the types anyway so we don’t loose any type safety when we skip them. Or do we? The Bug The bug I describe is a very simplified, distilled and modified version of something that once caused a production incident I witnessed. I made sure that the language features used and the essence of the bug described here are the same. Let’s say we have a registry of all the em",
+      "date": "2018-07-21"
+    }
+  ]
+}

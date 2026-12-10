@@ -1,0 +1,23 @@
+{
+  "url": "https://brooksmcmillin.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://brooksmcmillin.com/blog/mcp-authorization-planes",
+      "title": "Every MCP Authorization Bug I Shipped Had the Same Shape",
+      "description": "Over about six weeks I shipped three authorization fixes across my own MCP infrastructure. Two were CWE-285, improper authorization: a permission check that existed and did not run. The third was not a vulnerability at all, and I am including it anyway, because when I lined the commits up they had the same shape. In each case I had written a permission check. In each case the check was real, tested, and correct. And in each case there was a second path to the same capability that never touched it. The threat model, since everything below depends on it: I run coding agents (Claude Code, Codex) as daily drivers on my own machine and on Kubernetes, with access to MCP servers that can write to my task system, send email, spawn other agents, and drive a browser. The adversary I care about is not a stranger on the network. It is my own agent, steered by a prompt injection in something it read, using tools it was legitimately handed. I have written before about getting OAuth onto those server",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://brooksmcmillin.com/blog/dead-path-persistence",
+      "title": "A Coding Agent Read a File That Didn't Exist Five Times, Then Blamed the Tools",
+      "description": "A Claude Code session on my internal monorepo confidently paged through a 156-line Python file. It read the file at five different offsets, summarized its structure, and started writing edits against it. However, there was one issue: this file did not exist. Every read came back with a truthful File does not exist. , and the agent kept going. When it finally noticed something was off, it diagnosed the problem as corrupted tool output . That self-diagnosis was wrong, and the way it was wrong is the interesting part. What actually happened # The session was building a \"species-aware teach filter\" for a small evolution simulator in my repo. Partway in, the model started referencing files that sounded exactly like what a textbook evolution simulator should contain: simulation.py , memes.py , species.py , agent.py , a FilterMode enum, a should_teach_meme() function. None of them are in the repo. The repo uses a numpy + numba-njit kernel layout: sim.py , meme.py , organism.py , organism_kern",
+      "date": "2026-06-03"
+    },
+    {
+      "link": "https://brooksmcmillin.com/blog/wiring-capability-warrants-autonomous-agents",
+      "title": "Wiring capability warrants into autonomous agents",
+      "description": "The gap between OAuth scopes and autonomous agents, and one way to close it # When you put an LLM agent in charge of calling MCP tools on your behalf, OAuth gets you about 70% of the way there and then quietly stops. A scope token says \"this client is allowed to call this API.\" That's a fine sentence when the client is a human pressing a button in a web UI. It is a much weaker sentence when the client is an autonomous Kubernetes Job that's about to make 200 tool calls in a row based on an LLM's reading of your inbox. The scope says who . It does not say what this particular run of who is allowed to do , signed, time-bounded, and audited. What was actually wrong with \"just scopes\" # We run autonomous agents as one-shot Kubernetes Jobs that authenticate to our MCP servers with an OAuth client credentials grant. The token they carry has scopes like task:read , task:write , agent:autonomous . Problems show up almost immediately: The scope is unbounded in time and call count. Once the agent",
+      "date": "2026-05-21"
+    }
+  ]
+}

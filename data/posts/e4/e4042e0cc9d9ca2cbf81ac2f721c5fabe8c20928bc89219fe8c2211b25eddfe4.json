@@ -1,0 +1,23 @@
+{
+  "url": "https://www.nablag.com/feed",
+  "posts": [
+    {
+      "link": null,
+      "title": "Spooky C++",
+      "description": "Scary Stories You want to see something… spooky? Do you want to hear a story, so haunting, so bone-chilling, it keeps you up at night? Well, let’s look at this program that grants permissions: #include <iostream> #include <string> #include <string_view> std :: string_view Sanitize ( const std :: string & input ) { std :: string_view sanitized = input ; while ( ! sanitized . empty () && sanitized . front () == ' ' ) { sanitized . remove_prefix ( 1 ); } return sanitized ; } int main () { std :: cout << std :: boolalpha ; std :: string_view username = Sanitize ( \"foobarbazboo\" ); std :: string admin_id = \"root_1231231\" ; std :: cout << \"Grant foobarbazboo root permissions = \" << ( username == admin_id ) << \" \\n \" ; return 0 ; } When I compile and run this code ( clang++-19 -std=c++17 -O0 -Wall -Wextra -Wpedantic cursed.cpp -o cursed_clang && ./cursed_clang ), everything works fine and my user foobarbazboo does not get root permissions: Grant foobarbazboo root permissions = false However,",
+      "date": "2026-10-31"
+    },
+    {
+      "link": null,
+      "title": "The repercussions of missing an Ampersand in C++ & Rust",
+      "description": "TL;DR There’s a funny typo that causes someone to copy data instead of “referencing” in C++ . Rust is nice because it provides defaults that protect you from some of these “dumb” mistakes 1 . In this example, I’ll go over how the “move by default” can prevent us from introducing this subtle behavior. Motivation I originally hesitated to write this because I thought the topic was too “obvious”, but I did it anyways after watching this presentation discussing migrating from C++14 to C++20 . I was specifically inspired by a performance bug due to a typo . This mistake is the “value param” vs “reference param” where your function copies a value instead of passing it by reference because an ampersand ( & ) was missing… Here’s a minimum version of the difference below: // You're the mythical 100x developer void BusinessLogic ( const Data & d ) { // ... } // You're trash that deserves to be replace by AI void BusinessLogicThatCopies ( const Data d ) { // ... } This simple typo is easy to miss",
+      "date": "2025-08-30"
+    },
+    {
+      "link": null,
+      "title": "Architecture of a Joke",
+      "description": "My April Fool’s Joke: Ad Supported, Subscription DNS My april fools joke (briefly) made it to the front page of hackernews. The joke itself is small, but what I think is more fun and interesting are the constraints I had for this project, and how there are a couple of clever decisions that affect the architectural, implementation, and operational choices. I’m going to write down as many details as I remember + the details I wrote down after the event had concluded. Spoiling (explaining) the Joke The core of the joke was that this was another tech product, while technically impressive, is for a business need that people don’t really want or need. I.E it’s a “bad” product. There’s also small jokes making fun of memes in the programming community like: Rust is “blazingly fast” Rewriting a product in a different language is a marketable benefit…? Companies constantly make product promises that they inevitably break Companies building products just to try to sell your data Companies breakin",
+      "date": "2024-09-27"
+    }
+  ]
+}

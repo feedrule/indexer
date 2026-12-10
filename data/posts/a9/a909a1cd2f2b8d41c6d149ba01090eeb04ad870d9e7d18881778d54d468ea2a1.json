@@ -1,0 +1,23 @@
+{
+  "url": "https://desfontain.es/blog/rss",
+  "posts": [
+    {
+      "link": "https://desfontain.es/blog/f-dp.html",
+      "title": "From (ε,δ) to attack risk: Hypothesis testing and f-DP",
+      "description": "T his blog post was co-authored by Bogdan Kulynych and I. It's part of a foundational series on differential privacy . Check out the table of contents to see the other articles! I magine that you need to release a model trained on your organization’s sensitive data. You want to use differential privacy, because you know this is the most reliable and future-proof way to protect the data. Except that your data protection officer requires that re-identification risk due to the model release is at most “0.09” — whatever that means — because it’s what the guideline they’re using suggests… How do you reason about such operational risks in differential privacy, if all you know is that you have \\((\\varepsilon,\\delta)\\) -DP with \\(\\varepsilon=2\\) and \\(\\delta =1{0}^{-5}\\) ? This series of blog posts gives you practical tools to answer that question. We introduce a notion of privacy known as \\(f\\) -DP, explain how it translates into the success rates of concrete attacks, and show how to use it t",
+      "date": "2026-11-01"
+    },
+    {
+      "link": "https://desfontain.es/blog/type-confusion-bindings.html",
+      "title": "Fun privacy bugs: Type confusion in bindings",
+      "description": "When building a library of differential privacy primitives, you have two options. You can either re-implement all the basic logic, in which case you have to avoid all known pitfalls. Or you can simply write bindings to reuse an existing implementation from another language. PyDP , a Python DP library maintained by OpenMined , chose the second path: the library is a thin wrapper around Google's C++ DP library . In theory, this limits the number of new things that can go wrong. But in practice, you might encounter different kinds of unexpected issues! C++ has static types, and each function only works on arguments of a predefined type. Therefore, the C++ library defines two distinct AddNoise methods , with different input types: one to add integer noise, the other to add floating-point noise. By contrast, Python's type system is dynamic : you can't predict the type of a variable just by reading the source code. Instead, you have to actually run the program and see what that variable cont",
+      "date": "2026-10-26"
+    },
+    {
+      "link": "https://desfontain.es/blog/go-numeric-conversion.html",
+      "title": "Fun privacy bugs: Numeric conversion goes wrong",
+      "description": "Lately , I've been experimenting with using LLMs to find privacy-impacting bugs in differential privacy libraries. Some issues I've found in the process are particularly fun (for some definition of fun), so I thought I'd write up my favorite ones. Here's a first one. Some DP tasks use thresholding : you only publish some statistics if sufficiently many people contributed to it (modulo some randomness). How many people are enough — the threshold value — depends on various parameters. One of these parameters is called \\(\\delta\\) , which is very roughly \"how likely are you to publish data associated with a single person\". We like \\(\\delta\\) to be tiny, to avoid leaking information about single individuals. The smallest \\(\\delta\\) is, the higher the threshold becomes. Now, Google's DP library in Go computes the threshold using floating-point math. For some parameter values — in particular, when \\(\\delta\\) is tiny — the threshold can get so large that it's represented as a positive infinity",
+      "date": "2026-10-18"
+    }
+  ]
+}

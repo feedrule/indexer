@@ -1,0 +1,23 @@
+{
+  "url": "https://brehaut.net/feeds/everything.atom",
+  "posts": [
+    {
+      "link": "https://brehaut.net/blog/2026/sveltekit_query_live",
+      "title": "Svelte Kit query.live first thoughts",
+      "description": "With Svelte Kit 3 entering Release Candidate a couple of weeks ago, it seemed like a good time to finally start exploring the Remote Functions support that the Svelte team have been previewing since last year. I’ve got a hobby project in mind that I’d like to use it for, a dice roller for the Burning Wheel RPG , and query.live looks like a good place to start. Until now doing something like this with Svelte has been a bit of a pain in the ass as there was no first class support for WebSockets or Server-Sent Events . A dice roller is really just a broadcast chat app that happens to do some random number stuff on the server, so a minimal in-memory chat program is a good place to start. Here’s the core of this prototype lives in one file, chat.remote.ts : import * as v from 'valibot' ; import { query, command } from '$app/server' ; import { PubSubHub } from '../lib/pubsubhub.ts' ; const history : string [] = []; const room = new PubSubHub < string []>(); export const addChat = command (v",
+      "date": "2026-08-23"
+    },
+    {
+      "link": "https://brehaut.net/blog/2026/jj_user_aliases",
+      "title": "User Aliases in jj logs",
+      "description": "Here’s a quick bit of jj config that streamlines the log lines. I use this for my immediate team, and for dependabot, to make my logs more glancable, while leaving commits from irregular contributors louder: [ template-aliases ] 'user_alias(signature)' = '''config('user-aliases.\"' ++ signature.email() ++ '\"')''' 'format_short_signature(signature)' = '''label( 'author', if (signature.email() == config('user.email').as_string(), config('user-aliases.me').as_string(), if (user_alias(signature), user_alias(signature).as_string(), signature ) ) ) ''' [ user-aliases ] \"me\" = \"⏺ Andrew\" 'foo.bar@example.invalid' = 'Foo' '…dependabot[bot]@users.noreply.github.com' = '🤖 dependabot' This overrides format_short_signature which is used by the default log line template. Better factoring of the templates is left as an exercise for the reader. The me alias is a special case that uses the already configured user.email config setting. This also means that we could commit a repo level config file with c",
+      "date": "2026-08-07"
+    },
+    {
+      "link": "https://brehaut.net/blog/2026/prolog_list_rotation",
+      "title": "List rotation in Prolog",
+      "description": "I’m still dipping into logic programming intermittently. I’m still a tourist. Today I had reason to want to rotate a list – that is, take some number of items from the front, and append them to the back – and I couldn’t find a suitable predicate in the standard libray. My initial attempts to write the predicate myself were bad (leaning on functional and procedural definitions), and in googling I could only find other unsatisfying solutions. list_rotation_list ( List , N , Rot ) :- length ( Front , N ), append ( Front , Back , List ), append ( Back , Front , Rot ) . Here, length is used to generate a “dynamic” pattern for pattern matching unification against the front of the list: it’s just a list of free variables of a specific length to pattern match the front of the input list. Then the relational behaviour of append unifies the actual values into Front and the remainder into Back , finally just running append again with the order flipped to generate Rot . One of my friends described",
+      "date": "2026-08-07"
+    }
+  ]
+}

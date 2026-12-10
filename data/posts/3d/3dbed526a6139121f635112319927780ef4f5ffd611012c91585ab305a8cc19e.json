@@ -1,0 +1,23 @@
+{
+  "url": "https://troelsarvin.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://troelsarvin.blogspot.com/2026/04/check-for-obsolete-packages-after.html",
+      "title": "Check for obsolete packages after Ubuntu/Debian upgrade",
+      "description": "I recently had a vulnerability scanner flag a server that had an OpenSSL library package which had a vulnerability. That was odd, because the server had recently been updated. The server had been upgraded from Ubuntu 20 to 22, and it turns out the Ubuntu upgrade logic may sometimes leave behind packages where there's no successor package in the new Ubuntu generation. So package libssl1.1 was left behind in a version which had a vulnerability. No software was using the old libssl library, but the finding in the vulnerability scan had to be addressed anyhow. So next time I upgrade a Debian or Ubuntu server from one generation to the next, I'll make sure to run the following, in addition to \"apt --purge autoremove\" etc: apt list ?obsolete The command will output packages which are not covered by any active APT source. Its output must be taken with a grain of salt , because it will flag deb packages which have been installed from other sources than APT channels. So on the servers I deal wi",
+      "date": "2026-04-12"
+    },
+    {
+      "link": "https://troelsarvin.blogspot.com/2024/09/find-recently-updated-files.html",
+      "title": "Find recently updated files",
+      "description": "The following task comes up once in a while, but I keep forgetting how to do it. So I decided to finally write it down. Find the ten youngest directory entries in the current directory and all subdirectories: find . -print0 | xargs -0 stat --format '%Y :%y %n' | sort -nr | cut -d: -f2- | head Same task, but solely with regards to files (not directories): find . -type f -print0 | xargs -0 stat --format '%Y :%y %n' | sort -nr | cut -d: -f2- | head Note: In case no files/directories are found, the following error message may be returned: \"stat: missing operand\". Note also, that this may not work on non-Linux operating systems: For example, I've seen it fail on an old FreeBSD server where the stat command behaves very different from what I'm used to. There is a simpler (and probably a bit faster) way, but it doesn't deal well with file names that have newlines: find . -type f -printf '%T+ %p\\n' | sort -r | head",
+      "date": "2026-03-23"
+    },
+    {
+      "link": "https://troelsarvin.blogspot.com/2025/03/overcoming-stubborn-jstack.html",
+      "title": "Overcoming stubborn jstack",
+      "description": "Situation: Need to peek into what the different threads of a Java process are doing. But when running jstack, something the following happens after a little while: target process 1985458 doesn't respond within 10500ms or HotSpot VM not loaded You could try adding the \"-F\" flag to jstack, but often it will not work, because of jstack's timeout. One way to handle this is to create a core dump of the Java process and then running \"jhsdb jstack ...\" on the resulting core file. Since jhsdb does not have a timeout, this makes a difference. To generate the core file on Linux, you first need to install gdb on the server, if it's not already around. Then, assuming the Java process ID is 54321 : gdb -p 54321 In the gdb shell, run: generate-core-file You should now have a file \"core.54321\". You may have ro run gdb as root for things to work. Things which may cause trouble for core file generation: When running gdb, your current working directory is on a file system which is too small, or you don'",
+      "date": "2025-08-18"
+    }
+  ]
+}

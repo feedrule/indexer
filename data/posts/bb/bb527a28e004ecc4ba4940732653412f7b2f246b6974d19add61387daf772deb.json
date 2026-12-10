@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.yoshuawuyts.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.yoshuawuyts.com/linear-types-assume-convergence/",
+      "title": "Linear Types Assume Convergence",
+      "description": "Introduction Linear types are types whose values must be used exactly once, in all branches a program can take. To be “used” here means “used by some operation”, for example by passing, returning, storing, or destroying the value. This is as opposed to not being used in an operation, which in a stack language would be akin to the value being popped off the stack. 1 1 To expand on this: linear types are types which in the substructural types framework allow for “exchange”, but not “weakening” or “contraction”. In a stack language, this allows linear values to be reordered, but not freely discarded or duplicated: each must be consumed exactly once. Rust’s type system is affine , which means you can’t use a value after it’s been moved, preventing classes of bugs like use-after-free. Linear types are even stricter and require that a value must be used, preventing bugs like memory leaks. In this post I will cover how to encode linear types, their interaction with various language features,",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://blog.yoshuawuyts.com/a-by-based-delegation-notation/",
+      "title": "A by-based delegation notation",
+      "description": "Introduction In a recent lang design meeting Petrochenkov outlined a design for delegation based on a new reuse keyword. I unfortunately had to drop off early because of a work conflict, so unfortunately I couldn’t participate in the discussion. I've been thinking a little more about delegation since. Though I like the idea of delegation and the scope at which it's applied, I feel like the reuse proposal isn't quite where it needs to be yet. Kotlin’s by keyword (“ provided by ”) also provides delegation, and I think it is closer to what a Rust feature should feel like: For traits you’d use impl..for..by ( “trait impl foo is provided by bar” ) For impl blocks you'd use impl..by ( “inherent impl is provided by bar” ) For individual methods you’d use fn..by ( “function foo is provided by bar” ) Usually I try to provide some degree of analysis and detail in my posts. But I'm quite short on time, so the best I can provide is a big list of translated examples from RFC 3530 to show you what I",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://blog.yoshuawuyts.com/the-future-trait-has-a-missing-state/",
+      "title": "The Missing Future State",
+      "description": "Introduction In async Rust the Future::poll method is called to progress the state of the future, which reports its progress via the Poll enum. This enum contains two variants: Poll::Pending : means that the future is not yet ready to produce a value, and poll will need to be invoked again later. Poll::Ready(T) : means the future is ready to yield some value T . Futures are called that because they will eventually resolve to a value, in the future . But that’s value singular, not values plural. The stdlib documentation does not clearly make this guarantee (though it should), and the ecosystem doesn’t always implement this correctly (though it also should). But the intent is clear: one future should only ever yield one value. Now what should happen when you try and call Future::poll again after it has already yielded a value? The Future trait docs have the following to say: Once a future has completed (returned Ready from poll ), calling its poll method again may panic, block forever, o",
+      "date": "2026-10-29"
+    }
+  ]
+}

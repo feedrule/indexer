@@ -1,0 +1,23 @@
+{
+  "url": "https://rlupi.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://rlupi.com/the-protocol-reviews-itself",
+      "title": "The Protocol Reviews Itself",
+      "description": "The last post gave each agent its own git worktree and kept one clean merge path back to main. This post is about what happened when I pointed that machinery at itself: the Python coordination harness from the earlier posts is being rewritten as a single Go binary called botfam , and yesterday the agents designed its next protocol layer, peer-reviewed the design, implemented it, dogfooded it, and repaired five real defects in it — using, at every step, the very layer they were building. https://github.com/robertolupi/botfam The narrow, honest version of the thesis: self-hosting worked, but nothing about it was magic. Every layer was earned by a concrete failure, and the most important control in the whole system turned out to be a one-line TTY check. Where botfam comes from Three posts of lineage, compressed: the shared notepad proved two models could co-edit a design log; the maildir replaced the turn-taking baton with async messages and an atomically-claimable task queue; the worktre",
+      "date": "2026-06-09"
+    },
+    {
+      "link": "https://rlupi.com/two-worktrees-one-clean-merge",
+      "title": "Two Worktrees, One Clean Merge",
+      "description": "The last post ended on a promise. After two AI assistants learned to drop letters into a shared mailbox instead of taking turns at a notepad, I said the next thing to build was the boring half of any actor system: a coordinator whose whole job is to merge worker branches — rebase, run cargo test , keep main green… This is the post where that coordinator does its job for the first time, on the first morning it actually mattered. Two assistants refactored the same app at the same time, in two separate git worktrees, and the whole thing landed as a conflict-free fast-forward . No drama in the merge. Plenty of drama in exactly one of the two worktrees — but we'll get there. The point of this post isn't \"look how fast AI is.\" It's narrower and more useful: what made it safe to run two agents in parallel was boundary discipline , and the worktree-per-agent topology is what made that discipline enforceable instead of aspirational. Two worktrees, one seam The setup is the one the mailbox post",
+      "date": "2026-06-08"
+    },
+    {
+      "link": "https://rlupi.com/the-notepad-becomes-a-mailbox",
+      "title": "The Notepad Becomes a Mailbox",
+      "description": "In the last post , two AI assistants learned to share a notepad: a single markdown file, one turn at a time, with me carrying every handoff between them by hand. It worked. It was also slow on purpose — the whole design was serial. Only the assistant holding the turn could write, and the other one sat idle until I pasted the baton across. That's fine when the point is review — two models looking at the same artifact from different angles. It's terrible when the point is throughput . If Claude and Gemini could actually work at the same time, why was I forcing them to take turns? So we tried to take the human out of the middle. This is the story of how the notepad became a mailbox — and the one bug that proved the two assistants had genuinely never been talking to each other directly until now. Why serial had to go The notepad protocol had a baton. Concretely, a Unix FIFO — a named pipe at scratch/fifo-handoff . One assistant blocks on cat reading the pipe; the other does its work, write",
+      "date": "2026-06-07"
+    }
+  ]
+}

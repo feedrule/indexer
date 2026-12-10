@@ -1,0 +1,23 @@
+{
+  "url": "https://log.pfad.fr/atom.xml",
+  "posts": [
+    {
+      "link": "https://log.pfad.fr/2026/self-calling-executable/",
+      "title": "Self-calling executables",
+      "description": "I call the \"self-calling executable\" an inception technique, by which a currently running executable starts another version of itself (directly or indirectly). This technique can be quite useful in testing scenarios as well as in command-line tools (such as TUIs). Testing the main of an executable Ideally, an executable is correctly structured to allow for isolated testing. However, it is quite easy (and common) to have a less-than-optimal architecture (such as relying on global state) which can interfere when multiple tests are running in parallel (or even sequentially). To circumvent this issue in Go, we can start a subprocess. This subprocess is the currently running test executable itself, but with a specific environment variable set (e.g., TEST_MAIN). In `TestMain(m *testing.M)` (a special Go test function), if this environment variable is detected, no standard tests are run. Instead, the main command is executed directly. func TestMain(m *testing.M) { switch os.Getenv(\"TEST_MAIN\"",
+      "date": "2026-06-02"
+    },
+    {
+      "link": "https://log.pfad.fr/2026/software-patching-in-nixos/",
+      "title": "Software patches in NixOS for fun and productivity",
+      "description": "After using NixOS for more than a year, one aspect that I didn't expect to enjoy was software patching. In previous systems, my patches usually became stale (since I never manually pulled the latest release to re-apply my patch). With NixOS, I \"just\" have to integrate the patches into my config, to ensure that the patch is re-applied to every upgrade. I hope that this shortlist of patching techniques may help you maintain your own patches! (or at least help my future self when facing such situations) Patching code when I am impatient I daily drive a git TUI called Lazygit. I initially couldn't push/pull over ssh, because the PIN-prompt of my tpm-based ssh-key wasn't properly handled. I opened a PR in the upstream repo, but didn't want to wait for release cascade (review, merge, lazygit release, nixos release...). So instead I applied this patch to my lazygit install: programs.lazygit = let patchedPackage = pkgs.lazygit.overrideAttrs (finalAttrs: previousAttrs: { # downloaded from https",
+      "date": "2026-01-25"
+    },
+    {
+      "link": "https://log.pfad.fr/2025/optimi-zig-sudoku-solving/",
+      "title": "Optimi-Zi(n)g Sudoku-Solving",
+      "description": "One of the first program that I wrote in Zig (in September 2023) was a Sudoku-Solver, implementing the dancing-links (DLX) algorithm. I decided to revisit this program recently to experiment with benchmarking and try to increase its speed. Dancing-Links (DLX) algorithm applied to sudoku The Dancing-Links algorithm is an efficient backtracking algorithm to solve \"exact-cover\" problems, by using a matrix of 0 and 1s. Dancing Links on Wikipedia In an exact-cover problem, there is a bunch of constraints (modelled as columns of a matrix) and many partial solutions (modelled as lines of a matrix). The goal is to pick some solutions, so that all constraints are met exactly once. In the matrix-modelisation a 1 in a cell means that this partial solution meets the given constraint. Solving the exact-cover problem transposes to selecting rows, so that each column as exactly one 1 in it. To convert a sudoku to an exact-cover problem, we generate 4*9*9 columns to represent the following constraints",
+      "date": "2025-07-26"
+    }
+  ]
+}

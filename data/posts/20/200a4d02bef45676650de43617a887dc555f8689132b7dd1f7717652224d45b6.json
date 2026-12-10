@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.canoozie.net/rss/",
+  "posts": [
+    {
+      "link": "https://blog.canoozie.net/absense/",
+      "title": "Absense...",
+      "description": "I only recently regained the ability to write long form. I had an accident and fractured the metacarpal bone of my left index finger, needing screws to help repair it. I promise some new content is coming, more on databases... in a couple more weeks.",
+      "date": "2026-09-15"
+    },
+    {
+      "link": "https://blog.canoozie.net/deep-dive-predicate-pushdown/",
+      "title": "Deep Dive: Predicate Pushdown",
+      "description": "What if the database had no idea what your WHERE clause clause actually meant until it had already dragged every single row off disk into memory? That used to be the default, ages ago. The storage layer was just a dumb block server handing your scan operator the pages to read each and every one of them. The executor would evaluate the predicates, and everything downstream operated on whatever survived. Simple, correct...but also beyond slow as tables grew, and queries got selective. Take this query: SELECT product_id SUM(quantity) FROM sales WHERE sale_date BETWEEN '2025-01-01' AND '2025-12-31' AND amount > 500 AND region = 'EU'; Under the old way, the engine would open the sales table (hundreds of GB potentially), read every row group, every column chunk, decompress everything, decode everything, and then throw away 90-99% of it. The predicate only existed at the very top of the plan, all the expensive work happened first. When you think that the storage layer has nothing useful to sa",
+      "date": "2026-07-18"
+    },
+    {
+      "link": "https://blog.canoozie.net/four-integers-and-a-lot-of-wrong-assumptions/",
+      "title": "Four integers, and a lot of wrong assumptions",
+      "description": "I've been thinking about what the bottom of a database should look like if we stop asking it to understand the database. That sounds a bit backwards, so let me be more specific. Most databases make an early decision about the shape of the world. Rows belong to tables. Documents have fields. Graphs have vertices and edges. RDF stores have subjects, predicates, objects, and graphs. Those decisions are useful, but they also pull indexing, query planning, and data modelling into the storage layer before the storage layer has had a chance to become very good at its one job. I wanted to try the opposite. Store a fact as four opaque 64-bit integers. In Rust, the entire model is pub struct Quad(pub [u64; 4]); . That's it. The engine doesn't know whether the first lane is a subject, a timestamp, a tenant, or the number of sandwiches ordered at lunch. It doesn't choose an index. It doesn't even insist that every user project the same meaning onto the four lanes. It stores the canonical facts, re",
+      "date": "2026-07-16"
+    }
+  ]
+}

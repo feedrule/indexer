@@ -1,0 +1,23 @@
+{
+  "url": "https://jpcamara.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://jpcamara.com/2026/08/31/solidqueue-batches-evolution-and-architecture.html",
+      "title": "SolidQueue Batches: evolution and architecture",
+      "description": "When Rosa first released SolidQueue, she did a fantastic talk on the internals of how it works and what trade-offs she made when building it. You should give it a watch . It’s where I first learned how the SolidQueue approach works, and why it performs as well as it does. I wrote the batch implementation for SolidQueue (with feedback from loads of folks!), so as a complement to Rosa’s original talk, here’s a bit about how the internals of batches work. As a quick refresher of what batches look like: # Batch entrypoint: SolidQueue::Batch.enqueue( # `on_finish` is one of three callback types, fired when the entire batch of jobs finishes: on_finish: SummarizeResearchJob.new( research_results ) ) do # Every job enqueued inside of `Batch.enqueue` joins the batch research_topics.each do |topic| ResearchTopicJob.perform_later( research_results, topic ) end end # Any regular ActiveJob can join a batch class ResearchTopicJob < ApplicationJob def perform(research_results, topic) response = RubyL",
+      "date": "2026-08-31"
+    },
+    {
+      "link": "https://jpcamara.com/2026/08/24/a-guide-to-using-batches.html",
+      "title": "A Guide to using Batches in SolidQueue",
+      "description": "SolidQueue is the default queue system shipped with Ruby on Rails. It’s a great choice for your jobs, and works out of the box with Postgres, SQLite and MySQL. It took two and a half years, but as of SolidQueue 1.7, it supports batches of jobs as well! We’ll dig into what batch support means for SolidQueue, and how you can use it to orchestrate jobs in new and powerful ways. What is a “batch”? At its simplest, a batch is just a group of jobs that can be tracked together. SolidQueue :: Batch . enqueue do MyJob . perform_later MyOtherJob . perform_later end The batch itself has information about the status of the batch: batch = SolidQueue :: Batch . find(id) batch . finished? batch . succeeded? batch . failed? There are also methods to get current job counts: batch . completed_jobs batch . failed_jobs batch . pending_jobs 📝 While a batch is active, batch job count lookups use actual COUNT queries in the database. I’d avoid using them in any kind of hot code path, if at all. This may impr",
+      "date": "2026-08-24"
+    },
+    {
+      "link": "https://jpcamara.com/2025/12/30/when-good-threads-go-bad.html",
+      "title": "When good threads go bad",
+      "description": "👋🏼 This is part of series on concurrency, parallelism and asynchronous programming in Ruby. It’s a deep dive, so it’s divided into several parts: Your Ruby programs are always multi-threaded: Part 1 Your Ruby programs are always multi-threaded: Part 2 Consistent, request-local state Ruby methods are colorless The Thread API Bitmasks, Ruby Threads and Interrupts, oh my! When good threads go bad Thread and its MaNy friends Fibers Processes, Ractors and alternative runtimes Scaling concurrency with streaming Abstracted, concurrent Ruby Closing thoughts, kicking the tires and tangents How I dive into CRuby concurrency You’re reading “When good threads go bad”. I’ll update the links as each part is released, and include these links in each post. Threads out after curfew Stuck threads Deadlocks Livelocks Long-running CPU Long-running IO Native extensions What happened to our Puma server, anyways? Thread shutdown raise and kill Don’t kill threads Interrupt your threads safely ensure cleanup D",
+      "date": "2025-12-30"
+    }
+  ]
+}

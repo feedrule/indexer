@@ -1,0 +1,23 @@
+{
+  "url": "https://dw1.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://dw1.io/blog/2026/11/19/building-an-http-cache-for-go/",
+      "title": "Building an HTTP cache for Go: races, buffers, and a ~0.4 µs hit",
+      "description": "go.dw1.io/x/net/http/cache is an HTTP cache for Go, built on my fork of fastcache , the in-memory cache from VictoriaMetrics , with an API redesigned around Go generics. On my machine, a hit costs 0.42 µs and six allocations, whatever the size of the body. Stored responses stay within a 64 MiB budget by default, and the cache can save its entries and load them back after a restart. RFC 9111 decides what an HTTP cache may store and reuse, and the package documentation has the numbers on how closely this one follows it. This post is about the rest: what happens when a POST lands while a GET’s body is still streaming in, how much memory a response gets before its body arrives, and where the 0.42 µs goes. The shape of the cache cache.Transport is an http.RoundTripper that wraps another one, here http.DefaultTransport , which New uses when you pass nil : transport , err := cache . New ( nil ) if err != nil { // handle err } client := & http . Client { Transport : transport } By default it’s",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://dw1.io/blog/2026/11/15/govulnbump/",
+      "title": "Fixing what govulncheck finds",
+      "description": "govulnbump upgrades the vulnerable dependencies that govulncheck finds, then scans again to check that the upgrades worked. govulncheck stops one step short. For a module that calls language.Parse , it reports: Vulnerability #1: GO-2021-0113 Out-of-bounds read in golang.org/x/text/language More info: https://pkg.go.dev/vuln/GO-2021-0113 Module: golang.org/x/text Found in: golang.org/x/text@v0.3.5 Fixed in: golang.org/x/text@v0.3.7 Example traces found: #1: main.go:10:26: realmod.main calls language.Parse It found the vulnerable call and the version that fixes it, then exits with status 3 and leaves the upgrade to you. That looks like one go get , but across many modules it’s tedious and easy to get wrong, because the fix for one advisory can still be affected by another. How it works govulnbump runs govulncheck in-process through golang.org/x/vuln/scan , the one package x/vuln exports, and reads its JSON output. The types of that output are internal to x/vuln, so govulnbump keeps copie",
+      "date": "2026-11-14"
+    },
+    {
+      "link": "https://dw1.io/blog/2026/10/09/mike-for-go/",
+      "title": "Porting MIKE, a fast and compact post-quantum non-interactive key exchange, to Go with Assembly & SIMD",
+      "description": "Over the past couple of days I’ve been porting MIKE , the new isogeny-based post-quantum key exchange, to Go. Background MIKE (Module Isogeny Key Exchange) is a post-quantum non-interactive key exchange (or NIKE) that works like X25519 : you publish a public key once, anyone can combine it with their own private key, and both of you get the same secret without sending each other anything else (tl;dr: 2 public keys in, 1 shared secret out). It was published this year by 11 researchers ( ePrint 2026/2377 ), building on a 2024 paper by Damien Robert . The post-quantum standard for key agreement, ML-KEM, is a KEM. One side encrypts a secret to the other’s public key and has to send the ciphertext over. That’s fine for TLS, but protocols built on Diffie-Hellman between long-term keys, like Noise handshakes, WireGuard and Signal’s X3DH, can’t swap it in without changing their message flow. The post-quantum NIKEs that came before have rough trade-offs. CSIDH has small keys but is slow, and Ku",
+      "date": "2026-10-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://feyor.sh/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://feyor.sh/blog/nixos-bringup-on-an-alibaba-riscv-board/",
+      "title": "NixOS bring-up on an Alibaba RISC-V board",
+      "description": "In the process of scouring Alibaba for a cheap Versal devkit, I unexpectedly came into possession of a Zhihe Computing A210 RISC-V SoC . 1 It’s a cool board: there’s a ridiculous amount of IO exposed by the baseboard, not to mention 8 cores clocked at 1.9 GHz is nothing to sniff at for a RISC-V CPU. I’m not sure I could recommend buying any RISC-V SoC currently 2 , but all these distros that are starting to support RISC-V need to run tests somewhere that isn’t Spike/QEMU. I decided to make this board into a NixOS build server so I could learn more about the state of RISC-V support in NixOS and to get some practice in Linux bringup. My complete A210 NixOS configuration can be found here ; I confirmed sound, HDMI, Bluetooth/Wi-Fi, ethernet, and the GPU were all working, but YMMV. I use NixOS btw Nix makes cross compiling to RISC-V a breeze: Nix pkgs = import { system = \"x86_64-linux\" ; crossSystem . system = \"riscv64-linux\" ; }; It really is that easy—building pkgs.hello will produce a b",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://feyor.sh/blog/infecting-the-steam-link-with-nixos/",
+      "title": "Infecting the Steam Link with NixOS",
+      "description": "While rummaging through my closet the other day I discovered a Steam Link I had bought on flash sale way back in 2018 still dutifully humming away all these years later. It occured to me that having an always-on low power Arm device with Ethernet, WiFi, Bluetooth, and several USB ports would be handy, so thus began my journey to get NixOS running on the Steam Link. As it turns out, a fellow named fijam already figured out the hard parts involved in running a custom Linux distro on the Steam Link. The most notable obstacle is that the bootloader will only boot kernels signed by Valve; to get around this, we can boot into the Valve-blessed kernel and then kexec our new kernel. However, the kernel shipped with the Steam Link was not built with CONFIG_KEXEC enabled. This is where things get really clever: we can cobble the pertinent kexec source files into a minimal kernel module that adds the kexec syscall to the running system! Several people have successfully used this technique to get",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://feyor.sh/blog/ebpf-on-hard-mode/",
+      "title": "eBPF on Hard Mode",
+      "description": "A while back I was messing around with eBPF and I couldn’t find any good materials on using BPF without libbpf/LLVM/GCC (i.e. rawdogging bytecode), so here’s the resource I wished I had. I’ll be using Linux version 6.18 in this post; eBPF moves pretty fast and the verifier gets smarter with every release, so the information in this post might be out of date when you read this. In conjunction with this post, I would recommend reading the documentation (especially to supplement parts that might be confusing): BPF ISA reference BPF syscall reference BTF reference ebpf.io docs (for maps, program types, helpers/KFuncs) eBPF Hello World Linux exposes eBPF functionality to user space through the bpf syscall, whose functionality is split into several subcommands. The basic flow of eBPF is to create an array of eBPF bytecode instructions, pass it to the BPF_PROG_LOAD subcommand along with a program type (e.g. socket filter), and then attach it to the corresponding resource (like a socket or a k",
+      "date": "2026-10-06"
+    }
+  ]
+}

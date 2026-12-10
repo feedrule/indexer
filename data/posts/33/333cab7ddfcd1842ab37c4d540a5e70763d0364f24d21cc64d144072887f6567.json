@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.shashank.im/feed",
+  "posts": [
+    {
+      "link": "https://blog.shashank.im/multistage-distroless-builds",
+      "title": "Journey into Docker: Part 10 - Multi-Stage Builds & Google Distroless",
+      "description": "As my projects grew, I started using compiled languages—specifically TypeScript. TypeScript is fantastic for coding, but it introduces a problem when deploying containers. To run a TypeScript app, you first need to compile it into regular JavaScript using the TypeScript Compiler ( tsc ). This means your environment needs the TypeScript compiler, devDependencies, and configurations. But at runtime, Node.js only needs the compiled .js files. If we ship the build tools inside our production container, we suffer from two major issues: Bloat : The image size shoots up to hundreds of megabytes. Security : Storing build tools, compilers, and shells in production gives attackers a playground if they compromise your app. In this post, I will write about Multi-Stage Builds and Google Distroless images to build tiny, super-secure production containers. What is a Multi-Stage Build? In a standard Dockerfile, every line adds a new layer, and all layers are shipped in the final image. A Multi-Stage B",
+      "date": "2026-07-15"
+    },
+    {
+      "link": "https://blog.shashank.im/docker-compose",
+      "title": "Journey into Docker: Part 9 - Declarative Orchestration with Docker Compose",
+      "description": "In my previous post, I successfully got a multi-container database and backend system running. But to make it work, I had to manage a collection of bash scripts: setup.sh to create networks and volumes, start-db.sh for MongoDB, start-backend.sh for the server, and a buggy cleanup.sh to tear things down. Imperative scripting is error-prone. If one container fails, or if you run the scripts in the wrong folder, your environments can drift out of sync. In this post, I will write about Docker Compose —Docker’s tool for defining and running multi-container applications. We will see how to replace custom scripts with a single, declarative YAML configuration, and explore general Compose concepts like image vs build contexts, port mappings, service names, environments, health checks, volumes, and a high-performance live-reload feature called Docker Compose Watch . First Principles: Declarative vs. Imperative Orchestration In the last chapter, our workflow was imperative : we told the computer",
+      "date": "2026-07-08"
+    },
+    {
+      "link": "https://blog.shashank.im/multi-container-networks-volumes",
+      "title": "Journey into Docker: Part 8 - Multi-Container Systems, Networks, and Volumes",
+      "description": "Up until now, I have only run single containers in isolation. But real apps are rarely that simple. A standard web application has a frontend, a backend API, and a database like PostgreSQL or MongoDB. How do we run these separate pieces? Do we bundle them into a single container? (Hint: No, that breaks the “one process per container” principle). If we run them in separate containers, how do they talk to each other? And how do we ensure database data doesn’t vanish when a container crashes? In this post, I will write about Docker Networks , Volumes , database seeding, and how to automate container orchestration using shell scripts. Project Overview: Key-Value Application Before diving into Docker concepts, let me briefly introduce the key-value-app project we’ll be containerizing. What is the Key-Value App? The key-value-app is a simple Node.js Express REST API that stores and retrieves key-value pairs persistently in a MongoDB database. Think of it as a lightweight, networked in-memory",
+      "date": "2026-07-06"
+    }
+  ]
+}

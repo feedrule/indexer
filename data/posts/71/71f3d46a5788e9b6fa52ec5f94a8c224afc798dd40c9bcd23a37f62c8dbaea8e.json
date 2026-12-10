@@ -1,0 +1,23 @@
+{
+  "url": "http://ternarysearch.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://ternarysearch.blogspot.com/2026/03/a-tale-of-two-production-bugs-part-2.html",
+      "title": "A Tale of Two Production Bugs (Part 2)",
+      "description": "Last time , I wrote about my experience debugging an issue where engineers commuting to and from the office caused production network blips. Ten years later, I encountered a bug at Amplitude that reminded me of that one and the fact that systems are often more intertwined than they seem at first glance. At Amplitude, we used consul as our service discovery mechanism. We ran consul agents alongside our containers on EC2 instances, and those agents were responsible for reporting service status to the centralized consul servers. In particular, for our in-house columnar query system , we used service discovery with some statefulness (node ID) in order to distribute work in a cache-aware way. So each node, by nature of its ID, would consistently receive work that processed the same data files, and it would cache those files on its local SSDs to get good performance. The bug occurred seemingly out of the blue, and the symptom was strange. A consul agent running on one of these query nodes wo",
+      "date": "2026-03-12"
+    },
+    {
+      "link": "http://ternarysearch.blogspot.com/2026/03/a-tale-of-two-production-bugs-part-1.html",
+      "title": "A Tale of Two Production Bugs (Part 1)",
+      "description": "This is a recollection of a particularly tricky bug I encountered in a production system during my time at Sumo Logic in 2013, when I was just a few years out of school and still new to building software. Sumo Logic ran a very large AWS infrastructure in those days, spanning thousands of EC2 instances , as part of building the first log management system in the cloud. Being quite early in AWS' history (Sumo Logic was founded in 2010), there were a number of homegrown tools, including configuration management (a la Salt or Ansible ) and a \"VPN.\" Although I had used AWS previously, it was my first exposure to data processing and operations at scale. I was about six months into the job when this bug started popping up. It was the worst type of symptom: seemingly random network connectivity drops across many different production services. Some services saw it more than others, and sometimes the drops would occur in bursts, but it happened pretty much every day. It was just innocuous enough",
+      "date": "2026-03-08"
+    },
+    {
+      "link": "http://ternarysearch.blogspot.com/2026/03/structured-outputs-for-llms.html",
+      "title": "Structured Outputs for LLMs",
+      "description": "Back in the early days of LLMs, it was a struggle to get structured output out of models, which made it hard to use the results in a programmatic way -- there was no well-defined interface. That problem was solved a while back, and now most inference systems support JSON schema outputs. As part of building my educational inference runtime , I implemented support for this as well. My code leverages the outlines-core library which does a lot of the heavy lifting. I'll be going over what the library does and how that integrates into the inference runtime. Let's start with an example JSON schema: { \"type\": \"object\", \"properties\": { \"foo\": { \"type\": \"string\" }, \"bar\": { \"type\": \"integer\" }, \"baz\": { \"enum\": [\"a\", \"b\", \"c\"] } }, \"required\": [\"foo\"] } There are two key observations that allow us to make JSON schemas usable in the LLM sampling process. Most JSON schemas can be turned into regular expressions (see supported features here). A regular expression can be turned into a deterministic",
+      "date": "2026-03-02"
+    }
+  ]
+}

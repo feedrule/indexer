@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.victorsilva.com.uy/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.victorsilva.com.uy/shirudo-ebpf-shields-ai-agent/",
+      "title": "Shirudo Hands-On: an AI Agent Writes an eBPF Shield",
+      "description": "On Monday, OpenAI and Cisco announced Shirudo , an open source Linux platform where AI agents write eBPF “shields” that block an exploit while the real patch is still on its way. The headline demo had Codex generate a shield that stopped a Java4Shell exploit against a running Elasticsearch, without a restart . The press coverage is mostly that one sentence repeated. I wanted to see what’s under it, so I built it. A day later I had a Shirudo target running on Azure, attested with its TPM, and protected by a shield that an AI agent wrote against a command-injection bug I planted. The first version of that shield loaded cleanly, passed the kernel verifier, and blocked absolutely nothing. That turned out to be the most useful thing I learned, so this post spends some time on it. Everything below comes from a lab I ran on 2026-11-24 against Shirudo main at commit 6514073a . The output is pasted from those sessions. What Shirudo actually is Shirudo (シールド, “shield”) is a rewrite of Tetragon ,",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://blog.victorsilva.com.uy/oci-terraform-backend-object-storage/",
+      "title": "Terraform OCI Backend: Securing State in Object Storage",
+      "description": "Here is a policy I would happily have written a year ago, straight off the HashiCorp documentation for the new Terraform OCI backend, which keeps state in Object Storage: Allow group tfstate-operators to manage objects in compartment tfstate where all { target.bucket.name = 'tfstate-prod', any { request.permission = 'OBJECT_INSPECT', request.permission = 'OBJECT_READ', request.permission = 'OBJECT_CREATE', request.permission = 'OBJECT_DELETE' } } Four permissions, one bucket, no manage object-family in tenancy . It looks like textbook least privilege. It also breaks on your second terraform apply . The reason is one line in that reference. PutObject on a new object needs OBJECT_CREATE . PutObject on an object that already exists needs OBJECT_OVERWRITE . The first apply creates terraform.tfstate , so it works. Every apply after that overwrites the same object, and OBJECT_OVERWRITE is not in HashiCorp’s list. I first spotted it by reading the two references side by side, then ran it on a",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://blog.victorsilva.com.uy/terraform-gcs-backend-state-security/",
+      "title": "Terraform GCS Backend: Least-Privilege State Bucket on GCP",
+      "description": "The Terraform GCS backend documentation has one line about permissions: the credentials need Storage Object Admin ( roles/storage.objectAdmin ) on the state bucket. A security reviewer will push back on that, and they’ll be right. Object Admin includes setRetention , overrideUnlockedRetention , restore , move and object-level IAM, and Terraform calls none of them. So the reviewer suggests the obvious cut: Object Creator to write, Object Viewer to read. You bind both to the pipeline’s service account, run terraform init against an empty prefix, and the backend answers with something like this: Error: ... Additionally, unlocking the state file on Google Cloud Storage failed: ... 403 ... You may have to force-unlock this state in order to use it again. The GCloud backend acquires a lock during initialization to ensure the initial state file is created. That’s abridged from the error strings in the backend source. The cause is one sentence on Google’s IAM permissions page: “In order to rep",
+      "date": "2026-10-29"
+    }
+  ]
+}

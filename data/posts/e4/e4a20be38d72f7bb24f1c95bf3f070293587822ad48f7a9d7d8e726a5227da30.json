@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.changs.co.uk/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.changs.co.uk/python-315-features-that-didnt-make-the-headlines.html",
+      "title": "Python 3.15: features that didn't make the headlines",
+      "description": "It's that time of the year again, a new version of Python is just around the corner. With the Python 3.15.0b1 feature freeze, we know what's coming to Python later this year. There are so many big features coming including lazy imports and the tachyon profiler which I previously covered . Last year, I really enjoyed investigating the smaller features of Python 3.14. I found that many of those features were just as interesting as the big PEPs and deserve a lot more attention. This year the situation is no different. Asyncio Taskgroup Cancellation There are not many Asyncio changes in this releases. The main feature to come out here is the ability to cancel a TaskGroup gracefully. TaskGroup is a form of structured concurrency , it enables developers to create multiple concurrent tasks in a clean way. async with asyncio . TaskGroup () as tg : tg . create_task ( run ()) tg . create_task ( run ()) # Waits for all the tasks to complete Suppose we want to wait in the background for a signal o",
+      "date": "2026-05-12"
+    },
+    {
+      "link": "https://blog.changs.co.uk/you-can-kind-of-run-django-in-subinterpreters.html",
+      "title": "You can (kind of) run Django in subinterpreters",
+      "description": "In November of 2023 cpython core developer Anthony Shaw wrote about sub-interpreters in his post: Running Python Parallel Applications with Sub Interpreters , where he previewed the ongoing development for subinterpreters and highlighted his attempt to run web applications in a subinterpreter. Anthony concluded his post having adapted hypercorn to run with subinterpreters and managing to run FastAPI and Flask applications. He notably couldn't run Django due to the standard library's own datetime module. It has now been 2 and half years and a lot has changed. Both concurrent.interpreters and free-threading have seen official releases, with subinterpreters especially seeing a lot of changes with respect to the Python interface. Continuing the Work So I decided to give it a try myself and I started from scratch given all the changes in Python. I've not used hypercorn prior to this but it's very similar to uvicorn, which I'm familiar with. Hypercorn runs an asyncio worker in multiple proce",
+      "date": "2026-04-25"
+    },
+    {
+      "link": "https://blog.changs.co.uk/dont-make-python-code-decisions-based-on-whitespace.html",
+      "title": "Don't make Python code decisions based on whitespace",
+      "description": "I recently saw Trey Hunner's take blog post on 'switch case' like statements in Python. He makes a lot of good points and it's definitely worth a read. What I want to talk about is his last point Using a dictionary instead of switch-case: Sometimes you can replace long if statements with dictionaries This is the idea of replacing something like: def get_status_message ( code ): if code == 200 : return \"OK\" elif code == 201 : return \"Created\" elif code == 400 : return \"Bad Request\" elif code == 401 : return \"Unauthorized\" elif code == 404 : return \"Not Found\" elif code == 500 : return \"Internal Server Error\" else : return \"Unknown Status\" with a dictionary mapping: STATUS_MESSAGES = { 200 : \"OK\" , 201 : \"Created\" , 400 : \"Bad Request\" , 401 : \"Unauthorized\" , 404 : \"Not Found\" , 500 : \"Internal Server Error\" } def get_status_message ( code ): return STATUS_MESSAGES . get ( code , \"Unknown Status\" , ) The author argues that in this case get_status_message is acting more like a mapping so",
+      "date": "2026-03-14"
+    }
+  ]
+}

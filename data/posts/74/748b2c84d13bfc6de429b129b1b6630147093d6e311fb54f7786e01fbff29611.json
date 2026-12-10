@@ -1,0 +1,23 @@
+{
+  "url": "http://jackkelly.name/blog/atom.xml",
+  "posts": [
+    {
+      "link": "http://jackkelly.name/blog/archives/2026/11/26/classic_shift_ciphers_with_lens_and_finite-typelits/index.html",
+      "title": "Classic Shift Ciphers with `lens` and `finite-typelits`",
+      "description": "A good friend has been trolling me recently with a CTF -style treasure hunt, and some of the clues have been obscured behind classic shift ciphers. This has given me a chance to play with some of my favourite combinators from lens , as well as mess around with finite-typelits , which I’ve wanted to do for some time. The implementation of the ciphers turned out to be quite elegant, so I thought I’d write them up. finite-typelits provides a Finite n type representing a number in the range [0..n-1] , where n is a type-level natural, and a Num instance whose arithmetic is modulo n . Since many shift ciphers represent letters with A=0 , B=1 , …, Z=25 , we can establish a useful mapping between Char and Finite 26 . We have functions Finite 26 -> Char (turn the number back into a letter) and Char -> Maybe (Finite 26) (because some Char s are not uppercase letters). A Prism' is the optical way to keep them together: _Upper :: Prism' Char ( Finite 26 ) _Upper = prism' ( chr . ( + ord 'A' ) . fr",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "http://jackkelly.name/blog/archives/2026/11/26/make_the_plan_a_value/index.html",
+      "title": "Make the Plan a Value",
+      "description": "I recently finished adding support for idempotency tokens to amazonka (the unofficial Haskell AWS SDK), using the client token support provided by AWS . Implementing this required making some fairly substantial changes to the generator, the bespoke Haskell program that turns the service definitions in botocore into cabal packages. amazonka is over a decade old, and the generator has evolved as AWS have added new styles of APIs for their different services. Some services return XML, some return JSON, some return raw bytes, some return additional information in HTTP response headers, and so on. As a result, the generator’s logic had been extended each time and had grown gnarly. To untangle things, I resolved to make one of my favourite programming moves, “make the plan a value” or “decide what to do, and then do it”. This move decouples two parts of a program by introducing an intermediate data structure (a “plan”, or a value of a “plan type”) describing what is to be done before any act",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "http://jackkelly.name/blog/archives/2026/07/29/adding_optional_support_for_pthreads/index.html",
+      "title": "Adding Optional Support for pthreads",
+      "description": "On one of my projects, I decided I wanted to provide optional support for pthreads, because I wanted portability to dinosaur compilers. Not only did I want pthreads, but I only wanted to use them if <stdatomic.h> was available. This took a bit of finagling to get right, so I’ve written it up here. Per the Autotools Mythbuster , the correct way to indicate optional dependencies is to check for them by default and enable them if found. If the dependency was explicitly disabled, do not check for it; if it was requested but not available, abort configure with an error. First off, we need to declare an option that can be passed to configure . AC_ARG_ENABLE and AC_ARG_WITH are the two autoconf macros for declaring these. AC_ARG_ENABLE is for building optional compile-time features, and AC_ARG_WITH is for optional external dependencies. Because the threaded runtime build is a distinct compile-time feature, the former is more appropriate even though it has some system dependencies. Note that w",
+      "date": "2026-07-29"
+    }
+  ]
+}

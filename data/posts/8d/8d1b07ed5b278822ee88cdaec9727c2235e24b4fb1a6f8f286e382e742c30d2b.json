@@ -1,0 +1,23 @@
+{
+  "url": "https://strafo.net/rss.xml",
+  "posts": [
+    {
+      "link": "https://strafo.net/blog/openbao-iac-secrets/",
+      "title": "Moving my homelab's secrets out of GitLab using OpenBao and KMS on GCP",
+      "description": "In One-click homelab every piece of the homelab became a tag away from being rebuilt. The pipelines that do the rebuilding need secrets. They all lived where GitLab tells you to put them: masked, protected CI/CD variables. That's fine, right up until you ask who can decrypt them . Fair warning: this post was written wearing the hat below. The problem # GitLab encrypts CI variables at rest, but the key lives on GitLab's own application servers. That protects against a stolen database disk, not against a breach of GitLab itself: the attacker gets the ciphertext and the key together. So the threat model is deliberately narrow: a platform-wide breach of GitLab, or of the cloud the secrets end up in. Nobody is targeting my homelab specifically (I hope!), so the heavyweight answers (keys split between several people, encrypted VMs, dedicated hardware) would guard against an adversary I don't have (again, I hope). And if one shows up, the design is built from the same pieces enterprises use (",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://strafo.net/blog/longhorn-disk-failure/",
+      "title": "My homelab's first real outage, and why the fix took 5 minutes",
+      "description": "My homelab's first serious hardware failure: a disk that died slowly and quietly under a Kubernetes worker. It's the outage I'd been preparing for, and it felt great to see all that SRE work pay off. 🎉 Summary # Date: 2026-10-22 (all times CEST) Duration: 22:03–23:05 Root cause: bad sectors on the USB hard drive behind worker-node2's Longhorn disk Fix: 5 minutes, from the disk swap at 22:30 to services back at 22:35 Data loss: none Impact # What Down Effect worker-node2 22:03–22:31, 22:51–22:58 Paused in io-error ; later a network drop Apps on node2 (Jellyfin, *arr, …) 22:03–22:35, 22:51–23:05 Stuck Pending: node1 alone lacks the CPU Postgres standby 22:03–22:47 Only replica lost; rebuilt from the primary Cloudflare tunnel (LXC) 22:30–22:55 Disk on the same drive; recreated Longhorn volumes 22:03–23:05 Degraded, served from node1's copies Background # Each Kubernetes worker is a Proxmox VM with a second, 128 GB disk at /mnt/data for Longhorn replicas. Most volumes keep one replica per",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://strafo.net/blog/suricata-agent-webhook/",
+      "title": "Shleemypants gets a pager: reactive Suricata triage in the homelab",
+      "description": "In AI SRE I gave the homelab an on-call engineer: a disposable VM running Hermes , scoped credentials, one cron job auditing dependencies every three days. Bounded, useful, entirely scheduled . My home router runs OPNsense with Suricata , and Monit emails me about interesting events: Content match Service suricata_alert Date: Tue, 22 Sep 2026 13:47:38 Action: alert Host: opnsense.example.lan Description: content match: {\"timestamp\":\"2026-09-22T13:46:30.838863+0000\",\"in_iface\":\"vtnet1\", \"event_type\":\"alert\",\"vlan\":[1], \"src_ip\":\"10.0.0.42\",\"src_port\":35485, \"dest_ip\":\"10.0.0.1\",\"dest_port\":53,\"proto\":\"UDP\", \"alert\":{\"action\":\"allowed\",\"signature_id\":2012811, \"signature\":\"ET DNS Query to a .tk domain - Likely Hostile\", \"category\":\"Potentially Bad Traffic\",\"severity\":2, \"metadata\":{\"confidence\":[\"High\"], ...}}} Your faithful employee, Monit Turning one of those into an actual investigation requires several planets to align: I have to be at home, in front of my PC I have to have nothing el",
+      "date": "2026-09-23"
+    }
+  ]
+}

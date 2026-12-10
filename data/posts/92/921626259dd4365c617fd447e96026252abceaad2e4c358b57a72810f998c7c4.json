@@ -1,0 +1,23 @@
+{
+  "url": "https://m.jakstys.lt/rss.xml",
+  "posts": [
+    {
+      "link": "https://m.jakstys.lt/2026/zig-interpreter/",
+      "title": "Zig interpreter in C",
+      "description": "TLDR : you can now bootstrap Zig 0.17.1 using zig1.c . It is a Zig interpreter that depends only on a C compiler. It was 2 years in making – first writing by hand, then with LLMs. Hello Ziggy I wrote 1 an interpreter for a subset of Zig and named it zig1 . Here is a demo: $ wget -O zig1.c https://m.jakstys.lt/2026/zig-interpreter/stage1-0.17.1-1.c $ cc -O3 zig1.c -o zig1 -lm $ cat <<EOF > hello.zig pub fn main() void { @import(\"std\").debug.print(\"Hello Ziggy!\\n\", .{}); } EOF $ ./zig1 --run --zig-lib-dir ../lib hello.zig Hello Ziggy! real 0m0.337s user 0m0.233s sys 0m0.104s Why a Zig subset, you don’t ask? Because it only works with valid Zig: an invalid Zig program is undefined behavior. It will also sometimes crash, or just run incorrectly, on correct Zig programs. How cheeky! It is also slow – hundreds to thousands of times slower than a Zig-compiled binary, depending on the program: $ hyperfine -Np 'zig build-exe hello.zig' './hello' './zig1 --run --zig-lib-dir ../lib hello.zig' Ben",
+      "date": "2026-11-10"
+    },
+    {
+      "link": "https://m.jakstys.lt/2026/demos-and-llms/",
+      "title": "Demos and Llms",
+      "description": "With LLMs getting cheaper and better by the day, it takes only a fraction of time and effort to build great-looking stuff. Over the last few months I built a couple. It’s really cool and sometimes sad. Here is the run-through. stagit-ng Announced in its own blog post . Before stagit-ng, llm-bot-scrapers were attacking my personal installation of gitea to endlessly render HTML of my personal projects’ git commits. I could not find a way to dissuade LLMs from doing so ( as well as other good-meaning sites on the internet ), so I ventured to replace gitea with fully static git repo hosting. stagit-ng is a cool piece of software: the work is done by the client. server-side is super-lean – a super-lean http server. there are no real limitations what the site can do compared to any other read-only git-repo web browsers. It works flawlessly and I intend to keep running/maintaining it. I used LLMs to create it; without LLMs-as-tools I would not have bothered. However, if there were no LLMS, I",
+      "date": "2026-11-03"
+    },
+    {
+      "link": "https://m.jakstys.lt/2026/stagit-ng/",
+      "title": "Announcing stagit-ng",
+      "description": "This is a continuation of the previous blog post of my adventures removing gitea with a static git repository browser. Soon after I had my repositories statically hosted in stagit, I 1 started implementing features. Add full history . Create a HTML page for every ref, every (unique) tree, extract the blobs for download, and more. Speed up stagit by using multiple concurrent workers. Implement optimizations for incremental generation, so git push to an existing repo will only update the new stuff and take seconds. At this point my zig repository took about an hour to generate from scratch, which is fine. Then I tried Linux kernel: As you can see in the graph above, I gave up after about 40 hours. Then an idea came to mind: Why does the server need to do all the work? Can we push all the work to the client? Enter stagit-ng I started writing the next version of stagit , now called stagit-ng : it downloads the data directly from a bare git repository and renders it in the browser, thus doi",
+      "date": "2026-07-07"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ilukes.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ilukes.com/blog/2026/prometheus-latency-histograms-zh/",
+      "title": "用 Prometheus 直方图计算服务整体 p99",
+      "description": "同一个时间窗口里，结算服务的一个实例处理了 9,900 个请求，每个耗时 80 毫秒。另一个实例处理了 100 个请求，每个耗时 1,000 毫秒。两个实例的 p99 平均值是 540 毫秒。将所有请求按耗时排序后，第 9,900 个请求耗时 80 毫秒，因此按最近秩法算出的服务整体 p99 是 80 毫秒。 统一各实例的计时范围 先明确从哪里开始和结束计时。网关可能会记录等待上游响应的时间，而处理函数可能在请求排完队才开始计时。衡量用户感受到的延迟时，应选一个也能看到用户超时的观测位置。如果快速失败也满足单纯的延迟门槛，就明确是另算可用性，还是把成功且达标定义为好请求。所选指标的分子和分母应使用同一批符合条件的请求。 每个符合条件的请求记录一次耗时，单位为秒。标签选择取值有限的维度，比如路由模板或少量响应类别。直接使用包含订单号的 URL，会让每个桶都可能为每笔订单创建时间序列。单个请求的细节可查追踪或日志，延迟分布用直方图查看。 先汇总各桶的速率，再算 p99 Prometheus 经典直方图用 _bucket 时间序列暴露累计计数。 le 是包含边界值的桶上限。一次耗时 80 毫秒的请求会让 100 毫秒桶以及所有更大的桶都加一。 +Inf 桶包括全部观测，与总计数相同。相同边界上的计数可以跨实例相加。 histogram_quantile( 0.99, sum by (job, le) ( rate(http_request_duration_seconds_bucket{job=\"checkout\"}[5m]) ) ) 先对各条计数器序列执行 rate() ，这样单个实例重启时可以处理计数器重置。聚合去掉实例维度，保留 le ，再对合并后的分布算一次百分位。可以同时保留按实例查看的面板，排查流量较少但耗时很长的实例。各进程单独输出的 Summary 分位数缺少跨实例汇总所需的桶计数。 经典直方图在桶内使用线性插值。如果 p99 落在 200 至 500 毫秒的区间，单靠桶计数无法分辨请求是集中在 210 毫秒还是 490 毫秒。在影响判断的范围附近加密桶边界，并保留一个足够高的有限边界来观察长尾。若分位点落在 +Inf 桶，函数会返回最大的有限桶边界。p99 长时间贴着该值时，应同时查看超过该边界的请求占比。 在延迟目标处设置桶边界 假设服务要求至少 99",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://ilukes.com/blog/2026/prometheus-latency-histograms-en/",
+      "title": "Measuring Service-Wide p99 With Prometheus Histograms",
+      "description": "One checkout replica serves 9,900 requests at 80 ms. Another serves 100 requests at 1,000 ms during the same window. The mean of their two p99 values is 540 ms. For the combined traffic, the 9,900th request in sorted order takes 80 ms, so the empirical p99 using nearest rank is 80 ms. Measure the same interval on every replica Decide where the clock starts and stops before choosing a query. A gateway timer may include waiting for an upstream, while a handler timer can start after the request has cleared a queue. For a customer-facing latency objective, pick a boundary that can also observe timeouts the customer experiences. If a fast error would count as good under a latency-only rule, decide whether to track availability separately or define good requests as successful and within the threshold. Use the same eligibility rules for the numerator and denominator of the chosen indicator. Record duration in seconds, once per eligible request. Label the metric with bounded dimensions, such a",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://ilukes.com/blog/2026/native-html-dialog-keyboard-focus-zh/",
+      "title": "HTML 原生对话框的键盘操作与焦点恢复",
+      "description": "键盘用户在一个长列表里打开设置对话框，需要知道打开了什么、从哪个控件开始，以及关掉后回到列表的哪个位置。仅凭截图看不出这些环节是否正常。HTML 原生对话框提供模态行为，名称、初始焦点和关闭后的操作位置由页面决定。 用浏览器的模态方法打开 对已经插入文档的 <dialog> 调用 showModal() 。浏览器把它放入顶层，并让同一文档中的外部内容在模态期间无法交互。如果对话框位于 iframe 中，外层页面属于另一个文档。也可以用 show() 打开非模态对话框，此时用户可以继续操作背景页面。 给对话框写一个可见标题，用 aria-labelledby 指向它。简短确认框可用 aria-describedby 关联一句说明，交代操作后果。正文包含标题、列表或表格时，保留这些结构供读屏用户逐段浏览。把整段内容合成一条长描述，会让用户难以独立阅读各节。遮罩用 dialog::backdrop 设置，交互控件则要保留清楚的焦点样式。 按任务选择初始焦点 小型设置表单可以把 autofocus 放在用户最可能立即操作的字段上。说明较长时，可按 W3C 的模态对话框模式，把初始焦点放在内容开头，比如给标题设 tabindex=\"-1\" ，打开后显式调用其 focus() 。属性要加在标题或合适的子元素上，HTML 标准禁止在 <dialog> 本身设置 tabindex 。 对不可逆操作，可把焦点放在风险最低的按钮上。放大页面后再观察焦点位置。若首焦点落在下方按钮，页面可能滚掉标题。固定在底部的按钮栏也可能盖住当前字段。给可滚动区域的焦点目标留出空间，用键盘逐项验证。WCAG 2.2 的 2.4.11 要求获得键盘焦点的组件在作者添加的内容遮挡下仍至少部分可见。 分清取消和应用 下面的示例在当前页面保存一项显示偏好，并通过状态区域报告结果。实际应用可以读取这个值来渲染列表。 <button id= \"open-density\" type= \"button\" > 调整列表密度 </button> <p id= \"density-status\" role= \"status\" ></p> <dialog id= \"density-dialog\" aria-labelledby= \"density-title\" > <h2 id= \"density-title\" > 列表密度 <",
+      "date": "2026-12-01"
+    }
+  ]
+}

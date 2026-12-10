@@ -1,0 +1,23 @@
+{
+  "url": "https://www.cppstories.com/index.xml",
+  "posts": [
+    {
+      "link": "https://www.cppstories.com/2026/cpp26_contracts/",
+      "title": "C++26 Contracts: Introduction to Preconditions and Postconditions",
+      "description": "In the article about Standard Library hardening , we looked at checks for invalid Standard Library container access and other broken preconditions. I mentioned that those requirements are expressed in terms of “contracts”. But what about our code? In this post, we’ll explore contracts from C++26. We’ll start with a simple cassert , move the requirement into the function itself, and see how to check results. We’ll also look at declarations and definitions, compiler options, and a few details that can surprise you. Starting with an Assertion Let’s start with a small example: A header file first: // foo.h #include <vector> int get_value ( const std :: vector < int >& values , std :: size_t index ); And the implementation: // foo.cpp #include \"foo.h\" // our function declaration... #include <cassert> int get_value ( const std :: vector < int >& values , std :: size_t index ) { assert ( index < values . size ()); return values [ index ]; } The function expects a valid index. If the condition",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://www.cppstories.com/2018/05/using-optional/",
+      "title": "Using C++17 std::optional",
+      "description": "Let’s take a pair of two types <YourType, bool> - what can you do with such composition? In this article, I’ll describe std::optional - a helper “vocabulary” type added in C++17. It’s a wrapper that either contains a value of your type or is empty. Let’s see where it can be useful and how you can use it. Updated in September 2026 with C++20, C++23, and C++26 changes. Intro By adding the boolean flag to other types, you can achieve a thing called “nullable types”. As mentioned, the flag is used to indicate whether the value is available or not. Such wrapper represents an object that might be empty in an expressive way (so not via comments :)) While you can achieve “null-ability” by using unique values (-1, infinity, nullptr ), it’s not as clear as the separate wrapper type. Alternatively, you could even use std::unique_ptr<Type> and treat the empty pointer as not initialized - this works, but comes with the cost of allocating memory for the object. Optional types - that come from functi",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://www.cppstories.com/2026/hardening-experiments/",
+      "title": "C++26: Standard Library Hardening Experiments",
+      "description": "“Hardening” seems to be a very popular term in the C++ World in 2026. In this article we’ll explore what this word means and see some core examples. Can a hardened library make C++ fully safe? Let’s find out. The Core Idea When you learned about std::vector you may remember that you can access an element at the i -th position using at least two expressions: std :: vector < int > v { 1 , 2 , 3 , 4 }; v [ i ] = 10 ; // for some i v . at ( j ) = 11 ; // for some j The main difference between those two is that [] is unchecked (and can generate undefined behaviour if you try to access an element which is not there), while .at() may throw std::out_of_range (so it’s a well defined behaviour). C++26 Changes In C++26, the Standard introduces the notion of a hardened implementation . Whether a standard-library implementation is hardened, and how that mode is enabled, is implementation-defined. For std::vector<T, Allocator>::operator[](size_type pos) : C++ Standard Condition until C++26 If pos <",
+      "date": "2026-08-30"
+    }
+  ]
+}

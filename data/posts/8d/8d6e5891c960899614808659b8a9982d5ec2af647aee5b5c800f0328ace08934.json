@@ -1,0 +1,23 @@
+{
+  "url": "https://fanpu.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://fanpu.io/blog/2026/batch-size-and-gradient-noise-scale/",
+      "title": "Understanding How Batch Size Relates to Gradient Noise Scale",
+      "description": "In SGD, how should we set the learning rate and the batch size? The answer depends on the gradient noise scale \\(\\mathcal{B}_{\\text{noise}}\\). These notes largely come from the paper An Empirical Model of Large-Batch Training by McCandlish et al. They derive the best step size for a noisy minibatch gradient, \\[\\epsilon_{\\text{opt}} = \\frac{\\epsilon_{\\max}}{1 + \\mathcal{B}_{\\text{noise}} / B},\\] where \\(B\\) is the batch size and \\(\\epsilon_{\\max}\\) is the best step size for the true gradient. The minibatch gradient is a noisy estimate In SGD we estimate the gradient from a minibatch: \\[G_{\\text{est}}(\\theta) = \\frac{1}{B} \\sum_{i=1}^{B} \\nabla_\\theta L_{x_i}(\\theta), \\qquad x_i \\sim p.\\] Here \\(G\\) is the gradient, \\(B\\) is the batch size, \\(L_x(\\theta)\\) is the loss function on example \\(x\\), and \\(p\\) is the data distribution. The expectation of the estimated gradient is its true value: \\[\\mathbb{E}_{x_{1 \\ldots B} \\sim p}\\left[G_{\\text{est}}(\\theta)\\right] = G(\\theta).\\] Its variance",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://fanpu.io/blog/2026/toy-attention-learning-dynamics/",
+      "title": "Attention in the y = abx Toy Model",
+      "description": "This is joint work with James Ang Ming Liang , and a follow-up to his post on training dynamics . There he studies gradient descent on the toy model $f(x) = abx$, which is two scalar weights multiplied together. Even that small model has a whole manifold of solutions, a conserved quantity, and a saddle at the origin. Here we ask what the analogous toy model for attention looks like. Setup As in the $abx$ model, every token and every weight is a single number. The input is a sequence of $n$ context tokens $(x_1, y_1), \\dots, (x_n, y_n)$, followed by a query $x_q$. The model has to produce a prediction $\\hat{y}$ for the query. Give the layer a scalar key weight $k$, query weight $q$ and value weight $v$. Each context token offers key $k x_i$ and value $v y_i$. The query is $q x_q$. Linear attention averages value times key times query: \\[\\hat{y} = \\frac{1}{n} \\sum_{i=1}^{n} (v\\, y_i)(k\\, x_i)(q\\, x_q).\\] There is no softmax here, so the weight on each value is the raw product of its key",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://fanpu.io/blog/2026/research-day3-seed-noise-and-transformer-baselines/",
+      "title": "Research Sprint Day 3 - Seed Noise and Transformer Baselines",
+      "description": "I’m doing a 30 day research sprint on linear attention. Today is day 3. All code lives in this repository . Yesterday, we performed some performance benchmarking to get a sense of what MFU to expect across various model sizes between both attention and GDN. Today, we investigate seed noise in transformer models, so we know what’s the minimum detectable difference of an effect before we can claim an improvement. Setup Data All runs train on FineWeb-Edu , the educational-quality filtered subset of FineWeb, using its sample-10BT split. The text is tokenized with the GPT-2 tokenizer and written in the llm.c shard format as 16 shards of 100M tokens each. Shard 0 is held out for validation and never trained on; shards 1 to 15 (1.5B tokens) are the training pool. The largest budget today is 1.2B tokens, so no run sees a token twice. Training examples are aligned windows of $T = 1024$ tokens cut from the training shards. The set of windows is fixed across runs; what the seed changes is the ini",
+      "date": "2026-09-12"
+    }
+  ]
+}

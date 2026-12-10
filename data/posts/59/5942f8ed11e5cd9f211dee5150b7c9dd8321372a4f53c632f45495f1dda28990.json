@@ -1,0 +1,23 @@
+{
+  "url": "https://blainsmith.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://blainsmith.com/articles/writing-sql-drivers-in-hare/",
+      "title": "Writing SQL Drivers in Hare",
+      "description": "TL;DR the source is at hare-sql , hare-sqlite , and hare-postgresql . I've been writing Hare modules for a while and I did initially make hare-sqlite with limited C bindings, but now I wanted to attempt to make much more robust SQL modules to not only support SQLite, but also PostgreSQL since those are the 2 most popular databases in open source. I have a lot of experience with Go's database/sql package and so I thought that was a good design to follow and to adapt it to Hare's idioms and language constraints. What I came up with was the following: hare-sql defines the interface and contains no drivers hare-sqlite implements the interface by way of SQLite's C bindings hare-postgresql also implements the interface and has all the wire protocol and authentication messages required to operate over a TCP socket sql::db , sql::rows , and sql::values Hare has no interfaces or generics, so a driver implements a table of function pointers and embeds a pointer to that table as the first field o",
+      "date": "2026-11-02"
+    },
+    {
+      "link": "https://blainsmith.com/articles/reinventing-the-wheel/",
+      "title": "The Wheels We Keep Reinventing",
+      "description": "The industry has a maddening relationship with solved problems. A thing gets figured out, packaged, documented, and shipped, and a decade later half the field is building it again from scratch. The old solution was rarely wrong. Somewhere along the way the proven thing got traded for something that looked cheaper, and it turned out more expensive the moment anyone counted the hours. I watch this happen on repeat and it wears on me. Heroku did rolling deploys, blue/green releases, and health-checked rollbacks over a decade ago. You pushed to a remote and it handled the rest. Now every team running Kubernetes rebuilds that same machinery: readiness probes, deployment strategies, surge and unavailability tuning, rollback logic, and the observability to know when any of it went wrong. Kubernetes promised to hand you this. What it actually hands you is the primitives and a config surface large enough to get every piece of it subtly wrong. You traded a convenience you already had for a custo",
+      "date": "2026-07-31"
+    },
+    {
+      "link": "https://blainsmith.com/articles/tracing-http-requests-with-rust/",
+      "title": "Tracing HTTP Requests with Rust",
+      "description": "Recently, I wrote about using Go's net/http/httptrace to get the per-phase timing breakdown for HTTP requests - DNS, TCP, TLS, and server processing. After writing about that package, I wanted to know what the same breakdown costs in Rust: whether the ecosystem has an equivalent, and what building one reveals about how the two languages approach instrumentation. The short answer is there's no equivalent. reqwest doesn't expose per-phase timestamps. hyper 's client is a Tower Service , not a single blessed HTTP client with hook points. Getting DNS/TCP/TLS granularity means working at the connector level directly. So I built httptrace , a small crate that does for Rust what net/http/httptrace does for Go, and this is a walkthrough of what building it involved. No Context to Piggyback On Go's httptrace works by riding on context.Context . You build a *ClientTrace , attach it to a context with httptrace.WithClientTrace , and http.Transport pulls it back out at each phase via httptrace.Cont",
+      "date": "2026-07-02"
+    }
+  ]
+}

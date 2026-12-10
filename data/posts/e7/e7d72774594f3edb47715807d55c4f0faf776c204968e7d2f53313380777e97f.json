@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.yaymukund.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.yaymukund.com/posts/my-horrible-mpv-nix-flake/",
+      "title": "My horrible mpv Nix flake",
+      "description": "\"This is my song And nothing can make it die It's been so long and it's stronger I know why\" — Labi Siffre, My Song ( YouTube ) Note: Some blog posts advocate for a way of doing something. This is not that. This post is to document what works for me. An mpv install on aarch64-darwin consists of two things: An mpv binary. An mpv.app package that can be installed to /Applications . I want both of these. The obvious approach is to use the mpv package on Nixpkgs. However, this requires building swift which on my M2 machine takes a long time to build, and periodically breaks ( most recently fixed 4 days ago ). Alternatively, you can install mpv outside of Nix, either manually or using Homebrew. What if you don’t like either of these options?",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "https://blog.yaymukund.com/posts/solving-lix-error-path-does-not-exist-and-cannot/",
+      "title": "Lix: path does not exist and cannot be created",
+      "description": "I use Lix on aarch64-darwin without home-manager or nix-darwin . When I tried to upgrade my installation, I saw the error: $ nix upgrade-nix => error: path '/nix/store/ggppip3wfx4vbdc0kxsdniw118viymdg-lix-2.93.2' does not exist and cannot be created After going down the rabbithole, I figured out the issue. My nix.conf was missing two crucial lines: # append to /etc/nix/nix.conf substituters = https://cache.nixos.org https://cache.lix.systems trusted-public-keys = cache . nixos . org - 1 : 6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY = cache . lix . systems : aBnZUw8zA7H35Cz2RyKFVs3H4PlGTLawyY5KRbvJR8o = For context, these lines are normally added by the Lix installer , but they weren’t in my conf. I think this is because my install predates lix-installer , but I am not sure. After adding those lines, I was able to reboot the daemon and upgrade successfully: $ sudo launchctl kickstart -k system/org.nixos.nix-daemon $ sudo nix upgrade-nix $ nix --version nix (Lix, like Nix) 2.93.2 System",
+      "date": "2025-07-01"
+    },
+    {
+      "link": "https://blog.yaymukund.com/posts/wrapping-rust-s-log-crate/",
+      "title": "Wrapping Rust's log crate",
+      "description": "Rust’s log crate crate is a thin macro interface for logging that can plug in to many different backends. Its functions can be called just like println! : let you = \"cow\" .to_string(); let name = \"moo\" .to_string(); // There's also log::log, log::warn, and so on. log::info ! ( \"Hello {animal}, {} to you\" , greeting); I wanted to wrap it to add a prefix [farm] so the output looks like: [farm] Hello cow, moo to you Easy, right? 😅 My first attempt was a macro that tried to concat! the prefix: macro_rules! warn { ($str:literal) => (::log::warn ! (concat!( \"[farm] \" , $str))); ($str:literal, $ ($args: tt ) * ) => (::log::warn ! (concat!( \"[farm] \" , $str), $ ($args)*)) } But it doesn’t work: error: there is no argument named `animal` --> src/log.rs:3:51 | 3 | ($str:literal, $($args:tt)*) => (::log::warn!(concat!(\"[farm] \", $str), $(... | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ | ::: src/main.rs:46:5 | 46 | warn!(\"Hello {animal}\"); | -------------------- in this macro invocation Keep in mind that animal",
+      "date": "2025-04-14"
+    }
+  ]
+}

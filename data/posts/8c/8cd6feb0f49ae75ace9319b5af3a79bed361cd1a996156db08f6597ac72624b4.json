@@ -1,0 +1,23 @@
+{
+  "url": "https://javatask.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://javatask.dev/blog/the-streaming-lakehouse-part-5-freshness-per-plant-question/",
+      "title": "The Streaming Lakehouse, Part 5: Freshness per Plant Question",
+      "description": "Freshness is a property of a question. A live reading of one signal, a ten-minute peak and a three-month trend each assume a different age of data, and the three designs in this series put the cost of each age in different places. This part walks four invented questions through those designs and ends with the questions a reader can put to their own case. Part 4 ended with each design holding a documented freshness setting and a documented place where its cost sits. This part starts where telemetry is already on a stream at a site or in the cloud, and ends at the lake and the query. The rest of the series is on the series page . The running example is invented. As in Part 1, I assume 200 signals with generic names (temperature, vibration, state), one sample per signal per second (illustration), landing in one table partitioned as the data substrate post describes. I do not redesign that partitioning here. Every number below is an assumption of this example, marked “illustration”. None i",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://javatask.dev/blog/the-streaming-lakehouse-part-4-the-tier-in-front-of-the-lake/",
+      "title": "The Streaming Lakehouse, Part 4: Fluss: The Tier in Front of the Lake",
+      "description": "Apache Fluss moves the cost of freshness into a second storage tier. Recent rows live in Fluss. A tiering service commits them to the lake format on a schedule set by one table option, table.datalake.freshness , so the lake’s commit interval can follow file size while a union read still sees the rows that have not been tiered yet. This post reads the Fluss documentation at v1.0.0 (as read on 2026-11-18) to see what that arrangement documents, and where the documentation says nothing. Part 1 argued that on a snapshot-committing table format the commit interval sets reader freshness and file count together. Part 3 showed Paimon taking frequent commits and merging inside the format. Fluss is a third arrangement: a tier in front of the lake whose job is to hold what the lake has not yet received. The series page lists all five parts. Four terms first. Tiering is the copying of recent rows from Fluss into the lake format. Union read is one query over Fluss and the lake together. A log table",
+      "date": "2026-11-18"
+    },
+    {
+      "link": "https://javatask.dev/blog/the-streaming-lakehouse-part-3-paimons-lsm-tables/",
+      "title": "The Streaming Lakehouse, Part 3: Paimon's LSM Tables and Their Iceberg View",
+      "description": "In an Apache Paimon primary-key table, a Flink commit adds files that a later compaction merges, and readers merge whatever has not yet been merged. When Paimon publishes Iceberg metadata for that table, an Iceberg reader sees, in the default mode, only data files at the highest level of the merge structure. In my reading, the freshness an Iceberg engine gets from such a table is therefore set by Paimon’s compaction and publication, and not by each Paimon commit. This is the third part of The Streaming Lakehouse . Part 1 argued that on a snapshot-committing format the commit interval sets freshness and file count together. Part 2 looked at the direct path into Iceberg, where a maintenance loop runs beside ingestion. Paimon takes frequent commits and moves the merging into the table format itself, which changes what an Iceberg reader sees and when. Everything below is my reading of the Apache Paimon documentation and code at tag release-2.1.0 , read on 2026-11-18. I cite the tagged file",
+      "date": "2026-11-18"
+    }
+  ]
+}

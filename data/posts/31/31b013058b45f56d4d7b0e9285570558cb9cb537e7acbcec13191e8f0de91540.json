@@ -1,0 +1,23 @@
+{
+  "url": "https://dpzmick.com/feed.xml",
+  "posts": [
+    {
+      "link": "http://dpzmick.com/posts/2026-gf-lfsr.html",
+      "title": "Galois Field Orbits and Shift Registers",
+      "description": "I have been trying to generate musical-sounding rhythms and melodies using Galois Fields. Euclidean (algo)Rhythms are frequently used in electronic music, so there is some prior art for mathy things producing musically interesting results. In \\(GF(2^n)\\) (the Galois Field of \\(2^n\\) elements), the field elements are bitstrings, which map naturally to gate sequences. Since we can do math over field elements, we can do math over sequences. Maybe we can combine sequences in exciting ways. Most of what I've tried with fields so far hasn't been interesting, but one thing produced a series of decent-sounding \"shifts\" of the same sequence, which I found surprising. We need two things to understand this: a way to write rhythms as zeros and ones, and a way to treat those same zeros and ones as elements of a Galois Field. Ingredients Gates and Sequences In electronic music, sequences of \"gates\" express rhythms. A gate is either \"open\" or \"closed.\" An \"open\" gate says \"play this instrument at thi",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "http://dpzmick.com/posts/2026-aoc-elisp-ai.html",
+      "title": "AoC Self-Reflections (and a touch of AI doomerism)",
+      "description": "I have never completed Advent of Code before, despite starting it almost every year. For 2025, there were 12 problems, so I thought maybe I could actually finish them all. But, there's also something else going on in 2025: AI. There's tons of evidence that AI tooling can just solve the AoC problems all on its own . The models can even write reflective blog posts about the problems . In the face of this AI stuff, why even try? Just completing the problems isn't the goal. Anyone can just make AI do that now. I wanted to remind myself why I got into software in the first place; wanted to enjoy sitting down and writing some code just for fun . I treated Advent of Code 2025 as a small experiment in understanding what’s fun about the problems, what’s fun about programming, and how AI changes the experience of both. This post is a reflection on the experience I hope to capture what I think \"fun\" is, using AoC as a case study, then discuss of what happens when AI gets involved. AoC 2025 Experi",
+      "date": "2026-02-06"
+    },
+    {
+      "link": "http://dpzmick.com/posts/2026-aoc-seq-lisp-perf.html",
+      "title": "Emacs Lisp Performance Oddity",
+      "description": "I wrote my 2025 Advent of Code solutions in Emacs Lisp. My Emacs Lisp style was not very lispy or functional. I'll discuss this more, and why, in a future post. In this post, we will discuss a performance mistake I consistently made in my solutions with two examples. argmax I wrote this bit of code to find the location of the max element in a vector: ( cl-loop for i from 0 below (length vec) with maxidx = nil do ( when ( or (not maxidx) (> (aref vec i) (aref vec maxidx))) ( setq maxidx i)) finally return maxidx) Claude provided this example which uses a fold/reduce, which is \"more idiomatic\": (car (seq-reduce ( lambda (acc i) ( if ( or (not (car acc)) (> (aref vec i) (aref vec (car acc)))) (cons i (cdr acc)) acc)) (number-sequence 0 (1- (length vec))) (cons nil nil))) But, after producing this example, Claude said \"the fold is arguable worse.\" I certainly think so, for a few reasons: the accumulation term (cons nil nil) is awkward because the purpose of each element is never specified.",
+      "date": "2026-01-19"
+    }
+  ]
+}

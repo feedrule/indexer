@@ -1,0 +1,23 @@
+{
+  "url": "https://shey.ca/feed.xml",
+  "posts": [
+    {
+      "link": "https://shey.ca/2026/08/20/call-is-a-terrible-method-name.html",
+      "title": "Call is a Terrible Method Name",
+      "description": "You see it all the time…in Rails codebases – developers frequently using the method name call to invoke an action. MemberMigration . new ( member ). call Technically, it works. Visually, it is clean. But semantically, call is a terrible method name. It strips away domain logic. It Hides Domain Logic Let’s rename it: MemberMigration . new ( member ). migrate_orders Now the method name carries information. It tells us we’re migrating orders for a member. More importantly, a developer doesn’t have to dig into the method to understand what it is supposed to do. call also flattens the vocabulary of an application. Consider: MemberMigration . new ( member ). call SupplierService . new ( order ). call The class names give us context, but they don’t tell us what operation is being performed. Compare that with: MemberMigration . new ( member ). migrate_orders SupplierService . new ( order ). place_order Now the code describes what the application is actually doing. A class name tells me what ki",
+      "date": "2026-08-20"
+    },
+    {
+      "link": "https://shey.ca/2026/08/03/count-star-and-performance.html",
+      "title": "The Hidden Cost of Pagination",
+      "description": "As developers, we love pagination. It is a familiar UX pattern, it is simple to implement, and we have libraries that make it easy. Give users a few filters, show them how many pages of results there are, and you have an interface flexible enough for almost everyone. So why am I talking about pagination in a post about performance? Most implementations of pagination will issue an unbounded COUNT(*) query to determine how many pages of results to show, and as the table grows, that count query can utterly destroy your database performance. Ironically, databases are not especially good at counting large result sets, and PostgreSQL is particularly bad at it. Finding the matching records is not the hard part. To produce an exact count, PostgreSQL must scan the matching rows or index entries and determine which versions are visible to the current query. That work consumes relatively high levels CPU similar to, but more expensive than, sequential scans. And trust me™: you want your database f",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://shey.ca/2025/09/12/five-db-anti-patterns.html",
+      "title": "Five PostgreSQL Anti-Patterns",
+      "description": "As Rails developers, we’re taught that code is the expensive part and that the database will mostly take care of itself, as long as you throw enough RAM, CPU, and indexes at it. But that approach doesn’t lead to high performance. High-performance, low-latency apps are table stakes now. Users expect things to be fast, and budgets no longer support just throwing money at the problem. In modern high-throughput, resource-constrained environments, every byte and every millisecond matters. And the database is often the biggest leverage point. Rails and SaaS apps often stumble in the same predictable ways: UUIDv4 keys, wide tables, and bloated indexes keep showing up, adding latency and cost as data grows. In this post, I’ll cover five common Postgres anti-patterns I see in production Rails setups, and what to do instead. 1. Using UUIDv4 as Primary Keys Why it’s a problem Because UUIDv4 is completely random, every insert lands in a different place in the index. That randomness forces Postgres",
+      "date": "2025-09-12"
+    }
+  ]
+}

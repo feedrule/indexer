@@ -1,0 +1,23 @@
+{
+  "url": "https://leosimons.com/feed/",
+  "posts": [
+    {
+      "link": "https://leosimons.com/2026/08/20/limiting-the-number-of-turns-in-agent-loops-through-manual-caching/",
+      "title": "Limiting the number of turns in agent loops through manual caching",
+      "description": "I’m creating my own reusable skills . This week I learned something more about the ergonomics: it can be worth it to design what is loaded into context not just around limiting the size, but also around how many turns and tool calls are needed, reducing latency while using the skill. For example, in the verification step of my /setup skill , I wanted the AI to double-check it had properly filled in all <placeholders> when processing a template. Initially I had this: Syntactic: did I write valid files? The characteristic failure is an unfilled placeholder. Check it precisely: extract the placeholder tokens the template itself declares, then assert none of them survive in the file that was written. For example, for the README, look for placeholder tokens the template declares: SKILL_DIR=[skill base directory] grep -ohE '<[^>]{1,80}>' ${SKILL_DIR}/assets/README-template.md | sort -u # -> <how to use the project> <medium description> <Name> <other sections> # <pointers at docs/> <project>",
+      "date": "2026-08-20"
+    },
+    {
+      "link": "https://leosimons.com/2026/08/11/my-new-agent-skill-setup/",
+      "title": "My new agent skill: /setup",
+      "description": "I’ve made a /setup skill, the first agent skill I’ve built that’s intended for reuse. It brings the scaffolding and boilerplate for any project up to a high standard, adding things such as mise task management, dependency pinning, issue tracking standards, test coverage, and continuous integration. Example improvements made with /setup Here are some pull requests from running /setup along with some of the improvements the agent decided to make: Python project : pinning uv dependencies, adding actionlint ; Rust project : pinning cargo dependencies, adding cargo-deny ; Docs project : running linting in CI, adding starlight-links-validator . How it works The skill is written for opus-class agents, giving high-level instructions that exercise the model’s ability to think and reason. Specific templates ground the model so it knows what good looks like, and it verifies its own work in a fresh context. A sonnet-class model can use the skill but in testing made less comprehensive improvements.",
+      "date": "2026-08-11"
+    },
+    {
+      "link": "https://leosimons.com/2026/07/26/fact-based-modelling-and-linkml/",
+      "title": "Fact-based modelling and LinkML",
+      "description": "This blog post was co-authored with AI (Anthropic Claude Fable). Domain-driven design works best when the people who know the domain can check the model. Most modelling notations get in the way of that. Fact-based modelling helps. Instead of starting from tables or classes, you describe the domain as short sentences that a domain expert can confirm or reject. This post walks through that way of working, then translates the result into LinkML , a schema language with good code generation. Think in facts The best-known fact-based method is Object-Role Modeling (ORM). Its core idea: a domain is a set of facts, and every fact can be read out as a sentence. Each Team has at least one lead, who is a Person. A product manager can read that sentence. A DBA can read it. The person who runs the team can read it and tell you it’s wrong. “Teams go without a lead for months during reorgs” is cheap feedback at a whiteboard and expensive feedback after you ship a NOT NULL constraint. You find these f",
+      "date": "2026-07-26"
+    }
+  ]
+}

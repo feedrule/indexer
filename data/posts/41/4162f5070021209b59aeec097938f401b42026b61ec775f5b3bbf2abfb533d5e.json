@@ -1,0 +1,23 @@
+{
+  "url": "https://www.catchkill9.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.catchkill9.dev/posts/cli-over-llm.html",
+      "title": "137 steps, a model in 3 of them: turning agent work into a Go CLI",
+      "description": "My coding agent used to do my infrastructure upgrades by hand. It read a long skill file, ran the commands, judged the output and wrote the PRs. It did it a little differently every time. Two weeks ago I started moving that work into a Go CLI. Today its flows have 137 steps, and a model appears in 3 of them. The agent still runs every upgrade. It just runs the CLI now, and when the CLI is wrong, it fixes the CLI. I rebuilt the pattern from scratch as my own open source software factory, cli-over-llm . The binary is yacol , yet another CLI over LLM. Its sample job is labeling release notes, so it runs on any laptop. I never type its commands. I ask the agent in plain words, and the agent runs yacol . The rule The rule came from me, mid-session. The agent had proposed one more LLM \"repair round\" to fix labels its last LLM call guessed wrong. I wrote: Prompts and LLMs are manual work, and very expensive. They are the fallback for things code cannot handle. A model call costs money every t",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://www.catchkill9.dev/posts/dnspolicy-default-is-not-the-default.html",
+      "title": "dnsPolicy: Default is not the default",
+      "description": "Kubernetes has 4 DNS policies, and the one named Default is not the default. dnsPolicy: Default makes a pod copy the node's /etc/resolv.conf , which may not resolve cluster Service names even when public DNS works. The real default, the one you get when you leave the field out, is ClusterFirst . If you find Default in a pod template you own, the fix is usually to delete the line. The note The Kubernetes docs page on DNS for Services and Pods has a note under the list of policies. Word for word: \"Default\" is not the default DNS policy. If dnsPolicy is not explicitly specified, then \"ClusterFirst\" is used. Somebody on the docs saw this trap coming and wrote one sentence to stop it. I read that sentence the day I deleted the word from a pod template. Until then I had read dnsPolicy: Default the way most people would: as \"leave it as is\". What each policy does Policy Where queries go Resolves my-svc.my-ns.svc.cluster.local ? ClusterFirst (the real default) cluster DNS (CoreDNS), which forw",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://www.catchkill9.dev/posts/etcd-service-nobody-called.html",
+      "title": "The Service nobody called: etcd writes with zero traffic",
+      "description": "A ClusterIP Service that selects hundreds of pods costs etcd writes even if nobody ever calls it: every pod that starts or stops rewrites its Endpoints and EndpointSlices. On EKS, every NetworkPolicy that selects the same pods adds its own PolicyEndpoints objects, rewritten on the same churn, so 7 policies on one set of pods mean 7 copies of the pod list. Neither carries a request. If your etcd is filling up, rank writers by bytes, then check those two first. AWS was right An AWS support engineer told me our EKS etcd was getting close to its size limit, and that etcd was where to look. The standard EKS control plane allows 8 GB of etcd; the provisioned XL tier and up allow 16 GB. I didn't buy it. I blamed one API server instance and spent a day building the case. Then I checked the other instance, and the case fell apart. AWS was right: the answer was in etcd, not in either API server. A bigger tier buys room. It doesn't tell you who is filling it. Who writes the most Counting writes p",
+      "date": "2026-11-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://sitr.us/atom.xml",
+  "posts": [
+    {
+      "link": "https://sitr.us/2026/05/03/embedded-sql-highlighting-in-neovim/",
+      "title": "Embedded SQL highlighting in Neovim, a look into Treesitter, and some NixOS patching",
+      "description": "This is the story of the rabbit hole I went down because I wanted pretty syntax highlighting for embedded SQL queries in my Rust code. I’m a fan of sqlx , which provides macros for writing inline SQL with real-time type checking. Because the queries are in Rust strings the whole query is highlighted uniform green by default. That’s not acceptable! By the end of my journey I had highlighting looking like this: In most cases this kind of embedded syntax highlighting is easy in Neovim, and it’s often set up by default if you use the nvim-treesitter plugin. But I ran into some issues in this particular case. That led me to learn some things about Treesitter, and about how nixpkgs packages Neovim plugins, and Treesitter packages. If you care to follow along, you’ll hear a tale of Neovim, Treesitter, injection queries, patching, NixOS, and more patching! Table of Contents A little background on Treesitter I could go on for paragraphs about what Treesitter is, and why it’s great. Briefly Tree",
+      "date": "2026-05-03"
+    },
+    {
+      "link": "https://sitr.us/2026/04/06/big-ideas-of-typescript.html/",
+      "title": "The 6 Big Ideas of Typescript",
+      "description": "If you want to get a quick handle on what Typescript is all about, and you have experience with other programming languages, this post will give you a high-level overview of what is special about Typescript. Typescript’s take on type checking is unusually expressive compared to similarly popular type-checked languages. That’s because Javascript, being a dynamically typed language, is extremely flexible. Typescript is designed to let you write Javascript almost as freely as you normally would, but with accurate type-checking added on. Whether or not you have experience with type-checking in other languages, it is helpful to learn the particulars of the Typescript way. This is not a complete guide - I recommend following up on this primer by reading The Typescript Handbook , and Effective Typescript . I’m focusing on what makes Typescript different from Javascript - which is the type-checking part. So I’m not going to get into special Javascript features like async/await. Table of Conten",
+      "date": "2026-04-06"
+    },
+    {
+      "link": "https://sitr.us/2024/03/08/nix-npm-and-dependabot.html/",
+      "title": "Nix, NPM, and Dependabot",
+      "description": "I have a project, git-format-staged , that I build with Nix. It includes NPM dependencies, and it is convenient to have Dependabot keep those up-to-date for me. Dependabot creates pull requests that update package-lock.json when it sees updates with security fixes and such. But my Nix configuration includes a hash of the project NPM dependencies - that hash must be updated when package-lock.json changes. Unfortunately Dependabot does not know how to do that. So I came up with a workflow to help that bot out. The hash is in test/test.nix : let npmDeps = fetchNpmDeps { inherit src ; name = \" ${ name } -deps \" ; hash = \" sha256-44uia9iM9b5IE6RnIxsQSeSC0xHlkZEkIZIDsjbqmzc= \" ; } ; in # ... The product of that repo is actually a zero-dependency Python program. I’m just using Node and NPM to run a test framework (for perfectly-valid reasons). I have implemented test runs as derivations which means they run in Nix’ sandboxed build environment. To get reproducibility that means network request",
+      "date": "2024-03-08"
+    }
+  ]
+}

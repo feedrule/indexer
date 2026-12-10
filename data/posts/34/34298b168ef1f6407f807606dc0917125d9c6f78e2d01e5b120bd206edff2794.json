@@ -1,0 +1,23 @@
+{
+  "url": "https://databaserookies.wordpress.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://databaserookies.wordpress.com/2026/12/04/exploring-postgresql-19-part-3-ignore-nulls-window-functions/",
+      "title": "Exploring PostgreSQL 19: A Developer’s Guide to New Features – Part 3: IGNORE NULLS in Window Functions",
+      "description": "Read time: ~7 minutes “Give me the last known value” is one line of English. Until PostgreSQL 19, it was two levels of window functions. This is Part 3 of my series on what’s new in PostgreSQL 19 for application developers. Part 1 covered INSERT … ON CONFLICT DO SELECT , and Part 2 the faster SELECT expression INTO variable in PL/pgSQL. This one is a small clause with a long history: IGNORE NULLS for window functions. The Last Known Value Problem Data with gaps is everywhere: A price feed that only sends a value when it changes A sensor that drops readings A status history where most rows don’t touch the status column The report always asks the same thing. For every row, show the last value we actually knew. Let’s create a small price feed with gaps: CREATE TABLE price_ticks ( symbol text, tick_at timestamptz, price numeric ); INSERT INTO price_ticks VALUES ('DCG', '2026-11-20 09:15', 101.50), ('DCG', '2026-11-20 09:16', NULL), ('DCG', '2026-11-20 09:17', NULL), ('DCG', '2026-11-20 09:",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://databaserookies.wordpress.com/2026/12/01/exploring-postgresql-19-part-1-insert-on-conflict-do-select/",
+      "title": "Exploring PostgreSQL 19: A Developer’s Guide to New Features – Part 1: INSERT ON CONFLICT DO SELECT",
+      "description": "Read time: ~8 minutes PostgreSQL 19 finally lets INSERT hand back the row that already exists, no dummy update, no exception block, no second round trip. PostgreSQL 19 was released on November 19, 2026 . With it, I’m starting a new series: what’s new in PostgreSQL 19 primarily for application developers , the people writing SQL and PL/pgSQL every day, or supporting migrations to PostgreSQL. Part 1 starts with the feature that removes a workaround almost every code base carries: INSERT … ON CONFLICT DO SELECT . The Pattern Every Application Writes Every application has a get-or-create: Register a user by email Find or create a tag Resolve a customer reference arriving from an upstream feed The ask is always the same. Give me the row — whether it was already there or not. Until PostgreSQL 19, INSERT … ON CONFLICT couldn’t say that. DO NOTHING skips the row and returns nothing. DO UPDATE returns the row, but only by writing it again. Before PostgreSQL 19: Three Workarounds, Three Compromi",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://databaserookies.wordpress.com/2026/12/03/exploring-postgresql-19-part-2-select-expression-into-plpgsql/",
+      "title": "Exploring PostgreSQL 19: A Developer’s Guide to New Features – Part 2: SELECT expression INTO in PL/pgSQL",
+      "description": "Read time: ~7 minutes In PL/pgSQL, SELECT expr INTO v and v := expr do the same thing. Until PostgreSQL 19, one of them was about 5x slower. This is Part 2 of my series on what’s new in PostgreSQL 19 for application developers. Part 1 covered INSERT … ON CONFLICT DO SELECT . [ part1 ] This one has no new syntax at all. Your code doesn’t change. It just gets faster, if you write PL/pgSQL the way most migrated code is written. The Line Every Converted Procedure Has Open any PL/pgSQL code base that came from Oracle or SQL Server. You’ll find lines like these: SELECT clock_timestamp() INTO v_now; SELECT v_total + v_line_amount INTO v_total; SELECT upper(trim(p_code)) INTO v_code; They come from habits that make sense in the source database. Oracle developers write SELECT … INTO … FROM DUAL , and once FROM DUAL goes, SELECT … INTO stays. As the PostgreSQL 19 commit puts it, users coming from SQL Server and T-SQL “are used to writing SELECT … INTO” too. In PL/pgSQL, every one of those lines",
+      "date": "2026-12-03"
+    }
+  ]
+}

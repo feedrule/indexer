@@ -1,0 +1,23 @@
+{
+  "url": "https://smathermather.com/feed/",
+  "posts": [
+    {
+      "link": "https://smathermather.com/2026/04/22/opendronemap-the-voltron-era/",
+      "title": "OpenDroneMap—The Voltron Era",
+      "description": "** Taps microphone ** Is this thing on? Ok. Might be dating myself a bit with the title. But I kind of think of the next stage of OpenDroneMap as a Voltron moment. For those who didn’t grow up with Voltron in the 80s, it was American adapted Japanese anime with people piloting mecha robots that could all come together in one big mecha robot that was even better than the individual robots at completing the task at hand. Via wikipedia (though you might also check the Voltron Fandom for more detail): Voltron is an American animated television series franchise that features a team of space explorers who pilot a giant super robot known as “Voltron”. This super robot was created when needed by smaller robots joining together, with the process of that unification varying over time. Produced by Peter Keefe (executive producer) and Ted Koplar through his production company World Events Productions , Voltron was an adaptation of several Japanese anime television series from Toei Company . Types",
+      "date": "2026-04-22"
+    },
+    {
+      "link": "https://smathermather.com/2025/03/07/bad-coding-will-continue-until-the-complaining-stops/",
+      "title": "Bad coding will continue until the complaining stops",
+      "description": "Or something… . I often write bad code prior to writing good code. I can’t help myself. I want the solution so that I can, with great satisfaction, replace all the bits of bad code until it is good enough. So, today I needed to separate a bunch of drone data into individual flights so that I can process each flight separately. So, the first thing I need to do is get a nice list of all the collection times from the image metadata, as the time/date stamps on the files have been modified: exiftool -csv -datetimeoriginal -d '%Y-%m-%d %H:%M:%S' . | awk 'BEGIN { FS = \",\" } ; {print $2}' | sort | tee dates_alone.txt Above, first we pull out datetimeoriginal tag, formatted as we like it, and then extract just the date itself. We also should keep around a CSV with both columns, so let’s generate that now: exiftool -csv -datetimeoriginal -d ‘%Y-%m-%d %H:%M:%S’ . | sort | tee filename_dates.csv From our old friend stackoverflow , we borrow code meant to identify gaps in time series with heavy use",
+      "date": "2025-03-07"
+    },
+    {
+      "link": "https://smathermather.com/2024/11/01/using-mount-zip-to-access-the-inside-of-zip-files/",
+      "title": "Using mount-zip to access the inside of zip files",
+      "description": "Recently downloaded a fairly large dataset that I wanted to subset according to a bounding box. This is a bucket of 40GB+ images, and I still need to upgrade the storage on my laptop. I’m traveling, so I don’t have all my portable storage, so I wondered the best approach. I don’t know if I found that, but I did find a good enough approach: mount-zip . I’m running on pop-os, so I merely needed to follow the directions to install: sudo apt install libboost-container-dev libicu-dev libfuse-dev libzip-dev libboost-container-dev libicu-dev libfuse-dev libzip-dev git clone https://github.com/google/mount-zip cd mount-zip/ make sudo make install Using it wasn’t too hard either: cd ~/Downloads mount-zip zipfilename.zip zipfile_mount cd zipfile_mount Now I can do operations on this directory, in this case, extracting a contiguous subset of the data:",
+      "date": "2024-11-01"
+    }
+  ]
+}

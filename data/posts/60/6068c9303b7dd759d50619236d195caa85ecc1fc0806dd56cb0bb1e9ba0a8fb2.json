@@ -1,0 +1,23 @@
+{
+  "url": "https://thegeeko.me/atom.xml",
+  "posts": [
+    {
+      "link": "https://thegeeko.me/blog/nvme-amdgpu-p2pdma",
+      "title": "AMD GPU-Initiated I/O",
+      "description": "Traditionally, NVMe is driven from the CPU side. The CPU sets up the queues, programs BAR0, and rings the doorbells, and the GPU mostly shows up later when it is time to consume the data. Lately I was wondering if we can change that. This experiment started with me reading Dr. Stephen Bates’s work. The main experiment is wire up an NVMe device and an AMD GPU and make them talk directly. Conveniently I found some recent patches that will enable us to do just that. To make the GPU and the NVMe device talk there are two paths we need to pave. First NVMe -> VRAM, the NVMe needs to be able to read and write to GPU VRAM directly. A recent patch by Jason Gunthorpe reworked some parts of DMA-BUF system in the Linux kernel which would help us. Second GPU -> NVMe BAR0, the GPU needs to talk to the NVMe to inform it about commands to process. Also there’s some patches by Vivek Kasiredd to enable a VFIO device to export it’s PCIe BAR0 as a DMA-BUF. Both of the patches are a WIP I based my work on",
+      "date": "2026-03-16"
+    },
+    {
+      "link": "https://thegeeko.me/blog/amd-gpu-debugging",
+      "title": "AMD GPU Debugger",
+      "description": "I’ve always wondered why we don’t have a GPU debugger similar to the one used for CPUs. A tool that allows pausing execution and examining the current state. This capability feels essential, especially since the GPU’s concurrent execution model is much harder to reason about. After searching for solutions, I came across rocgdb, a debugger for AMD’s ROCm environment. Unfortunately, its scope is limited to that environment. Still, this shows it’s technically possible. I then found a helpful series of blog posts by Marcell Kiss , detailing how he achieved this, which inspired me to try to recreate the process myself. Let’s Try To Talk To The GPU Directly The best place to start learning about this is RADV . By tracing what it does, we can find how to do it. Our goal here is to run the most basic shader nop 0 without using Vulkan, aka RADV in our case. First of all, we need to open the DRM file to establish a connection with the KMD, using a simple open(“/dev/dri/cardX”), then we find that",
+      "date": "2025-12-06"
+    },
+    {
+      "link": "https://thegeeko.me/blog/foliage-rendering",
+      "title": "Vulkan Foliage rendering using GPU Instancing",
+      "description": "I was watching acerola’s video on foliage rendering and I liked the idea of rendering millions of grass blades, it was a good opportunity to play around with GPU instancing and indirect draw. What I’ll Be Using The features and extensions set used in this abroach are: VK_EXT_buffer_device_address This extension allows for using pointers in GLSL and passing them in push constants or buffers, this extension along with VK_EXT_descriptor_indexing makes dealing with buffers and textures soo much easier and nicer IMHO. multiDrawIndirect This feature allows for multiple draw calls in indirect buffer make use of them to draw multiple LODs of the grass. How It Works Basically, there’s a compute pass that generates info about the grass blades stores them in a buffer, and does frustum culling and LOD selection and fill indirect commands, then a graphics pass to draw the blades. Compute Pass our grass blade is defined by the following struct GrassBlade { // holds position(displacement from the cen",
+      "date": "2024-02-24"
+    }
+  ]
+}

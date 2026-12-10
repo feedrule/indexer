@@ -1,0 +1,23 @@
+{
+  "url": "https://withinrafael.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://withinrafael.com/2026/08/10/generating-rust-bindings-windows-api-pure-rust-toolchain/",
+      "title": "Generating Rust bindings for Windows APIs with a pure-Rust toolchain",
+      "description": "There's now a 100% Rust-native toolchain for generating Rust bindings from C/C++ headers. No MSBuild, no NuGet, no .NET. The old Microsoft.Windows.WinmdGenerator SDK still works if you need it, but the recommended path is now a three-step pipeline built entirely in Rust: windows-clang parses C/C++ headers and emits Rust Definition Language ( .rdl ) files windows-rdl compiles .rdl into ECMA-335-compliant metadata ( .winmd ) windows-bindgen consumes .winmd assemblies and generates Rust source This walkthrough recreates the DIA SDK crate from scratch. If you've been through the original walkthrough , the final output is generally the same. What changes is how you produce the .winmd metadata. Let's get started. Note: A published crate should not re-export raw bindings. The value of an SDK crate is the safe, idiomatic APIs built on top of the bindings. dia-rs , the crate this walkthrough recreates, predates that guidance and exposes its generated bindings directly. Do not use this as a temp",
+      "date": "2026-07-21"
+    },
+    {
+      "link": "https://withinrafael.com/2023/11/17/device-region-and-integrated-services-region-policy-in-windows/",
+      "title": "Device Region and Integrated Services Region Policy in Windows",
+      "description": "Microsoft is actively rolling out an update for Windows 11 to comply with the Digital Markets Act (DMA) in the European Economic Area (EEA). A crucial part of this implementation involves regional settings. Officially , Windows will use the region selected during the initial setup to determine if the PC is in the EEA. The component responsible for integrated services region policy resides in SystemSettings.DataModel.dll . This component retrieves the device region through a multi-step process: It first attempts to retrieve the device's geographical location identifier DeviceRegion stored in the Registry at HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Control Panel . If this attempt fails, it resorts to calling the Win32 API GetUserGeoID with a geographical location class of GEOCLASS_NATION and caches the result in the aforementioned location. It then resolves the geographical location identifier to a two-letter ISO 3166-1 code or UN M.49 code for the geographic region using the GetGe",
+      "date": "2023-11-17"
+    },
+    {
+      "link": "https://withinrafael.com/2023/03/06/windows-insider-program-channel-programming-update/",
+      "title": "Windows Insider Program channel programming update",
+      "description": "Microsoft announced changes to its Windows Insider channel line-up today . That is, the program added a Canary channel to deliver Windows builds for folks to \"preview platform changes that require longer-lead time before getting released to customers\". And the Dev channel, which previously held that responsibility, has been \"rebooted\" to instead deliver \"new long-lead features and experiences in development\"... Confused and unimpressed with the blog post, I asked some Microsoft folks to clarify the situation. Here's the outcome of those discussions--a summary of what to expect, per channel: Canary channel - This is where deep or high-risk Windows changes may be made (e.g. kernel changes). These changes need a lot of iteration and test time and are not guaranteed to ship in any version of Windows . Dev channel - This is where shallow or lower-risk Windows changes may be made. These changes also need some iteration and test time and are not guaranteed to ship in any version of Windows .",
+      "date": "2023-03-06"
+    }
+  ]
+}

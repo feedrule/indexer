@@ -1,0 +1,23 @@
+{
+  "url": "https://heavydeck.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://heavydeck.net/blog/keeping-the-statistics-low/",
+      "title": "Keeping the statistics low",
+      "description": "I own a regular car, and I used to own a fairly decent bike, barely out of the ordinary with off the shelf parts and only minor upgrades. By the time my bike got stolen off of my apartment building garage, I had been using it for the better part of a decade. And to add insult to injury, my wallet on the car, parked besides the bike, got stolen as well. So I thought to myself: “Well, time to become part of an statistic” by making a report on the police… But it just so happens that you don’t become a statistic so easily. Going to the police station and reporting a stolen wallet is probably the most routine of works for the police, but reporting stolen property, on a garage full of cameras, with a narrow time frame of less than 24h, just seems like a lot of work. My exchange with the authority could be paraphrased like this: Me: “My bike and my wallet got stolen from the garage” Police: “Were there any documents on the wallet?” M: “My ID. The bike was parked next to the car” P: “Do you ha",
+      "date": "2026-06-19"
+    },
+    {
+      "link": "https://heavydeck.net/norobots/not-for-scrappers/",
+      "title": "Not for scrappers",
+      "description": "With the advent of LLMs everywhere it is interesting to have a way to prevent or at least make it costly for scrappers to obtain content from your site at places where you don’t want web scrappers to read it while people on a browser can. Here I provide yet another proof-of-work implementation using well known broken cryptographic primitives like RC4 and 40bit cryptography! With a shell script given an HTML document, the script will keep the <head>...</head> block intact and encrypt the whole <body>...</body> with a random key. Then encrypt that document key with a per-build master key, generating a new HTML document with the encrypted content and a JS script to brute-force the purposefully weak master key. The crypto system looks like this: +------------+ | Encryption | +------------+ Original content Encrypted document ---------------- ------------------ (MASTER KEY)-----+ | ! +-------->[RC4]-->(ENC. MASTER KEY) | +-----------+ ! [XOR]<----------(HTML IV) ! (HTML KEY)---->[RC4]---->(",
+      "date": "2026-02-24"
+    },
+    {
+      "link": "https://heavydeck.net/blog/safer-vnc-server-on-linux/",
+      "title": "Safer VNC server on Linux",
+      "description": "Another quick thing I did. I wanted to have a VNC server on which I could connect to the screen currently being shown on my PC, unlike the default of creating a new session for a connection, and the options given were to essentially run x11vnc on a local socket, tunnel through SSH and connect to it, essentially because VNC as a protocol doesn’t seem to support any modern security features. VNC traffic goes in plaintext by default Password size is tiny (8 ASCII Characters! Theoretical maximum key size of ~52bit) TLS tunneling + PKI authentication is both a hack and overkill Users on the same network can try to connect to the VNC server without restrictions The only safe option it seems to be to use a UNIX socket, where only the current user can read/write to it. So a quick recipe, with the systemd unit for the service that I called vnc-user@.service : [Unit] Description = X11 VNC server via user socket (x11vnc) Requires = display-manager.service StartLimitInterval = 20 StartLimitBurst =",
+      "date": "2025-10-19"
+    }
+  ]
+}

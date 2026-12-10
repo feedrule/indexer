@@ -1,0 +1,23 @@
+{
+  "url": "https://moritzhamann.com/feed.xml",
+  "posts": [
+    {
+      "link": "http://moritzhamann.com/blog/2026-07-26-box-drawing-glyphs-on-android.html",
+      "title": "Fixing miss-aligned monospace text in Android browsers",
+      "description": "I've recently tried to render some ASCII diagrams like the one below in a <pre> tag in HTML. While it looked fine in Neovim and in the MacOS and iOS browsers, I've noticed that on Android the boxes were slightly misaligned. │ ┌────▼─────┐ │ Phase 1 │ └────┬─────┘ │ ┌────▼─────┐ │ Phase 2 │ └────┬─────┘ │ ▼ Original : the diagram above should not align on Android devices │ ┌────▼─────┐ │ Phase 1 │ └────┬─────┘ │ ┌────▼─────┐ │ Phase 2 │ └────┬─────┘ │ ▼ Fixed : the diagram above should correctly align on Android devices A Google search showed that this seems to be a common problem, but no solutions was immediately obvious. ChatGPT wasn't able to fix the issue, but it at least pointed in the right direction: Even with a webfont loaded, the browser is most likely falling back to a system monospace font for glyphs that are not available in the (web)font. And for some reason the monospaced system font on Android has a different width, resulting in the misalignment. Some google searches and",
+      "date": "2026-07-27"
+    },
+    {
+      "link": "http://moritzhamann.com/blog/2024-12-18-ocamllsp-in-neovim.html",
+      "title": "Neovim: Tips and tricks for OCaml's LSP server",
+      "description": "When developing OCaml projects in Neovim, the OCaml language server ( ocamllsp ) can be of great help. It should just work out of the box, however there are few tweaks you can do in order to improve your developer experience even more. First things first: Setting everything up I'm assuming you have a working OCaml and opam environment. If not, follow the steps on the official \"Getting Started\" page first. After that, let's make sure all the necessary packages are installed: $ opam install ocaml-lsp-server ocamlformat dune This will install the following packages globally ocaml-lsp-server : the language server itself (the executable is called ocamllsp ) ocamlformat : the file formatting tool which ocamllsp uses dune : the newest OCaml build system. In order to simplify the server configuration, we're using nvim-lspconfig . Make sure to follow your package manager's instructions on how to add lspconfig to your Neovim installation. Once this is done, add a basic configuration for ocamllsp",
+      "date": "2024-12-18"
+    },
+    {
+      "link": "http://moritzhamann.com/blog/2024-10-27-logging-in-neovim.html",
+      "title": "Neovim: Logging utilities",
+      "description": "When writing a Neovim configuration or plugin, it sometimes can become annoying when trying to debug an issue. The available debug utilities are either print() or vim.notify() . In both cases (by default vim.notify() is the same as print() ), the log messes are written to :messages , which does not allow to further select or process the printed text (as far as I'm aware). Setup However, thanks to the flexibility of Neovim we can write our own logging function, which writes the output to a temporary logging buffer. A rough outline of such a function could be --- @class LogOptions --- @field namespace string namespace the log belongs to local M = {} --- @param msg string|table<string> log message (either single line or array --- of lines to accept vim.inspect() output) --- @param level integer|nil log level defined in vim.log.levels --- @param options LogOptions allows us to set different logging namespaces M.log = function(msg, level, options) -- extracting a namespace to determine whic",
+      "date": "2024-10-27"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://jackhuey.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://jackhuey.me/rust/2026/06/26/polonius-unsoundness-fix.html",
+      "title": "Fixing an unsoundness with the Polonius borrow checker",
+      "description": "If you’ve used Rust enough, you might have run into one or two limitations in the borrow checker. Maybe you tried to write a function like this, and got an error: fn get_default < K , V > ( map : & mut HashMap < K , V > , key : K , ) -> & mut V { match map .get_mut ( & key ) { Some ( value ) => value , None => { map .insert ( key , V :: default ()); map .get_mut ( & key ) .unwrap () } } } I won’t go into details about this particular example, but this is a well-known problem referred to as “problem case 3” . You may know that there are ongoing efforts (for many years now!) to fix the borrow checker to “just work” for this example and others. That work has been dubbed “Polonius” and talked about in great detail by Niko Matsakis and others. Niko has a series of posts talking about Polonius and its predecessor NLL, as well as a couple more recent posts on the most recent approach to implementing Polonius-style borrow checking. We’re getting very close to stabilizing the new iteration of t",
+      "date": "2026-06-26"
+    },
+    {
+      "link": "https://jackhuey.me/rust/2022/06/10/nll-stabilization.html",
+      "title": "The Rust borrow checker just got (a little bit) smarter",
+      "description": "Well, at least, the NLL borrow checker finally got fully enabled by default - but that’s not as catchy of a title, is it? Let’s start with the basics. What am I writing this post for? For a few reasons, actually. First, many lifetime errors have changed on nightly (and will hit stable in August), so I want to introduce them a bit, because I think they’re really cool. Second, I want to give a little history of how we got here, because I think it’s always important to look at things in retrospect. And third, along the way, I want to shout out all the work done by various contributors to get this enabled. I personally have done very little of the work here; I’m mostly going to be telling a story written by others, and they deserve all the credit. Also note, while there are a handful of things that will now compile that didn’t before, I won’t really talk about them here. The list is small and most people won’t hit them. The stabilization PR has a couple examples. I’ll start by just includi",
+      "date": "2022-06-10"
+    },
+    {
+      "link": "https://jackhuey.me/rust/2022/05/04/a-shiny-future-with-gats.html",
+      "title": "A shiny future with GATs",
+      "description": "This was a surprisingly difficult blog post to write. Between general life things getting in the way and feeling a bit of lost steam, this took much longer than I expected. Before I go further, if you don’t know what GATs (generic associated types) are, then I recommend reading this blog post from August of last year. A bit over a year ago , the traits working group started to talk seriously about stabilizing GATs. I and others worked to close issues and move that forward. In June last year , I estimated October for stabilization. Well, turns out there were some things that we needed to do first (besides fixing bugs), like implementing an outlives lint and changing the location of where clauses on GATs . In December , once again, I said “we’re close.” Around Feburary or March , we felt like we were finally in a place to stabilize. Except for one small thing: this blog post. The goal of this blog post is to try to imagine a “shiny future” where we have GATs. It’s to consider a couple of",
+      "date": "2022-05-04"
+    }
+  ]
+}

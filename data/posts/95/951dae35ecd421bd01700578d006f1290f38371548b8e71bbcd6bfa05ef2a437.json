@@ -1,0 +1,23 @@
+{
+  "url": "https://ebadfd.tech/blog.rss",
+  "posts": [
+    {
+      "link": "https://ebadfd.tech/blog/slop-kiddies",
+      "title": "Dear Slop Kiddie, Dear Slop Dev",
+      "description": "For a long time we've had a fairly stable cast of characters in this industry. Black hats, white hats, gray hats. And at the bottom of the food chain, the script kiddies: people running tools they didn't write against systems they didn't understand, mostly making noise and occasionally getting lucky. Script kiddies were never really the threat model. They were loud, they were sloppy, and their ceiling was whatever exploit someone else had already packaged for them. That ceiling is gone. I think it's time to add two new characters to the cast. I'm calling them Slop Kiddies and Slop Devs , and this post is a letter to both of them. I'm writing it from the perspective of someone who works in security, uses AI tools every day, and has no interest in telling anyone to stop. AI-assisted development and AI-assisted security research are genuinely changing things for the better. But something happens when the barrier to building software and the barrier to attacking software both drop to rough",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://ebadfd.tech/blog/php-8512-incomplete-fix-claims-audited",
+      "title": "Auditing the PHP 8.5.12 Incomplete-Fix Claims",
+      "description": "The Claims PHP 8.5.12 released October 22 with the fix for CVE-2026-109618 and CVE-2026-109619, two OOM bailout bugs already in KEV. Claims followed that the fix was incomplete and the same residue class was still exploitable on the patched release, backed by a working PoC, hardcoded offsets, and file:line references. The claim list, condensed: zend_deactivate_modules() wraps every module request_shutdown_func in zend_try / zend_end_try , so a bailout raised inside one module's RSHUTDOWN is swallowed and the rest of that module's cleanup is skipped. A set of globals is freed only inside RSHUTDOWN and never reset at RINIT, so a swallowed bailout leaves process-global pointers dangling into the previous request's heap. On persistent-worker SAPIs (FPM, mod_php, LSAPI, the built-in server) the next request on the same worker dereferences the stale pointer. The delayed OOM handler still calls zend_bailout() when EG(current_execute_data) is NULL, which holds for every RSHUTDOWN callback, so",
+      "date": "2026-10-23"
+    },
+    {
+      "link": "https://ebadfd.tech/blog/srilanka-airlines-phishing-rat-teardown",
+      "title": "Tearing Down a Banking RAT Disguised as SriLankan Airlines",
+      "description": "In early March 2026, a phishing APK targeting Sri Lankan citizens surfaced. It posed as the official SriLankan Airlines app, distributed through a convincing fake landing page. Underneath, it was a fully-featured Android banking RAT — live camera streaming, SMS interception, screen recording, bank credential overlays, and full remote device control. At the time of our analysis, the C2 server was live with active victim surveillance and hundreds of gigabytes of exfiltrated data. This research was conducted by the team at Vaptrix . This post walks through the full teardown — from the phishing page, through Ghidra-based binary analysis, to writing a working C2 client. The Phishing Landing Page It starts with a fake website impersonating SriLankan Airlines. The page isn't a pixel-perfect clone — it's a simple mobile-optimized page built from screenshot images of the real site, with the airline's branding, OG meta tags, and a favicon bolted on to look legitimate in link previews: < title >F",
+      "date": "2026-03-19"
+    }
+  ]
+}

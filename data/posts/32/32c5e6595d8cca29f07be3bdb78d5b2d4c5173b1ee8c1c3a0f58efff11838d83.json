@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.jdboyd.net/feed/atom/",
+  "posts": [
+    {
+      "link": "https://blog.jdboyd.net/2026/06/conditional-ssh-proxyjump/",
+      "title": "Conditional SSH ProxyJump",
+      "description": "For Linux and macOS, add these lines to .ssh/config # Default configuration for the target when it is local Host target.domain.name HostName target.domain.name # Override and apply ProxyJump only if the target is NOT locally reachable Match host target.domain.name exec \"! ping -c 1 -t 2 target.domain.name >/dev/null 2>&1\" ProxyJump proxy.domain.name:22 And slightly differently for Windows, add these lines to .ssh\\config Host target.domain.name HostName target.domain.name Match host target.domain.name exec \"cmd /c ping -n 1 -w 1000 target.domain.name >nul 2>&1 || exit 0\" ProxyJump proxy.domain.name:22",
+      "date": "2026-06-26"
+    },
+    {
+      "link": "https://blog.jdboyd.net/2026/06/fixing-the-most-painful-part-of-cosmic-terminal/",
+      "title": "Fixing the most painful part of Cosmic Terminal",
+      "description": "I want to use Ctrl + Alt + P sometimes in terminal applications (OK, in emacs in a terminal), but that pulls up a password manager instead. Google and their AI summary kept saying this couldn’t be changed, but when I sent digging in the source to “fix” it to not do that, I found it could be changed with no source code modification: 1. Open View → Keyboard Shortcuts 2. Scroll to find “Password Manager” in the list 3. Click the trash icon next to Ctrl+Alt+P to remove that keybinding",
+      "date": "2026-06-18"
+    },
+    {
+      "link": "https://blog.jdboyd.net/2026/06/postgres-for-everything/",
+      "title": "Postgres for everything?",
+      "description": "While I appreciate the Postgres for everything point of view, and most of the times I use other things it could fit in Postgres, there are three areas that keep me using RabbitMQ or Redis. First, I frequently use Celery and Celery doesn’t support using Postgres as a broker. It seems like it should, but I guess no one has stepped up to implement that. So, when I use Celery, I end up also using Redis or RabbitMQ. Second, if I need MQTT clients coming in from the internet at large, I don’t feel comfortable exposing Postgres to that. Also, I’d rather use the mqtt ecosystem of libraries rather than having all of those devices talk Postgres directly. Third, sometimes I want a size constrained memory only database or a database that automatically expires untouched records, and for either of those I usually use Redis. For these two tasks I use Redis. I imagine that it would be worth making a reusable set of stored procedures to accomplish the auto-expiring of unused records, but I haven’t impl",
+      "date": "2026-06-14"
+    }
+  ]
+}

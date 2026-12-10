@@ -1,0 +1,23 @@
+{
+  "url": "https://elou.world/feed.xml",
+  "posts": [
+    {
+      "link": "https://elou.world/en/tutorial/podman-docker-compose",
+      "title": "Using docker-compose with Podman rootless",
+      "description": "Podman is a daemonless Docker alternative for Linux that can run without root access. However, it is less well known that Podman can expose a UNIX-domain socket compatible with the Docker API. This makes it work with most tools in the Docker ecosystem, such as docker-compose. Podman uses a Linux feature called user namespaces. With this, the root user inside a container is mapped to your host user. Other UIDs and GIDs are mapped to the ranges defined in /etc/subuid and /etc/subgid , respectively. This tutorial assumes that Podman and docker-compose are already installed, for example using your Linux distribution’s package manager. Enable and start the Podman socket To enable and start the Podman socket, run this command (as your user, not as root): 1 systemctl --user enable --now podman.socket This command creates a UNIX-domain socket at ${XDG_RUNTIME_DIR}/podman/podman.sock . ${XDG_RUNTIME_DIR} is a private tmpfs automatically mounted for each user. Note: The command requires a system",
+      "date": "2026-10-05"
+    },
+    {
+      "link": "https://elou.world/en/hosting/scaleway-kexec",
+      "title": "Local boot on old Scaleway instances via kexec",
+      "description": "Old instances (e.g. VC1S) don’t have the possibility to run kernel from upstream Linux distribution (you can’t reinstall using EFI), instead they use a kernel provided by Scaleway team, which is not regularly updated. Fortunately, Scaleway has hidden features in their boot process that allow to run kexec which makes it possible to run the kernel of your choice. These features are provided by setting tags on the instance in the Scaleway console. This guide leads you to enable kexec on your instance. Note: This tutorial is no longer applicable since Scaleway has dropped support for bootscripts. Also, it is now possible to reinstall servers in rescue mode with EFI, a thing that wasn’t possible at the time this article was written. This article is only kept here for educational purposes. Install a kernel on the server For Debian: 1 apt install linux-image-amd64 For Ubuntu: 1 apt install linux-kvm # or: linux-image-generic Check that symbolic links have been created linux-update-symlinks is",
+      "date": "2025-09-14"
+    },
+    {
+      "link": "https://elou.world/en/tutorial/wireguard",
+      "title": "WireGuard (via systemd-networkd)",
+      "description": "WireGuard is a new VPN protocol and software, using modern cryptography (ChaCha20, Ed25519…). It is simple to use and configure, similarly to OpenSSH, you just need to share public keys between peers, compared to OpenVPN where you need to manage a private certificate authority (which has different advantages). Please note though that WireGuard is not made for having anonymous (not logged) clients unlike how OpenVPN can be used for, since it uses static IP addresses instead of DHCP (servers need to track the connections of clients). The main implementation lives in Linux kernel (in a kernel module) but other software implementations exist. Its source code has been merged in Linux 5.6 and formal verification has been done for WireGuard protocol and implementation. The code base is way smaller than other related projects so it is easier to audit and maintain. This tutorial presents an installation on a Linux-based operating system with systemd (and systemd-networkd). Other setups are also",
+      "date": "2025-09-14"
+    }
+  ]
+}

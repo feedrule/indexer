@@ -1,0 +1,23 @@
+{
+  "url": "https://frogwizard.bearblog.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://frogwizard.bearblog.dev/customer-accounts-that-deploy-from-the-inside/",
+      "title": "Customer accounts that deploy from the inside",
+      "description": "Each customer gets its own AWS account, and everything that customer runs lives inside it. The usual setup puts the deploy tool outside and opens a path in: a bastion, a VPN, an SSH key on the Jenkins box. This one opens nothing. Jenkins never connects to a customer host. It asks AWS to start a build inside the customer's own network, and that build runs Terraform and Ansible from there. The pieces ┌─ git ───────────────┐ ┌─ jenkins account ─────┐ │ customers.yaml │ push │ │ │ bootstrap.yml ├──────►│ Jenkins │ │ terraform, ansible │ │ │ └─────────────────────┘ └───┬───────────────┬───┘ │ invoke │ invoker role ▼ │ ┌─ management account ──────────────────────┐ │ │ account Lambda StackSet SCP alarms │ │ └─────┬─────────────────────────────────────┘ │ ╎ create account, bootstrap it, cap it │ ▼ ▼ ┌─ customer account: acme ──────────────────────────────┐ │ bootstrap: VPC, endpoints, state bucket, CodeBuild │ │ app: whatever Terraform and Ansible build │ └─────────────────────────────────────",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://frogwizard.bearblog.dev/tenants-are-data-not-code/",
+      "title": "Tenants are data, not code",
+      "description": "When you have to scale to hundreds of tenants, managing each one of them in code stops being tractable. A tenant is data. The infrastructure is code. Keep them in different places and onboarding a client becomes writing one JSON file, no new Terraform, no new pipeline job, no new repo. It works by separating what from how , with a third layer binding them: What the env should be: per-client config, JSON in S3, edited often. How each piece is built: Terraform modules and Ansible roles, semver-tagged in git, immutable once tagged. Which how each what needs : an app-version manifest pinning the exact module versions a given app build requires. A brand-new env is six fields: { \"schemaVersion\" : \"1.0\" , \"clientId\" : \"acme\" , \"environment\" : \"prod\" , \"region\" : \"us-east-1\" , \"appVersion\" : \"2025.4.1\" , \"network\" : { \"vpcCidr\" : \"10.20.0.0/16\" , \"azCount\" : 2 } } appVersion is the join key. Its manifest declares the infra that build needs: { \"appVersion\" : \"2025.4.1\" , \"moduleVersions\" : { \"t",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://frogwizard.bearblog.dev/no-api-bearblog-cli/",
+      "title": "Driving an API-less blog from a Python CLI",
+      "description": "This blog is a git repo of markdown files, pushed live by a single-file Python CLI. Bear Blog has no public API, so the CLI logs in with account credentials, keeps the session cookie, and drives the same dashboard forms the web UI uses. This page describes it in enough detail that a coding agent can rebuild it without the source. python bearblog.py list # uid + title of every post python bearblog.py get <uid> -o post.md # download a post python bearblog.py new post.md # create and publish from a file python bearblog.py edit <uid> post.md # overwrite an existing post Shape One Python file. requests is the only dependency, and HTML is parsed with regular expressions. Credentials come from environment variables or a .env file in the working directory: Variable Meaning BEARBLOG_EMAIL account email BEARBLOG_PASSWORD account password BEARBLOG_BLOG blog id, the <id> in <id>.bearblog.dev BEARBLOG_BASE_URL optional, defaults to https://bearblog.dev Real environment variables win over .env . A m",
+      "date": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.controlpaths.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.controlpaths.com/2026/11/22/versal-axi-dma-kernel-driver-interrupts/",
+      "title": "A kernel driver with interrupts for the AXI DMA on Versal",
+      "description": "Update (2026-11-25): the driver was originally named xdma and has been renamed to cp_axidma (repository axidma_kernel_driver ), since XDMA is the AMD PCIe DMA IP (PG195), not the AXI DMA used here. A few months ago, iWave Global lent me a development board based on a Versal VC2302, the IG-G57D, and I used it for several projects, including one where I used the DMA to share data between the PL and the PS: Using the AXI DMA on Versal with the pyxdma driver . In that article, the PS sends a signal through an AXI DMA, the xFFT IP computes its spectrum in the PL, and the result comes back to the DDR. Everything was driven from a Jupyter notebook with pyxdma over UIO. That approach is perfect for bring-up. You iterate fast, you do not rebuild the kernel, and if something goes wrong the worst thing that can happen is that your Python process dies. But it has some limitations that I did not hide in that article: the DDR buffers are reserved by hand in the device tree, they are mapped through /",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://www.controlpaths.com/2026/11/08/how-i-use-ai-in-my-fpga-workflows/",
+      "title": "How I Use AI in My FPGA Workflows",
+      "description": "In the last few years, AI has become a very important asset in the life of engineers, especially those who write code. And honestly, if you are one of those developers who refuse to use AI because of… principles?, you are going to work slower, or even worse, than the developers who do use it. In the same way, if you are in the AI fan zone, relying on AI for every line of code without very strong guidelines and with very limited guardrails, you are going to work fast, but neither well nor efficiently. In my case, I started out refusing AI about two years ago. Then, last year, I started using it to review code, then I delegated some testbenches and scripting to AI, and today AI writes and verifies 80% of my code and, most importantly, it writes it the way I would. At the FPGA Developers’ Forum , Adam Taylor talked about this topic, and he explained that AI is one more member of the team, one that needs to follow rules, needs to test its code, needs to write documentation… and also needs",
+      "date": "2026-11-08"
+    },
+    {
+      "link": "https://www.controlpaths.com/2026/10/25/dma-versal-pyxdma/",
+      "title": "Using the AXI DMA on Versal with the pyxdma driver",
+      "description": "I have said this many times, but once more is needed: what makes FPGA-based SoCs really powerful is not the processor, and not the fabric, it is how fast and how easily data moves between them. A Cortex-A72 alone is just another embedded processor, and a bunch of DSP slices alone needs someone to feed them. Put them together with a good data path and you have an accelerator. On Zynq and Zynq UltraScale+ that path was the AXI HP ports. On Versal, everything goes through the NoC , and the first time you open the block design it is not obvious where the DMA has to be connected. In this article I want to show you how to add an AXI DMA to a Versal design, how to connect it to the DDR through the AXI NoC, and how to drive it from Linux user space using pyxdma , the small Python driver that grew out of the article Creating a Python driver for the AXI DMA IP . To have something more interesting than a loopback, the data will go through the AMD xFFT IP, so at the end we will have a small spectr",
+      "date": "2026-10-25"
+    }
+  ]
+}

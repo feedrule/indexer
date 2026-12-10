@@ -1,0 +1,23 @@
+{
+  "url": "https://flockaroo.at/blog/?feed=rss2&format=feed&type=rss",
+  "posts": [
+    {
+      "link": "https://flockaroo.at/blog/?view=article&id=4:bash-webcam-viewer&catid=2",
+      "title": "Bash webcam-viewer",
+      "description": "...useless but hey - bash webcam viewer (intentionally posted on April 2nd because it actually works ;-P) ...one thing i never can remember is the commandline options to view my webcam per mplayer... so i thought about reading the stream directly from v4l to check if everything is up and running: here's a tiny script that displays the direct 320x240 YUYV 4:2:2 stream of a v4l /dev/video device. ...source of the script: #!/bin/bash draw=1;lcnt=0;fcnt=0;str=\"\";N=$[1280*8] # get 320x240 YUYV 4:2:2 byte srteam -> xxd: convert bytes to hex digits v4l2-ctl -d /dev/video0 \\ --set-fmt-video=width=320,height=240,pixelformat=YUYV \\ --stream-mmap --stream-count=0 \\ --stream-to=/dev/stdout | xxd -p -c0 \\ | while true; do read -n$N b # read 8 scanlines (640*2*8 chars) # take every 16th hex-char (=upper bits of every 8th byte) str+=\"$(echo -n ${b:0:1264} | sed 's/\\(.\\).\\{15\\}/\\1/g')\" str+=$'\\n' # line count and print frame when complete lcnt=$[lcnt+1]; if [ $lcnt = 30 ]; then lcnt=0; echo \"$str\"; ec",
+      "date": "2026-04-02"
+    },
+    {
+      "link": "https://flockaroo.at/blog/?view=article&id=3:convert-laser-engraver-to-plotter&catid=2",
+      "title": "Convert Laser-Engraver to Plotter",
+      "description": "Prototype i had this Longer Ray5 Laser-Engraver and i always wondered how to convert it to a plotter... >>> engraver plotter using a standard servo: ...turned out that electronically there was not much conversion necessary because: The Engraver is driven by a Makerbase board (ESP32 chip). The laser is cntrolled by 5000 to 20000 Hz PWM signal. in an undocumented setting ($33) the board can be configured to much lower PWM frequency (can either be done in webinterface or telnet connetion or serial or directly in the gcode-file) $33=50 and 50Hz is the PWM frequency of standard servos, so i gave that a try... however the laser is driven by 12 V and the servo only 5V, so iadded some DC-DC step down buck converter (voltage needs to be adjusted at the small potentiometer): added some small board and connectors the white one is the laser-connector (12V,GND,PWM) and the black one goes to the servo (GND,5V,PWM): its small enough to let it hang loose on the cables (for now). and it worked... here",
+      "date": "2024-09-25"
+    },
+    {
+      "link": "https://flockaroo.at/blog/?view=article&id=2:zx-spectrum-found-my-old-spectrum-cot-carried-away-by-some-retro-coding&catid=2",
+      "title": "ZX Spectrum - found my old spectrum - got carried away by some retro-coding",
+      "description": "...endless mountain scape, scrolling on and on and on ...so i found this old baby in a forgotten closet, and got carried away by some basic/assembly coding. strange experience after long time only shader coding (assembly coding feels a bit like playing \"sokoban\" (for those who know) - just pushing around registers instead of boxes...) Source Code: for developing on pc i used ZXBasic, just get the repos by: \"git clone https://github.com/boriel/zxbasic.git \" and then simply compile my source with: zxbc.py -taB zx_mountains.bas Here's the source (ZXBasic + assembly) - forgive the wild coding style... most likely there's lots of room for improvement (...i haven't coded assembly for ages). ZX_MOUNTAINS.BAS: REM REM ZX-Mountains by flockaroo (Florian Berger) - 2024 REM REM License Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License. REM BORDER 7 PAPER 7 INK 1 CLS PRINT AT 21,15;\" ZX-Mountains\" PRINT AT 23,23;\"flockaoo\" LET rx=25 LET ry=19 REM abs(sin) DIM asint(63) as",
+      "date": "2024-03-24"
+    }
+  ]
+}

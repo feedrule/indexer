@@ -1,0 +1,23 @@
+{
+  "url": "https://www.dergraf.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.dergraf.org/notes/canister-an-invitation-to-break-it/",
+      "title": "Canister: An Invitation to Break It and Tell Me Where It Doesn't Fit",
+      "description": "A few months ago I posted a small note on LinkedIn about a holiday project: Canister , an unprivileged Linux sandbox for running code you don’t fully trust – AI-generated scripts, npm install , build steps from a repo you just cloned. A lot has changed since then, and I mostly stayed quiet about it. A couple of the notes here even slipped out as drafts before I meant to publish them – if you read one early and it changed under you, that’s why. This post is the opposite of an accident. It’s an invitation. Where it stands When I wrote the first post , Canister was an experiment held together by enthusiasm. Since then the pieces I was unsure about have actually landed: An L7 egress proxy with a DLP layer that scans outbound traffic for credential leaks – because a network allow-list can’t tell the difference between a legitimate API call and your AWS key base64’d into a header. It’s a second line of defense with real limits, not a hard boundary; if you’re leaning on it, read the limitatio",
+      "date": "2026-05-24"
+    },
+    {
+      "link": "https://www.dergraf.org/notes/canister-egress-proxy-dlp/",
+      "title": "A Network Allow-List Won't Stop Exfiltration",
+      "description": "Say you run a piece of untrusted code – an AI-generated script, a dependency’s postinstall hook, a build step from a repo you just cloned – inside a sandbox. You lock it down: no filesystem access outside the working directory, no network except the one domain it legitimately needs, no dangerous syscalls. That stops a lot of bad behavior. It also has a blind spot, and it’s a big one. I ran into this building Canister , a lightweight, unprivileged Linux sandbox – it stacks user namespaces, seccomp, and network isolation to run untrusted commands with minimal privileges, no root and no container runtime. But the blind spot below isn’t specific to Canister. It applies to any sandbox whose network policy is a domain allow-list, which is most of them. The problem network allow-lists don’t solve Say you’re running an npm install for a project that needs to reach registry.npmjs.org . You add that domain to your allow-list. The install runs. Everything works. Except the dependency you just ins",
+      "date": "2026-05-18"
+    },
+    {
+      "link": "https://www.dergraf.org/notes/testing-canister-on-real-vms/",
+      "title": "Testing a Sandbox on Real VMs in CI",
+      "description": "A sandbox that doesn’t get tested against the thing it’s defending against isn’t a sandbox. It’s a wish. Canister relies on Linux kernel features – user namespaces, seccomp BPF, mount isolation – and on Mandatory Access Control systems like SELinux and AppArmor. These are not things you can meaningfully test in a container. Containers share the host kernel. They don’t run their own SELinux policy store. They don’t boot with AppArmor enforcement. They’re the wrong abstraction for verifying that your security tool actually works on the systems where it will run. So we boot real virtual machines in CI. Every push spins up a Fedora VM with SELinux enforcing and an Ubuntu VM with AppArmor enabled, installs Canister, and runs the full integration suite. This post explains why we made that choice and how it works. The problem with testing security features in containers Canister’s can setup command installs a MAC policy – an SELinux module on Fedora/RHEL, an AppArmor profile on Ubuntu/Debian.",
+      "date": "2026-04-12"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.jmthornton.net/feed",
+  "posts": [
+    {
+      "link": "https://jmthornton.net/blog/p/raildriver-linux",
+      "title": "Getting RailDriver to work on Linux",
+      "description": "Getting a RailDriver console recognized by Train Sim World 6 on Linux, running through Proton, takes a few steps that aren't obvious anywhere in one place. Here's what worked for me, on Ubuntu 26.04. Find the device ID with lsusb after plugging in the RailDriver. It's probably 05f3:00d2 , but it may be different depending on your exact controller. Add a udev rule, /etc/udev/rules.d/90-raildriver.rules : SUBSYSTEM==\"usb\", ATTRS{idVendor}==\"05f3\", MODE=\"0666\", GROUP=\"plugdev\" KERNEL==\"hidraw*\", ATTRS{idVendor}==\"05f3\", MODE=\"0666\", TAG+=\"uaccess\" Substitute your own vendor ID from step 1. Add yourself to plugdev if you aren't already ( sudo usermod -aG plugdev $USER ), then reboot. There's probably some way to cause this to take effect without rebooting, but I'd bet rebooting is easier. In Steam, set TSW6's launch options (in the game's properties) to this, making sure to match the same device ID you found in step 1, prefixed with 0x : PROTON_ENABLE_HIDRAW=\"0x05f3/0x00d2\" %command% This",
+      "date": "2026-08-15"
+    },
+    {
+      "link": "https://jmthornton.net/blog/p/kant-do-that",
+      "title": "Responsibility Without Informed Agency: Kant do That",
+      "description": "This started as a final paper for a course on technology and ethics. I've adapted it lightly for the blog. When an AI system denies someone a loan or generates medical advice that influences a doctor's decision, someone bears responsibility for that output. Responsibility in this context is the obligation to answer for and justify the consequences of using a system. Laws like the EU AI Act and company terms of service usually assign this responsibility to human actors, correctly, but responsibility means little without informed agency, the capacity to make decisions grounded in real knowledge of how a system functions and operates. Those who control the conditions of that agency have a duty to sustain it. Through the lens of Kantian ethics, utilitarian reasoning, and care ethics, the industry's pattern of opacity reveals a structural failure to honor that obligation. By hiding training data and system behavior while masking environmental costs, developers steadily undermine informed ag",
+      "date": "2026-08-08"
+    },
+    {
+      "link": "https://jmthornton.net/blog/p/dakota-war-six-weeks",
+      "title": "The Dakota War of 1862, Part Two: Six Weeks",
+      "description": "This is the second of three posts on the Dakota War of 1862. The first, When Patience Ran Out , traced how a decade of broken treaties and starvation brought the Dakota to the morning the war began. Little Crow had warned his people that war with the United States would destroy them. When they chose it anyway, he chose to lead them, unwilling to let them go without him. The fighting began at dawn on August 18, 1862, and over the next six weeks the Minnesota River valley became a killing ground, leaving the Dakota who surrendered at the end to the mercy of a state that wanted them gone. Dakota warriors attacked the Lower Sioux Agency that morning, killing traders and employees and setting buildings ablaze. Smoke rose over the Minnesota River valley as word spread to isolated farms. Hundreds of settlers fled toward Fort Ridgely and New Ulm, some making it, others caught on the roads. The warriors looted and burned the farms the families left behind, though a federal commission later foun",
+      "date": "2026-06-04"
+    }
+  ]
+}

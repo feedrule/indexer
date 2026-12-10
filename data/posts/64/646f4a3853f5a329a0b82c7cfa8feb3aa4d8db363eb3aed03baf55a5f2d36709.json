@@ -1,0 +1,23 @@
+{
+  "url": "https://mlog.nektro.net/index.xml",
+  "posts": [
+    {
+      "link": "https://mlog.nektro.net/posts/2026/scriptable-zig/",
+      "title": "Scriptable Zig",
+      "description": "There is a preamble you can add to any Zig file to make it runnable as a script. #if 0p=$(mktemp -t tmp.XXXXXXXXXX.zig) cc -x c -E -P $0 > $p zig run $p exit $? #endif const std = @import(\"std\"); pub fn main() !void { std.log.info(\"hello world!\", .{}); } Then after a quick chmod +x ./script.zig it works even without a sh prefix: $ ./script.zig info: hello world! Now this a long ways from perhaps only needing a shebang but it is indeed functional today 🎉.",
+      "date": "2026-10-12"
+    },
+    {
+      "link": "https://mlog.nektro.net/posts/2025/nix-exec-and-nix-run/",
+      "title": "nix-exec and nix-run",
+      "description": "First the commands and then we will discuss the why and how. # Usage: # nix-exec PKG CMD [ARG]... nix-exec() { local thepkg=\"$1\" shift local thecmd=\"$1\" shift nix-shell -p \"$thepkg\" --run \"exit 0\" if [ \"$?\" != \"0\" ]; then return fi local pkgpath=$(nix-instantiate --eval-only --expr \"(import <nixpkgs> {}).$thepkg\" --raw) \"$pkgpath\"/bin/\"$thecmd\" \"$@\" } # Usage: # nix-run -- CMD [ARG]... # nix-run PKG CMD [ARG]... nix-run() { local thepkg=\"$1\" shift if [ \"$thepkg\" = \"--\" ]; then thepkg=\"$1\" shift nix-exec \"$thepkg\" \"$thepkg\" \"$@\" return fi local thecmd=\"$1\" shift nix-exec \"$thepkg\" \"$thecmd\" \"$@\" } Many users of NixOS will be familiar with the venerable nix-shell command.",
+      "date": "2025-12-07"
+    },
+    {
+      "link": "https://mlog.nektro.net/posts/2025/zig-mirror/",
+      "title": "mirrors.nektro.net/zig/",
+      "description": "Since June 2024 I’ve been operating a mirror for Zig releases at http://mirrors.nektro.net/zig/. https://github.com/mlugg/setup-zig was testflighting what would eventually become the https://ziglang.org/download/community-mirrors/ system and I wanted a browsable directory of all past versions. At time of writing it has 0.11, 0.12, 0.13, all of 0.14-dev, 0.14, 0.14.1, all of 0.15-dev so far. This isn’t a tutorial per se since this setup isn’t actually eligible for the Community Mirrors listing (as it queries for new versions on a cron job instead of on request), but it works for me and sharing is caring so here it is in the hopes it may be helpful to someone else or any potential future version of myself.",
+      "date": "2025-07-28"
+    }
+  ]
+}

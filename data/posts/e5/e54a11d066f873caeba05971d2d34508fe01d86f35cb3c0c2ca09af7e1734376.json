@@ -1,0 +1,23 @@
+{
+  "url": "https://jactl.io/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://jactl.io/blog/2026/09/02/jactl-virtual-threads-benchmark",
+      "title": "Virtual Threads vs Vert.x Event-Loops",
+      "description": "Edited to add Postscript section after feedback. Introduction In the article about Jactl Continuations and Virtual Threads in Java 8 , I discussed the continuation-based mechanism that Jactl uses to support blocking operations in Java versions that don't support Virtual Threads. The continuation mechanism provides support for suspending a script performing a long-running operation, and then resuming it once the operation completes, exactly where it left off, all without blocking the event-loop thread. As far as the script writer is concerned, they do not need to know whether an operation is a blocking one or not. Jactl provides a Virtual Thread-like way for scripts to have perfectly natural code without needing to be concerned about async/await or other async programming mechanisms like Futures , Promises , or callbacks. The article also provided a benchmark showing the performance impact of suspending and resuming scripts when running on Vert.x event-loop threads. Jactl provides a way",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://jactl.io/blog/2026/08/28/jactl-virtual-threads",
+      "title": "Jactl Continuations and Virtual Threads in Java 8",
+      "description": "Introduction Jactl is a secure, embeddable scripting language for Java applications. When I first started developing Jactl, I wanted a scripting language that compiled to bytecode for optimum performance, was secure so applications could control exactly what scripts could and couldn't do, and most of all, did not block the execution thread when long-running, blocking operations were performed. When I began developing Jactl, Java 21 and Virtual Threads did not exist, and event-driven, reactive applications (such as ones based on Vert.x ) were the way in which high-throughput Java applications were written. I also had a need for a scripting language that would work on applications still stuck on Java 8 or Java 11. note Now, with the later versions of Java, Java applications that want to use Virtual Threads rather than adopting an event-based architecture can choose to disable the built-in Jactl async mechanism described here by configuring the JactlContext.async(false) flag. A reactive a",
+      "date": "2026-08-28"
+    },
+    {
+      "link": "https://jactl.io/blog/2026/07/21/camel-jactl-benchmarks",
+      "title": "Jactl Meets Apache Camel: Benchmarking camel-jactl",
+      "description": "camel-jactl is a new Apache Camel language module that lets you use Jactl as the scripting language inside Camel for things such as filter predicates, content-based routing rules, and message transformations. It is available in Apache Camel version 4.22 and later. It registers itself through Camel's Language SPI under the name jactl . import static io . jactl . camel . JactlLanguage . jactl ; from ( \"direct:orders\" ) . filter ( jactl ( \"body.amount > 100 && body.status == 'NEW'\" ) ) . to ( \"direct:big-orders\" ) ; // Or via the Language SPI: Language jactl = camelContext . resolveLanguage ( \"jactl\" ) ; Predicate p = jactl . createPredicate ( \"body.age > 20\" ) ; Expression e = jactl . createExpression ( \"'Hello ' + body.name\" ) ; This post uses JMH benchmarks to compare the performance of Jactl against Camel's built-in Simple language and against Groovy (via camel-groovy ) in the places where scripting languages typically appear in Camel applications, from single predicate evaluations up",
+      "date": "2026-07-21"
+    }
+  ]
+}

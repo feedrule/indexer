@@ -1,0 +1,23 @@
+{
+  "url": "https://tmctmt.com/index.xml",
+  "posts": [
+    {
+      "link": "https://tmctmt.com/posts/tampermonkey-prototype-pollution/",
+      "title": "A (somewhat underwhelming) prototype pollution in Tampermonkey",
+      "description": "If you’ve used a userscript manager before you’re probably familiar with the comment metatags that denote a script’s name, author, the websites it runs on, etc. // ==UserScript== // @name Undiscord // @description Delete all messages in a Discord channel or DM (Bulk deletion) // @version 5.2.6 // @author victornpb // @homepageURL https://github.com/victornpb/undiscord // @supportURL https://github.com/victornpb/undiscord/discussions // @match https://*.discord.com/app // @match https://*.discord.com/channels/* // @match https://*.discord.com/login // @license MIT // @namespace https://github.com/victornpb/deleteDiscordMessages // @icon https://victornpb.github.io/undiscord/images/icon128.png // @contributionURL https://www.buymeacoffee.com/vitim // @grant none // @attribution Original project (https://github.com/victornpb/undiscord) // ==/UserScript== Many of these tags are parsed before the script is even installed so they can be previewed on the install page. And since forcing users",
+      "date": "2026-10-24"
+    },
+    {
+      "link": "https://tmctmt.com/posts/mullvad-exit-ips-as-a-fingerprinting-vector/",
+      "title": "Mullvad exit IPs as a fingerprinting vector",
+      "description": "Update 5/29: Mullvad has begun rolling out a mitigation feature on their servers that scrambles exit IP positions, thereby fixing this issue. IPs are still deterministically selected based on the pubkey. Mullvad is one of the few VPN providers that offers multiple exit IPs for its servers. If two people connect to the same server, they will usually end up with different public IPs. With only 578 servers (compared to Proton VPN’s 20,000 ), this kind of vertical scaling makes sense to avoid cramming too many users onto one IP, which would be a problem on sites with overzealous IP blocks and ratelimits. Surprisingly, the exit IP you are given is not randomized each time you connect to the server, but deterministically picked based on your WireGuard key , which rotates every 1 to 30 days (unless you use a third-party client, in which case it never rotates). But wait.. if each server assigns you an independently picked static exit IP, wouldn’t just a few of those be enough to uniquely ident",
+      "date": "2026-05-14"
+    },
+    {
+      "link": "https://tmctmt.com/posts/http-desync-in-discord/",
+      "title": "HTTP desync in Discord's media proxy (2022)",
+      "description": "In 2022, I came across a quirky behavior on media.discordapp.net when I miskeyed a space character into an attachment link: a 502 bad gateway. After some fiddling I realized that this was caused by a HTTP injection bug within the media proxy’s request to the upstream GCP bucket. The space character corrupted the proxied HTTP message, which caused the connection to prematurely terminate. For example, a crafted user request to the media proxy would look like this: GET /attachments/a%20b HTTP / 1.1 Host : media.discordapp.net And it would trigger an upstream request from the backend like so, which is invalid HTTP: GET /attachments/a b HTTP/1.1 Host: discord.storage.googleapis.com The server also happily passed on control characters like line feeds, which made it possible to inject headers and to queue additional requests into the pipeline . I used this to load in a few images from my bucket by overriding the Host header, which was amusing for about five seconds. Later, I remembered it is",
+      "date": "2026-04-16"
+    }
+  ]
+}

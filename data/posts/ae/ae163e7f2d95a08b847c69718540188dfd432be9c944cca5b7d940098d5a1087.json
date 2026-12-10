@@ -1,0 +1,23 @@
+{
+  "url": "https://stasiak.at/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://stasiak.at/20260213-accessing-scaleway-logs-with-logcli.html",
+      "title": "Accessing Scaleway logs with LogCLI",
+      "description": "This post was originally published on Lune Engineering Blog . Lune kindly allowed me to republish it here. Scaleway ‘s standard way of viewing logs seems to be via Scaleway-hosted Grafana . For example when you go to a container’s overview and switch to the Logs tab you’ll see a big “Open Grafana logs dashboard” button. Now, as much as I like Grafana (I really do), it’s not the greatest log viewing tool under the sun. The limitations become apparent when you attempt to aggregate logs coming from multiple applications, apply non-trivial filtering or fetch more than five thousand log events (I’m not even sure if this is Grafana’s limitation or Scaleway’s doing). If you’re like me you probably want a CLI tool to access the logs with all the fancy filtering and the ability to fetch as many logs as you’d like for later analysis. It’s 2026 but CLI tools and text processing are not going away. Fortunately it turns out it’s all Loki under the hood and the logs can be accessed with LogCLI . You",
+      "date": "2026-02-12"
+    },
+    {
+      "link": "https://stasiak.at/20251229-stub-only-python-package-naming.html",
+      "title": "Stub-only Python package naming",
+      "description": "What are stubs in Python? From Distributing type information : Stub files, also called type stubs, provide type information for untyped Python packages and modules. I found myself considering publishing a couple of stub-only Python packages to PyPI for some Python code that doesn’t currently provide any type information on its own. The thing is I wasn’t sure what to name them because I saw some packages following the types-foo format (for example: types-requests ) while some others were named like foo-stubs (for example: pandas-stubs ). Actually, let me walk this back a little bit. When I said packages I really meant distributions (or PyPI projects ). What’s the difference? In the examples above: types-requests and pandas-stubs are distribution names. You see them on PyPI and use them in pip install calls. These distributions install packages named requests-stubs and pandas-stubs , respectively, meaning the directories somewhere in the filesystem have these names. Thankfully the docume",
+      "date": "2025-12-28"
+    },
+    {
+      "link": "https://stasiak.at/20251120-aws-opensearch-access-adventures.html",
+      "title": "AWS OpenSearch access adventures",
+      "description": "This post was originally published on Lune Engineering Blog on 2025-11-18. Lune graciously allowed me to republish it here. I had to set up an OpenSearch (née Elasticsearch) cluster on AWS recently and I was not entertained to find out there were actually two distinct access failure modes. Say as a Terraform user you set this up with aws_opensearch_domain and your configuration looks like this: resource \"aws_opensearch_domain\" \"jaeger\" { # ... access_policies = jsonencode ({ Version = \"2012-10-17\" Statement = [ { Action = \"es:*\" Principal = \"*\" Effect = \"Allow\" Resource = \"arn:aws:es:eu-west-1:*:domain/jaeger/*\" } ] }) } You need to be really careful and make sure that the ARN pattern is correct. The infrastructure relevant to this story operates in eu-west-1 and initially we had a region mismatch by mistake: eu-central-1 instead of eu-west-1 . That resulted in all accesses to the cluster being rejected with HTTP 403 Forbidden and body reading: {\"Message\":\"User: anonymous is not author",
+      "date": "2025-11-19"
+    }
+  ]
+}

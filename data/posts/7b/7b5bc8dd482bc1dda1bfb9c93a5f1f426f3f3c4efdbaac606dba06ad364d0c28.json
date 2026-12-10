@@ -1,0 +1,23 @@
+{
+  "url": "https://lostintransit.se/feed/",
+  "posts": [
+    {
+      "link": "https://lostintransit.se/2026/06/18/initial-setup-of-catalyst-sdwan-controllers/",
+      "title": "Initial Setup of Catalyst SDWAN Controllers",
+      "description": "It’s been a while since I did an on-premises installation of the Catalyst SDWAN controllers and as I recently had to go through the process, I thought I would document it and post it here for people that want to build their own lab. The first thing that happens after booting the Manager is that you need to login with admin/admin and then set a new password: vmanage login: Admin Password: Welcome to Viptela CLI admin connected from 127.0.0.1 using console on vmanage You must set an initial admin password different from default password. Password: Re-enter password: After that we must select the persona (what services the Manager should run). For a non-cluster install it’s going to be both COMPUTE and DATA : 1) COMPUTE_AND_DATA 2) DATA 3) COMPUTE Select persona for vManage [1, 2 or 3]: Select 1 . You will be asked to confirm: You chose persona COMPUTE_AND_DATA (1) Are you sure? [y/n] Type y . You will then be asked what storage device to be used (you need a secondary disk): vManage has b",
+      "date": "2026-06-18"
+    },
+    {
+      "link": "https://lostintransit.se/2026/06/13/installing-step-ca-in-my-homelab/",
+      "title": "Installing Step CA in My Homelab",
+      "description": "Step CA is an open-source private CA made by Smallstep. I will use it to generate certificates for some componenents in my lab. First we install the dependencies: sudo apt-get update && sudo apt-get install -y --no-install-recommends curl gpg ca-certificates Then we get the Smallstep repository signing key: sudo curl -fsSL https://packages.smallstep.com/keys/apt/repo-signing-key.gpg -o /etc/apt/keyrings/smallstep.asc Then we add the Smallstep repository: cat << 'EOF' | sudo tee /etc/apt/sources.list.d/smallstep.sources > /dev/null Types: deb URIs: https://packages.smallstep.com/stable/debian Suites: debs Components: main Signed-By: /etc/apt/keyrings/smallstep.asc EOF Then we install step-cli and step-ca : sudo apt-get update && sudo apt-get -y install step-cli step-ca Then we check the install: step-ca version step version Smallstep CA/0.30.2 (linux/amd64) Release Date: 2026-03-23T00:18:00Z Smallstep CLI/0.30.4 (linux/amd64) Release Date: 2026-06-10T06:10:28Z Next, we’ll run the initia",
+      "date": "2026-06-13"
+    },
+    {
+      "link": "https://lostintransit.se/2026/06/11/installing-dnsmasq-in-my-homelab/",
+      "title": "Installing Dnsmasq in My Homelab",
+      "description": "Dnsmasq is an application which has features like DNS caching, DHCP server, and so on. It’s useful as a DNS server in a homelab as it can reply to DNS queries for what’s in its database, and forward everything else to an authoritative server or recursive resolver. This is useful in my lab as I want to resolve for example gitlab.lostintransit.se locally, but lostintransit.se (my web server) or any other domains via recursive resolvers. Most DNS servers are authoritative for a zone or parts of a zone, but dnsmasq responds only to what it knows and forwards everything else, which is perfect for my needs. First I’ll configure a static IP on the host by modifying the file in /etc/netplan : sudo vi 50-cloud-init.yaml The contents are now: sudo cat 50-cloud-init.yaml network: version: 2 ethernets: ens160: dhcp4: no addresses: - 192.168.128.53/24 routes: - to: default via: 192.168.128.1 nameservers: addresses: - 8.8.8.8 - 8.8.4.4 I’m using recursive resolvers for now but will update it later.",
+      "date": "2026-06-11"
+    }
+  ]
+}

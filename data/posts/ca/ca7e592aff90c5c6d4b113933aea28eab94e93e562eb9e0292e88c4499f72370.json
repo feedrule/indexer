@@ -1,0 +1,23 @@
+{
+  "url": "https://aneeshdurg.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://aneeshdurg.github.io/posts/2026/10/26-myssh/",
+      "title": "My SSH Setup",
+      "description": "Lately I’ve been heavily using two tricks that have really improved my SSH’ing experience: reverse port forwarding and a fileserver. I do all of my work over ssh, and often find myself wishing that I could reach from the ssh server through the client and pull files off of the host. Turns out that’s relatively easy to accomplish. I set up sshd on the client , and only allowed logins from localhost and key-based auth (probably overkill, but whatever). Then when I ssh to the server, I add -R 22022:localhost:22 , which forwards the client port localhost:22 to the server’s port 22022 . Then I copied the server’s public key and put it in my ~/.ssh/authorized_keys . Now, from the server, I can do ssh localhost -p 22022 and get into the client, or use scp to have server initiated transfer of client files. The other thing I often want is the ability to view files from the server graphically on the client. x-forwarding exists, but is painfully slow. So, instead I use filebrowser quantum running",
+      "date": "2026-10-26"
+    },
+    {
+      "link": "https://aneeshdurg.github.io/posts/2026/09/30-argparsh/",
+      "title": "Smaller argparsh binaries",
+      "description": "Making argparsh smaller and 3x faster by optimizing binary size! After my last post, I realized that a bottleneck might be the binary size itself. Each invocation of argparsh must load the binary into memory. While each invocation is likely to load the binary from cache, it’s still overhead to map in the code pages and execute them. By default, the release cargo build optimizes for performance, not code size. Performance optimizations likely don’t matter much since argparsh doesn’t have a lot of loops or branching anyway. This is easy to change by setting opt-level in Cargo.toml to either “s” or “z”. “z” is the most aggressive option, disabling some optimizations that “s” includes. The nostd build from the last post, was already using “s”, so I tried changing it to “z”, results below. In the std case, the binary went from 1.6M to 885K with “s” and 805K with “z”. However, In the nostd case, the binary went from 70K to 69K , suggesting that “z” might not be optimal here. # previous-post:",
+      "date": "2026-09-30"
+    },
+    {
+      "link": "https://aneeshdurg.github.io/posts/2026/09/25-argparsh/",
+      "title": "Optimizing argparsh",
+      "description": "argparsh allow shell scripts to have better argument parsing. However, it requires many repeated invocations of the argparsh process - how can we reduce the overhead of spawning argparsh processes? In this post we make argparsh 3.46x faster by using static linking and nostd. The goal of argparsh is to make it easier for me to embed documentation into bash scripts. As a researcher, I find myself frequently cobbling together bash scripts out of commands I’ve already run interactively. As I’m often testing various different configurations to analyze how changes I’m making affect performance or other metrics, I often add flags and arguments to my scripts. While other scripting languages, like python, offer better ergonomics around argument parsing, it’s more overhead to port my workflow into python. Another option is to use a more modern shell, like fish, but the bash muscle memory is strong. Hence, argparsh. argparsh works by building a parser program on stdout, then “compiling” that prog",
+      "date": "2026-09-25"
+    }
+  ]
+}

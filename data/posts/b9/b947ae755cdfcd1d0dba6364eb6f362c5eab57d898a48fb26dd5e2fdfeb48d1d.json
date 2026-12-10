@@ -1,0 +1,23 @@
+{
+  "url": "https://jlucas.codeberg.page/index.xml",
+  "posts": [
+    {
+      "link": "https://jlucas.codeberg.page/posts/20261119-signal-responsive-patch.html",
+      "title": "Distro-Agnostic Responsive Signal-Desktop",
+      "description": "There is this app on Ubuntu Touch 's OpenStore called Sigul UT , which is basically Signal-Desktop with some patches to make it actually usable on a small touchscreen. In this post I will show you how you can patch it into a non-Ubuntu-Touch version of Signal-Desktop without having to compile the whole damn thing. I'll be targeting Nura (aka postmarketOS), though it should work on any distro. Requirements Existing binary Signal-Desktop installation Signal-Desktop source code for the same version pnpm inject_js_responsive.patch and responsive.js from Sigul UT Any patches that your distribution applies to Signal-Desktop Steps Start from a new directory so you don't clutter up your ~. Download the files from Sigul UT: wget https://github.com/pparent76/SigulUT/raw/refs/heads/main/patches/Signal-Desktop/inject_js_responsive.patch https://github.com/pparent76/SigulUT/raw/refs/heads/main/patches/Signal-Desktop/responsive.js Download the appropriate Signal-Desktop source: VERSION=X.Y.Z # Repla",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://jlucas.codeberg.page/posts/20260312-rss.html",
+      "title": "I Finally Have an RSS Feed",
+      "description": "Subscribe to my RSS feed at this link . Full post content included. That's all. Bye now. For those who stuck around: Custom Static Site Generator Part II As explained in this post , this site is powered by my custom hacky SSG. So I had to do some more scripting to implement this new RSS feed generator. It's really simple as expected (and as the name implies), I just had to adjust some of my original code so that it could be reused, and fill in some XML templates: cat <<-EOF <?xml version=\"1.0\" encoding=\"UTF-8\"?> <rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\"> <channel> <title>~jlucas/</title> <link>${url}/</link> <description>Posts by jlucas</description> <language>en-us</language> <lastBuildDate>$(date -Rd \"${posts%%-*}\")</lastBuildDate> <atom:link href=\"${url}/index.xml\" rel=\"self\" type=\"application/rss+xml\" /> $(items) </channel> </rss> EOF This is the outer template. Mostly all constants except for the lastBuildDate tag, which I am formatting based on the date prefix o",
+      "date": "2026-03-12"
+    },
+    {
+      "link": "https://jlucas.codeberg.page/posts/20260101-pacc.html",
+      "title": "Introducing pacc: A Better UNIX Password Manager",
+      "description": "TL;DR I wrote the pacc password manager, inspired by pass . Unlike pass , pacc does not use public-key cryptography, which makes no sense to use when encrypting to yourself. Unlike pass , pacc uses an encrypted vault file which does not expose entry names in plain text. Introduction I had been using the pass password manager (aka password-store) for a few years, and it was great in terms of user experience. However it has some design flaws that impact security, which should be a primary focus when we're talking about a password manager . So I wrote pacc , which aims to keep the familiar user experience of pass , but not at the cost of security. pacc is neither a fork nor a rewrite. While the CLI is inspired by pass , it was built from scratch, and functions entirely differently under the hood. The Problem While pass claims to be simple (which it is from the user's perspective), it is a shell script that relies on the old complex GPG . Even disregarding any flaws in GPG itself, it is ju",
+      "date": "2026-01-01"
+    }
+  ]
+}

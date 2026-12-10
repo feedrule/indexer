@@ -1,0 +1,23 @@
+{
+  "url": "https://leinss.com/blog/?feed=rss2",
+  "posts": [
+    {
+      "link": "https://leinss.com/blog/?p=3796",
+      "title": "BlueScreenView: Lies and Damned Lies",
+      "description": "My Plex server running Windows 11 decided to go into a boot loop with a PAGE_FAULT_IN_NONPAGED_AREA BSOD over the weekend. I could, however, boot into safe mode just fine. In years past, you could spam the F8 key and get into safe mode, but no more. In order to get into safe mode, I had to boot to a WinPE disc and run bcdedit /set {default} safeboot network and restarted the computer. To remove it booting into safe mode: bcdedit /deletevalue {default} safeboot . Picking a system restore point to a few days ago did nothing to resolve the problem and for some reason, dism wasn’t playing ball with me ( it kept claiming it couldn’t find the installation source files for the repair ). I suspected some type of hardware problem after running BlueScreenView on C:\\windows\\memory.dmp and having it point to ntoskrnl.exe as being the problem, but then AI told me that BlueScreenView can be inaccurate and to try WinDBG. Unforunately, I could not install WinDBG in safe mode, but found a way around th",
+      "date": "2026-11-02"
+    },
+    {
+      "link": "https://leinss.com/blog/?p=3705",
+      "title": "Cannot Start ADFS Service: Error 1297",
+      "description": "We are currently in the process of upgrading our domain controllers from Windows Server 2016 to Windows Server 2022 and there appears to be some security hardening going on when you upgrade to Windows Server 2022 and are using the built-in Default Domain Controllers Policy. I patched our ADFS servers ending in even numbers this weekend and noticed in our monitoring system that the ADFS service wouldn’t start on the servers that were patched and restarted: I spent the next hour clearing the GPO cache and staring at the “Login as a service” and “Login as a batch job” settings in our server domain GPO. Our ADFS service account had both rights. I blocked all domain GPOs to said server and restarted the server, then the ADFS service started after SCM (services.msc) granted it some missing privilege when I started the service on demand. The solution was found via a Google search (quasi AI): The Active Directory Federation Services (AD FS) service failure is caused by missing User Rights Assi",
+      "date": "2026-01-25"
+    },
+    {
+      "link": "https://leinss.com/blog/?p=3694",
+      "title": "Microsoft Deployment Toolkit Is No More!",
+      "description": "End of an era, MDT is no more: https://oofhours.com/2026/01/18/a-complete-history-of-mdt-abridged/ . I have a few stories myself regarding Windows OS deployment over my career. I started disk imaging using Norton Ghost back in the late-90s where I used it on my home computer. Fast forward to November 2002 where the hospital I worked at was using MS-DOS boot disks with Norton Ghost to deploy Windows 98/98SE, then eventually Windows 2000. We had specific boot disks for specific models with specific NICs. I changed all that using Bart’s network boot disk from nu2.nu . It’s the blog entry from August 5, 2005, over 20 years ago! Eventually we switched that over to burned CDs and then to bootable USB flash drives, however, at the time, very few computers booted from USB devices. On to my next employer where again it was Norton Ghost and specific MS-DOS boot disks for specific models. I changed that over to a custom WinPE solution where you would boot up to a MS-DOS menu to wipe the disk with",
+      "date": "2026-01-19"
+    }
+  ]
+}

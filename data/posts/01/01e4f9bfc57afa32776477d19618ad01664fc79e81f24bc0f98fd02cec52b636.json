@@ -1,0 +1,23 @@
+{
+  "url": "https://cantpwn.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://cantpwn.com/posts/ruler-release",
+      "title": "Ruler: A Webapp for Testing, Writing, and Sharing Suricata Rules",
+      "description": "At Merlon, we have started taking engineering network detection more seriously, and found detection rules hard to evaluate and share easily. What we wanted was a simple application that allows us to test Suricata/Snort detection rules against a set of PCAPs, and to quickly let colleagues vet the results. To solve this detection evaluation and sharing problem, we have made Ruler : a super simple and lightweight webapp for running Suricata/Snort style detection rules against a user-provided set of PCAPs. It also stores these PCAPs for a limited time, allowing users to share their session with colleagues, ensuring that they are looking at the same test data, and detection. All the code is hosted at the brand new Merlon organization on codeberg ( https://codeberg.org/merlon/ruler ), where we're super open to new issues and pull requests. We've also done our best to make the code as easy to deploy as possible so have a look! I'm super curious what you think, and what you would like to see c",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://cantpwn.com/posts/skill-issues",
+      "title": "Skill Issues: An OpenClaw Malware Campaign",
+      "description": "Introduction By now, its hard to have missed the OpenClaw (aka MoltBot aka ClawdBot) moment. For me, it started with a video from Theo and a crazy tweet . If you’ve somehow missed it: OpenClaw is a self-hosted ChatGPT-style agent where the “sandbox” is not a browser tab, but your own machine. Instead of interacting primarily through a web UI, users often talk to it via Telegram, WhatsApp, or similar messengers. The agent, in turn, can read files, execute commands, and generally behave like a mildly motivated junior sysadmin. One of OpenClaws more powerful ideas is the tight integration with skills : Markdown files that describe new capabilities and how to install them. Want voice synthesis? Add a skill. Want trading automation? Add a skill. Skills are shared through ClawHub , a public marketplace with no meaningful vetting. Anyone can upload anything. The combination of fundamental trust on user input and unvetted external dependencies, is an almost textbook supply-chain problem. On Fe",
+      "date": "2026-02-02"
+    },
+    {
+      "link": "https://cantpwn.com/posts/you_know_0xdiablos",
+      "title": "Writeup: you_know_0xdiablos",
+      "description": "The challenge is one of the first pwn challenges in HTB and can be found here . Finding the Vulnerability First thing I do after downloading the challenge (unzip with the password hackthebox !), I try running it. After that, I use IDA to decompile it: int __cdecl main(int argc, const char **argv, const char **envp) { __gid_t v4; // [esp+0h] [ebp-Ch] setvbuf(stdout, 0, 2, 0); v4 = getegid(); setresgid(v4, v4, v4); puts(\"You know who are 0xDiablos: \"); vuln(); return 0; } Cool, nothing necessarily interesing here, except that we have a hint called vuln() . Decompiling that function: int vuln() { char s[180]; // [esp+0h] [ebp-B8h] BYREF gets(s); return puts(s); } The gets() function has no limit on the number of characters it will read ( man gets in the terminal): NAME gets - get a string from standard input (DEPRECATED) LIBRARY Standard C library (libc, -lc) SYNOPSIS #include <stdio.h> [[deprecated]] char *gets(char *s); DESCRIPTION Never use this function. gets() reads a line from stdin",
+      "date": "2026-01-17"
+    }
+  ]
+}

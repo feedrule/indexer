@@ -1,0 +1,23 @@
+{
+  "url": "https://iampavel.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://iampavel.dev/blog/warptorio-0-4-4-technical-deep-dive",
+      "title": "Making a Factory Survive Its Own Warp",
+      "description": "Warptorio puts your whole factory on a platform that warps between planets. Every jump moves the physical factory to a new surface, but the factory is more than tiles and entities. It also has fluid networks, train schedules, spidertron remotes, research progress, circuit connections, and rendering state. Moving the tiles is easy. Keeping everything built on top of them working is the hard part. This post is about Warptorio 0.4.4, the merged release of the edge branch. The official changelog is dated 2026-10-03. It spans 72 commits beyond 0.4.3 and targets Factorio: Space Age 2.1. Warptorio is developed by Venca123 ; this update was contributed by me. You can find it on the repository and the mod portal . Most of 0.4.4 is not a headline feature. It is the unglamorous work of making one very large operation, the warp, trustworthy. Here is what that took. One warp, in full A warp touches more systems than most Factorio mods ever need to. The shape of it is: flowchart TD A [ Vote or timer",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://iampavel.dev/blog/factorio-blueprint-tools",
+      "title": "Nine Factorio Tools, One Static Site, and One Tiny Worker",
+      "description": "Factorio gives you a circuit network, a blueprint string, and not much else. The game is excellent at making you build the same display panel, the same train stop, or the same mall circuit for the tenth time. I wanted the boring parts to be one paste away. So I built factorio.iampavel.dev : nine browser-based generators and calculators for Factorio 2.x and Space Age. Pick a tool, configure it, copy a blueprint string, paste it into the game. No account, no install, no upload. A blueprint string is just compressed JSON Every tool on the site ends in the same place: a Factorio blueprint string. The format is simple enough to implement in an afternoon: Start with a version byte, usually \"0\" . Serialize the blueprint object to JSON. Deflate it with zlib. Base64-encode the result. The whole codec is about thirty lines of browser JavaScript: const deflate = ( bytes ) => new Blob ([ bytes ]) . stream () . pipeThrough ( new CompressionStream ( \"deflate\" )) ; export async function encodeBluepri",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://iampavel.dev/blog/best-nixos-tools",
+      "title": "The NixOS Tools That Actually Make a Difference",
+      "description": "I run NixOS on three machines and I have the same set of tools on all of them. Not because I followed a guide, but because I hit the same friction points on each one and eventually fixed them the same way. This is that list. comma - Run Software Without Installing It comma is the one I show people first. You put a , in front of any command, and it finds the right package in nixpkgs, pulls it in temporarily, and runs it. Nothing gets installed permanently. Nothing pollutes your profile. , cowsay \"it just works\" Under the hood it wraps nix shell -c and nix-index together. It also caches results: once you pick a derivation for a command, it remembers, and once the path is evaluated by Nix, subsequent calls are nearly instant. The benchmarks in the repo show cache level 2 is about 159x faster than cache level 1. That number is real. It requires a nix-index database to know where files live in nixpkgs. The companion project nix-index-database provides pre-generated databases on a regular sc",
+      "date": "2026-04-20"
+    }
+  ]
+}

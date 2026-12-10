@@ -1,0 +1,23 @@
+{
+  "url": "https://lemon.rip/atom.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Chasing a -O2 pessimization in antcc",
+      "description": "Recently I was benchmarking the generated code efficiency for my C compiler antcc , and I noticed something concerning in a simple Lua benchmark: benchmark opt runtime lua 1.048s lua -O1 1.077s lua -O2 1.410s The \"optimized\" builds were actually slower. Now, my compiler doesn't implement many optimizations at the moment so I wouldn't expect a huge improvement, but being 1.4x slower should definitely not happen. [1] One of the optimizations that antcc does have is inlining, which generally speaking is one of the most impactful compiler optimizations and it usually improves benchmarks all around. Inlining? So my first thought was, okay my inlining heuristics and thresholds are very simple and not really tuned, so perhaps it's being too aggressive and blowing up the code size, leading to very bad instruction cache thrashing. If I disabled inlining, the pessimization seemed to go away, which could support that theory. That's not a very satisfactory explanation though, and I would like to f",
+      "date": "2026-10-12"
+    },
+    {
+      "link": null,
+      "title": "On C extensions, portability, and alternative compilers",
+      "description": "Anyone who's written C knows that full ISO C standard-adhering code is an impractical rarity. Most real world C code out there relies on non-standard behaviors and language extensions to varying extents, and a lot of this isn't for extra features, but just to work around bugs and gaps in different compilers and libraries. A lot of codebases will try somewhat to support various environments, mostly through the use of preprocessor checks and guards, but these attempts are finicky at best and straight up broken at worst. I have ran into many of these situations while working on my C compiler , so here's a small list of some of them. glibc The system's C library headers is the first 'obstacle' for a C compiler aspiring to be useful. If you can't preprocess and parse <stdio.h> , you won't get past hello world. Because I use GNU/Linux, that means glibc. Now, to their credit, glibc does try to retain compatibility of its headers on non-GCC compilers. In the monstrosity that is sys/cdefs.h , w",
+      "date": "2026-05-24"
+    },
+    {
+      "link": null,
+      "title": "Transitioning to self-hosting",
+      "description": "I have migrated this site from Codeberg Pages (and before that, sourcehut pages [1] ) to a VPS. This is something I've been considering for a long time and finally got around to it this week, in no small part encouraged by recent discourse (see: one , two , three ). Git I already moved off GitHub many years ago, seeing the, uh, direction, it was taking after the Microsoft acquisition... I remember when GitHub used to be a good example of a lightweight website, but much ink has been spilled already on its overall degradation (see above, also four ). I've also set up my server to host my git repos , inspired by the post Git without a forge . This amounts to a bunch of bare repos and cgit as a frontend. However, for now I will continue using Codeberg for public projects for exposure, reachability, ease for potential contributors, etc. Setup This site and everything in this domain is running in a cheap VPS (1 vCPU, 1GB RAM) with nginx. Using Tailscale , I can very easily access it remotely",
+      "date": "2026-05-01"
+    }
+  ]
+}

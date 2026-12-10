@@ -1,0 +1,23 @@
+{
+  "url": "https://david.gardiner.net.au/feed.xml",
+  "posts": [
+    {
+      "link": "https://david.gardiner.net.au/2026/11/ddd-adelaide",
+      "title": "DDD Adelaide 2026",
+      "description": "On Saturday DDD Adelaide 2026 happened! A conference for the software developer community of Adelaide, South Australia. It was the result of a lot of planning and preparation from the organising team (Andrew, Claire, Harnoor, Ryan, Joel, Will and myself). A fantastic bunch of local and interstate speakers joined us at Adelaide University to share their knowledge and experience. The turnout again was overwhelming. We sold out a few days early, and there was a wait-list (but I think most of those people got in). Special thanks to the tireless group of volunteers (including my wife and daughter) who helped the day run smoothly. The food continues to amaze me. Cargo Catering knocked it out of the park again. Yummo is all I can say! I was a room host for 3 of the sessions: Callum Whyte - Designed To Fail: Building Resilient Applications (which was a nice refresher as I'd also caught his talk at DDD Melbourne earlier in the year ) Tom Tuddenham - AI, Agile and the Collapse of Meaning: Why Mo",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://david.gardiner.net.au/2026/11/closed-hierarchies",
+      "title": "C# 15 - Closed hierarchies",
+      "description": "'Hierarchy' is one of those words that for some reason I need to stop and think about how it is spelled - does it follow the \"i after e except after c\" or is it an exception? I think I got it right this time. So enough of spelling, let's look at another new language feature introduced in C# 15 - Closed Hierarchies . By using the closed modifier , we can now indicate that a class (including record classes) is a \"closed hierarchy\". Given this closed type: public closed record Season { public virtual int Rainfall { get; set; } } We can then declare other subtypes of that class in the same assembly in the usual way: public record Winter : Season; public record Summer(int BushfireRisk) : Season; public record Spring(int PollenCount) : Season; public record Autumn : Season; If we use these types in a switch expression, then the compiler knows all the possible types and can tell if the expression covers all the direct descendants. static string SummariseSeason(Season season) => season switch",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://david.gardiner.net.au/2026/11/union-types",
+      "title": "C# 15 - Union types",
+      "description": "This is something some people have been wanting in C# for a really long time. Up until now, if you wanted an object that could be one of a limited number of types, you might have resorted to inheritance like this: public abstract record Pet; public record Dog : Pet; public record Cat : Pet; The downside of this is that you're implying there's a hierarchy. Union types solve this problem. Here are a couple of union types for Drill and Tool . public enum HammerType { Claw, Sledge } public record Hammer(HammerType Type); public enum ScrewdriverType { Flathead, Phillips } public record Screwdriver(ScrewdriverType Type); public record PowerDrill(bool Hammer, bool Reversible, bool Cordless); public record ManualDrill(); public union Drill(PowerDrill, ManualDrill); public union Tool(Hammer, Screwdriver, Drill); A Drill can be either PowerDrill or ManualDrill . They don't have any common properties so there's no need to make one inherit from the other, or have a common base class. Using union t",
+      "date": "2026-11-12"
+    }
+  ]
+}

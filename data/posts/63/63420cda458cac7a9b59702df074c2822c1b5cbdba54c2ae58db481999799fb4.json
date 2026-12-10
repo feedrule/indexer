@@ -1,0 +1,23 @@
+{
+  "url": "https://wendo.me/index.xml",
+  "posts": [
+    {
+      "link": "https://wendo.me/posts/2026/2026-07-27/",
+      "title": "Reworking ComposableThreads' API",
+      "description": "In the previous post I wrote about releasing ComposableThreads for Rust (also published on crates.io ). I’ve kept improving it since, so let me lay out where that’s gone. As I mentioned last time, while benchmarking I found that rayon’s join() was faster than I expected. At first I figured that if I just tuned the stackless (async) implementation properly, I could catch up to rayon’s performance, but it became clear there’s a limit to how far tuning async alone can get you. Thinking it through: as long as you’re building a mechanism to suspend a task synchronously, you can’t avoid the bookkeeping needed to track task state, or the branching cost of returning to the scheduler once. Async is marketed as “zero overhead,” but the cost of pulling out a continuation is unavoidable — I realized there was no catching up to rayon’s performance without changing the API itself. So I reworked the implementation to bring in rayon’s API as another model.",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "https://wendo.me/posts/2026/2026-07-15/",
+      "title": "Released a Thread Library Written in Rust",
+      "description": "I released ComposableThreads (Rust edition) — a library for working with what are commonly called user-level threads in Rust. https://github.com/endowataru/cmpth-rs This was also my first time publishing a package to crates.io. https://crates.io/crates/cmpth ComposableThreads originally started as a C++ library I wrote during my PhD . I built it on the side while working on Distributed Shared Memory (DSM) for HPC — the main theme of my doctoral dissertation. When you try to build a DSM system, multithreading becomes deeply involved on both the application and system sides.",
+      "date": "2026-07-15"
+    },
+    {
+      "link": "https://wendo.me/profile/",
+      "title": "Profile",
+      "description": "My name is Wataru Endo (given name / last name). I have acquired the PhD degree in Information and Communication Engineering from the University of Tokyo, Japan. Work & Education April 2020 -: Solutions Architect at Amazon Web Services Japan. April 2021 -: Solutions Architect for Financial Services Industry (FSI) April 2020 - March 2021: Associate Solutions Architect April 2017 - March 2020: Doctor of Philosophy in Information and Communication Engineering. Taura Laboratory , Department of Information and Communication Engineering , Graduate School of Information Science and Technology , The University of Tokyo . April 2015 - March 2017: Master of Information Science and Technology. Taura Laboratory, Department of Information and Communication Engineering, Graduate School of Information Science and Technology, The University of Tokyo. April 2012 - March 2015: Bachelor of Engineering. Department of Information and Communication Engineering , Faculty of Engineering , The University of To",
+      "date": "2025-03-01"
+    }
+  ]
+}

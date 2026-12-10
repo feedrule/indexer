@@ -1,0 +1,23 @@
+{
+  "url": "https://ege.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://ege.dev/wiki/tig-cheatsheet?utm_source=rss&utm_medium=rss&utm_campaign=rss",
+      "title": "tig cheatsheet",
+      "description": "invocation tig # log of current branch tig main..HEAD # ← your review loop tig --first-parent main..HEAD # skip merged-in noise tig <rev> -- path/ # scoped to a path tig -S'funcName' # pickaxe: commits touching that string tig status # stage view tig blame file.go # blame, navigable tig show <rev> tig stash / tig refs / tig grep <pat> git whatever | tig # pager mode, any git output core motion key does j k line down/up Enter open selection (splits diff pane) J K next/prev commit in the parent view — diff pane follows Tab jump between panes < back to previous view q / Q close view / quit tig Ctrl-D Ctrl-U half page Home End top / bottom / ? n N search fwd, search back, next, prev R refresh O maximize current pane open tig main..HEAD , hit Enter once, then just hold J — you walk the branch commit by commit without ever leaving the diff. views (from anywhere) m main · d diff · l log · t tree · b blame · s status · c stage · r refs · y stash · g grep · h help t is underused — tree view at",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://ege.dev/wiki/running-bcc-tools-in-a-debug-container?utm_source=rss&utm_medium=rss&utm_campaign=rss",
+      "title": "BCC tools in a debug container",
+      "description": "BCC - Tools for BPF-based Linux IO analysis, networking, monitoring, and more https://github.com/iovisor/bcc $ kubectl debug node/default-pool-3mrgkk --image debian -it --profile=sysadmin --share-processes=true -- bash apt update apt install bpfcc-tools/stable ln -s /host/lib/modules/ /lib/modules ln -s /host/usr/src/* /usr/src/ mount -t debugfs debugfs /sys/kernel/debug mount -t tracefs tracefs /sys/kernel/tracing cachetop-bpfcc",
+      "date": "2026-08-18"
+    },
+    {
+      "link": "https://ege.dev/wiki/pg_subscription-is-a-shared-catalog?utm_source=rss&utm_medium=rss&utm_campaign=rss",
+      "title": "pg_subscription is a shared catalog",
+      "description": "How is this possible?? postgres=# alter subscription \"pgo_lr_sub_l1_myapp_875a65d6\" enable; ERROR: subscription \"pgo_lr_sub_l1_myapp_875a65d6\" does not exist postgres=# select * from pg_subscription; -[ RECORD 1 ]-------+---------------------------------------------------------------------------------------------------------------------------------- oid | 24664 subdbid | 16502 subskiplsn | 0/0 subname | pgo_lr_sub_l1_myapp_875a65d6 subowner | 10 subenabled | f subbinary | f substream | p subtwophasestate | d subdisableonerr | t subpasswordrequired | t subrunasowner | f subfailover | f subconninfo | user=logicalrepl host='cluster1-primary.pg-26033.svc' port=5432 sslmode='verify-ca' sslrootcert='/pgconf/tls/ca.crt' dbname=myapp subslotname | pgo_lr_slot_l1_myapp_875a65d6 subsynccommit | off subpublications | {pgo_lr_pub_l1_myapp_875a65d6} suborigin | any Because pg_subscription is a shared catalog, so you can see every subscription from any database. You need run ALTER SUBSCRIPTION in th",
+      "date": "2026-08-18"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "http://hdc.amongbytes.com/index.xml",
+  "posts": [
+    {
+      "link": "https://amongbytes.com/posts/rejection-rate-of-mldsa-signing/",
+      "title": "On the Expected Number of Iterations in ML-DSA Signing",
+      "description": "Introduction FIPS 204 [1] Table 1 gives the expected number of iterations of the ML-DSA signing loop, and Appendix C uses those figures to derive a loop bound for implementations that choose to impose one. The discrepancy is small but systematic. NIST’s errata [2] corrects the numbers without a derivation. The figures in Table 1 of [1] account for one of the two rejection points in the signing loop. The missing one is a consequence of public-key compression. Correcting it changes the expected iteration counts by roughly 1-3%. The change does not affect the security of ML-DSA; only the runtime cost changes. This post is the companion analysis referenced from the IETF draft Adapting Constrained Devices for Post-Quantum Cryptography [3] , and supplies the numbers used in Benchmarking ML-DSA Signature Generation [4] . Note Credit The discrepancy was first reported on pqc-forum by Hanno Becker, with analysis from Markku-Juhani Saarinen [5] , and had been observed earlier in measurements by",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://amongbytes.com/posts/rfc-10024-negotiating-pq-tls-handshakes/",
+      "title": "RFC 10024: Negotiating Post-Quantum TLS handshakes",
+      "description": "I co-authored RFC 10024 and ran the server side of the 2019 Cloudflare-Google post-quantum experiment. RFC 10024 is nine pages long. If you strip the boilerplate, the actual specification - three code points for PQ/T hybrid key agreements - fits on about four of them. It says things like: concatenate the ML-KEM-768 encapsulation key and the X25519 share; the result is 1216 bytes. That is roughly the technical depth of the whole document. And it matters more than the browser padlock suggests. TLS now secures machine-to-machine traffic too - API calls, mail delivery, VPNs, database links, even a server’s link to its own disks, as of this year’s NVMe 2.4 spec . This is infrastructure, not a browser feature. As the IETF community, we spent several years on those four pages. The part that was not cryptography The easy part was the cryptography - the hard math was done by other people, elsewhere. NIST ran an eight-year competition and produced ML-KEM. Academia produced the security proofs fo",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://amongbytes.com/posts/20260516-parallel-mldsa.html",
+      "title": "Speculative Parallel Rejection Sampling in ML-DSA Signing",
+      "description": "Speculative Parallel Rejection Sampling in ML-DSA Signing ML-DSA signing uses the Fiat-Shamir with Aborts construction. The signer picks a random masking vector y , computes a candidate signature, checks norm bounds, and either accepts or discards and retries. The acceptance probability per attempt is roughly 19.6% for ML-DSA-65, meaning the signer needs about 5.1 iterations on average. The distribution is geometric with a real tail - reaching the 99th percentile requires around 21 iterations. This is a latency problem. Each iteration is fast (50-200us with AVX2-optimized NTT and 4-way Keccak), but the variable number of retries creates unpredictable signing times. For a system budgeting 1ms and hitting a 99th-percentile case at 2.1ms, that’s a missed deadline. The idea: speculative parallel attempts Each rejection sampling iteration is independent. Different iterations use different random y values (parameterized by the loop counter kappa in FIPS 204). Nothing prevents running multipl",
+      "date": "2026-05-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://zansf-personal-blog.statichost.page/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://zansf-personal-blog.statichost.page/cleaup-leftover-bottles-if-something-goes-wrong.html",
+      "title": "Cleaup leftover Bottles if something goes wrong",
+      "description": "After the headache of dealing with a hard drives filesystem randomly having IO errors, resulting in it being set to read only, i had to do some cleaning several times before finding a fix, due to Bottles NOT properly removing those leftover Bottles, causing problems when creating new ones. This happened due to me changing the default Bottles Directory to another drive, so i can start saving some space on my main drive, but as Murphy's law goes: \"Anything that can go wrong will go wrong.\", and so it did. I was using the Flatpak version of Bottles v67.6, and managed to fix the problem in the end (out of topic, but it was a misbehaving partition, which needed to be reformatted and its label kept very short). But, as i was working out a solution, i had to remove the annoying leftovers after every attempt, and if you are dealing with similar problems using Bottles, i hope this article helps. Where the Bottles are stored They are stored in the directory set as the Bottles Directory . By defa",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://zansf-personal-blog.statichost.page/how-to-execute-commands-per-matched-file.html",
+      "title": "How to execute commands per matched file",
+      "description": "While trying to batch convert alot of video and audio files, i got sick of manually creating custom commands for that (and other related things) and then running them manually per terminal instance, so i decided to create something more modular, which ended up being a Bash script using the good old find . The Blog posts of Dejan Panovski for the find command also helped out in making this script. #!/usr/bin/env bash ROOT_DIRECTORY = \" ${ 1 } \" PATTERN = \" ${ 2 } \" # For getting the matched filepath, use {} as part of the ${@:3} arguments slice! find \" ${ ROOT_DIRECTORY } \" -type f -name \" ${ PATTERN } \" -exec ${ @: 3 } \\; It searches for whatever matches PATTERN (using glob pattern if needed), and for each matched file, a command (obtained from ${@:3} ) runs. find by default searches files recursively , so keep that in mind. This can be overriden adding the argument -maxdepth 0 to the find command. FAIR WARNING! find by default works recursively, and if you carelessly set the ROOT_DIRE",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://zansf-personal-blog.statichost.page/how-to-recursively-batch-delete-specific-files.html",
+      "title": "How to recursively batch delete specific files",
+      "description": "While trying to batch delete a bunch of unneeded junk files that just happed to be grouped with other files i need, i got sick of manually cleaning up using my file manager and decided to script that away with the help of find . The Blog posts of Dejan Panovski for the find command also helped out in making this script. #!/usr/bin/env bash PATTERN = \" ${ 1 } \" ROOT_DIRECTORY = \" ${ 2 :-$( pwd ) } \" find \" ${ ROOT_DIRECTORY } \" -type f -name \" ${ PATTERN } \" -delete FAIR WARNING! find by default works recursively, and if you carelessly set the ROOT_DIRECTORY or botch the script in any other way, you could lose your data , so be careful! I am not responsible for any damage happening to your computer/s for misuse of this script! Now, back to what the script does exactly: find recursively looks for files matching PATTERN (using glob pattern if needed), and if any match, these get deleted immediately . The 2. positional argument can be overriden if the deleting needs to happen in a specific",
+      "date": "2026-11-29"
+    }
+  ]
+}

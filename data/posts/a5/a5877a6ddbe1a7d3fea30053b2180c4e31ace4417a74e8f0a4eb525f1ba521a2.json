@@ -1,0 +1,23 @@
+{
+  "url": "https://benfattori.com/atom/",
+  "posts": [
+    {
+      "link": "https://benfattori.com/profiled-ddpm/",
+      "title": "Profiling and Optimizing a CIFAR10 DDPM Training Loop",
+      "description": "TL;DR: I have a simple DDPM UNet training loop in PyTorch on CIFAR-10 that looks like this: ... running_loss = 0.0 for step in tqdm ( range ( n_train_steps ), total = n_train_steps ): batch , _ = next ( train_loader ) model . train () batch = batch . to ( \"cuda\" , non_blocking = True ) with torch . autocast ( device_type = \"cuda\" , dtype = torch . bfloat16 ): loss = ddpm . forward_batch ( batch ) loss . backward () running_loss += loss . item () torch . nn . utils . clip_grad_norm_ ( model . parameters (), max_norm = 1.0 ) optimizer . step () optimizer . zero_grad ( set_to_none = True ) ema_ddpm . model . update ( ddpm . model ) ... The model is similar to the CIFAR-10 UNets proposed in the original DDPM Paper and the Improved DDPM Paper : 32M parameters Attention at 16x16, 8x8, and 4x4 resolution UNet channel sizes of [128, 256, 256, 256] 2 residual blocks per stage The model is trained with batch size 128 with AdamW. My goal is to improve per-step runtime using only systems-level cha",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://benfattori.com/overview-of-a-24-sparse-gemm/",
+      "title": "Implementing a 2:4 Sparse GEMM Kernel with Tensor Cores",
+      "description": "TL;DR: I have spent the last few months learning about and implementing a 2:4 bfloat16 Sparse GEMM kernel in CUDA. On a range of (nice) problem sizes it achieves between 94% and 98% the throughput of cuSPARSE. There are many excellent posts covering dense GEMM optimization in CUDA, building up the final kernel piece-by-piece, this post is not that. Instead, we will provide an overview of how sparse tensor cores work and then go over the details of the sparse GEMM kernel. The kernel code discussed in this post is available on Github An overview of 2:4 Sparse Tensor Cores and Sparsity Since Ampere ( sm80 ), NVIDIA GPUs include sparse tensor cores which can accelerate an MxNxK GEMM if the reduction dimension (K) of either the LHS or RHS operands, is \"2:4 Sparse\". \"2:4 sparse\" means that in every block of four contiguous values, two of them are identically zero. In these situations, a sparse GEMM can theoretically achieve twice the throughput of the equivalent dense GEMM. Note: For the res",
+      "date": "2026-01-14"
+    },
+    {
+      "link": "https://benfattori.com/sectors-coalescing-and-vector-loads-in-cuda/",
+      "title": "Sectors, Coalescing and Vector Loads in CUDA",
+      "description": "Memory coalescing occurs when all threads in a warp access a contiguous chunk of data from global memory. The CUDA C++ Best Practices guide states this in a more precise way: ... the concurrent accesses of the threads of a warp will coalesce into a number of transactions equal to the number of 32-byte transactions necessary to service all of the threads of the warp. For example, if all threads in a warp were each loading a single float (starting from a 32-byte aligned address), we would end up with 32 threads * 4 bytes = 128 bytes / warp = 4 32 byte transactions. This 32-byte aligned chunk of memory is called a sector . We can understand the relationship between memory instructions and sectors with the following (from the Nsight Systems Compute Guide ): When an SM executes a global or local memory instruction for a warp, a single request is sent to L1TEX. This request communicates the information for all participating threads of this warp (up to 32). For local and global memory, based",
+      "date": "2025-10-14"
+    }
+  ]
+}

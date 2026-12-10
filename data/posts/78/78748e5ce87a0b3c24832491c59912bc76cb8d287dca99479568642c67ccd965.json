@@ -1,0 +1,17 @@
+{
+  "url": "https://renesat.me/atom.xml",
+  "posts": [
+    {
+      "link": "https://renesat.me/posts/how_to_yggdrasil_with_mullvad.html",
+      "title": "How to Yggdrasil with Mullvad",
+      "description": "Most of the time I use Mullvad as my ISP. I think Mullvad is more trustworthy than my local ISP. I configure it through NetworkManager using a simple WireGuard config. It works fine, but I miss some cool features like Post-quantum encryption , DITA , or Obfuscation , like on my phone. So I thought, why not write this in my NixOS config: services . mullvad-vpn . enable = true ; And… it works! With all features! But then I tried to access my server using a Yggdrasil address, and I saw this error: ssh: connect to host 2**:****:****:****:****:****:****:**** port ***: Connection refused Ping is also not reachable: > ping 2**:****:****:****:****:****:****:**** PING 2**:****:****:****:****:****:****:**** (2**:****:****:****:****:****:****:****) 56 data bytes From 2**:****:****:****:****:****:****:**** icmp_seq=1 Destination unreachable: Port unreachable From 2**:****:****:****:****:****:****:**** icmp_seq=2 Destination unreachable: Port unreachable At first I thought my server was down again,",
+      "date": "2026-03-21"
+    },
+    {
+      "link": "https://renesat.me/posts/svg_to_ico_in_hakyll.html",
+      "title": "How convert SVG icon to favicon in Hakyll",
+      "description": "I am using Hakyll for this blog. And I have a problem start script for every icon change. And I thought: Why am I not using Hakyll to do this? Icon has been created in Inkscape with SVG format. A script like this converted SVG icon to PNG: inkscape -w 16 -h 16 -o icon-16.png icon.svg inkscape -w 32 -h 32 -o icon-32.png icon.svg convert icon-16.png icon-32.png favicon.ico I am not using only ImageMagick because it doesn’t convert the background correctly. Twice start Inkscape is not a good idea. I find parameter actions and rewrite the script for run Inkscape once: inkscape --without-gui --actions \"export-width:16px; export-filename:icon-16.png; export-do; export-width:32px; export-filename:icon-32.png; export-do;\" icon.svg convert icon-16.png icon-32.png favicon.ico It’s a long command but good for a script running speed (I don’t know why I need this…). I create a new route in Hakyll with icon.svg depend: iconDep <- makePatternDependency \"images/icon.svg\" rulesExtraDependencies [ iconD",
+      "date": "2021-07-01"
+    }
+  ]
+}

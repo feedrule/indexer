@@ -1,0 +1,23 @@
+{
+  "url": "https://sekor.eu.org/index.xml",
+  "posts": [
+    {
+      "link": "https://sekor.eu.org/note/patch-things-up/",
+      "title": "patch things up",
+      "description": "# create a patch (pick one) git diff src/style.css > my.patch # uncommitted changes git diff HEAD~1 -- src/style.css > my.patch # vs previous commit git diff origin/main -- src/style.css > my.patch # vs GitHub # without git: needs a copy of the original cp src/style.css /tmp/style.orig # back up BEFORE editing # edit src/style.css diff -u /tmp/style.orig src/style.css > my.patch # diff -u --label a/src/style.css --label b/src/style.css /tmp/style.orig src/style.css > my.patch # apply / revert (run from the project root) patch -p1 --dry-run < my.patch # test first patch -p1 < my.patch # apply patch -p1 -R < my.patch # revert # or with git git apply --check my.patch git apply my.patch git apply -R my.patch # revert",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://sekor.eu.org/note/change-firefox-tabs-back-to-square-corners/",
+      "title": "Change Firefox tabs back to square corners",
+      "description": "How do I change the tabs back to square corners? Type about:config in the address bar, search for browser.nova.enabled , and double-click it to change its value to false . https://support.mozilla.org/en-US/questions/1608888",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://sekor.eu.org/note/push-to-multiple-git-remotes/",
+      "title": "Push to multiple git remotes with one command",
+      "description": "Push to multiple git remotes with one command I keep my main repo on a self-hosted server and mirror it to GitHub. Two remotes, one command. 1. Add the remotes git remote add aurcade ssh://git@myserver.org:2222/user/repo.git git remote add github git@github.com:user/repo.git git remote -v # check 2. Add an alias In .git/config (this repo only) or ~/.gitconfig (all repos): [alias] pushall = \"!git push aurcade && git push github\" Now git pushall pushes to both. The alias even shows up in tab completion.",
+      "date": "2026-10-20"
+    }
+  ]
+}

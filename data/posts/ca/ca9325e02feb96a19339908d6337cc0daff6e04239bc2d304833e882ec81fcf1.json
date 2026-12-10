@@ -1,0 +1,23 @@
+{
+  "url": "https://insight.jatinjainsaraf.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://insight.jatinjainsaraf.com/bloom-filter-reservoir-sampling-hyperloglog-three-questions",
+      "title": "Bloom Filter, Reservoir Sampling, HyperLogLog: Three Probabilistic Answers to Three Different Questions",
+      "description": "Same family, different jobs Bloom filters, reservoir sampling and HyperLogLog tend to get filed in the same mental drawer. All three are probabilistic. All three give up something to save memory. All three let you process a stream without keeping everything you've seen. If you've only met them in a \"data structures you should know\" listicle, they blur together into one category: clever hashing tricks that are approximately right. But they aren't interchangeable, and the difference isn't one of accuracy or sophistication. Each one answers a different question. Pick the wrong one and you don't get a slightly worse answer. You get a confident answer to a question you didn't ask. Here's the setup for the whole post. SupraScan indexes a continuous stream of blockchain transactions. Every transaction has a sender wallet. Millions of transactions arrive, wallets come and go, and every analytics feature competes with the indexer itself for memory. Against that one stream, we keep asking three",
+      "date": "2026-10-27"
+    },
+    {
+      "link": "https://insight.jatinjainsaraf.com/nodejs-october-2026-brotli-rce-cve-2026-111497",
+      "title": "Your Node.js App Never Imports zlib. It Might Still Be Vulnerable to a Brotli RCE",
+      "description": "A Node.js Patch You Shouldn't Skip On October 21, 2026, Node.js shipped security releases for all three supported lines. The headline fix is CVE-2026-111497 , a High-severity out-of-bounds write in Node's Brotli decoder that, according to the advisory, permits remote code execution. The natural first reaction is \"we don't decompress anything, so this isn't ours.\" I had that reaction too. A search of my own site's application code found no zlib usage at all. Then I traced what Node's built-in fetch() does with a compressed response, and found the Brotli decoder sitting on a path my code uses every day. This post walks through that investigation: the source code, a small reproduction you can run yourself, why some features deserve more urgency than others, and the checklist I'd run on any Node service right now. The facts, up front: Component: the Brotli decoder in Node.js ( zlib ) CVE: CVE-2026-111497 , rated High in the Node.js advisory Fixed in: v22.23.4, v24.22.1, v26.12.1 What to do",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://insight.jatinjainsaraf.com/postgres-skip-locked-job-queue",
+      "title": "You Might Not Need a Queue Service: Postgres SKIP LOCKED as a Job Queue",
+      "description": "The Problem Every Indexer Hits Eventually A blockchain indexer starts life as one process reading one block at a time. (The full architecture of the one I work on is in the case study Indexing a Blockchain in Real Time, at Scale .) Then a backfill comes along: two million historical blocks to catch up on. One worker would take days, so you start ten. Now the ten workers need to split the work. Worker 3 takes blocks 0 to 9,999, worker 7 takes 10,000 to 19,999, and no two workers should be indexing the same range at the same time. When a worker crashes halfway through its range, someone else has to pick that range up. The reflex is to reach for a queue: Redis with BullMQ, SQS, RabbitMQ. That's one more service to deploy, monitor, secure and pay for, and one more place for state to drift out of sync with your database. Before you add any of that, look at the database you already run. PostgreSQL has had a feature built for exactly this since version 9.5: FOR UPDATE SKIP LOCKED . With one t",
+      "date": "2026-10-22"
+    }
+  ]
+}

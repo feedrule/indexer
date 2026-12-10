@@ -1,0 +1,23 @@
+{
+  "url": "https://svnscha.de/atom.xml",
+  "posts": [
+    {
+      "link": "https://svnscha.de/posts/claude-agent-sdk-crash-triage/",
+      "title": "Getting started with the Claude Agent SDK and mcp-windbg",
+      "description": "A crash dump arrives. Is this a new failure or a repeat? Someone has to open it, investigate, and compare it with previous reports. That's a complete job we can give an agent, without prompting it through every step. I'll use my mcp-windbg project to show how. We'll build a small workflow that watches a folder, investigates dumps, and saves validated results with Markdown history. The goal is to understand the pieces well enough to adapt them to whatever keeps waiting for you. An issue tracker could later add known issues and fix status. For this example, files on disk are enough. Start with the plumbing You'll need Windows with WinDbg and Docker Desktop's Linux engine, plus either Python 3.11+ with uv or Node.js 24. This guide uses the standalone executable from mcp-windbg 1.5.1 . Choose a language. The tabs stay in sync throughout the guide, and both versions use the same prompt, tools, result format, and matching rules. Python Clone agent-sdk-starter-python : git clone https://githu",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://svnscha.de/posts/mcp-windbg-1-5-1-release/",
+      "title": "🚀 New Release: mcp-windbg 1.5.1",
+      "description": "mcp-windbg 1.5.1 is out, one day after 1.5.0. Two things are new: a single mcp-windbg.exe you can download and point a client at, with no Python on the machine, and a fix for the one issue I left open in the 1.5.0 post : connecting to a debug server whose target is already running. A Standalone mcp-windbg.exe Until now, running the server meant Python 3.10 and pip , or uv for the Claude Code plugin. That is fine on a developer machine. It is less fine on the box where the crash actually happens: a build agent, a test VM, or a colleague's laptop with WinDbg installed and nothing else. Every release now ships mcp-windbg.exe . It is one file, about 25 MB, with the Python interpreter and every dependency frozen in by PyInstaller. cdb.exe is still required. The debugger is the one thing the binary cannot bundle. Download it, put it somewhere stable, and point the client at it. No args needed: { \"servers\" : { \"mcp_windbg\" : { \"type\" : \"stdio\" , \"command\" : \"C: \\\\ tools \\\\ mcp-windbg.exe\" , \"",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://svnscha.de/posts/mcp-windbg-1-5-0-release/",
+      "title": "🚀 New Release: mcp-windbg 1.5.0",
+      "description": "mcp-windbg 1.5.0 is out. It's a bug fix release that came almost entirely from a backlog of community reports, and working through it taught me something about reviewing contributions that I want to write down while it's fresh. Two people did the digging: @xiaozhu1337 filed two detailed issues and four pull requests after an overnight debugging session went wrong, and @robster7674 found that a slow command could wedge a dump session. Every fix in this release traces back to one of them. I did not merge all of those pull requests, and the reason is the interesting part, so it gets its own section below. Failed Opens Left Debugger Sessions Behind All four open_* tools registered their session before running the initial analysis. If that analysis then failed, say a !peb that timed out, you got an error with no session ID, while the session stayed in the server's registry with its debugger still running. You had no ID, so you could not close it. Retrying added another one. @xiaozhu1337 rep",
+      "date": "2026-10-09"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "http://feeds.jamesmead.org/floehopper-blog",
+  "posts": [
+    {
+      "link": "https://jamesmead.org/blog/2026-04-19-organisation-specific-git-authentication-and-commit-signing",
+      "title": "Organisation-specific git authentication and commit signing",
+      "description": "Recently I wanted to use a separate SSH key for work on repositories in a specific GitHub organisation, but continue to use a single GitHub user account. I already had some organisation-specific git configuration which sets the email address used in commit notes and I've now managed to extend that to incorporate using an organisation-specific SSH key both for authentication with GitHub and for signing my commits. One complication was that I wanted to continue to manage my SSH keys in 1Password which I use as my SSH agent . I struggled to find a way to make the 1Password SSH agent offer the correct organisation-specific key, but eventually worked out that I could set core.sshCommand in my organisation-specific git config to override the default ssh command and specify the relevant public key using the -i (identity file) option. Although this feels like a bit of a hack, the only downside I can see is that I had to export each of the public keys to my ~/.ssh directory which effectively in",
+      "date": "2026-04-19"
+    },
+    {
+      "link": "https://jamesmead.org/blog/2026-04-04-adding-human-json-to-my-website",
+      "title": "Adding human.json to my website",
+      "description": "Prompted by reading this blog post by Bastian Tzovaras , I've added a human.json file to this website to assert my authorship of the content and vouch for the \"humanity\" of other websites. The human.json protocol uses URL ownership as identity and trust propagates through a crawlable web of \"vouches\" between sites. I've also added an IndieWeb slashpage to explain that I don't use generative AI to create content on this website . If we know each other and you avoid using generative AI on your website, let me know and I'll add a \"vouch\" for you.",
+      "date": "2026-04-04"
+    },
+    {
+      "link": "https://jamesmead.org/blog/2025-03-30-configuring-zed-editor-to-use-htmlbeautifier-as-formatter-in-erb-template",
+      "title": "Configuring Zed editor to use HTML Beautifier as a formatter in ERB templates",
+      "description": "Following on from my previous post about configuring Zed editor to use ERB Lint as a formatter , here's how to configure Zed to use Paul 's excellent HTML Beautifier as a formatter in ERB templates. Configure HTML Beautifier as a formatter for ERB files as well as HTML files by adding the following JSON to your Zed settings, either global or project-specific: { \"languages\": { \"ERB\": { \"formatter\": [ { \"external\": { \"command\": \"bundle\", \"arguments\": [\"exec\", \"htmlbeautifier\", \"--keep-blank-lines\", \"1\"] } } ] }, \"HTML\": { \"formatter\": [ { \"external\": { \"command\": \"bundle\", \"arguments\": [\"exec\", \"htmlbeautifier\", \"--keep-blank-lines\", \"1\"] } } ] } } } Note that I've added the HTML Beautifier formatter configuration after the ERB Lint formatter configuration for ERB files and that seems to work well.",
+      "date": "2025-03-30"
+    }
+  ]
+}

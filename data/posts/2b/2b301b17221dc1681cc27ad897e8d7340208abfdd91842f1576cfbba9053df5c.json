@@ -1,0 +1,23 @@
+{
+  "url": "https://defunct.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://defunct.bearblog.dev/tracking-down-a-mongodb-change-using-mongodb-containers/",
+      "title": "Tracking Down a MongoDB Change Using MongoDB Containers",
+      "description": "I was trying to mongodump data from one MongoDB 8.0 cluster and mongorestore to another MongoDB 8.0 cluster but kept running into the restore failing with this: 2026-12-03T14:25:48.095+0000 Failed: test.test: error creating indexes for test.test: createIndex error: (CannotCreateIndex) TTL indexes are single-field indexes, compound indexes do not support TTL. Index spec: { key: { date: 1.0, _id: 1.0 }, name: \"date_1__id_1\", ns: \"test.test\", expireAfterSeconds: 3600.0 } MongoDB 8.0 disallows the creation of compound-field TTL indexes: > use test switched to db test > db.test.createIndex({date:1, _id: 1}, {expireAfterSeconds: 3600}) { \"ok\" : 0, \"errmsg\" : \"TTL indexes are single-field indexes, compound indexes do not support TTL. Index spec: { key: { date: 1.0, _id: 1.0 }, name: \\\"date_1__id_1\\\", expireAfterSeconds: 3600.0 }\", \"code\" : 67, \"codeName\" : \"CannotCreateIndex\" } > Therefore, my assumption was that this compound-field TTL index was created when the server was running an older v",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://defunct.bearblog.dev/mongodb-cursors/",
+      "title": "MongoDB Cursors",
+      "description": "When a MongoDB server returns a response, the response's document size has to be less than the BSON document size (16 MB). What if your query returns more data than would fit into the maximum BSON document size? That's where cursors come into play. In MongoDB, a cursor is a pointer to the results of a query. Using the cursor, you can iterate over subsets of the results to retrieve back the full result set. This allows you to receive back all documents, even if the full result set would exceed the 16 MB BSON document size. Let's look at this more closely. Building on our previous code , we can retrieve back all documents in the test.users namespace using the following query: command = { \"find\" : \"users\" , \"filter\" : {} , \"$db\" : \"test\" } With some sample documents in the test.users namespace, the server should reply with a document that resembles the following: { 'ok' : 1.0 , 'cursor' : { 'firstBatch' : [ { 'name' : 'John' , '_id' : ObjectId ( '6ada0c5a322e388e3ea77973' ) } , { 'name' :",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://defunct.bearblog.dev/mongodb-wire-protocol/",
+      "title": "MongoDB Wire Protocol",
+      "description": "In order to speak to a MongoDB server, a MongoDB client needs to be able to communicate over a TCP socket using the MongoDB Wire Protocol . If we want to send a ping from the client to the server and print out the server's reply, we can do so using the following Python code: import bson , socket , struct sock = socket . create_connection (( \"localhost\" , 27017 )) command = { \"ping\" : 1 , \"$db\" : \"admin\" } send_body = b \" \\x00\\x00\\x00\\x00 \" + b \" \\x00 \" + bson . encode ( command ) send_header = struct . pack ( \"<iiii\" , 16 + len ( send_body ), 1 , 0 , 2013 ) sock . sendall ( send_header + send_body ) recv_header = sock . recv ( 16 ) total_len = struct . unpack ( \"<i\" , recv_header [: 4 ])[ 0 ] recv_body = b \"\" while len ( recv_body ) < total_len - 16 : recv_body += sock . recv ( total_len - 16 - len ( recv_body )) print ( bson . decode ( recv_body [ 5 :])) Let's break this code down to explain what it does. The first thing we have to do is open a TCP connection to a MongoDB server. Here",
+      "date": "2026-11-28"
+    }
+  ]
+}

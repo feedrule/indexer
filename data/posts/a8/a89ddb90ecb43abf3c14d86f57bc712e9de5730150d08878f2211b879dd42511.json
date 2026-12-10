@@ -1,0 +1,23 @@
+{
+  "url": "https://ataias.com.br/index.xml",
+  "posts": [
+    {
+      "link": "https://ataias.com.br/2026/10/01/removing-a-type-assertion-with-object.assign/",
+      "title": "Removing a Type Assertion with Object.assign",
+      "description": "I loathe type assertions in TypeScript. Every as is a spot where I am telling the compiler “trust me”, and every as unknown as is me telling it to stop thinking altogether. So when I found one in an adapter function I was working on, I wanted to get rid of it. In the process, I learned an interesting fact about how unknown and Object.assign behave together. The Adapter The setup was roughly this: a library exposes a function that takes a client, and that client must have a request function resolving to a Response with a typed json method. On my side, I already had a function that does the request and returns the parsed data directly. I just needed to adapt one to the other. Here is a minimal version of it: type TypedResponse < T > = Omit < Response , 'json' > & { json : () => Promise < T >} type Client = { request : ( query : string ) => Promise < TypedResponse < { data ?: unknown }> > } type FetchData = ( query : string ) => Promise < unknown > The library only ever calls json() on th",
+      "date": "2026-10-01"
+    },
+    {
+      "link": "https://ataias.com.br/2025/10/03/lottery-scheduler/",
+      "title": "Lottery Scheduler",
+      "description": "An operating system virtualizes the CPU so that it becomes easier for it to be used. Even when there is a single CPU, the OS can make it appear as if multiple processes are running at the same time, concurrently. To make that work, an OS needs to schedule which process will run and for how long. The scheduler may optimize for different metrics, but one idea is that of a proportional-share scheduler, which tries to make each process have a certain percentage of CPU time. Interestingly enough, one example of a fair-share scheduler is the CFS (Completely Fair Scheduler) from Linux. It is a pretty complex scheduler with more than 10K lines (see GitHub mirror ). Taking a step back, we have lottery scheduling 1 . From Wikipedia 2 : Lottery scheduling is a probabilistic scheduling algorithm for processes in an operating system. Processes are each assigned some number of lottery tickets, and the scheduler draws a random ticket to select the next process. The distribution of tickets need not be",
+      "date": "2025-10-03"
+    },
+    {
+      "link": "https://ataias.com.br/2025/09/22/context-switch-time/",
+      "title": "Context Switch Time",
+      "description": "I’m learning about CPU virtualization and the Limited Direct Execution model. Part of CPU virtualization is allowing multiple processes to share a CPU and run concurrently. A context switch occurs when the operating system pauses one process and resumes another, requiring the CPU to save and restore process state. This overhead can significantly impact system performance, so measuring it helps us understand the cost of multitasking. After the syscall time homework , I also got a task to measure how much a context switch costs 1 . The book mentions that LMbench uses the following approach to measure it: run two processes on a single CPU set up two UNIX pipes between them first process writes to the first pipe and waits for a read on the second operating system blocks first process as it is waiting on IO second process waits for a read on the first pipe, then emits a write on the second pipe repeat Unfortunately, I haven’t found a reliable way to enforce the “run two processes on a singl",
+      "date": "2025-09-22"
+    }
+  ]
+}

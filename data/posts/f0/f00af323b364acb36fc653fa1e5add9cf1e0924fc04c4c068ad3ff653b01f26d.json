@@ -1,0 +1,23 @@
+{
+  "url": "https://wildwolf.name/feed/",
+  "posts": [
+    {
+      "link": "https://wildwolf.name/write-up-airplane/",
+      "title": "Write-up: Airplane",
+      "description": "Are you ready to fly? THM Room: https://tryhackme.com/room/airplane Objective: Get the user and root flags. Reconnaissance nmap -sC -sV -v 10.112.134.74 nmap finds two open ports: 22 (SSH) and 8000 (Werkzeug HTTP server). We see that the home page redirects to http://airplane.thm:8000/?page=index.html . This suggests that: We need to add airplane.thm to /etc/hosts . We probably need to look for virtual hosts. We need to check the page parameter for LFI and RFI. Scanning for virtual hosts did not succeed: gobuster vhost \\ -u http://10.112.134.74:8000 \\ --domain airplane.thm \\ -w /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-5000.txt \\ --append-domain \\ --exclude-status 201-599 Gobuster found no virtual hosts. However, the LFI check suggested that the page parameter may be vulnerable: curl 'http://airplane.thm:8000/?page=../../../etc/passwd' returned “Page not found”. LFI Exploitation I decided to use dotdotpwn to automate scanning: dotdotpwn -m http-url \\ -u 'http:/",
+      "date": "2026-11-01"
+    },
+    {
+      "link": "https://wildwolf.name/write-up-undiscovered/",
+      "title": "Write-up: Undiscovered",
+      "description": "Discovery consists not in seeking new landscapes, but in having new eyes THM Room: https://tryhackme.com/room/undiscoveredup Reconnaissance Let us start with nmap scan: nmap -sC -sV -v undiscovered.thm nmap shows four open TCP ports: 22, 80, 11, and 2049. The website at http://undiscovered.thm gives us nothing useful: Let’s see if there are some hidden directories or files: gobuster dir -k -u http://undiscovered.thm/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -t 32 We have nothing interesting here either. Let’s explore the NFS option and start a virtual host scan in the background. RPC information gathered by nmap does not show mountd ; this means that we have to use NFSv4. Let’s mount and see what is available: sudo mkdir /mnt/nfs sudo mount -t nfs4 -o vers=4 undiscovered.thm:/ /mnt/nfs sudo ls -lhaR /mnt/nfs We have /home/william directory on the remote, but we don’t have access to it. Most likely, this happens because the server uses the root_squash option mappi",
+      "date": "2026-10-23"
+    },
+    {
+      "link": "https://wildwolf.name/write-up-domino/",
+      "title": "Write-up: Domino",
+      "description": "A single misstep can trigger a chain reaction, exploit each weakness in sequence and watch the system fall, one domino at a time. THM Room: https://tryhackme.com/room/domino The NexusCorp Employee Portal appears to be a typical internal application with authentication controls and role-based access in place. However, multiple small weaknesses, ranging from misconfigurations to logic flaws, can be combined to fully compromise the system. As an attacker, your objective is to observe how the application behaves, interact with its endpoints, and identify weak trust boundaries. By analyzing requests, modifying parameters, and chaining vulnerabilities together, you can progressively escalate your access and move deeper into the system. Reconnaissance We have only an IP address ( 10.113.187.13 in my case), so let us start with nmap to look around: nmap -sV -v 10.113.187.13 There are two open ports: 80 (web) and 22 (SSH). Let’s open http://10.113.187.13 : The home page shows a login form. Ther",
+      "date": "2026-10-18"
+    }
+  ]
+}

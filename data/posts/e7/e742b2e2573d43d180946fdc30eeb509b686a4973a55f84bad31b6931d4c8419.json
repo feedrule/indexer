@@ -1,0 +1,23 @@
+{
+  "url": "https://centrifugal.dev/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://centrifugal.dev/blog/2026/08/17/tuning-idle-connections",
+      "title": "Tuning Centrifugo PRO for large number of idle WebSocket connections",
+      "description": "A lot of real-time systems spend most of their time doing nothing. Think about a notifications service, a presence dashboard, a \"new message\" badge — the connections sit open for hours, and messages arrive rarely. The interesting scaling question for such systems is not throughput, but how cheaply a single node can hold a large pool of connections that are mostly idle. An idle connection still isn't free: even with no application traffic, every connection costs a bit of CPU (Centrifugo runs periodic per-connection work — an application-level ping, presence refresh, subscription checks) and a bit of memory (goroutines, buffers, protocol state). Multiply that by hundreds of thousands and the constant, do-nothing overhead becomes the thing that decides how many connections fit on a node. This post measures that overhead and shows how five Centrifugo PRO options reduce it. One cuts CPU, the other four cut memory — and almost every byte they save turns out to come from a specific piece of t",
+      "date": "2026-08-17"
+    },
+    {
+      "link": "https://centrifugal.dev/blog/2026/07/27/app-owned-state-stream-subscriptions",
+      "title": "App-owned state with stream subscriptions",
+      "description": "Most real-time features start from data that already exists somewhere — orders in an orders table, notifications, a document, a ticket queue. To show it live, the browser needs two things: the current state, and every change that happens after. In a typical app the state comes from an HTTP endpoint and the changes come from a WebSocket subscription. Each part is easy on its own. The hard part is joining them correctly, and it turns out to be hard in the same way in every application that keeps state in its own database. What goes wrong The natural approach is to load the state first and subscribe after. Three problems hide in this sequence. The first is a gap in time. Between the moment the HTTP response was produced and the moment the subscription becomes active, updates keep happening. They are not in the loaded snapshot, and the subscription started too late to catch them, so they are simply lost. The component shows stale data until the user reloads the page. The second one shows u",
+      "date": "2026-07-27"
+    },
+    {
+      "link": "https://centrifugal.dev/blog/2026/06/29/scaling-redis-pub-sub",
+      "title": "Scaling Redis Pub/Sub to Millions of Channels and Hundreds of Subscriber Nodes",
+      "description": "Redis Pub/Sub is a popular choice for passing messages between nodes in real-time messaging systems. It lets a system run many nodes — each holding many real-time client connections — and deliver each message to the nodes that have interested subscribers. At small scale things are quite simple. But at millions of channels and hundreds of subscriber nodes — the scale some Centrifugo users run at — Pub/Sub stops being a simple part of the design: a single Redis instance is limited by one CPU core, and switching to Redis Cluster can make throughput worse. This post walks through those gotchas, and the techniques that get from a single instance's ceiling to millions of messages per second — across isolated Redis shards and specifically in a Redis Cluster. Jump to the end for TLDR Applies to Valkey too This post talks about Redis , but everything here applies equally to Valkey too. For a general-purpose real-time messaging server, every deployment looks different, so the design has to handl",
+      "date": "2026-06-29"
+    }
+  ]
+}

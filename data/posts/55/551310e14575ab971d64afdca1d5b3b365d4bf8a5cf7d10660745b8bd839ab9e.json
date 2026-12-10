@@ -1,0 +1,23 @@
+{
+  "url": "https://www.bengubler.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.bengubler.com/posts/2026-08-14-introducing-fig-ui-runtime?utm_campaign=feed&utm_source=rss",
+      "title": "Introducing Fig",
+      "description": "Quick Intro Fig is a TypeScript UI runtime based on React. Quick pitch: Roughly 50% the bundle size of React Full fiber/concurrent rendering support Built-in keyed data resources with Suspense, streaming SSR/hydration, stale-while-refresh Server components, but easy-to-understand Inspired by TanStack, we treat server components as just data that can be streamed and rendered. When you refresh the key, the boundary re-renders. You can even change the wire format. Effects, events, DOM bindings, transitions, actions, and data loaders all take AbortSignal (Slightly) faster rendering performance Adapters for TanStack Router and TanStack Start Nice features meant for framework creators (easy ways to granularly declare component dependencies on CSS or other assets) My personal website ( https://bengubler.com ) is built using Fig TanStack Start. Feel free to take a look at the source or ask your agent what it thinks ! There are some minor syntax differences from React, but migrating your site (",
+      "date": "2026-08-14"
+    },
+    {
+      "link": "https://www.bengubler.com/posts/2026-03-05-introducing-agentpane?utm_campaign=feed&utm_source=rss",
+      "title": "Introducing agentpane",
+      "description": "Introducing agentpane agentpane is a local web UI for AI coding agents. You run npx agentpane , it opens in your browser, and you can talk to Claude Code, Codex, or any agent that speaks ACP (Agent Client Protocol) — all from a multi-pane interface with streaming, persistence, and session management: npx agentpane # → http://localhost:6767 Pick an agent, pick a working directory, and start a session. The agent runs as a subprocess on your machine. No cloud, no deployment, no accounts. Multi-Pane, Multi-Agent The main thing I wanted was the ability to run multiple agents at once and see them side by side. agentpane gives you up to four resizable panes with tabs. You can drag sessions from the sidebar into any pane, or drag a tab to split into a new one. Layout persists across refreshes. This means you can have Claude Code working on your backend in one pane and Codex refactoring your frontend in another — same screen, same app. Architecture The app is two processes: API server (Hono, po",
+      "date": "2026-03-05"
+    },
+    {
+      "link": "https://www.bengubler.com/posts/2026-02-25-introducing-helm?utm_campaign=feed&utm_source=rss",
+      "title": "Introducing helm",
+      "description": "Introducing helm helm is a typed TypeScript framework for AI agents. Instead of shelling out and parsing strings, agents call typed functions with structured inputs and outputs: import { createHelm, git, fs, grep } from \"@bgub/helm\"; const agent = createHelm({ permissions: { \"fs.read\": \"allow\", \"fs.write\": \"ask\", \"fs.remove\": \"deny\", \"git.status\": \"allow\", \"git.*\": \"ask\", }, onPermissionRequest: async (operation, args) => { return confirm(`Allow ${operation}?`); }, }) .use(fs()) .use(git()) .use(grep()); const { staged, unstaged, branch } = await agent.git.status(); const { content } = await agent.fs.read(\"./package.json\"); You register \"skills\" — groups of related operations — with a builder pattern. TypeScript infers the full type at each step. Every operation has a permission level: allow (runs immediately), ask (pauses for approval), or deny (throws PermissionDeniedError ). Permissions resolve by precedence: exact match → wildcard → skill author default → global default. helm ships",
+      "date": "2026-02-25"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.agwa.name/blog/feed",
+  "posts": [
+    {
+      "link": "https://www.agwa.name/blog/post/you_dont_have_to_replace_your_p-256_certificates_this_weekend",
+      "title": "You Don't Have To Replace Your P-256 Certificates This Weekend",
+      "description": "This week we learned that 256-bit elliptic curve cryptography is most likely broken. That includes P-256, the only 256-bit elliptic curve used in publicly-trusted SSL certificates. Consequentially, a lot of people have been replacing their P-256 certificates with P-384 or RSA certificates, including over the weekend. If you have nothing better to do this weekend than rekey certificates, it doesn't hurt, but it doesn't help either. That's because web browsers will continue to trust P-256 certificate authorities until March 15, 2027. Breaking a CA's key lets an attacker impersonate any website on the Internet, including sites that use stronger key algorithms than the CA. Given the choice between breaking your P-256 key so they can impersonate your website, and breaking a CA's P-256 key so they can impersonate any website on the Internet (including yours), an attacker will obviously choose the latter. Such is the bitter reality of public key infrastructure - everyone's security is set by",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://www.agwa.name/blog/post/monitoring_go_modules_without_noise",
+      "title": "sourcespotter-authorize: Monitor Your Go Modules for Malicious Versions, Without the Noise",
+      "description": "You can protect the users of your Go modules from supply chain attacks, such as a compromise of your GitHub account, by monitoring Go's checksum database (sumdb). Since the go command won't install a module unless its checksum is published in the sumdb, monitoring the sumdb lets you discover unauthorized versions of your modules. Since the sumdb is a transparency log, you can even detect if Google themselves go rogue and publish a malicious version of your module. Although you can only detect, not prevent, attacks, Go's Minimal Version Selection makes it possible to respond before most of your users have installed the malicious version. Dependency cooldowns, which are coming to Go, will make it even easier to respond in time. How To Monitor Source Spotter, which is operated by my company SSLMate as a free service to the Go community, provides Atom feeds listing all versions of your modules found in the sumdb. For example, this Atom feed returns all versions of modules under the src.agw",
+      "date": "2026-10-06"
+    },
+    {
+      "link": "https://www.agwa.name/blog/post/macos_cant_clone_dumb_git_repos_over_http2",
+      "title": "macOS Can't Clone \"Dumb\" Git Repositories Over HTTP/2",
+      "description": "Try the following Git clone with libcurl 8.7.1 (which happens to be the version shipped in macOS 14.6 and newer) and it fails or hangs: git clone https://software.sslmate.com/src/macosgitbug.git Disable HTTP/2 and it works: git clone -c http.version=HTTP/1.1 https://software.sslmate.com/src/macosgitbug.git The bug is in libcurl 8.7.1's handling of the FAILONERROR option. FAILONERROR tells libcurl to treat unsuccessful HTTP status codes, such as 404, as a request failure. When HTTP/2 is used, the bug causes other in-flight requests on the same HTTP/2 connection to also fail, or even to hang. The bug was fixed over two years ago in curl 8.8.0, but Apple continues to ship a buggy version, even in last week's macOS 27 release. When retrieving a repository over the \"dumb\" transfer protocol, Git makes certain HTTP requests with the FAILONERROR option set, notably requests to objects/info/alternates and objects/info/http-alternates, which list alternate locations where the repository's conten",
+      "date": "2026-09-24"
+    }
+  ]
+}

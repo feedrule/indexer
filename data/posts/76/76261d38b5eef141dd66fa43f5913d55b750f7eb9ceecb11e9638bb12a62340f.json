@@ -1,0 +1,23 @@
+{
+  "url": "https://robertwray.co.uk/blog/rss-feed",
+  "posts": [
+    {
+      "link": "https://robertwray.co.uk:443/blog/how-the-2020-side-project-turned-into-a-side-hustle-and-made-me-a-co-founder",
+      "title": "How the 2020 side-project turned into a side-hustle and made me a co-founder",
+      "description": "This was originally posted to LinkedIn . It seems like everyone's had a \"side hustle\" since the events of 2020 that shall not be named, but mine was a liiiiiitle bit different! After spending the winter of 2020 converting a VW Crafter van into a Campervan my other half decided to leave his job in IT and start building campervans. That's how Ultra Vans came to be and how I ended up as co-founder. We started off in a relatively small workshop unit near Andover, then moved to the bigger one next door. Then took the lease on the one next door, knocked the wall through and things have really kicked up a gear (pro-tip: Size yourself for growth from the get go, if you can. Moving is painful!). Vans are flying out the doors, we've grown the team and just taken on someone who's at college where the practical experience they gain with us supports their education (side note: Adding someone to payroll and choosing a year of birth of 2010 really does make you feel very, very old!) and each and ever",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://robertwray.co.uk:443/blog/what-can-cause-the-trigger-for-a-power-automate-flow-to-stop-firing",
+      "title": "What can cause the trigger for a Power Automate Flow to stop firing?",
+      "description": "When the AAD account that owns a Power Automate flow (or Cloudflow, or whatever the name is by the time you read this....) is disabled it sometimes causes the trigger for the flow to stop working, even if you've changed the owner of the flow. Helpful, I know. It looks like this is caused by the trigger being still owned by the disabled user, which you can check by connecting via SQL to your Dataverse environment and running this query: select * from callbackregistration where ownerid ='THE_ID_OF_THE_DISABLED_USER_HERE' This will return a list of all the callbackregistration's (aka: Flow triggers) that are still owned by the disabled user. The fix that we found for this is to, for each flow: Stop the flow - it has to be stopped to be able to delete the trigger Delete the trigger Restart the flow The trigger will get re-created when the flow is restarted. The easiest way to delete the trigger is to create a flow and plug each id in that you need to clear, like this:",
+      "date": "2025-05-06"
+    },
+    {
+      "link": "https://robertwray.co.uk:443/blog/there-is-no-functions-runtime-available-that-matches-the-version-specified-in-the-project-when-moving-an-azure-functions-project-to-a-different-machine",
+      "title": "\"There is no Functions runtime available that matches the version specified in the project.\" when moving an Azure Functions project to a different machine",
+      "description": "If Visual Studio gives you the error \"There is no Functions runtime available that matches the version specified in the project.\" then you'd, reasonably, think that the answer would be to either check for an updated version of Visual Studio or install an additional component. Neither of these are the solution. In this instance the Azure Functions project has a target framework of net9.0 which is the latest and greatest version. After checking the Visual Studio Installer for updates, and comparing what felt like the right components against the machine that the project came from I decided to try creating a new project and then diff them to find out what the issue was. This is what I saw: No option for .NET 9.0...... I double checked on the original machine that the project was created on and the drop-down does contain \".NET 9.0 Isolated\". This jogged my memory and the answer is..... Open Visual Studio Go to Tools > Options In the Options window navigate to Project and Solutions > Azure",
+      "date": "2025-01-14"
+    }
+  ]
+}

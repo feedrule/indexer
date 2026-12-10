@@ -1,0 +1,23 @@
+{
+  "url": "https://patrick.sirref.org/weeklies/atom.xml",
+  "posts": [
+    {
+      "link": "https://patrick.sirref.org/weekly-2026-w47/",
+      "title": "User and network namespaces",
+      "description": "The main goal of the week was to get Merry into shape to run some benchmarks and test it qualitatively against existing tools like Docker.User namespacesIn order to bring Merry closer to existing container runtimes, I added proper support for configuring user namespaces. This, in effect, means setting up UID maps (and GID maps). User namespaces are nested (to a maximum depth of 32) and users in child namespaces inherent their meaning from maps that translate UIDs from a child to their parent.A freshly created child process in a new user namespace defaults to no map. This, in effect, results in any UID mapping to the overlow UID and you get nobody.$ unshare --user /bin/sh -c \"whoami; id\" nobody uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup) This is how you get the \"fake root\" set up.$ unshare --user --map-root-user /bin/sh -c \"whoami; cat /proc/self/uid_map\" root 0 1000 1 Lines in /proc/self/uid_map are of the form . In the example, this says \"map the next users in the user",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://patrick.sirref.org/weekly-2026-w48/",
+      "title": "Networking in Merry",
+      "description": "More on network namespaces, a renewed plea for open-source folk to focus on community, and upstreaming some POSIX pipe code to Thomas's Eio chaos libraries.Configurable networking for Merry Last week I talked about adding a pasta-backend to void. At the start of this week, I committed to exploring writing a new slirp implementation in OCaml. I have some experience of this when I've worked on VPNKit and, in some ways, I do not need this to be as portable -- it can aim at being highly configurable and for Linux-only.Establishing a rootless proxy network for a container requires a fair bit of low-level Linux programming. In particular, there is the initial setup of the TAP device inside the new network namespace. I found Thomas's netlink libraries that allowed me to configure the TAP device by bringing it up, adding an address for the device, and establishing a default route for all traffic.After that, I focused on getting some of the more simple protocols up and running and set a goal to",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://patrick.sirref.org/weekly-2026-w46/",
+      "title": "Paper and bruit",
+      "description": "I spent most of last week writing a paper summarising Merry. It is in a pretty good shape, and the hope is to share it soon with collaborators and stick it on arvix soon.Anil and I had a fruitful conversation about some next steps and directions to take this work.Supporting unicode in BruitOne quality of life improvement I made at the end of last week was to fix some long-standing bugs in Bruit. Namely, supporting multiline editing and proper UTF8 support.I took this as an opportunity to take Thomas's k7 for a spin. It is not obvious how to write tests for a readline-alternative, but having a means of generating debuggable traces of prompts in execution made this a good bit easier.For example, here is a test ensuring UTF8 is behaving properly: UTF8 in Bruit. Similarly, if a user exceeds the number of columns or pastes newlines directly into the prompt, then it should do something sensible which is now mostly fixed.Jon's FoCS Experiments Towards the end of the week, I hopped on a call w",
+      "date": "2026-11-17"
+    }
+  ]
+}

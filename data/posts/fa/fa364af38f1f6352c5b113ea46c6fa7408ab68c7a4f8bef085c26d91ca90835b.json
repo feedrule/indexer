@@ -1,0 +1,23 @@
+{
+  "url": "https://zarah.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://zarah.dev/2025/12/02/lint-tests.html",
+      "title": "Lint Me: Test Sources 🖇️",
+      "description": "It has been a year, which means it is once again time to re-examine our TODO Lint rule . TL;DR: The rule checks if a TODO includes mandatory information – an assignee and a date. We have also explored providing alternatives when suggesting quick fixes: A Lint rule with alternative fixes Today we will add another feature: enforcing the Lint rule in test files. Say we have this test file with an invalid TODO : class MainActivityTest { // TODO write tests } A quick and simple modification is to update the lint configuration in the project’s build.gradle.kts file with checkTestSources : lint { // ... checkTestSources = true } From the documentation and the comment in the sample DSL: // Normally most lint checks are not run on test sources (except the checks // dedicated to looking for mistakes in unit or instrumentation tests, unless // ignoreTestSources is true). You can turn on normal lint checking in all // sources with the following flag, false by default For the purposes of today’s di",
+      "date": "2025-12-02"
+    },
+    {
+      "link": "https://zarah.dev/2024/07/24/lintfix-alternatives.html",
+      "title": "Lint Revisit: Providing Alternatives 🧙 ♀️",
+      "description": "In my previous post , we updated our TODO Detector to be more flexible. It is also easily extensible so that if we want to include more parameters or perhaps add more checks, we can follow the existing pattern and modify it. For example, what if instead of the date being in parentheses, we want a reference to a JIRA ticket or a GitHub issue instead. Furthermore, what if we want to restrict these issues to a set of pre-defined project-specific prefixes? What if we want to surface those prefixes in the auto-fix options? Something like this maybe? A Lint rule with alternative fixes Super cool right? Let’s make it happen 👩 🍳 Say we only allow tickets with an ABCD or XYZ prefix like in the example above. We first define an enum containing these prefixes: enum class VALID_TICKET_PREFIXES { ABCD , XYZ , ; companion object { fun allPrefixes () = VALID_TICKET_PREFIXES . entries . map { it . name } } } And use that to construct our RegEx pattern: // Only accept valid prefixes followed by a dash",
+      "date": "2024-07-24"
+    },
+    {
+      "link": "https://zarah.dev/2024/07/22/todo-detector-v2.html",
+      "title": "Lint Revisit: TODO Detector v2",
+      "description": "A few years ago, I wrote about writing a Lint rule to validate the format of TODO comments. Whilst I find that Lint is still difficult to grok, I have since learnt a little bit more that I feel a revisit of this rule is warranted. To recap, the rule enforces that all TODO s must follow the format: // TODO-[ASSIGNEE] (DATE_TODAY): Some comments The RegEx to check if a TODO is valid or not is a bit loosey-goosey, and just checks for a very generic pattern: /* Comment should follow the pattern: // = Two backward slashes \\\\s+ = one or more whitespaces TODO- = literal \"TODO-\" \\\\w* = zero or more word characters \\\\s+ = one or more whitespaces \\\\( = an open parentheses d{8} = eight numeric characters \\\\) = a close parentheses : = literal \":\" .* = zero or more of any character */ Regex ( \"//\\\\s+TODO-\\\\w*\\\\s+\\\\(\\\\d{8}\\\\):.*\" ) In addition, the auto-fixes in the current version of the rule is a bit naive. For one, it assumes that any TODO does not have an assignee and the auto-fix will blindly t",
+      "date": "2024-07-22"
+    }
+  ]
+}

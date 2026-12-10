@@ -1,0 +1,23 @@
+{
+  "url": "https://x3ro.de/atom.xml",
+  "posts": [
+    {
+      "link": "https://x3ro.de/ditching-github/",
+      "title": "Ditching GitHub",
+      "description": "While somewhat late to the party, I’ve also decided to divest from GitHub for my code-hosting needs. Much has been written about why one might not feel comfortable on GitHub these days, and there are many good reasons to not use the platform: As many other companies embracing AI, Microsoft/GitHub are training their models based on code and other data that does not belong to them. For example, GitHub Copilot is trained exclusively on projects hosted on GitHub, and completely ignores copyleft licenses (see also GiveUpGithub ). Microsoft is in strategic partnerships with companies like Palantir and ICE , thus actively contributing to ( AI-assisted ) human-rights violations in the US and across the globe. Microsoft is perhaps the most complicit tech company in Israel’s illegal apartheid regime and ongoing genocide against 2.3 million Palestinians in Gaza. More generally, it makes sense for open source development not to be entirely dependant on the benevolence of one of the biggest tech co",
+      "date": "2026-01-17"
+    },
+    {
+      "link": "https://x3ro.de/fixing-slow-tcp-traffic-over-tailscale/",
+      "title": "Fixing slow TCP traffic over Tailscale",
+      "description": "When making my home NAS reachable via Tailscale I experienced very slow TCP speeds, but only when uploading from the NAS and only when going through the Tailscale tunnel. The journey I was trying to get some data from my NAS, and noticed that the connection seemed quite slow, around 8-10 MBit. I started out by making sure that this is not an issue with my internet connection. I ran the following from various machines on that network, and got consistent results: $ docker run --rm moutten/speedtest-cli --accept-gdpr Speedtest by Ookla Server: <redacted> ISP: <redacted> Latency: 1.65 ms (0.04 ms jitter) Download: 389.15 Mbps (data used: 473.9 MB ) Upload: 383.03 Mbps (data used: 425.9 MB ) Packet Loss: 0.0% At first I suspected the issue was with my mounted SMB share, so I switched to SFTP and was seeing the same issues. I then tried to use iperf3 to get more insights into whats going on. On the NAS, I ran the following to start an iperf3 server: docker run -it --rm --network=host network",
+      "date": "2026-01-08"
+    },
+    {
+      "link": "https://x3ro.de/photoview-on-a-synology-nas/",
+      "title": "Photoview on a Synology NAS",
+      "description": "Getting Photoview to work properly on my Synology NAS was a bit of a hassle, so I’m documenting it here for posterity. I won’t go into detail here about how to set up docker on a Synology NAS . Also, I’m using sqlite as the database, because everything else seemed like overkill for my use-case. The problem: No matter how I mounted my photos, they were always mounted with rwx permissions only for the user. This didn’t work for me because the photos weren’t all owned by the same user. I’m not sure what’s at play here, but if I change the user ID of the photoview user to any of the user IDs on the host system, they were suddenly mounted with rwx permissions for the groups as well: FROM photoview/photoview:2 USER root RUN usermod -u 1026 photoview USER photoview After that, the compose.yml looks mostly like the default one from the Photoview devs: services : photoview-prepare : build : . user : root entrypoint : [] command : /bin/bash -c \"sleep 1 && chown -R photoview /home/photoview/media",
+      "date": "2026-01-01"
+    }
+  ]
+}

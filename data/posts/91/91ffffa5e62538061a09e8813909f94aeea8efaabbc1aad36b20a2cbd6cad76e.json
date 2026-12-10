@@ -1,0 +1,23 @@
+{
+  "url": "https://tanaschita.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://tanaschita.com/swiftui-undo-redo",
+      "title": "Supporting undo and redo in SwiftUI",
+      "description": "When building iOS products, we can give users a way to undo their actiions and, if needed, redo it. To support undo redo functionality, we can use Foundation's UndoManager , and SwiftUI gives us access to it through the environment. In this article, we'll look at how to register an undoable change, how the same method can support redo and how to connect both to our interface. Accessing the undo manager We can read the current undo manager in a SwiftUI view with @Environment : @Environment(\\.undoManager) private var undoManager The value is optional because some contexts don't provide undo support. We can still allow a change when it's nil , while skipping undo registration. Registering an undoable change To make a change undoable, we register a closure that can reverse it. registerUndo(withTarget:handler:) takes the object that the closure will work on and passes it back when undo is requested. The target must be a class instance. For example, we can make choosing a color undoable with",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://tanaschita.com/swiftui-scene-storage",
+      "title": "Restoring UI state with SceneStorage in SwiftUI",
+      "description": "SwiftUI’s @SceneStorage gives us a way to remember UI state beyond the lifetime of a view. In this article, we'll look at how to use it, how its storage is scoped to a scene and when it makes sense to choose it over @State or @AppStorage . Restoring a view property We can declare a @SceneStorage property with a key and a default value: @SceneStorage(\"documents.searchQuery\") private var searchQuery = \"\" The key identifies the stored value. When SwiftUI restores the scene, it uses the saved value if one is available. Otherwise, the property starts with the default value, which is an empty string here. Descriptive keys such as \"documents.searchQuery\" and \"documents.sortOrder\" keep unrelated properties separate. Keeping these keys stable also allows previously saved values to be found after an app update. Like @State , the property provides a binding through the $ prefix. For example, we can connect it to a search field in a document browser: struct DocumentBrowserView: View { @SceneStorag",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://tanaschita.com/swiftui-drag-to-reorder",
+      "title": "Drag and drop reordering in SwiftUI grids",
+      "description": "Starting with iOS 27, we can add drag and drop reordering to SwiftUI grids using reorderable() and reorderContainer(for:isEnabled:move:) . In this article, we'll look at how these modifiers work together, what information a drop provides and how to apply the change to the underlying collection. Enabling reordering in a grid We can enable reordering by adding .reorderable() to a ForEach . The modifier is available on DynamicViewContent , which ForEach conforms to, rather than on the surrounding container itself. With .reorderContainer(for:isEnabled:move:) , we define where the items can be moved and handle the change when an item is dropped. Reordering uses item IDs to describe which elements should move. These IDs must be Hashable and Sendable and remain stable when the order changes. For example, a shortcut grid can use the following model with stable String IDs: struct Shortcut: Identifiable, Sendable { let id: String let title: String static let examples = [ Shortcut(id: \"library\",",
+      "date": "2026-11-22"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ilia.ws/blog.atom",
+  "posts": [
+    {
+      "link": "https://ilia.ws/blog/porting-you-should-know-to-codex",
+      "title": "Porting Claude Code's You Should Know to Codex, and the hooks that never ran",
+      "description": "The plugin installed. Both hooks were trusted. The smoke test ran a real Codex session, Codex exited 0, and the plugin's state database stayed empty: RuntimeError: Native hooks never created state The cause was one file. I had shipped a root plugin.json next to the native .codex-plugin/plugin.json , and Codex CLI 0.162.1 took the root manifest as a sign that this was an \"AgentPlugin\". Here is what the loader does with that format, from codex-rs/core-plugins/src/loader.rs : let (hook_sources, hook_load_warnings) = if loaded_manifest.format == PluginManifestFormat::AgentPlugin { (Vec::new(), Vec::new()) } else { load_plugin_hooks(/* ... */) }; No hooks, and no warnings either. The plugin is installed, enabled, listed, and inert. Deleting the root manifest fixed it. That was the last real obstacle in porting Claude Code's \"You Should Know\" plugin to Codex. The result is codex-you-should-know . The rest of this post covers what the original does, why Codex can't do it the same way, and the",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://ilia.ws/blog/what-threads-broke-in-ten-php-extensions",
+      "title": "What Threads Broke in Ten PHP Extensions",
+      "description": "Four requests hit the same FrankenPHP server at once, and each one runs a single-threaded aggregate over the same DuckDB file: $db = new PDO('duckdb:/data/shared.duckdb'); $db->exec('SET threads=1'); $t = hrtime(true); $r = $db->query('SELECT sum(i % 7) FROM range(150000000) t(i)')->fetchColumn(); printf(\"%s %.2f s\\n\", $r, (hrtime(true)-$t)/1e9); With pdo_duckdb 0.9.0, the October release, on PHP 8.5.13 ZTS: 449999994 6.36 s 449999994 2.13 s 449999994 2.52 s 449999994 6.36 s wall: 9.19 s With 0.10.0, released yesterday: 449999994 1.76 s 449999994 1.80 s 449999994 1.69 s 449999994 1.64 s wall: 2.01 s The timer includes the wait. On 0.9.0 the thread-safe build serialized every query on a shared database file, so two of the four requests spent most of their 6.36 seconds queued behind the others. Part of the gap is DuckDB itself: 0.10.0 bundles DuckDB 2.0.1, and one uncontended query took 2.32 s on 0.9.0 and 1.54 s on 0.10.0. The queueing is the rest. In 0.10.0 SELECT statements on one fil",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://ilia.ws/blog/php2shell-two-ways-php-corrupts-its-own-memory",
+      "title": "php2shell: two ways PHP corrupts its own memory, and why turning that into a shell is still hard",
+      "description": "A single unauthenticated request can run code as your web worker on PHP before 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35. The bug is real, the patch is out, and reliable exploitation outside a lab is far harder than the headlines suggest. This is the full analysis, and an honest account of how long it took to prove (and why so long). Lab-only research on a patched vulnerability. Knowledge sharing, not a how-to. If you read nothing else, do these five things Upgrade now to PHP 8.5.12, 8.4.27, 8.3.36, or 8.2.35. These fix CVE-2026-109618 and CVE-2026-109619 . On an end-of-life branch, do not hand-apply an isolated source patch on top of the last EOL release: it closes these two CVEs but leaves you exposed to everything else fixed since the branch went out of support. Get a maintained build from your distro or a package maintainer (Ondřej Surý's deb.sury.org , Remi Collet's repo , Red Hat's module streams), which carry patched builds reaching back through 5.6, or upgrade. Check the package change",
+      "date": "2026-10-29"
+    }
+  ]
+}

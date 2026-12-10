@@ -1,0 +1,23 @@
+{
+  "url": "https://hamzabouissi.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://hamzabouissi.github.io/posts/expose-api-server-rbac/",
+      "title": "Expose Api-Server with Dex and Traefik",
+      "description": "Prologue For most GlueOps clusters, kube-apiserver sits behind a private network and the only way in is through our internal tooling. That works well until the moment a customer says: “I just want to kubectl get pods on my own cluster.” At that point we have three bad options: ship them a long-lived ServiceAccount token (a credential we can never really rotate), give them a shared admin kubeconfig (auditing nightmare), or ask them to VPN in every time (friction we don’t want to charge them for). What we actually want is boring and correct: the customer logs in with their existing SSO identity, kubectl gets a short-lived token, kube-apiserver validates it, and RBAC decides what they’re allowed to touch. No shared secrets, no long-lived credentials, and the public surface is small enough that we can sleep at night. This post walks through how we wired that up on top of our existing GlueOps stack — Traefik as the ingress on the edge, Dex as the OIDC provider federating the customer’s iden",
+      "date": "2026-07-08"
+    },
+    {
+      "link": "https://hamzabouissi.github.io/posts/cloud_agnostic_lb_for_kubernetes/",
+      "title": "The Tale of Kubernetes Loadbalancer \"Service\" In The Agnostic World of Clouds",
+      "description": "Prologue One of the key features for the “GlueOps Platform” to work is installing a LoadBalancer, and because we’re using GlueKube to create kubernetes cluster in a cloud agnostic way, getting the LoadBalancer to work isn’t that easy, as each cloud providers requires different setup, especially for providers with no CCM or in an on-prem installation. The Birth of the LoadBalancer in the Kingdom of Kubernetes In the realm of cloud-native deployments, a Kubernetes LoadBalancer Service typically interacts with the underlying cloud provider’s infrastructure through a Cloud Controller Manager (CCM). When a Service of type LoadBalancer is declared, the CCM translates this request into a cloud-specific API call, provisioning a load balancer resource (e.g., an AWS ELB, a Google Cloud Load Balancer, or an Azure Load Balancer) in the respective cloud environment. This external load balancer then directs traffic to the Kubernetes worker nodes where the application pods are running. However, this",
+      "date": "2025-12-30"
+    },
+    {
+      "link": "https://hamzabouissi.github.io/posts/transform-aws-5/",
+      "title": "Transform AWS Exam Generator Architecture to Open Source Part #5: Authentication and Emailing",
+      "description": "Introduction In this article, we’re going to replace the Cognito Service, I choose the Kratos and Oathkeeper from Ory as alternative. The main functionalities of Congito here, is offering a way to sign in, sign up with or without SSO, email verification and use Sesssion Web Token for Frontend authorization. Here is the full architecture of authentication and authorization Don’t worry if didnt understand the architecture, we will dig deeper in the next headlines Kratos Kratos is an identity and user management service, we will use it to authenticate user in, verify the email and generate Session Web token to pass it to authorization service later. One feature that others will consider it a downside is Kratos doesn’t come with an UI, but Ory have created a separate repo . The repo has a dockerfile to build the image, it stay to us to create a helm chart. The installation of kratos is handled by a helm chart, but we need to change few values first: Kratos needs a database to store its sta",
+      "date": "2024-08-12"
+    }
+  ]
+}

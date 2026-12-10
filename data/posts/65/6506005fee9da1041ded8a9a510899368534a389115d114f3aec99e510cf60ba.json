@@ -1,0 +1,23 @@
+{
+  "url": "https://quantike.xyz/atom",
+  "posts": [
+    {
+      "link": "https://quantike.xyz/tidbits/duckdb-editor/",
+      "title": "DuckDB Queries from the Comfort of Your Editor",
+      "description": "The Problem I use DuckDB basically every day. It's a swiss army knife for analytics work and helps me answer questions across the gamut of data sources my company uses (S3, Postgres, etc.). One issue I run into as a terminal-native developer is unweildy queries in the DuckDB CLI being odd to edit since there is not native Vim support. The Fix There's actually an external editor mode that can help with this. This can be ran easily with .edit or \\e , opening up a tempfile with the previous query loaded in your $EDITOR (Neovim, BTW) named something to the effect of duckdb.editor.NUMBER.sql . When you :wq DuckDB will then automatically execute your query. Later, if I want to Ctrl + R that query, I want it to be formatted. I set up sqlfluff with format-on-save with conform.nvim . When using SQLFluff it needs the user to define a SQL dialect via --dialect (see Dialects Reference ). Just one issue, I don't use DuckDB exclusively. We use PostgreSQL for all our database migrations and DuckDB is",
+      "date": "2026-07-20"
+    },
+    {
+      "link": "https://quantike.xyz/tidbits/your-lsp-log-is-growing/",
+      "title": "Your LSP Log is Growing",
+      "description": "The Problem My Neovim LSP log file ( ~/.local/share/nvim/lsp.log ) had ballooned to 139MB. I wasn't sure why it was growing so fast, but after inspecting with :LspLog , I saw 300,000+ [ERROR] entries. ~97% of these were from terraform-ls . Now, I do work with a \"Terralith\" 1 at work, but I am not sure that we have that many Terraform LSP errors. We do enforce tflint and the works. Root Cause This is a known upstream bug in terraform-ls: hashicorp/terraform-ls#1271 terraform-ls writes ALL log messages (INFO, DEBUG, etc.) to stderr instead of using the LSP-standard window/logMessage notification. Neovim's LSP client correctly treats stderr as errors, so every terraform-ls log line becomes an [ERROR] entry in your lsp.log . The issue has been open since May 2023 - it was a \"pragmatic shortcut\" taken early in development that never got fixed. The Fix Until HashiCorp fixes this upstream, periodic cleanup is the workaround. I added a command to nuke the log from within Neovim: -- lsp log man",
+      "date": "2026-03-01"
+    },
+    {
+      "link": "https://quantike.xyz/posts/upgrading-zig/",
+      "title": "On upgrading to Zig 0.14.0, language servers, and unstable software",
+      "description": "With the release of a new version of Zig , I was interested to try some of the new features. As a MacOS user for my primary development (sorry Linux folks), this meant the usual steps. brew upgrade zig brew upgrade zls Little did I know this would result in an 18h crash course in: Zig tarball naming conventions Language server registries Unstable software Plus, a tidbit at the end about how to make this process easier. Everything broke Ok so I ran my brew update s and quickly nvim 'ed back into my current Zig project. Everything seems fine. I am typing something to the effect of const std = @import ( \" std \" ) ; // code... try std . debug . print ( \" Printing something \" , . {}) ; When I noticed I wasn't getting any code completions for the Zig standard library. Weird. Ok so I restart my LSP (neovim, btw). Now I get this message: LSP[zls][warning] zig standard library directory could not be resolved Ok. Really weird. Ok maybe I need to update my LSP in Mason I use mason.nvim for my lan",
+      "date": "2025-03-10"
+    }
+  ]
+}

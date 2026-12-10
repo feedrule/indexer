@@ -1,0 +1,23 @@
+{
+  "url": "https://www.testingbranch.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.testingbranch.com/noise_study/",
+      "title": "Noise, Stability, and Calibration",
+      "description": "Why study model calibration under noisy data? A few years ago, Claudia Perlich wrote on Quora : “If the signal to noise ratio is high, trees tend to win. But, if you have very noisy problems and the best model has an AUC < 0.8, logistic beats the trees almost always. Ultimately not very surprising: if the signal is too weak, high variance models get lost in the weeds.” That stuck with me because it contradicts the common instinct to reach for deeper or more powerful models when the data gets messy. I wanted to revisit that claim, reproduce it in a small controlled setup, and then extend it a bit: What happens when we add feature noise instead of switching labels? And how does calibration (how well predicted probabilities align with reality) change under both types of noise? TL;DR Logistic regression holds up well as noise increases, but it was already the best match for this dataset. Its smooth boundary is there by design. The interesting part is that its performance is not very sensit",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://www.testingbranch.com/distillation-targeted-labels/",
+      "title": "LLM distillation: optimizing for the labels that matter",
+      "description": "Code: github.com/mpcsb/tb-llm-distillation An LLM can label a text-classification dataset without building a task-specific model first. It is useful, but the labels are not ground truth. Mixed evidence, vague language, and neighbouring classes can all produce inconsistent answers. That leaves a more interesting question: Once a student model has learned most of the task, where should the next unit of labelling budget go? Probably not towards another random batch. Much of it will repeat what the model already knows. Instead, the student can help find weak class boundaries, questionable labels, and the kinds of examples missing from the dataset. It is also cheap to run. The LLM does the expensive labelling; the student handles the large, repetitive passes over training and unlabelled data, locally and on CPU if needed. Using the student to check the labels The usual distillation flow is one-way: LLM labels examples → student learns labels → student is deployed But once the student exists",
+      "date": "2026-08-29"
+    },
+    {
+      "link": "https://www.testingbranch.com/re_identification/",
+      "title": "Re-Identification vs Anonymization Strength",
+      "description": "Code: github.com/mpcsb/reidentification (I had a draft of this experiment sitting around for a while. Essentially a private exploration of privacy and utility) The question I generated a small synthetic dataset, anonymized its identifying attributes at increasing values of k , and tried to link the anonymized records back to the originals. The aim was not to prove that k-anonymity is sufficient. It was to observe how re-identification risk and data resolution move as anonymization becomes more aggressive. In particular, I wanted to see whether the two changed at the same rate, and whether every attribute paid the same utility cost. Setup The dataset contains 2000 synthetic individuals and four fields: Field Role in the experiment age Quasi-identifier zip3 Quasi-identifier representing a broad location sex Quasi-identifier lab_glucose Continuous measurement not used for anonymization or matching I varied k from 1 to 20. A dataset is k-anonymous with respect to these quasi-identifiers wh",
+      "date": "2026-02-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://akr.am/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://akr.am/blog/posts/self-hosted-dynamic-dns",
+      "title": "Self-Hosted Dynamic DNS",
+      "description": "There are many dynamic DNS (DDNS) providers, but I could not find one that supports updating records using nsupdate . This guide will show how to set up a DDNS service on your own server as well as how to integrate it with macOS to automatically push updates whenever the machine IP changes. First, install Knot DNS on the server. Once installed, you’ll need to generate a TSIG key that will be used for authenticating updates to the DDNS server. To do so, run keymgr -t tsig.example.com . This will print a configuration that looks like the following: key : - id : tsig.example.com algorithm : hmac-sha256 secret : pk6S/jO+BV1h9ig2ofS3tsPZ1nZl/lOzkimoEhwJjMA= The next step is to add it to knot.conf , which will most likely be in /etc/knot/knot.conf . Add the key configuration, followed by an accompanying ACL rule and the zone information: acl : - id : dns-update.example.com key : tsig.example.com action : update zone : - domain : example.com acl : dns-update.example.com Ensure the server is l",
+      "date": "2026-07-18"
+    },
+    {
+      "link": "https://akr.am/blog/posts/will-software-engineering-survive",
+      "title": "Will Software Engineering Survive?",
+      "description": "Since LLMs were released, many claims about them or in support of them have left me scratching my head, and wondering if software engineering principles were a myth all along. Before LLMs, it was well accepted that lines of code written is not a measure of productivity. Rather, the less code you have, the better, because it’s easier to review and maintain. This is all the more important for network-facing and security-sensitive code, as it reduces the attack surface. Nowadays, this has been forgotten or ignored. For example, the recently released and very popular vibe-coded software OpenClaw is more than 800k lines of code. In cases where a lot of code is needed, due to the essential complexity of the problem, the solution was to build a component, library or framework that was well-tested and then used as a module. If the problem was common enough (which is the case for most problems), it was published as open-source. For infrastructure software, open-source has become practically man",
+      "date": "2026-02-16"
+    },
+    {
+      "link": "https://akr.am/blog/posts/why-is-the-gmail-app-700-mb",
+      "title": "Why is the Gmail app 700 MB?",
+      "description": "The Gmail app, on the App Store , is currently 760.7 MB in size. It is in the top three most bloated apps out of the top 100 free apps. I don’t use it on my phone, but I was prompted to compare it with the seemingly hefty one I (have to) use, Outlook, while clearing up some storage space. Its measly 428 MB size pales in comparison. This isn’t new. In 2017, Axios reported that the top iPhone apps had been taking up an increasing amount of space over the period from 2013 to 2017. For most of that period, the size of the Gmail app hovered around 12 MB, with a sudden jump to more than 200 MB near the start of 2017. Other popular apps also saw a 10x or more increase in size over the same period. Gmail isn’t even the worst offender, it’s just a more popular one. The Tesla and Crypto.com apps are around 1 GB each. So is Samsung’s SmartThings app. What about Google’s other popular apps? Google Home is another hefty one, at 630 MB, that I used for its remote feature, which I replaced with Googl",
+      "date": "2026-01-05"
+    }
+  ]
+}

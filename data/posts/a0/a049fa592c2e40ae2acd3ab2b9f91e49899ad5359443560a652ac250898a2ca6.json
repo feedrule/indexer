@@ -1,0 +1,23 @@
+{
+  "url": "https://georgeguimaraes.com/rss/",
+  "posts": [
+    {
+      "link": "https://georgeguimaraes.com/stop-putting-mimic-copy-in-test_helper-exs/",
+      "title": "Stop Putting Mimic.copy in test_helper.exs",
+      "description": "I put them in setup_all blocks, right next to the tests that need them. I think it's better to have them colocated to the tests. The standard advice Mimic's README is clear about it: # test/test_helper.exs Mimic.copy(Calculator) Mimic.copy(HTTPClient) Mimic.copy(PaymentGateway) ExUnit.start() One central place, all your mockable modules listed upfront. Here's what that looks like six months into a real project: a growing list of modules, potentially all of the modules of your app will be there, half of which you're not sure are still needed, and zero indication of which tests actually use which mocks. What I do instead # test/my_app/payments/checkout_test.exs defmodule MyApp.Payments.CheckoutTest do use ExUnit.Case, async: true setup_all do Mimic.copy(PaymentGateway) :ok end # tests that actually mock PaymentGateway... end The mock declaration lives with the tests that use it. Open the file, see the dependency. Why this matters more now This was already a good idea before LLMs started",
+      "date": "2026-09-23"
+    },
+    {
+      "link": "https://georgeguimaraes.com/review-nvim-code-review-annotations-ai/",
+      "title": "review.nvim: Code Review Annotations for AI Feedback Loops",
+      "description": "I've been using AI coding assistants a lot this past year, and one thing keeps bugging me: reviewing the diffs. The AI spits out a bunch of changes, I read through them, I have thoughts, but there's no clean way to write those thoughts down and send them back. So I built review.nvim . It's a Neovim plugin that lets you annotate code diffs with typed review comments, then export everything as markdown you can paste into Claude Code, Codex, whatever. Built on codediff.nvim , inspired by tuicr . The problem When an AI generates a big changeset, I want to go through it properly. Mark lines with notes, suggest alternatives, flag problems, sometimes acknowledge something well done. Then I want all of that as a structured document I can hand back to the AI so it addresses every point. GitHub PR reviews are built for teams, not for this. I wanted something I could do entirely in my editor, from the keyboard. How it works :Review opens a side-by-side diff of your working tree. Tab and Shift-Tab",
+      "date": "2026-09-17"
+    },
+    {
+      "link": "https://georgeguimaraes.com/smelter-json-schema-elixir-code-generator/",
+      "title": "Smelter: JSON Schema to Elixir Code Generator",
+      "description": "Ecto's embedded schemas and changesets give you casting and validation in a declarative API, and I reach for them constantly. The annoying part shows up when you integrate with an external spec like UCP or ACP that publishes JSON Schemas. Then you're hand-writing structs to match dozens of nested, cross-referenced definitions, and the required field you missed only turns up at runtime. Smelter takes a schema directory and gives you the Ecto modules back. What it does Smelter reads JSON Schema files and generates Elixir modules with Ecto.Schema embedded schemas and a changeset/2 function. Point it at a schema, tell it the module name you want: {:ok, code} = Smelter.compile(\"priv/schemas/user.json\", module: \"MyApp.Schemas.User\") From a schema that defines a user with required name and email fields, you get: defmodule MyApp.Schemas.User do use Ecto.Schema import Ecto.Changeset @primary_key false embedded_schema do field :age, :integer field :email, :string field :name, :string end def cha",
+      "date": "2026-09-02"
+    }
+  ]
+}

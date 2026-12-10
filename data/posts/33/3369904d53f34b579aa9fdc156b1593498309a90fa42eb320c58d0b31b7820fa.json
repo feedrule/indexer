@@ -1,0 +1,23 @@
+{
+  "url": "https://jan.alphadev.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://jan.alphadev.net/blog/2026/docker-wrapper/",
+      "title": "docker-wrapper",
+      "description": "After my switch from Docker.app to Apple’s Container I was pretty happy with its performance but kept running into usability issues. Docker CLI always had a pretty weird command syntax, that I oftentimes had to look up or wrap into little helper shell scripts. But now having to do this on the Apple side is doubly annoying. The internet runs on Docker 1 and almost all the software, tutorials and instructions come with a Dockerfile, Docker Compose YAML or Docker CLI invocations that needed to be extra translated for Container. I have now vibe-coded a wrapper script that acts as Docker , takes in all the regular commands and translates them to Apple Container ones (or warns you about missing features in its output). The repo is split up into smaller modules per Docker command to make it easier to navigate and maintain the thing should either Docker or Apple break it. Installation On my machines there is a bin directory in $HOME , which I’ve had added to $PATH for years now and where all m",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://jan.alphadev.net/blog/2026/federmappe/",
+      "title": "Firestore Object Mapping made easy",
+      "description": "At work we needed to read data from the Firestore into our Mobile app. In Swift you can simply slap the Decodable protocol onto the struct and read it using .data(as:with:) and the data from Firestore is automatically mapped to the correct type and throws if decoding fails. Problem The Firebase Android SDK does come with a toObject() function but it doesn’t properly support parsing complex structures (think kotlinx.datetime.Instant ) and aliasing enum values. In addition to that it is overly slow because it is reflection based. Tho other option is to read it via the .data() function but you merely get the values as a Map<String, Any?>` and would then have to validate the data (or throw) and then manually invoke the constructor of the data class, which amounts to a lot of unnecessary boilerplate: enum class Category { A , B ; companion object { fun decode ( value : String ): Category ? { return when ( value ) { \"CATEGORY_A\" -> A \"CATEGORY_B\" -> B else -> null } } } } data class Test ( v",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://jan.alphadev.net/blog/2026/kotlin-tooling/",
+      "title": "Kotlin Tooling",
+      "description": "The past few months I have been writing/vibe coding small tools and helpers. Naturally in Kotlin my language of choice. Using this small wrapper script in the bin/ directory of the repository: #!/usr/bin/env bash # runs the project from anywhere, keeping $PWD as the app's working dir set -euo pipefail project = \" $( realpath $( dirname \" $( realpath \" ${ BASH_SOURCE [0] } \" ) \" ) /.. ) \" exec \" $project /kotlin\" run --project-dir \" $project \" -- \" $@ \" I can create a symlink from $HOME/bin to the checkout of the project and always run the latest version. cd $HOME /bin ln -s asdf $HOME /dev/asdf/bin/wrapper And since $HOME/bin shows up pretty early in my $PATH variable, I can then just execute asdf anywhere and the current working directory will be preserved.",
+      "date": "2026-11-29"
+    }
+  ]
+}

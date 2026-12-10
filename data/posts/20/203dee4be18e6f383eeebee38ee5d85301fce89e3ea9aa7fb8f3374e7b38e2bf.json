@@ -1,0 +1,23 @@
+{
+  "url": "https://www.aaron-gray.com/feed/",
+  "posts": [
+    {
+      "link": "https://www.aaron-gray.com/ai-and-chauffeur-knowledge/",
+      "title": "AI and Chauffeur Knowledge",
+      "description": "In Poor Charlie’s Almanac , Charlie Munger tells a story that struck me. “Max Planck, after he won the Nobel Prize, went around Germany giving the same standard lecture on the new quantum mechanics. Over time, his chauffeur memorized the lecture and said, ‘Would you mind, Professor Planck, because it’s so boring to stay in our routine, if I gave the lecture in Munich and you just sat in front wearing my chauffeur’s hat?’ Planck said, ‘Why not?’ And the chauffeur got up and gave this long lecture on quantum mechanics, after which a physics professor stood up and asked a perfectly ghastly question. The speaker said, ‘Well, I’m surprised that in an advanced city like Munich I get such an elementary question. I’m going to ask my chauffeur to reply.’ In this world, I think we have two kinds of knowledge. One is Planck knowledge, that of the people who really know. They’ve paid the dues, they have the aptitude. Then we’ve got chauffeur knowledge. They have learned to prattle the talk. They m",
+      "date": "2026-08-22"
+    },
+    {
+      "link": "https://www.aaron-gray.com/resolving-merge-conflicts-in-rails-encrypted-credentials/",
+      "title": "Resolving merge conflicts in Rails Encrypted Credentials",
+      "description": "Wanted to post my current workflow for resolving merge conflicts in Rails Encrypted Credentials. Because these files are encrypted, git has trouble working out merge conflicts in them. Maybe this will be useful to someone or maybe someone else has an even better way of doing this you can tell me about. git checkout master touch master_credentials.yml rails credentials:show > master_credentials.yml git checkout mybranch touch branch_credentials.yml rails credentials:show > branch_credentials.yml cp master_credentials.yml proposed_master_credentials.yml diff master_credentials.yml branch_credentials.yml Make edits to proposed_master_credentials.yml , addressing the diffs until you are satisfied with it. Save this file. Copy the content of the file to your clipboard. Now we can rebase master onto our current git branch. git rebase master > CONFLICT (content): Merge conflict in config/credentials.yml.enc Yep, so there’s our merge conflict again. Now we need to restore this encrypted file b",
+      "date": "2025-11-14"
+    },
+    {
+      "link": "https://www.aaron-gray.com/breaking-up-big-pull-requests-into-smaller-ones/",
+      "title": "Breaking up Big Pull Requests into Smaller Ones",
+      "description": "Today I learned that if you have a big Pull Request on GitHub / GitLab, and you want to split it up into smaller PR’s, git’s rebase will automatically remove those commits from your big Pull Request if you open new smaller Pull Requests for them via cherry-pick : Open a big PR, realize it has too many commits. In this case, the branch was vin-decoder-version-update#web-31721 . Find the commit SHA’s I want to extract to a new branch. git log Swap to master. git checkout master Pull the latest. git pull --rebase Create a new branch. git checkout -b vin-decoder-docs#web-33020 Pull the commits from the big branch to my new branch. git cherry-pick 54321abcde09876fghijk112233lmnopqr998877stuvwxyz Push up to GitHub. git push origin vin-decoder-docs#web-33020 Open a new PR on GitHub, get it approved, and merge it. Swap to master. git checkout master Pull latest master which now has those commits on it. git pull --rebase Swap back to your original big feature branch. git checkout vin-decoder-ve",
+      "date": "2025-11-05"
+    }
+  ]
+}

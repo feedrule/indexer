@@ -1,0 +1,23 @@
+{
+  "url": "https://gideon.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://gideon.bearblog.dev/how-boolean-operations-work-in-vector-graphics-union-intersection-difference-and-xor-from-scratch/",
+      "title": "How Boolean Operations Work in Vector Graphics (Union, Intersection, Difference and XOR from scratch)",
+      "description": "I spent a week implementing Union, Intersection, Difference, and XOR for my vector engine. The geometry turned out to be simpler than I expected. The hard part was one function — correctly labeling which side of a boundary each segment is on. 1. Find where the shapes intersect 2. Split both paths at intersection points Now that we have the intersection points for both Path , we need to start splitting each by its segment and tracking the owner of each segment. We'll be using these segments for selection based on the operation. 3. Label each segment So we have all the segments and their original path source, but we don't know if this segment is inside or outside the other shape. That's what this step is for. All we need to do is to pick a test point, and with the help of winding numbers we can check if it is inside or outside the other shape. The test point is obtained by taking the midpoint of each segment, offsetting it slightly along the normal direction, then casting a ray and count",
+      "date": "2026-03-31"
+    },
+    {
+      "link": "https://gideon.bearblog.dev/affine-transforms-how-graphics-engines-move-everything/",
+      "title": "Affine Transforms — How Graphics Engines Move Everything",
+      "description": "I was testing my vector engine and added a rotation.The curve disappeared — not off by a bit, completely gone, rendering at x=-649. Here's what was happening and how affine transforms fix it permanently. I finished building the Paths , Compound Paths , and even made some curve analysis method on the vector engine ( Arc Length , Curve-Curve Intersection , Path-Path Intersection etc.). Everything started coming together but there was something that felt off. I couldn't make any sort of transformation to my curves ( translation , rotation , scale etc.). I had to change the points of the curves, which is essentially rewriting the curve. So I made a few research and stumbled onto Transformation matrix . Transformation Matrix // [a b tx] // [c d ty] // [0 0 1 ] This is what is known as a 2D-affine transform matrix . Each cell has a specific function: a and d control how x and y scale. b and c control rotation and skew — during a 90° rotation, b becomes -sin and c becomes sin. tx and ty simpl",
+      "date": "2026-03-21"
+    },
+    {
+      "link": "https://gideon.bearblog.dev/winding-numbers-in-paths/",
+      "title": "Winding Numbers in Paths",
+      "description": "Recently I've been doing some research on vector graphics and decided to build a vector engine from scratch to further this. I got to the point of building compound paths (A list of Paths). Then I thought of something, How would I be able to look for a point is a Compound Path or even a Path. This was a problem. The first thought of solving this problem was to just make use of the Compound Path bounding box. The bounding box approach feels right until you think about it for five seconds. A point in the corner of a circle's bounding box is outside the circle. You need something better. This problem lead me to make some research which is how i found out about winding numbers. What are winding numbers? Winding numbers count how many times a path's edges cross an imaginary ray cast from the point. The edge of a Path is made up of two consecutive points. How to calculate winding number The first thing we have to do is to flatten the Path in order to get the points in the entire Path (This w",
+      "date": "2026-03-15"
+    }
+  ]
+}

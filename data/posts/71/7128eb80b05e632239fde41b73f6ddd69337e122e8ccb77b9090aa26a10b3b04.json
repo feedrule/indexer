@@ -1,0 +1,23 @@
+{
+  "url": "https://www.breckenridge.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://breckenedge.github.io/dev/2026/11/24/ship-any-model-any-device.html",
+      "title": "ship, seven weeks later: any model, and my phone",
+      "description": "A few weeks after I wrote about ship , Claude Code got a /ship of its own. It’s a nice built-in, with some useful subcommands. It also took the name from my skill. I typed /ship BIG-12345 and got Anthropic’s version instead of mine. Getting mine back took two tries. The first fix was the obvious one: set \"skillOverrides\": {\"ship-local\": \"off\"} in ~/.claude/settings.json . That hid the built-in, but the built-in still held the /ship name, so my skill never loaded either. I had no /ship at all until a second session dug through the Claude Code binary and found the real switch: { \"env\" : { \"CLAUDE_CODE_DISABLE_SHIP\" : \"1\" } } With that set, the built-in never registers and a user skill named ship loads like it used to. If you have your own /ship , that’s the setting you want. That fight seemed like a good excuse to look at how much ship itself has changed. Since the first post it has had a little over 200 commits. The first post was about Jira tickets, and that’s no longer most of what go",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://breckenedge.github.io/dev/2026/10/07/ship-unattended-claude-code-sessions.html",
+      "title": "ship: from Jira ticket to a mergeable PR without watching",
+      "description": "Back in March I wrote that my workflow was trending toward less babysitting . That was true, but I was still the glue. Pick a ticket, make a worktree, start Claude, paste in the ticket, then keep checking back to see if CI passed or a reviewer commented. With five of those going at once, most of my day was flipping between tmux panes. So I built ship — a zsh function and a small Python dashboard that takes a Jira ticket and keeps a Claude Code session on it until the PR is ready to merge. Up front: the source is closed, and I have no plans to open source it. It’s built so specifically around how I work that I doubt it’d run for anyone else anyway. I’m writing it up mostly for posterity, and because building it changed how I think about tools. One command per ticket ship BIG-12345 That creates a worktree and branch, runs the repo’s setup, and starts Claude Code in a detached tmux session named after the ticket. Claude first checks whether main already does what the ticket asks, then imp",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://breckenedge.github.io/dev/2026/03/11/rails-workflow-update.html",
+      "title": "My Rails workflow: March 2026 update",
+      "description": "Six weeks ago I wrote about my Rails workflow — devcontainers, Claude Code on the host, MCP servers, a Go binary for team onboarding. Most of that still holds. But enough has changed that it’s worth a follow-up. Devcontainers update I’m still using devcontainers and encouraging their adoption across the team. One thing I’ve added: checking in development decryption keys so the container can come up with zero interaction. Rails encrypted credentials need a key to decrypt, and if that key isn’t available, you’re prompted before anything works. Really I want anyone to be able to just click that “Launch Workspace” button and have a ready-to-use IDE and development environment. Checking in keys sounds like a bad idea, and in general it is. The reason it’s fine here is that the development credentials file doesn’t contain anything real — no production secrets, no API keys that matter. If someone gets the dev key, they get lorem ipsum. The habit of never checking in keys is a good one, but it",
+      "date": "2026-03-11"
+    }
+  ]
+}

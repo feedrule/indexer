@@ -1,0 +1,23 @@
+{
+  "url": "https://www.jxsh.io/atom/",
+  "posts": [
+    {
+      "link": "https://www.jxsh.io/generating-test-datasets-with-effect/",
+      "title": "Generating Test Datasets with Effect",
+      "description": "You have written a prompt. It is, by your own estimation, a very good prompt. You tested it once, it produced a lovely answer, and you are now considering shipping it to production. Please sit down. We need to talk. Building reliable applications on Claude rests on two disciplines, and you have so far practiced only one of them: Prompt engineering. Prompt engineering is your toolkit. It's the process of writing better prompts. Multishot prompting, structuring with XML tags, and a host of other best practices that keep evolving everyday. All techniques that help Claude understand what you're asking for and how you want it to respond. Prompt evaluation, on the other hand, asks a different question. Instead of \"how do I write this prompt?\", it asks \"does this prompt, in fact, work?\". The answer is in the medium of automated testing. You test outputs against expected answers (or at least the characteristics of an expected answer). Instead of eyeballing the result againt a handful or exampl",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://www.jxsh.io/structured-data-with-effect/",
+      "title": "Structured Data with Effect",
+      "description": "Suppose we are building a web app that generates AWS EventBridge rules. A user types a description of the events they want to capture, clicks Generate, and somewhere in our program, LanguageModel.generateText fetches clean JSON for them to copy and use immediately. We wire the button, deploy, and admire our work. What could possibly go wrong? The Problem with Default Responses Claude, you see, wants to be helpful. Ask it for JSON, and it does not hand you JSON. It hands you a small presentation about JSON. response.text arrives looking like this: ```json { \"source\": [\"aws.ec2\"], \"detail-type\": [\"EC2 Instance State-change Notification\"], \"detail\": { \"state\": [\"running\"] } } ``` This rule captures EC2 instance state changes when instances start running. The JSON itself is correct. It is also wrapped in a markdown code block and trailed by a friendly sentence of commentary. So our user clicks Copy, pastes into the AWS console, and gets a parse error—they pasted three backticks, the word j",
+      "date": "2026-08-27"
+    },
+    {
+      "link": "https://www.jxsh.io/response-streaming-with-effect/",
+      "title": "Response Streaming with Effect",
+      "description": "A user submits a question, and somewhere in our program LanguageModel.generateText sets off to fetch the answer. The errand takes ten, twenty, maybe thirty seconds. By second twenty, the user has mentally drafted a one-star review. The answer, when it lands, is superb. But nobody cares anymore. The Problem with Standard Responses LanguageModel.generateText returns an effect that succeeds with the complete response. One value, delivered once, at the end. Until the final token is generated, our program holds nothing at all. What we want instead is many small deliveries, starting immediately. Enter the Stream Where an Effect produces one value, a Stream produces any number of them, as they become available. LanguageModel.streamText takes the same options as generateText but returns Stream.Stream<Response.StreamPart, ...> . Claude begins responding immediately, and each piece of the response arrives as a separate part. Understanding Stream Parts Each part announces its role in a type field",
+      "date": "2026-08-25"
+    }
+  ]
+}

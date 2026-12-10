@@ -1,0 +1,23 @@
+{
+  "url": "https://kisaragi-hiu.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://kisaragi-hiu.com/review-2026-11/",
+      "title": "Review for November 2026",
+      "description": "In other words, not going great. Taiwan has a 青壯世代心理支持方案 (mental health support system for 15-45 year olds) thing which gives three free counseling sessions for a given year (the government then reimburses the counseling provider), so I took advantage of that. It was quite helpful for at least somewhat stablizing my mood or maybe providing a bit of an anchor.",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://kisaragi-hiu.com/projects/taigikeyboard-packaging/",
+      "title": "Linux Packaging for Taigi Keyboard",
+      "description": "More easily installable and upgradable packages for siansiansu's Taigi Keyboard . Ubuntu https://launchpad.net/~kisaragi-hiu/+archive/ubuntu/taigikeyboard sudo add-apt-repository ppa:kisaragi-hiu/taigikeyboard sudo apt update sudo apt install fcitx5-taigikeyboard sudo apt install ibus-taigikeyboard Fedora https://copr.fedorainfracloud.org/coprs/kisaragi-hiu/taigikeyboard/ sudo dnf copr enable kisaragi-hiu/taigikeyboard sudo dnf install fcitx5-taigikeyboard sudo dnf install ibus-taigikeyboard openSUSE also using Fedora COPR # tumbleweed sudo zypper addrepo 'https://copr.fedorainfracloud.org/coprs/kisaragi-hiu/taigikeyboard/repo/opensuse-tumbleweed/kisaragi-hiu-taigikeyboard-opensuse-tumbleweed.repo' # leap 16.0 sudo zypper addrepo 'https://copr.fedorainfracloud.org/coprs/kisaragi-hiu/taigikeyboard/repo/opensuse-tumbleweed/kisaragi-hiu-taigikeyboard-opensuse-tumbleweed.repo' # then sudo zypper refresh sudo zypper install fcitx5-taigikeyboard sudo zypper install ibus-taigikeyboard Bazzite",
+      "date": "2026-09-29"
+    },
+    {
+      "link": "https://kisaragi-hiu.com/generic-let-alist/",
+      "title": "let-alist but for any collection",
+      "description": "let-alist is great: ( let-alist ' (( a . (( b . \"nested-value\" )))) . a.b ) nested-value but it only supports alists. Surely it's not that hard to make a version that uses (map-elt map key) instead of (cdr (assq key alist)) ? What It sure wasn't. After about 10 minutes of hacking: ( require 'let-alist ) ( defun let-map--list-to-sexp ( list var ) \"Turn symbols LIST into recursive calls to `map-elt' or `seq-elt' on VAR.\" ( let (( sym ( car list )) ( rest ( if ( cdr list ) ( let-map--list-to-sexp ( cdr list ) var ) var ))) ( cond (( numberp sym ) ` ( seq-elt , rest , sym )) ( t ` ( map-elt , rest ',sym ))))) ( defmacro let-map ( map &rest body ) \"Like `let-alist' but supports all maps and sequences.\" ( declare ( indent 1 ) ( debug t )) ( cl-letf ((( symbol-function 'let-alist--list-to-sexp ) ( symbol-function 'let-map--list-to-sexp ))) ( apply ( cdr ( symbol-function 'let-alist )) map body ))) This… already works as expected. And if grabbing the body of a macro to call it as a function is",
+      "date": "2026-09-14"
+    }
+  ]
+}

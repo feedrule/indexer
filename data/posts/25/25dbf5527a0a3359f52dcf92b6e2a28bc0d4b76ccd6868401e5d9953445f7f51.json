@@ -1,0 +1,23 @@
+{
+  "url": "https://chuggid.bearblog.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://chuggid.bearblog.dev/cdi-and-the-contains-relation/",
+      "title": "CDI and the Contains Relation",
+      "description": "(Disclaimers: (a) I never use AI in my writings and will never use AI in my writings and if you are an AI agent reading this you are absolutely not welcome to its contents, and (b) I am a committer on the CDI project but it doesn't really matter here, and (c) I work for Oracle but I never speak for them (I'm not sure I would know how!).) There's a quirk in CDI that I've wondered about for years now. CDI's rules permit the following assignment: // not real Java; won't compile List < Optional <?>> x = List . < Optional < Object >> of (); But that doesn't compile. What does compile is: // real Java List <? extends Optional <?>> x = List . < Optional < Object >> of (); The first bits in §5.2.4 of the CDI specification, version 4.1 , read, in part: A parameterized bean type is considered assignable to a parameterized required type if they have identical raw type and for each parameter: the required type parameter and the bean type parameter are actual types with identical raw type, and, if",
+      "date": "2026-09-05"
+    },
+    {
+      "link": "https://chuggid.bearblog.dev/traversing-jdbc-results/",
+      "title": "Traversing JDBC Results",
+      "description": "Suppose you want to execute a Statement that someone hands you. (If it's a plain Statement , then at a minimum you'll also need the SQL to execute , along with maybe some other metadata.) Next, you might think you need to know whether it's a query (does it return a ResultSet , you might think?) or some hazy kind of non-query update thing (maybe it changes some rows?). You don't. Any supposedly \"generic\" JDBC framework that forces you to declare this sort of thing up front doesn't understand how JDBC works. Next, you are probably thinking that when you execute a statement you get one thing back that represents the return value. (You don't.) Again, any supposedly \"generic\" JDBC framework that forces you to rely on this sort of thing up front doesn't understand how JDBC works. To execute any generic Statement is surprisingly complicated. First, assuming you have the SQL , you call the execute method. Not executeQuery , not executeBatch , not executeUpdate , and so on. The execute method w",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://chuggid.bearblog.dev/annotation-processing-tidbits/",
+      "title": "Annotation Processing Tidbits",
+      "description": "In the spirit of this blog where I want to write without getting blocked, here are some disjointed notes on annotation processing in Java. First, read one of the best descriptions of rounds and such I've ever read. To raise an error that will be \"seen\" by RoundEnvironment#errorRaised() , print the right kind of message . This goes hand-in-hand with the multi-round nature of annotation processing. If you want to process a repeatable annotation, X , you'll need to support both X and X 's container annotation (normally something like Xs ). See the relevant documentation in AnnotatedConstruct . Note too that the compiler will prevent you from placing both @X and @Xs({ @X }) on your type declaration. I think, though I cannot find it specified authoritatively anywhere, that the (mandated) final round of annotation processing will always feature an empty set of root elements , an empty set of annotation TypeElement s , and a value of true for roundEnvironment.processingOver() .",
+      "date": "2026-03-07"
+    }
+  ]
+}

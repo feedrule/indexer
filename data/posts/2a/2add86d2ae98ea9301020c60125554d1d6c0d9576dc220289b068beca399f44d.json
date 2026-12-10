@@ -1,0 +1,11 @@
+{
+  "url": "https://yulinsim.dev/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://yulinsim.dev/blog/simulated-time-without-real-timers/",
+      "title": "Efficiently advancing simulated AWS time without real timers",
+      "description": "Yulin has a simulated clock feature that lets you freeze, resume and advance time in each simulated AWS instance. Advancing the sim clock triggers any scheduled tasks like EventBridge schedules that would have occurred in that interval before returning. The first implementation of this turned out to have a performance bug which caused it to take around 17 seconds to advance the sim clock by 30 days. That might still sound like quite a good ratio, but it should take milliseconds. One of the main features of Yulin is the ability to test significant system behaviours in a small amount of real time. A relatively short example showing the kind of situation where the performance problem would arise: import { PutMetricAlarmCommand } from \"@aws-sdk/client-cloudwatch\" ; import { SimAws } from \"@kensio/yulin\" ; const simAws = new SimAws (); const metrics = simAws . cloudWatch (); for ( const AlarmName of [ \"OrdersFailing\" , \"PaymentsFailing\" ]) { await metrics . putMetricAlarm ( new PutMetricAla",
+      "date": "2026-08-20"
+    }
+  ]
+}

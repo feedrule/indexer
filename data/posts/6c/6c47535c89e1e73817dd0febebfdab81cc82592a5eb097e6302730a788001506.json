@@ -1,0 +1,23 @@
+{
+  "url": "https://tbeachill.uk/rss.xml",
+  "posts": [
+    {
+      "link": "https://tbeachill.uk/posts/2026/fix-cloudflared-duplicate-ips-in-x-forwarded-for-header",
+      "title": "How to Fix Cloudflared Duplicate IPs in X-Forwarded-For Header",
+      "description": "Issue with Duplicate IPs in Headers Today I came across an issue in my access logs where every request had a ClientHost of a duplicated IP address, like 192.168.1.1,192.168.1.1 . Requests to my services are proxied through Cloudflare then through a Cloudflare tunnel using Cloudflared. Looking into the issue, the field seems to be populated from the X-Forwarded-For header, which is added by Cloudflare to indicate the original client IP address. However, it appears that Cloudflared then added the same IP again, resulting in the duplicate entries. This caused some issues temporarily as other services use the ClientHost field to work correctly. It seems that the issue started after one of the many security scanners that are constantly probing the website sent a couple of requests with a forged X-Forwarded-For header containing 127.0.0.1 . This was the first IP address that was duplicated in the logs, with the real client IP address appearing after the forged localhost IP. I'm not 100% sure",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://tbeachill.uk/posts/2026/create-a-suzy-q-cable",
+      "title": "How to Create a Suzy Q Cable / SuzyQable",
+      "description": "Introduction A Suzy Q cable / SuzyQable is a cable used for Case Closed Debugging (CCD) on Chrome OS devices. This can be used to disable write-protection and firmware verification, allowing you to install an alternate operating system such as Linux on a Chromebook. Further information on this process can be found on the MrChromebox website . Materials USB-C breakout board USB-A cable with 4 wires 22k resistor 56k resistor Soldering iron and solder Notes The pinout of this breakout board is reversed as it labelled for the female version, so the D+ and D- pins are swapped. If you are using a different breakout board, make sure to check the pinout and adjust the wiring accordingly. The Chromium documentation requires bridging the GND and VCC pins together, however the cable works fine without this, so you can just solder the wires to the appropriate pins on the breakout board without bridging them together. They also use a 45.3k resistor for the D- line, but a 56k resistor works. Steps S",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://tbeachill.uk/posts/2026/enable-basic-auth-and-whitelists-in-traefik",
+      "title": "How to Enable Basic Auth and Whitelists in Traefik",
+      "description": "Introduction BasicAuth allows you to protect your services with a simple username and password prompt. IPAllowList restricts access to specific IP addresses or ranges. Both can be defined entirely through Docker labels. Basic Auth Traefik expects credentials in htpasswd format. You can generate them with the htpasswd utility: htpasswd -nB username You will then be prompted to enter a password. This outputs a string like username:$2y$05$hash... . In Docker Compose labels, dollar signs need to be escaped by doubling them ( $$ ). Store this hash as an environment variable. BASIC_AUTH_USER_PASS is used in this example. To apply basic auth to a service, define the middleware and attach it to the router using Docker labels: labels: - \"traefik.enable=true\" - \"traefik.http.routers.myservice.rule=Host(`myservice.example.com`)\" - \"traefik.http.routers.myservice.entrypoints=websecure\" - \"traefik.http.routers.myservice.tls=true\" - \"traefik.http.routers.myservice.tls.certresolver=cloudflare\" # Defi",
+      "date": "2026-04-14"
+    }
+  ]
+}

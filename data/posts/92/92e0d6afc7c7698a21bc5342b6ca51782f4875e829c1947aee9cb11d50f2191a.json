@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.anarcher.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.anarcher.dev/post/2026/07-12-prometheus-with-thanosruler/",
+      "title": "Prometheus with Thanos ruler",
+      "description": "TL;DR As a Kubernetes cluster grows, a single Prometheus cannot handle all scrape targets, so Prometheus is sharded into multiple instances. Once Prometheus is sharded, each shard only has a partial view of the metrics, so recording/alerting rules that need a global view no longer evaluate correctly on individual shards. Thanos Ruler evaluates PrometheusRules against Thanos Query, which provides a global view across all shards, and the results can be remote-written to long-term storage. Sharding Prometheus A single Prometheus works well for small and medium clusters, but as the number of nodes and pods grows, one instance eventually hits limits on memory, ingestion rate, and the number of scrape targets. The common way to scale beyond this point is to shard Prometheus: run multiple Prometheus instances and split the scrape targets between them. With Prometheus Operator, sharding is built in. Setting spec.shards makes the operator create multiple StatefulSets, and targets are distribute",
+      "date": "2026-07-12"
+    },
+    {
+      "link": "https://blog.anarcher.dev/post/2025/08-15-prom-endpoints/",
+      "title": "When Kubernetes Nodes Exceed 1000",
+      "description": "TL;DR When Kubernetes nodes exceed 1000, node exporters deployed as DaemonSets on each node also increase. When Prometheus Operator performs Service discovery with Service monitor, it references the service’s endpoints by default. Kubernetes Endpoints objects have a default limit of 1000 IPs. Only 1000 Prometheus scrape targets are maintained. Prometheus should use endpointslices instead of Kubernetes endpoints for Service discovery. As Kubernetes clusters grow and the number of nodes exceeds 1000, various challenges arise. One particularly important issue from a monitoring perspective is Prometheus Service Discovery. For node-exporter, cadvisor, kubelet metrics, etc. deployed as DaemonSets on each node, the number of endpoints increases with the node count. For example: node-exporter: 1000 nodes = 1000 targets kubelet metrics: 1000 nodes = 1000 targets cadvisor: 1000 nodes = 1000 targets The problem lies in the limitations of Kubernetes’ default Endpoints object. A single Endpoints ob",
+      "date": "2025-08-15"
+    },
+    {
+      "link": "https://blog.anarcher.dev/post/2025/05-25-kamut/",
+      "title": "A toy tool for generating Kubernetes manifests in Rust",
+      "description": "My personal criticism of Helm is the part where it generates Kubernetes resources by composing YAML with text templates. Actually, the template/values pattern of Helm charts is also used in kube-prometheus’s jsonnet, and there’s a need to abstract and manage complex configurations. I particularly think that Kubernetes resources are not suitable for text templating like HTML. These manifest files represent various APIs supported by Kubernetes and are essentially structured data. And I thought that the most effective tool for processing structured data is a programming language. Given that Kubernetes is essentially an API, and all operations performed within a Kubernetes cluster (such as creating Pods or monitoring services) ultimately involve interaction with that API. The Kubernetes API server automatically generates and provides complete OpenAPI specifications for all resources and operations. So with the help of (recently trendy) vibe coding, I wrote kamut in Rust. The basic structur",
+      "date": "2025-05-25"
+    }
+  ]
+}

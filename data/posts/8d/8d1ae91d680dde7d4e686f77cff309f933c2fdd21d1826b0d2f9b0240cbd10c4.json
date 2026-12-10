@@ -1,0 +1,23 @@
+{
+  "url": "https://philjackson.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://philjackson.github.io//go/linux/ptrace/2026/07/26/memhack-a-scanmem-alike-for-the-terminal/",
+      "title": "memhack, a scanmem-alike for the terminal",
+      "description": "I’ve been putting together memhack , a memory scanner for Linux written in Go. You point it at a running process, search its memory for a value, narrow the matches down as that value changes, then write new values back. On Windows this is what Cheat Engine is for, and on Linux there’s already scanmem , with GameConqueror as its GTK front-end. Cheat Engine in particular still goes well beyond memhack, with pointer scanning and a disassembler; scanmem covers much the same day-to-day scanning ground that memhack does. The itch was mostly having that in a terminal: no GTK, no Wine, and it works over ssh. The scan expressions are close enough to scanmem’s that muscle memory carries over: memhack> 1337 # every location holding 1337 memhack[3]> dec # keep the ones that have since decreased memhack[1]> list [0] 0x55c8e8e22030 = 1200 memhack[1]> set 0 9999 # write 9999 into match #0 > 100 , 10..20 , changed , inc 5 and friends all do what you’d expect. That line-based repl is still there behind",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "https://philjackson.github.io//babashka/clojure/2023/07/18/using-djblues-portal-for-tap-in-babashka/",
+      "title": "Using Djblue's portal for tap in Babashka",
+      "description": "It’s often the case one has to deal with a repl-crashing amount of data via Babashka. In clojure I reach for hashp but this time I thought I’d try out Chris Badahdah’s Portal which describes itself as the following: “A clojure tool to navigate through your data”. Amazingly, you can even try it out online! Here’s how to set it up: In bb.edn: { ... :deps { djblue/portal { :mvn/version \"0.42.1\" }} ... } Then in the REPL: ( do ( .addShutdownHook ( Runtime/getRuntime ) ( Thread. ( fn [] ( p/close )))) ( def portal ( p/open { :app true })) ( add-tap # 'p/submit )) If you have Chrom(ium?) installed, you should get a new window and from this point, tap> will send data there ready to be explored.",
+      "date": "2023-07-18"
+    },
+    {
+      "link": "https://philjackson.github.io//emacs/hydra/doom/2023/05/16/hydra-for-multiple-cursors/",
+      "title": "Hydra for evil-mc",
+      "description": "At least in Doom Emacs the default keybindings for evil-mc are really cumbersome, here’s a Hydra that makes things much easier: ( defhydra my-mc-hydra ( :color pink :hint nil :pre ( evil-mc-pause-cursors )) \" ^Match^ ^Line-wise^ ^Manual^ ^^^^^^---------------------------------------------------- _Z_: match all _J_: make & go down _z_: toggle here _m_: make & next _K_: make & go up _r_: remove last _M_: make & prev ^ ^ _R_: remove all _n_: skip & next ^ ^ _p_: pause/resume _N_: skip & prev Current pattern: %`evil-mc-pattern \" ( \"Z\" #' evil-mc-make-all-cursors ) ( \"m\" #' evil-mc-make-and-goto-next-match ) ( \"M\" #' evil-mc-make-and-goto-prev-match ) ( \"n\" #' evil-mc-skip-and-goto-next-match ) ( \"N\" #' evil-mc-skip-and-goto-prev-match ) ( \"J\" #' evil-mc-make-cursor-move-next-line ) ( \"K\" #' evil-mc-make-cursor-move-prev-line ) ( \"z\" #' +multiple-cursors/evil-mc-toggle-cursor-here ) ( \"r\" #' +multiple-cursors/evil-mc-undo-cursor ) ( \"R\" #' evil-mc-undo-all-cursors ) ( \"p\" #' +multiple-curso",
+      "date": "2023-05-16"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.lukasrieder.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.lukasrieder.com/blog/scandir-directory-scanning-in-elixir/",
+      "title": "Scandir: Incremental directory scanning in Elixir",
+      "description": "I wrote Scandir for the Workspace picker in H , the coding harness I develop in my diy-harness checkout. I wanted to open a directory, see the first folders as soon as they were available, and click into one while the picker was still filling in details about its siblings. Finding a .git marker in one folder should not have to finish before I can open another one. File.ls/1 returns a complete list. Wrapping that list in an Elixir Stream makes the filtering lazy, but the filesystem work has already happened by then. Checking each child for metadata adds another wait. The picker can use the first few names well before either job is finished. I wanted to keep one directory stream open, read a small batch of entries, and let the Elixir worker decide whether to read again. That cursor became Scandir. H kept the decisions about what to show and when. The directory cursor Scandir wraps three libc functions with Rustler. Scandir.open/1 calls opendir and puts the resulting directory stream in a",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://www.lukasrieder.com/blog/qwen-audio-3-1-in-sayneat/",
+      "title": "Adding Qwen-Audio 3.1 and realtime voice conversation to sayneat",
+      "description": "I saw a LinkedIn post announcing Qwen-Audio 3.1 across three endpoints: ASR, TTS, and Realtime. My first assumption was that this was a drop-in checkpoint upgrade for the local qwen3 backend in sayneat . Checking Hugging Face and QwenCloud cleared that up quickly. Qwen-Audio 3.1 has no public weights. It is a cloud-hosted model family on QwenCloud, reached over DashScope HTTP and WebSocket APIs. That changed the integration shape, so I kept the existing local qwen3 slug untouched and added qwen3.1 as an explicit remote provider. Like OpenAI, ElevenLabs, and Inworld, it never runs unless selected by flag or configuration. I validated the protocol, CLI routing, chunking, audio decoding, and streaming message parsers with unit tests and local mock HTTP and WebSocket servers. I have not yet run live calls against QwenCloud with a real DASHSCOPE_API_KEY , so I have no firsthand latency numbers or listening comparisons to report yet. What changed from Qwen3 to Qwen-Audio 3.1 In sayneat, qwen",
+      "date": "2026-11-27"
+    },
+    {
+      "link": "https://www.lukasrieder.com/blog/ocria-1-in-looksneat/",
+      "title": "Adding OCRia-1 to looksneat",
+      "description": "I added OCRia-1 to looksneat, my command-line OCR tool for Apple Silicon. LlamaIndex built it on Qwen3.5-4B to transcribe documents, including tables, charts and formulas. I wanted it to work through the same command as the other models, with inference inside the Rust process. The adapter is in v0.1.0-alpha.1 . I have tested the runtime with synthetic tensors; the full OCRia checkpoint still needs an authorized run. I have no document results or performance measurements to share yet. Reusing the Xiaomi implementation My XIAOMI-OCR-0 port already had the Qwen3.5 computation OCRia needed. I moved that code into a shared engine and made the model dimensions configurable. OCRia uses a larger vision encoder and a 32-layer language decoder. Both providers now use the same attention and recurrent code. Weight preparation needed separate handling. The community Xiaomi checkpoint already includes Qwen’s normalization offset. OCRia’s original weights need that offset added during conversion. I k",
+      "date": "2026-11-27"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://chosker.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://chosker.github.io/blog/opaque-refraction",
+      "title": "Cheap Refraction using inverted Reflections",
+      "description": "Many years ago I came across this UE4 forum post by ThomasKole where he’d alter the Normal in the material to point inwards, turning reflections inside out effectively making them act somewhat as a refraction. The idea seemed great as it allowed rendering opaque objects as see-through and potentially refractive, without the typical issues that come with a Translucent shader: overdraw cost, poor lighting and shadowing, sorting issues, etc. I tried it back then but the results didn’t seem convincing. The provided method was limited to a see-through effect as opposed to a distorted refraction and it had artifacts with SSR. The idea stayed in the back of my mind though. Recently I saw artstation post from Vishal Ranga that sparked my interest in this technique again. It was great to see it in UE5 using Lumen but it had some of the same limitations as the original post. So I started my little journey. The minimal starting point First we need a StaticMeshActor with ‘Affect Distance Field Lig",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://chosker.github.io/blog/hidden-property-editor",
+      "title": "Hidden Property Editor",
+      "description": "Sometimes when editing assets in UE5 some needed properties are not exposed. A glaring example is how the Clear Color property is exposed for RenderTarget2D but not for RenderTargetCube or RenderTargetVolume , defaulting to that very well known bright green that might show up when you least expect it. Some time ago I found an obscure option on the Details View Widget called ‘Force Hidden Property Visibility’ which as per its tooltip: If true, all properties will be visible, not just those with CPF_Edit So we’ll need to build a small tool around it. How to build it Here’s how I built a very simple Hidden Property Editor tool: Create an Editor Utility Widget In the Widget Blueprint’s Designer View add a Single Property View and a Details View and for both of them enable ‘Is Variable’ For the Details View enable ‘Force Hidden Property Visibility’ In the Widget Blueprint’s Graph View create a variable of type Object > Object Reference and name it “Asset” In the graph’s PreConstruct Event a",
+      "date": "2026-07-05"
+    },
+    {
+      "link": "https://chosker.github.io/blog/colored-shadow-penumbra",
+      "title": "Colored Shadow Penumbra",
+      "description": "Some time ago I saw this effect implemented by Romain Durand on a social media post where the penumbra regions of a light’s shadows would get additional color, known as Colored Penumbra or Colored Shadow Terminator. I really liked the effect and took a stab at it, and now I’m making it available. If you’re curious this Medium article by Shahriar Shahrabi goes through some of the theory. There’s different ways to go about an implementation and I’ve decided to edit the Engine Shaders for this which (like everything) has pros and cons: It’s easy, no need to guess which values correspond to light or shadow (as you would with a PostProcess solution) which can be painful with Lumen or day/night cycles Works with all light types The implementation is extremely cheap The color saturation is only configurable across the board (not per light or per scene) It needs wide penumbras for the effect to be visible The implementation is only for Dynamic Lights, not Baked We’re only editing the engine sh",
+      "date": "2026-05-02"
+    }
+  ]
+}

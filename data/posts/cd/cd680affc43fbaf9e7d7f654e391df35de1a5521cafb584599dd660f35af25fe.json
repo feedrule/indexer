@@ -1,0 +1,23 @@
+{
+  "url": "https://archive.casouri.cc/note/atom.xml",
+  "posts": [
+    {
+      "link": "https://archive.casouri.cc/note/2026/emacs-linecol-tracking",
+      "title": "Line-column tracking in Emacs for tree-sitter",
+      "description": "(This is a follow-up of In-depth Review of Emacs tree-sitter integration .) As mentioned previously, Emacs doesn’t keep track of the line and column number in a buffer and passes dummy values to tree-sitter. This works fine most of the time, but breaks down when the grammar actually needs the column information for parsing, like Haskell . So now we have to have line and column tracking in Emacs. Since Emacs uses gap buffer for storing text, there’s no efficient way to calculate the line and column number of arbitrary point, and we have to use cache. Fortunately cache works very well for text editors because text edits made by humans are predominately linear, local edits, not random access. The idea is simple: since most edits must occur around point, we just cache the line and column number (henceforth linecol) of point. Whenever there’s an edit and we need the linecol for the beginning, old end, and new end of that edit, we can just scan from point to these positions and calculate the",
+      "date": "2026-04-19"
+    },
+    {
+      "link": "https://archive.casouri.cc/note/2025/practical-intro-ot",
+      "title": "Practical Intro to Operational Transformation",
+      "description": "Unfortunately, there isn’t a single best algorithm that you can just learn and implement. There are many different algorithms, each with their own trade-offs and subtleties, none of which I found completely satisfactory. In this article, I hope to just introduce basic OT concepts in simple terms, and draw a rough picture of how it generally works, and point readers to materials for further reading. I also included a simple OT algorithm that should give the reader something concrete to look at. A huge disclaimer upfront: I’m not an expert, only someone that read all of papers and blog posts that I can find, so take what I say with a grain of salt. There’s a frustrating lack of materials of OT online (which is part of what prompted this article), so I can’t say I’ve grasped the whole picture regarding OT. If there’s any mistake, or anything I missed, please do let me know. Thanks! What’s OT & CRDT Nowadays you can’t talk about OT (operational transformation) without mentioning CRDT (conf",
+      "date": "2025-11-26"
+    },
+    {
+      "link": "https://archive.casouri.cc/note/2025/parse-tree-baseline-indent",
+      "title": "A Baseline Indentation Algorithm for C-like Languages Utilizing a Parse-tree",
+      "description": "A few month ago when working on tree-sitter indentation issues, I discovered a baseline indent rule for tree-sitter major modes in Emacs that covers 90% of the cases for C-like languages. So now we can replace lines and lines of indentation rule with just c-ts-common-baseline-indent-rule , and add a few override rules for the final adjustment. The best part is that it’s language-agnostic, so major mode doesn’t need to teach it what’s the node name for if-statement, function definition, etc. It just works. I’ve used it in c-ts-mode , and John Muhl reported success using it in lua-ts-mode . Non-builtin major modes will be able to utilize it when Emacs 31 releases. Now, let’s go over the cases it covers and how it works. The rule First let’s define some basic concepts. When indenting a line using the parse tree, treesit-indent always finds the largest node that starts on that line, let’s call it node . For example, in the following code, node is the return statement return 2 + 3; even tho",
+      "date": "2025-08-19"
+    }
+  ]
+}

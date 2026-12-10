@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.michielborkent.nl/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.michielborkent.nl/thanksgiving-2026.html",
+      "title": "Thanksgiving OSS sponsor appreciation post!",
+      "description": "Dear sponsors, As we approach Thanksgiving again, it's time for me to reflect on the past year and in particular on my activities in Clojure open source. I'm very grateful that my main projects babashka, clj-kondo, SCI, squint and all other related projects are thriving so far thanks to your ongoing support through GitHub Sponsors and Clojurists Together. Your contributions make a real difference: my Clojure projects wouldn't be nearly as polished, maintained, or ambitious without your help. I will apply for Clojurists Together long-term funding for 2027 . If you're a CT sponsor, a vote in the next long-term funding round would be really appreciated. Current top tier sponsors: Clojurists Together Roam Research Nextjournal Nubank You can find all my sponsors on my GitHub Sponsors page . Thank you all! Highlights of 2026 2026 felt like a really productive year to me. On the 1st of January I started hacking on async/await support in ClojureScript . Since Squint supported this feature, I h",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://blog.michielborkent.nl/sci-sandboxing-js-host-unsafe.html",
+      "title": "SCI sandboxing on JS host considered unsafe",
+      "description": "SCI for sandboxing SCI is a Clojure interpreter that is mostly known for its use in babashka , a Clojure environment for scripting. SCI gives access to Clojure scripting in environments where it would otherwise be difficult. Babashka runs as a GraalVM native-image, which until recently did not allow dynamic class loading. SCI, being an interpreter rather than a compiler that targets bytecode, still offers you Clojure evaluation. SCI can also be used in the browser, where ClojureScript eval normally does not reach, unless you're using its bootstrapped version and are willing to accept the bundle size that comes with that. Scittle is an example of a SCI-based environment for the browser. It allows you to run Clojure code directly in script tags. Another use that SCI is designed for is sandboxing. A sandbox allows you to run code in a restraining environment. SCI achieves this by limiting the set of host functions (via the :namespaces option) and classes (via the :classes option) you can",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://blog.michielborkent.nl/babashka-vs-cream.html",
+      "title": "Babashka vs cream",
+      "description": "I've given a lot of thought to whether cream should affect babashka. Cream is based on Crema , a native-image compatible bytecode interpreter, basically a JVM inside of native-image. What it concretely would mean to move babashka to Crema is that we could run virtually any Clojure program without changes. This is exciting. Crema is an impressive piece of engineering. Native-image could not define classes at run time before, which is the reason SCI exists. Instead of using eval , SCI allows you to interpret Clojure code inside of a native image. With Crema, eval , require and Java libraries just work in a native binary using the normal Clojure compiler (with mild patches). That's the approach that cream takes. But it has serious downsides compared to using SCI. Load time The main downside is the load time of Clojure sources. Evaluating a fn in cream runs the Clojure compiler and emits a class which then has to be loaded by a classloader. This takes longer than it takes SCI to construct",
+      "date": "2026-11-02"
+    }
+  ]
+}

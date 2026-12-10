@@ -1,0 +1,23 @@
+{
+  "url": "https://pickles.dev/rss/",
+  "posts": [
+    {
+      "link": "https://pickles.dev/your-agent-didnt-read-that-page-a-smaller-one-did/",
+      "title": "Your agent didn't read that page. A smaller one did.",
+      "description": "A friend and coworker, Martin Emde , dropped an offhand observation that's been rattling around my head ever since: when Claude Code fetches an llms.txt file, the structure comes back squashed. Indentation gone, the careful nesting collapsed into mush. He figured a well-built HTML page might actually make better WebFetch input than the plain-text file that was designed for exactly this. Which is a weird thing to be true. llms.txt is a plain text file. There's nothing to parse, nothing to render, no markup to strip. It's the format whose entire pitch is \"here's content already laid out for a language model.\" So what's eating it? I went looking, because \"huh, that's weird\" is how most of my evenings start. The answer turned out to be more interesting than the bug, and it changes how much you can trust WebFetch any time the exact words matter. The model never touches the page Here's what actually happens when you WebFetch a URL. WebFetch grabs the page. Converts the HTML to markdown. Then",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://pickles.dev/claude-codes-permission-layers-a-map-of-the-territory/",
+      "title": "Claude Code's Permission Layers: A Map of the Territory",
+      "description": "Anthropic says Claude Code users approve 93% of permission prompts . That number cuts two ways. It's the whole motivation for auto mode (if you're going to rubber-stamp, let an AI rubber-stamp on your behalf). It's also a quiet admission that a lot of readers think of the permission prompt as \"the thing keeping Claude from doing something bad.\" Reader, it is not the thing. It is one of several things, and the prompt is the only one you see. What I actually found, staring at this long enough to write a blog post about it: Claude Code's permission system is a stack. Rules, the sandbox, a Bash parser that trips on things you'd never suspect, an escape hatch the model sets itself, hooks, and an optional AI classifier called auto mode. Each layer catches different stuff. Some overlap. Some leak. By the end of this post, you'll know what each one does, where the holes are, and which combination of permission mode and sandbox setting gets you which layers. Here's the rough shape: Claude wants",
+      "date": "2026-04-24"
+    },
+    {
+      "link": "https://pickles.dev/the-sandbox-config-that-actually-works/",
+      "title": "The Sandbox Config That Actually Works",
+      "description": "I turned on Claude Code's sandbox two weeks ago expecting to turn it off within the hour. Two weeks in, I'm keeping it on. If you read ~/.claude/ Is Production , you know I care about not letting AI tools run loose on my machine. Sandbox is the feature that's supposed to help with that. On macOS, it wraps every Bash tool call in sandbox-exec (Apple's seatbelt sandboxing), restricting filesystem writes and network access at the OS level. Deny-default. If you don't explicitly allow a path or host, the command fails. The config took some iteration, but the payoff is real. Sandbox only covers Bash tool calls. Read, Edit, and Write are not sandboxed. More on that boundary later. Bash is where the real risk lives (it can run anything), but you should know the scope of what you're getting. Also: everything here is macOS. Linux sandbox behavior may differ, and I haven't tested it. If you just want the config, jump to the full reference. The Minimum Viable Sandbox Two settings in ~/.claude/sett",
+      "date": "2026-04-14"
+    }
+  ]
+}

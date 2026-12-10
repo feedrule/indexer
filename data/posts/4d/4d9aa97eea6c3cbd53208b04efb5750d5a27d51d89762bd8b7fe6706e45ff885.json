@@ -1,0 +1,23 @@
+{
+  "url": "https://joxeankoret.com/posts/index.xml",
+  "posts": [
+    {
+      "link": "http://joxeankoret.com/posts/the-kernel32-twain32-mystery/",
+      "title": "Software archaeology: why is there a twain_32.dll check in LoadLibraryA??",
+      "description": "If you have been doing Windows reverse engineering you’ve probably noticed that there is a check in Kernel32.dll, or in KernelBase.dll since Windows 10, at the exported function LoadLibraryA that does this: HMODULE __stdcall LoadLibraryA ( LPCSTR lpLibFileName ) { CHAR * Heap ; // rax MAPDST HMODULE LibraryA ; // rsi if ( lpLibFileName == nullptr ) return LoadLibraryExA ( lpLibFileName , hFile : nullptr , dwFlags : 0 ); // MYSTERIOUS CHECK if ( _stricmp ( String1 : lpLibFileName , String2 : \"twain_32.dll\" ) != 0 ) return LoadLibraryExA ( lpLibFileName , hFile : nullptr , dwFlags : 0 ); Heap = ( CHAR * ) RtlAllocateHeap ( HeapHandle : NtCurrentPeb () -> ProcessHeap , Flags : KernelBaseGlobalData , Size : 0x104u ); if ( Heap == nullptr ) return LoadLibraryExA ( lpLibFileName , hFile : nullptr , dwFlags : 0 ); // MYSTERIOUS CHECK CONTINUATION if ( GetWindowsDirectoryW_0 ( lpBuffer : Heap , uSize : 0xF7u ) - 1 > 0xF5 || ( strncat_s ( Destination : Heap , SizeInBytes : 0x104u , Source : \" \\",
+      "date": "2026-12-09"
+    },
+    {
+      "link": "http://joxeankoret.com/posts/change-entry-point-vs-clang/",
+      "title": "How to change the entry point of an application using Visual Studio and Clang",
+      "description": "How to change the entry point of an application using Visual Studio and Clang Link to heading I’m writing this just in case this problem happens to somebody else because it isn’t documented anywhere. So, simply changing the /entry option for a Visual Studio project built with Clang causes a myriad of linking errors due to the runtime libraries that are linked by default when using the MSVC compiler. In order to fix the problems that happen you need to do this:",
+      "date": "2025-04-12"
+    },
+    {
+      "link": "http://joxeankoret.com/posts/my-first-post/",
+      "title": "Testing post",
+      "description": "Introduction Link to heading This is just a test , and only a test . Feel free to shitpost (there was a widget with cactus comments here loooong ago; alas Cactus comments is now dead).",
+      "date": "2025-04-11"
+    }
+  ]
+}

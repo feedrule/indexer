@@ -1,0 +1,23 @@
+{
+  "url": "https://rdiachenko.com/posts/index.xml",
+  "posts": [
+    {
+      "link": "https://rdiachenko.com/posts/inference/computer-use-agent-vllm/",
+      "title": "Serving a Computer-Use Agent on a 16 GB GPU with vLLM",
+      "description": "I recorded a 10-step search for the British Library’s opening hours so I could give a computer-use model the same task on every run. At each step, I sent the model a new screenshot, along with all previous screenshots and my actions so far. By the last step, the prompt was 10,350 tokens long, and the model already saw 9 of the 10 screenshots. How much faster is the run when the server can reuse that history? I used vLLM to serve Holo 3.1 4B , an open-weights model for computer use, on my 16 GB RTX 5070 Ti. I replayed the same 10 steps with prefix caching on and off. In both cases, the model generated exactly 64 tokens per step. With prefix caching on, the server avoids processing most of the same history again. This cut the total run time by 30%, from 13.55 s to 9.48 s. The speedup came from getting to the first token sooner. Generating the rest of the answers took about 7.3 s in total either way. Figure 1. Across all 10 steps, prefix caching cut the total wait for the first token from",
+      "date": "2026-11-09"
+    },
+    {
+      "link": "https://rdiachenko.com/posts/essays/building-faster-than-we-understand/",
+      "title": "Do We Still Understand the Systems We Build?",
+      "description": "I’ve been thinking about what happens to our understanding of a system when agents allow us to build it much faster. Part of the answer lies in how we used to learn a system while building it. The learning loop we lost Writing code without agents took much longer. But that slower process also helped us learn. While implementing a feature, we had to follow the main flows, work across different parts of the codebase, and deal with edge cases. By the time we finished, we usually had a better understanding of how the system worked. It was not typing the code that gave us this knowledge. It was the time we spent inside the system. Agents have changed this relationship. They can generate and modify code much faster than we can absorb the changes. The speed of production has increased, but the speed at which our brains learn how a system works has not. We may understand each change when we review it. But then we move on to the next task, the next plan, and the next implementation. Each change",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://rdiachenko.com/posts/rust/parse-dont-validate/",
+      "title": "Parse, Don't Validate, in Rust",
+      "description": "OpenAI published a post about harness engineering , describing how they run a codebase written almost entirely by Codex. One rule stood out: We require Codex to parse data shapes at the boundary, but are not prescriptive on how that happens (the model seems to like Zod, but we didn’t specify that specific library). “Parse data shapes at the boundary” links to Alexis King’s Parse, don’t validate . A 2019 idea from Haskell turns out to be one of the rules they rely on to keep an agent-written codebase under control. The whole idea is what you get back after the check: Figure 1. Validation throws away what it learned. Parsing returns it. Here’s what that looks like in Rust. Java gets the first example, because that’s where I learned to validate. All the code in this post is in the rd-blog repository . Validation in Java If you’ve built Spring Boot applications, this should look familiar: public record DeployRequest ( @Pattern ( regexp = \"[a-z0-9-]{3,30}\" ) String service , @Pattern ( rege",
+      "date": "2026-08-06"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://mozex.dev/blog/feed",
+  "posts": [
+    {
+      "link": "https://mozex.dev/blog/31-laravel-deadlocks-queue-jobs-that-already-ran-end-up-in-failed-jobs",
+      "title": "Laravel Deadlocks: Queue Jobs That Already Ran End Up in failed_jobs",
+      "description": "I queued 2,000 jobs in a scratch Laravel 13.33.0 app and ran them through eight php artisan queue:work processes against MySQL 5.7. All 2,000 ran. When the workers stopped, 76 of them were still in the jobs table, reserved, and the log had lines that start like this one: [2026-09-23 20:05:01] local.ERROR: SQLSTATE[40001]: Serialization failure: 1213 Deadlock found when trying to get lock; try restarting transaction (Connection: mysql, Host: 127.0.0.1, Port: 41357, Database: dl, SQL: delete from `jobs` where `id` = 1664) About 90 seconds later a worker picked the 76 up and moved every one of them to failed_jobs with \"App\\Jobs\\Probe has been attempted too many times.\" None of them had failed. Each had finished its work before its row deadlocked.",
+      "date": "2026-10-05"
+    },
+    {
+      "link": "https://mozex.dev/blog/30-migrate-wordpress-users-to-laravel-without-a-password-reset",
+      "title": "Migrate WordPress Users to Laravel Without a Password Reset",
+      "description": "I built a WordPress site in Docker to see what a wp_users table holds after WordPress's move to bcrypt: WordPress 6.7.9 first, then an upgrade to 7.1.2, with users created on both versions. Then I copied its eight users, hashes intact, into a fresh Laravel 13.33 app on PHP 8.5 and tried to log each one in. Seven of the eight logins threw RuntimeException: This password does not use the Bcrypt algorithm. The right password threw it, and so did a wrong one. WordPress has hashed passwords with bcrypt since 6.8, and Laravel uses bcrypt too, so this looks like it should just work. It fails for two separate reasons, and one of them never shows an error. If you only need the fix, it's two steps: import the rows with the query builder, then register a hasher that knows WordPress's formats. Laravel then replaces each user's hash with a Laravel bcrypt hash on their first login.",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://mozex.dev/blog/29-laravel-tests-fail-when-two-runs-overlap-even-with-parallel",
+      "title": "Laravel Tests Fail When Two Runs Overlap, Even With --parallel",
+      "description": "Whenever two test commands ran inside one of my projects at the same time, they failed, because one run would clear the database under the other. It happened especially when I asked a Claude Code session to hand work to sub-agents: each sub-agent ran the tests for its own change, the runs failed, and it became a loop of discovering the problem and running it again. For this post I reproduced it on a fresh Laravel app whose phpunit.xml points at MySQL, with 1,201 tests, 1,200 of them using RefreshDatabase. Run alone, before any fix, the suite passes in under a minute. I started php artisan test twice at the same moment, three times. All six runs failed 1,167 to 1,200 of their 1,201 tests, and each took 3.5 to 4.4 minutes. The fix is my package mozex/laravel-test-lanes. Install it with composer require mozex/laravel-test-lanes --dev and there's nothing else to set up. With it, those runs pass. Everything here ran on Laravel 13.33, PHP 8.5, PHPUnit 12.5 with ParaTest 7.20, and MySQL 8.4 o",
+      "date": "2026-09-30"
+    }
+  ]
+}

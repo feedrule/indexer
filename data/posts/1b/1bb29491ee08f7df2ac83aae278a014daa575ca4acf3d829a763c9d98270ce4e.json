@@ -1,0 +1,23 @@
+{
+  "url": "https://nihilok.github.io/atom",
+  "posts": [
+    {
+      "link": "https://blog.jarv.dev//reverse-engineering-a-legacy-nooie-camera",
+      "title": "Reverse-Engineering a Legacy Nooie Camera",
+      "description": "I bought a Nooie Cam 360 ( IPC100B ) five years ago when my son was a baby. For five years, it has been stuck behind the vendor’s Android app: useful for checking in from a phone, useless for everything else. Now that reverse engineering a proprietary protocol is fairly trivial, I finally decided to pull it into Home Assistant (and from there into Google Home and onto the TV). You spin up nooie-proxy , hit connect, and get code=1104 on create_session . Or, if it gets past session creation, it sits there for thirty seconds waiting on a WebRTC SdpOffer answer that never arrives. Oh, and if you logged in with the same Nooie account your phone uses, it just kicked your phone out of the app too. Welcome to The WebRTC Cliff . ltrgoddard/hass-nooie and ltrgoddard/nooie-proxy ( v0.3.1 ) are tidy, well-built tools for newer Nooie cameras that speak WebRTC ( aiortc + WebSocket signalling). They even include partial apeman.py and twofish.py scaffolding. But older hardware ( IPC100 , IPC100A , IPC",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://blog.jarv.dev//every-joplin-mcp-server-had-the-same-problem-so-i-wrote-one-in-rust",
+      "title": "Every Joplin MCP Server Had the Same Problem, So I Wrote One in Rust",
+      "description": "You open three terminal panes to run three concurrent agent sessions. Each session boots its configured MCP servers over stdio . Two seconds later, two of them are wedged waiting on the uv cache lock while the third spends a second and a half warming up a Python interpreter just to read a note from localhost. If you run a single agent at a time, uvx is lovely. The moment you run parallel sessions across Claude Code, Codex, and Antigravity ( agy ), every new session spawns its own uvx wrapper, contends on the same shared cache, and pays the Python startup tax before a single JSON-RPC byte crosses the wire. Previously, whenever I discovered this happening with uvx / npx servers, I had worked around it by running a shared launchd / systemd HTTP MCP server on port 8766 (or whatever) so multiple sessions could talk to one long-lived Python/Node process. It stopped the lock contention, at the cost of yet another daemon to keep alive, another port to manage, and another config divergence betw",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://blog.jarv.dev//the-edge-and-node-trap",
+      "title": "The Edge-and-Node Trap: Why Makefiles Were Never Meant for Tasks",
+      "description": "There is a particular flavour of quiet resignation that settles over an engineering team when someone types this into CI: make -j $( nproc ) all || make -j $( nproc ) all || make -j $( nproc ) all We laugh because it’s absurd. We keep typing it because it passes the build. And we keep using Make because of sheer institutional inertia. Thibaud recently published a crisp, surgical post titled The case against Makefiles . His thesis is deceptively simple: Make was built in 1976 for C code; modern build systems (like CMake, Meson, or Cargo) have superseded it for compilation; and for everything else, Make is an archaic, brittle square peg forced into a round hole. He is spot on. But looking closely at why Make breaks down in everyday developer workflows reveals something deeper about the tools we build—and where task runners need to go next. The Edge-and-Node Trap Thibaud nails Make’s fundamental architectural mistake in one sentence: Make describes the edges of the build graph, not the no",
+      "date": "2026-11-01"
+    }
+  ]
+}

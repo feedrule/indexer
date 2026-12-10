@@ -1,0 +1,23 @@
+{
+  "url": "https://giodicanio.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://giodicanio.com/2026/10/12/where-to-put-nodiscard-a-silent-trap-with-msvc/",
+      "title": "Where to Put [[nodiscard]]: A Silent Trap with MSVC!",
+      "description": "Consider the following C++ code snippet: static [[nodiscard]] int GetSomething() { return 64; } If you invoke this function like this: int main() { GetSomething(); } the code compiles successfully with MSVC! Even at warning level 4 (/W4, which I use on almost all my VC++ projects)! Why am I upset? Because in the above code I do discard the return value of GetSomething(), and even with the [[nodiscard]] attribute applied to the function, and compiling at /W4, the MSVC C++ compiler does not complain. I do want the compiler to complain in this case! Dear MSVC C++ compiler, speak up! Say something like: “Hey, you discarded the return value of GetSomething(), which is marked with the [[nodiscard]] attribute. Please fix your code.” The interesting thing is that, if you change the position of the [[nodiscard]] attribute, putting it before “static”, you get the expected warning: // Was: // static [[nodiscard]] int GetSomething() // // Now put [[nodiscard]] at the beginning of the line, // befo",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://giodicanio.com/2026/11/15/c-plus-plus-string-benchmark-stl-vs-atl-vs-custom-pool-allocator-2026-11-14/",
+      "title": "C++ String Benchmark: STL vs. ATL vs. Custom Pool Allocator",
+      "description": "“Looking-glass upon the wall, who is fastest of us all?” — A C++ string class would ask, paraphrasing Snow White. As you probably already know, there are quite a few different kinds of strings available in C++ . I was curious to compare the performance of Microsoft Visual Studio C++ STL string implementation versus ATL CString versus a custom string pool allocator . Basically, the pool allocator maintains a singly-linked list of chunks, and string memory is carved from each chunk just increasing a string character pointer . When there isn’t enough memory available in the current chunk to serve the requested allocation, a new chunk is allocated. The new chunk is safely linked to the previous chunk list maintained by the allocator object, and the memory for the requested string is carved from this new chunk. At destruction time, the linked list of chunks is traversed to properly release all the allocated memory blocks. Custom pool allocator You can find the complete compilable C++ implem",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://giodicanio.com/2026/09/11/the-c-plus-plus-20-s-u8-char8_t-fiasco/",
+      "title": "The C++20’s u8/char8_t Backward-Compatibility Fiasco",
+      "description": "There is a myth according to which every new C++ version is backward compatible with the older versions. While there is a common general trend to try and keep backward compatibility across different C++ versions, that’s not always the case. A “recent” example is provided by C++20’s u8 and char8_t . Consider the following C++ code snippet: // This function takes a UTF-8 string as input, // and does something with it. void DoSomething(const char* utf8Text); ... int main() { // A UTF-8 string literal auto s = u8\"Connie plus some UTF-8 stuff...\"; DoSomething(s); } The above code compiles successfully in C++17 mode. Now you want to be cool and update your language standard to C++20, because, you know, we are in 2026 Well, surprise, surprise…the same code will not compile in C++20 mode! Microsoft VC++ compilation error when switching to C++20 mode. The MSVC compiler complains with the following error message: ‘void DoSomething(const char *)’: cannot convert argument 1 from ‘const char8_t *’",
+      "date": "2026-09-11"
+    }
+  ]
+}

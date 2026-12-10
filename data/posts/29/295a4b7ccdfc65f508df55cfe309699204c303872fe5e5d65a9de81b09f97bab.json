@@ -1,0 +1,23 @@
+{
+  "url": "https://themaister.net/blog/feed/",
+  "posts": [
+    {
+      "link": "https://themaister.net/blog/2026/10/29/killing-what-cant-be-handled-putting-a-spaghetti-demon-to-eternal-rest/",
+      "title": "Killing what can’t be handled – putting a spaghetti demon to eternal rest",
+      "description": "The control flow graph structurizer in dxil-spirv has been a massive ballache and nasal demon for years now. I wrote about it at excruciating length many moons ago. The architecture of this implementation stood on shaky ground, ready to tumble over by the smallest game update or random horse magnifying game coming out (yes, really). I’ve been diligently fixing issues as they came up, but this was just fixing a leaky pipe by adding some scotch tape once a fortnight while anxiously awaiting the next game update to break my sanity. About a month ago, I finally reached the breaking point, with a shader so gnarly, so insane that it took several days to fix the bug. The shader was too large for graphviz to even render in finite time. And of course, once I fixed that, I got a “oh btw, here’s another insane monstrosity that doesn’t validate”. It’s a small miracle I have not crashed out completely yet. The biggest mistake was thinking that I could solve all problems at once in dxil-spirv, inclu",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://themaister.net/blog/2026/07/02/my-side-quest-measuring-input-latency-with-vk_ext_present_timing/",
+      "title": "My side quest measuring input latency with VK_EXT_present_timing",
+      "description": "There’s been two use cases I’ve been looking at recently where having an objective and accurate metric for input latency is important. One is the push for AMD_anti_lag support in Mesa (which I need to get around to reviewing) where we need solid objective data that it’s actually helping, and also for my streaming solution PyroFling, I want some hard objective data demonstrating where the milliseconds are going. I’ve been working on lots of plumbing in this area recently to hopefully help the ecosystem. We shouldn’t need weird hardware solutions to do this stuff. With VK_EXT_present_timing now being plumbed through the Linux driver stack, we have the API we need to do comparative analysis without too much fluff. The Vulkan layer I added a new layer to PyroFling repo here . I documented how it works there, but the basic gist is to read back a small region of the swapchain and compare that to a previous frame to compute a Mean Square Error (MSE) metric. When this error spikes significantl",
+      "date": "2026-07-02"
+    },
+    {
+      "link": "https://themaister.net/blog/2026/06/08/a-cute-little-trick-to-running-classic-iir-filters-on-the-gpu/",
+      "title": "A cute little trick to running classic IIR filters on the GPU",
+      "description": "In my previous behemoth post I mentioned the struggle of implementing a comb + notch filter that looked passable for analog composite video. The blurring effect of adding the notch with FIR filtering was far too great, and there’s no way TVs at the time did it that way. Nagging issues like these haunt me until I solve it, and I started experimenting with IIR filtering since it’s one of those topics I never really explored on GPUs, due to it being very GPU unfriendly. A notch IIR biquad filter is extremely effective on paper, and there has to be a way to do it well in parallel. A biquad IIR This is the building block of a ton of audio filters out there, since they can easily model classic analog filters and are easy to tweak parametrically. In the Z plane they have two zeroes and two poles: // Z is a complex number representing where frequency response hits 0. // P is a complex number representing a pole // where the frequency response hits infinity (or pure resonance). // Frequency res",
+      "date": "2026-06-08"
+    }
+  ]
+}

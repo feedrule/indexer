@@ -1,0 +1,23 @@
+{
+  "url": "https://anandnalya.com/feed/",
+  "posts": [
+    {
+      "link": "https://anandnalya.com/2026/01/stage-level-job-pipelining-in-apache-spark-a-deep-dive/",
+      "title": "Stage-Level Job Pipelining in Apache Spark: A Deep Dive",
+      "description": "How we improved TracksETL throughput by understanding Spark’s execution model Introduction Back in 2018, we migrated TracksETL (one of the largest ETL job) from Hive to Spark to handle our exploding event volumes. At that time, we processed around 2.28 billion events monthly. Fast forward to today, and we’re processing over 15 billion events — a 6x increase. Throughout this growth, our Spark-based ETL has continued to perform well, largely thanks to an optimization we implemented: stage-level job pipelining . In this post, I’ll walk through the evolution of our job scheduling strategy, from naive sequential processing to a sophisticated stage-aware pipelining approach that maximizes cluster utilization. Understanding the Problem TracksETL processes event data by day partitions. Due to data volume, we can’t process all days simultaneously — each day becomes a separate Spark job within a single application. A typical job has three distinct stages: READ – Read from HDFS (etl_events, prod_",
+      "date": "2026-01-13"
+    },
+    {
+      "link": "https://anandnalya.com/2017/09/async-is-better-than-sync/",
+      "title": "Async is better than sync",
+      "description": "Joining any new company is always a learning opportunity. When I started working at Automattic, it was a great learning opportunity for me as I had never worked fully remote earlier. The most important thing that I learned during my first month at Automattic is that async communications is often times much better than sync communication . Before joining Automattic, emails were the the only async communication that I did during as part of my job. But I avoided it as much as I could. This was probably because most of the email interfaces/clients are not designed for dialogue with multiple person. I always preferred going to meetings instead of discussing things through email. Even though meetings worked, it was difficult to get everyone in the same room on a short notice and then, there was also the overhead of keeping minutes of meeting and sending it as an email to everyone involved. As I started working at Automattic, sync discussions were possible with my team but not very convenient",
+      "date": "2017-09-13"
+    },
+    {
+      "link": "https://anandnalya.com/2016/06/debugging-a-spark-issue/",
+      "title": "Debugging a Spark issue",
+      "description": "While working on GraphFrames in pyspark, we encountered a ExecutorLostFailure exception. Following is the pyspark script: from __future__ import print_function import os import graphframes import pyspark import pyspark.sql.functions as F import pyspark.sql.types as T import re from pyspark.sql.window import Window def graph_coalesce(g, numPartitions): return graphframes.GraphFrame( g.vertices.coalesce(numPartitions), g.edges.coalesce(numPartitions) ) def load_graphframe(sqlContext, dir_name, numPartitions=None): fn_vertices = os.path.join(dir_name, 'vertices.parquet') fn_edges = os.path.join(dir_name, 'edges.parquet') vertices = sqlContext.read.parquet(fn_vertices) edges = sqlContext.read.parquet(fn_edges) ret = graphframes.GraphFrame(vertices, edges) if numPartitions is not None: ret = graph_coalesce(ret, numPartitions) return ret def getOrCreateSparkContext(conf=None): # Based on # <a href=\"https://href.li/?http://www.eecs.berkeley.edu/~jegonzal/pyspark/_modules/pyspark/context.html\"",
+      "date": "2016-06-13"
+    }
+  ]
+}

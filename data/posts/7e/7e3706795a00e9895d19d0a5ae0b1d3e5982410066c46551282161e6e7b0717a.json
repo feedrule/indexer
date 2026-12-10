@@ -1,0 +1,23 @@
+{
+  "url": "https://www.johnmaguire.me/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.johnmaguire.me/blog/ipv6-is-not-insecure-because-it-lacks-nat/",
+      "title": "IPv6 is not insecure because it lacks a NAT",
+      "description": "I recently saw a discussion where someone argued that IPv4 is more secure than IPv6 because \"the NAT-by-default of IPv4 effectively means that I get the benefit of a default-deny security strategy.\" This is a common misconception that I think is worth addressing. The fundamental issue here is conflating NAT (Network Address Translation) with security. NAT isn't actually a security feature—it's an address conservation mechanism that became necessary because we ran out of IPv4 addresses. (Although it is totally possible to use a NAT with IPv6 too!) NAT allows multiple devices on a home network to share a single IP address on the public Internet by rewriting the destination IP of a packet based on its destination port. It chooses a new destination IP based on the \"port mappings\" or \"port forwards\" configured by the network admin. The consequence of this is that when receiving inbound traffic to a NAT'd IP, packets with an unexpected destination port (one which has not been forwarded) will",
+      "date": "2026-01-20"
+    },
+    {
+      "link": "https://www.johnmaguire.me/blog/uncrop-ricoh-gr-iii-photos/",
+      "title": "How to uncrop Ricoh GR III, IIIx, and IV photos",
+      "description": "If you own a Ricoh GR camera then you may know about crop mode—a mode which allows you to treat the built-in lens a bit as though you had three lenses of different focal lengths by cropping the sensor's image in to one of two predefined fields of view. This can be a big help when framing a shot you plan to crop anyway, but occasionally I've found myself wishing I could recover a wider field of view than the crop mode captured. This is possible! The GR always records data from across the entire sensor—even when crop mode is enabled. The crop is simply embedded as a property of the image's EXIF data. So, you can use the following exiftool commands at the terminal to recover the edges: exiftool -DefaultCropOrigin=\"5 6\" R0004690.DNG exiftool -DefaultCropSize=\"6000 4000\" R0004690.DNG Actually, the cameras record a little more information than is visible even in the native crop. You can access these pixels via the following: exiftool -DefaultCropOrigin=\"0 0\" R0004690.DNG exiftool -DefaultCro",
+      "date": "2025-02-25"
+    },
+    {
+      "link": "https://www.johnmaguire.me/blog/camera-connection-issues-with-android-vpns/",
+      "title": "Why Android apps can't talk to your camera when you're connected to a VPN",
+      "description": "TL;DR: When connected to a VPN app, such as Nebula, WireGuard, or Tailscale, apps designed to download photos from a camera (or otherwise interact with offline WiFi networks) may be unable to access the device's network. Some VPN apps offer the ability to exclude those apps from the VPN—otherwise, the only workaround is to temporarily disconnect from the VPN when using them. As a software engineer working on mesh overlay networks (aka VPNs) I typically have a VPN connected on my Android phone—a Google Pixel. I also like taking photos, and over the years I have owned cameras from a variety of brands, including Sony, Fujifilm, Ricoh, and GoPro. In every camera brand's forums, the same complaints about the phone app used for downloading pictures crop up in various ways: poor UX, poor performance, or finicky file transfers. I personally found Ricoh's Image Sync app to be so unreliable that I eventually wrote my own Android app . But I have noticed one constant issue among camera brands, an",
+      "date": "2025-01-09"
+    }
+  ]
+}

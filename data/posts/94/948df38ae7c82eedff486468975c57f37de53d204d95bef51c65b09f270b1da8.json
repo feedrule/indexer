@@ -1,0 +1,23 @@
+{
+  "url": "https://boostedcpp.net/feed/",
+  "posts": [
+    {
+      "link": "https://boostedcpp.net/2026/08/06/neoclassical-c-2-exploring-input-output-segmented-algorithms/",
+      "title": "Neoclassical C++ (2): Exploring input-output segmented algorithms",
+      "description": "From one segmented range to two In the first installment of this series we revisited Matt Austern’s Segmented Iterators and Hierarchical Algorithms paper and measured what a modern compiler can do when a single-range, single-pass algorithm ( find , fill , count , for_each , …) is decomposed into per-segment flat loops. The results were encouraging: once the per-element block-boundary check disappears from the inner loop, auto-vectorisers wake up and speedups of 3×-6× (with 17× corner cases) appear on small trivially-comparable types. This second installment moves one step up in difficulty: algorithms that read from one range and write to another one, such as copy , copy_n , copy_if , remove_copy , remove_copy_if , swap_ranges and transform . Now there are two ranges in play and each of them may be segmented, may be flat, or both at the same time. The good news is that the two ranges are independent: the input walks forward, the output walks forward, and neither influences the shape of",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://boostedcpp.net/2026/05/18/neoclassical-c-segmented-iterators-revisited-1/",
+      "title": "Neoclassical C++: segmented iterators revisited (1)",
+      "description": "Introduction to segmented iterators The legendary STL library has been an inspiration in the development of the C++ language and libraries. The understanding of the concepts and code developed by Stepanov, Lee, Musser, Austern, etc. is a treasure trove for any C++ programmer. Stepanov’s core claim was that abstraction should have near-zero overhead. He argued that generic programming, done correctly, should not impose a noticeable runtime cost ( abstraction penalty ) compared to hand-written specialized code. This was not just a hope but a design principle of the STL. Following this philosophy, in 2000 Matt Austern published the paper Segmented Iterators and Hierarchical Algorithms . The paper’s core argument was that many data structures are naturally segmented (e.g. deque ), and generic algorithms that ignore that feature — treating every data structure as a uniform range of elements — are unnecessarily inefficient. A new kind of iterator abstraction, in which segmentation is explici",
+      "date": "2026-05-18"
+    },
+    {
+      "link": "https://boostedcpp.net/2026/03/30/deque/",
+      "title": "Inside Boost.Container: comparing different deque implementations",
+      "description": "Many C++ developers have used std::deque , and most assume all implementations are roughly equivalent. In practice, they differ quite a bit. The three major standard library implementations — libc++ (Clang/LLVM), libstdc++ (GCC), and Microsoft STL (Visual Studio) — each make different design choices about block sizes, iterator layout, map management, and memory reclamation. Boost.Container 1.90 adds a fourth option with a recently rewritten implementation that improves performance and reduces significantly the size of an empty deque. The common architecture All four implementations share the same high-level idea: a map (an array of pointers) pointing to fixed-size blocks , each holding a contiguous chunk of elements. This two-level indirection is what gives deque its characteristic properties — O(1) push at both ends without invalidating references. The differences are in how each library manages those blocks. Internal data structure diagrams The key differences lie in how each impleme",
+      "date": "2026-03-30"
+    }
+  ]
+}

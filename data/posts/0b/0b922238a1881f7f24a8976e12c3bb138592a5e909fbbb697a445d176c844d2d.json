@@ -1,0 +1,23 @@
+{
+  "url": "https://x86.lol/feed.xml",
+  "posts": [
+    {
+      "link": "https://x86.lol/generic/2025/12/19/polyglot.html",
+      "title": "Polyglot NixOS: The Same Disk Image for All Architectures",
+      "description": "Recently a colleague mentioned building NixOS images that run unchanged on multiple architectures. Given the past adventures on this blog with systemd-repart and cross-compiling NixOS , I decide to give this a go. tl;dr You can find a quick’n’dirty implementation here . Check the repo for details on how to build and run it. So do we want to do: We want to build one disk image that boots on x86_64, ARM AArch64, and RISC-V 64-bit. We limit ourselves here to UEFI platforms, which makes this pretty straight forward. From a high-level we need to: Have a NixOS configuration. Build the system closure for each target. Throw everything into one /nix/store partition. Populate the ESP to boot the right closure depending on the architecture. All of this is surprisingly straight-forward. The ESP has architecture-dependent default filenames for what the firmware should boot, given no other configuration. This means we can build an UKI per architecture and drop it at the right place in the ESP ( /EFI",
+      "date": "2025-12-19"
+    },
+    {
+      "link": "https://x86.lol/generic/2025/08/10/change-monitoring.html",
+      "title": "Quick and Dirty Website Change Monitoring",
+      "description": "Let’s say, you need to monitor a website for changes and you really don’t have a lot of time to set things up. Also solving the problem with money using services, such as changedetection.io or visualping.io , have failed you, because their accesses are probably filtered out. I’ve come up with the following scrappy solution. First, I want to get push notifications to my phone. So I installed simplepush on my phone. There are a couple of these services, this was just the first I found and it works well. I have a couple of Linux servers. So I just logged in to one, installed ntfy and the Links text-based web browser (probably links2 in your package manager). Configure ntfy with your simplepush key: # ~/.config/ntfy/ntfy.yml backends : - simplepush simplepush : key : 12345 Afterwards, you can just dump the website to a text file with Links and send a push notification to your phone when something changes: #!/usr/bin/env bash # By starting without old.txt, we get a notification when we star",
+      "date": "2025-08-10"
+    },
+    {
+      "link": "https://x86.lol/generic/2025/01/30/microkernels.html",
+      "title": "FOSDEM Edition: Thoughts on the Microkernels",
+      "description": "It’s FOSDEM time! I have fond memories of the Microkernel and Component-based OS devroom in particular. It’s a fun meetup of extremely skilled low-level software engineers. This year I cannot attend, so it’s a good time to ramble reflect on it. Some Background The community around this devroom has one epicenter in Dresden, where many of us met at the Operating Systems Group at the university. Dresden has a lively systems community, and microkernel enthusiasts are a big part of it. For a large part of my professional life, I was working on microkernel-based systems, too. Microkernel -based systems are appealing. They result naturally, if you take the idea of Least Privilege to its logical end. They also arise naturally, if you architect an operating system in a rigorously modular fashion. On paper systems based on microkernels promise clean architecture and extremely secure systems due to a tiny Trusted Computing Base . In reality, despite the conceptual advantages, the microkernel-base",
+      "date": "2025-01-30"
+    }
+  ]
+}

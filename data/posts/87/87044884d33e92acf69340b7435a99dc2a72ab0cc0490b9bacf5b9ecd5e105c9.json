@@ -1,0 +1,23 @@
+{
+  "url": "https://cocomelonc.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://cocomelonc.github.io/malware/2026/12/06/malware-cryptography-49.html",
+      "title": "Malware and cryptography 49 - encrypt/decrypt payload with Paillier. Simple C example.",
+      "description": "﷽ Hello, cybersecurity enthusiasts and white hackers! In part 48 , I used the Number Theoretic Transform to transform and restore the payload. This time I use Paillier, a public-key encryption scheme with an interesting property: two ciphertexts can be multiplied to produce an encryption of the sum of their plaintexts. I encrypt the usual x64 Meow-meow! MessageBox payload byte by byte, decrypt it, and run the recovered payload in the Windows “malware”. Paillier cryptosystem Paillier’s public key is n and g ; the private key contains lambda and mu . The original scheme is described in Public-Key Cryptosystems Based on Composite Degree Residuosity Classes . For this small example, I use the simple primes p = 17 and q = 19 : \\[n = pq = 323, \\qquad n^2 = 104329.\\] The private exponent is: \\[\\lambda = \\operatorname{lcm}(p-1,q-1) = \\operatorname{lcm}(16,18) = 144.\\] I choose g = n + 1 = 324 . Define: \\[L(u) = \\frac{u-1}{n}.\\] For these parameters: \\[L(g^\\lambda \\bmod n^2) = 144, \\qquad \\mu =",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://cocomelonc.github.io/malware/2026/11/30/malware-cryptography-48.html",
+      "title": "Malware and cryptography 48 - transform and recover payload via Number Theoretic Transform. Simple C example.",
+      "description": "﷽ Hello, cybersecurity enthusiasts and white hackers! In the previous part 47 , I encrypted and decrypted payload with Trivium. As usual, exploring various crypto algorithms and transformations, I decided to check what would happen if we apply another trick to encrypt/decrypt the payload. I apply the Number Theoretic Transform (NTT) to the same 313 bytes. Number Theoretic Transform The NTT is a discrete Fourier transform over a finite field. It replaces complex arithmetic with integer arithmetic modulo a prime number. That makes the forward and inverse calculations exact: there are no floating-point coefficients to round. For a block of N values and a primitive N th root of unity \\(\\omega\\) modulo \\(p\\), the forward transform is: \\[X_k = \\sum_{j=0}^{N-1} x_j \\omega^{jk} \\pmod p.\\] The inverse transform is: \\[x_j = N^{-1} \\sum_{k=0}^{N-1} X_k \\omega^{-jk} \\pmod p.\\] I use \\(N=256\\), \\(p=257\\) and \\(\\omega=3\\). The value 3 has order 256 modulo 257 : \\(3^{256} \\equiv 1 \\pmod{257}\\) and \\(",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://cocomelonc.github.io/malware/2026/11/26/malware-cryptography-47.html",
+      "title": "Malware and cryptography 47 - encrypt/decrypt payload via Trivium. Simple C example.",
+      "description": "﷽ Hello, cybersecurity enthusiasts and white hackers! In part 46 , I used a small neural model to distinguish reduced-round Speck outputs. In this post I return to payload encryption/decryption research and implement Trivium, a synchronous stream cipher, in C. The payload is the usual x64 Meow-meow! MessageBox shellcode. Trivium Trivium is a lightweight synchronous stream cipher designed by Christophe De Cannière and Bart Preneel. Trivium keeps a 288-bit state split across three shift registers of 93 , 84 and 111 bits. Its key and initialization vector are each 80 bits. Initialization clocks the state 1152 times before the cipher produces keystream. The original Trivium specification describes the state update and the eSTREAM byte ordering used here. For each output bit, the cipher reads taps from the three registers, XORs them to produce one keystream bit, then updates one bit in each register. The state update uses XOR and AND operations. In the C implementation, state[0] corresponds",
+      "date": "2026-11-26"
+    }
+  ]
+}

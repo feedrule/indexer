@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.melashri.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.melashri.net/posts/mdiff-introduction/",
+      "title": "Introducing mdiff, a code review app",
+      "description": "I built mdiff because I wanted to open a repository from the Dock and read its diff in a window of its own. I use it for merge requests on CERN GitLab and for local work on my own tools. The example here is a real fix in Nida, the Go program that builds this blog. The fix made a stylesheet and an HTML preload point to the same font file. The Nida patch reopened in mdiff, with a local note asking the test to check the hash of the rewritten CSS. Following the fix through the diff Nida gives assets filenames that contain a hash of their contents. It used to rewrite the asset URLs in HTML while leaving the URLs inside CSS untouched. If a page preloaded a font, the HTML pointed to its hashed name and the CSS still requested the plain name. The browser could download two copies of the same font. I reopened the stylesheet fingerprinting fix in a local checkout. In internal/pipeline/pipeline.go , the change replaces the call to fingerprintCompiled with holdCompiled . That tells me where the or",
+      "date": "2026-11-05"
+    },
+    {
+      "link": "https://blog.melashri.net/micro/weak-passwords/",
+      "title": "The password you set while debugging",
+      "description": "One easy security mistake you can do while developing is when you are debugging, ie local database or a service that needs a password to setup. The following usually happens, your attention is on the bug or the problem, so you type something like password and admin for the credentials. Of course your idea is that you will replace that later. Your docker-compose.yml file will be in a good shape for production after all. But sometimes, later doesn't come at all. This is not a knowledge problem, you probably know that a weak passwords are dangerous. But your mental model and state is super focused for getting back into the task in hand, and choosing a good password quickly seems like a detour from this focus. This can be said also about your port being available in your docker-compose.yml sand saying, I will comment or remove the port part once I setup the TLS termination later. The problem is that usually you get to fix the problem, then you are happy and want now to move into production",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://blog.melashri.net/posts/bitwarden-fiasco/",
+      "title": "Moving my passwords off Vaultwarden before I have to",
+      "description": "My passwords live on a server I run, and they only work because Bitwarden's apps still accept it. The server runs Vaultwarden, an unofficial replacement for Bitwarden's own server. Bitwarden said the store apps would switch to its commercially licensed builds. Nothing had broken, but I'd waited out a slow change like this before with MinIO. This time I wanted to choose where my passwords went. For years I've tried to spread the few services I rent across different companies. So it's a little awkward that I'm leaning toward Proton Pass, from the company that already has my mail and my VPN. Almost everything else runs on servers I own. When one of them breaks, I'm usually the one who broke it and always the one who fixes it. The part of Vaultwarden I depend on For those who don't know, Vaultwarden is a Rust server that reimplements the API the Bitwarden apps call. Login goes through an identity endpoint, sync and everything else go through the API, and a websocket pushes live updates to",
+      "date": "2026-10-11"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "http://giovanni.curlybrackets.it/atom.xml",
+  "posts": [
+    {
+      "link": "http://giovanni.curlybrackets.it/sdl-adventure-game/2026/07/23/deterministic-headless-test.html",
+      "title": "Removing wall-clock flakiness from a scripted playthrough test",
+      "description": "This post was written with AI assistance. Vania Volpe is a small point-and-click adventure written in C99 and SDL2. Its main gameplay gate in CI is a headless scripted playthrough: a test harness brings the game up with SDL’s offscreen video driver and a dummy audio driver, replays a fixed sequence of taps and waits, and asserts that the expected dialogue lines were spoken, in order. The script lives in a single JSON file that both the native C test and a Puppeteer browser test consume. This post describes a flaky failure in that test, its root cause, and the fix. The symptom The native test intermittently failed one dialogue assertion — Il salvagente e' sull'albero (“the float is on the tree”) — roughly one run in three, passing again on re-run with no code change. Because the failure was nondeterministic, it could turn CI red on any pull request regardless of what that pull request changed. It first appeared on a change whose diff only touched rendering and therefore could not affect",
+      "date": "2026-07-23"
+    },
+    {
+      "link": "http://giovanni.curlybrackets.it/sdl-adventure-game/2026/07/20/declarative-scenes.html",
+      "title": "Declarative scenes: a data-driven approach to scene assets",
+      "description": "This post was written with AI assistance. This post describes a change to how scenes in the game declare and use their assets. The work was specified in SCENES.md and tracked in issue #129, and it landed in five separate pull requests. The goal was to reduce the amount of per-scene framework code by moving it into the engine, so that a scene declares data plus a small number of behavior functions and the framework owns loading, updating, rendering, freeing, and input dispatch. Background The game is built from scenes. Each scene implements a callback struct defined in scene.h : init , load_media , process_input , update , render , deinit , on_scene_active , and on_scene_inactive . A Game runs the current Adventure , which is an ordered table of scenes. Before this change, a scene contained two kinds of code: A description of the scene: which objects exist, where they are, which interactions they support, and how state changes. Framework plumbing: creating animation objects, loading the",
+      "date": "2026-07-20"
+    },
+    {
+      "link": "http://giovanni.curlybrackets.it/sdl-adventure-game/2026/07/18/building-the-game-for-android.html",
+      "title": "Building the Game for Android",
+      "description": "This post was written with AI assistance. The game now builds as a native Android app. make android produces a debug-signed APK you can install directly on a phone, and a GitHub Actions workflow builds one on every push to main and uploads it as a downloadable artifact. Same C code, no web view involved: the NDK compiles the exact sources the desktop build uses into a shared library, and SDL’s stock SDLActivity loads it and calls SDL_main . Why the port was one #ifdef SDL2 treats Android as a first-class platform, so the question was never “can it run” but “how much of the code assumes a desktop”. The answer turned out to be: one function. The desktop main wrapper is now skipped on Android — SDLActivity calls SDL_main itself — and that is the entire diff to the game. Three properties the code already had did the heavy lifting: Every file read goes through SDL. Images, audio, fonts, and the animation/walk-mask/lip-sync sidecars are all loaded with SDL_LoadFile or SDL_RWFromFile , never",
+      "date": "2026-07-18"
+    }
+  ]
+}
