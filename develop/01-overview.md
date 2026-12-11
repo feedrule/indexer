@@ -7,7 +7,7 @@ listed and where they come from are in the [README](../README.md); these files d
 2. [Inputs](02-inputs.md): curated lists and submissions
 3. [Proposals](03-proposals.md): feeds that survived from an old crawl
 4. [Checking](04-checking.md)
-5. [Published lists](05-publishing.md), and the statistics page
+5. [Publishing](05-publishing.md): the data files, the site, search and statistics
 6. [Other pipelines](06-other-pipelines.md): cleanup, sentence clusters, undo, drop-tables
 7. [Deployment](07-deployment.md): GitHub Actions and Supabase
 8. [Data model](08-data-model.md)
