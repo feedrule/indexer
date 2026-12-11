@@ -210,9 +210,9 @@ def render_topic_page(
     total = len(topic.feeds)
     rows = [_row(f, topic.name, published or {}) for f in topic.feeds[:PAGE_ROWS]]
     return _env.get_template("topic.html").render(
-        title=f"{total:,} active {topic.name} RSS feeds",
+        title=f"{topic.name} blogs and RSS feeds ({total:,} active)",
         description=(
-            f"{total:,} working RSS and Atom feeds about {topic.name}, newest posts first."
+            f"{total:,} active blogs and RSS feeds about {topic.name}, newest posts first."
             " Download them as OPML, or get any of them by email."
         ),
         canonical=f"{site_url}topic/{topic.slug}/",
@@ -275,9 +275,10 @@ def render_index(
     feeds' previews from `data_url` and their posts files (for excerpts) from `posts_url`."""
     entries = [(t.name, t.slug, len(t.feeds)) for t in topics]
     return _env.get_template("index.html").render(
-        title="Active RSS feeds, by topic",
+        title="RSS feed directory: active feeds by topic",
         description=(
-            f"{total:,} working RSS and Atom feeds in {len(topics):,} topics, checked regularly."
+            f"A directory of {total:,} working RSS and Atom feeds in {len(topics):,} topics,"
+            " checked regularly."
             " Download them as OPML, or get any of them by email."
         ),
         canonical=site_url,

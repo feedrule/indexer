@@ -1,4 +1,4 @@
-# Feedrule Indexer
+# Feedrule: a directory of active RSS feeds
 
 Tens of thousands of RSS and Atom feeds, sorted by topic, that are **still alive**. Every feed is
 re-checked about every two weeks, and only feeds that work and have posted in the last year are
