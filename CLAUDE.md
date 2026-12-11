@@ -7,10 +7,10 @@ A self-maintaining directory of RSS/Atom feeds: collect feed URLs (curated lists
 Common Crawl), check them regularly and securely, and publish the active ones by topic.
 
 - README.md: for people looking for feeds (ends with a brief "How it works").
-- DEVELOP.md: the technical documentation, with the details behind every rule here. No duplication
-  between README and DEVELOP.
+- develop/: the technical documentation (`NN-*.md`, one file per topic), with the details behind
+  every rule here. No duplication between README and develop/.
 - SPEC.md: the output's files and fields, for developers who want to fetch the data (API-like)
-- This file: the rules to respect when changing code. Keep it short. Details go in DEVELOP.md and
+- This file: the rules to respect when changing code. Keep it short. Details go in develop/ and
   history goes in git, not here.
 
 ## State
@@ -96,7 +96,7 @@ Don't change, undo or work around any of these without asking the user.
 - Common Crawl inputs: source = the WAT file URL, license `LicenseRef-CommonCrawl-ToU`
   (ranked last). No WAT download retries and no feed check retries.
 
-**Proposals** (details: DEVELOP.md "Proposals")
+**Proposals** (details: develop/03-proposals.md)
 
 - Proposals were initially named "survivors".
 - When the user asks you to review a proposal
@@ -106,7 +106,7 @@ Don't change, undo or work around any of these without asking the user.
   which just looks at the `score` and `accept` fields.
   Do not re-run the TF-IDF and a numpy logistic regression code unless the user confirms first.
 - For unit tests, use a fake reviewer, never Claude.
-- The proposal filters and URL rules are listed in DEVELOP.md.
+- The proposal filters and URL rules are listed in develop/03-proposals.md.
 - Proposal score: Each feed in the proposal using TF-IDF and a numpy logistic regression,
   which is trained on past decisions on proposals defined in `training.toml`
 - The score is not enough to filter out feeds, but it is useful for sorting the feeds within
@@ -158,7 +158,7 @@ Don't change, undo or work around any of these without asking the user.
 
 ## Stack and conventions
 
-- Layout: DEVELOP.md "Development". `cli/` has one module per command (`NAME`, `HELP`,
+- Layout: develop/10-development.md. `cli/` has one module per command (`NAME`, `HELP`,
   `add_arguments`, `run`), and commands stay thin. `db/` holds all SQL (`sql/`, one statement per
   file). `db/models.py` must match the schema (a test checks it). `proposals/wat.py` and
   `search.py` import nothing from indexer. `text/` has no RSS and no database.
@@ -207,7 +207,7 @@ Don't change, undo or work around any of these without asking the user.
 9. Feed text given to an LLM (proposal review) goes to a model with no tools; its answer is
    untrusted and only edits accept/learn/reason lines, all or nothing.
 
-## Schema (details in DEVELOP.md)
+## Schema (details in develop/08-data-model.md)
 
 - `inputs`: url PK, source, source_license, first_seen_at, last_checked_at.
 - `runs`: id, started_at, finished_at.
