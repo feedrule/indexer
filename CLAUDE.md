@@ -158,7 +158,7 @@ Don't change, undo or work around any of these without asking the user.
 
 ## Stack and conventions
 
-- Layout: develop/10-development.md. `cli/` has one module per command (`NAME`, `HELP`,
+- Layout: develop/09-development.md. `cli/` has one module per command (`NAME`, `HELP`,
   `add_arguments`, `run`), and commands stay thin. `db/` holds all SQL (`sql/`, one statement per
   file). `db/models.py` must match the schema (a test checks it). `proposals/wat.py` and
   `search.py` import nothing from indexer. `text/` has no RSS and no database.
@@ -207,7 +207,7 @@ Don't change, undo or work around any of these without asking the user.
 9. Feed text given to an LLM (proposal review) goes to a model with no tools; its answer is
    untrusted and only edits accept/learn/reason lines, all or nothing.
 
-## Schema (details in develop/08-data-model.md)
+## Schema (details in develop/07-data-model.md)
 
 - `inputs`: url PK, source, source_license, first_seen_at, last_checked_at.
 - `runs`: id, started_at, finished_at.

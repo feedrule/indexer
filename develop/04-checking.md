@@ -3,7 +3,7 @@
 Checking is how the index knows which feeds are alive. The `check` workflow runs every few hours.
 Each run picks the inputs that have waited longest since their last check (never-checked ones
 first), fetches them, and records the result in `health_checks`. A parsed feed also updates its
-row in `feeds`, including its languages and topics (see [Data model](08-data-model.md)).
+row in `feeds`, including its languages and topics (see [Data model](07-data-model.md)).
 
 Every check is recorded, success or failure, and moves the URL to the back of the queue. So runs
 work through all inputs before revisiting any, and a feed that keeps failing still gets tried on
@@ -12,7 +12,7 @@ schedule. A URL checked very recently is never picked again right away.
 ## What a check does
 
 1. Fetch the feed with the guarded fetcher, which only connects to public addresses and enforces
-   strict limits (see [Security model](09-security.md)).
+   strict limits (see [Security model](08-security.md)).
 2. Parse it as RSS or Atom, and read the title, the site, the newest item's date and a few recent
    posts.
 3. Work out the languages and, for English feeds, the topics.

@@ -75,7 +75,7 @@ answer can't be read, the file is left untouched.
 
 Each proposed feed has a `score` from a small text classifier trained on past reviews, and the file
 lists the best first. The score only orders the feeds and never drops one. Retrain it by hand
-(`train.yml`) after merging reviews; see "Proposal filter" in [Data model](08-data-model.md).
+(`train.yml`) after merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 
 ## Running it locally
 
