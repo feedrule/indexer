@@ -99,9 +99,10 @@ Don't change, undo or work around any of these without asking the user.
 **Proposals** (details: develop/03-proposals.md)
 
 - Proposals were initially named "survivors".
-- When the user asks you to review a proposal
-  use `uv run indexer review FILE --save-answer haiku-answer.txt`.
-  Do not burn tokens on more advanced models. Feeds can be large.
+- When the user asks you to review a proposal, run `uv run indexer review-cycle FILE` in a
+  checkout of its branch: Haiku reviews every feed, then Opus double-checks Haiku's accepts and
+  the rejects with the highest `score`, each pass committed and pushed to that branch.
+  Do not review with models by hand, and do not burn tokens on other models. Feeds can be large.
 - When the user asks you to measure the AUC of a reviewed proposal, use `scripts/proposal_auc.py`,
   which just looks at the `score` and `accept` fields.
   Do not re-run the TF-IDF and a numpy logistic regression code unless the user confirms first.
@@ -111,10 +112,6 @@ Don't change, undo or work around any of these without asking the user.
   which is trained on past decisions on proposals defined in `training.toml`
 - The score is not enough to filter out feeds, but it is useful for sorting the feeds within
   a proposal.
-- When asked to double-check a review using Opus, check the first 100 characters of each post in the accepted
-  feed. Read more characters only when the first 100 chars are not enough to decide.
-  Also, use the same approach to check the rejects assigned the highest `score` by the logistic
-  regression model. Those are cases where Haiku and the logistic regression model disagree.
 
 **Checking**
 - Future item dates (more than `feed.FUTURE_MARGIN`, 1 day, ahead) are ignored, not
