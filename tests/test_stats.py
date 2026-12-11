@@ -124,7 +124,7 @@ def test_stats_numbers(output: Path) -> None:
     assert dated["indexed"] == {"oldest": "2026-11-02", "newest": "2026-12-01"}
     write_stats(out, dated, site_url=SITE, data_url=DATA)
     html = (out / "docs" / "stats" / "index.html").read_text()
-    assert "<p>Checked between 2026-11-02 and 2026-12-01.</p>" in html  # the footer
+    assert "<p>Checked between 02-NOV-2026 and 01-DEC-2026.</p>" in html  # the footer
     sized = compute(
         db_stats(database_bytes=250_000_000, table_bytes=[("health_checks", 200_000_000)]),
         out,

@@ -528,7 +528,8 @@ is missing). Export lists the page in the sitemap and links it from
 every page's links (`base.html`: GitHub, Feedrule, Statistics, API, Dataset, written once and shown
 in the top bar on wide screens, under a script-free Menu (`<details>`) with what each is on narrow ones).
 Every page's footer gives the oldest and newest of the listed feeds' latest
-checks, whatever their outcome ("Checked between", UTC dates; `inputs.last_checked_at`): a feed
+checks, whatever their outcome ("Checked between 02-NOV-2026 and 01-DEC-2026": UTC dates;
+`stats.json` keeps them as YYYY-MM-DD; `inputs.last_checked_at`): a feed
 that keeps failing is still tried on schedule, so it cannot hold the oldest date back for up to
 `success_days`, but its published data is from its last successful check. Export takes them
 from the listed feeds, and `indexer stats` from `stats_indexed.sql` (the same rule, so it takes

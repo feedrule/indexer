@@ -78,6 +78,16 @@ _env = Environment(
     keep_trailing_newline=True,
 )
 _env.filters["num"] = lambda n: f"{n:,}"
+MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+
+
+def short_date(iso: str) -> str:
+    """'2026-11-02' -> '02-NOV-2026': no locale, so every build writes the same text."""
+    year, month, day = (int(p) for p in iso.split("-"))
+    return f"{day:02d}-{MONTHS[month - 1]}-{year}"
+
+
+_env.filters["short_date"] = short_date
 _env.policies["json.dumps_kwargs"] = {"separators": (",", ":")}  # compact topic list
 _env.globals.update(
     icon=ICON,

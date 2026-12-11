@@ -746,9 +746,14 @@ def test_footer_gives_the_listed_feeds_check_dates(tmp_path: Path) -> None:
     write_output(tmp_path / "o", feeds, top=None, generated=NOW, success_days=180, item_years=5)
     for page in ("index.html", "topic/rust/index.html", "api/index.html"):
         html = (tmp_path / "o" / "docs" / page).read_text()
-        assert "<p>Checked between 2026-11-02 and 2026-12-01.</p>" in html, page
+        assert "<p>Checked between 02-NOV-2026 and 01-DEC-2026.</p>" in html, page
     write_output(tmp_path / "o", feeds[1:], top=None, generated=NOW, success_days=180, item_years=5)
-    assert "<p>Checked on 2026-12-01.</p>" in (tmp_path / "o" / "docs" / "index.html").read_text()
+    assert "<p>Checked on 01-DEC-2026.</p>" in (tmp_path / "o" / "docs" / "index.html").read_text()
+    years = [datetime(2025, 12, 30, tzinfo=UTC), datetime(2026, 1, 2, tzinfo=UTC)]
+    feeds = [replace(feed(n, "rust"), last_checked_at=c) for n, c in enumerate(years)]
+    write_output(tmp_path / "o", feeds, top=None, generated=NOW, success_days=180, item_years=5)
+    html = (tmp_path / "o" / "docs" / "index.html").read_text()
+    assert "<p>Checked between 30-DEC-2025 and 02-JAN-2026.</p>" in html
 
 
 def test_api_page_examples_compile(tmp_path: Path) -> None:
