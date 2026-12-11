@@ -285,7 +285,7 @@ def test_training_logs_its_start_end_duration_and_examples(
     config.write_text("")
     caplog.set_level(logging.INFO, logger="indexer.proposals.training")
     store_model(train_model(config), config, models)
-    started, ended, stored = caplog.messages
+    started, *_, ended, stored = caplog.messages
     assert re.fullmatch(
         r"proposal filter: training started at \S+ \S+Z on 10 accepted and 10 rejected feeds"
         r" from 1 file",

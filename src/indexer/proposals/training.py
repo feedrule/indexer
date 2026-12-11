@@ -234,10 +234,12 @@ def train_model(config: Path = TRAINING_CONFIG) -> ProposalModel:
     held_out = np.zeros(len(examples), dtype=np.float32)
     folds = np.arange(len(examples)) % FOLDS
     for k in range(FOLDS):
+        log.info("proposal filter: fit %d of %d", k + 1, FOLDS + 1)
         seen = folds != k
         w = _fit(x[seen], y[seen], len(CLASSES))
         held_out[~seen] = _softmax(_with_bias(x[~seen]) @ w)[:, 0]
     # Step 4, the real model: trained on every example, since more examples make better weights.
+    log.info("proposal filter: fit %d of %d", FOLDS + 1, FOLDS + 1)
     model = ProposalModel(
         vocab,
         idf,
