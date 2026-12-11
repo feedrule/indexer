@@ -4,46 +4,42 @@
 
 `health_checks` has one row per URL per run, with only per-check data (about 330 bytes per row, plus up to ~6 KB of recent posts for 3 days: 3 posts, descriptions up to 1,000 characters):
 
-| column | meaning |
-| --- | --- |
-| `url` | the URL as given |
-| `final_url` | the last URL requested (after redirects) |
-| `http_status` | status of the last response |
-| `parent_domain` | registrable domain of `url`, from the public suffix list bundled with `publicsuffixlist` |
-| `redirected` | at least one redirect was followed |
-| `first_redirect_status` | status of the first redirect: 301/308 permanent (update the URL), 302/303/307 temporary |
-| `ip_address` | the final hop's server address; for a failed connection, the last address tried |
-| `file_size` | bytes of the final body, after decompression (on a 304, like every content column: the previous successful check's) |
-| `item_count` | number of `<item>` / `<entry>` elements |
-| `last_item_date` | newest published/updated date among the items, ignoring dates more than a day ahead (`feed.FUTURE_MARGIN`: pinned posts dated 2099 or 9999, typos); null if every date is |
-| `oldest_item_date` | oldest published/updated date among the items, ignoring future dates like `last_item_date`; `null` on a failure. Stored for later: nothing reads it yet |
-| `ttl` | RSS `<ttl>` in minutes, if present and valid |
-| `fetch_time_ms` | request start until the body is fully read, redirects included |
-| `response_time_ms` | time to the response headers of the final request |
-| `error` | `null` on success, otherwise one fixed identifier (below) |
-| `etag`, `last_modified` | the validators of the final 200 response, as sent (on a 304, those it sent, or else the ones sent back) |
-| `recent_posts` | JSON list of the feed's most recent posts (up to 3, newest first: `link`, `title`, `description`, `date` (YYYY-MM-DD, UTC), untrusted text); `null` on failure, and cleared by `cleanup` after 3 days |
+- `url`: the URL as given
+- `final_url`: the last URL requested (after redirects)
+- `http_status`: status of the last response
+- `parent_domain`: registrable domain of `url`, from the public suffix list bundled with `publicsuffixlist`
+- `redirected`: at least one redirect was followed
+- `first_redirect_status`: status of the first redirect: 301/308 permanent (update the URL), 302/303/307 temporary
+- `ip_address`: the final hop's server address; for a failed connection, the last address tried
+- `file_size`: bytes of the final body, after decompression (on a 304, like every content column: the previous successful check's)
+- `item_count`: number of `<item>` / `<entry>` elements
+- `last_item_date`: newest published/updated date among the items, ignoring dates more than a day ahead (`feed.FUTURE_MARGIN`: pinned posts dated 2099 or 9999, typos); null if every date is
+- `oldest_item_date`: oldest published/updated date among the items, ignoring future dates like `last_item_date`; `null` on a failure. Stored for later: nothing reads it yet
+- `ttl`: RSS `<ttl>` in minutes, if present and valid
+- `fetch_time_ms`: request start until the body is fully read, redirects included
+- `response_time_ms`: time to the response headers of the final request
+- `error`: `null` on success, otherwise one fixed identifier (below)
+- `etag`, `last_modified`: the validators of the final 200 response, as sent (on a 304, those it sent, or else the ones sent back)
+- `recent_posts`: JSON list of the feed's most recent posts (up to 3, newest first: `link`, `title`, `description`, `date` (YYYY-MM-DD, UTC), untrusted text); `null` on failure, and cleared by `cleanup` after 3 days
 
 `feeds` has one row per feed URL with its **latest** metadata, updated in place: a check that
 parses the feed replaces every column (a field the feed no longer has becomes `null`), a failed
 check or a 304 keeps the last known values.
 
-| column | meaning |
-| --- | --- |
-| `url` | the feed URL (primary key) |
-| `updated_at`, `parsed_at` | when a check last changed this row; when one last parsed the feed |
-| `feed_kind` | `rss`, `rdf`, `atom` or `atom03` |
-| `generator` | the feed's `<generator>` (or RDF `admin:generatorAgent`) |
-| `site_url` | the website the feed names (RSS channel `<link>`, Atom alternate link) |
-| `self_url` | where the feed says it lives (`atom:link rel="self"`) |
-| `new_feed_url` | `<itunes:new-feed-url>`: the feed declares it has moved |
-| `title` | feed title (Atom `<title>`, RSS channel `<title>`) |
-| `subtitle` | Atom `<subtitle>` or RSS `<description>`, up to 500 characters |
-| `language` | languages detected on the items: `de, en` (see below); what the feed declares (`<language>`, `xml:lang`) is not read |
-| `topics` | topics from the text of the English items, most similar first: `rust, async` (see below) |
-| `media_type` | `video` or `podcast` when at least half the items carry video or audio, otherwise `text`; `null` for an empty feed |
-| `icon`, `logo` | Atom `<icon>`; Atom `<logo>`, RSS `<image><url>` or `<itunes:image>` |
-| `rights`, `license` | Atom `<rights>`, RSS `<copyright>` or `dc:rights`; a license URL (`link rel="license"`, `creativeCommons:license`) |
+- `url`: the feed URL (primary key)
+- `updated_at`, `parsed_at`: when a check last changed this row; when one last parsed the feed
+- `feed_kind`: `rss`, `rdf`, `atom` or `atom03`
+- `generator`: the feed's `<generator>` (or RDF `admin:generatorAgent`)
+- `site_url`: the website the feed names (RSS channel `<link>`, Atom alternate link)
+- `self_url`: where the feed says it lives (`atom:link rel="self"`)
+- `new_feed_url`: `<itunes:new-feed-url>`: the feed declares it has moved
+- `title`: feed title (Atom `<title>`, RSS channel `<title>`)
+- `subtitle`: Atom `<subtitle>` or RSS `<description>`, up to 500 characters
+- `language`: languages detected on the items: `de, en` (see below); what the feed declares (`<language>`, `xml:lang`) is not read
+- `topics`: topics from the text of the English items, most similar first: `rust, async` (see below)
+- `media_type`: `video` or `podcast` when at least half the items carry video or audio, otherwise `text`; `null` for an empty feed
+- `icon`, `logo`: Atom `<icon>`; Atom `<logo>`, RSS `<image><url>` or `<itunes:image>`
+- `rights`, `license`: Atom `<rights>`, RSS `<copyright>` or `dc:rights`; a license URL (`link rel="license"`, `creativeCommons:license`)
 
 The categories feeds publish are not read. `language` comes from `text/language.py` (plain text only, like `text/topics.py`): the text of
 each of the first 30 items (title and the start of the description, markup stripped, up to 300

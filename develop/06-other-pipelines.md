@@ -26,11 +26,9 @@ or with an excluded keyword, so none of that reaches the examples). Each distinc
 least 3 words is embedded once with MiniLM; seeded spherical k-means makes the same sentences give
 the same clusters. It writes `data/clusters/`:
 
-| file | contents |
-| --- | --- |
-| `posts.npy` | the 500 centres, one unit-length row each, float16 (like an embedding set) |
-| `posts.json` | how they were built (model hashes, counts, the posts commit) and per cluster its sentences, feeds, rejected feeds and top words |
-| `posts.md` | per cluster: counts, top words and the sentences closest to its centre (untrusted text, in code spans) |
+- `posts.npy`: the 500 centres, one unit-length row each, float16 (like an embedding set)
+- `posts.json`: how they were built (model hashes, counts, the posts commit) and per cluster its sentences, feeds, rejected feeds and top words
+- `posts.md`: per cluster: counts, top words and the sentences closest to its centre (untrusted text, in code spans)
 
 These files are not committed to develop (`.gitignore`): `clusters.yml` (Mondays, or by hand)
 checks out the posts branch into `published/` and the proposals branch into `proposals/`, runs the `clusters` service (no
