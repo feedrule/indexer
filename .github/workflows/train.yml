@@ -39,7 +39,7 @@ jobs:
 
       - name: Train
         run: |
-          mkdir -p data/models
+          mkdir -p data/models data/proposals # mount points: data/ is mounted read-only
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T train
 
       - name: Push to the binaries branch
