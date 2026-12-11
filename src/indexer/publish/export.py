@@ -64,7 +64,8 @@ class ListedFeed:
     # The latest successful check's most recent posts, [{link, title, description, date}], newest
     # first; None once cleanup has cleared them (after a few days).
     recent_posts: list[dict[str, str | None]] | None = None
-    checked_at: datetime | None = None  # the latest successful check
+    # the latest check, whatever its outcome (a failing feed is still tried on schedule)
+    last_checked_at: datetime | None = None
 
     def languages(self) -> list[str]:
         """The languages detected on the feed's items ("en"), sorted."""
@@ -327,7 +328,7 @@ def write_output(
     root = path.resolve()
     unique = {f.url: f for f in feeds}.values()
     published = {t.name: t.slug for t in topics}
-    checked = [f.checked_at for f in unique if f.checked_at is not None]
+    checked = [f.last_checked_at for f in unique if f.last_checked_at is not None]
     index_dates = site.indexed_dates((min(checked), max(checked)) if checked else None)
     docs = path / "docs"
     for topic in topics:

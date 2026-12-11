@@ -737,18 +737,18 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     assert "statistics</a>" not in index.split("<main")[1]  # not in the lead
     footer = index.split("<footer")[1]
     assert "See also" not in footer and "<a " not in footer
-    assert "Indexed" not in footer  # no feed has a check date
+    assert "Checked" not in footer  # no feed has a check date
 
 
 def test_footer_gives_the_listed_feeds_check_dates(tmp_path: Path) -> None:
     checked = [datetime(2026, 11, 2, 23, tzinfo=UTC), datetime(2026, 12, 1, 6, tzinfo=UTC)]
-    feeds = [replace(feed(n, "rust"), checked_at=c) for n, c in enumerate(checked)]
+    feeds = [replace(feed(n, "rust"), last_checked_at=c) for n, c in enumerate(checked)]
     write_output(tmp_path / "o", feeds, top=None, generated=NOW, success_days=180, item_years=5)
     for page in ("index.html", "topic/rust/index.html", "api/index.html"):
         html = (tmp_path / "o" / "docs" / page).read_text()
-        assert "<p>Indexed between 2026-11-02 and 2026-12-01.</p>" in html, page
+        assert "<p>Checked between 2026-11-02 and 2026-12-01.</p>" in html, page
     write_output(tmp_path / "o", feeds[1:], top=None, generated=NOW, success_days=180, item_years=5)
-    assert "<p>Indexed on 2026-12-01.</p>" in (tmp_path / "o" / "docs" / "index.html").read_text()
+    assert "<p>Checked on 2026-12-01.</p>" in (tmp_path / "o" / "docs" / "index.html").read_text()
 
 
 def test_api_page_examples_compile(tmp_path: Path) -> None:

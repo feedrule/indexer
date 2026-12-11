@@ -287,13 +287,18 @@ async def test_listed_feeds_rules() -> None:
                 last_item_date=now,
             ),
         )
+        # a later failed check: still listed, and its date is the feed's latest check
+        failed = now + timedelta(minutes=1)
+        await db.insert_check(
+            await db.start_run(), CheckRow(url=base + "ok", checked_at=failed, error="timeout")
+        )
         listed = {f.url: f for f in await db.listed_feeds(60, 5) if f.url.startswith(base)}
         assert set(listed) == {base + "ok"}
         ok = listed[base + "ok"]
         assert (ok.source, ok.source_license) == ("https://lists.example/a.opml", "MIT")
-        assert ok.checked_at == now
+        assert ok.last_checked_at == failed
         oldest, newest = (await db.stats(60, 5)).indexed or (None, None)
-        assert oldest is not None and newest is not None and oldest <= now <= newest
+        assert oldest is not None and newest is not None and oldest <= failed <= newest
         assert ok.recent_posts == [
             {"link": base + "ok/1", "title": "One", "description": "First post", "date": None}
         ]

@@ -239,8 +239,8 @@ def indexed(topic: Topic) -> bool:
 
 
 def indexed_dates(checks: tuple[datetime, datetime] | None) -> dict[str, str] | None:
-    """The footer's "Indexed between": the oldest and newest of the listed feeds' latest
-    successful checks, as UTC dates (YYYY-MM-DD); None with no listed feed."""
+    """The footer's "Checked between": the oldest and newest of the listed feeds' latest
+    checks, whatever their outcome, as UTC dates (YYYY-MM-DD); None with no listed feed."""
     if checks is None:
         return None
     oldest, newest = (c.astimezone(UTC).date().isoformat() for c in checks)
