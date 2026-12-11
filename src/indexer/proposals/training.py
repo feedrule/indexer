@@ -51,6 +51,7 @@ from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+from scipy import sparse
 
 from indexer.sources import SourceError, proposal_documents
 
@@ -79,6 +80,7 @@ STEPS = 400  # Adam steps (full batch)
 FOLDS = 5  # cross-validation folds for the threshold
 
 Matrix = npt.NDArray[np.float32]
+Features = sparse.csr_array  # TF-IDF rows: nearly every cell is 0, so only the others are stored
 
 
 log = logging.getLogger(__name__)
@@ -364,27 +366,36 @@ def _label(p: Reviewed) -> int:
     return 0 if p.accepted else 1
 
 
-def _features(docs: Sequence[list[str]], vocab: dict[str, int], idf: Matrix) -> Matrix:
+def _features(docs: Sequence[list[str]], vocab: dict[str, int], idf: Matrix) -> Features:
     """TF-IDF rows: (1 + log count) * idf per known term, scaled to unit length."""
     # Models work on numbers, not text, so each text becomes one row of a matrix with a column
     # per vocabulary term. A cell says how much that term matters in that text: how often it
     # occurs (log-damped, so a word repeated 10 times doesn't count 10 times as much) times the
     # term's idf weight. Each row is then scaled to length 1, so long texts and short texts are
     # compared on what they say, not on how much they say. Unknown terms are simply ignored.
-    x = np.zeros((len(docs), len(vocab)), dtype=np.float32)
+    # A text uses a few hundred of the terms, so the matrix is stored sparse: only the cells
+    # that aren't 0 (well under 1%), which saves both the memory and the multiplications by 0.
+    rows: list[int] = []
+    cols: list[int] = []
+    values: list[float] = []
     for row, doc in enumerate(docs):
-        for term, count in Counter(doc).items():
-            if (col := vocab.get(term)) is not None:
-                x[row, col] = 1 + np.log(count)
-    x *= idf
-    norms = np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
-    return np.asarray(x / norms, dtype=np.float32)
+        cells = [
+            (c, 1 + np.log(n)) for t, n in Counter(doc).items() if (c := vocab.get(t)) is not None
+        ]
+        weighted = [(c, float(v * idf[c])) for c, v in cells]
+        norm = max(float(np.sqrt(sum(v * v for _, v in weighted))), 1e-12)
+        rows += [row] * len(weighted)
+        cols += [c for c, _ in weighted]
+        values += [v / norm for _, v in weighted]
+    data = np.array(values, dtype=np.float32)
+    return sparse.csr_array((data, (rows, cols)), shape=(len(docs), len(vocab)))
 
 
-def _with_bias(x: Matrix) -> Matrix:
+def _with_bias(x: Features) -> Features:
     # A constant column of ones. Its weight is the "bias": the score a text gets before any of
     # its terms count, which lets the model learn that, say, most proposals are rejected.
-    return np.hstack([x, np.ones((len(x), 1), dtype=np.float32)])
+    ones = sparse.csr_array(np.ones((x.shape[0], 1), dtype=np.float32))
+    return sparse.csr_array(sparse.hstack([x, ones], format="csr"), dtype=np.float32)
 
 
 def _softmax(z: Matrix) -> Matrix:
@@ -396,7 +407,7 @@ def _softmax(z: Matrix) -> Matrix:
     return np.asarray(e / e.sum(axis=1, keepdims=True), dtype=np.float32)
 
 
-def _fit(x: Matrix, y: npt.NDArray[np.int64], classes: int) -> Matrix:
+def _fit(x: Features, y: npt.NDArray[np.int64], classes: int) -> Matrix:
     """Multinomial logistic regression (weights + bias row): softmax cross-entropy with an L2
     penalty, full-batch Adam from zeros, so the same examples always give the same weights."""
     # The model is just a weight matrix w: one row per term, one column per class. A text's
@@ -417,7 +428,7 @@ def _fit(x: Matrix, y: npt.NDArray[np.int64], classes: int) -> Matrix:
     target = np.eye(classes, dtype=np.float32)[y]
     m, v = np.zeros_like(w), np.zeros_like(w)
     for t in range(1, STEPS + 1):
-        g = xb.T @ (_softmax(xb @ w) - target) / len(xb) + L2 * w
+        g = xb.T @ (_softmax(xb @ w) - target) / xb.shape[0] + L2 * w
         m = np.asarray(0.9 * m + 0.1 * g, dtype=np.float32)
         v = np.asarray(0.999 * v + 0.001 * g * g, dtype=np.float32)
         w -= 0.05 * (m / (1 - 0.9**t)) / (np.sqrt(v / (1 - 0.999**t)) + 1e-8)
