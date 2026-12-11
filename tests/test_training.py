@@ -151,7 +151,7 @@ def labelled_file(n: int) -> str:
 def test_train_and_score(tmp_path: Path) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(10))
     config = tmp_path / "training.toml"
-    config.write_text('files = ["a.yaml"]\n')
+    config.write_text("")
     model = train_model(config)
     good, bad = model.scores(["Frugal mom diary: saving money with kids", "Casino bonus slots"])
     assert good > 0.5 > bad and good > model.threshold
@@ -163,7 +163,7 @@ def test_train_and_score(tmp_path: Path) -> None:
 
 def test_the_cut_drops_rejects_and_keeps_accepted_feeds(tmp_path: Path) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(10))
-    (tmp_path / "training.toml").write_text('files = ["a.yaml"]\n')
+    (tmp_path / "training.toml").write_text("")
     model = train_model(tmp_path / "training.toml")
     examples = parse_proposals(labelled_file(10))
     scores = model.scores([p.text for p in examples])
@@ -181,7 +181,7 @@ def test_learn_false_keeps_a_feed_out_of_the_training(tmp_path: Path) -> None:
         f"url: {BAD.url}\naccept: false\nlearn: false\n",
     )
     (tmp_path / "a.yaml").write_text(skipped)
-    (tmp_path / "training.toml").write_text('files = ["a.yaml"]\n')
+    (tmp_path / "training.toml").write_text("")
     assert [p.url for p in read_examples(tmp_path / "training.toml")] == [GOOD.url]
     with pytest.raises(TrainingError, match="both"):  # the only reject was skipped
         train_model(tmp_path / "training.toml")
@@ -189,14 +189,35 @@ def test_learn_false_keeps_a_feed_out_of_the_training(tmp_path: Path) -> None:
 
 def test_both_labels_are_needed(tmp_path: Path) -> None:
     (tmp_path / "a.yaml").write_text(reviewed(GOOD))  # one feed, accepted
-    (tmp_path / "training.toml").write_text('files = ["a.yaml"]\n')
+    (tmp_path / "training.toml").write_text("")
     with pytest.raises(TrainingError, match="both"):
         train_model(tmp_path / "training.toml")
 
 
-def test_a_config_without_files_is_refused(tmp_path: Path) -> None:
-    (tmp_path / "training.toml").write_text('files = "a.yaml"\n')
-    with pytest.raises(TrainingError, match="list of paths"):
+def test_every_proposal_file_is_trained_on_except_the_excluded(tmp_path: Path) -> None:
+    config = tmp_path / "training.toml"
+    for name in ("202611/21-161034.yaml", "202611/21-120339.yaml", "202612/01-212938.yaml"):
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_text("")
+    config.write_text('exclude = ["202611/21-120339.yaml"]\n')
+    assert [f.relative_to(tmp_path).as_posix() for f in training_files(config)] == [
+        "202611/21-161034.yaml",
+        "202612/01-212938.yaml",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("toml", "error"),
+    [
+        ('exclude = "a.yaml"\n', "list of paths"),
+        ('exclude = ["typo.yaml"]\n', "not found: typo.yaml"),
+        ('files = ["a.yaml"]\n', "unknown keys files"),
+    ],
+)
+def test_a_bad_config_is_refused(tmp_path: Path, toml: str, error: str) -> None:
+    (tmp_path / "a.yaml").write_text("")
+    (tmp_path / "training.toml").write_text(toml)
+    with pytest.raises(TrainingError, match=error):
         training_files(tmp_path / "training.toml")
 
 
@@ -205,9 +226,10 @@ def test_rejection_reasons_do_not_change_the_model(tmp_path: Path) -> None:  # t
     assert "\nreason: unsafe\n" in text
     models = []
     for name, body in (("with", text), ("without", re.sub(r"reason: \S+\n", "", text))):
-        (tmp_path / f"{name}.yaml").write_text(body)
-        (tmp_path / f"{name}.toml").write_text(f'files = ["{name}.yaml"]\n')
-        models.append(train_model(tmp_path / f"{name}.toml"))
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "a.yaml").write_text(body)
+        (tmp_path / name / "training.toml").write_text("")
+        models.append(train_model(tmp_path / name / "training.toml"))
     assert models[0].weights.shape[1] == 2
     assert (models[0].weights == models[1].weights).all()
     assert models[0].threshold == models[1].threshold
@@ -218,7 +240,7 @@ def test_a_stored_model_is_loaded_never_trained(
 ) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(5))
     config, models = tmp_path / "training.toml", tmp_path / "models"
-    config.write_text('files = ["a.yaml"]\n')
+    config.write_text("")
     assert stored_model(config, models) is None  # nothing stored: no score, no training
     first = train_model(config)
     path = store_model(first, config, models)
@@ -243,7 +265,7 @@ def test_a_stored_model_is_loaded_never_trained(
 def test_storing_again_replaces_the_old_model(tmp_path: Path) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(5))
     config, models = tmp_path / "training.toml", tmp_path / "models"
-    config.write_text('files = ["a.yaml"]\n')
+    config.write_text("")
     old = store_model(train_model(config), config, models)
     (tmp_path / "a.yaml").write_text(labelled_file(6))
     new = store_model(train_model(config), config, models)
@@ -260,7 +282,7 @@ def test_training_logs_its_start_end_duration_and_examples(
 ) -> None:
     (tmp_path / "a.yaml").write_text(labelled_file(10))
     config, models = tmp_path / "training.toml", tmp_path / "models"
-    config.write_text('files = ["a.yaml"]\n')
+    config.write_text("")
     caplog.set_level(logging.INFO, logger="indexer.proposals.training")
     store_model(train_model(config), config, models)
     started, ended, stored = caplog.messages

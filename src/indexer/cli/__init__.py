@@ -10,7 +10,7 @@ Commands, in pipeline order:
   drop-tables  delete every table of this project (all data); needs --yes
   topics       the topics of some text (no feed, no database): to try the topic model
   languages    the languages of some text (no feed, no database): to try the language model
-  train        train the proposal filter on the reviewed proposals (data/proposals/training.toml)
+  train        train the proposal filter on the reviewed proposals (data/proposals/)
   review       apply a model's review (prompts/review-proposals.md) to a proposal file
   review-cycle Haiku reviews a proposal file, then Opus double-checks it; each pass pushed
   clusters     cluster the sentences of recent posts (posts branch, rejected proposals) with k-means

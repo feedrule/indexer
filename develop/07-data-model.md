@@ -74,9 +74,10 @@ by hand. Today there is one set, `topics`.
 The `score` on each proposed feed comes from a small text classifier (TF-IDF and logistic
 regression, in numpy) trained on past review decisions.
 
-- **Training data**: `data/proposals/training.toml` on the `proposals` branch lists the reviewed
-  proposal files to learn from. Each feed in them is an example, accepted or rejected, unless
-  marked `learn: false`. The model sees the same text the reviewer saw.
+- **Training data**: every proposal file on the `proposals` branch, since a file only gets there
+  once it is reviewed. `data/proposals/training.toml` names the few to leave out. Each feed in
+  them is an example, accepted or rejected, unless marked `learn: false`. The model sees the same
+  text the reviewer saw.
 - **Training** is its own workflow, `train.yml`, started by hand after merging reviews. It stores
   the model on the `binaries` branch, where the proposals workflow picks it up. If reviews were
   merged since, the old model is still used and a warning says to retrain.

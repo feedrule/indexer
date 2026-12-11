@@ -1,5 +1,6 @@
-"""A score for proposals, learned from past reviews: the reviewed proposal files listed in
-data/proposals/training.toml are read as labelled examples, a small model is trained on them by
+"""A score for proposals, learned from past reviews: the reviewed proposal files (every one on
+the proposals branch, except those data/proposals/training.toml excludes) are read as labelled
+examples, a small model is trained on them by
 `indexer train --save data/models` (the train workflow, by hand only: it is slow; `store_model`,
 kept on the binaries branch), and `indexer proposals` loads it (`stored_model`, never training)
 and writes the new proposals best first by its score. It drops none (since 2026-11-28:
@@ -25,7 +26,7 @@ and 12% of the accepted feeds. One class per reason scored the same within noise
 0.816 vs 0.812) but needs a reason on every reject; two classes learn from plain reviews. Training
 is deterministic, so every run on the same files gets the same model.
 
-The stored model's file name is a hash of the config, every listed file and this module, and
+The stored model's file name is a hash of the config, every training file and this module, and
 the file keeps when it was trained and on how many accepted and rejected feeds. `indexer
 proposals` uses the stored model even when the reviews or the code changed since (the name no
 longer matches): an older model still sorts, and it warns to run the train workflow.
@@ -97,12 +98,19 @@ class Reviewed:
 
 
 def training_files(config: Path = TRAINING_CONFIG) -> list[Path]:
-    """The proposal files data/proposals/training.toml lists, relative to it, in its order."""
+    """Every proposal file (*.yaml) under the config's folder, oldest first, except those its
+    `exclude` names (paths relative to it). A proposal file reaches the proposals branch only
+    once it is reviewed, so each new one is learned from without being listed."""
     data = tomllib.loads(config.read_text(encoding="utf-8"))
-    files = data.get("files")
-    if not isinstance(files, list) or not all(isinstance(f, str) and f for f in files):
-        raise TrainingError(f"{config}: files must be a list of paths")
-    return [config.parent / f for f in files]
+    if unknown := sorted(set(data) - {"exclude"}):
+        raise TrainingError(f"{config}: unknown keys {', '.join(unknown)} (only exclude)")
+    exclude = data.get("exclude", [])
+    if not isinstance(exclude, list) or not all(isinstance(f, str) and f for f in exclude):
+        raise TrainingError(f"{config}: exclude must be a list of paths")
+    found = sorted(config.parent.rglob("*.yaml"))
+    if missing := sorted(set(exclude) - {f.relative_to(config.parent).as_posix() for f in found}):
+        raise TrainingError(f"{config}: excluded files not found: {', '.join(missing)}")
+    return [f for f in found if f.relative_to(config.parent).as_posix() not in exclude]
 
 
 def parse_proposals(text: str) -> list[Reviewed]:

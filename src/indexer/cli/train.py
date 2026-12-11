@@ -1,4 +1,5 @@
-"""indexer train: train the proposal filter on the files data/proposals/training.toml lists."""
+"""indexer train: train the proposal filter on the reviewed proposal files (all but those
+data/proposals/training.toml excludes)."""
 
 import argparse
 import sys
