@@ -2,22 +2,22 @@
   "url": "https://caseywest.com/rss.xml",
   "posts": [
     {
-      "link": "https://caseywest.com/designed-for-flexibility-part-3-from-score-to-scheduler/",
-      "title": "Designed for Flexibility, Part 3: From Score to Scheduler",
-      "description": "Google's capacity-advice API gives every Spot VM option four numbers: obtainability, estimated uptime, historical preemption, and Spot price. Which machine type and region should your GKE cluster try first? Part 3 combines the four into one score per option and explains why obtainability is squared, why evidence from your own cluster scales the score down, and why anything below the documented low band is dropped. Then it writes the ranking out as a GKE ComputeClass and a cluster-config.env. Part 3 of the Designed for Flexibility series.",
-      "date": "2026-11-24"
+      "link": "https://caseywest.com/designed-for-flexibility-part-8-serving-on-spot-vms-warm-and-cheap/",
+      "title": "Designed for Flexibility, Part 8: Serving on Spot VMs, Warm and Cheap",
+      "description": "Can a live vLLM endpoint run on Spot VMs, where Google can reclaim the node at short notice? With a GKE Pod snapshot in Cloud Storage, a scale-to-zero endpoint on a Spot L4 woke warm in 38.8 seconds instead of 137, cost 66.7% less per 1,000 requests when idle 16 hours a day, and survived a forced reclaim by restoring onto a node in a different zone. The same snapshot lets GKE Agent Sandbox suspend idle agents and resume them without losing state. Part 8 of the Designed for Flexibility series.",
+      "date": "2026-12-11"
     },
     {
-      "link": "https://caseywest.com/designed-for-flexibility-part-2-the-api-that-tells-you-what-you-can-get/",
-      "title": "Designed for Flexibility, Part 2: The API That Tells You What You Can Get",
-      "description": "There's a beta Compute Engine endpoint that answers \"can I get twenty Spot VMs of a given machine type in this region right now?\" with a number between zero and one, and most teams on Spot have never called it. A working tour of the capacity-advice APIs (advice.capacity and advice.capacityHistory): the exact request, the exact response, and the roles/compute.viewer plus ADC setup that gets you there. Read the per-zone shards, not just the headline obtainability score. The shards tell you where your capacity actually is. Then how to read the number well: these scores are advisory by design, they move between calls, and a score you read as a reservation will steer you wrong at the worst possible moment. Part 2 of the Designed for Flexibility series.",
-      "date": "2026-09-30"
+      "link": "https://caseywest.com/designed-for-flexibility-part-7-ask-dont-assume/",
+      "title": "Designed for Flexibility, Part 7: Ask, Don't Assume",
+      "description": "An obtainability score of 0.90 says a zone probably has an A100 for your Spot VM, but it can't tell you whether one is there right now. Part 7 of the Designed for Flexibility series builds a probe() that gets one VM for real, deletes it, and never lets a failed probe penalize the evidence ledger. On a three-region A100 ladder it returned obtained: true in us-central1-a and obtained: false in us-east1-c, with quota available in both US regions.",
+      "date": "2026-12-09"
     },
     {
-      "link": "https://caseywest.com/designed-for-flexibility-part-1-the-other-half-of-scarcity/",
-      "title": "Designed for Flexibility, Part 1: The Other Half of Scarcity",
-      "description": "You went to Spot VMs for the discount and did the homework: checkpoint code, a drain handler, a preemption survived. Then a job sat in Pending for days across three regions and never got a single L4. Scarcity grew a second half. Interruption is losing capacity you have; a stockout is failing to get capacity at all, and you can't checkpoint your way out of one. Part 1 of the series that builds the probe the Compute Fallback Ladder left unbuilt.",
-      "date": "2026-09-24"
+      "link": "https://caseywest.com/designed-for-flexibility-part-6-the-ladder-that-maintains-itself/",
+      "title": "Designed for Flexibility, Part 6: The Ladder That Maintains Itself",
+      "description": "Can a program keep a GKE cluster's Spot VM fallback ladder current without a person editing the ComputeClass every time a zone runs dry? This post builds a CronJob that reads the cluster autoscaler's own refusal record every ten minutes, folds it into a decaying evidence ledger, rescores, and server-side applies a new ladder past a hysteresis bar. Then it runs the loop against forced refusals and finds four defects behind two silent failure modes, including a green run that penalized two healthy zones. Part 6 of the Designed for Flexibility series.",
+      "date": "2026-12-07"
     }
   ]
 }

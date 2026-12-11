@@ -2,6 +2,12 @@
   "url": "https://patch.no/index.xml",
   "posts": [
     {
+      "link": "https://patch.no/blog/2026-12-03-tokyo-trip-and-bugfixes/",
+      "title": "Tokyo trip and bugfixes",
+      "description": "I have had a busy few months. A few bugfixes on coverage suppression (#pragma GCC suppress_coverage) were merged into GCC, and I found a problem with always_inline functions and MC/DC which I have patched and proposed upstream. I am not too surprised this has not been reported already, even though the problem has been there since GCC 14, as the circumstances that makes the problem happen (always_inline’d function with conditions called twice in the same function, or something to that effect) are uncommon in the systems that we tend to measure MC/DC on. zcov has seen a lot of development with a smashing new feature which I hope to cover in another post soon. The University of Bergen invited me to talk about coverage and compiler development, and now I am on the way to Tokyo to give a lecture on MC/DC. While in Tokyo I am looking for business and have a day or so to spare, so if you would like to have a demonstration of zcov or discuss contracting, please reach out and we will schedule a",
+      "date": "2026-12-03"
+    },
+    {
       "link": "https://patch.no/blog/2026-10-19-reworking-prime-path-cache/",
       "title": "Reworking the prime path cache",
       "description": "I just reworked how the caching of prime paths works in zcov. Computing the prime paths can be quite expensive in both time and memory, so GCC limits to 250 000 paths by default. This limit was chosen because at around 250k the later passes slow down significantly (verifying the newly emitted instructions seem to be the worst offender, but I don’t have hard data here), but there are functions out there where just finding the prime paths is infeasible on my workstation. The prime paths are given by the structure of the function (specifically, the control flow graph), which makes it a prime candidate for caching. This is especially useful for zcov as it is an interactive application where every microsecond matters. Even more so since code tends to change very little between coverage runs (and most of those changes are in the test suite and not the code being tested), and so the same functions will be analyzed again and again. Since the same project will be tested over a long time with re",
@@ -12,12 +18,6 @@
       "title": "Notes on coverage",
       "description": "This post is a collection of notes and (slightly cleaned up) summary of the research that went into my talk Mastering MC/DC from First Principles at Techtown this year. The history of code coverage The idea of code coverage is actually quite old. The oldest reference I found is the 1963 paper Systematic Mistake Analysis of Digital Computer Programs . Going through its references I also found another gem, A Control System For Logical Block Diagnosis With Data Loading , from 1960. This paper describes a system for writing tests for programs and running them, and it is fascinating just how sharp the observations were and how they are still true today. Here are a few quotes. Standard diagnostic systems require that the programmer read in sample data with his program and then follow the data through the program by means of memorydumps and breakpoint printing. Amusingly, printf debugging is older than printf. Printing whatever is in memory is an obvious and simple technique so it absolutely",
       "date": "2026-10-02"
-    },
-    {
-      "link": "https://patch.no/blog/2026-08-31-techtown-tokyo/",
-      "title": "Upcoming events, Techtown and Tokyo",
-      "description": "In just a few short weeks it is time for the annual NDC Techtown conference where I this year will be giving the talk Mastering MC/DC from first principles . It is an excellent conference; the programme is splendid and I’m quite sure there will be many interesting conversations between sessions, I truly recommend attending. Do come see my talk and come chat with me. I will be also be giving a lecture on MC/DC in Tokyo and will be in Japan 4th-10th. If you would like to meet up, maybe have lunch or talk business, please send me an email and we’ll figure something out.",
-      "date": "2026-08-31"
     }
   ]
 }

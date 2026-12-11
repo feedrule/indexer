@@ -2,22 +2,22 @@
   "url": "https://vivianvoss.net/feed",
   "posts": [
     {
-      "link": "https://vivianvoss.net/blog/bytes-of-art-horology-tensile",
-      "title": "Tensile by Horology",
-      "description": "Tensile by Horology, a 64k intro for the PC by the three members of Horology, computer science students at ETH Zurich, released at Revision 2013 in Saarbrücken (29 March to 1 April 2013) and second of six in the PC 64k intro competition with 1,019 points, behind Turtles all the way down by Brain Control with 1,221. The intro is also the invitation to Demodays 2013 in Olten. Its competition program for Windows measures 61,440 bytes, packed with kkrunchy, 4,096 bytes under the limit; the archive adds a Linux build of 116,556 bytes and a Mac build of 111,907, which the rules deleted before the show. The music comes from westlicht's own synthesiser, written as a VST plugin, on a framework built to run on all three systems.",
-      "date": "2026-11-28"
+      "link": "https://vivianvoss.net/blog/ministat",
+      "title": "ministat Doubts Your Benchmark",
+      "description": "ministat was written by Poul-Henning Kamp out of frustration over bogus benchmark claims; it entered the FreeBSD tree on 13 August 2003 and has been installed since FreeBSD 8.0. It reads one number per line, prints count, minimum, maximum, median, mean and standard deviation, and compares sets with Student's t-test on the pooled variance, at six confidence levels from 80 to 99.5 per cent; the verdict reads Difference at a given confidence, with its margin, or No difference proven. Measured on 11 December 2026 on FreeBSD 15.1-RELEASE-p3 with an Intel Core i5-13500: the same gzip -6 over a 31 MB tar took either about 430 or about 747 milliseconds, depending on whether it ran on a performance or an efficiency core; at 95 per cent ministat found no difference between two identical sets, at 80 per cent it reported a 16 per cent improvement between a command and itself. Pinned to one core with cpuset -l 0 the spread fell below half a millisecond; gzip -7 against -6 came out 20.3821 per cent",
+      "date": "2026-12-11"
     },
     {
-      "link": "https://vivianvoss.net/blog/sockstat-who-listens",
-      "title": "sockstat Shows Who Listens",
-      "description": "sockstat has been in FreeBSD's base system since April 1999. It asks the kernel for its socket lists and for the file table, both filtered by the kernel, and matches them by address, so a jail sees its own sockets and nothing else. Since 2021 it enters capability mode through Casper before its first question; a ktrace of one run on FreeBSD 15.1 shows cap_enter at call 170 and no direct sysctl call. On Linux, ss -p walks the descriptor directory of every process. The sheet: 1,871 lines, 33,880 bytes, 36 ms, no advisory, the options and columns of 2002 unchanged.",
-      "date": "2026-11-27"
+      "link": "https://vivianvoss.net/blog/more-hands",
+      "title": "More Hands Leave More Holes",
+      "description": "Eric S. Raymond's eighth lesson in The Cathedral and the Bazaar (1997), ‘Given enough eyeballs, all bugs are shallow’, was a claim about debugging that migrated to security. Meneely and Williams found in the Red Hat Enterprise Linux 4 kernel (ACM CCS 2009) that files changed by nine or more developers were 16 times more likely to have a vulnerability, and in 2010 (ESEM) that files changed by six or more developers in the Linux kernel, PHP and Wireshark were at least four times more likely. Meneely et al. (2014) found in 159,254 Chromium reviews that files reviewed by more developers were more likely to be vulnerable even after accounting for file size, and less likely when reviewers had taken part in prior vulnerability-fixing reviews. Own count with the GitHub API, 10 December 2026: distinct commit authors from 10 December 2025 to 10 December 2026 for six TCP/IP files, 25, 23, 24, 23, 10 and 12 on Linux against 6, 4, 4, 3, 6 and 7 on FreeBSD; the whole FreeBSD tree took 11,691 commits",
+      "date": "2026-12-10"
     },
     {
-      "link": "https://vivianvoss.net/blog/kernel-on-orders",
-      "title": "The Kernel Loads Only on Orders",
-      "description": "NGINX2Root chains five nginx bugs with an unpatched use-after-free in the Linux SCTP module, which the kernel loads by itself when any process opens an SCTP socket, from a container as well. Ubuntu blocks eight rare protocols against exactly this route and leaves SCTP and DCCP open; Debian 13 ships 4,230 loadable modules. Linux can switch autoloading off, opt-in and machine by machine. FreeBSD 15.1 returns EPROTONOSUPPORT for a missing protocol, checks privilege and securelevel in kern_kldload, and refuses module loading inside a jail.",
-      "date": "2026-11-26"
+      "link": "https://vivianvoss.net/blog/thin-jails",
+      "title": "Thin Jails Share One Base",
+      "description": "Docker's documentation calls images immutable and advises rebuilding them regularly with updated dependencies, so a fix to the base reaches production only through a fresh build, scan, signature and rollout of every image that inherited it. Chainguard has raised around $892 million since 2022, including a Series D of $356 million at $3.5 billion in April 2025; on 17 December 2025 Docker released more than 1,000 hardened images free under Apache 2.0 and sells DHI Enterprise and Extended Lifecycle Support. On FreeBSD the Handbook describes thin jails with nullfs: one template mounted read-only, a writable skeleton per jail for /etc, /var, /usr/local and the home directories, and freebsd-update -b on the template followed by a restart of the jails, with a ZFS snapshot first. Own reading of the FreeBSD source, 9 December 2026: null_open() in null_vnops.c hands the jail's vnode the VM object of the file underneath, and vm_mmap_vnode() in vm_mmap.c maps the lower vnode for bypass filesystems",
+      "date": "2026-12-09"
     }
   ]
 }

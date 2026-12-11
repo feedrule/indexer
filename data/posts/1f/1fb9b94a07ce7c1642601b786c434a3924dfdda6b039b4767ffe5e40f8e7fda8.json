@@ -2,22 +2,22 @@
   "url": "https://www.aaron-powell.com/posts/index.xml",
   "posts": [
     {
+      "link": "https://www.aaron-powell.com/posts/2026-12-11-reviving-the-tessel-2-the-upper-rungs/",
+      "title": "Reviving the Tessel 2 - The Upper Rungs",
+      "description": "The last post left the Tessel 2 running OpenWrt 19.07. The bridge worked, the firmware partition split correctly, and the flash command was finally doing more than announcing a successful transfer. Next came the upper half of the ladder: 21.02, 22.03, 23.05, 24.10, and 25.12. This takes the kernel from 4.14 through 5.4, 5.10, 5.15, 6.6, and finally 6.12. We had predictions about where that would hurt. Some were right but early. Some never happened. And the nastiest failure made a perfectly readable flash chip look as though every byte had been erased. 21.02: the expected rewrite gets smaller The first 5.x kernel looked like a natural boundary for a bigger rewrite. Would generic spidev finally stop binding? Would the old sysfs GPIO interface disappear, forcing a port to libgpiod? Checking the actual 21.02 source made the job smaller. Kernel 5.4 still warned about the generic spidev device-tree compatible, but created the device anyway. OpenWrt still enabled CONFIG_GPIO_SYSFS=y , and the",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://www.aaron-powell.com/posts/2026-11-30-how-copilot-projects-released-aspire-community-toolkit-17/",
+      "title": "How Copilot Projects Released the Aspire Community Toolkit 17",
+      "description": "A major release of the Aspire Community Toolkit is never just “bump a version number”. The Toolkit is a monorepo with dozens of hosting integrations, a pile of example AppHosts in C#, TypeScript and now Go, and a CI pipeline that has to keep all of that honest. As the release date for Aspire 17 drew nearer, I wanted to start the process of supporting it early. Traditionally, the process of an upgrade goes a bit like this: Switch to the nightly feed for the upcoming Aspire release in the nuget.config . Try to figure out what the latest Aspire build in the target version is. Update our Directory.Build.props to reference the new Aspire version. Create a PR and work through CI issues. Forget to update over a few days. Repeat the process until the CI is green and we can merge the upgrade. This results in a lot of manual work, monitoring the (very long) CI run (seriously, try running the full Aspire CI locally, that’s a good hour or two!), and constantly keeping track of which fixes depend o",
+      "date": "2026-11-29"
+    },
+    {
       "link": "https://www.aaron-powell.com/posts/2026-10-15-triaging-dependabot-with-a-copilot-canvas/",
       "title": "Triaging Dependabot With a Copilot Canvas",
       "description": "Dependabot is one of those tools that I really appreciate, right up until I open a repository and see a pile of pull requests waiting for me. And this is particularly noticeable when working on a monorepo, such as the Aspire Community Toolkit . Individually, each PR is pretty simple: a dependency moves from one version to another, the lockfile changes, CI runs, and if all is well you merge it. The problem is that they don’t arrive individually. They arrive as a queue, and that queue has relationships that GitHub’s PR list doesn’t really make obvious. Which PRs fix security alerts? Which ones touch the same lockfile and will conflict with each other once I merge the first one? Are there alerts with no PR fixing them at all? I found myself doing that analysis in my head (or across a bunch of browser tabs) whenever I sat down to tidy up dependencies. So I built a canvas for the Copilot app to help: the Dependabot Triage Canvas . Looking at the queue differently Canvases are apps that you",
       "date": "2026-10-15"
-    },
-    {
-      "link": "https://www.aaron-powell.com/posts/2026-09-10-upgrading-my-keyboard-with-a-trackball/",
-      "title": "Upgrading My Keyboard With a Trackball",
-      "description": "Back in 2021 I switched to using a split keyboard , the ZSA Moonlander , and I wrote about my experience after the first month . Fast forward five years, and the Moonlander is still going strong as my daily driver. But I had started noticing something about the way I was using it - my work had become much more browser-heavy and a lot of my time was spent scrolling through markdown, pull requests, and long code outputs. In other words, I was using my mouse far more than I expected to. That was the real trigger for this experiment. Over the past couple of years I’ve been managing the Awesome Copilot repo, and a large part of that is reviewing and merging pull requests. That means a lot of time scrolling through long markdown files. Add in more agentic coding, where I review output from AI tools or agents, and suddenly the mouse is doing more work than my keyboard ever expected. Towards the end of 2025, ZSA released a new attachment for their Voyager keyboard, the Navigator . It’s a track",
-      "date": "2026-09-10"
-    },
-    {
-      "link": "https://www.aaron-powell.com/posts/2026-09-08-reviving-the-tessel-2-the-middle-rungs/",
-      "title": "Reviving the Tessel 2 - The Middle Rungs",
-      "description": "The last post got the Tessel 2 from the factory-era image to LEDE 17.01. That first rung did more than produce a newer image: it made the failure observable, moved the coprocessor onto the upstream spi1 controller, and trimmed the MT7620 pinmux so chip-select 1 actually registered. The next two releases looked less dramatic on paper. Both 18.06 and 19.07 still use a 4.14 kernel. The CS1 patch should carry forward. This was supposed to be the easy part of the ladder. It was easier than the first rung, but not automatic. The flash path itself lied about success, 18.06 proved that the SPI fix was portable, and 19.07 found a genuinely new boot failure hiding in the firmware partition. The fix that carried forward The 18.06 device tree kept the same upstream representation: 1 2 spi0: spi@b00 flash, chip-select 0 spi1: spi@b40 Tessel coprocessor, chip-select 0 The only kernel change needed for the coprocessor was still the pinmux correction. On the 4.14 tree, the stock device tree calls the",
-      "date": "2026-09-08"
     }
   ]
 }

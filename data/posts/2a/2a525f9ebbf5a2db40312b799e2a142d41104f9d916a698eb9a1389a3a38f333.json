@@ -2,6 +2,12 @@
   "url": "https://cloudberry.engineering/index.xml",
   "posts": [
     {
+      "link": "https://cloudberry.engineering/article/security-as-backpressure-for-coding-agents/",
+      "title": "Security as Backpressure for Coding Agents",
+      "description": "More and more of our pull requests are opened, updated and managed by coding agents. The loop is simple: push, wait for every check to turn green, address every review comment, push again, repeat until there is nothing left to do. Then the PR can merge. Our automated security review was built for a slower pace. It answered within minutes of a push, in a separate issue, which worked when engineers read our findings. In this new loop it doesn’t: by the time it answered, the agent had seen a row of green checks and moved on. So we changed approach and built a security check that coding agents wait for: we called it Bouncer and it works by triaging every push to a PR in a few seconds. When the triage flags a risk, it holds its check while a multi-agent security review runs, posts the findings as review comments on the changed lines, and then turns green. A reviewed push gets its findings in about a minute and a half, while the agent is still working on the PR. We think of it as backpressur",
+      "date": "2026-12-07"
+    },
+    {
       "link": "https://cloudberry.engineering/article/agentic-security-engineering/",
       "title": "Agentic Security Engineering",
       "description": "How do you do security engineering when the code is being changed in real time by a swarm of coding agents? We went all in and did the same. At Synthesia we strive to move fast and be efficient. We recently released Syren , taking it from internal proof-of-concept to external release in a very short timeframe, turning a prototype into a product-grade system that meets all our quality and compliance requirements. The product was being built the way a lot of software is built now: by engineers directing coding agents. In its first couple days the main repository saw around 170 pull requests, all of them written by agents and merged by humans, noo threat model and no security review. There was, however, a very ambitious launch date set in stone. In that context the traditional approach of carefully shifting security left doesn’t work: there is no “left” to shift to when the design is changing faster than a review cycle . We had to do the security work at the same time the system was being",
@@ -12,12 +18,6 @@
       "title": "Automating Code Security Reviews",
       "description": "Also: The title has been editorialized for marketing purposes. My original title would have been “Teach Your Agents to Do Code Security Reviews” . Coding agents are now involved in the majority of the code shipped at Synthesia. The volume of code changes has gone up but the time humans spend reading those changes has not. The practice of doing code security reviews is especially exposed to this pressure because it depends on careful analysis. To solve this, we’ve built an agent skill that probably approaches Mythos-levels of performance in uncovering complex security issues at a fraction of the cost of running such a model. We previously wrote about scaling vulnerability management after issues have merged or shipped. We continued to scale our application security practices by providing security coverage at implementation time, before changes get merged, using coding agents. The original idea was to build something engineers can self-serve to give their coding agent a feedback loop on",
       "date": "2026-05-14"
-    },
-    {
-      "link": "https://cloudberry.engineering/note/littlefactory/",
-      "title": "Littlefactory",
-      "description": "I just published my homebrew coding agent orchestrator I’ve been using in the last - checks calendar - three months. It’s called littlefactory ( repo here ) and is a cute little cli that smashes together Ralph loops and a lightweight spec driven workflow, but is not too opinionated and the workflow can be ignored as long as you get to write the implementation tasks in a properly formatted tasks.json . I mostly use the workflow this way: I start with /lf-explore to rubber duck a change Once happy with the exploration I do /lf-formalize to generate a plan and some specs I then do /lf-do which just runs littlefactory against the change’s todo list. This spins up one new sub agent per task, in sequence, until we run out of tasks. I wait for the implementation phase to finish, I am out of the loop, the main chat interface is just orchestrating so I can just start exploring another change or do something else. Once the implementation is done I /lf-verify to validate it is meeting the specs T",
-      "date": "2026-03-27"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "url": "https://litherum.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://litherum.blogspot.com/2026/05/c-concepts-as-gadts.html",
+      "title": "C++ Concepts as GADTs",
+      "description": "I'm learning about GADTs in OCaml, and thinking about how one might be able to achieve the same kind of thing in C++. With C++ concepts, I think you can actually get pretty much all the way there. GADTs The canonical example of GADTs seems to be implementing a little embedded DSL, such that the embedded language's typechecking rules are checked by the embedding language's typechecker. Real World OCaml says this: type _ value = | Int : int -> int value | Bool : bool -> bool value type _ expr = | Value : 'a value -> 'a expr | Eq : int expr * int expr -> bool expr | Plus : int expr * int expr -> int expr | If : bool expr * 'a expr * 'a expr -> 'a expr What it's saying here is that each type of node has a type parameter, indicating what type is returned from evaluating that node. So if you evaluate an Int node, the return type is int . An Eq node has two children, both of which have to evaluate to int when evaluated, and when the Eq node itself is evaluated, the result is bool . The If nod",
+      "date": "2026-05-30"
+    },
+    {
+      "link": "https://litherum.blogspot.com/2024/07/vulkan-synchronization-why-it-sucks.html",
+      "title": "Vulkan Synchronization: Why it sucks (Part 2)",
+      "description": "There are a variety of reasons why I don't think the Vulkan committee designed synchronization very well. Let's get one thing out of the way first: State/Hazard Tracking is a Thing that People Need to Do At GDC 2016 (the year that Vulkan came out), Matthaeus Chajdas presented making the point that you shouldn't need to do state tracking in Vulkan. He says that, instead of tracking state at runtime, you should just *know* which barriers are needed in which places, and just hardcode them in the right places to be correct. After all - you wrote your rendering algorithm. I don't think this is realistic. If you're making a toy , then sure, you'll just know where the barriers go. But no serious engines are toys. Consider something like Unreal Engine - who knows what kind of crazy shit the artists, who don't work at Epic, created in UE that the engine is being asked to render. Node graphs can be arbitrarily complex and can have dependencies with multiple subsystems within the engine. I'd put",
+      "date": "2024-07-08"
+    },
+    {
+      "link": "https://litherum.blogspot.com/2024/07/vulkan-synchronization-what-it-is-part-1.html",
+      "title": "Vulkan Synchronization: What it is (Part 1)",
+      "description": "Synchronization in Vulkan is actually somewhat tricky to grok. And you have to grok it, because it isn't done automatically for you - you have to explicitly synchronize between every data hazards that might arise. (This is in contrast to APIs like Metal which do most, or even all, of the synchronization for you.) Hazards So let's start out with: What's a data hazard? A data hazard is when two operations can't happen simultaneously, either because one operation depends on the result of the other one (think: a read depends on a previous write) or one needs to be independent of the other (think: a read before a write needs to *not* see the result of the write). To forbid these, you make explicit calls to Vulkan to tell it what to disallow from happening simultaneously with what else. There are 2 flavors of synchronization in Vulkan: execution dependencies and memory dependencies . Execution dependencies are the simplest - they don't say *anything* about memory, but instead *just* describe",
+      "date": "2024-07-04"
+    }
+  ]
+}

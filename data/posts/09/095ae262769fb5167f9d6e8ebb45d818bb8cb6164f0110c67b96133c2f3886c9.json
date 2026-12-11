@@ -2,22 +2,22 @@
   "url": "https://blog.sergeantbiggs.net/index.xml",
   "posts": [
     {
+      "link": "https://blog.sergeantbiggs.net/posts/gui-fallbacks-for-scripts/",
+      "title": "GUI Fallback for Script I/O",
+      "description": "This is a quick post to talk about a nice trick I recently learned. I write a lot of small bash scripts to automate different tasks. For example, a script that lets me interactively select a VPN connection: #!/usr/bin/env bash function error_exit () { [[ -n \" $1 \" ]] && echo \" $1 \" > & 2 exit 1 } CONNECTIONS =() for file in /etc/wireguard/* ; do connection = $( basename \" $file \" | awk -F '.' '{print $1}' ) CONNECTIONS +=( \" $connection \" ) done SELECTION = \" $( printf '%s\\n' \" ${ CONNECTIONS [@] } \" | fzf ) \" [[ -z \" $SELECTION \" ]] && error_exit \"Selection is empty\" doas wg-quick up \" $SELECTION \" 2> /dev/null It’s very simple, but there’s one caveat: it can only be run from the CLI, not from a graphical session, because it uses fzf to select the item. If we want to select it graphically we could use another tool (like rofi or dmenu ), but I find it annoying and distracting if I start a tool from the terminal and have to deal with GUI elements that pop up. I also don’t want to write",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://blog.sergeantbiggs.net/posts/using-cow-aware-tools/",
+      "title": "Using COW-Aware tools when copying files on ZFS",
+      "description": "This is a shorter post to highlight something I recently learned using ZFS, connected to the fact that it is a copy-on-write (COW) filesystem: When files are copied they are not actually written to the disk. Instead, the new file points to the original file as long as it is not modified. The new file is only written to the disk when it is modified. COW in ZFS COW in ZFS is actually a bit more complicated because it is block-based, not file-based. But this difference is not relevant for this post, so for sake of simplicity we can pretend it works the way I describe here. For more details on how it actually works, the OpenZFS documentation describes it quite nicely. This gives ZFS a lot of nice features, like being space efficient (in a certain way), enabling fast and cheap snapshots, not needing classical fs checking, and much more.",
+      "date": "2026-12-07"
+    },
+    {
       "link": "https://blog.sergeantbiggs.net/posts/mgk-misery-business/",
       "title": "That Stupid Cover Version of Misery Business by mgk",
       "description": "<no value>",
       "date": "2026-09-23"
-    },
-    {
-      "link": "https://blog.sergeantbiggs.net/posts/kaossilator-2-manual/",
-      "title": "Creating a Modern Version of the Kaossilator 2 Manual",
-      "description": "<no value>",
-      "date": "2026-06-20"
-    },
-    {
-      "link": "https://blog.sergeantbiggs.net/posts/epc-codes/",
-      "title": "EPC Codes: Paying via QR",
-      "description": "<no value>",
-      "date": "2025-08-31"
     }
   ]
 }

@@ -2,22 +2,22 @@
   "url": "https://blog.taylorbuiltsolutions.com/feed/",
   "posts": [
     {
-      "link": "https://blog.taylorbuiltsolutions.com/integrating-crypto-exchanges-charles-schwab-api/",
+      "link": "https://taylorbuiltsolutions.com/blog/backtesting-trading-strategies-reality/",
+      "title": "When Trading Strategies Meet Reality",
+      "description": "BLUF – Backtesting trading strategies until one looks great on paper is surprisingly easy. Keeping that edge once you add realistic latency, real opening spreads, passive market drift, bad exchange prints, and true out-of-sample data is a very different story. Across six strategies in Kestrel and a graveyard of screened ideas, almost everything collapsed under honest testing. Adding 130 ms of order latency flipped a “profitable” crypto market maker into a consistent loser. A 30-minute live run then matched the simulator’s penalty within 0.01 bps (though across just 43 fills, some of that precision was luck). Only one strategy, a volatility-sized crypto Donchian trend ensemble, passed every condition of a pre-registered out-of-sample test. It held up on a second exchange’s data and across every setting I varied. Then it failed the same kind of test on US stocks and ETFs. In this post: Keeping the Scoreboard Honest (Costs, Drift, Bad Prints, Lucky Coins, and My Own Backtester) The Six St",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://taylorbuiltsolutions.com/blog/integrating-crypto-exchanges-charles-schwab-api/",
       "title": "Integrating Crypto Exchanges and Charles Schwab",
       "description": "BLUF – Putting two crypto spot exchanges (Binance.US and Kraken), a retail US stock broker (Charles Schwab), and a historical equity feed (Databento) behind one C++23 interface meant stopping every provider quirk at the edge. Inside Kestrel, a strategy never sees BTCUSDT , XXBTZUSD , or BRK/B , and never cares whether it is trading 24/7 crypto or NYSE market hours. Getting there meant taming Kraken’s legacy symbol codes and its HTTP-200 error arrays. It meant surviving Schwab’s 7-day OAuth refresh deadline without restarting a live process, and building a US equity calendar that doesn’t blindly trust a broker’s holiday table. And it meant documenting every place where live API responses disagreed with the official specs. In this post: One Seam For Market Data and Orders ( DataSource , TradingVenue , and Normalized Symbols) Two Crypto Spot Exchanges, Two Very Different Personalities (Binance.US and Kraken) Surviving Charles Schwab’s 7-Day OAuth Refresh Cycle (Without Stopping a Live Run",
       "date": "2026-11-24"
     },
     {
-      "link": "https://blog.taylorbuiltsolutions.com/cpp-under-the-hood-trading-bot/",
+      "link": "https://taylorbuiltsolutions.com/blog/cpp-under-the-hood-trading-bot/",
       "title": "C++ Under the Hood: Money, Latency, and Safety",
       "description": "BLUF – Writing an automated trading tool in C++23 isn’t about chasing tricks to save every nanosecond possible. At retail exchange speeds, the things that actually protect your account and your data are unglamorous systems fundamentals. Order sizes, prices parsed from JSON, and P&L all stay in exact fixed-point math, where a double never gets the chance to round them. A timed-out order placement never gets blindly retried. Warm HTTPS connections keep a round trip to Tokyo from costing half a second. And tick-by-tick quotes get batched into TimescaleDB without blocking the WebSocket thread or losing sub-millisecond arrival order. In this post: Money: Fixed-Point Decimal Math (and Keeping double Out Of JSON) Safety: std::expected , Never Blindly Retrying Orders, and Failing Closed Latency: Keeping Connections Warm (429 ms Down To 129 ms) and Measuring Everything Throughput: Batching Quotes Into TimescaleDB Without Losing Order Conclusion In the first post in this series , I introduced Ke",
       "date": "2026-11-21"
-    },
-    {
-      "link": "https://blog.taylorbuiltsolutions.com/building-with-ai-coding-agents/",
-      "title": "Building a C++23 Trading Tool With AI Coding Agents (Without Making Spaghetti)",
-      "description": "BLUF – AI coding agents will happily turn out thousands of lines of working-looking C++ in an afternoon. Left alone, they will also quietly bake in concurrency bugs, duplicated logic and optimistic assumptions about external APIs. Keeping Kestrel clean came down to two things: automated “house rules” set up early (narrow interfaces, .clang-format , .clang-tidy , sanitizers) and never letting a single AI model grade its own homework. In this post: What AI Coding Agents and Models Did I Use? Multi-Model AI Code Review: Never Let One Model Grade Its Own Homework C++ Guardrails for AI Coding Agents (How Not to Make Spaghetti) Real Live-Money Bugs Caught Before They Cost Anything Conclusion In my last post I introduced Kestrel , a C++23 library and command-line tool for pulling stock and cryptocurrency market data, backtesting trading strategies, paper trading, and placing live orders on Binance.US and Charles Schwab. (A Kraken live venue has just landed and is still waiting on its funded-a",
-      "date": "2026-11-18"
     }
   ]
 }

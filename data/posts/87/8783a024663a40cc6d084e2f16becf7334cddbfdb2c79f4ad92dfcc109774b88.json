@@ -2,21 +2,21 @@
   "url": "https://blog.zsec.uk/rss/",
   "posts": [
     {
+      "link": "https://blog.zsec.uk/hunting-cves-with-llms/",
+      "title": "Step Inside The 0day Machine - Hunting CVEs with LLMs",
+      "description": "This is the third post in what has accidentally become a series on using Large Language Models (LLMs) for vulnerability research and better understanding execution flow when bug hunting. The first one covered the Model Context Protocol (MCP) servers and the lab behind my hunting setup, along with the rule that every finding is a hallucination until a working proof of concept says otherwise, and the second moved up a level to the harness, the orchestration layer that decides which model runs with which context and when it should stop and hand control back to me. This one follows a target all the way through the pipeline. When I wrote the MCP post I had four CVEs to my name, two of which predate any of this ( Oracle in 2017 and NVIDIA in 2020 ), and the list below now has sixteen and continues to grow, so something is clearly working but now that everyone has access to AI and LLMs the differentiating factor is having a backing in understanding how to prompt and when something it kicks ou",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://blog.zsec.uk/ludus-mde-mdi/",
+      "title": "Setting up MDE and MDI with Ludus",
+      "description": "I've written about Ludus before and I still stand by it as a great option for spinning up and down labs quickly and easily, it's a great tool that helps both red and blue teams alike to understand tooling and build firing ranges. In this instance I'm going to break down how to deploy both MDE and MDI and explain the pre-requisites required to get both working plus build out the lessons I've learnt along the way. This post is no different from my previous ones except this time I'm going to look at how to configure a Windows domain to prepare for deploying Microsoft's Defender for Endpoint, as I dive deeper down the rabbit hole of understanding blue team technologies MDE and MDI have both been on my radar for a while but I've never taken the plunge to try and deploy it (turns out there's lots of settings you actually need as a prerequisite), while the docs are great, there's a lot of them and sometimes you just want an easy route to deploy. But Why? I often want to know whether a techniq",
+      "date": "2026-11-28"
+    },
+    {
       "link": "https://blog.zsec.uk/ssh-ghost-1/",
       "title": "Taking SSH Off the Internet With Cloudflare Tunnel and Access - Pt1",
       "description": "I've been wanting to write more about SSH lockdown for a while, in one evening I took my blog server from \"SSH open to the world on port 22\" to \"no inbound ports except 443, and only from Cloudflare\", with SSH now arriving through a Cloudflare Tunnel behind Zero Trust Access. I've covered locking down SSH before in Locking Down SSH the Right Way , This time I've taken a different route and used Zero Trust, so the service is never exposed publicly at all, and I'll go through it step by step, including the bits I got wrong along the way and the main lessons learnt. The trigger was sshole, Özgün Kültekin's write-up of an OpenSSH bug on musl libc ( github.com/oz9un/sshole ). On musl-based hosts (Alpine, OpenWrt, many Docker images) without PAM, an account whose shadow entry is * accepts any password between 257 and 1,024 bytes. How does that even happen, you might be wondering? Above 256 bytes musl's crypt() returns \" * \" on failure, and that matches the * that was meant to mean \"never mat",
-      "date": "2026-11-22"
-    },
-    {
-      "link": "https://blog.zsec.uk/ssh-ghost-2/",
-      "title": "Taking SSH Off the Internet With Cloudflare Tunnel and Access - Pt2",
-      "description": "This is Part 2 of a three part series on locking down SSH and my VPS (if you haven't read Part 1 yet, start there). Part 1 closed the SSH port and moved everything behind Cloudflare Tunnel. This time it's the web side, locking the origin so only my Cloudflare zone can reach it, adding detection so I'd know if something went wrong and sandboxing the services that sit behind it. This part covers the following. Locking the web origin so only my own Cloudflare zone can reach it Detection and recovery with auditd, alerts, off-site backups, a cloud firewall and patching Sandboxing the services with systemd Making fail2ban work behind Cloudflare Hardening the analytics container Only my Cloudflare zone gets through: a direct hit is dropped at the firewall, and requests from anyone else's zone are refused by nginx. Step 4: Lock the Web Origin to Your Cloudflare Zone Allowing only Cloudflare's IP ranges tells you traffic came through Cloudflare , however it doesn't tell you whose account sent i",
-      "date": "2026-11-22"
-    },
-    {
-      "link": "https://blog.zsec.uk/ssh-ghost-3/",
-      "title": "Taking SSH Off the Internet With Cloudflare Tunnel and Access - Pt3",
-      "description": "If you haven't read Parts 1 and 2, check them out first, as this is the last of the three and carries straight on from them. Part 1 closed the SSH port and Part 2 locked the origin and added detection. This part covers the remaining hardening: outside verification, further SSH tightening, the mistakes I made, and OS-level work that matters on the same box. In this final part I'm going to cover: Checking it all from the outside Going further with SSH: short-lived certificates, hardware keys and tighter settings Locking down the Cloudflare account that everything now depends on The mistakes that bit me along the way Kernel and OS hardening, plus housekeeping Re-checking it all against a critical nginx CVE, then moving to nginx.org's packages What all of this doesn't protect against Step 6: Check It From the Outside \"Done\" meant a scan of the origin IP finds nothing, so scan it from a machine that isn't the server, on a network that isn't Cloudflare's. Scanning your own server is normally",
       "date": "2026-11-22"
     }
   ]

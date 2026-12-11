@@ -2,6 +2,12 @@
   "url": "https://iczelia.net/index.xml",
   "posts": [
     {
+      "link": "https://iczelia.net/blog/matching2/",
+      "title": "Matcher Redux Part 2: CSV miniatures",
+      "description": "In this blog post I give a handful of miniatures for validating CSV that illustrate common approaches. This post can be thought of as an extension of Matcher Redux Part 1: Exact Matching I . I always meant to write more about the topic, but I never found the time nor the motivation. I recently had to implement a validator for CSV, so I thought that documenting my thought process would be a reasonable extension. I recommend giving the previous post from December 2025 a skim first (holy shit, it's been almost a year!). We will continue using GNU C99 with appropriate headers #include 'd throughout. RFC 4180 specifies the CSV file format with a small ABNF grammar. The language it describes is regular: a simple state machine with 6 states (one of them a dead state) and transitions between them is enough to recognise it. The grammar in full: file = [header CRLF] record *(CRLF record) [CRLF] header = name *(COMMA name) record = field *(COMMA field) name = field field = (escaped / non-escaped)",
+      "date": "2026-12-02"
+    },
+    {
       "link": "https://iczelia.net/blog/settling-a-2006-conjecture-on-huffman-codes/",
       "title": "Settling a 2006 conjecture on Huffman codes.",
       "description": "Dean Hickerson conjectured ( A126236 ) in 2006 that the following fact holds about Huffman codes: Suppose that [math] is the maximum length of a codeword in Huffman encoding of [math] symbols, where the [math]-th symbol has frequency [math]. Prove that [math]. It's very surprising to me that such a simple problem remained open for so long. I thought that perhaps it's obscure enough to warrant no attention from information theorists. However, a recent paper (2026!) of Garg reduces part (ii) of Conjecture 19 of Ballantine, Beck, Merca and Sagan on elementary symmetric partitions to precisely this statement. I have recently published a paper on another open problem , which was in retrospect much harder to solve than Dean's conjecture. Since the proof is quite elementary, and of overall little practical interest, I decided to put it on my blog post with some auxiliary explanations below. Rephrasing the problem ⎇ Take [math] symbols and hand the [math]-th of them the frequency [math], so th",
@@ -12,12 +18,6 @@
       "title": "On arena allocators",
       "description": "Modern software finds it tempting to liberally use dynamic memory allocation. Most objects die young, so applications often see large amounts of churn. This is mostly harmless for programming languages with copying, generational garbage collectors, as there allocation is essentially free (pointer bump and well-predicted conditional branch), and the running time of the nursery GC pass is proportional to the number of live objects, not the number of allocations. Regardless of how much you can avoid heap allocation, large amounts of it tend to be inevitable for upkeep of maintainability of the project, the sanity of developers and consistent ownership guarantees regarding provenance of pointers. Recent years have seen a resurgence of interest in arena allocators, very conceptually similar to copying garbage collectors. Recall that a copying garbage collector works like such: we allocate two memory regions called the from-space and to-space of fixed sizes (bigger is better for throughput,",
       "date": "2026-06-22"
-    },
-    {
-      "link": "https://iczelia.net/blog/fast-random-fib/",
-      "title": "Fast and succinct random access into the Fibonacci Sequence.",
-      "description": "Suppose that we wanted to query for values of Fibonacci numbers up to [math] for some fixed upfront [math]. Clearly the fastest solution -- [math] query and [math] space -- is via direct tabulation. Conversely, one very fast and popular method (binary; via identities for [math] and [math]) requires only [math] space: typedef unsigned _BitInt ( 1024 ) U ; static U fib_fd ( unsigned n ) { U a = 0 , b = 1 ; /*F(0), F(1)*/ int msb = 31 - __builtin_clz ( n | 1u ) ; for ( int i = msb ; i >= 0 ; i -- ) { U c = a * ( 2 * b - a ) ; /*F(2k)*/ U d = a * a + b * b ; /*F(2k+1)*/ if ( ( n >> i ) & 1u ) { a = d ; b = c + d ; } else { a = c ; b = d ; } } return a ; } We can meet in the middle -- [math] query and [math] space -- as follows. We first pre-compute a table of [math] for [math] via some clever algorithm. This requires [math] auxiliary space space under a naive word model. Then notice [math]. Then we can write [math] as [math] where [math] are binary digits of n. For [math] we thus have: typ",
-      "date": "2026-06-08"
     }
   ]
 }

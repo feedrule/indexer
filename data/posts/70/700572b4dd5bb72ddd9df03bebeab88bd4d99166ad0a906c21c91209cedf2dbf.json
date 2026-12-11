@@ -2,22 +2,22 @@
   "url": "https://richyen.com/feed",
   "posts": [
     {
+      "link": "http://richyen.com/postgres/2026/12/07/postgresql_19_repack.html",
+      "title": "Postgres 19: RIP VACUUM FULL, Long Live REPACK (CONCURRENTLY)",
+      "description": "Also posted in Microsoft Blog for PostgreSQL The Highly-Anticipated Feature One of the most exciting additions to PostgreSQL 19 is REPACK . It’s a way to reclaim space from a bloated table, with a concurrent option that keeps ordinary reads and writes running during most of the operation – much less diruptive than VACUUM FULL ! One question that lingered was whether the performance was going to be similar to the old pg_repack extension, and how the CONCURRENTLY option affected performance. I had a hunch, but I figured I should try it out to be sure. First, What Are We Repacking? Postgres uses multiversion concurrency control (MVCC), which means updates and deletes don’t immediately remove old row versions from a table. Once those versions are no longer needed, regular VACUUM makes their space available for reuse. It generally doesn’t shrink the table’s files, except when it can truncate empty pages at the end. That reuse is normally exactly what we want. After a large delete or a perio",
+      "date": "2026-12-07"
+    },
+    {
+      "link": "http://richyen.com/postgres/2026/12/02/postgresql_gin_vacuum.html",
+      "title": "PostgreSQL 19 GIN VACUUM: When the Index Outgrows the Cache",
+      "description": "Also posted in Microsoft Blog for PostgreSQL Trying Out GIN VACUUM in PostgreSQL 19 PostgreSQL 19 improves how VACUUM reads GIN indexes during cleanup, allowing that path to use streaming reads. I was curious how much of a difference that would make in practice, so I tried it out. If an index is already in PostgreSQL’s buffer cache, there may not be much time to save by changing how pages are read. But what happens when the index is larger than the cache? I compared PostgreSQL 18.6 and PostgreSQL 19 with GIN indexes ranging from 0.50 GiB to 26.62 GiB. The servers had 16 GiB of shared_buffers , giving me a chance to test both situations. The small indexes finished cleanup in fractions of a second. The larger indexes were where the comparison became interesting: 1.27x median speedup at 21.30 GiB, and 2.20x at 26.62 GiB . The size of the benefit will depend on the workload and environment. Why GIN Can Have So Much to Read GIN indexes are useful when one row contains many searchable items:",
+      "date": "2026-12-02"
+    },
+    {
       "link": "http://richyen.com/postgres/2026/11/09/index_scan_scattered_heap.html",
       "title": "An Index Scan Is Only Half the Story",
       "description": "Also posted in Microsoft Blog for PostgreSQL Same Query, Same Index, Different Performance I recently worked with a customer planning a migration from on-premises PostgreSQL to Azure Database for PostgreSQL. During performance testing, they noticed something troubling: a query that completed in tens of milliseconds would now take 1-2 seconds in the Azure environment being evaluated. The query was using an index scan, and running it again was fast. But once the relevant data was evicted from cache, the long execution time came back. Naturally, the conversation turned toward storage performance. There was a clear difference in IOPS consumption, with the to-be-production server having 10-20% more IOPS consumption than a server they stood up for comparison purposes. A cold-cache query execution that performed a single Index Scan pulled over 100 pages from heap, whereas the other server only pulled 60 pages. The natural inclination was to think that somehow bloating and/or fragmentation was",
       "date": "2026-11-09"
-    },
-    {
-      "link": "http://richyen.com/postgres/2026/09/14/pushing_postgresql_to_the_limit.html",
-      "title": "Looking Forward to PG Summit 2026",
-      "description": "On October 1, I’ll be speaking at PG Summit 2026 about benchmarking hardware with Postgres. I’m looking forward to sharing some tips and learnings that I’ve picked up over the years. In anticipation of the presentation, I just wanted to share a little bit about some of my motivations for the topic. Testing Components v. Testing Postgres If you want to know how fast a disk is, use fio . If you want to know how quickly a CPU can perform a particular operation, there are better tools for that too. Those tests can tell you something useful about an individual component, and the numbers on the product page might even be meaningful in that context. But a Postgres benchmark is not really trying to reproduce the number in the marketing material (A Samsung EVO Plus 990 is marketed at read/write speeds up to 7,150/6,300MB/s, but I don’t think we’ll hit that on a legit Postgres cluster). It’s important to remember that Postgres is a complicated system with memory, concurrency, caching, WAL, check",
-      "date": "2026-09-14"
-    },
-    {
-      "link": "http://richyen.com/postgres/2026/08/31/pg_catalog_almanac.html",
-      "title": "pg-catalog-almanac",
-      "description": "Did you know: PG19 is on track to contain the most changes to pg_catalog in history Introduction pg_catalog is one of the most important interfaces PostgreSQL gives us: it exposes the metadata that describes database structure – tables, columns, indexes, constraints, types, and dependencies – alongside views into what the server is doing right now. When diagnosing replication lag, long-running or blocked queries, idle transactions, lock contention, vacuum activity, and other real-time performance problems, pg_catalog is often where I’m spending my time poking around. Every so often, working with those catalogs leads me to a question that sounds like it should have a quick answer: I wonder when that changed. When was leader_pid added to pg_stat_activity ? Has pg_locks always had waitstart ? Which catalogs and views will be new in PostgreSQL 19? Those answers are available in the PostgreSQL documentation, tracking changes over time isn’t very trivial. Opening the documentation for severa",
-      "date": "2026-08-31"
     }
   ]
 }

@@ -2,22 +2,22 @@
   "url": "https://quantike.xyz/atom",
   "posts": [
     {
+      "link": "https://quantike.xyz/tidbits/atuin-wrapped/",
+      "title": "Atuin Wrapped 2026",
+      "description": "╭──────────────────────────────────────────────────────────────────────────╮ │ │ │ ATUIN WRAPPED 2026 │ │ │ │ You 13,418 commands │ │ Top command git status, 1,457 times │ │ Terminal age 12 │ │ Same age as Swift │ │ │ │ Commands ARTISAN Failures AGENTMOGGED │ │ Sleep NIGHT OWL │ │ │ ╰──────────────────────────────────────────────────────────────────────────╯ One of my long-time favorite CLI tools, atuin , just dropped the atuin wrapped for 2026 in the latest v18.27.0. If we look at my total atuin stats [▮▮▮▮▮▮▮▮▮▮] 7357 clear [▮▮▮▮▮▮▮▮▮ ] 7011 nvim [▮▮▮▮▮ ] 4039 git status [▮▮▮ ] 2412 uv [▮▮▮ ] 2319 ls [▮▮ ] 2035 opencode [▮▮ ] 1672 cd [▮ ] 1430 git add [▮ ] 1257 z [▮ ] 1142 git push Total commands: 52201 Unique commands: 9704 We can clear ly deduce that I learned to use Ctrl+L instead of clear to clear my terminal. In case you're wondering how I broke that habit... # Block the clear command; Ctrl-L still clears via the clear-screen widget function clear --description \" Redirect to Ctr",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://quantike.xyz/tidbits/formatting-env-files/",
+      "title": "How to f!;& up your .env file",
+      "description": "I couldn't get a script to run after saving a recently generated password in my .env . Turns out my format-on-save plugin, conform.nvim , was running shfmt on my .env . Root cause shfmt parses .env as bash, so any value containing a shell operator gets split into \"separate commands\": # before - API_KEY=x;y,z - WEBHOOK=https://hook.example.com/?a=1&b=2 # after every :w + API_KEY=x + y,z + WEBHOOK=https://hook.example.com/?a=1 & + b=2 Semicolons become a command separator, and & backgrounds the \"command\". This mangles perfectly good generated passwords like PASSWORD=Kh9x;q2&mL7 or webhook URLs with more than one query param. Fix Neovim's built-in filetype detector treats *.env as a shell script (it technically is). It would attach the bashls language server that I have enabled which conform.nvim would use to run shfmt on save with :wq . It came down to a single line fix in my dotfiles : vim . filetype . add ({ extension = { env = \" dosini \" } }) If your formatter is mangling your files,",
+      "date": "2026-12-10"
+    },
+    {
       "link": "https://quantike.xyz/tidbits/duckdb-editor/",
       "title": "DuckDB Queries from the Comfort of Your Editor",
       "description": "The Problem I use DuckDB basically every day. It's a swiss army knife for analytics work and helps me answer questions across the gamut of data sources my company uses (S3, Postgres, etc.). One issue I run into as a terminal-native developer is unweildy queries in the DuckDB CLI being odd to edit since there is not native Vim support. The Fix There's actually an external editor mode that can help with this. This can be ran easily with .edit or \\e , opening up a tempfile with the previous query loaded in your $EDITOR (Neovim, BTW) named something to the effect of duckdb.editor.NUMBER.sql . When you :wq DuckDB will then automatically execute your query. Later, if I want to Ctrl + R that query, I want it to be formatted. I set up sqlfluff with format-on-save with conform.nvim . When using SQLFluff it needs the user to define a SQL dialect via --dialect (see Dialects Reference ). Just one issue, I don't use DuckDB exclusively. We use PostgreSQL for all our database migrations and DuckDB is",
       "date": "2026-07-20"
-    },
-    {
-      "link": "https://quantike.xyz/tidbits/your-lsp-log-is-growing/",
-      "title": "Your LSP Log is Growing",
-      "description": "The Problem My Neovim LSP log file ( ~/.local/share/nvim/lsp.log ) had ballooned to 139MB. I wasn't sure why it was growing so fast, but after inspecting with :LspLog , I saw 300,000+ [ERROR] entries. ~97% of these were from terraform-ls . Now, I do work with a \"Terralith\" 1 at work, but I am not sure that we have that many Terraform LSP errors. We do enforce tflint and the works. Root Cause This is a known upstream bug in terraform-ls: hashicorp/terraform-ls#1271 terraform-ls writes ALL log messages (INFO, DEBUG, etc.) to stderr instead of using the LSP-standard window/logMessage notification. Neovim's LSP client correctly treats stderr as errors, so every terraform-ls log line becomes an [ERROR] entry in your lsp.log . The issue has been open since May 2023 - it was a \"pragmatic shortcut\" taken early in development that never got fixed. The Fix Until HashiCorp fixes this upstream, periodic cleanup is the workaround. I added a command to nuke the log from within Neovim: -- lsp log man",
-      "date": "2026-03-01"
-    },
-    {
-      "link": "https://quantike.xyz/posts/upgrading-zig/",
-      "title": "On upgrading to Zig 0.14.0, language servers, and unstable software",
-      "description": "With the release of a new version of Zig , I was interested to try some of the new features. As a MacOS user for my primary development (sorry Linux folks), this meant the usual steps. brew upgrade zig brew upgrade zls Little did I know this would result in an 18h crash course in: Zig tarball naming conventions Language server registries Unstable software Plus, a tidbit at the end about how to make this process easier. Everything broke Ok so I ran my brew update s and quickly nvim 'ed back into my current Zig project. Everything seems fine. I am typing something to the effect of const std = @import ( \" std \" ) ; // code... try std . debug . print ( \" Printing something \" , . {}) ; When I noticed I wasn't getting any code completions for the Zig standard library. Weird. Ok so I restart my LSP (neovim, btw). Now I get this message: LSP[zls][warning] zig standard library directory could not be resolved Ok. Really weird. Ok maybe I need to update my LSP in Mason I use mason.nvim for my lan",
-      "date": "2025-03-10"
     }
   ]
 }
