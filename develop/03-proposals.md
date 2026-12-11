@@ -51,13 +51,13 @@ You can review:
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score
   liked best).
 
-Then squash-merge the branch into `proposals` and delete it, or just delete it to drop the whole
+Then merge the branch into `proposals` and delete it, or just delete it to drop the whole
 batch:
 
 ```sh
 git fetch origin && git switch proposals && git pull --ff-only
-git merge --squash --allow-unrelated-histories origin/proposals-20261119-041105
-git commit -m "Feeds from Common Crawl, 20261119-041105"
+git merge --allow-unrelated-histories -m "Feeds from Common Crawl, 20261119-041105" \
+  origin/proposals-20261119-041105
 git push origin proposals && git push origin --delete proposals-20261119-041105
 ```
 
