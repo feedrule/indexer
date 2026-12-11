@@ -19,7 +19,7 @@ Four pipelines run on a schedule in GitHub Actions:
 
 There is no server. The state is a Postgres database (Supabase) and a few git branches. A handful of
 smaller pipelines clean up, undo mistakes and run experiments: see
-[Other pipelines](06-other-pipelines.md).
+[Maintenance](06-maintenance.md).
 
 The rest of the documentation:
 
