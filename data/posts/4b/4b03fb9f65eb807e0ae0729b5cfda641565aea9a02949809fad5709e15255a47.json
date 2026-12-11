@@ -2,6 +2,12 @@
   "url": "https://blog.vmsplice.net/feeds/posts/default",
   "posts": [
     {
+      "link": "https://blog.vmsplice.net/2026/12/video-and-slides-available-for-building.html",
+      "title": "Video and slides available for \"Building a virtio-serial FPGA device\" talk at KVM Forum 2026",
+      "description": "My KVM Forum 2026 talk \"Building a virtio-serial FPGA device\" is now available on YouTube . The slides are also available here . The talk covers designing a virtio-serial-mmio device as part of a RISC-V FPGA system on chip. Firmware running on the RISC-V soft core communicates with the outside world using the virtio-serial device, which drives the UART that is bridged to USB serial. The talk explains the high level concepts and how everything fits together, while the blog series goes into more detail on the individual components. Enjoy!",
+      "date": "2026-12-07"
+    },
+    {
       "link": "https://blog.vmsplice.net/2026/01/building-virtio-serial-fpga-device-part_01060935865.html",
       "title": "Building a virtio-serial FPGA device (Part 4): Virtqueue processing",
       "description": "This is the fourth post in a series about building a virtio-serial device in Verilog for an FPGA development board. This time we'll look at processing the virtio-serial device's transmit and receive virtqueues. Series table of contents Part 1: Overview Part 2 - MMIO registers, DMA, and interrupts Part 3 - virtio-serial device design Part 4 - Virtqueue processing (you are here) Part 5 - UART receiver and transmitter Part 6 - Writing the RISC-V firmware The code is available at https://gitlab.com/stefanha/virtio-serial-fpga . The virtio-serial device has a pair of virtqueues that allow the driver to transmit and receive data. The driver enqueues empty buffers onto the receiveq (virtqueue 0) and the device fills them with received data. The driver enqueues buffers containing data onto the transmitq (virtqueue 1) and the device sends them. This logic is split into two modules: virtqueue_reader for the transmitq and virtqueue_writer for the receiveq. The interface of virtqueue_reader looks",
@@ -11,12 +17,6 @@
       "link": "https://blog.vmsplice.net/2026/01/building-virtio-serial-fpga-device-part.html",
       "title": "Building a virtio-serial FPGA device (Part 1): Overview",
       "description": "This is a the first post in a series about building a virtio-serial device in Verilog for a Field Programmable Gate Array (FPGA) development board. This was a project I did in my spare time to become familiar with logic design. I hope these blog posts will offer a glimpse into designing your own devices and FPGA development. Series table of contents Part 1: Overview (you are here) Part 2 - MMIO registers, DMA, and interrupts Part 3 - virtio-serial device design Part 4 - Virtqueue processing Part 5 - UART receiver and transmitter Part 6 - Writing the RISC-V firmware Having developed systems software including firmware, device drivers for Linux, and device emulation in QEMU, I wanted to implement a device from scratch on an FPGA, leaving the comfort of the software world and getting some experience with hardware internals. And it didn't take long before I got both the good and the bad experiences. For example, when a device has to process data structures that are not aligned in memory an",
-      "date": "2026-01-10"
-    },
-    {
-      "link": "https://blog.vmsplice.net/2026/01/building-virtio-serial-fpga-device-part_01486670629.html",
-      "title": "Building a virtio-serial FPGA device (Part 6): Writing the RISC-V firmware",
-      "description": "This is the final post in a series about building a virtio-serial device in Verilog for an FPGA development board. This time we'll look at the firmware running on the PicoRV32 RISC-V soft-core in the FPGA. Series table of contents Part 1: Overview Part 2 - MMIO registers, DMA, and interrupts Part 3 - virtio-serial device design Part 4 - Virtqueue processing Part 5 - UART receiver and transmitter Part 6 - Writing the RISC-V firmware (you are here) The code is available at https://gitlab.com/stefanha/virtio-serial-fpga . The PicoRV32 RISC-V soft-core boots up executing code from flash memory at 0x10000000. Since RISC-V is supported by LLVM and gcc, it is possible to write the firmware in several languages. For this project I wanted to use Rust and was aware of several existing crates that already provide APIs for things that would be needed. I used a Rust no_std environment, which means that the standard library (std) is not available and only the core library (core) is available. Crates",
       "date": "2026-01-10"
     }
   ]

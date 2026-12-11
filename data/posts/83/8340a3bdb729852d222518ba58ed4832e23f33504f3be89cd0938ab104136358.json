@@ -2,6 +2,12 @@
   "url": "https://island94.org/feed.xml",
   "posts": [
     {
+      "link": "https://island94.org/2026/12/one-weird-trick-to-start-services-like-postgres-faster-on-github-actions",
+      "title": "One weird trick to start services like Postgres faster on GitHub Actions",
+      "description": "The TLDR: If you’re using a service with a ready-check on GitHub Actions, you might be able to speed up startup by ~10 seconds by choosing a shorter readiness interval. …because the GitHub Actions platform has a separate and unconfigurable readiness-check with an aggressive incremental backoff formula that will almost certainly overshoot your service’s actual readiness. The change, using Postgres as an example, looks like this, changing the health interval from 10 seconds to 1 second: services: postgres: image: postgres:18 options: >- --health-cmd pg_isready - --health-interval 10s + --health-interval 1s --health-timeout 5s --health-retries 5 You likely have code that looks like this because the 10s value is straight out of the GitHub Actions documentation and I have suggested to change it . Getting into the details As explained in this actions/runner comment and this one , there’s two different healthchecks happening in a GitHub Action: Docker’s built in health check system [which you",
+      "date": "2026-12-08"
+    },
+    {
       "link": "https://island94.org/2026/10/bad-requests-and-the-dream-of-a-quiet-rails-app",
       "title": "Bad requests and the dream of a quiet Rails app",
       "description": "I’ve kept a notebook page since, oh, 2013, of common exceptions I’ve encountered ever since I started building production Rails applications. It’s a big one. When you put a web application on the internet, it’s going to get hit with a firehose of garbage requests: scanners and bots that are trying to discover malicious vulnerabilities, and scanners and bots trying to do something useful, like put your website in a search engine, but are built oddly. And when you’re using an exception monitoring product like Sentry or AppSignal or whatever, as you should, you’re going to start being alerted to exceptions from this natural background noise of the firehose of garbage. A non-exhaustive list of garbage you might see when you put your application on the internet: Fetching of paths like /.env and /wp-admin/login.php . Trying different HTTP methods/verbs (GET, POST, etc.) or making up verbs. Weird mimetypes. Weird headers. Fun fact: HTTP headers can contain binary bytes, like the User-Agent st",
@@ -12,12 +18,6 @@
       "title": "Adding custom Thor commands to your Rails app",
       "description": "Thor is a really nice command-line runner, with much nicer support for arguments than Rake imo. The Rails framework supports both, but since Rails 5.1 most Rails’ built-in commands (like bin/rails generate ) use Thor, and it’s very simple to add custom Thor-based commands to gems and engines too, which Rails will auto-discover when placed in the engine’s lib/commands directory. The one place Thor commands don’t work out of the box is your Rails application. Rails ships with a lib/tasks directory, but not a lib/commands directory. But when you create that directory, and add your custom command to it, it still won’t work. There’s a simple fix to make lib/commands work and have Rails auto-discover your app’s custom Thor commands: add your app’s lib directory to the Ruby load path in your app’s config/boot.rb : # config/boot.rb # ... $LOAD_PATH << File . expand_path ( \"../lib\" , __dir__ ) # Discover Rails commands in lib/commands. And then you can simply add some custom Thor commands like",
       "date": "2026-10-12"
-    },
-    {
-      "link": "https://island94.org/2026/09/converting-a-ruby-block-interface-to-start-stop-methods-with-a-fiber",
-      "title": "Converting a Ruby block interface to start/stop methods with a Fiber",
-      "description": "One of the small joys of computer programming is reading some code and thinking aha, that’s nice . I recently encountered this feeling of aha while reading the docs for the playwright-ruby-client ’s set up code for Capybara which described a mismatch between the Playwright and RSpec interface : The challenge is that Playwright.create and playwright.chromium.launch are block-scoped APIs — the browser shuts down when the block exits. RSpec has before(:suite) and after(:suite) but no around(:suite) . A Fiber bridges the gap: start! resumes the fiber until it yields the browser back, and stop! resumes it again so both blocks exit cleanly. I’ll get to that code in a moment, but to set up the explanation: I have written a lot of code that converts start - and stop -like methods into a block interface. That looks something like this: def with_resource resource = ResourceLibrary . start! yield resource ensure ResourceLibrary . stop! end # and then used it like with_resource do | resource | my_",
-      "date": "2026-09-05"
     }
   ]
 }

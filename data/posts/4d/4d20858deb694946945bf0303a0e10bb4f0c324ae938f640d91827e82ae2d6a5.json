@@ -2,22 +2,22 @@
   "url": "https://www.hdlfactory.com/index.xml",
   "posts": [
     {
+      "link": "https://www.hdlfactory.com/post/2026/12/08/hdmi-video-in-txhdl/",
+      "title": "HDMI video in TxHDL, through an encoder chip",
+      "description": "The Alinx AX7A200B board transmits HDMI video through an onboard Silicon Image SiI9134 transmitter chip. Because the external transmitter chip handles physical TMDS serialization and encoding, the FPGA provides digital video inputs directly: a pixel clock, 24-bit RGB data, horizontal and vertical sync pulses, and data enable. Initial transmitter setup requires configuration register writes over an I2C bus. We implemented both video subsystems in TxHDL : A video raster generator with an integrated framebuffer programmable over AXI-Lite. A synthesizable I2C master that initializes the transmitter registers. Automated builds verify pixel timing against an accelerated test raster. A complete board implementation demonstrates 640-by-480 video output, synthesizing through Vivado into a valid FPGA bitstream.",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://www.hdlfactory.com/post/2026/12/01/an-ethernet-mac-in-txhdl/",
+      "title": "An Ethernet MAC in TxHDL",
+      "description": "We implemented a Gigabit Ethernet Media Access Controller (MAC) in TxHDL . The architecture consists of a transmitter unit and a receiver unit of approximately eighty lines each, fronted by a three-register AXI-Lite peripheral. Automated builds simulate all three components against a loopback harness with injected frame corruption, cross-checking lowered Verilog and VHDL netlists. For the Alinx AX7A200B FPGA board, a hardware echo design wraps the MAC subsystems, compiling through Vivado into a validated bitstream. This post describes the MAC implementation, sizing optimizations, and board verification status.",
+      "date": "2026-12-01"
+    },
+    {
       "link": "https://www.hdlfactory.com/post/2026/11/26/ghdl-nvc-vhdl-benchmark/",
       "title": "GHDL and NVC on a RISC-V Core: a VHDL Simulator Benchmark",
       "description": "Which open-source VHDL simulator runs a RISC-V core faster, GHDL or NVC? On this benchmark, NVC finishes CoreMark in 60.03 seconds and GHDL in 268.95. Both compile the design in under a second, so the simulation speed decides. This is the second article on hdl-simbench . The first one compared three SystemVerilog simulators. This one uses the same machine and the same rules, on a VHDL design. The two sets of numbers are not comparable with each other, because the designs differ.",
       "date": "2026-11-26"
-    },
-    {
-      "link": "https://www.hdlfactory.com/post/2026/11/26/vhdl-ls-gen-config-from-bazel/",
-      "title": "vhdl_ls_gen: Generating VHDL Language Server Config from Bazel",
-      "description": "vhdl_ls_gen generates the vhdl_ls.toml configuration for VHDL-LS directly from Bazel metadata. VHDL-LS is the Rust-based language server from the rust_hdl project. The generated configuration maps each VHDL source file to its declared library across custom IP, external vendor packages, and generated code. Without an accurate library map, the editor produces false diagnostics across every file in cocoapuffs-fpga . Spurious diagnostics obscure genuine compilation errors. The library map problem C and C++ language servers can infer build contexts from source paths and compiler include directories. VHDL requires explicit library assignments. The semantic meaning of a design unit depends on its target compilation library. Because VHDL source paths rarely indicate library names, VHDL-LS requires a [libraries] table mapping library identifiers to file lists. In a repository where dozens of BUILD files reference shared IP, Bazel already manages this dependency structure. Maintaining a separate",
-      "date": "2026-11-26"
-    },
-    {
-      "link": "https://www.hdlfactory.com/post/2026/11/25/cocoapuffs-zircon-revival/",
-      "title": "Cocoapuffs Boots Fuchsia to a Shell: a Fuchsia Mirror, More Rust, and a Bus Bug",
-      "description": "In July, Fuchsia’s Zircon kernel booted to userboot on Cocoapuffs, my homebrew RISC-V system-on-chip on an AMD Artix-7 FPGA. Then the Fuchsia checkout behind that boot was lost, together with the machine it lived on. None of the board patches were upstream. This is the rebuild, and it went further than July. On 2026-11-26, the board booted Fuchsia’s bringup image, on current upstream, to a working shell. User space runs: the component manager, the driver framework, a boot filesystem, and a serial shell that answers commands. Fuchsia’s driver manager reported “Bootup completed”, and the kernel did not panic.",
-      "date": "2026-11-25"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "url": "https://dotat.at/@/blog.atom",
+  "posts": [
+    {
+      "link": "https://dotat.at/@/2026-12-02-approx-count.html",
+      "title": "counting large numbers of events in small floating point registers",
+      "description": "In 1978, the ACM published an algorithm by Robert Morris for counting large numbers of events in small registers . It uses one byte to keep track of the approximate logarithm of the count, and randomly increments the logarithm with a probability that scales with the value of the count. You can tune the range and precision of the counter by adjusting the base of the logarithm. Morris suggests pre-calculating a table of probabilities so that no difficult calculations are needed at runtime. Recently I learned from emsenn about a 2009 paper by Miklós Csűrös titled approximate counting with a floating-point counter . It changes Morris’s algorithm to use a binary log-linear counter instead of a pure logarithm. It reminded me of my hg64 log-linear histograms , so I thought it would be fun to implement, especially since the algorithm can be made shorter and faster. representing a counter We need to choose the number of bits to use for the exponent and mantissa of each approximate floating poin",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://dotat.at/@/2026-09-16-fibre.html",
+      "title": "fibre broadband anticlimax",
+      "description": "How can something that “just works” be so annoying? situation We live in Cambridge off a little road down a drive in shared ownership between us and our neighbouring houses. All the utilities are buried under this drive, including the phone line. anticipation Over the last few years we have been canvassed repeatedly by CityFibre saying that they can deliver fibre all way to our house. I saw them digging trenches and leaving tails of purple fibre cladding along nearby roads, ready to hook up all the houses. I thought they would need to do something similar to deliver fibre to us. So when they turned up and knocked on our door, I talked to their salesbods and walked them up and down the drive and pointed out where the existing BT line goes. Then they gave up trying to sell to us. This happened about three times. disaffection We were not eager enough for an upgrade to deal with these impediments. notification A few months ago we were told that CityFibre would soon come and do the upgrade,",
+      "date": "2026-09-17"
+    },
+    {
+      "link": "https://dotat.at/@/2026-08-09-rata-die.html",
+      "title": "Counting the days, revisited",
+      "description": "Many years ago I wrote about how to convert Gregorian dates to Julian Day numbers or similar counts such as rata die as used in Calendrical Calculations . This algorithm is the core of C’s mktime() function that converts a broken-down date-time into linear time_t . I recently learned from Ben Joffe that I was missing a few tricks, and my old code wasn’t as good as it could have been. Here’s a better version (using conventional not C numbering): if m > 2 { m -= 2 ; } else { m += 10 ; y -= 1 ; } y * 365 + y/ 4 - y/ 100 + y/ 400 + m * 979 / 32 + d - 336 the main idea Julian years Gregorian correction the month pattern the epoch domains and ranges leap year test length of month the main idea There’s a helpful coincidence in the Gregorian calendar. Although the month lengths aren’t obviously regular, there’s a repeating 5 month pattern that becomes easier to see when you start from March, as illustrated by the table below. This pattern resets at the end of February, midway through its third",
+      "date": "2026-08-09"
+    }
+  ]
+}

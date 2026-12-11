@@ -2,22 +2,22 @@
   "url": "https://sebastiandedeyne.com/index.xml",
   "posts": [
     {
-      "link": "https://information-overload.net/tokens-constraints-and-black-decker",
-      "title": "Tokens, constraints, and Black+Decker",
-      "description": "If you placed an order with Black+Decker in the 60s, their finance department had to painstakingly calculate the material requirements for your hardware by hand. This was such a drag that they calculated order requirements in bulk, once a month. Assuming it takes 4 weeks to assemble an order after the materials have arrived, orders took 4–8 weeks to fulfil. As computers became more common, Black+Decker implemented computerized material requirements planning (MRP). No more slow, manual calculations—and sales skyrocketed. Their competitors took notice and quickly implemented MRP themselves, but their sales didn’t budge. When Black+Decker implemented MRP, they realized computers didn’t have the same constraint as humans. There was no benefit in running calculations in bulk, so they ran them daily. The lead time for orders dropped from 4–8 weeks to 4 weeks. Their competitors just replaced the existing process of monthly calculations with computers, while they could have used them as a leve",
-      "date": "2026-11-25"
+      "link": "https://information-overload.net/thoughts-on-laravel-rust-and-go",
+      "title": "Thoughts on Laravel Rust & Go",
+      "description": "Personal opinions and predictions written as facts that might age like milk. On performance Performance improvements moving from PHP to Rust generally won’t be noticeable to users, but they’ll lower your infrastructure bill. (Assuming your PHP app was properly optimized.) Massive performance gains can have second order effects we’ll only discover as we go. They won’t affect your app today, but they do open up a bunch of doors for future decisions. With websocket support built in the framework, realtime UI becomes commoditized. If we can handle an order of magnitude more requests, we can cut down on the caching layer or skip microservices to simplify infrastructure. On soundness Better types and compile-time checks are a big win. No notes. On compile times Compile times are annoying but worth the cost for the benefits. Especially if we’re doing more work asynchronously with agents. On Rust vs. Go Go is a beautiful language, but Rust is a bigger leap in performance and soundness. When I’",
+      "date": "2026-12-11"
     },
     {
-      "link": "https://information-overload.net/amped-up",
-      "title": "Amped up",
-      "description": "I’ve switched to Amp full time for all of my build things needs. I used to swing between Claude Code, Codex, and Amp. Amp was always my favorite, but the usage pricing was too restricting to have it as my default. I didn’t want to commit to one model/provider to get an understanding what their strengths and weaknesses are. Sure, there were some differences. I preferred Codex over Claude for UI tasks, and Claude over Codex for heavy thinking. But with the latest iterations of Opus & GPT? The differences are fading away. Quoting Adam Wathan : “Feels like we’re about 6 months away from a token is a token is a token. Just gas at the gas station.” Amp switched their default model from Opus to Sol overnight without saying anything. No one complained. I’m at a point where I don’t care about which model I’m using. I do care about the user experience, and Amp is way ahead the competition there. I love Amp for it’s clarity (both in output language and UI) and that it just works. I don’t feel lik",
-      "date": "2026-08-10"
+      "link": "https://information-overload.net/prompting-fast-and-slow",
+      "title": "Prompting, fast and slow",
+      "description": "I often struggle to fill the gap while waiting for the agent to complete a turn. This is often seen as an opportunity to multitask across threads, but juggling 5 threads at a time to keep busy will turn your brain into scrambled eggs before the end of the workday. In the worst case, I end up alt-tabbing to something unrelated and completely lose track of what I was working on in the first place. As a result, I feel like I’m (too) busy all day without actually seeing many results. The Amp team has a mantra that has always spoken to me: We Don’t Wait for Our Agents . Our agents wait on us, not the other way around. We use Orbs heavily: we start threads, they do their thing, if they’re done they don’t block any other work. They don’t take up resources, or cost anything. We get back to them once we’re done. But that’s easier said than done. I’ve been giving this a lot of thought the past few weeks, and everyone has a different story. But this framework seems to work for me. I try to work i",
+      "date": "2026-12-11"
     },
     {
-      "link": "https://information-overload.net/dont-skip-else-with-octane",
-      "title": "Don't skip `else` with octane",
-      "description": "I came across a subtle Octane but last week. We needed to disable Inertia’s history encryption in some places in the app. By default, it’s enabled everywhere. So we added a route check to the middleware to turn it off. class HandleInertiaRequests { public function handle ( Request $request , Closure $next ) { if ( $request -> is ( 'admin/*' )) { Inertia :: encryptHistory ( false ); } // … } } The problem is, if you’re running Octane and make a request to an admin/* route, history encryption will be disabled, and there’s nothing to re-enable it for the next request. The fix is to make sure both sides of the statement are executed. class HandleInertiaRequests { public function handle ( Request $request , Closure $next ) { if ( $request -> is ( 'admin/*' )) { Inertia :: encryptHistory ( false ); } else { Inertia :: encryptHistory ( true ); } // … } } Or more succinct: class HandleInertiaRequests { public function handle ( Request $request , Closure $next ) { Inertia :: encryptHistory ( !",
-      "date": "2026-06-22"
+      "link": "https://information-overload.net/where-does-the-information-come-from",
+      "title": "Where does the information come from?",
+      "description": "I mentioned this talk in a previous post , but I’ve been using this advice so often it warranted its own URL on here. Thorsten Ball at Laracon US: Where does the information come from? This is a simple question that your agent should have the answer to to get to work. When you’re writing a prompt, you don’t need to re-explain how the world works, but the agent should know what to look at. Aside from pointing it in the right direction to get started, it gives a clue about what’s important to you, the author, which will affect the outcome. (If you prefer browsing the slides/transcript, they can be found here .)",
+      "date": "2026-12-08"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.wlaurance.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.wlaurance.com/2026/12/write-it-once-upserts-that-pick-a-winner",
+      "title": "Write it once: upserts that pick a winner",
+      "description": "*Part 2 of 6 in my Postgres series from building Arc Research, first sent to my newsletter on December 10, 2026. Previous: [released_at: when could you have known it?](/2026/12/released-at-when-could-you-have-known-it)* Arc stores each day's temperature twice: a provisional reading from Open-Meteo for the latest days, then NOAA's final two to five days later. My first upsert made sure the final always won (#122). Less than a week later I found it had also thrown away the provisional value, the one number I needed to measure how wrong my live inputs were (#177). ## What happened My storage model trains on final temperatures, but the live Wednesday forecast sees provisional ones for the last few days of the week. To know whether that gap matters, I need both numbers for the same day. My upsert kept only the winner. The fix kept the rule and added memory: a final that replaces a provisional first copies the old value into `provisional_mean_temp_f`. A final over a final leaves that column",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://www.wlaurance.com/2026/12/released-at-when-could-you-have-known-it",
+      "title": "released_at: when could you have known it?",
+      "description": "*Part 1 of 6 in my Postgres series from building Arc Research, first sent to my newsletter on December 8, 2026. It starts with [I never shipped the course](/2026/12/i-never-shipped-the-course).* The first version of Arc's EIA monthly table stamped every row with the time my job fetched it, on purpose: a fetch time can't leak the future (#119). But one fetch brought in 36 months of natural gas data, so as far as the database knew, three years of history arrived on a single day in October, and any backtest dated earlier would see none of it. ## What happened Arc's models train on government data published on a schedule, well after the period it covers: - **CFTC positioning:** positions as of Tuesday, published Friday at 3:30 p.m. Eastern. Holidays and shutdowns push it later. - **EIA weekly gas storage:** the week ends Friday; the number prints the next Thursday at 10:30 a.m. Eastern. Thanksgiving moved it to Wednesday, Nov 25, at noon. - **EIA monthly supply:** month M appears in the is",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://www.wlaurance.com/2026/12/i-never-shipped-the-course",
+      "title": "I never shipped the course",
+      "description": "*This was the first email in my newsletter, sent December 3, 2026.* Hi there, If you signed up for my newsletter, it was for one of two things I started and never finished: the waitlist for Node/Postgres Express.js, my course on building a full-stack app with JavaScript and Postgres, or AI Kit, my newsletter that was going to teach AI. That was two or three years ago. It's hard to remember: I have a 9-month-old and a 3-year-old now 🙃. I never shipped either one. Honestly, I had imposter syndrome the entire time, because I was trying to teach things I hadn't actually done. Who am I to teach you all? That's changed. I launched [Arc Research](https://www.getarcresearch.com/?utm_source=blog&utm_campaign=dev-series), a real product with real users, and I'd rather share that journey with you than invent one for you in a course. ## What I built instead Arc Research: a research app for commodity markets (natural gas, weather, government energy data). It started in March 2022 as a commit called",
+      "date": "2026-12-03"
+    }
+  ]
+}

@@ -2,6 +2,12 @@
   "url": "https://heyyviv.github.io/index.xml",
   "posts": [
     {
+      "link": "https://heyyviv.github.io/blog/lld/",
+      "title": "Low-Level Design",
+      "description": "1. Class A class is a definition that describes what information an object holds and what operations it can perform. It acts as a template for creating objects that share the same structure and behavior. Holds: information (fields) Does: operations (methods) Role: template for objects 2. Object An object represents a particular instance of a class with its own state and identity. State: its own field values Identity: distinct from every other object, even one with the same state 3. Creating and initializing objects Most object-oriented languages provide a way to create instances of a class and initialize their state. This initialization is commonly handled through a constructor or a similar mechanism. Constructor: sets up a new object’s starting state 4. Instance members vs class-level (static) members Instance members So far, we’ve discussed fields and methods associated with individual objects. These are commonly called instance members. For example, the occupancy status belongs to a",
+      "date": "2026-12-07"
+    },
+    {
       "link": "https://heyyviv.github.io/blog/lang-graph/",
       "title": "Lang Graph",
       "description": "Short notes, added as I learn. What is LangGraph? LangGraph is a framework (from the LangChain team) for building stateful LLM apps as graphs : workflows and agents that can loop, branch, pause and resume. You describe the app as: State: the shared data of one run (a TypedDict ). Nodes: Python functions, each doing one step (call the LLM, run a tool, check output). Edges: what runs next, either fixed or decided at runtime. 1 graph = StateGraph(State) 2 graph . add_node( \"generate\" , generate) 3 graph . add_node( \"check\" , check) 4 graph . add_edge(START, \"generate\" ) 5 graph . add_edge( \"generate\" , \"check\" ) 6 graph . add_conditional_edges( \"check\" , lambda s: \"generate\" if s[ \"bad\" ] else END) 7 app = graph . compile() # turns it into a runnable app 8 app . invoke({ \"question\" : \"…\" }) The graph that code builds: flowchart LR S([START]) --> G[generate] G --> C{check} C -->|bad| G C -->|good| E([END]) Why it exists: plain LangChain chains are a one-way pipe. Real agents need: Need Lan",
@@ -12,12 +18,6 @@
       "title": "Apache Kafka",
       "description": "Kafka is often called a “message queue”, but at its heart it is something simpler: a log . Once you understand the log, almost every Kafka design decision follows from it. 1. What is a log? A log is a data structure with two rules: Append only. You only ever add records at the end. Nothing is updated in place. Ordered. Records stay in the order they were appended. Each one gets a number, its offset . 0 1 2 3 4 5 6 7 offset old records on the left · new records always land at the end → Writers only append. Readers move left to right. Nobody edits the middle. Logs inside databases Databases already depend on logs: Write-ahead log (WAL). Every transaction is first written to a log. Only then is it applied to the B-tree. After a crash, the database replays the log to recover. Replication. The primary writes everything it does to a log. A replica reads that log and replays it to end up in the same state. Logs in distributed systems When you have a leader and replicas, the hard question is:",
       "date": "2026-11-21"
-    },
-    {
-      "link": "https://heyyviv.github.io/topics/",
-      "title": "Topics",
-      "description": "Topics Everything I’m working through in AI engineering, LLM serving, backend and distributed systems. One topic at a time, in this order. A topic counts as done only when its proof is done: a number, a demo, or something I can explain without notes. 1. LLM serving basics Read: Chip Huyen, AI Engineering Ch 9 · Raschka, Build an LLM from Scratch Ch 2–4 · How to Scale Your Model , inference chapter Transformer basics: embeddings → attention (Q/K/V) → MLP → logits, only as deep as serving needs (Raschka Ch 3–4) Decoding + sampling: greedy, temperature, top-p/top-k, stop sequences, why output varies run to run Tokenization: BPE, why token count drives latency + cost, tokens vs words across languages Tokens, prefill vs decode, why decode is memory-bound Context windows: limits, why long context is slow and costly (KV grows linearly, attention quadratically in prefill), lost-in-the-middle KV cache: what it stores, size formula 2 × layers × kv_heads × head_dim × bytes × tokens , sized for Ll",
-      "date": "2026-11-19"
     }
   ]
 }

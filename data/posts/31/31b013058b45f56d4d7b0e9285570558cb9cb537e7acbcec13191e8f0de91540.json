@@ -2,22 +2,22 @@
   "url": "https://dpzmick.com/feed.xml",
   "posts": [
     {
+      "link": "http://dpzmick.com/posts/2026-dyson-sphere.html",
+      "title": "Are We Dyson Sphere Yet?",
+      "description": "We are building AI datacenters at a rapid pace, or at least it feels like we are. How much have we really installed, and how much more could we install? The maximum possible \"how much could we install\" anchor point would be a Dyson sphere : a (fictional) swarm of solar collectors wrapped around the sun, capturing all of its output. How long would it take AI to use a Dyson sphere's worth of power? What's Installed Today? By Epoch AI's estimate, we've installed about 18 GW of AI chips since 2022, based on earnings reports, analyst estimates, and supply chain reporting 1 . Let's add a 1.6x for cooling, host CPUs, and networking, for about 29 GW. These numbers are certainly wrong, but this is a Fermi estimate, so let's roll with it. How Fast Is AI Power Growing? Over the last year, AI datacenter power roughly doubled. Doubling in a year is actually slower than it used to be: 0 GW 10 GW 20 GW 30 GW June 2023: about 1.2 GW 1.2 GW June 2023 June 2024: about 4.9 GW (4.2x a year earlier, 4 GW a",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "http://dpzmick.com/posts/2026-io500-random-order.html",
+      "title": "LFSRs and Bit Mixers for Random Block Orders",
+      "description": "In my previous post , we accidentally invented a \"Galois LFSR,\" sort of. At the SC26 conference this year, fascinatingly, LFSRs showed up again, this time as a random number generator for the IO500 storage benchmark suite. During the IO500 session, the team asked for feedback on their approach. Claude and I tried out a different technique I'm familiar with from random number generation, and I think the result is pretty neat. Storage systems are good at guessing what you'll read next (readahead, prefetching, caching). Random(ish) workloads are common, so IO500 has a random read test ( ior-rnd4K-easy-read ) that reads 4 KiB blocks of a file in random order. The random order defeats readahead and prefetching, so the test isn't just measuring how well the filesystem predicts the workload. In the test, every process in the cluster reads a file that another process wrote earlier in the benchmark, 4 KiB at a time, all in parallel. The read order needs a few properties: Each block is read at m",
+      "date": "2026-12-02"
+    },
+    {
       "link": "http://dpzmick.com/posts/2026-gf-lfsr.html",
       "title": "Galois Field Orbits and Shift Registers",
       "description": "I have been trying to generate musical-sounding rhythms and melodies using Galois Fields. Euclidean (algo)Rhythms are frequently used in electronic music, so there is some prior art for mathy things producing musically interesting results. In \\(GF(2^n)\\) (the Galois Field of \\(2^n\\) elements), the field elements are bitstrings, which map naturally to gate sequences. Since we can do math over field elements, we can do math over sequences. Maybe we can combine sequences in exciting ways. Most of what I've tried with fields so far hasn't been interesting, but one thing produced a series of decent-sounding \"shifts\" of the same sequence, which I found surprising. We need two things to understand this: a way to write rhythms as zeros and ones, and a way to treat those same zeros and ones as elements of a Galois Field. Ingredients Gates and Sequences In electronic music, sequences of \"gates\" express rhythms. A gate is either \"open\" or \"closed.\" An \"open\" gate says \"play this instrument at thi",
       "date": "2026-08-26"
-    },
-    {
-      "link": "http://dpzmick.com/posts/2026-aoc-elisp-ai.html",
-      "title": "AoC Self-Reflections (and a touch of AI doomerism)",
-      "description": "I have never completed Advent of Code before, despite starting it almost every year. For 2025, there were 12 problems, so I thought maybe I could actually finish them all. But, there's also something else going on in 2025: AI. There's tons of evidence that AI tooling can just solve the AoC problems all on its own . The models can even write reflective blog posts about the problems . In the face of this AI stuff, why even try? Just completing the problems isn't the goal. Anyone can just make AI do that now. I wanted to remind myself why I got into software in the first place; wanted to enjoy sitting down and writing some code just for fun . I treated Advent of Code 2025 as a small experiment in understanding what’s fun about the problems, what’s fun about programming, and how AI changes the experience of both. This post is a reflection on the experience I hope to capture what I think \"fun\" is, using AoC as a case study, then discuss of what happens when AI gets involved. AoC 2025 Experi",
-      "date": "2026-02-06"
-    },
-    {
-      "link": "http://dpzmick.com/posts/2026-aoc-seq-lisp-perf.html",
-      "title": "Emacs Lisp Performance Oddity",
-      "description": "I wrote my 2025 Advent of Code solutions in Emacs Lisp. My Emacs Lisp style was not very lispy or functional. I'll discuss this more, and why, in a future post. In this post, we will discuss a performance mistake I consistently made in my solutions with two examples. argmax I wrote this bit of code to find the location of the max element in a vector: ( cl-loop for i from 0 below (length vec) with maxidx = nil do ( when ( or (not maxidx) (> (aref vec i) (aref vec maxidx))) ( setq maxidx i)) finally return maxidx) Claude provided this example which uses a fold/reduce, which is \"more idiomatic\": (car (seq-reduce ( lambda (acc i) ( if ( or (not (car acc)) (> (aref vec i) (aref vec (car acc)))) (cons i (cdr acc)) acc)) (number-sequence 0 (1- (length vec))) (cons nil nil))) But, after producing this example, Claude said \"the fold is arguable worse.\" I certainly think so, for a few reasons: the accumulation term (cons nil nil) is awkward because the purpose of each element is never specified.",
-      "date": "2026-01-19"
     }
   ]
 }

@@ -2,6 +2,12 @@
   "url": "https://www.ludicon.com/castano/blog/feed/",
   "posts": [
     {
+      "link": "https://www.ludicon.com/castano/blog/2026/12/spark-1-5/",
+      "title": "Spark 1.5",
+      "description": "I’m excited to announce the release of Spark 1.5. This is a maintenance release focused on codec refinements, more robust behavior across mobile GPUs, better documentation, and support for two new platforms. Spark is a library of real-time GPU texture codecs. It lets you ship or generate textures in whatever form suits your application, and compress them on the device to the formats the GPU supports natively, saving memory and bandwidth. What’s new in Spark 1.5: New platforms: Nintendo Switch and Switch 2 . Better codecs: BC1, BC4, BC5, ETC2 and EAC , including a new BC4 Ultra quality level. More robust reduced precision on mobile devices. A public CPU block codec API . I’m also thrilled to welcome Playable Intelligence as a new Spark licensee, and I’m grateful to all the clients who continue to trust us. You can find some of them on the Ludicon front page . Platform Updates Spark 1.5 adds support for Nintendo Switch and Nintendo Switch 2. The codecs have been validated and optimized o",
+      "date": "2026-12-10"
+    },
+    {
       "link": "https://www.ludicon.com/castano/blog/2026/10/4-years-of-ludicon/",
       "title": "Four years of Ludicon",
       "description": "Last weekend marked the four-year anniversary of Ludicon. I started Ludicon because I believed that working independently would let me do my best work. Building software on my own, I can move fast, take risks, and focus on problems others don’t consider practical, or slow down and go deep into rabbit holes without having to justify myself. I’m happy with the quality of the work I’ve produced, excited about what is yet to come, but disappointed with its commercial success so far. In retrospect, 2022 was not a particularly good time to start a game middleware business. In that year alone the game industry saw 8,500 layoffs. That trend would continue getting worse and has not stopped yet. Middleware was already in a steady decline. Unity, Unreal and others offered complete engines with no upfront costs. The question was no longer whether a third-party component was better than what you’d write yourself, but whether it was better enough to justify replacing what the engine already provides",
@@ -12,12 +18,6 @@
       "title": "Encoding Render Targets for Free with Tile Shaders",
       "description": "The Spark codecs are often bandwidth-bound. The codec usually reads an uncompressed RGBA8 texture and outputs a block-compressed texture that, depending on the format, is 2–8 times smaller. Reading the input is what dominates bandwidth. When bandwidth-bound, execution stalls waiting for input data, while the GPU tries to hide that latency by overlapping loads for some blocks with computation on others. Mobile GPUs render one tile at a time and keep its data in on-chip memory to save bandwidth and power. Wouldn’t it be great if our codecs could also use this tile memory as their input? That’s exactly what Metal tile shaders allow us to do. When I started working on Spark I was very excited about the possibilities of using tile shaders, but when I tried them on an iPhone 12 and M1 MacBook Pro the results were underwhelming. There seemed to be scheduling issues that caused the combined fragment + tile shader to run at a fraction of the speed of the individual shaders. The difficulties wer",
       "date": "2026-09-25"
-    },
-    {
-      "link": "https://www.ludicon.com/castano/blog/2026/09/spark-1-4/",
-      "title": "Spark 1.4",
-      "description": "I’m excited to announce the release of Spark 1.4. Spark is a set of real-time GPU texture codecs that produce results competitive with offline encoders while running thousands of times faster, on every GPU from budget phones to high-end PCs and consoles. The highlight of this release is HDR. Spark 1.4 adds two new HDR codecs: BC6H for desktop and consoles and ASTC HDR for mobile, and both deliver quality that matches or exceeds the best offline encoders at real-time speeds. Real-time HDR compression opens up a new range of applications: Light probes and reflection maps that are re-rendered as the scene changes and compressed on the fly. Dynamic lightmaps for time-of-day cycles and destructible environments. Dynamic skies or any other HDR render target whose contents can be cached across frames. HDR images decoded at runtime, from EXR, AVIF or JPEG/R, without the need for an offline pipeline. What’s new in Spark 1.4: New HDR codecs : BC6H and ASTC HDR . With offline quality at real-time",
-      "date": "2026-09-17"
     }
   ]
 }

@@ -2,16 +2,22 @@
   "url": "https://an.dywa.ng/feed",
   "posts": [
     {
+      "link": "https://an.dywa.ng/ecc.html",
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "description": "The NSA announced “recent discoveries that impact the security of some cryptographic systems currently in use” 1 , namely elliptic curve cryptography (ECC) 2 3 . This discovery is separate from the galactic quantum attack 4 on module lattice post-quantum cryptography (PQC) on Monday, and it does not affect RSA 5 . I suspect the Recent Discovery is not new, but a rediscovery. There has been speculation that NSA had known of a weakness in ECC since 2015 at the latest, which allowed for expensive but feasible attacks on 256-bit curves 6 . This weakness can no longer be kept secret due to LLMs having demonstrated the ability to reproduce it, which makes the risk of continued public use of 256-bit curves outweigh its surveillance benefits to the agencies. Unfortunately, 256-bit curves, Curve25519 in particular, are/were the default in Chrome, Firefox, WireGuard, Signal, WhatsApp and everywhere for a long time. The implication of this theory is that Five Eyes could have the capability to per",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://an.dywa.ng/public-key.html",
+      "title": "Stop publishing your elliptic curve public keys on GitHub",
+      "description": "256-bit elliptic curves are likely broken by AI 1 2 , meaning it possibly found an efficient discrete logarithm algorithm that allows someone to recover the private key from a public key. Where can they get public keys? I’d scrape everyone’s SSH keys off https://github.com/[user].keys . People often use the same key everywhere, so this will let me SSH into their (own or work’s) public-facing machines. I tried to add an ML-DSA key to my GitHub account and it didn’t work. GitHub urgently needs to support this 3 . Until then, I’m removing my SSH keys and sticking to token auth. https://words.filippo.io/nsa-advisory/ ↩ NSA stopped recommending P-256 as far back as 2015 ( https://eprint.iacr.org/2015/1018.pdf , page 6). There is a possibility that NSA had known of an elliptic curve weakness more than 10 years ago which is now re-discovered by LLMs. ↩ And my own projects… ↩",
+      "date": "2026-12-03"
+    },
+    {
       "link": "https://an.dywa.ng/carrier-gnss.html",
       "title": "Mobile carriers can get your GPS location",
       "description": "In iOS 26.3, Apple introduced a new privacy feature which limits “precise location” data made available to cellular networks via cell towers. The feature is only available to devices with Apple’s in-house modem introduced in 2025. The announcement 1 says Cellular networks can determine your location based on which cell towers your device connects to. This is well-known. I have served on a jury where the prosecution obtained location data from cell towers. Since cell towers are sparse (especially before 5G), the accuracy is in the range of tens to hundreds of metres 2 . But this is not the whole truth , because cellular standards have built-in protocols that make your device silently send GNSS (i.e. GPS, GLONASS, Galileo, BeiDou) location to the carrier. This would have the same precision as what you see in your Map apps, in single-digit metres. In 2G and 3G this is called Radio Resources LCS Protocol (RRLP) So the network simply asks “tell me your GPS coordinates if you know them” and",
       "date": "2026-01-31"
-    },
-    {
-      "link": "https://an.dywa.ng/caa-footgun.html",
-      "title": "CAA Footgun",
-      "description": "CAA is a DNS record type which specifies the Certificate Authorities who are allowed to issue certificates for a domain. At my job, we had a CAA record that looked like this example.com CAA 0 issue \"letsencrypt.org\" This allows Let’s Encrypt to issue example.com certs and *.example.com wildcard certs. The 0 is a flag used for CA-specific features, we can ignore it. A bit later, we needed another CA to issue both single-domain and wildcard certificates on our domain. Without realising the issue directive allows for both, someone appended both issue and issuewild directives: example.com CAA 0 issue \"letsencrypt.org\" CAA 0 issue \"amazon.com\" CAA 0 issuewild \"amazon.com\" A bit redundant, but it looks like it should still work. …until our existing Let’s Encrypt wildcard certificates suddenly stopped renewing. Turns out that the issue directive allows for wildcard issuance only in the absence of any issuewild directive 1 . As soon as an issuewild directive is added, CAs with only issue are f",
-      "date": "2024-12-22"
     }
   ]
 }

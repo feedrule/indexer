@@ -2,6 +2,12 @@
   "url": "https://strayvoltage.bearblog.dev/feed/",
   "posts": [
     {
+      "link": "https://strayvoltage.bearblog.dev/ios-xss-payloads/",
+      "title": "iOS XSS Payloads",
+      "description": "I was going through the Damn Vulnerable iOS App (DVIAv2) the other night for the Webview Issues section, and because I haven't exploited iOS XSS vulnerabilities before I went looking for some walkthroughs. I was irked by many of the solutions which basically involved people putting <script>alert(1)</script> in the input and saying they'd solved the lab. I couldn't find any solutions in the end so worked through it myself which I'll document here. Lab Setup I'm using an iPhone 7 rooted with Palera1n then I installed the app using Sideloadly but no jailbreak is required for this so any way the IPA can be installed on any iOS should work. Lab Description The lab is a text input and below that is the UIWebview area where the text will be rendered. Below that we've got 4 instructions. From instruction 1 we can see that our payload above is likely to work so it's not surprising that it does. If the walkthrough ended here that would be incredibly unhelpful, since the instructions told us that",
+      "date": "2026-12-10"
+    },
+    {
       "link": "https://strayvoltage.bearblog.dev/pinned-htb/",
       "title": "Pinned (HTB)",
       "description": "Write-ups exist for this lab in abundance but I had some specific problems with this one and wanted to document the work-arounds. The lab is called Pinned and is available in HTB's mobile exploitation track. Lab Setup I initially set up an android 10, API 29 emulator like the readme recommended. When I did this I encountered this issue , and since no resolution exists there I set my lab up using API 30 instead. I then followed these steps to install the burp certificate on the emulator. APK Installation The move from API 29 -> 30 meant the APK was no longer compatible. I found this repo , I needed to fix the zipaling and apksigner paths as the android sdk tools aren't in my PATH but having run the script and fixed the errors I was able to install the application. Vulnerability When running the app, credentials are saved in the username and password field. Clicking login shows that the log in was successful however nothing happens and no traffic is logged in Burp Suite. As the lab is ca",
@@ -12,12 +18,6 @@
       "title": "Food Store (Mobile Hacking Lab)",
       "description": "This writeup details the solution to the Food Store challenge available here: https://www.mobilehackinglab.com The lab requires static analysis of the APK file to identify a SQL injection vulnerability in the user registration process which allows for sign up at a higher privilege level. App Exploration Initially running the app brings us to a log in screen but we can also sign up: The advisory details that we will have regular status on sign up, our goal is to become a pro user. Let's sign up with some basic details: Once logged in we can see some menu items. Note that I should be able to see my user level across the app banner, it isn't working for me here. APK Analysis Let's look at the APK with jadx-gui . In the Signup class, we can see the code that gets the user input which then calls dbHelper.addUser(newUser) : // [...SNIP...] User newUser = new User ( 0 , obj , obj2 , editText2 . getText (). toString (), false , 1 , null ); dbHelper . addUser ( newUser ); Toast . makeText ( thi",
       "date": "2026-03-23"
-    },
-    {
-      "link": "https://strayvoltage.bearblog.dev/out-of-band-interactions-with-mysql/",
-      "title": "Out of Band Interactions with MySQL",
-      "description": "I sometimes use these cheatsheets by pentestmonkey, and I noticed that it said it isn't possible to make DNS requests with MySQL with a \"?\". DNS requests are used in OAST (Out-of-band Application Security Testing) techniques to infer that an application is vulnerable to SQL injection when other methods fail. Or more simply, if we can make a server perform DNS lookups we have at least some element of control over it. I was pretty sure that MySQL had this feature so I set about testing it. I am using the interaction servers at https://app.interactsh.com MySQL on Windows I installed MySQL on my Windows 11 host and set up the server. Looking at this I found that I was correct, there are two methods for triggering SMB requests with an associated DNS request. load_file The first is load_file . The syntax is simple: SELECT LOAD_FILE('\\\\\\\\ngjrybimybqhusueidfel07v9jlic066f.oast.fun\\\\a'); The interaction server shows the result of the DNS lookup. If you leave the \\\\a off the end it doesn't work",
-      "date": "2025-09-23"
     }
   ]
 }

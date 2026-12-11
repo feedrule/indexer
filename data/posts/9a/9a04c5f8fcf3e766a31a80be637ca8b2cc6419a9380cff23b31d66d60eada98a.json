@@ -2,22 +2,22 @@
   "url": "https://hugovk.dev/index.xml",
   "posts": [
     {
+      "link": "https://hugovk.dev/blog/2026/cheerio-pyio/",
+      "title": "Cheerio, _pyio!",
+      "description": "This likely won’t affect you, but just merged in Python 3.16: “gh-163124: Remove the _pyio module” . _pyio is the pure Python implementation of the io module . _io is the C implementation and is staying. PEP 399 , “Pure Python/C Accelerator Module Compatibility Requirements”, says that standard library modules must be implemented in Python. Faster C implementations are also allowed, but must be drop-in replacements and must pass the same test suite as the Python one. Remove _pyio # Cody Maloney , one of our newest core team members , is doing a lot of work to improve I/O in CPython. In his proposal to remove _pyio , he wrote: Unfortunately _pyio and _io have distinct algorithms and behavior around major cases. _io for instance has a unified buffered C object which is used by the various Buffered* classes while _pyio has distinct buffering logic implementations in BufferedReader and BufferedWriter . What I would like to do, at least in the short term, is to drop _pyio as it has no known",
+      "date": "2026-12-09"
+    },
+    {
+      "link": "https://hugovk.dev/blog/2026/steering-council-election/",
+      "title": "Steering Council election",
+      "description": "The Python Steering Council election is on! This year nine candidates are running for the five seats, and only two have served before. This is the first time all nominations came in more than three days before the deadline. And apart from the special first election, this is the most nominations to arrive in the first week. See PEP 8108 for links to their nomination statements and PEP 13 for more on Python language governance. This is our second year using a new voting system: with “Multi-winner Bloc STAR” you give between 0-5 stars per candidate. If you’re in the core team, remember to vote by 16th December!",
+      "date": "2026-12-02"
+    },
+    {
       "link": "https://hugovk.dev/blog/2026/lock-github-actions/",
       "title": "Lock your GitHub Actions",
       "description": "GitHub Actions now supports workflow lockfiles . Because GitHub Actions are fetched from Git, the previous advice was to pin to a full SHA instead of a tag. This is because tags are mutable and susceptible to supply-chain attacks where an attacker points a previously safe tag at malicious code. For example, an old workflow looks like: name : Lint on : [ push, pull_request, workflow_dispatch] permissions : {} env : FORCE_COLOR : 1 RUFF_OUTPUT_FORMAT : github jobs : lint : runs-on : ubuntu-latest steps : - uses : actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 with : persist-credentials : false - uses : j178/prek-action@44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d # v3.1.0 Here’s how I set up lockfiles. Install # Install the gh-actions-lock extension to the gh CLI : $ gh extension install github/gh-actions-lock ✓ Installed extension github/gh-actions-lock Lock ’em # In your repo, run: $ gh actions-lock ✓ All 1 workflows valid The workflow now uses vX.Y.Z tags and looks lik",
       "date": "2026-11-11"
-    },
-    {
-      "link": "https://hugovk.dev/blog/2026/cybersecurity-awareness/",
-      "title": "Lots of Python releases for Cybersecurity Awareness Month",
-      "description": "This Cybersecurity Awareness Month , I made seven Python releases, when two were originally planned for October. Altogether, we made 16 Python releases, when five were originally planned. Of the extra releases, only 3.15.0rc3 was not a security release. The releases # 3.16.0a1 3.15.2 3.15.1 3.15.0 3.15.0rc3 3.14.10 3.14.9 3.14.8 3.13.18 3.13.17 3.13.16 3.12.16 3.12.15 3.11.18 3.11.17 3.10.22 Announcements # 1 October: Python 3.10.22, 3.11.17, 3.12.15, 3.13.16 and 3.14.8 are now available! 2 October: Python 3.15.0 candidate 3 is here! 9 October: Python 3.15.0 (final) is here! 13 October: Python 3.16.0 alpha 1 is now available 21 October: Python 3.15.1, 3.14.9 and 3.13.17 are out 26 October: Python 3.15.2, 3.14.10, 3.13.18, 3.12.16 and 3.11.18 are out Thanks # Huge thanks to the Sovereign Tech Agency ’s Fellowship for supporting my work on all these releases. Also thanks to the other release managers Savannah Ostrowski (3.16), Thomas Wouters (3.12 and 3.13) and Pablo Galindo Salgado (3.1",
-      "date": "2026-11-01"
-    },
-    {
-      "link": "https://hugovk.dev/blog/2026/macos-light-and-dark/",
-      "title": "Change macOS light and dark mode via command line",
-      "description": "I normally have my macOS set to dark mode because developer, but sometimes I need to take screenshots for talk slides. For readability and accessibility, it’s important to have enough contrast , and often dark text on a light background is best. Aliases # Rather than having to click 🍎 > System Settings… > Appearance > Light, here’s a couple of aliases to do it from the command line: alias light-mode = 'osascript -e \"tell app \\\"System Events\\\" to tell appearance preferences to set dark mode to false\"' alias dark-mode = 'osascript -e \"tell app \\\"System Events\\\" to tell appearance preferences to set dark mode to true\"' Then I can type light-mode , take the screenshot, and then go back with dark-mode . See also # Some info on accessible presentations: GOV.WALES: How to create accessible PowerPoint presentations W3C Web Accessibility Initiative: Making Events Accessible Header photo: Snow basketball today ( CC BY-NC-SA 2.0 Hugo van Kemenade ).",
-      "date": "2026-10-28"
     }
   ]
 }

@@ -2,6 +2,12 @@
   "url": "https://divested.dev/misc/rss.xml",
   "posts": [
     {
+      "link": "https://divested.dev/pages/blog-2026-12-06-new_keys",
+      "title": "Blog: New signing keys",
+      "description": "-----BEGIN PGP SIGNED MESSAGE----- Hash: SHA512 Due to recent advancements, I've generated new keys for release & git signing. RPM and WRT are now their own separate keys and are RSA-8192, from 4096. Git signing is now P-521, from ed25519. These will be replaced again once we get better options like mldsa87-p384. Attached are all three of those public keys. This whole document is signed against the existing Divested 2020 release key. These changes are also signed against the existing git signing key: https://github.com/divestedcg/Divested-WRT/commit/44dd0a8e6a6530121cda14f74e4a4366c0292191 https://gitlab.com/divested/Divested-WRT/-/commit/44dd0a8e6a6530121cda14f74e4a4366c0292191 https://codeberg.org/divested/Divested-WRT/commit/44dd0a8e6a6530121cda14f74e4a4366c0292191 https://github.com/divestedcg/Divested-Release/commit/f091093780101ccd2b18dca71eb0d1f2f9905401 https://gitlab.com/divested/divested-release/-/commit/f091093780101ccd2b18dca71eb0d1f2f9905401 https://codeberg.org/divested/d",
+      "date": "2026-12-06"
+    },
+    {
       "link": "https://divested.dev/pages/blog-2026-08-27-stripped_machines",
       "title": "Blog: Stripping libvirt machines for security",
       "description": "Preface Virtual machines can be great boundaries for security, but libvirt's default QEMU/KVM machines include the entire kitchen sink which is often unnecessary. Below I'll provide diff-style snippets showing how to remove various bits to reduce the guest-to-host attack surface. Out of Scope This will solely be covering domain modifications. You are strongly encouraged to perform other necessary steps such as: general hardening. ensuring host firmware (eg. UEFI, microcode) is up to date. enabling all available CPU flaw mitigations (Linux does not do this by default). ensuring both host and guest is fully up to date. not using poorly patched or end of life software. Backports are bad. confining services via systemd unit sandboxing or containers. Layers are good. running containers under gVisor if possible. avoiding privileged containers. putting each task/group into their own VM. use a host with sVirt, aka anything RHEL-like or Fedora. evaluating if you should instead use microVMs for",
@@ -12,12 +18,6 @@
       "title": "Blog: Availability of Safe Browsing",
       "description": "Preface Google Safe Browsing is a (controversial) mechanism used by web browsers to block known bad content in near real-time. However availability can be limited due to missing or bad API keys. Documented below is status as of August 2026. Testing Status of Safe Browsing can be checked in Chromium via chrome://safe-browsing and in Firefox via about:url-classifier . It can then be verified using the test pages located here . Control To start, here are the official packages (tested under fresh Fedora 44). Only after testing Edge did I remember it uses SmartScreen instead. I tested Safari 26.6 working too, but that is out of scope here. Name Version Status Brave 1.93.134-1 Working Chrome 151.0.7922.108-1 Working Edge 151.0.4129.72-1 Unavailable* Firefox 153.0.3 Working Tor Browser 15.0.19 Unavailable Distro Builds And here are the distro compiled packages (tested under fresh installs). Ubuntu's Firefox is actually a snap directly from Mozilla. Fedora's Chromium was giving a rate-limit er",
       "date": "2026-08-08"
-    },
-    {
-      "link": "https://divested.dev/pages/blog-2026-06-07-android-patch-gap",
-      "title": "Blog: Android Patch Gap Absurdity",
-      "description": "As I write this, the date is October 3rd 2025. I want to give a real world example of a CVE that Android isn't patching until their security update to be released on months from now, or \"today\" as you're likely reading this. In question will be CVE-2025-6965 and its embargoed identical twin CVE-2025-48595 . 2025-0?-??: A vulnerability was found in sqlite. I could not find the report. 2025-06-27: sqlite fixed the issue. 2025-06-28: sqlite released 3.50.2 with the fix. 2025-07-15: Google requested CVE-2025-6965 for the issue. 2025-07-24: sqlite released 3.44.5 LTS with the fix. This is the branch notably used by Android 16. 2025-0?-??: The Android team decides to pull in the new release and makes it available as part of their new security preview program for partners. 2025-09-25: GrapheneOS is the first known vendor to provide these binary-only security fixes via their new opt-in security channel. 2025-09-30: I noticed Fedora shipped this fix and put it on my TODO list to check Android.",
-      "date": "2026-06-07"
     }
   ]
 }

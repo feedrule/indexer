@@ -2,22 +2,22 @@
   "url": "https://richg42.blogspot.com/feeds/posts/default",
   "posts": [
     {
-      "link": "https://richg42.blogspot.com/2026/11/basis-universal-v26-update.html",
-      "title": "Basis Universal v2.6 update",
-      "description": "basisu_pack: a new command line tool is being added to the Basis Universal open source library, shipping in Jan. 2027. Real-time, high quality GPU texture format encoders for any platform, for virtually any GPU texture format: LDR, HDR, BC1-7, ASTC (all 14 block sizes for LDR, 2 block sizes for HDR), ETC1/2, PVRTC1 etc. - all using our own encoding tech. It writes .DDS, .KTX, .KTX2, and .ASTC. We have the real-time analytical encoders (for transcoding purposes), so now we're going to expose them via API's and tooling. They don't need SIMD, yet many of them are faster than other older search-based SIMD encoder designs. Also coming: Official Python wheels for several platforms, transcoding performance increases, and large XUASTC compression ratio improvements. Our CLI's are shipped as both native or as secure WASM WASI executables.",
-      "date": "2026-11-09"
+      "link": "https://richg42.blogspot.com/2026/12/bc7-encoding-search-problem-solved-with.html",
+      "title": "BC7 encoding search problem solved with AI assistance",
+      "description": "The expensive BC7 encoding search problem was solved earlier this year with AI assistance (OpenAI). If you write BC7 texture encoders (or ASTC), you can find a full mathematical derivation here: https://subquantumtech.com/bc7f_mathematical_analysis.pdf A longer, more readable analysis: http://subquantumtech.com/Explain_BC7_Math.pdf https://chatgpt.com/share/6b1794e7-b4bc-83e8-978e-a04345ecc8b9 \"The analytical model is essentially a computationally cheap approximation to the expected squared reconstruction error obtained through propagation of quantization noise through the affine BC7 decoder.\" Binomial has been using analytical encoders of this type for over a year. Also see: https://richg42.blogspot.com/2026/01/bc7f-new-real-time-analytical-bc7.html https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders#bc7f",
+      "date": "2026-12-11"
     },
     {
-      "link": "https://richg42.blogspot.com/2026/10/neuralupsampler-neural-2x-upsampling-as.html",
-      "title": "neural_upsampler: neural 2x upsampling as a tiny drop-in C++ library",
-      "description": "On GitHub here: https://github.com/richgel999/neural_upsampler",
-      "date": "2026-10-29"
+      "link": "https://richg42.blogspot.com/2026/12/gpu-texture-supercompression-r-d.html",
+      "title": "GPU texture supercompression R-D benchmark",
+      "description": "GPU texture supercompression benchmark (RGB photos): Microsoft GACL vs. XUBC7/XUASTC/bc7enc_rdo. For the BC7 codecs each starts with the same BC7 encoder (bc7e.ispc or bc7e_scalar level 6), so it's as apples to apples as I can make it. First is Butteraugli 3-norm, second is RGB PSNR. Linear weights (non-perceptual). Encoders tested: - Microsoft Game Asset Conditioning Library (GACL), Block-Level Entropy Reduction (BLER) + shuffle + Zstd (GACL defaults). Sweeps BLER strength. - XUBC7 (Zstd): Weight grid DCT Q sweep with and without LRDO. - XUASTC 4x4, 6x6, 8x8 : Weight grid DCT Q sweep. For reference (this is ASTC output, not transcoded BC7). No deblocking. It supports LRDO but to avoid clogging the chart I didn't include them. It supports all 14 ASTC block sizes, but this R-D chart only shows the 3 smallest. - bc7enc_rdo : Lambda sweep. Tested with Zstd. It has no shuffle or Zstd rate model (just Deflate) so it's dated. (Easily fixed with frontier AI in a few hours.) 15 random RGB phot",
+      "date": "2026-12-10"
     },
     {
-      "link": "https://richg42.blogspot.com/2026/10/neural-jpeg-artifact-reduction-in-c.html",
-      "title": "Neural JPEG artifact reduction in C++",
-      "description": "Designed to be trivial to drop into any program, it filters an already decoded 32bpp RGBA JPEG image. A little helper is provided to extract the DCT quality factor, which is also fed into the MLP: https://github.com/richgel999/jpegc_deblock The model's ~2.2k weights are in a single header . It was trained on an RTX 5090, using libjpeg with a custom training engine. \"A 7x7-window MLP (52 inputs: the luma window as differences from the centre, the centre's luma, the 8x8 block phase, the quality factor; hidden 32 and 16, leaky ReLU; one linear output) that predicts a luma correction added to R, G and B, equivalent to a Y-only correction in YCbCr. Trained by finite differences on 514 PNGs round-tripped through baseline JPEG at qualities 30..95. On held-out images it gains about +0.95 dB luma PSNR at quality 30, +0.9 at 40, +0.7 at 80. About 20 Mpx/s on 32 threads, 1.6 Mpx/s on one.\"",
-      "date": "2026-10-28"
+      "link": "https://richg42.blogspot.com/2026/12/xuastc-arithmetic-vs-lz-rdo-astc.html",
+      "title": "XUASTC arithmetic vs. LZ-RDO ASTC 8x8+Zstd: R-D graph",
+      "description": "LZ-RDO ASTC+Zstd lvl6 8x8 (green) vs. XUASTC arithmetic (light blue), Butteraugli 3-norm. Weight Grid DCT (transform-based) supercompression rocks.",
+      "date": "2026-12-10"
     }
   ]
 }

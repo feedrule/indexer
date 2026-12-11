@@ -2,22 +2,22 @@
   "url": "https://www.codedump.info/en/index.xml",
   "posts": [
     {
+      "link": "https://www.codedump.info/en/post/20261121-lance-3/",
+      "title": "Understanding Lance (3): Intra-Page Layout",
+      "description": "Overview # In the previous article we took a detailed look at the design of Lance data files, but did not yet explain the layout of the data within a page. In Lance, one page = a set of buffers + a PageLayout description . Buffers are just bytes; the layout tells the reader how to interpret this pile of buffers . Recall that ColumnMetadata stores the metadata of a column, and its pages field holds the per-page information:",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://www.codedump.info/en/post/20261121-lance-2/",
+      "title": "Understanding Lance (2): Data File Format",
+      "description": "The previous article analyzed the organization and roles of the various files in Lance. This article takes a detailed look at the data file structure (that is, the files with the .lance suffix) and compares it with Parquet. It should be noted that this article will mention Lance’s intra-page encodings (such as MiniBlock, FullZip, etc.); the details of that part will be explained in a later article. Lance Data File Structure # As shown below, a data file is usually divided into the following major parts:",
+      "date": "2026-11-21"
+    },
+    {
       "link": "https://www.codedump.info/en/post/20261118-lance-1/",
       "title": "Understanding Lance (1): File Organization",
       "description": "Characteristics of Object Storage # Lance is a columnar storage format that primarily targets S3 object storage. Compared with local disk storage, object storage has the following characteristics: Constraint Consequence There are no real directories Directories are just key prefixes; tree/ and _indices/{uuid}/ are naming conventions No transactions across objects You cannot “write multiple files at once and have them take effect atomically” Only single-object operations are atomic PUT / PUT-if-not-exists / DELETE rename is not always atomic On S3 it is copy+delete, so rename cannot be used for commit list can be expensive Every directory listing is a request; on S3 Express it is even O(n) Requests are rate-limited File names need to be spread across prefixes Consistency models differ You cannot assume “it shows up in list immediately after writing” Therefore, any design that “modifies multiple files together” is infeasible.",
       "date": "2026-11-18"
-    },
-    {
-      "link": "https://www.codedump.info/en/post/20260903-cook/",
-      "title": "Coding and Cooking",
-      "description": "Over the past few years, working remotely from home has given me many more opportunities to cook, and my skills have improved considerably. These days, for an ordinary home-style dish I’ve never tried before, I can roughly reproduce its flavor by following a video tutorial online. The reason, I think, is that I’ve applied the idea of modularity from coding to cooking. Cooking can be roughly divided into three stages:",
-      "date": "2026-09-03"
-    },
-    {
-      "link": "https://www.codedump.info/en/post/20260815-mini-arrow/",
-      "title": "Mini-Arrow: A Minimal Arrow Rust Implementation",
-      "description": "This article introduces the mini-arrow project, a minimal Apache Arrow implementation written in Rust. With just 1600 lines of Rust code, it demonstrates the design and solutions to several of Arrow’s most core problems. The project is inspired by Type Exercise in Rust . Before diving into the details, let’s first understand the Arrow project: What Problems Does Arrow Solve # Arrow is a columnar in-memory format project that addresses the following core problems:",
-      "date": "2026-08-15"
     }
   ]
 }

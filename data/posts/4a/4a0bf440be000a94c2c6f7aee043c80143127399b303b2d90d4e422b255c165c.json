@@ -2,6 +2,12 @@
   "url": "https://neilmadden.blog/feed/",
   "posts": [
     {
+      "link": "https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/",
+      "title": "Is elliptic curve crypto broken?",
+      "description": "There has been a lot of speculation recently that 256-bit elliptic curve cryptography (ECC) is broken. This stems from the NSA announcements about some undisclosed briefing from one or more LLM vendors about weaknesses in currently-deployed cryptography, and thus recommending an immediate transition to post-quantum crypto. This has led some to speculate that this is due to a break in 256-bit elliptic curve crypto . I was pretty scathing of that reasoning , as I think it’s reading far too much from far too little evidence. (It may be true, but the NSA statement wasn’t itself evidence of that). But now Alfred Menezes has also weighed in , suggesting the few signs we have are consistent with an O(∛ n ) attack against elliptic curves, where n is the order of the curve base point. (In case the symbol doesn’t render, that is a cube-root sign, so O( n 1/3 )). This is in contrast to existing known attacks on elliptic curves that are O(√ n ), which is why you have 256-bit elliptic curve keys to",
+      "date": "2026-12-04"
+    },
+    {
       "link": "https://neilmadden.blog/2026/07/02/are-we-any-closer-to-the-quantum-apocalypse/",
       "title": "Are we any closer to the Quantum Apocalypse?",
       "description": "Another day, another urgent pronouncement on the need to transition to post-quantum cryptography ASAP: this one from the White House , in the form of an Executive Order requiring certain “high value” systems to transition to post-quantum cryptography (PQC) by the end of 2030 (for key exchange) or 2031 (for signatures). This brings forward the date slightly compared to previous guidance, which disallows quantum-vulnerable crypto for US Federal systems by 2035. But is this urgency justified? First, an important note : as you can probably tell already, I’m going to pour some skepticism on this sense of urgency. I don’t think cryptographically-relevant quantum computers are coming soon. However, that doesn’t mean we shouldn’t be prepared! The risk that they might appear soon is non-negligible, and the impact of them appearing for many applications is catastrophic. Sensible timelines to mitigate known threats are justified, panic-induced rushing is not. On with the article… Filippo Valsorda",
@@ -12,12 +18,6 @@
       "title": "Java’s SSLContext protocol name is a footgun",
       "description": "This should be old news, but I keep seeing the same mistake crop up, so I thought I’d blog about it and spread awareness. In Java, if you want to configure TLS you generally start with an SSLContext . And you get an instance of this class by calling the static method SSLContext.getInstance(\"TLSv1.3\") , specifying the version of the protocol you want to support. But typically a TLS connection supports other versions of the protocol, so what exactly does specifying “TLSv1.3” here mean? Probably not what you think it means… The Java Security Standard Algorithm Names document doesn’t say much useful: “Supports […] TLS version 1.3; may support other SSL/TLS versions.” Well, which other versions? Later ones or earlier ones? That seems kind of important. It’s even vaguer if you don’t specify a version – the generic “TLS” identifier is specified as (my emphasis): Supports some version of TLS; may support other SSL/TLS versions. Useful. OK, but what about the JSSE chapter in the Java Security D",
       "date": "2026-06-23"
-    },
-    {
-      "link": "https://neilmadden.blog/2026/04/24/java-sealed-classes-and-exhaustive-pattern-matching/",
-      "title": "Java sealed classes and exhaustive pattern matching",
-      "description": "Java 17 introduced sealed classes , which allow you to explicitly list the allowed sub-types of an interface or base class. For example, here’s a toy example using a sealed interface and records (inner classes are implicitly added to the permitted sub-types if an explicit list is not given): public sealed interface SealedType { record TypeA() implements SealedType {} record TypeB() implements SealedType {} static SealedType of(String type) { return switch (type) { case “A” -> new TypeA(); case “B” -> new TypeB(); default -> throw new IllegalArgumentException(); }; } } If you are familiar with functional programming languages with algebraic datatypes, you can view this as similar to a datatype declaration in Haskell or ML: data SealedType = TypeA | TypeB We can then use this in a simple Main class: void main(String[] args) { var val = SealedType.of(args[0]); System.out.println(switch (val) { case SealedType.TypeA() -> “A”; case SealedType.TypeB() -> “B”; }); } OK, not so exciting. But o",
-      "date": "2026-04-24"
     }
   ]
 }

@@ -2,6 +2,12 @@
   "url": "https://javaagile.blogspot.com/feeds/posts/default",
   "posts": [
     {
+      "link": "https://javaagile.blogspot.com/2026/12/blazing-pixels.html",
+      "title": "Blazing Pixels",
+      "description": "In our K8s architecture, oauth2-proxy fronts all traffic to Apache Guacamole which streams pixels of a Jupyter notebook to a user's browser. These are some notes I made to grok what's going on: oauth2-proxy Note that it is oauth2-proxy that is the gateway to the outside world. $ kubectl get ingress NAME CLASS HOSTS ADDRESS PORTS AGE jupyter-ingress alb OUR_WEBSITE .click k8s-default-jupyteri-... ... $ kubectl describe ingress jupyter-ingress ... Rules: Host Path Backends ---- ---- -------- OUR_WEBSITE.click / oauth2-proxy :4180 (10.0.12.15:4180) ... $ kubectl describe svc oauth2-proxy ... Selector: app= oauth2-proxy Guacamole With SSO (single sign on) and multiple sessions, we need Guacamole to talk to a database. In our architecture, users do not sign in through Guacamole but KeyCloak. Therefore, Guacamole must trust what oauth2-proxy sends to it. Note that oauth2-proxy is the only thing that talks directly to Guacamole (see the section above this). You cannot talk to it from the grea",
+      "date": "2026-12-02"
+    },
+    {
       "link": "https://javaagile.blogspot.com/2026/11/small-agentic-glossary.html",
       "title": "Small Agentic Glossary",
       "description": "Techniques RAGAS RAG Assessment where RAG is Retrieval-Augmented Generation Chunking Breaking down documents into lexical or semantically coherent sections so we don't waste the context window. Bad chunking strategies can seriously degrade RAG performance. Distilled models Where a large model 'teaches' a much smaller one so it can learn as much of its teachers weight distribution as it can. The smaller model may start with random weights or a large model with (say) half its layers removed. Abliteration This technique can remove censorship. By comparing activations for acceptable versus unacceptable input, the part of the LLM that is responsible for censorship can be neutralized. Classification Zero-shot Classification A type of classification that classifies on the fly and does not require training examples. Brier Score Simple equation for measuring how confidently right or wrong an answer is. GLiClass G eneralist and Li ghtweight Model for Text Class ification. Zero-shot, ultra lightw",
@@ -12,12 +18,6 @@
       "title": "Polaris and KeyCloak",
       "description": "Some more notes on the architecture of Spark, Polaris and KeyCloak. Polaris/KeyCloak Polaris is configured with the property quarkus.oidc.auth-server-url pointing at the KeyCloak server it's going to use for OIDC. You could have the Iceberg client use another OAuth2 server by setting spark.sql.catalog.CATALOG.oauth2-server-uri to something else but its token will not be signed with the private key of the KeyCloak given to Polaris at startup and so its public keys available for Polaris at the OIDC provider's standard endpoint will not decode it. You don't need to set oauth2-server-uri in your Spark config if you're using an OIDC token. Its iss property will define that. You only need it if you are using spark.sql.catalog.WAREHOUSE . credential rather than a . token . The Spark setting spark.sql.catalog.WAREHOUSE. scope is a request for access. Unknown scopes get an invalid_scope response but openid is always accepted and is the means for getting an OIDC token. Scope PRINCIPAL_ROLE:ALL i",
       "date": "2026-11-23"
-    },
-    {
-      "link": "https://javaagile.blogspot.com/2026/07/keycloak-security.html",
-      "title": "KeyCloak Security",
-      "description": "KeyCloak/OAuth The nature of OAuth in web usage includes a frontend client like a web browser and a backend client which is the application (for example, Apache Polaris). Realm s are isolated namespaces of security. They can be federated but are not by default. The JWT (JSON Web Token) is associated with a realm that is passed to the backend client. It contains an ISS ued field that indicates who issued it. The KeyCloak issuing it signs it with its private key. The ISS is a URL that the embeds both the realm and the domain of the ISS. The backend client can use this URL to find a public key of KeyCloak with which it can verify the provenance of the JWT. This endpoint is called the Realm JWKS (JSON Web Key Set). You can see the contents of the token with a simple Linux line like this: echo $TOKEN | cut -d. -f2 | tr '_-' '/+' | base64 -d | jq (Note that the token is broken into a header , a payload and a signature . delimited by periods. We're only interested here in the payload, hence t",
-      "date": "2026-11-20"
     }
   ]
 }

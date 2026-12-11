@@ -2,6 +2,12 @@
   "url": "https://unbeholden.dev/feed.xml",
   "posts": [
     {
+      "link": "https://unbeholden.dev/blog/the-architecture-behind-foray",
+      "title": "The architecture behind Foray",
+      "description": "I’m running Foray , a daily discovery publication with 20 categories. Every day at midnight UTC, one daily edition publishes 20 spotlights, one per category, across apps, websites, games, books, songs, scientists, artworks, cars and 12 other fields. Each subject gets one spotlight, once. At 20 a day, a year takes 7,300. There are no submissions, no nominations and no paid placements, and reader upvotes never decide what gets scheduled. It runs on the same hardware as this site: Giran, my rented VPS, and the Talos cluster at home , joined over a tailnet. The public and private split Foray is one TypeScript monorepo on Bun : the public web app, the admin panel, the background worker, a shared database package with the Drizzle schema and migrations, and an email package. Sharing the database package keeps the data model in one place even though the two halves run on different machines. How Foray is split between Bunny CDN, Giran and the home cluster Readers connect over HTTPS to Bunny CDN",
+      "date": "2026-12-11"
+    },
+    {
       "link": "https://unbeholden.dev/blog/the-best-off-site-backup-ive-found",
       "title": "The best off-site backup I've found",
       "description": "At home, everything ends up on the TrueNAS box, including the photos and the backups of the apps on the cluster . It covers a failed disk or a file I deleted by mistake. It doesn’t cover a fire or a burglary, because it’s all in one house. So the data I couldn’t replace, each family member’s personal folder, needs a copy somewhere else. I wanted that copy to cost almost nothing, and I wanted whoever stores it to be unable to read it. I’m fine with a slow and expensive restore, because I’ll only need it when everything at home is gone. Deep Archive The copy goes to Amazon S3 , in the Glacier Deep Archive storage class. It’s the cheapest storage AWS sells, because it’s meant for data you write once and hope never to read. In Stockholm it’s $0.00099 per GB a month, about a dollar a terabyte. I pay around $0.60 a month, so roughly 600 GB. The catch is getting it back. You can’t download an object straight away. You ask S3 to restore it first, which takes up to 12 hours, or up to 48 hours f",
@@ -12,12 +18,6 @@
       "title": "Groat, a self-hosted expense tracker",
       "description": "I’ve released Groat , an expense tracker you run yourself. You type “ramen 24.50 #friends” and it’s saved, with the category filled in from what you wrote before. Groat runs in one Docker container and stores the ledger in SQLite. You can use it on your own or share it with your household. What it does You add most expenses in the add bar, as a note, an amount and some tags. Beyond that, it has: every currency Frankfurter quotes, plus Bitcoin in BTC or sats, with rates fetched for you and totals in your base currency recurring expenses, every N days, weeks, months or years, optionally confirmed each time categories two levels deep, free-form tags, filters and CSV export stats for any period against the one before, with a breakdown you can open category by category members with their own sign-in sharing one ledger a token for posting a line from an iOS Shortcut or Tasker It works offline too. Install it to your phone’s home screen, and expenses you add without a connection queue up and",
       "date": "2026-11-20"
-    },
-    {
-      "link": "https://unbeholden.dev/blog/a-declarative-bitcoin-stack",
-      "title": "A declarative Bitcoin stack",
-      "description": "When I wrote about running a Bitcoin and Lightning node , it lived in a Debian container on Proxmox called Goddard. I’d set up every part of it by hand. I installed Bitcoin Core, LND and Fulcrum, wrote their config files and systemd units, and fixed things as they broke. It worked, but nothing outside the container said how it was built. The data was backed up. The rest was in my head. It was also the second or third time I’d done it. Each new machine meant building the same stack from scratch: Bitcoin Core, then LND, then Fulcrum, with the same config files and the same mistakes. I didn’t want to do it a fourth time. In the homelab entry I said I want everything in Git, and lately I’ve been making the rest of my setup declarative. The node was the obvious next step. It’s now a NixOS VM, defined in infra , and the whole node is one file, nixos/goddard.nix . Build it again and you get the same machine. bitcoinix bitcoinix is a set of Nix packages and NixOS modules for Bitcoin nodes. It’",
-      "date": "2026-11-17"
     }
   ]
 }

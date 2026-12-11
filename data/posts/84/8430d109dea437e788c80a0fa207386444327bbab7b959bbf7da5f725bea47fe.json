@@ -2,22 +2,22 @@
   "url": "https://bounga.org/feed.xml",
   "posts": [
     {
+      "link": "https://www.bounga.org/projects/2026/12/05/replaying-rgb-d-to-make-spatial-events-reproducible/",
+      "title": "Replaying RGB-D to Make Spatial Events Reproducible",
+      "description": "In the live Kinect viewer , the browser can skip ahead to the latest cloud. For looking around the room, I want a current picture. But suppose I change the rule that decides when a surface has entered a box. If I move my hand in front of the sensor a second time, I’ve changed both the rule and the input. I added recording to Kinect Lab so I could rerun the analysis on one passage. The test I wanted was simple to read. Given the same input and settings, would the journal put the entry and the exit on the same frames? What I saved before projection My earlier offline viewer can already open a saved point cloud. For this experiment I wanted to recompute the analysis, including the reference depth from the first part of the recording. I save the bridge’s rectified depth, registered color and smaller RGB preview before application projection. The archive also carries factory calibration and the original frame metadata, including depth sequence numbers and host arrival timestamps. These are",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://www.bounga.org/projects/2026/12/02/from-depth-points-to-spatial-events/",
+      "title": "From Depth Points to Spatial Events",
+      "description": "In my live Kinect viewer , I can turn the cloud and look at the room from the side. I added boxes to that view so I could watch specific parts of the room. A box in the open passage and a box behind a piece of furniture can both contain zero points. I can see through one of them. The sensor has no view of the other. A count of points inside a box tells me about surfaces the Kinect measured there. To decide what zero means, I also need to know where the other measurements ended. Where the rays end I define a zone as an axis-aligned box in the Kinect’s coordinate system. Its center and dimensions are in metres. Coordinates belong to the fixed sensor, so turning the view leaves the box in place. Moving the sensor changes the space those coordinates describe. For every measured point, the zone evaluator considers a ray from the sensor origin through that point. I can write the ray as t × point , with the measurement at t = 1 . The intersection calculation gives me the interval of that ray",
+      "date": "2026-12-01"
+    },
+    {
       "link": "https://www.bounga.org/projects/2026/11/29/seeing-what-changed-with-kinect-depth-references/",
       "title": "Seeing What Changed with Kinect Depth References",
       "description": "I started by inspecting a saved Kinect frame , then made the viewer follow a connected sensor . Once I could look around the live point cloud, I had another question. How could I tell what had changed since I took a reference? Depth colors help me read the shape of the room, but I still have to remember where things were. I added a reference to Kinect Lab so I could capture the room once and compare each new frame with that view. A reference for each ray I keep the Kinect and the scene still while the application collects 30 rectified depth frames. Rectification corrects for lens distortion so each pixel in the resulting grid corresponds to a viewing ray. For each pixel, the reference code gathers the valid depths from those frames. It sorts them and takes the middle value, averaging the two middle values when there is an even number. A few stray readings have less influence on that median than they would on an average of all the readings. I need at least 20 valid readings at a pixel t",
       "date": "2026-11-28"
-    },
-    {
-      "link": "https://www.bounga.org/projects/2026/11/28/closing-and-reopening-my-kinect/",
-      "title": "Closing and Reopening My Kinect",
-      "description": "In the previous Kinect Lab article , I mentioned that the first real run streamed, then failed during USB shutdown and could not reopen. I promised the diagnosis separately. In the logs, close reported LIBUSB_ERROR_NO_DEVICE , and a later open refused an interface that appeared to belong to a kernel driver. A screenshot of the cloud said very little about either problem. For the viewer to be useful while I experimented, I needed to stop it and start it again without making reconnecting the cable part of the interface. The investigation led into libfreenect2-metal , the native driver beneath my Rust application. I kept the viewer aside and compared isolated driver variants on the same hardware. There were two USB problems to separate, and removing an old shutdown delay also meant making the end of asynchronous processing explicit. An interface that became available shortly afterwards The driver resets the USB device during opening, then checks ownership before claiming its control/RGB a",
-      "date": "2026-11-27"
-    },
-    {
-      "link": "https://www.bounga.org/ruby/2026/11/24/where-my-muscle-memory-stopped/",
-      "title": "Where My Muscle Memory Stopped",
-      "description": "When this series started, I said I would build a real application in Hanami 3 with my Rails habits switched on, to find the places where twenty years of muscle memory stops working. The companion app, a small tracker for CTF challenges, will not get new features, and the places where a habit broke are in the posts and in ten tagged checkpoints of its repository. This last post holds what no tag can: what I think of it all. Yes, and gladly Would I use Hanami for a real project? Yes, completely, and with a lot of enthusiasm. The framework feels more rigorous to me. Decisions have to be thought through instead of being made for you. A Rails application puts a lot in your hands straight away, and you follow rules that are very much Rails’ own. Hanami gives you less of that, and asks more. In exchange, it is designed to perform well, and you can feel that the people behind it put a solid architecture in place. What I would keep The direction Hanami takes is what attracted me most, and a han",
-      "date": "2026-11-23"
     }
   ]
 }
