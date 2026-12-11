@@ -96,12 +96,16 @@ class Git:
             raise CycleError(f"{path} has changes not committed")
         return f"{branch} -> {upstream}"
 
-    def commit_and_push(self, path: Path, message: str, trailers: Sequence[str]) -> None:
+    def commit_and_push(self, path: Path, message: str, trailers: Sequence[str]) -> bool:
+        """Commit the file and push; False, and nothing done, if the file is unchanged."""
+        if not _git(self.root, "status", "--porcelain", "--", str(path.resolve())):
+            return False
         args = ["commit", "--quiet", "-m", message]
         for trailer in trailers:
             args += ["--trailer", trailer]
         _git(self.root, *args, "--", str(path.resolve()))
         _git(self.root, "push", "--quiet")
+        return True
 
 
 def _git(where: Path, *args: str) -> str:
@@ -210,8 +214,10 @@ class Cycle:
             f" {kept.count('unsure')} unsure) and of the top {len(rejects)} rejects by score"
             f" ({flipped} accepted)"
         )
-        git.commit_and_push(path, message, self.trailers)
-        self.log(f"committed and pushed: {message}")
+        if git.commit_and_push(path, message, self.trailers):
+            self.log(f"committed and pushed: {message}")
+        else:
+            self.log(f"unchanged, nothing to commit: {message}")
 
 
 def _past(verdict: Verdict) -> str:

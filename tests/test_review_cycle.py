@@ -172,3 +172,16 @@ def test_the_cycle_needs_the_file_committed(checkout: Path, tmp_path: Path) -> N
     checkout.write_text(FILE + "\n", "utf-8")
     with pytest.raises(CycleError, match="not committed"):
         Cycle("p", tmp_path, run=reviewer)(checkout)
+
+
+def test_the_cycle_commits_nothing_when_the_second_model_agrees(
+    checkout: Path, tmp_path: Path
+) -> None:
+    def agreeing(argv: Sequence[str], text: str) -> str:
+        url = next(line[5:] for line in text.splitlines() if line.startswith("url: "))
+        return f"reason: as haiku | score: {SAYS['haiku', False][url]}\n"
+
+    Cycle("p", tmp_path / "traces", run=agreeing)(checkout)
+    work = checkout.parents[3]
+    log = git(work, "log", "--format=%s", "origin/proposals-20261208-125343").splitlines()
+    assert log[0].startswith("Proposals 08-125343: Haiku review") and len(log) == 2
