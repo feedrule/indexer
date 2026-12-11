@@ -83,7 +83,7 @@ lists, the site and the search index to GitHub. The only other piece is a free S
 database. There is no server, and running it costs nothing.
 
 Setup, commands, the workflows, the data model and the security model are in
-[DEVELOP.md](DEVELOP.md).
+[develop/](develop/01-overview.md).
 
 ## License and credits
 
