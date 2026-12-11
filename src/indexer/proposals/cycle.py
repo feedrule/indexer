@@ -13,9 +13,23 @@ Every answer is appended to a trace file as soon as it is given (TRACE_DIR, one 
 a failure loses nothing already answered; there is no resume: an answer in a trace can be
 applied by hand with `indexer review FILE ANSWER`. A pass that fails stops the cycle before its
 commit; what was committed before stays pushed.
+
+The same cycle can run with the reviews done elsewhere (the review-proposal skill: Claude Code
+subagents): `prepare` writes each feed of a step (first: every feed; second: the semi, full and
+rejects passes) as its own file, the feed as `for_reviewer` writes it with a random `review_id`
+first, and an index of ids to URLs; `apply` reads one answer line per file,
+`id: <review_id> | reason: … | score: N`, and commits as above. The id comes from the file the
+reviewer read, so an answer finds its feed however the lines were gathered; every id must be
+answered exactly once, and the proposal file must be as it was when prepared, or nothing is
+written. The prepared files go once applied.
 """
 
+import hashlib
+import json
 import math
+import re
+import secrets
+import shutil
 import subprocess
 import sys
 import threading
@@ -24,19 +38,22 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from types import TracebackType
-from typing import Any, Self
+from typing import Any, Literal, Self
 
 from indexer.proposals.review import (
     PARALLEL,
     RETRIES,
     VERDICTS,
     Decision,
+    ReviewError,
     Run,
     Verdict,
     apply_file,
     parse_decisions,
+    parse_reply,
     proposal_feeds,
     review_file,
+    reviewer_feeds,
     reviewer_with,
 )
 
@@ -45,6 +62,11 @@ SECOND_MODEL = "opus"
 SEMI_CHARS = 100  # the start of each post's description the semi review reads
 REJECT_SHARE = 0.2  # the share of rejects, highest score first, the second model reads in full
 TRACE_DIR = Path("review-traces")
+
+Step = Literal["first", "second"]
+STEPS: tuple[Step, ...] = ("first", "second")
+PASSES: dict[Step, tuple[str, ...]] = {"first": ("first",), "second": ("semi", "full", "rejects")}
+_ANSWER = re.compile(r"id:\s*(?P<id>[0-9a-f]{8})\s*\|\s*(?P<reply>.*)")
 
 
 class CycleError(Exception):
@@ -185,7 +207,20 @@ class Cycle:
         git = Git.of(path)
         self.log(f"{path}: on {git.check(path)}")
         # 1. The first model, every feed.
-        first = self.review(path, "first", self.first_model)
+        self.commit_first(git, path, self.review(path, "first", self.first_model))
+        # 2. and 3. The second model: the accepted feeds twice, the top rejects in full.
+        accepted, rejects = self.second_urls(path)
+        semi = self.review(path, "semi", self.second_model, accepted, SEMI_CHARS)
+        full = self.review(path, "full", self.second_model, accepted)
+        second = self.review(path, "rejects", self.second_model, rejects)
+        self.commit_second(git, path, semi, full, second)
+
+    def second_urls(self, path: Path) -> tuple[list[str], list[str]]:
+        """The feeds the second model reads: the accepted ones, and the top rejects by score."""
+        feeds = proposal_feeds(path.read_text("utf-8"))
+        return [f["url"] for f in feeds if f.get("accept")], top_rejects(feeds, self.reject_share)
+
+    def commit_first(self, git: Git, path: Path, first: Mapping[str, Decision]) -> None:
         counts = apply_file(path, answer_text(first))
         git.commit_and_push(
             path,
@@ -194,14 +229,17 @@ class Cycle:
             self.trailers,
         )
         self.log(f"committed and pushed: {counts}")
-        # 2. and 3. The second model: the accepted feeds twice, the top rejects in full.
-        feeds = proposal_feeds(path.read_text("utf-8"))
-        accepted = [f["url"] for f in feeds if f.get("accept")]
-        rejects = top_rejects(feeds, self.reject_share)
-        semi = self.review(path, "semi", self.second_model, accepted, SEMI_CHARS)
-        full = self.review(path, "full", self.second_model, accepted)
-        second = self.review(path, "rejects", self.second_model, rejects)
-        decisions = {url: combine(semi[url], full[url]) for url in accepted} | second
+
+    def commit_second(
+        self,
+        git: Git,
+        path: Path,
+        semi: Mapping[str, Decision],
+        full: Mapping[str, Decision],
+        second: Mapping[str, Decision],
+    ) -> None:
+        accepted, rejects = list(full), list(second)
+        decisions = {url: combine(semi[url], full[url]) for url in accepted} | dict(second)
         final = answer_text(decisions)
         (self.trace_dir / f"{path.parent.name}-{path.stem}.final.txt").write_text(final, "utf-8")
         apply_file(path, final, partial=True)
@@ -218,6 +256,89 @@ class Cycle:
             self.log(f"committed and pushed: {message}")
         else:
             self.log(f"unchanged, nothing to commit: {message}")
+
+    def prepared(self, path: Path) -> Path:
+        """Where a proposal file's prepared passes go, one folder per pass."""
+        return self.trace_dir / f"{path.parent.name}-{path.stem}"
+
+    def prepare(self, path: Path, step: Step) -> list[Path]:
+        """Write one file per feed for each pass of the step, and its index; the files, in order."""
+        git = Git.of(path)
+        self.log(f"{path}: on {git.check(path)}")
+        text = path.read_text("utf-8")
+        if step == "first":
+            passes: dict[str, tuple[list[str] | None, int | None]] = {"first": (None, None)}
+        else:
+            accepted, rejects = self.second_urls(path)
+            passes = {"semi": (accepted, SEMI_CHARS), "full": (accepted, None)}
+            passes["rejects"] = (rejects, None)
+        shutil.rmtree(self.prepared(path), ignore_errors=True)
+        written: list[Path] = []
+        for name, (urls, truncate) in passes.items():
+            folder = self.prepared(path) / name
+            folder.mkdir(parents=True)
+            index: dict[str, str] = {}
+            for number, (shown, url) in enumerate(reviewer_feeds(text, truncate, urls), 1):
+                review_id = secrets.token_hex(4)
+                index[review_id] = url
+                feed = folder / f"{number:03}.yaml"
+                feed.write_text(f"---\nreview_id: {review_id}\n{shown.removeprefix('---\n')}")
+                written.append(feed)
+            (folder / "index.json").write_text(
+                json.dumps({"file": _digest(text), "ids": index}, indent=1), "utf-8"
+            )
+            self.log(f"{name}: {len(index)} feeds in {folder}")
+        return written
+
+    def apply(self, path: Path, step: Step, answers: str) -> None:
+        """Commit the step's answers (one `id: … | reason: … | score: N` line per prepared file),
+        all or nothing, then remove the prepared files."""
+        git = Git.of(path)
+        self.log(f"{path}: on {git.check(path)}")
+        indexes: dict[str, dict[str, str]] = {}
+        for name in PASSES[step]:
+            try:
+                data = json.loads((self.prepared(path) / name / "index.json").read_text("utf-8"))
+            except FileNotFoundError:
+                raise CycleError(f"{name} was not prepared: run --prepare {step}") from None
+            if data["file"] != _digest(path.read_text("utf-8")):
+                raise CycleError(f"{path} changed since it was prepared: prepare {step} again")
+            indexes[name] = data["ids"]
+        where = {i: name for name, ids in indexes.items() for i in ids}
+        found: dict[str, dict[str, Decision]] = {name: {} for name in indexes}
+        for number, line in enumerate(answers.splitlines(), 1):
+            if not line.strip() or line.strip().startswith("```"):
+                continue
+            match = _ANSWER.fullmatch(line.strip().strip("`"))
+            if match is None:
+                raise CycleError(f"answer line {number}: expected 'id: … | reason: … | score: N'")
+            review_id = match["id"]
+            if review_id not in where:
+                raise CycleError(f"answer line {number}: unknown id {review_id}")
+            name = where[review_id]
+            url = indexes[name][review_id]
+            if url in found[name]:
+                raise CycleError(f"answer line {number}: id {review_id} answered twice")
+            try:
+                found[name][url] = parse_reply(match["reply"])
+            except ReviewError as exc:
+                raise CycleError(f"answer line {number} (id {review_id}): {exc}") from exc
+        if missing := sorted(i for i, name in where.items() if indexes[name][i] not in found[name]):
+            raise CycleError(f"no answer for {len(missing)} ids: {', '.join(missing[:10])}")
+        for name, decisions in found.items():
+            ordered = {url: decisions[url] for url in indexes[name].values()}
+            trace = self.trace_dir / f"{path.parent.name}-{path.stem}.{name}.txt"
+            trace.write_text(answer_text(ordered), "utf-8")
+            found[name] = ordered
+        if step == "first":
+            self.commit_first(git, path, found["first"])
+        else:
+            self.commit_second(git, path, found["semi"], found["full"], found["rejects"])
+        shutil.rmtree(self.prepared(path))
+
+
+def _digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def _past(verdict: Verdict) -> str:

@@ -1,7 +1,7 @@
 """The review cycle: a first model, then a second one on the accepted feeds and top rejects."""
 
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -185,3 +185,71 @@ def test_the_cycle_commits_nothing_when_the_second_model_agrees(
     work = checkout.parents[3]
     log = git(work, "log", "--format=%s", "origin/proposals-20261208-125343").splitlines()
     assert log[0].startswith("Proposals 08-125343: Haiku review") and len(log) == 2
+
+
+def answers_for(files: list[Path], model: str) -> str:
+    """What reviewers elsewhere answer for the prepared files (as `reviewer` would), shuffled."""
+    lines = []
+    for feed in files:
+        text = feed.read_text("utf-8")
+        review_id = text.splitlines()[1].removeprefix("review_id: ")
+        reply = reviewer(["claude", "--model", model], text).strip()
+        lines.append(f"id: {review_id} | {reply}")
+    return "\n".join(reversed(lines)) + "\n"
+
+
+def test_the_cycle_prepared_and_applied(checkout: Path, tmp_path: Path) -> None:
+    cycle = Cycle("p", tmp_path / "traces", reject_share=0.5, run=reviewer)
+    first = cycle.prepare(checkout, "first")
+    assert len(first) == 5 and "score" not in first[0].read_text()
+    cycle.apply(checkout, "first", answers_for(first, "haiku"))
+    second = cycle.prepare(checkout, "second")
+    assert sorted({f.parent.name for f in second}) == ["full", "rejects", "semi"]
+    semi = [f for f in second if f.parent.name == "semi"]
+    rest = [f for f in second if f.parent.name != "semi"]
+    cycle.apply(checkout, "second", answers_for(semi, "opus") + answers_for(rest, "opus"))
+    assert verdicts(checkout) == {  # as in test_the_cycle
+        A: (True, True),
+        B: (False, True),
+        C: (False, False),
+        D: (True, True),
+        E: (False, True),
+    }
+    work = checkout.parents[3]
+    log = git(work, "log", "--format=%s", "origin/proposals-20261208-125343").splitlines()
+    assert log[0].startswith("Proposals 08-125343: Opus review of the 3 accepted feeds")
+    assert log[1].startswith("Proposals 08-125343: Haiku review, 3 accepted")
+    assert not cycle.prepared(checkout).exists()  # the prepared files are gone
+
+
+@pytest.mark.parametrize(
+    ("edit", "error"),
+    [
+        (lambda lines: lines[1:], "no answer for 1 ids"),
+        (lambda lines: [*lines, lines[0]], "answered twice"),
+        (lambda lines: [*lines[1:], "id: 00000000 | reason: x | score: 4"], "unknown id"),
+        (lambda lines: [*lines[1:], lines[0].split("|")[0] + "| yes"], "expected 'reason"),
+        (lambda lines: [*lines, "accept everything"], "expected 'id:"),
+    ],
+)
+def test_bad_answers_write_nothing(
+    checkout: Path, tmp_path: Path, edit: Callable[[list[str]], list[str]], error: str
+) -> None:
+    cycle = Cycle("p", tmp_path / "traces", run=reviewer)
+    files = cycle.prepare(checkout, "first")
+    lines = answers_for(files, "haiku").splitlines()
+    with pytest.raises(CycleError, match=error):
+        cycle.apply(checkout, "first", "\n".join(edit(lines)))
+    assert checkout.read_text("utf-8") == FILE and all(f.exists() for f in files)
+
+
+def test_apply_needs_the_file_as_prepared(checkout: Path, tmp_path: Path) -> None:
+    cycle = Cycle("p", tmp_path / "traces", run=reviewer)
+    files = cycle.prepare(checkout, "first")
+    answers = answers_for(files, "haiku")
+    checkout.write_text(FILE + "\n", "utf-8")
+    git(checkout.parents[3], "commit", "--quiet", "-am", "edit")
+    with pytest.raises(CycleError, match="changed since it was prepared"):
+        cycle.apply(checkout, "first", answers)
+    with pytest.raises(CycleError, match="was not prepared"):
+        cycle.apply(checkout, "second", answers)
