@@ -2,6 +2,12 @@
   "url": "https://thinkdfir.com/feed/",
   "posts": [
     {
+      "link": "https://thinkdfir.com/2026/11/30/netscaler-imaging-and-mounting/",
+      "title": "Netscaler imaging and mounting",
+      "description": "I was playing with a Netscaler on my home lab and came across a few things that I wanted to quickly document. TLDR I have a script for imaging and mounting, and if you want to use Autopsy you need to modify the persistent disk slightly. Imaging Imaging a netscaler is fairly simple, and a few months ago I put together this imaging python script . It’s fairly simple – make sure you can hit the host via SSH and then you can auth via password or cert and it’ll take care of the rest. You end up with two images to cover both disks (more on that later). I’ve used it a few times and it seems to work well. I’m weighing up whether to also get the script to run the tech support package (either pre or post imaging). Have to weigh up the right decision here as you would lose some unallocated space by doing it first, or you’d mess with memory taking it second. Accessing the collected data Your options for accessing the collected data are mounting on Linux or using a forensic suite. In my experience,",
+      "date": "2026-11-30"
+    },
+    {
       "link": "https://thinkdfir.com/2026/09/04/are-we-going-to-stop-calling-it-amcache/",
       "title": "Are we going to stop calling it Amcache??",
       "description": "I was poking around my system recently and noticed something that’s slightly different with the Amcache folder It looks like C:\\windows\\appcompat\\programs now has a few more files than before! I’ve only done a few quick checks, but it looks like there are SQLite databases for each of the previous registry sections found within Amcache.Hve. I don’t know which version this came in, because I havent done a major update recently, and I don’t see anything obvious in the update history or changelog. If you have a look at a standard Amcache hive you’ll notice the similarity. Looking at the schemas, not much appears to be different. There is a timestamp, LastModified, which is a FILETIME timestamp; This seems like it’s going to replace the registry last write time for our use case. I’m not sure if there are any changes to what actually updates these entries, but in theory at least when a change is made to the entry in the database, the LastModified value should update. There’s also a Sha256 co",
@@ -12,12 +18,6 @@
       "title": "A question about arbitrary values in USB registry keys",
       "description": "I was recently teaching the SANS FOR500 Windows Forensic Analysis class in Canberra and I was asked a question about how we track the connection times for USB devices in the registry: My answer at the time was, “they are arbitrary” but I thought I should look into it a little bit more, and I’m glad I did! This is also something that was kind of discussed a very long time ago , but I’d not really looked into it myself. Digging in! If you go into the Registry, under the USB registry key you can find a series of GUIDs and their subkeys contain hex characters: Doing some searching for the GUID led me to an interesting file that I didn’t realise has been distributed in the Windows SDK. I’m also realising that I should look at the Windows SDK more often if I want to try figure out details about a thing. Enter devpkey.h There’s a file called devpkey.h which is referenced in the Microsoft Learn documentation related to driver installation where you can find the rules around FirstInstallDate ,",
       "date": "2026-08-19"
-    },
-    {
-      "link": "https://thinkdfir.com/2026/04/25/trust-but-verify-amcaches-originalfilename-field-isnt-always-accurate/",
-      "title": "Trust but Verify: Amcache’s OriginalFilename Field Isn’t Always Accurate",
-      "description": "During an engagement at $lastdayjob we found a possible bug in AmCache so I wanted to dig into it a bit deeper. Mostly this is a call for help, and an explanation of how to test! TLDR Sometimes AmCache records an original filename is something when it either doesn’t exist in the original PE or it’s something else entirely. In our specific case we had a handful of binaries in a directory saying their original PE name was “Mimikatz.exe”, when they didn’t have the field at all. Also, did you know AmCache will record the original filename of the PE if it’s there? Due to some recent improvements in AmcacheParser this is now surfaced! How it started After running Detectraptor across an organisation we observed instances of the OriginalFileName value within the Amcache registry keys not lining up with the expected Name of the executable. The above example is a simple one, but in our case there were a handful of executables that apparently had the OriginalFileName of “Mimikatz.exe”. Err…that’s",
-      "date": "2026-04-25"
     }
   ]
 }

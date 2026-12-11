@@ -2,6 +2,12 @@
   "url": "https://scrivano.org/index.xml",
   "posts": [
     {
+      "link": "https://www.scrivano.org/posts/2026-11-27-velarx-storage/",
+      "title": "How Velarx storage works",
+      "description": "In the last post on Velarx I gave an overview of the engine and ran a few benchmarks against Podman. Here I want to look at how the storage layer is put together. The design comes down to a few simple boundaries: untrusted fetchers bring bytes into staging over varlink, the engine verifies every file and builds the layer images itself, a storage backend (either the built-in composefs driver or an external process over varlink) stores those verified files and returns detached lower mounts, and an fs-verity chain of trust runs from the image signature down to the pages the kernel reads.",
+      "date": "2026-11-27"
+    },
+    {
       "link": "https://www.scrivano.org/posts/2026-11-18-velarx/",
       "title": "Velarx: a container engine with a chain of trust",
       "description": "For the last few weeks I’ve been working on Velarx, a container engine written in Rust that is built around composefs from the start. I used AI heavily to prototype it, otherwise in a few weeks I wouldn’t have gotten to something that runs real images and that I could compare with Podman. Like composefs, it stores every file by its fs-verity digest. The name comes from the Latin velox , swift, and arx , citadel, and those are the two goals: it has to be fast, and what it runs must be verified from the image signature down to every page the kernel reads.",
@@ -12,12 +18,6 @@
       "title": "Why CAP_SYS_PTRACE is worse than CAP_SYS_ADMIN",
       "description": "I spend a lot of time working on crun and on how containers are kept separated from the host. Capabilities are one of the tools we use for that: instead of giving a container the full power of root, we hand out only the small pieces it needs. CAP_SYS_ADMIN gets most of the attention, since it is so powerful that people call it the new root, and dropping it is often treated as enough to make a container safe. I want to look at another capability that doesn’t sound so dangerous: CAP_SYS_PTRACE .",
       "date": "2026-09-24"
-    },
-    {
-      "link": "https://www.scrivano.org/posts/2026-08-11-sharing-erofs-superblocks-across-container-mounts/",
-      "title": "Sharing EROFS superblocks across container mounts",
-      "description": "For a while now we’ve had composefs support in the container-libs. For each OCI layer in an image, we build a read-only EROFS blob that can be verified with fs-verity and that the kernel mounts directly. It works well if you look at a single container, but the moment you start thinking about composefs as the storage for a real container host where many containers are running, we have a problem. Many of them share the same image layers but with composefs every one of those containers mounts the same EROFS blobs, and each mount is a separate world as far as the kernel is concerned. The bytes on disk are shared, but the memory used to cache them is not. That is one of the reasons composefs is not yet the default way to store and run containers, and it is what I want to talk about here.",
-      "date": "2026-08-11"
     }
   ]
 }

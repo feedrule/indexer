@@ -1,0 +1,23 @@
+{
+  "url": "https://liam.rs/index.xml",
+  "posts": [
+    {
+      "link": "https://liam.rs/posts/inside-the-just-language-server/",
+      "title": "Inside the `just` language server",
+      "description": "just-lsp is a language server for just , the command runner I’ve used in nearly every project for years. It gives any editor with an LSP client completions, hover docs, go to definition, find references, rename, formatting, semantic highlighting, and diagnostics from 61 rules. The just language has variables, functions, imports, modules, and over a hundred builtins. Editor support for it was mostly syntax highlighting, so you found out about a misspelled dependency when the recipe failed to run. I started the project in February 2022, got as far as document syncing and a test harness, and then didn’t touch it for three years. In March 2025 I threw most of that away and started over with a tree-sitter parser. Today it’s about 40,000 lines of Rust, more than half of them in about a thousand tests. The server has one lock around its workspace and no incremental analysis. Each edit rebuilds every project that contains the edited file. Across a sample of about 3,500 justfiles from GitHub, t",
+      "date": "2026-12-09"
+    },
+    {
+      "link": "https://liam.rs/posts/python-in-the-browser/",
+      "title": "Python in the browser",
+      "description": "I recently wrote and distributed a Python package for a project, and I wanted a web interface to go with it. Naturally, I chose React to build it, but I had never called Python from a React app before, so I had to figure things out. After a quick search, I stumbled across Pyodide , which is a port of CPython to WebAssembly / Emscripten . It allows users to install and use any pure Python package with a wheel on PyPI via micropip . This sounded like something that could be useful, so I decided to try it out. Since my package was already distributed, all I needed to do, according to the Pyodide documentation , was: npm install pyodide Install my package with micropip Run arbitrary Python code using my package with Pyodide’s API Turns out this worked for my use case, let’s dive deeper into each step! I. Installation This is straightforward. I used bun as my package manager, so all I had to do was run bun add pyodide . Other package managers should follow a similar command. You can check o",
+      "date": "2024-12-13"
+    },
+    {
+      "link": "https://liam.rs/posts/incremental-select-with-treesitter/",
+      "title": "Incremental select with treesitter",
+      "description": "treesitter is a tool that can build a concrete syntax tree for a source file and incrementally update the tree as the file is modified. Recently, I’ve been experimenting more and more with treesitter’s query DSL and an abstraction layer in the form of a neovim plugin , and found a configuration option to be particularly useful when editing code: incremental selection . When you write a treesitter parser, you must write a grammar that treesitter can read, which it then uses to generate the parser. This grammar specifies the named syntax nodes in the tree and how they relate to other nodes. For instance, if we head over to the syntax tree playground and parse rust source code that looks like this: fn main() { println! ( \"Hello, world!\" ) ; } we get the following syntax tree output: source_file [0, 0] - [3, 0] function_item [0, 0] - [2, 1] name: identifier [0, 3] - [0, 7] parameters: parameters [0, 7] - [0, 9] body: block [0, 10] - [2, 1] macro_invocation [1, 2] - [1, 27] macro: identifie",
+      "date": "2022-07-09"
+    }
+  ]
+}
