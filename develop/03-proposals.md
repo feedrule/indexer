@@ -46,7 +46,8 @@ You can review:
 
 - **in GitHub's editor**, on the proposal's branch;
 - **on the site**, at `review/?p=<yyyymmdd-HHMMSS>` (the summary links it), one feed at a time; it
-  saves nothing, so download the result and commit it on the branch;
+  saves nothing, so download the result and commit it on the branch. Feeds already rejected are
+  hidden; add `&rejected=1` to show them too;
 - **with a model**: `indexer review FILE` asks Haiku about each feed, and `indexer review-cycle FILE`
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score
   liked best).

@@ -34,7 +34,8 @@
 // URLs become links. The download (or copy) is the original text with, for each decided feed, its
 // accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
 // edited feed read back and checked to differ only in those keys. A feed the file already rejects
-// (accept: false with a reason or learn: true) is not shown, and its text is kept as it is in the download.
+// (accept: false with a reason or learn: true) is not shown, unless the page has ?rejected=1, and its
+// text is kept as it is in the download unless it is decided again.
 // The feeds are shown lowest score first; the download keeps the file's order.
 // Nothing is stored: a reload starts over.
 (() => {
@@ -115,6 +116,7 @@
   // unsure feed has learn: false.
   const rejected = (feed) =>
     feed.accept === false && (line(feed.reason) !== "" || feed.learn === true);
+  const showRejected = new URLSearchParams(location.search).get("rejected") === "1";
 
   let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
   let at = 0, dirty = false;
@@ -182,6 +184,7 @@
     if (authors) page.append(el("p", "meta", `Authors: ${authors}`));
     const was = [];
     if (feed.accept === true) was.push("accept: true");
+    else if (rejected(feed)) was.push("accept: false");
     if (feed.learn === false) was.push("learn: false");
     if (feed.reason) was.push(`reason: ${line(feed.reason)}`);
     if (was.length) page.append(el("p", "meta rv-was", `In the file now: ${was.join(", ")}`));
@@ -277,12 +280,12 @@
       // Lowest score first (the feeds most likely to be rejected); a feed without one goes last.
       const score = (f) => (typeof f.score === "number" ? f.score : Infinity);
       const shown = feeds
-        .flatMap((f, i) => (rejected(f) ? [] : [i]))
+        .flatMap((f, i) => (rejected(f) && !showRejected ? [] : [i]))
         .sort((x, y) => score(feeds[x]) - score(feeds[y]) || x - y);
       file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown };
       at = 0;
       dirty = false;
-      history.replaceState(null, "", `?p=${stamp}`);
+      history.replaceState(null, "", `?p=${stamp}${showRejected ? "&rejected=1" : ""}`);
       const hidden = feeds.length - shown.length;
       status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}`
         + (hidden ? `; ${hidden} already rejected are not shown (the file keeps them as they are).` : ".");
