@@ -1,39 +1,23 @@
-# Reviewed proposal files the proposal filter is trained on, relative to this file. Each feed in
-# them is a labelled example: `accept: true` = accepted; `accept: false` = rejected (a
-# `reason: <reason>` is an optional note, see proposals/training.py REJECT_REASONS). The text the
-# reviewer saw (title, about, categories, recent posts) is read from its fields.
-# `indexer proposals` trains the model on them (once per change to these files; kept, git-ignored,
-# in data/models/) and drops the proposals it scores lowest; `indexer train` prints its size and
-# cut-off.
+# The proposal filter learns from every reviewed proposal file in this folder (a proposal file
+# reaches this branch only once it is reviewed), except those listed here, relative to this file.
+# Each feed in them is a labelled example: `accept: true` = accepted; `accept: false` = rejected,
+# unless it says `learn: false`. The train workflow trains the model; retrain after merging reviews.
 #
-# List only files produced with the proposal rules since 2026-11-21 (the categories line, every
-# rule up to the business words). Files from 2026-11-27 on carry longer post descriptions (the
-# longest description field) and `learn: false` on feeds that teach nothing; the model only reads
-# words, so both kinds mix.
-files = [
-  "202611/21-161034.yaml", # PR #18, 200 feeds
-  "202611/21-162942.yaml", # PR #19, 300 feeds
-  "202611/27-204732.yaml", # PR #28, 4 feeds
-  "202611/27-232713.yaml", # PR #31, 2 feeds
-  "202611/28-000845.yaml", # PR #32, 6 feeds
-  "202611/28-002617.yaml", # reviewed by hand, 104 feeds
-  "202611/28-120421.yaml", # PR #34, 5 feeds
-  "202611/28-132905.yaml", # Haiku, then corrected by hand, 123 feeds
-  "202611/28-143001.yaml", # Haiku, then corrected by hand, 95 feeds
-  "202611/28-152319.yaml", # Haiku, then corrected by hand, 11 feeds
-  "202611/28-154640.yaml", # Haiku, then corrected by hand, 151 feeds (3 learn: false)
-  "202611/28-161818.yaml", # Haiku, then corrected by hand, 41 feeds (6 learn: false)
-  "202611/28-172839.yaml", # reviewed by hand on the site, 17 feeds (1 learn: false)
-  "202611/28-183333.yaml", # Haiku, then corrected by hand, 17 feeds (1 learn: false)
-  "202611/28-184354.yaml", # Haiku, then corrected by hand, 200 feeds (1 learn: false)
-  "202611/28-193647.yaml", # Haiku, then corrected by hand, 17 feeds (0 learn: false)
-  "202611/28-194712.yaml", # Haiku, then corrected by hand, 27 feeds (1 learn: false)
-  "202611/28-195257.yaml", # Haiku, then corrected by hand, 200 feeds (3 learn: false)
-  "202611/28-203133.yaml", # Haiku, then corrected by hand, 200 feeds (3 learn: false)
-  "202611/29-224235.yaml", # Haiku, then corrected by hand, 383 feeds (14 learn: false)
-  "202612/01-181155.yaml", # Haiku, then corrected by hand, 351 feeds (14 learn: false)
-  "202612/01-212938.yaml", # Haiku, then checked by Opus, 200 feeds (7 learn: false)
-  "202612/02-061358.yaml", # Haiku, then checked by Opus and by hand, 200 feeds (2 learn: false)
-  "202612/08-125343.yaml", # Haiku, then checked by Opus (review-cycle), 358 feeds (3 learn: false)
-  "202612/08-194350.yaml", # Haiku, then checked by Opus (review-cycle), 373 feeds (8 learn: false)
+# Left out: files produced before the proposal rules and format of 2026-11-21 16:10 (the
+# categories line, every rule up to the business words), and the five that followed them that
+# day, never trained on.
+exclude = [
+  "202611/21-010418.yaml",
+  "202611/21-081228.yaml",
+  "202611/21-120339.yaml",
+  "202611/21-130114.yaml",
+  "202611/21-131309.yaml",
+  "202611/21-132137.yaml",
+  "202611/21-132714.yaml",
+  "202611/21-133623.yaml",
+  "202611/21-190536.yaml",
+  "202611/21-204854.yaml",
+  "202611/21-210504.yaml",
+  "202611/21-230219.yaml",
+  "202611/22-004908.yaml",
 ]
