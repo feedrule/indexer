@@ -275,9 +275,9 @@ def render_index(
     feeds' previews from `data_url` and their posts files (for excerpts) from `posts_url`."""
     entries = [(t.name, t.slug, len(t.feeds)) for t in topics]
     return _env.get_template("index.html").render(
-        title="RSS feed directory: active feeds by topic",
+        title="RSS feed directory and search: active feeds by topic",
         description=(
-            f"A directory of {total:,} working RSS and Atom feeds in {len(topics):,} topics,"
+            f"Search and browse {total:,} working RSS and Atom feeds in {len(topics):,} topics,"
             " checked regularly."
             " Download them as OPML, or get any of them by email."
         ),
