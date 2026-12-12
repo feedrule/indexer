@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review proposals</title>
+<meta name="description" content="Review proposed feeds one at a time.">
+<link rel="canonical" href="https://feedrule.github.io/indexer/review/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Review proposals">
+<meta property="og:description" content="Review proposed feeds one at a time.">
+<meta property="og:url" content="https://feedrule.github.io/indexer/review/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../feedrule.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=6c69188f4045">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="brand" href="../"><img src="../feedrule.svg" width="24" height="24" alt="">Active RSS feeds</a>
+<nav class="nav" aria-label="Site">
+<ul class="nav-bar">
+<li><a href="https://github.com/feedrule/indexer" rel="nofollow" title="The source code of this project."><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a></li>
+<li><a href="https://feedrule.com/" title="Combine feeds, filter them with RSQL queries, and get email digests, for free.">Feedrule</a></li>
+<li><a href="../stats/" title="How active the listed feeds are, how they are served and what generates them.">Statistics</a></li>
+<li><a href="../api/" title="Experimental access to the data over GitHub Pages.">API</a></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow" title="The files and fields of the published data.">Dataset</a></li>
+</ul>
+<details class="nav-menu"><summary>Menu</summary>
+<ul>
+<li><a href="https://github.com/feedrule/indexer" rel="nofollow">GitHub</a><span>The source code of this project.</span></li>
+<li><a href="https://feedrule.com/">Feedrule</a><span>Combine feeds, filter them with RSQL queries, and get email digests, for free.</span></li>
+<li><a href="../stats/">Statistics</a><span>How active the listed feeds are, how they are served and what generates them.</span></li>
+<li><a href="../api/">API</a><span>Experimental access to the data over GitHub Pages.</span></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow">Dataset</a><span>The files and fields of the published data.</span></li>
+</ul>
+</details>
+</nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">All topics</a> / Review proposals</nav>
+<h1>Review proposals</h1>
+<form id="pick" class="rv-pick">
+<select id="open" aria-label="Open proposals"><option value="">Looking for open proposals…</option></select>
+<input id="stamp" class="filter" placeholder="or a proposal, e.g. 20261128-161818" aria-label="Proposal" autocomplete="off">
+<button class="button" type="submit">Load</button>
+</form>
+<p id="status" class="lead"></p>
+<noscript><p class="lead">This page needs JavaScript.</p></noscript>
+<section id="review" hidden>
+<div class="rv-bar">
+<p id="stats" class="rv-stats"></p>
+<span class="rv-out">
+<button id="copy" class="button ghost" type="button" title="Copy the file with your decisions, to paste on GitHub's edit page">Copy the file</button>
+<button id="download" class="button" type="button">Download the file</button>
+</span>
+</div>
+<p id="saved" class="muted rv-note"></p>
+<div class="rv-actions">
+<button id="prev" class="button ghost" type="button" title="Previous (←)">← Previous</button>
+<button data-verdict="accept" class="button" type="button" title="Accept (a)">Accept <kbd>a</kbd></button>
+<button data-verdict="reject" class="button ghost" type="button" title="Reject (r)">Reject <kbd>r</kbd></button>
+<button data-verdict="unsure" class="button ghost" type="button" title="Unsure (u)">Unsure <kbd>u</kbd></button>
+</div>
+<article id="feed" class="pv rv-feed"></article>
+</section>
+<script src="../js-yaml.min.js"></script>
+<script>
+// Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml): from its proposals-<stamp>
+// branch, else (merged) from the proposals branch. The file is untrusted text: it is parsed with
+// js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
+// URLs become links. The download (or copy) is the original text with, for each decided feed, its
+// accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
+// edited feed read back and checked to differ only in those keys. A feed the file already rejects
+// (accept: false with a reason or learn: true) is not shown, unless the page has ?rejected=1, and its
+// text is kept as it is in the download unless it is decided again.
+// The feeds are shown lowest score first; the download keeps the file's order.
+// Nothing is stored: a reload starts over.
+(() => {
+  const RAW = "https://raw.githubusercontent.com/feedrule/indexer/", REFS = "https://api.github.com/repos/feedrule/indexer/git/matching-refs/heads/proposals-", REPO = "https://github.com/feedrule/indexer";
+  const STAMP = /^(\d{6})(\d{2})-(\d{6})$/, KEYS = ["accept", "learn", "reason"];
+  const $ = (id) => document.getElementById(id);
+  const status = $("status"), review = $("review"), page = $("feed"), stats = $("stats");
+
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const href = (url) => {
+    try {
+      const u = new URL(String(url));
+      return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+    } catch { return null; }
+  };
+  const link = (url, text, cls) => {
+    const h = href(url);
+    if (!h) return el("span", cls, text);
+    const a = el("a", cls, text);
+    a.href = h;
+    a.rel = "nofollow noopener noreferrer";
+    a.target = "_blank";
+    return a;
+  };
+  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  const counts = (map) => (map && typeof map === "object" && !Array.isArray(map)
+    ? Object.entries(map).map(([k, n]) => `${k} (${n})`).join(", ") : "");
+  const when = (stamp) => {
+    const m = STAMP.exec(stamp), t = m[3];
+    return `${m[1].slice(0, 4)}-${m[1].slice(4)}-${m[2]} ${t.slice(0, 2)}:${t.slice(2, 4)}:${t.slice(4)} UTC`;
+  };
+
+  // The file cut as proposals/review.py cuts it: the header, then one piece per "---" line.
+  const split = (text) => {
+    const starts = [...text.matchAll(/^---[ \t]*$/gm)].map((m) => m.index);
+    if (!starts.length) throw new Error("no feed in the file");
+    const pieces = starts.map((s, i) => text.slice(s, starts[i + 1] ?? text.length));
+    return { header: text.slice(0, starts[0]), pieces };
+  };
+  const parse = (piece) => {
+    const feed = jsyaml.load(piece, { schema: jsyaml.CORE_SCHEMA });
+    if (!feed || typeof feed !== "object" || Array.isArray(feed) || typeof feed.url !== "string") {
+      throw new Error("a feed without a url");
+    }
+    return feed;
+  };
+  const keysOf = (d) => ({ accept: d.verdict === "accept", learn: d.verdict !== "unsure" });
+  const without = (feed) => {
+    const rest = { ...feed };
+    for (const k of KEYS) delete rest[k];
+    return rest;
+  };
+  // A feed's piece with its review keys removed and the decision's written after its url line.
+  const edit = (piece, d) => {
+    const lines = piece.split(/(?<=\n)/).filter((l) => !/^(accept|learn|reason):/.test(l));
+    const at = lines.findIndex((l) => l.startsWith("url:"));
+    if (at < 0) throw new Error("a feed without a url line");
+    if (!lines[at].endsWith("\n")) lines[at] += "\n";
+    const keys = keysOf(d);
+    lines.splice(at + 1, 0, Object.entries(keys).map(([k, v]) => `${k}: ${v}\n`).join(""));
+    const edited = lines.join("");
+    // read back: the edited feed must be the original apart from those keys
+    const canon = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, o[k]]));
+    const got = parse(edited);
+    if (canon(got) !== canon({ ...without(parse(piece)), ...keys })) {
+      throw new Error(`${got.url}: the edit would change more than accept, learn and reason`);
+    }
+    return edited;
+  };
+
+  // Already rejected: accept: false with a reason or learn: true (a model's or a person's reject;
+  // a model gives none). A file just proposed has accept: false and neither on every feed; an
+  // unsure feed has learn: false.
+  const rejected = (feed) =>
+    feed.accept === false && (line(feed.reason) !== "" || feed.learn === true);
+  const showRejected = new URLSearchParams(location.search).get("rejected") === "1";
+
+  let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
+  let at = 0, dirty = false;
+
+  const render = () => {
+    const n = file.shown.length, d = file.decisions, i = file.shown[at];
+    const hidden = file.feeds.length - n;
+    const tally = { accept: 0, reject: 0, unsure: 0 };
+    for (const x of d) if (x) tally[x.verdict]++;
+    const left = n - tally.accept - tally.reject - tally.unsure;
+    stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`
+      + (hidden ? ` · ${hidden} already rejected, not shown` : "");
+    $("saved").textContent = dirty
+      ? `${left ? `${left} undecided feeds keep their lines as in the file (accept: false counts as rejected). ` : ""}Not downloaded or copied yet.`
+      : "";
+    $("prev").disabled = at === 0;
+    for (const b of document.querySelectorAll("[data-verdict]")) {
+      b.classList.toggle("on", Boolean(d[i] && d[i].verdict === b.dataset.verdict));
+      b.disabled = at >= n;
+    }
+    page.replaceChildren();
+    if (at >= n) {
+      page.append(el("h2", null, left ? `End of the file: ${left} feeds left undecided.` : "All feeds reviewed."));
+      const p = el("p", null, "Copy the file and paste it over the whole file on its ");
+      const ed = el("a", null, "edit page");
+      ed.href = `${REPO}/edit/${file.branch}/${file.path}`;
+      const up = el("a", null, "upload it");
+      up.href = `${REPO}/upload/${file.branch}/${file.path.slice(0, file.path.lastIndexOf("/"))}`;
+      for (const a of [ed, up]) { a.rel = "noopener"; a.target = "_blank"; }
+      p.append(ed, `, or download it and `, up, ` to the branch ${file.branch} (same name: it replaces`,
+        " the file); then merge the branch as its summary says.");
+      page.append(p);
+      return;
+    }
+    show(file.feeds[i], at, n);
+  };
+
+  const show = (feed, i, n) => {
+    const title = line(feed.title) || feed.url;
+    page.append(el("p", "meta", `Feed ${i + 1} of ${n}` + (typeof feed.score === "number" ? ` · score ${feed.score}` : "")));
+    page.append(el("h2", "rv-title", title));
+    const feedUrl = href(feed.url);
+    const site = href(feed.site) || (feedUrl ? `${new URL(feedUrl).origin}/` : null);
+    if (site) page.append(el("p", "host", new URL(site).hostname));
+    const about = line(feed.about);
+    if (about && about.toLowerCase() !== title.toLowerCase()) page.append(el("p", "sub", about));
+    const meta = el("p", "meta");
+    meta.append(link(site, "Website"), " · ", link(feed.url, "Feed"));
+    page.append(meta);
+    const facts = [];
+    if (feed.language) facts.push(`Language: ${line(feed.language)}`);
+    if (feed.last_post) facts.push(`Last post: ${line(feed.last_post)}`);
+    if (feed.posts_read != null) facts.push(`${line(feed.posts_read)} posts read`);
+    if (feed.future_dated === true) facts.push("some posts dated in the future");
+    if (facts.length) page.append(el("p", "meta", facts.join(" · ")));
+    // What the crawled pages said (not shown to the model that reviews the file).
+    const wat = feed.wat && typeof feed.wat === "object" ? feed.wat : {};
+    const crawled = [];
+    if (wat.generator) crawled.push(`Generator: ${line(wat.generator)}`);
+    if (wat.theme) crawled.push(`Theme: ${line(wat.theme)}`);
+    if (wat.og_type) crawled.push(`og:type: ${line(wat.og_type)}`);
+    if (crawled.length) page.append(el("p", "meta", `In the crawl: ${crawled.join(" · ")}`));
+    const cats = counts(feed.categories), authors = counts(feed.authors);
+    if (cats) page.append(el("p", "meta", `Categories: ${cats}`));
+    if (authors) page.append(el("p", "meta", `Authors: ${authors}`));
+    const was = [];
+    if (feed.accept === true) was.push("accept: true");
+    else if (rejected(feed)) was.push("accept: false");
+    if (feed.learn === false) was.push("learn: false");
+    if (feed.reason) was.push(`reason: ${line(feed.reason)}`);
+    if (was.length) page.append(el("p", "meta rv-was", `In the file now: ${was.join(", ")}`));
+
+    page.append(el("h3", null, "Recent posts"));
+    const posts = Array.isArray(feed.recent_posts) ? feed.recent_posts : [];
+    if (!posts.length) { page.append(el("p", "muted", "No posts.")); return; }
+    const list = el("ol", "posts");
+    for (const post of posts) {
+      if (!post || typeof post !== "object") continue;
+      const item = el("li");
+      item.append(link(post.link, line(post.title) || line(post.link) || "Untitled", "ptitle"));
+      const bits = [post.date ? line(post.date) : "", post.sponsored === true ? "sponsored" : ""].filter(Boolean);
+      if (bits.length) item.append(el("time", null, bits.join(" · ")));
+      const text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
+      if (text) item.append(el("p", null, text));
+      const links = counts(post.links);
+      if (links) item.append(el("p", "meta", `Links to: ${links}`));
+      list.append(item);
+    }
+    page.append(list);
+  };
+
+  const decide = (verdict) => {
+    if (!file || at >= file.shown.length) return;
+    file.decisions[file.shown[at]] = { verdict };
+    dirty = true;
+    at++;
+    render();
+    scrollTo(0, 0);
+  };
+
+  // The file with the decisions, or null (and why, in the status line) if an edit fails its check.
+  const output = (what) => {
+    try {
+      return file.header + file.pieces.map((p, i) => (file.decisions[i] ? edit(p, file.decisions[i]) : p)).join("");
+    } catch (e) {
+      status.textContent = `Not ${what}: ${e.message}`;
+      return null;
+    }
+  };
+
+  const copy = async () => {
+    const text = output("copied");
+    if (text == null) return;
+    const button = $("copy");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      status.textContent = "The browser did not allow copying: download the file instead.";
+      return;
+    }
+    dirty = false;
+    render();
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = "Copy the file"; }, 2000);
+  };
+
+  const download = () => {
+    const text = output("downloaded");
+    if (text == null) return;
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/yaml" }));
+    a.download = file.path.slice(file.path.lastIndexOf("/") + 1);
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    dirty = false;
+    render();
+  };
+
+  const load = async (stamp) => {
+    const m = STAMP.exec(stamp);
+    if (!m) { status.textContent = "A proposal looks like 20261128-161818."; return; }
+    if (dirty && !confirm("Your decisions on this file are not downloaded or copied. Load another one?")) return;
+    const path = `data/proposals/${m[1]}/${m[2]}-${m[3]}.yaml`;
+    status.textContent = "Loading…";
+    review.hidden = true;
+    try {
+      let text = null, branch = null;
+      for (const b of [`proposals-${stamp}`, "proposals"]) {
+        const r = await fetch(`${RAW}${b}/${path}`, { cache: "no-store" });
+        if (r.status === 404) continue;
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        text = await r.text();
+        branch = b;
+        break;
+      }
+      if (text == null) { status.textContent = `No proposal ${stamp} on its branch or on proposals.`; return; }
+      const { header, pieces } = split(text);
+      const feeds = pieces.map(parse);
+      // Lowest score first (the feeds most likely to be rejected); a feed without one goes last.
+      const score = (f) => (typeof f.score === "number" ? f.score : Infinity);
+      const shown = feeds
+        .flatMap((f, i) => (rejected(f) && !showRejected ? [] : [i]))
+        .sort((x, y) => score(feeds[x]) - score(feeds[y]) || x - y);
+      file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown };
+      at = 0;
+      dirty = false;
+      history.replaceState(null, "", `?p=${stamp}${showRejected ? "&rejected=1" : ""}`);
+      const hidden = feeds.length - shown.length;
+      status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}`
+        + (hidden ? `; ${hidden} already rejected are not shown (the file keeps them as they are).` : ".");
+      review.hidden = false;
+      render();
+    } catch (e) {
+      status.textContent = `The proposal could not be loaded: ${e.message}`;
+    }
+  };
+
+  for (const b of document.querySelectorAll("[data-verdict]")) {
+    b.addEventListener("click", () => decide(b.dataset.verdict));
+  }
+  $("prev").addEventListener("click", () => { if (at > 0) { at--; render(); } });
+  $("download").addEventListener("click", download);
+  $("copy").addEventListener("click", copy);
+  $("pick").addEventListener("submit", (e) => {
+    e.preventDefault();
+    load($("stamp").value.trim() || $("open").value);
+  });
+  addEventListener("keydown", (e) => {
+    if (!file || review.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("input, select, textarea")) return;
+    const k = e.key.toLowerCase();
+    if (k === "a") decide("accept");
+    else if (k === "r") decide("reject");
+    else if (k === "u") decide("unsure");
+    else if (k === "arrowleft" && at > 0) { at--; render(); }
+    else return;
+    e.preventDefault();
+  });
+  addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // The open proposals: the proposals-<stamp> branches (each is deleted once merged).
+  const wanted = new URLSearchParams(location.search).get("p") || "";
+  fetch(REFS)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`GitHub API: HTTP ${r.status}`))))
+    .then((refs) => {
+      const stamps = (Array.isArray(refs) ? refs : [])
+        .map((r) => /^refs\/heads\/proposals-(\d{8}-\d{6})$/.exec(r && r.ref)?.[1])
+        .filter((s) => s && STAMP.test(s)).sort().reverse();
+      const open = $("open");
+      open.replaceChildren(...(stamps.length
+        ? stamps.map((s) => { const o = el("option", null, when(s)); o.value = s; return o; })
+        : [Object.assign(el("option", null, "No open proposals"), { value: "" })]));
+    })
+    .catch((e) => {
+      $("open").replaceChildren(Object.assign(el("option", null, "Open proposals unavailable"), { value: "" }));
+      if (!wanted) status.textContent = `Could not list the open proposals (${e.message}): type one.`;
+    });
+  if (wanted) { $("stamp").value = wanted; load(wanted); }
+})();
+</script>
+</main>
+<footer class="wrap">
+<p>Checked between 30-NOV-2026 and 12-DEC-2026.</p></footer>
+</body>
+</html>
