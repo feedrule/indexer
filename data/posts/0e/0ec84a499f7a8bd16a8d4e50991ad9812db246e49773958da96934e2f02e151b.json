@@ -1,0 +1,17 @@
+{
+  "url": "https://einheit.dev/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://einheit.dev/blog/introducing-f/",
+      "title": "Introducing einheit f: a firewall you program",
+      "description": "einheit f (f for short) is a firewall you program, not configure. It runs on a Linux server or router, and as the network of a Kubernetes cluster, and in both places the policy is a short program in one small language, FWL. I build it, it is MIT-licensed, and as I write the release is 0.16.0. This post is the overview: what a policy looks like, what f can do on a box and in a cluster, and how you test a policy before it runs. A policy is a program A rule in a firewall usually says who may talk to whom: this address, that port, allow or drop. What to do about a source because of how it behaves is left to a second tool beside the firewall, one that reads a log, decides, and rewrites a list of addresses. In f the policy does that itself. This one bans, for an hour, any source that opens more than 100 TCP connections a second: table banned { kind = ipv4 max = 1000000 ttl = 3600 } @xdp (eth0) remember pkt.src_ip in banned if pkt.proto == tcp and pkt.tcp.syn and not pkt.tcp.ack limited by ra",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://einheit.dev/blog/f-kubernetes-cni/",
+      "title": "A Kubernetes CNI with a firewall you program",
+      "description": "einheit f is a Kubernetes CNI with a firewall you program built in. It is the cluster's pod network and replaces kube-proxy: pod networking, NetworkPolicy, Services of every type, masquerade, IPv4 and IPv6, and WireGuard between nodes. The introduction covers f as a whole. This post is about the CNI: what I measured against Cilium, and the three things f adds to NetworkPolicy. The numbers are from release 0.15.0. Measured against upstream Cilium on GKE I ran f 0.15.0, as released and installed with kubectl f install , against upstream Cilium 1.20.5 on Google Kubernetes Engine on 2026-12-05. Cilium was installed with the Helm values of its own GKE guide, plus kube-proxy replacement. Two pairs of three-node clusters ( n2-standard-8 , one zone), each pair measured at the same time by the same harness: netperf request/response and connection rate, iperf3 throughput, UDP, on one node, across nodes and through a ClusterIP; 21 and 101 NetworkPolicies; Service programming up to 4,000 Services.",
+      "date": "2026-12-06"
+    }
+  ]
+}

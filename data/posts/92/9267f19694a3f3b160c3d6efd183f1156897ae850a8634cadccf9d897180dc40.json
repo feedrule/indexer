@@ -1,0 +1,23 @@
+{
+  "url": "https://shadowvivo.com/writing/feed.xml",
+  "posts": [
+    {
+      "link": "https://shadowvivo.com/writing/psycopg-connection-cut-at-protocol-messages/",
+      "title": "I cut psycopg's connection at 4,068 chosen protocol messages. In my runs it never lost a commit or reported a false success.",
+      "description": "Earlier this month I wrote up 14 cases across six open-source projects where Postgres client code did the wrong thing when its connection died, was canceled, or timed out partway through an operation. That post was a list of failures. This one covers psycopg, where I found no wrong transaction outcome. I tried to make psycopg 3 and psycopg-pool lose a transaction, report success for one that did not commit, or leave one half committed. I couldn't. What I did get needs one idea first. If the client has sent COMMIT and the connection breaks or stalls before the reply comes back, the client cannot know whether the transaction committed. Raising is the right answer there, and the application can't tell it from a rollback. That is the ambiguous-commit case. I got 280 of those: calls that raised on a transaction that did commit, 176 of them in the largest matrix. In all 280 the error came at or after the point where the client had written its COMMIT; for 24 async holds the COMMIT was still q",
+      "date": "2026-12-11"
+    },
+    {
+      "link": "https://shadowvivo.com/writing/prisma-adapter-pg-timed-out-rollback-commits-row/",
+      "title": "Prisma adapter-pg: ROLLBACK times out, next caller commits the row",
+      "description": "With @prisma/adapter-pg and pg 's query_timeout set, a row from a transaction you abandoned can end up committed when a reply comes back very late. The transaction's ROLLBACK timed out before it was ever sent, so Postgres never rolled anything back. The connection then went back to the pool still inside that transaction, and the next caller's work ran in it. If that caller commits, the abandoned row commits with it. What you would see The reporter of prisma/orm#31144 , sohel-shekh-9spl, describes the first form: the next caller runs an autocommit INSERT , it resolves with rowCount: 1 , and the row is never committed. If the server had already aborted the transaction, the next caller gets 25P02 instead. My measurement is the second form. When the next caller opens its own transaction and commits, the abandoned row (id 1) and the new row (id 2) were both committed. Who is affected The report is on @prisma/adapter-pg 7.10.1, @prisma/client 7.10.1, pg 8.23.0 and pg-pool 3.14.0, with pg 's",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://shadowvivo.com/writing/postgres-connection-dies-mid-operation/",
+      "title": "What happens when a Postgres connection dies mid-operation",
+      "description": "First published as a GitHub gist on December 1, 2026. Update Dec 8: psycopg #1507 and #1467 were merged Dec 5 and are in psycopg-pool 3.3.4 (Dec 8); pgqueuer #1225 is in v2.3.0 (Dec 3). The table and the release notes below reflect Dec 1; the count is now 9 merged, 1 closed, 4 open. “Fixes of my own” now reads “pull requests of my own”: the maintainer reworked #1359 before merging it (see the credits). The bugs that scare me in payment code aren't the ones that crash. They're the quiet ones. A rollback times out, the library says the transaction is over, and the server is still holding it open. A cursor loop stops at row 20 and calls it done. A job queue misses one health check and stops checking for the rest of the worker's life. In payments, bugs like these are how a customer could get charged twice, or a charge goes missing without anyone noticing. None of the bugs below are in payment systems. They're why I worry, not proof that it happens in payment systems. I picked one question",
+      "date": "2026-12-01"
+    }
+  ]
+}

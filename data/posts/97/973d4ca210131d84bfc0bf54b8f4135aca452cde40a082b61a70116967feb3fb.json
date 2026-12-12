@@ -2,6 +2,12 @@
   "url": "https://idian.io/feed.xml",
   "posts": [
     {
+      "link": "https://idian.io/posts/2026/how-i-manage-my-dotfiles-revisited/",
+      "title": "How I Manage My Dotfiles, Revisited",
+      "description": "Five years later In 2021, I wrote How I Manage My Dotfiles . The system was simple: a shell script called dotfiles and a plain-text configuration file describing which symbolic links the script should create. I have been using that system ever since, and it has held up well. But one gap has become harder to ignore over time. The configuration file’s tag option let me choose which dotfiles to link on a given machine. What it could not do was vary what is inside those dotfiles. This matters most for work. For example, on my work machine, I use a different email for Git than the one I use for personal projects. I also have scripts and configuration that only make sense in a work context. None of this belongs in my personal dotfiles project. Until recently, my options were to commit work-specific configuration into my personal repository or to edit files by hand on my work machine. Neither appealed to me. Adding override hooks The fix turned out to be small. Each of my main dotfiles now lo",
+      "date": "2026-11-29"
+    },
+    {
       "link": "https://idian.io/posts/2026/side-project-a-keyboard-disabler/",
       "title": "Side Project: A Keyboard Disabler",
       "description": "What did I make? Whenever I wipe down my laptop keyboard, I prefer to disable the keys first. There are apps that can do this, but none of them are a good fit for me: some are paid, some are closed source, and some do far more than I need. heel is a small tool that deals with this problem. It is command-line only and is packaged as a script that can be downloaded from GitHub and run without installation. Running heel disables all keyboard input, including special keys like brightness and volume. To re-enable the keyboard, press ctrl + c . heel requires macOS Accessibility permission. For a short usage guide, see the readme here . Implementation details heel works by creating a CGEventTap — a low-level hook into macOS’s input event pipeline provided by the CoreGraphics framework. The tap sits at the Human Interface Device (HID) level and intercepts keyboard events before they reach any application. When an event arrives, the callback tells the system to discard it. Rather than depend on",
@@ -12,12 +18,6 @@
       "title": "Side Project: A PDF Metadata Editor",
       "description": "What did I make? PDF files often carry incorrect or incomplete metadata. A paper downloaded from a server might have a title like draft_final.docx . A document exported from another program might have a completely empty author field. For users who rely on a PDF reader to organize a library of documents, this matters. I recently wrote a tool called etch that deals with this problem. It is command-line only and is packaged as a script that can be downloaded from GitHub and run without installation. Running etch with just a file path displays the current metadata. Passing --title or --author or both shows a before-and-after preview and asks for confirmation before making any changes. For a short usage guide, see the readme here . Implementation details Rather than reading and writing PDF metadata directly, etch delegates this work to exiftool , a well-established utility created by Phil Harvey that handles metadata for many file formats. etch checks that it is installed at startup and exi",
       "date": "2026-05-19"
-    },
-    {
-      "link": "https://idian.io/posts/2026/using-git-worktrees/",
-      "title": "Using Git Worktrees",
-      "description": "The context-switching problem It happens often enough: you are in the middle of a feature branch, files scattered in various states of half-done work, and something urgent comes up. A bug needs a hotfix. A colleague asks you to review their branch. You need to run the app on a different branch to compare behaviour. The usual answer is git stash — push your work onto a temporary stack, switch branches, do what needs to be done, switch back, pop the stash. This works fine for small interruptions. But for longer context switches, stashing starts to feel clumsy. You lose the mental picture of where you were, and there is always a small risk of forgetting you left something on the stash. Git worktrees offer a cleaner solution. What is a worktree? When you clone a repository, Git creates a single working tree — the directory where you see and edit files. A worktree is simply an additional working tree linked to the same repository. Each worktree can be checked out to a different branch simul",
-      "date": "2026-04-03"
     }
   ]
 }

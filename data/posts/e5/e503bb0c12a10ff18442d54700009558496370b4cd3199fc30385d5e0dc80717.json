@@ -2,6 +2,12 @@
   "url": "https://freebird.in/feed/",
   "posts": [
     {
+      "link": "https://freebird.in/how-to-check-whether-sshd-on-linux-is-post-quantum-cryptography-ready/",
+      "title": "How to check whether SSHD on Linux is Post Quantum Cryptography ready ?",
+      "description": "NSA has advised Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems. This will create upgrade cycles similar to Y2K. One of the quick items is to secure transport layer. Many has tools to test for PQC readiness in domain SSL like https://www.wiz.io/pqc-tester One of the other low hanging fruits with readily available solution is SSH with OpenSSH publishing support. (WireGurard, we are looking at you!) To check whether your Linux SSH server ( sshd ) uses Post-Quantum Cryptography (PQC), inspect its Key Exchange (KEX) algorithms. In OpenSSH, PQC protection is provided by hybrid key-exchange algorithms: mlkem768x25519-sha256 — NIST-standardized ML-KEM (introduced in OpenSSH 9.9, default in 10.0+). sntrup761x25519-sha512 (or sntrup761x25519-sha512@openssh.com ) — Streamlined NTRU Prime hybrid (default since OpenSSH 9.0). After SSHing to a server, you can connect the support by filtering out the KEX algorithms configured. sudo sshd -T | grep -i kexalgorith",
+      "date": "2026-12-03"
+    },
+    {
       "link": "https://freebird.in/cve-2026-98432-mitigation-script-for-ubuntu/",
       "title": "CVE-2026-98432 mitigation script for Ubuntu",
       "description": "There is a severe TCP Use-After-Free: CVE-2026-98432 without proper mitigation via stock Linux Kernels from Ubuntu. However Ubuntu has published an advisory. Here is a script that applies temporary mitigation on Ubuntu This script is based on the advisory : https://web.archive.org/web/20261103091553/https://ubuntu.com/security/CVE-2026-98432 How to run: bash cve-2026-98432-mitigation.sh apply The script: #! /usr/bin/env bash # # Mitigation for CVE-2026-98432 (Linux kernel IPv4 TCP ireq_opt use-after-free). # Drops inbound IPv4 TCP packets that carry IP options, using a private # nftables table. This REDUCES risk; it is not a fix. Install the patched # kernel as soon as it is available and reboot. # # Usage: sudo ./cve-2026-98432-mitigation.sh {apply|unapply|status} # # Env: WITH_FORWARD=1 also drop such packets on the forward hook (protects # containers/VMs behind this host; breaks IP options # on transit traffic if this host is a router). # # Persistence uses a dedicated systemd unit",
@@ -12,12 +18,6 @@
       "title": "Date with a scammer",
       "description": "TLDR ; I had the “opportunity” to interact with a recruitment scammer and test their “code base” using the software reliability and security tool called Vulture which I am building. This post discusses the encounter, successful analysis and detection of the codebase with my tool and a discussion of the codebase with the backdoor. Shout-out : Beware of job offers/business/partnership proposals do research. Never download/clone/run unknown software or source code on your computers. The Recruitment scammer The sophisticated “recruitment” scams offering payment is a new trend which is becoming common place now. I had previously written about such scams in Malicious source code shared via job offers/business offers Now these scams have become well orchestrated and the latest one came with a well crafted document, pointed to a genuine project and shared a Calendly link to schedule a meeting – I setup meeting. Scrambled to setup a Quebs OS environment. From the previous incidents I anticipate",
       "date": "2026-09-09"
-    },
-    {
-      "link": "https://freebird.in/vulture/",
-      "title": "Vulture",
-      "description": "I have been working on a tool called Vulture for past few months. This was derived out of urgent need to ensure reliable software development is still possible in an where era code is generated & not written. Since the roll out and transition to agentic, LLM driven software development workflows, the lines of code and the DORA metrics from multiple product teams had dramatic & drastic patterns. While the lines of code is not exactly a metric that we track anymore, the increase was alarming and combined with the new features shipped, this raised questions on reliability. We switched terms from Vibe Coding to Context engineering and introduced quality gates but the fact remained the same that the amount of code getting generated huge. Its impossible review or test it throughly. A while ago, I had faced a malware infection which was sophisticated and well orchestrated with numerous attack vectors tried one after another and simultaneously sharing whatever credentials available for profit.",
-      "date": "2026-04-15"
     }
   ]
 }

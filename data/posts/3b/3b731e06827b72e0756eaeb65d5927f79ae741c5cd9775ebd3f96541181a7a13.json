@@ -2,6 +2,12 @@
   "url": "https://www.grokkingandroid.com/feed/atom/",
   "posts": [
     {
+      "link": "https://www.grokkingandroid.com/decomposer-updates/",
+      "title": "Decomposer Updates",
+      "description": "In my last post about the Compose Compiler Plugin I mentioned the tool Decomposer and used it in my recent talks also for a live demo as to what the resulting code for converted Composables looks like. Decomposer originally was only available for Kotlin 2.1 - and sadly nowadays seems to be abandoned. So for now I have made two changes on my fork : 1) Updating to newer Kotlin versions Adding a search feature Kotlin 2.4 Well, yes, I know Kotlin 2.5 has been released. But I made these changes before. So this tool now works seamlessly with Kotlin 2.4. And I promise to update it to Kotlin 2.5 soonish. Search I've also added the possibility to search in the pane that shows the code. When you have made some changes in the Composable you want to find this in the generated code quickly. And since the generated code can quickly become quite huge, I myself missed search a lot. So now it's there. For Kotlin like code: Decomposer search feature And for IR like code: Decomposer search feature in the",
+      "date": "2026-12-03"
+    },
+    {
       "link": "https://www.grokkingandroid.com/a-rough-first-sketch-of-the-compose-runtime/",
       "title": "A Rough First Sketch of the Compose Runtime",
       "description": "In my series about the inner workings of Jetpack Compose (or Compose Multiplatform), I repeatedly will mention certain parts of the runtime. While I will cover the most relevant parts in separate posts, I provide in this post a high-level view of things. It should help you understand the overall picture while my blog post series progresses, and most parts of it are not yet published. So these are the interfaces/classes that I'm going to shortly describe in this post: Composition / CompositionImpl Recomposer Composer / GapComposer / LinkComposer Owner SlotTable Applier und LayoutNode The Snapshot System Composition The Composition is the manager of it all. It's the object that you create, to which you add an Applier and that holds onto the Composer and onto a CompositionContext . It manages the lifecycle and state of the UI tree, combining your Composables with the runtime and ensuring that changes get applied. Composition itself is an interface and CompositionImpl the internal implemen",
@@ -12,12 +18,6 @@
       "title": "How the Compose Compiler Plugin Works",
       "description": "\"Two colleagues of mine asked me how Compose actually works. That's why I started digging into this to get a clearer picture of it. Compose's main building blocks To understand Compose properly, you need to know both main building blocks of it: The Compose Compiler Plugin The Compose Runtime Of course, these themselves consist of many more parts. But for now it simply helps to separate these two parts. In this post I dig into the Compose Compiler Plugin and will describe many relevant parts. In future posts I will cover a lot of ground of the Compose runtime. But the compiler creates the basis for the runtime to work on. So let's see what the Compose compiler plugin does. 1) The Compose compiler plugin changes the code of your Composables. This allows for a lot of optimizations, as you will see later. To understand the Compose compiler plugin, you need to know a bit of background first. Especially what the frontend and the backend are in relation to compilers. Compiler Stages A compile",
       "date": "2026-11-24"
-    },
-    {
-      "link": "https://www.grokkingandroid.com/the-different-node-types-in-jetpack-compose/",
-      "title": "The Different Node Types in Jetpack Compose",
-      "description": "If you look at Compose it's weird. You have tons of functions that return nothing. Yet the Android documentation says: Composable functions emit UI hierarchy. What does this actually mean? Well, from a functional programming point of view your innocuous looking stateless composable functions create loads of side effects 1) . Among other things they create nodes. Sometimes you might create Composables that create nodes yourself. But more often you will simply delegate to other Composables that then create the nodes. 2) So let's have a look at what nodes we have, where they are created and what purpose they fulfill: ComposeUiNode LayoutNode Modifier.Node SemanticsNode ComposeUiNode When you dig into the Layout composable you see that it calls ReusableComposeNode : 3) : @Composable @UiComposable inline fun Layout(modifier: Modifier = Modifier, measurePolicy: MeasurePolicy) { val compositeKeyHash = currentCompositeKeyHash val materialized = currentComposer.materialize(modifier) val localMa",
-      "date": "2026-01-08"
     }
   ]
 }

@@ -2,22 +2,22 @@
   "url": "https://danny.is/rss.xml",
   "posts": [
     {
+      "link": "https://danny.is/notes/better-icon-astro-editor/",
+      "title": "A better icon for Astro Editor",
+      "description": "Astro Editor ’s old icon was hastily generated over a year ago using Google’s Nano Banana. A couple of days ago I decided it needed a bit of a polish, so I spun up a Claude session with instructions to keep the basic design but tidy it up a bit. I got back the following contact sheet… You can see that the old icon (00) isn’t a proper squircle, and more importantly for me, the three stars look pretty ugly. I’d said this in my prompt, so the first thing Claude did was write a tiny Python script to consistently generate the star shape and then use that to redraw an improved version of the current icon as an SVG (01). I was pleasantly surprised at how simple the SVG code was. It also suggested the biggest fundamental improvement we could make was a bigger middle star because a) the whole icon feels more balanced and b) it works better at very small sizes (02). I’d have been happy with just this, but Claude went a bit further in ways I wouldn’t have thought of myself: It used Apple’s Icon C",
+      "date": "2026-12-04"
+    },
+    {
+      "link": "https://danny.is/notes/markdown-images-light-dark-variants/",
+      "title": "Markdown images with light and dark variants",
+      "description": "A lot of the images on this site are screenshots, and nearly all of them go into posts as plain Markdown images. I’ve just reworked how those are rendered so I can do almost everything I need with markdownish syntax, including showing a different image in light and dark mode. The BasicImage component <BasicImage> is a thin wrapper around Astro’s <Picture> component. It renders an image inside a <figure> with an optional caption and serves AVIF and WebP with a JPEG fallback. It’s deliberately pretty dumb and accepts the following props: src – The image. alt – Alt text. Required. caption – Optional caption text. Children work too, and can contain markup. darkSrc / lightSrc – Images to show instead of src in dark or light mode. width – The maximum display width in CSS pixels. framed – Shows the image in a frame. bleed – left , right or full to break out of the text column in articles. Everything else is passed straight through to Astro’s <Picture> component. I might use it like this: impo",
+      "date": "2026-12-04"
+    },
+    {
       "link": "https://danny.is/writing/astro-editor-1-2/",
       "title": "Astro Editor 1.2",
       "description": "Hot on the heels of Astro Editor 1.1 , I’ve just shipped some fairly big new features in version 1.2 . Astro Editor has always been about one thing: providing the best possible environment for writing Astro content and staying in the flow while doing so. Early versions were wholly focused on the design and UX of the editor itself and the frontmatter panel, with focus mode , drag & drop image insertion and the MDX component builder coming quickly after because they addressed my personal frustrations while writing content. Resisting the urge to add more and more features has been fairly easy because I took the time to clearly define AE’s philosophy & core principles from the start. They are: Astro Editor is an interface for your content Make Writer Mode easy No coder-mode stuff Simplicity The order is intentional. My focus since releasing 1.0.0 a year ago has mostly been about the first one: ensuring AE is a reliable and predictable interface for working with your content. Much of the wo",
       "date": "2026-11-23"
-    },
-    {
-      "link": "https://danny.is/notes/reducing-permission-prompts-bash-sandbox/",
-      "title": "Reducing permission prompts in my bash sandbox",
-      "description": "I wrote about how I’ve configured Claude Code’s Bash Sandbox a while ago, and it’s generally been working pretty well, except for two things: Claude loves to run composite commands like git add . && git push , which trigger a permission prompt for the whole thing because the git push requires it. Claude loves to pipe the output of expensive commands like bun run build into grep to look for errors and the like. If the grep is too tight, it needs to rerun the command. I’ve addressed both of these and a few other things by adding this to my global CLAUDE.md . CLAUDE.md ## Bash - Look at what commands actually print. Long output is saved to a file you can grep or tail afterwards, so don't pre-filter through `head`/`tail`/`grep` or wrap commands in scripts that print `ok`/`FAIL` by default: that throws away the detail you need when something goes wrong, and a pipe hides the exit code. This matters most for slow commands (builds, full test suites) you can't cheaply rerun: run them bare or re",
-      "date": "2026-11-15"
-    },
-    {
-      "link": "https://danny.is/writing/astro-editor-1-1/",
-      "title": "Astro Editor 1.1",
-      "description": "I just released Astro Editor 1.1.0, the biggest release since 1.0.0 (a year ago in November 2025)! This release changes how the app understands Astro projects, turns the MDX component builder into a proper interactive form, and can (if you want it to) write the import code your MDX files need. There’s also a loooooong list of fixes . Here’s a quick video showing some of the new features. When I wrote about Astro Editor 1.0 in January, reworking how project settings are handled was the only really meaty thing I still wanted to do. In April I noted that this is important because it’s: entirely about reducing both cognitive and technical complexity. It’s taken a while, but I’m super happy to finally get this out. So what’s new in Astro Editor? Project settings The whole approach to understanding and managing project settings, field mappings, path overrides and the like has been rewritten with two objectives: Using the information already available from the Astro project itself. Making it",
-      "date": "2026-11-14"
     }
   ]
 }

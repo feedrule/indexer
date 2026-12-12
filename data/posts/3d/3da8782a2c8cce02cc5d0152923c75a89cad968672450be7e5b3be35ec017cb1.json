@@ -2,22 +2,22 @@
   "url": "https://perrotta.dev/index.xml",
   "posts": [
     {
+      "link": "https://perrotta.dev/2026/11/postgresql-from-18-to-19-on-alpine-linux/",
+      "title": "postgresql: from 18 to 19 on alpine linux",
+      "description": "♠ Human voice : does it even make sense to keep posting here? Everything is Gen AI now. I didn’t have to bother to manually fix this DB upgrade. I just pointed out pi with GPT-6.2 Sol to my beloved Alpine Linux VPS. Previously . Problem statement : how do we move Miniflux to PostgreSQL 19 without replacing the running PostgreSQL 18 cluster? I installed the versioned packages side by side and left 18 as Alpine’s active version. From a root shell: # apk add postgresql19 postgresql19-contrib # pg_versions list 19 18 While Miniflux was still running, I initialized the new cluster with the same collation, character type, and checksum setting. I copied the existing authentication rules and carried over the active settings, not the whole 18 postgresql.conf : old=/var/lib/postgresql/18/data new=/var/lib/postgresql/19/data work=/var/lib/postgresql/19/upgrade oldbin=/usr/libexec/postgresql18 newbin=/usr/libexec/postgresql19 install -d -m 0700 -o postgres -g postgres \"$new\" \"$work\" doas -u postgr",
+      "date": "2026-11-30"
+    },
+    {
+      "link": "https://perrotta.dev/2026/11/miniflux-missing-dict_snowball-after-an-alpine-upgrade/",
+      "title": "miniflux: missing dict_snowball after an alpine upgrade",
+      "description": "♠ Previously . Problem statement : why did Miniflux stop saving entries after an Alpine upgrade? The health check still passed. A full-text search query reproduced the write error without Miniflux: % curl -fsS http://127.0.0.1:8080/healthcheck OK % doas -u postgres psql -X -d miniflux -c \"SELECT to_tsvector('english', 'running');\" ERROR: could not access file \"dict_snowball\": No such file or directory The installed files belonged to PostgreSQL 19. PID 2102 was still running 18, from an executable that Alpine had already removed: % pg_config --version --pkglibdir PostgreSQL 19.0 /usr/lib/postgresql19 % doas readlink /proc/2102/exe /usr/libexec/postgresql18/postgres (deleted) Alpine had replaced the packages, not migrated the database. The running server could still answer queries, but it could no longer load the version 18 Snowball library from disk. I backed up the database and requested the major version explicitly. From a root shell: set -eu umask 077 backup=$(mktemp -d /root/knol-po",
+      "date": "2026-11-30"
+    },
+    {
       "link": "https://perrotta.dev/2026/11/hunk-review-diffs-in-the-terminal/",
       "title": "hunk: review diffs in the terminal",
       "description": "♠ Previously . Problem statement : how can we review a changeset in the terminal, one hunk at a time, without staging anything? Hunk is a terminal diff viewer. It displays the whole changeset in one scrollable view, with a file sidebar and syntax highlighting. Most Git subcommands we use for code review have corresponding Hunk commands. For example, git diff , git show , git log , git status , and git stash show become hunk diff , hunk show , hunk log , hunk status , and hunk stash show . Install with Homebrew : % brew install hunk % hunk --version 0.25.0 From a Git repository, open the working tree diff: % hunk diff Unlike plain git diff , this includes untracked files. To exclude them: % hunk diff --exclude-untracked The keyboard controls we need first: ] / [ : next / previous hunk. . / , : next / previous file. j / k : move down / up. 1 / 2 / 0 : unified / split / automatic layout. ? : help. q : quit. Automatic layout uses split view in wide terminals and unified view in narrow ones",
       "date": "2026-11-28"
-    },
-    {
-      "link": "https://perrotta.dev/2026/11/jo-create-json-from-shell-arguments/",
-      "title": "jo: create JSON from shell arguments",
-      "description": "♠ Today I learned : jo creates JSON from shell arguments. jq queries and transforms JSON. They work well together, complementing each other. Both can create objects. jo : % repo=$(basename \"$PWD\") % branch=$(git branch --show-current) % jo repo=\"$repo\" branch=\"$branch\" {\"repo\":\"perrotta.dev\",\"branch\":\"master\"} The equivalent with jq needs -n (no input) and --arg for each string. -c keeps the output compact: % jq -cn --arg repo \"$repo\" --arg branch \"$branch\" '{repo: $repo, branch: $branch}' {\"repo\":\"perrotta.dev\",\"branch\":\"master\"} My take: jo is more ergonomic to create JSON than jq . jo -a creates an array. Command substitution lets us nest it in an object: % jo -a bloggify dev [\"bloggify\",\"dev\"] % jo repo=\"$repo\" tags=\"$(jo -a bloggify dev)\" {\"repo\":\"perrotta.dev\",\"tags\":[\"bloggify\",\"dev\"]} My take: not sure whether this is super useful. Shell quotes prevent word splitting. They do not force JSON strings: % version=$(jo -v | cut -d ' ' -f 2) % jo version=\"$version\" {\"version\":1.9} %",
-      "date": "2026-11-22"
-    },
-    {
-      "link": "https://perrotta.dev/2026/11/maccy-pinned-items-instead-of-private-espanso-snippets/",
-      "title": "maccy: pinned items instead of private espanso snippets",
-      "description": "♠ Previously . Problem statement : keep frequently accessed private snippets handy without maintaining a separate Espanso config. Use Maccy pinned items instead. I already use it as my clipboard manager. For fixed text I need to paste often, a pinned entry is enough. The workflow : Copy the snippet. Open Maccy and highlight its clipboard entry. Press ⌥P to pin it. The entry stays at the top of the list and gets a permanent keyboard shortcut. Press ⌥P again to unpin it. Clearing unpinned history leaves pinned entries in place. In the previous post, I treated pins as temporary and text expansion as the next step for semi-permanent snippets. It turns out that distinction isn’t absolutely necessary. Frequently pasted text doesn’t always need a trigger or a YAML file. Espanso still makes sense for typed triggers and dynamic replacements. For a few static snippets meant to be private (e.g. phone number), Maccy is enough. One fewer private config to maintain. ∎ — § — Reply via email #bloggify",
-      "date": "2026-11-08"
     }
   ]
 }
