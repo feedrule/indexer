@@ -41,23 +41,49 @@ MAX_WORD = 40  # longer tokens (hashes, base64...) are not indexed
 
 
 APOSTROPHES = "'\u2019"  # removed, not split on: "don't" is dont, not don + t
+SUFFIXES = "+#"  # kept at the end of a word, not before a letter: c++, c#, f#, notepad++
 
 
 # The site's search box splits a query the same way, in JS:
 #   text.normalize("NFKC").toLowerCase().normalize("NFKD").replace(/[\p{Mn}'\u2019]/gu, "")
-#     .match(/[\p{L}\p{N}\p{Mc}\p{Me}]+/gu), keeping the words of at most MAX_WORD code points.
+#     .match(/[\p{L}\p{N}\p{Mc}\p{Me}]+(?:[+#]+(?![\p{L}\p{Mc}\p{Me}]))?/gu), keeping the words
+#     of at most MAX_WORD code points.
 def words(text: str) -> list[str]:
     """The index words of some text: NFKC, lower-cased, NFKD without the nonspacing marks
-    (accents) and apostrophes, then the runs of letters, digits and spacing or enclosing marks."""
+    (accents) and apostrophes, then the runs of letters, digits and spacing or enclosing marks,
+    each with the + and # right after it unless a letter follows them (c++, c#; not a+b)."""
     plain = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).lower())
-    chars = []
-    for c in plain:
-        category = unicodedata.category(c)
-        if category == "Mn" or c in APOSTROPHES:
+    chars = [c for c in plain if unicodedata.category(c) != "Mn" and c not in APOSTROPHES]
+    found: list[str] = []
+    i = 0
+    while i < len(chars):
+        if not _in_word(chars[i]):
+            i += 1
             continue
-        word = category[0] in "LN" or category in ("Mc", "Me")
-        chars.append(c if word else " ")
-    return [w for w in "".join(chars).split() if len(w) <= MAX_WORD]
+        end = i
+        while end < len(chars) and _in_word(chars[end]):
+            end += 1
+        suffix = end
+        while suffix < len(chars) and chars[suffix] in SUFFIXES:
+            suffix += 1
+        # As the JS regex backtracks: the longest part of the run that no letter follows.
+        while suffix > end and suffix < len(chars) and _letter(chars[suffix]):
+            suffix -= 1
+        found.append("".join(chars[i:suffix]))
+        i = suffix
+    return [w for w in found if len(w) <= MAX_WORD]
+
+
+def _in_word(c: str) -> bool:
+    """A letter, digit, or spacing or enclosing mark."""
+    category = unicodedata.category(c)
+    return category[0] in "LN" or category in ("Mc", "Me")
+
+
+def _letter(c: str) -> bool:
+    """A letter, or spacing or enclosing mark: what may not follow a kept + or #."""
+    category = unicodedata.category(c)
+    return category[0] == "L" or category in ("Mc", "Me")
 
 
 @dataclass(frozen=True)

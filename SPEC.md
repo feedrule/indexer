@@ -62,5 +62,6 @@ id lists in that shard, then each id's `<h>` in `ids/`.
   feed only mentions counting 0.3 of one it is about; then by id.
 
 Words are the runs of letters, digits and spacing or enclosing marks after NFKC, lower-casing, NFKD
-and removing the nonspacing marks (accents) and apostrophes (`'` and `’`: "don't" is `dont`), at
-most 40 characters.
+and removing the nonspacing marks (accents) and apostrophes (`'` and `’`: "don't" is `dont`), each
+with the `+` and `#` right after it unless a letter follows them (`c++`, `c#`, `notepad++`; "a+b"
+is `a` and `b`; "#rust" is `rust`), at most 40 characters.

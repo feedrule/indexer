@@ -78,7 +78,7 @@ const get = (url) => {
 };
 // Must split text exactly as search.words does (tests/fixtures/search_words.json).
 const words = (text) => (text.normalize("NFKC").toLowerCase().normalize("NFKD")
-  .replace(/[\p{Mn}'\u2019]/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+/gu) || [])
+  .replace(/[\p{Mn}'\u2019]/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+(?:[+#]+(?![\p{L}\p{Mc}\p{Me}]))?/gu) || [])
   .filter((w) => [...w].length <= MAX_WORD);
 const decode = (gaps) => { let id = 0; return gaps.map((g) => (id += g)); };
 // The last shard whose first word is <= word (-1 if none).
@@ -157,7 +157,8 @@ const cut = (text, n) => (text.length > n ? text.slice(0, n - 1).trimEnd() + "â€
 // Excerpts: the runs of letters, digits and marks of some text whose words match the query's,
 // as [start, end) offsets; then up to EXCERPT characters around the first one, matches in <mark>.
 let terms = [], searched = ""; // the query of the shown results
-const RUN = /[\p{L}\p{N}\p{M}]+/gu, EXCERPT = 200, BEFORE = 60;
+const RUN = /[\p{L}\p{N}\p{M}]+(?:['\u2019][\p{L}\p{N}\p{M}]+)*(?:[+#]+(?![\p{L}\p{Mc}\p{Me}]))?/gu,
+  EXCERPT = 200, BEFORE = 60;
 const matching = (w) => terms.some((t) => (t.prefix ? w.startsWith(t.word) : w === t.word));
 const hits = (text) => [...text.matchAll(RUN)]
   .filter((m) => words(m[0]).some(matching)).map((m) => [m.index, m.index + m[0].length]);

@@ -132,18 +132,41 @@ Kotlin Daily https://daily.example.dev/kotlin.xml
   - (no date) Getting started with Kotlin scripting</samp></pre>
 
 <h2>4. Search a whole query</h2>
-<p>Split the query into words the way the index does (lower-case, without accents), look each word
-up, and keep the feeds that have them all, those about more of the words first.</p>
-<pre class="code"><code>def words(text):
-    """Split text into words as the index does: lower-case, accents and apostrophes removed."""
+<p>Split the query into words the way the index does (lower-case, without accents, with
+<em>c++</em> and <em>c#</em> kept whole), look each word up, and keep the feeds that have them
+all, those about more of the words first.</p>
+<pre class="code"><code>def is_word(c):
+    """Letters, digits and the marks that are part of a letter."""
+    category = unicodedata.category(c)
+    return category[0] in "LN" or category in ("Mc", "Me")
+
+
+def is_letter(c):
+    category = unicodedata.category(c)
+    return category[0] == "L" or category in ("Mc", "Me")
+
+
+def words(text):
+    """Split text into words as the index does: lower-case, accents and apostrophes removed
+    ("don't" is dont), and a + or # kept at the end of a word (c++, c#) but not before a letter
+    (a+b is a and b)."""
     text = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).lower())
-    chars = []
-    for c in text:
-        category = unicodedata.category(c)
-        if category != "Mn" and c not in "'\u2019":  # Mn: the accents; "don't" is dont
-            letter = category[0] in "LN" or category in ("Mc", "Me")
-            chars.append(c if letter else " ")
-    return [w for w in "".join(chars).split() if len(w) &lt;= 40]
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn" and c not in "'\u2019")
+    found, start = [], 0
+    while start &lt; len(text):
+        if not is_word(text[start]):
+            start += 1
+            continue
+        end = start
+        while end &lt; len(text) and is_word(text[end]):
+            end += 1
+        while end &lt; len(text) and text[end] in "+#":
+            end += 1
+        while end &lt; len(text) and is_letter(text[end]) and text[end - 1] in "+#":
+            end -= 1
+        found.append(text[start:end])
+        start = end
+    return [w for w in found if len(w) &lt;= 40]
 
 
 def search(query):

@@ -5,6 +5,7 @@ import hashlib
 import html
 import json
 import re
+import unicodedata
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -769,6 +770,13 @@ def test_api_page_examples_compile(tmp_path: Path) -> None:
     code = re.findall(r'<pre class="code"><code>(.*?)</code></pre>', page, re.DOTALL)
     assert len(code) == 6  # the setup, then 5 examples
     compile("\n\n".join(html.unescape(c) for c in code), "examples", "exec")
+    # Its words() splits text as the index does (the fixture shared with the site's JS).
+    split = next(html.unescape(c) for c in code if "def words(" in c).split("\n\ndef search(")[0]
+    names: dict[str, object] = {"unicodedata": unicodedata}
+    exec(split, names)  # only function definitions: nothing is downloaded
+    fixture = Path(__file__).parent / "fixtures" / "search_words.json"
+    for text, expected in json.loads(fixture.read_text(encoding="utf-8")):
+        assert names["words"](text) == expected, text  # type: ignore[operator]
     assert re.search(r'<link rel="canonical" href="https://[^"]+/api/">', page)
     assert "noindex" not in page
 
