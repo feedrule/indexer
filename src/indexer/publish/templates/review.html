@@ -34,8 +34,9 @@
 // URLs become links. The download (or copy) is the original text with, for each decided feed, its
 // accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
 // edited feed read back and checked to differ only in those keys. A feed the file already rejects
-// (accept: false with a reason or learn: true) is not shown, unless the page has ?rejected=1, and its
-// text is kept as it is in the download unless it is decided again.
+// (accept: false with a reason or learn: true) is not shown, unless the page has ?rejected=1, nor is
+// a feed the review cycle left unsure (learn: false and no reason), unless it has ?unsure=1. A
+// hidden feed's text is kept as it is in the download.
 // The feeds are shown lowest score first; the download keeps the file's order.
 // Nothing is stored: a reload starts over.
 (() => {
@@ -116,19 +117,30 @@
   // unsure feed has learn: false.
   const rejected = (feed) =>
     feed.accept === false && (line(feed.reason) !== "" || feed.learn === true);
-  const showRejected = new URLSearchParams(location.search).get("rejected") === "1";
+  // Unsure: the review cycle's two readings disagreed; it writes accept: false, learn: false, no reason.
+  const unsure = (feed) => feed.accept === false && feed.learn === false && line(feed.reason) === "";
+  const params = new URLSearchParams(location.search);
+  const showRejected = params.get("rejected") === "1", showUnsure = params.get("unsure") === "1";
+  const hiddenFeed = (f) => (rejected(f) && !showRejected) || (unsure(f) && !showUnsure);
+  // "3 already rejected, 2 unsure, not shown", or "" when nothing is hidden
+  const hiddenText = (feeds) => {
+    const r = showRejected ? 0 : feeds.filter(rejected).length;
+    const u = showUnsure ? 0 : feeds.filter(unsure).length;
+    const parts = [r ? `${r} already rejected` : "", u ? `${u} unsure` : ""].filter(Boolean);
+    return parts.length ? `${parts.join(", ")}, not shown` : "";
+  };
 
   let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
   let at = 0, dirty = false;
 
   const render = () => {
     const n = file.shown.length, d = file.decisions, i = file.shown[at];
-    const hidden = file.feeds.length - n;
+    const hidden = hiddenText(file.feeds);
     const tally = { accept: 0, reject: 0, unsure: 0 };
     for (const x of d) if (x) tally[x.verdict]++;
     const left = n - tally.accept - tally.reject - tally.unsure;
     stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`
-      + (hidden ? ` · ${hidden} already rejected, not shown` : "");
+      + (hidden ? ` · ${hidden}` : "");
     $("saved").textContent = dirty
       ? `${left ? `${left} undecided feeds keep their lines as in the file (accept: false counts as rejected). ` : ""}Not downloaded or copied yet.`
       : "";
@@ -280,15 +292,16 @@
       // Lowest score first (the feeds most likely to be rejected); a feed without one goes last.
       const score = (f) => (typeof f.score === "number" ? f.score : Infinity);
       const shown = feeds
-        .flatMap((f, i) => (rejected(f) && !showRejected ? [] : [i]))
+        .flatMap((f, i) => (hiddenFeed(f) ? [] : [i]))
         .sort((x, y) => score(feeds[x]) - score(feeds[y]) || x - y);
       file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown };
       at = 0;
       dirty = false;
-      history.replaceState(null, "", `?p=${stamp}${showRejected ? "&rejected=1" : ""}`);
-      const hidden = feeds.length - shown.length;
+      history.replaceState(null, "",
+        `?p=${stamp}${showRejected ? "&rejected=1" : ""}${showUnsure ? "&unsure=1" : ""}`);
+      const hidden = hiddenText(feeds);
       status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}`
-        + (hidden ? `; ${hidden} already rejected are not shown (the file keeps them as they are).` : ".");
+        + (hidden ? `; ${hidden} (the file keeps them as they are).` : ".");
       review.hidden = false;
       render();
     } catch (e) {
