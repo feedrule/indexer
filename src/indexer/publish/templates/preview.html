@@ -39,7 +39,10 @@
     return a;
   };
   const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
-  const cut = (text, n) => (text.length > n ? text.slice(0, n - 1).trimEnd() + "…" : text);
+  // A description of n characters or more was cut when the feed was checked (mid-word): end it
+  // at its last whole word, with an ellipsis.
+  const cut = (text, n) => (text.length >= n
+    ? (text.slice(0, n).replace(/\s*\S*$/, "") || text.slice(0, n - 1)) + "…" : text);
   // Must split text exactly as search.words does (tests/fixtures/search_words.json).
   const words = (text) => (text.normalize("NFKC").toLowerCase().normalize("NFKD")
     .replace(/[\p{Mn}'\u2019]/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+(?:[+#]+(?![\p{L}\p{Mc}\p{Me}]))?/gu) || [])

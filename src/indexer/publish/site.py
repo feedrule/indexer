@@ -36,7 +36,8 @@ PAGE_ROWS = 200  # feeds on a topic page (the first ones of its feeds.opml)
 SHOWN_ROWS = 20  # of those, shown at first; "Show more" reveals as many again
 UNKNOWN_SOURCE = "Unknown"  # the source selector's name for a feed not in SOURCES (or inputs)
 SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
-EXCERPT_CHARS = 300  # a post's description on the preview page, cut beyond this
+EXCERPT_CHARS = 1000  # a post's description on the preview page: all the posts branch keeps
+# (check.feed.MAX_POST_DESCRIPTION_LEN); one that long was cut there, so it ends in an ellipsis
 INDEX_TOPICS = 50  # topics shown on the home page (the filter box searches all of them)
 FILTER_MATCHES = 100  # topics the filter box shows at most
 SEARCH_CARDS = 5  # matching feeds the search box shows at first, and adds per "Show more"
