@@ -1,5 +1,6 @@
 """indexer clusters: cluster the sentences of recent posts (the posts branch's and the rejected
-proposals') into data/clusters/posts.{npy,json,md} with MiniLM and k-means."""
+proposals') into data/clusters/posts.{npy,json,md} with MiniLM, splitting clusters in two while
+the split is real (the number of clusters is not chosen)."""
 
 import argparse
 import sys
@@ -10,7 +11,7 @@ from indexer.text import clusters
 from indexer.text.embeddings import load_embedder, model_paths
 
 NAME = "clusters"
-HELP = "cluster the sentences of recent posts (posts branch and rejected proposals) with k-means"
+HELP = "cluster the sentences of recent posts (posts branch and rejected proposals)"
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
@@ -30,7 +31,23 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help="for [commoncrawl] exclude_keywords (default data/sources.toml)",
     )
     parser.add_argument(
-        "-k", type=int, default=clusters.K, help=f"number of clusters (default {clusters.K})"
+        "--min-size",
+        type=int,
+        default=clusters.MIN_SIZE,
+        help=f"fewest sentences in a cluster (default {clusters.MIN_SIZE})",
+    )
+    parser.add_argument(
+        "--max-leaves",
+        type=int,
+        default=clusters.MAX_LEAVES,
+        help=f"most clusters (default {clusters.MAX_LEAVES})",
+    )
+    parser.add_argument(
+        "--deadline",
+        type=float,
+        default=clusters.DEADLINE_MINUTES,
+        help="minutes after which splitting stops and the clusters found so far are written"
+        f" (default {clusters.DEADLINE_MINUTES})",
     )
     parser.add_argument(
         "--directory",
@@ -44,8 +61,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 
 async def run(args: argparse.Namespace) -> int:
-    if args.k < 2:
-        print("error: -k must be at least 2", file=sys.stderr)
+    if args.min_size < 1 or args.max_leaves < 1 or args.deadline <= 0:
+        print("error: --min-size, --max-leaves and --deadline must be positive", file=sys.stderr)
         return 2
     try:
         keywords = load_config(args.sources).commoncrawl_exclude_keywords
@@ -65,12 +82,15 @@ async def run(args: argparse.Namespace) -> int:
             model,
             tokenizer,
             args.directory,
-            args.k,
             args.posts_commit,
+            min_size=args.min_size,
+            max_leaves=args.max_leaves,
+            deadline_minutes=args.deadline,
+            progress=lambda line: print(line, flush=True),
         )
     except (OSError, SourceError, clusters.ClustersError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     out = args.directory / clusters.NAME
-    print(f"{count} sentences in {args.k} clusters: {out}.npy, .json and .md")
+    print(f"{count} clusters: {out}.npy, .json and .md")
     return 0
