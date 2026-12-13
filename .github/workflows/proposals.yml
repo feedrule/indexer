@@ -35,6 +35,10 @@ on:
         description: Stop once this many new feeds pass
         type: number
         default: 20
+      min-score:
+        description: Drop the feeds the model scores below this (0 to 1; empty drops none)
+        type: string
+        default: ""
 
 permissions:
   contents: write # to push the run's proposals-<timestamp> branch
@@ -63,6 +67,7 @@ jobs:
       YEARS_AGO: ${{ inputs.years-ago || 5 }}
       ACTIVE_DAYS: ${{ inputs.active-days || 243 }}
       MAX_FEEDS: ${{ inputs.max-feeds || 20 }}
+      MIN_SCORE: ${{ inputs.min-score || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -96,7 +101,8 @@ jobs:
           mkdir -p output data/models data/proposals
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T proposals \
             proposals --report output/proposals.md --slice-mb "$SLICE_MB" \
-            --years-ago "$YEARS_AGO" --active-days "$ACTIVE_DAYS" --max-feeds "$MAX_FEEDS"
+            --years-ago "$YEARS_AGO" --active-days "$ACTIVE_DAYS" --max-feeds "$MAX_FEEDS" \
+            ${MIN_SCORE:+--min-score "$MIN_SCORE"}
 
       - name: Propose them
         run: |

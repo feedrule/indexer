@@ -18,7 +18,7 @@ from indexer.cli.common import (
 from indexer.net.fetch import FetchConfig, open_fetcher
 from indexer.proposals import files
 from indexer.proposals import run as proposals_run
-from indexer.proposals.scoring import sort_by_score
+from indexer.proposals.scoring import drop_below, sort_by_score
 from indexer.proposals.training import (
     TRAINING_CONFIG,
     show_training_log,
@@ -83,6 +83,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         default=20,
         help="stop checking once this many new feeds pass (default 20)",
     )
+    parser.add_argument(
+        "--min-score",
+        type=float,
+        help="drop the proposals the stored model scores below this, 0 to 1 (default: drop none);"
+        " the dropped feeds are not written, so they may be proposed again by a later run",
+    )
     add_database_url(parser)
 
 
@@ -92,6 +98,9 @@ async def run(args: argparse.Namespace) -> int:
             "error: --slice-mb, --years-ago, --active-days and --max-feeds must be positive",
             file=sys.stderr,
         )
+        return 2
+    if args.min_score is not None and not 0.0 <= args.min_score <= 1.0:
+        print("error: --min-score must be between 0 and 1", file=sys.stderr)
         return 2
     if (config := sources_config(args.config)) is None:
         return 2
@@ -136,6 +145,7 @@ async def run(args: argparse.Namespace) -> int:
     new = result.rows
     steps = files.funnel(result, args.slice_mb, args.active_days)
     rejected = files.rejections(result)
+    dropped = 0
     if new:
         # The model the train workflow stored (never trained here: it is slow); none, no score.
         show_training_log()
@@ -143,6 +153,12 @@ async def run(args: argparse.Namespace) -> int:
             print("warning: proposals not sorted: no proposal filter stored", file=sys.stderr)
         else:
             new = sort_by_score(new, model, result.crawl, started.date())
+            if args.min_score is not None:
+                new, dropped = drop_below(new, args.min_score)
+        if args.min_score is not None and model is None:
+            print("warning: --min-score ignored: no score without a model", file=sys.stderr)
+    if dropped:
+        steps.append(f"{dropped} scored below {args.min_score:g}, dropped")
     # Of every feed URL the slice advertised (the "feed URLs" step above), however far the run
     # got: what a slice yields, phone links, known URLs and early stops included.
     acceptance = files.acceptance(len(new), result.candidates)

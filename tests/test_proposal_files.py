@@ -22,7 +22,7 @@ from indexer.proposals.files import (
     write_files,
 )
 from indexer.proposals.run import Proposal, ProposalsResult
-from indexer.proposals.scoring import sort_by_score
+from indexer.proposals.scoring import drop_below, sort_by_score
 from indexer.proposals.training import REJECT_REASONS
 from indexer.sources import extract_urls, proposal_documents
 
@@ -342,3 +342,18 @@ def test_sort_by_score_keeps_every_proposal_best_first() -> None:
         ("https://c.example/feed", 0.6),
         ("https://b.example/feed", 0.2),  # below the model's threshold, still proposed
     ]
+
+
+def test_drop_below_keeps_the_order_and_unscored_feeds() -> None:
+    feeds = [
+        proposal(f"https://{t[0].lower()}.example/feed", t) for t in ("Alpha", "Bravo", "Charlie")
+    ]
+    ranked = sort_by_score(feeds, FakeModel(), "CC-MAIN-2021-49", NOW.date())  # type: ignore[arg-type]
+    unscored = proposal("https://d.example/feed", "Delta")
+    kept, dropped = drop_below([*ranked, unscored], 0.6)
+    assert [s.url for s in kept] == [
+        "https://a.example/feed",
+        "https://c.example/feed",  # exactly the minimum: kept
+        "https://d.example/feed",  # no score: kept
+    ]
+    assert dropped == 1

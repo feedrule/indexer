@@ -3,8 +3,9 @@ the proposals branch, except those data/proposals/training.toml excludes) are re
 examples, a small model is trained on them by
 `indexer train --save data/models` (the train workflow, by hand only: it is slow; `store_model`,
 kept on the binaries branch), and `indexer proposals` loads it (`stored_model`, never training)
-and writes the new proposals best first by its score. It drops none (since 2026-11-28:
-a dropped feed was never seen, so wrong drops could not be measured).
+and writes the new proposals best first by its score. It drops none by default (since
+2026-11-28: a dropped feed was never seen, so wrong drops could not be measured);
+`--min-score` drops those below a score, by hand.
 
 A proposal file (proposals/files.py) holds one YAML document per feed: what the reviewer
 saw, and `accept: true` if they accepted it; a rejected feed may say why: `reason: <reason>`

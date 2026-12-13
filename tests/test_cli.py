@@ -86,8 +86,17 @@ def test_cleanup_refuses_to_cut_into_the_export_window(capsys: pytest.CaptureFix
 def test_proposals_defaults() -> None:
     args = parser().parse_args(["proposals"])
     assert (args.years_ago, args.slice_mb, args.active_days, args.max_feeds) == (5, 25, 243, 20)
+    assert args.min_score is None  # drop none
     assert str(args.config) == "data/sources.toml"
     assert str(args.dir) == "data/proposals" and args.report is None
+
+
+def test_proposals_min_score_must_be_a_share(capsys: pytest.CaptureFixture[str]) -> None:
+    from indexer.cli import main
+
+    args = ["proposals", "--min-score", "1.5", "--database-url", "postgresql://unused"]
+    assert main(args) == 2
+    assert "between 0 and 1" in capsys.readouterr().err
 
 
 def test_drop_tables_needs_yes(capsys: pytest.CaptureFixture[str]) -> None:
