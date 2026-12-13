@@ -45,9 +45,9 @@ FEEDRULE_FORM = "https://feedrule.com/?feed="  # the email-digest form, prefille
 REPO = "https://github.com/feedrule/indexer"
 FILES = files("indexer.publish")  # the templates, stylesheet and icon sit next to this module
 ICON = "feedrule.svg"
-# Link previews (og:image): a 1200x630 card in the dark theme, made by hand. The logo and text
-# stay in the centre 600x600, so square thumbnails and X's 2:1 crop keep them. No counts: it
-# never goes stale.
+# Link previews (og:image): a 1200x630 card in the dark theme, made by hand: the logo and text
+# over a faded screenshot of the top of the home page. The logo and text stay in the centre
+# 600x600, so square thumbnails and X's 2:1 crop keep them.
 OG_IMAGE = "og.png"
 # Google Search Console's ownership proof for the site: it must stay at docs/<name>.
 GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
