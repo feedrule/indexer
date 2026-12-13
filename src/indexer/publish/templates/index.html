@@ -78,7 +78,7 @@ const get = (url) => {
 };
 // Must split text exactly as search.words does (tests/fixtures/search_words.json).
 const words = (text) => (text.normalize("NFKC").toLowerCase().normalize("NFKD")
-  .replace(/\p{Mn}/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+/gu) || [])
+  .replace(/[\p{Mn}'\u2019]/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+/gu) || [])
   .filter((w) => [...w].length <= MAX_WORD);
 const decode = (gaps) => { let id = 0; return gaps.map((g) => (id += g)); };
 // The last shard whose first word is <= word (-1 if none).

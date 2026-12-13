@@ -35,17 +35,20 @@ IDS_PER_FILE = 1000
 MAX_WORD = 40  # longer tokens (hashes, base64...) are not indexed
 
 
+APOSTROPHES = "'\u2019"  # removed, not split on: "don't" is dont, not don + t
+
+
 # The site's search box splits a query the same way, in JS:
-#   text.normalize("NFKC").toLowerCase().normalize("NFKD").replace(/\p{Mn}/gu, "")
+#   text.normalize("NFKC").toLowerCase().normalize("NFKD").replace(/[\p{Mn}'\u2019]/gu, "")
 #     .match(/[\p{L}\p{N}\p{Mc}\p{Me}]+/gu), keeping the words of at most MAX_WORD code points.
 def words(text: str) -> list[str]:
     """The index words of some text: NFKC, lower-cased, NFKD without the nonspacing marks
-    (accents), then the runs of letters, digits and spacing or enclosing marks."""
+    (accents) and apostrophes, then the runs of letters, digits and spacing or enclosing marks."""
     plain = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).lower())
     chars = []
     for c in plain:
         category = unicodedata.category(c)
-        if category == "Mn":
+        if category == "Mn" or c in APOSTROPHES:
             continue
         word = category[0] in "LN" or category in ("Mc", "Me")
         chars.append(c if word else " ")

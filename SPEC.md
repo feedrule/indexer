@@ -59,4 +59,5 @@ id lists in that shard, then each id's `<h>` in `ids/`.
 - `ids/<n>.json`: the `<h>` of ids n×1000 to n×1000+999. Ids are given most recently active first.
 
 Words are the runs of letters, digits and spacing or enclosing marks after NFKC, lower-casing, NFKD
-and removing the nonspacing marks (accents), at most 40 characters.
+and removing the nonspacing marks (accents) and apostrophes (`'` and `’`: "don't" is `dont`), at
+most 40 characters.

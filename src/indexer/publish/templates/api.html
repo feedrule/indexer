@@ -135,12 +135,12 @@ Kotlin Daily https://daily.example.dev/kotlin.xml
 up, and keep the feeds that have them all. Ranking the feeds about more of the words first is what
 the search box on the home page does too.</p>
 <pre class="code"><code>def words(text):
-    """Split text into words as the index does: lower-case, accents removed."""
+    """Split text into words as the index does: lower-case, accents and apostrophes removed."""
     text = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).lower())
     chars = []
     for c in text:
         category = unicodedata.category(c)
-        if category != "Mn":  # Mn: the accents
+        if category != "Mn" and c not in "'\u2019":  # Mn: the accents; "don't" is dont
             letter = category[0] in "LN" or category in ("Mc", "Me")
             chars.append(c if letter else " ")
     return [w for w in "".join(chars).split() if len(w) &lt;= 40]
