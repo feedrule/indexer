@@ -46,8 +46,7 @@ REPO = "https://github.com/feedrule/indexer"
 FILES = files("indexer.publish")  # the templates, stylesheet and icon sit next to this module
 ICON = "feedrule.svg"
 # Link previews (og:image): a 1200x630 image in the dark theme, made by hand: a framed screenshot
-# of the top of the home page, with a 40px margin that X's 2:1 crop does not reach, and a solid
-# panel with the logo and text in the centre 600x600, which square thumbnails keep too.
+# of the top of the home page, with a 40px margin that X's 2:1 crop does not reach.
 OG_IMAGE = "og.png"
 # Google Search Console's ownership proof for the site: it must stay at docs/<name>.
 GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
