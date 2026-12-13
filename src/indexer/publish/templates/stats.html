@@ -23,6 +23,7 @@
 {% macro size(v) %}{% if v is none %}–{% elif v < 1000 %}{{ v }} B{% elif v < 10000 %}{{ '%.1f KB'|format(v / 1000) }}{% elif v < 1000000 %}{{ '%.0f KB'|format(v / 1000) }}{% else %}{{ mb1(v) }}{% endif %}{% endmacro %}
 {% macro n(v) %}{{ v|num if v is not none else '–' }}{% endmacro %}
 {% block body %}
+<div class="stats">
 <h1>Statistics</h1>
 <p class="lead">Numbers about the feeds this site lists and the feed URLs it checks, as of
 {{ generated.date().isoformat() }}. The same numbers are in <a href="{{ data_url }}stats.json">stats.json</a>.</p>
@@ -180,4 +181,5 @@ query word and the id lists of its results. Every file a page fetches stays unde
 {% endfor %}
 </tbody>
 </table></div>
+</div>
 {% endblock %}
