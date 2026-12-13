@@ -62,7 +62,7 @@ function showTopics(v) {
 // http(s) URLs become links.
 const SEARCH = "search/", DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }}, FORM = {{ feedrule_form|tojson }},
   CARDS = {{ search_cards }}, SUBTITLE = {{ subtitle_chars }},
-  MAX_WORD = 40, MIN_PREFIX = 3, PREFIX_SHARDS = 3, IDS_PER_FILE = 1000; // as in search.py
+  MAX_WORD = 40, MIN_PREFIX = 3, PREFIX_SHARDS = 3, IDS_PER_FILE = 1000, MENTION_WEIGHT = 0.3; // as in search.py
 const results = document.getElementById("results"), body = results.tBodies[0],
   status = document.getElementById("status"), more = document.getElementById("more"),
   slugs = new Set(topics.map(([, slug]) => slug));
@@ -111,19 +111,23 @@ async function lookup(word, prefix) {
   }
   return found;
 }
-// The feeds with every query word, ranked: about more of the words first, then matching more of
-// them exactly (not only by prefix), then most recently active (lower id) first.
+// The feeds with every query word, ranked: by the weight of the words, rarer ones weighing more
+// (IDF, as search.weight) and one only mentioned in a post MENTION_WEIGHT of one the feed is about;
+// then matching more of them exactly (not only by prefix), then most recently active (lower id).
 async function matches(query) {
   const ws = [...new Set(words(query))];
   if (!ws.length) return { terms: [], ids: null };
   const last = /\s$/.test(query) ? null : ws[ws.length - 1];
   const terms = ws.map((w) => ({ word: w, prefix: w === last && [...w].length >= MIN_PREFIX }));
-  const found = await Promise.all(terms.map((t) => lookup(t.word, t.prefix)));
+  const [found, size] = await Promise.all([
+    Promise.all(terms.map((t) => lookup(t.word, t.prefix))), get(SEARCH + "size.json")]);
   const smallest = found.reduce((a, b) => (b.all.size < a.all.size ? b : a));
   const ids = [...smallest.all].filter((id) => found.every((f) => f.all.has(id)));
-  const about = new Map(ids.map((id) => [id, found.filter((f) => f.about.has(id)).length]));
+  const rarity = found.map((f) => Math.log1p(size.feeds / Math.max(f.all.size, 1)));
+  const score = new Map(ids.map((id) => [id, found.reduce(
+    (sum, f, i) => sum + rarity[i] * (f.about.has(id) ? 1 : MENTION_WEIGHT), 0)]));
   const exact = new Map(ids.map((id) => [id, found.filter((f) => f.exact.has(id)).length]));
-  ids.sort((a, b) => about.get(b) - about.get(a) || exact.get(b) - exact.get(a) || a - b);
+  ids.sort((a, b) => score.get(b) - score.get(a) || exact.get(b) - exact.get(a) || a - b);
   return { terms, ids };
 }
 

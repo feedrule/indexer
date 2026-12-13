@@ -90,6 +90,32 @@ def test_ranks_by_the_query_words_a_feed_is_about(tmp_path: Path) -> None:
     assert search.search(out, "rust linux") == ["b" * 64, "a" * 64, "c" * 64]
 
 
+def test_rarer_words_weigh_more(tmp_path: Path) -> None:
+    """Both feeds are about one query word and mention the other: the one about the rare word
+    comes first, though the other is newer."""
+    root = tmp_path
+    _feed(
+        root,
+        "a" * 64,
+        {"url": "https://a.example/f", "title": "The diary", "last": "2026-06-01"},
+        [{"title": "Rust"}],
+    )
+    _feed(
+        root,
+        "b" * 64,
+        {"url": "https://b.example/f", "title": "Rust", "last": "2025-01-01"},
+        [{"title": "The book"}],
+    )
+    for n in range(8):  # "the" is in every feed, "rust" in two of ten
+        sha = f"{n}" * 64
+        _feed(root, sha, {"url": f"https://{n}.example/f", "title": "The"}, [{"title": "x"}])
+    out = tmp_path / "index"
+    search.build(search.read_feeds(root / "previews", root / "posts"), out)
+    assert json.loads((out / "size.json").read_text()) == {"feeds": 10}
+    assert search.search(out, "the rust") == ["b" * 64, "a" * 64]
+    assert search.weight(10, 10) > 0  # a word in every feed still counts a little
+
+
 def test_shards_split_by_size(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _fixtures(tmp_path)
     monkeypatch.setattr(search, "SHARD_BYTES", 20)

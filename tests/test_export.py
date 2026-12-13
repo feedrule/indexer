@@ -767,7 +767,7 @@ def test_api_page_examples_compile(tmp_path: Path) -> None:
     )
     page = (tmp_path / "o" / "docs" / "api" / "index.html").read_text()
     code = re.findall(r'<pre class="code"><code>(.*?)</code></pre>', page, re.DOTALL)
-    assert len(code) == 5  # the setup, then 4 examples
+    assert len(code) == 6  # the setup, then 5 examples
     compile("\n\n".join(html.unescape(c) for c in code), "examples", "exec")
     assert re.search(r'<link rel="canonical" href="https://[^"]+/api/">', page)
     assert "noindex" not in page

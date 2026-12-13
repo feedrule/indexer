@@ -57,6 +57,9 @@ id lists in that shard, then each id's `<h>` in `ids/`.
   title, subtitle, URL host or topics), then of those that only mention it (in a post). Each list
   is ascending and delta-encoded: the first id, then each id minus the previous one.
 - `ids/<n>.json`: the `<h>` of ids n×1000 to n×1000+999. Ids are given most recently active first.
+- `size.json`: `{"feeds": n}`, the number of feeds the index covers. The site's search box ranks
+  the feeds by the sum of their query words' IDF, `log(1 + n / feeds with the word)`, a word a
+  feed only mentions counting 0.3 of one it is about; then by id.
 
 Words are the runs of letters, digits and spacing or enclosing marks after NFKC, lower-casing, NFKD
 and removing the nonspacing marks (accents) and apostrophes (`'` and `’`: "don't" is `dont`), at

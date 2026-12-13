@@ -3,7 +3,9 @@
 It answers one question: which feeds (by the SHA-256 of their URL) contain every word of a
 query. No positions, no excerpts, no scores. Each word's feeds come in two tiers: the feeds
 *about* it (the word is in the feed's title, subtitle, URL host or topics) and the feeds that only
-*mention* it (in a post). Results rank by how many query words a feed is about, then newest first.
+*mention* it (in a post). Results rank by the weight of the query words a feed has, rarer words
+weighing more (IDF: log(1 + feeds / feeds with the word)), and a word a feed only mentions
+counting MENTION_WEIGHT of one it is about; then newest first.
 
 Input: a checkout of the output branch's `previews/` and of the posts branch's `data/posts/`
 (both `<h:2>/<h>.json`). Output, in one directory:
@@ -14,6 +16,7 @@ Input: a checkout of the output branch's `previews/` and of the posts branch's `
   words in sorted order (by UTF-16 code unit, as JS compares strings); `shards.json` lists
   the first word of each shard, so a word's shard is found by bisection.
 - `ids/<n>.json`: the SHA-256 of ids n*IDS_PER_FILE ... as a list (id = position).
+- `size.json`: `{"feeds": n}`, how many feeds the index covers (for the IDF).
 
 Ids are given newest post first (the preview's `last`, then the SHA), so an ascending id list is
 already newest first. Words come from the preview's title, subtitle, topics and URL host (about),
@@ -23,6 +26,7 @@ and the posts' titles and descriptions (mentions). This module imports nothing f
 import bisect
 import itertools
 import json
+import math
 import unicodedata
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -32,6 +36,7 @@ from urllib.parse import urlsplit
 
 SHARD_BYTES = 50_000  # a words shard is cut once its JSON reaches this size (before compression)
 IDS_PER_FILE = 1000
+MENTION_WEIGHT = 0.3  # a word only mentioned in a post, against one the feed is about (1)
 MAX_WORD = 40  # longer tokens (hashes, base64...) are not indexed
 
 
@@ -103,6 +108,7 @@ def build(feeds: Iterable[Feed], directory: Path) -> tuple[int, int, int]:
         firsts.append(next(iter(shard)))
         _write(directory / "words" / f"{n}.json", shard)
     _write(directory / "shards.json", firsts)
+    _write(directory / "size.json", {"feeds": len(ordered)})
     for n in range(0, len(ordered), IDS_PER_FILE):
         chunk = [f.sha for f in ordered[n : n + IDS_PER_FILE]]
         _write(directory / "ids" / f"{n // IDS_PER_FILE}.json", chunk)
@@ -125,24 +131,33 @@ def _shards(postings: dict[str, list[list[int]]]) -> Iterator[dict[str, list[lis
 
 
 def search(directory: Path, query: str) -> list[str]:
-    """The SHAs of the feeds that contain every word of `query`, those about more of its words
-    first, then newest first: what the frontend does (without its prefix matching), for tests
-    and trying the index."""
+    """The SHAs of the feeds that contain every word of `query`, by `weight`, then newest first:
+    what the frontend does (without its prefix matching), for tests and trying the index."""
     firsts: list[str] = _read(directory / "shards.json")
+    total: int = _read(directory / "size.json")["feeds"]
     ids: set[int] | None = None
-    about: dict[int, int] = {}  # id -> how many query words the feed is about
+    score: dict[int, float] = {}  # id -> the weight of the query words the feed has
     for word in set(words(query)):
         n = bisect.bisect_right(firsts, _order(word), key=_order) - 1
         tiers = _read(directory / "words" / f"{n}.json").get(word, [[], []]) if n >= 0 else [[], []]
         strong, weak = (list(itertools.accumulate(gaps)) for gaps in tiers)
-        for doc_id in strong:
-            about[doc_id] = about.get(doc_id, 0) + 1
+        rarity = weight(total, len(strong) + len(weak))
+        for doc_id, tier in itertools.chain(
+            ((i, 1.0) for i in strong), ((i, MENTION_WEIGHT) for i in weak)
+        ):
+            score[doc_id] = score.get(doc_id, 0.0) + rarity * tier
         ids = set(strong + weak) if ids is None else ids & set(strong + weak)
     shas: list[str] = []
-    for doc_id in sorted(ids or (), key=lambda i: (-about.get(i, 0), i)):
+    for doc_id in sorted(ids or (), key=lambda i: (-score.get(i, 0.0), i)):
         chunk = _read(directory / "ids" / f"{doc_id // IDS_PER_FILE}.json")
         shas.append(chunk[doc_id % IDS_PER_FILE])
     return shas
+
+
+def weight(feeds: int, with_word: int) -> float:
+    """A word's IDF: how rare it is among the index's feeds (never 0, so a word in every feed
+    still counts a little)."""
+    return math.log1p(feeds / max(with_word, 1))
 
 
 def _deltas(ids: list[int]) -> list[int]:

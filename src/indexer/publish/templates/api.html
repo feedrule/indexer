@@ -5,7 +5,7 @@
 <p class="tip"><span><strong>Experimental.</strong> File names and formats may still change. If your application depends on these files, keep your own copy, and check each new version before you replace it.</span></p>
 <p class="lead">Every listed feed, its topics, its recent posts and a full-text search index are
 plain files on GitHub. There is no server, no key and no sign-up: if your code can download a file,
-it can use the directory. In four short steps, this page goes from one feed to a search engine.</p>
+it can use the directory. In five short steps, this page goes from one feed to a search engine.</p>
 <p>The examples are in Python with only the standard library, and each one builds on the ones
 before it: paste them one after the other into a file or a Python shell. The outputs here are
 illustrative (the feeds are made up). The files themselves are described in
@@ -18,6 +18,7 @@ a function to download a file.</p>
 <pre class="code"><code>import bisect
 import hashlib
 import json
+import math
 import unicodedata
 from itertools import accumulate
 from urllib.request import urlopen
@@ -132,8 +133,7 @@ Kotlin Daily https://daily.example.dev/kotlin.xml
 
 <h2>4. Search a whole query</h2>
 <p>Split the query into words the way the index does (lower-case, without accents), look each word
-up, and keep the feeds that have them all. Ranking the feeds about more of the words first is what
-the search box on the home page does too.</p>
+up, and keep the feeds that have them all, those about more of the words first.</p>
 <pre class="code"><code>def words(text):
     """Split text into words as the index does: lower-case, accents and apostrophes removed."""
     text = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", text).lower())
@@ -173,6 +173,48 @@ Backend Brew https://brew.example.io/rss.xml
   - 2026-11-18 Ktor and coroutines under load
   - 2026-11-04 Connection pools, revisited
   - 2026-10-21 Timeouts are a feature</samp></pre>
+
+<h2>5. Rank by rarer words</h2>
+<p>A word found in almost every feed, like <em>the</em>, says little about a feed; a rare one, like
+<em>coroutines</em>, says a lot. Give each word a weight for how rare it is (its <em>IDF</em>: the
+log of one plus the number of feeds over the number with the word), count a word that a feed only
+mentions in a post at less than one it is about, and rank the feeds by the sum. The index's
+<code>size.json</code> has the number of feeds. This is how the search box on the home page ranks
+them too.</p>
+<pre class="code"><code>MENTION_WEIGHT = 0.3  # a word only mentioned in a post, against one the feed is about
+
+
+def ranked_search(query):
+    """The ids of the feeds that contain every word, the feeds with the rarest words first."""
+    feeds = download_json(SEARCH + "size.json")["feeds"]
+    found = None
+    score = {}
+    for word in set(words(query)):
+        about, mentions = search_word(word)
+        weight = math.log(1 + feeds / max(len(about) + len(mentions), 1))
+        for feed_id in about:
+            score[feed_id] = score.get(feed_id, 0) + weight
+        for feed_id in mentions:
+            score[feed_id] = score.get(feed_id, 0) + weight * MENTION_WEIGHT
+        ids = set(about) | set(mentions)
+        found = ids if found is None else found &amp; ids
+    return sorted(found or (), key=lambda feed_id: (-score[feed_id], feed_id))
+
+
+for feed_id in ranked_search("the history of computing")[:3]:
+    show_feed(sha_of_id(feed_id))</code></pre>
+<pre class="out"><samp>Punched Cards and Paper Tape https://punched.example.org/feed
+  - 2026-11-28 The women who programmed the ENIAC
+  - 2026-11-14 Why early computers were the size of rooms
+  - 2026-10-31 A short history of the stored program
+Mainframe Memories https://mainframes.example.com/rss
+  - 2026-11-22 Restoring a 1964 console, part 3
+  - 2026-11-08 Core memory, explained with beads
+  - 2026-10-25 What a batch job felt like
+The Retro Desk https://retrodesk.example.net/feed.xml
+  - 2026-11-19 Booting CP/M on real hardware
+  - 2026-11-05 The forgotten history of the mouse
+  - 2026-10-22 Computing magazines of the eighties</samp></pre>
 
 <h2>Be gentle</h2>
 <p>The files are served for free by GitHub, which limits how often one address can download them.
