@@ -78,10 +78,11 @@ answer can't be read, the file is left untouched.
 ## The score
 
 Each proposed feed has a `score` from a small text classifier trained on past reviews, and the file
-lists the best first. By default the score only orders the feeds and never drops one. A run can
-be given a minimum score to drop the feeds below it; dropped feeds are never seen by a reviewer, so
-nobody can tell how many good ones were lost, and a later run may propose them again. Retrain it by hand
-(`train.yml`) after merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
+lists the best first. By default the score only orders the feeds and never drops one. A run can be
+given a minimum score: a feed below it is dropped like one failing a rule, so the run keeps checking
+until enough feeds pass. Dropped feeds are never seen by a reviewer, so nobody can tell how many
+good ones were lost, and a later run may propose them again. Retrain it by hand (`train.yml`) after
+merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 
 ## Running it locally
 

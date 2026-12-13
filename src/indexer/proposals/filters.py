@@ -65,6 +65,7 @@ type Reason = Literal[
     "short_text",
     "unwanted_url",
     "not_https",
+    "low_score",  # not a rule here: run.py counts the feeds the model scores below --min-score
 ]
 
 _WIKI_EDIT = re.compile(r"do=diff|[?&]rev=|oldid=|doku\.php|index\.php\?title=", re.IGNORECASE)

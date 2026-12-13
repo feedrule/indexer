@@ -103,6 +103,7 @@ REJECTIONS: tuple[tuple[Reason, str], ...] = (
     ("reposted", "reposting other outlets"),
     ("short_text", "with too little post text"),
     ("unwanted_url", "redirected to an unwanted URL"),
+    ("low_score", "scored below the minimum"),
 )
 
 

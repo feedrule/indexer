@@ -7,7 +7,7 @@ active today, proposed for review.
     3. drop the feeds whose advertising pages link a phone number (`tel:`), and
        the URLs we already know; at most 10 per site, the shortest first
     4. check them in random order, a batch at a time, keep those that pass      filters.py
-       and, of those on one site, the shortest URL
+       (and, given a minimum, score at least that) and, of those on one site, the shortest URL
     5. stop once `max_feeds` sites have one
 
 The fetching, checking and "do we know this URL" functions are passed in (the CLI gives the real
@@ -18,7 +18,7 @@ import logging
 import random
 from collections import Counter, defaultdict
 from collections.abc import Awaitable, Callable, Iterable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from urllib.parse import urlsplit
 
@@ -44,6 +44,8 @@ _MAX_PER_SITE = 10  # feeds checked per site, shortest URLs first (the shortest 
 type _Check = Callable[[Sequence[str]], Awaitable[Iterable[CheckRow]]]
 # Which of these URLs are already proposed or in the inputs table.
 type _Known = Callable[[Sequence[str]], Awaitable[set[str]]]
+# The model's score of each proposal (0 to 1), given the crawl they come from.
+type _Score = Callable[[Sequence[Proposal], str], list[float]]
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,10 +110,14 @@ async def propose(
     keywords: frozenset[str] = frozenset(),
     rng: random.Random | None = None,
     now: datetime | None = None,
+    score: _Score | None = None,
+    min_score: float | None = None,
 ) -> ProposalsResult:
     """Runs steps 1-5 above. `fetch_slice` is the range request for the WAT file; `known` (if
     given) drops URLs we already have; `exclude` holds excluded domains, `keywords` excluded
-    title words. At most `max_feeds` proposals are returned (all of them if None)."""
+    title words. Given `score` and `min_score`, a feed scoring below the minimum is dropped like
+    one failing a rule, so the run goes on until `max_feeds` pass it too. At most `max_feeds`
+    proposals are returned (all of them if None)."""
     rng = rng or random.Random()
     now = now or datetime.now(UTC)
     known = known or _nothing_known
@@ -153,7 +159,12 @@ async def propose(
         batch = to_check[start : start + _CHECK_BATCH]
         result.checked += len(batch)
         new = [s for row in await check(batch) if (s := _judge(row, rules, result))]
-        for proposal in await _unknown(new, known, result):
+        new = await _unknown(new, known, result)
+        if score is not None and min_score is not None and new:
+            scored = [replace(p, score=v) for p, v in zip(new, score(new, crawl), strict=True)]
+            new = [p for p in scored if p.score is not None and p.score >= min_score]
+            result.rejected["low_score"] += len(scored) - len(new)
+        for proposal in new:
             site = _site(proposal.url)
             best = by_site.get(site)
             if best is None or (len(proposal.url), proposal.url) < (len(best.url), best.url):

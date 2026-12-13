@@ -7,6 +7,7 @@ import random
 import time
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -27,7 +28,7 @@ from indexer.proposals.filters import (
     rejection,
     served_url,
 )
-from indexer.proposals.run import _CHECK_BATCH, propose
+from indexer.proposals.run import _CHECK_BATCH, Proposal, propose
 from indexer.proposals.wat import (
     _INDEX_URL,
     DATA_URL,
@@ -614,6 +615,39 @@ async def test_proposals_stops_once_enough_feeds_pass() -> None:
     assert len(result.rows) == 10
     assert len(asked) == result.checked == _CHECK_BATCH  # one batch was enough
     assert result.candidates == _CHECK_BATCH * 3
+
+
+async def test_proposals_min_score_drops_like_a_rule_and_checks_on() -> None:
+    fetch, fetch_slice = _one_slice(_CHECK_BATCH * 3)
+    asked: list[str] = []
+
+    async def check(urls: Sequence[str]) -> list[CheckRow]:
+        asked.extend(urls)
+        return [checked(u, 3) for u in urls]  # every feed passes the rules
+
+    def score(proposals: Sequence[Proposal], crawl: str) -> list[float]:
+        assert crawl == OLD
+        # one site in four scores well: https://s<i>.example/feed with i a multiple of 4
+        return [0.9 if int(urlsplit(p.url).hostname[1:-8]) % 4 == 0 else 0.1 for p in proposals]
+
+    want = _CHECK_BATCH // 2  # more than one batch holds (about a quarter of 200)
+    result = await propose(
+        fetch,
+        fetch_slice,
+        check,
+        years_ago=5,
+        active_days=365,
+        max_feeds=want,
+        now=NOW,
+        score=score,
+        min_score=0.5,
+    )
+    assert len(result.rows) == want  # the dropped ones did not count
+    assert all(p.score == 0.9 for p in result.rows)
+    assert result.checked > _CHECK_BATCH  # so it went on checking
+    assert result.rejected["low_score"] == result.checked - (
+        sum(1 for u in asked if int(urlsplit(u).hostname[1:-8]) % 4 == 0)
+    )
 
 
 async def test_proposals_checks_at_most_10_feeds_per_site_shortest_first() -> None:
