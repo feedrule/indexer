@@ -260,6 +260,7 @@ def test_write_output(tmp_path: Path) -> None:
         "googleb49cf20fcade157e.html",
         "index.html",
         "js-yaml.min.js",
+        "og.png",
         "preview",
         "review",
         "sitemap.xml",
@@ -271,6 +272,8 @@ def test_write_output(tmp_path: Path) -> None:
     assert '<a href="topic/css/">css<span class="n">2</span></a>' in index
     assert "3 RSS and Atom feeds that work" in index
     assert f'<link rel="canonical" href="{SITE}">' in index
+    assert f'<meta property="og:image" content="{SITE}og.png">' in index
+    assert (docs / "og.png").read_bytes().startswith(b"\x89PNG")
     topic_page = (docs / "topic" / "css" / "index.html").read_text()
     assert f'<a class="button" href="{DATA}topic/css/feeds.opml">' in topic_page
     assert f'href="{DATA}topic/css/links.txt"' in topic_page

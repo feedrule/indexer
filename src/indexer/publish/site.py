@@ -45,6 +45,9 @@ FEEDRULE_FORM = "https://feedrule.com/?feed="  # the email-digest form, prefille
 REPO = "https://github.com/feedrule/indexer"
 FILES = files("indexer.publish")  # the templates, stylesheet and icon sit next to this module
 ICON = "feedrule.svg"
+# Link previews (og:image): a 1200x630 screenshot of the home page, in the light theme.
+# Taken by hand, not at each publish: retake it when the home page changes a lot.
+OG_IMAGE = "og.png"
 # Google Search Console's ownership proof for the site: it must stay at docs/<name>.
 GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
 # js-yaml 4.1.0 (MIT), dist/js-yaml.min.js of the npm package, whose sha512 integrity was checked:
@@ -91,6 +94,7 @@ _env.filters["short_date"] = short_date
 _env.policies["json.dumps_kwargs"] = {"separators": (",", ":")}  # compact topic list
 _env.globals.update(
     icon=ICON,
+    og_image=OG_IMAGE,
     style=f"{STYLE}?v={STYLE_VERSION}",
     feedrule=FEEDRULE,
     repo=REPO,
@@ -216,6 +220,7 @@ def render_topic_page(
             " Download them as OPML, or get any of them by email."
         ),
         canonical=f"{site_url}topic/{topic.slug}/",
+        site_url=site_url,
         root="../../",
         generated=generated,
         index_dates=index_dates,
@@ -282,6 +287,7 @@ def render_index(
             " Download them as OPML, or get any of them by email."
         ),
         canonical=site_url,
+        site_url=site_url,
         root="",
         generated=generated,
         index_dates=index_dates,
@@ -316,6 +322,7 @@ def render_preview_page(
         title="RSS feed preview",
         description="A feed's latest posts, topics and languages.",
         canonical=f"{site_url}preview/",
+        site_url=site_url,
         root="../",
         generated=generated,
         index_dates=index_dates,
@@ -343,6 +350,7 @@ def render_review_page(
         title="Review proposals",
         description="Review proposed feeds one at a time.",
         canonical=f"{site_url}review/",
+        site_url=site_url,
         root="../",
         generated=generated,
         index_dates=index_dates,
@@ -365,6 +373,7 @@ def render_api_page(
         description="Use the feeds, topics, posts and search index from your own code: plain "
         "files on GitHub, no key and no server.",
         canonical=f"{site_url}{API_PAGE}",
+        site_url=site_url,
         root="../",
         generated=generated,
         index_dates=index_dates,
@@ -401,6 +410,7 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
             " they come from, HTTP caching, generators, hosting and why feeds fail."
         ),
         canonical=f"{site_url}{STATS_PAGE}",
+        site_url=site_url,
         root="../",
         generated=datetime.fromisoformat(s["generated"]),
         index_dates=s.get("indexed"),
