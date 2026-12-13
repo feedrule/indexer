@@ -43,6 +43,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help=f"most clusters (default {clusters.MAX_LEAVES})",
     )
     parser.add_argument(
+        "--sample",
+        type=int,
+        default=clusters.SAMPLE,
+        help=f"sentences embedded and clustered, picked at random (default {clusters.SAMPLE})",
+    )
+    parser.add_argument(
         "--deadline",
         type=float,
         default=clusters.DEADLINE_MINUTES,
@@ -61,8 +67,11 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 
 async def run(args: argparse.Namespace) -> int:
-    if args.min_size < 1 or args.max_leaves < 1 or args.deadline <= 0:
-        print("error: --min-size, --max-leaves and --deadline must be positive", file=sys.stderr)
+    if min(args.min_size, args.max_leaves, args.sample) < 1 or args.deadline <= 0:
+        print(
+            "error: --min-size, --max-leaves, --sample and --deadline must be positive",
+            file=sys.stderr,
+        )
         return 2
     try:
         keywords = load_config(args.sources).commoncrawl_exclude_keywords
@@ -86,6 +95,7 @@ async def run(args: argparse.Namespace) -> int:
             min_size=args.min_size,
             max_leaves=args.max_leaves,
             deadline_minutes=args.deadline,
+            sample=args.sample,
             progress=lambda line: print(line, flush=True),
         )
     except (OSError, SourceError, clusters.ClustersError) as exc:

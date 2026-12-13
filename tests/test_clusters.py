@@ -165,6 +165,7 @@ def test_build_writes_centres_metadata_and_a_readable_report(tmp_path: Path) -> 
         "abc123",
     )
     assert (meta["stopped"], meta["splits"], meta["settings"]["min_size"]) == (None, 2, 5)
+    assert meta["sentences_in_all"] == 37
     assert sum(meta["not_split"].values()) == 3
     assert all(c["not_split"] in meta["not_split"] for c in meta["clusters"])
     assert (meta["listed_feeds"], meta["rejected_feeds"]) == (8, 1)
@@ -198,7 +199,7 @@ def test_kmeans_centres_are_unit_rows() -> None:
 
 def test_clusters_command_defaults() -> None:
     args = parser().parse_args(["clusters", "--posts", "published"])
-    assert (args.min_size, args.max_leaves, args.deadline) == (30, 2000, 40)
+    assert (args.min_size, args.max_leaves, args.deadline, args.sample) == (30, 2000, 40, 100_000)
     assert (str(args.directory), str(args.proposals)) == ("data/clusters", "data/proposals")
     assert args.posts_commit is None
 
@@ -269,3 +270,30 @@ def test_a_halfs_top_words_leave_out_what_both_halves_say() -> None:
     assert "football" not in nfl + premier  # most of both halves say it: it names the parent
     assert (set(nfl), set(premier)) == ({"nfl", "draft", "season"}, {"league", "premier", "season"})
     assert nfl.index("season") == 2  # the nfl half's least typical word
+
+
+def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
+    found = Sentences()
+    for i in range(40):
+        found.add(f"https://{i % 4}.example/feed", [f"Post {i} about {TOPICS[i % 3]} today."])
+    seen: list[str] = []
+
+    def counting(texts: Sequence[str]) -> np.ndarray:
+        seen.extend(texts)
+        return fake_embed(texts)
+
+    (tmp_path / "m").write_bytes(b"m")
+    (tmp_path / "t").write_bytes(b"t")
+    build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "a", min_size=5, sample=25)
+    meta = json.loads((tmp_path / "a" / "posts.json").read_text(encoding="utf-8"))
+    assert (len(seen), meta["sentences"], meta["sentences_in_all"]) == (25, 25, 40)
+    assert sum(c["sentences"] for c in meta["clusters"]) == 25
+    first = sorted(seen)
+    seen.clear()
+    build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "b", min_size=5, sample=25)
+    assert sorted(seen) == first  # the same sample every time
+
+
+def test_embed_all_keeps_the_texts_order() -> None:
+    texts = ["a much longer text about cakes", "cats", "short cars"]
+    assert np.array_equal(clusters.embed_all(texts, fake_embed), fake_embed(texts))

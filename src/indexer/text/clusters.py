@@ -7,8 +7,9 @@ sources:
   `accept: false`), except those rejected as unsafe or with an excluded keyword
   (`[commoncrawl] exclude_keywords`) in their text, so none of that reaches the examples.
 
-Each distinct sentence is embedded once with MiniLM. The number of clusters is not chosen: it
-comes out of the data, by splitting in two (seeded, so the same sentences give the same clusters):
+A seeded sample of the distinct sentences (SAMPLE) is embedded with MiniLM. The number of
+clusters is not chosen: it comes out of the data, by splitting in two (seeded, so the same
+sentences give the same clusters):
 
 1. The vectors are centred (the mean vector removed, then unit length again): MiniLM's vectors
    share a common direction that makes every pair look alike.
@@ -71,7 +72,7 @@ MAX_SHARED_WORDS = 0.5  # a split is kept when the halves share less of their to
 MAX_LEAVES = 2000
 MAX_DEPTH = 25
 DEADLINE_MINUTES = 40  # clusters.yml's job stops at 60
-MAX_SENTENCES = 500_000  # the tree is built on a sample of this many; the rest join the leaves
+SAMPLE = 100_000  # sentences embedded and clustered (seeded sample): a few minutes of MiniLM
 FIT_SAMPLE = 20_000  # sentences a split is fitted on; the rest of the cluster is assigned
 DIP_SAMPLE = 4096  # projected sentences the dip test reads
 SPLIT_ITERATIONS = 20
@@ -161,7 +162,14 @@ def read_rejects(directory: Path, keywords: frozenset[str], into: Sentences) -> 
 
 
 def embed_all(texts: Sequence[str], embed: Embed) -> Matrix:
-    return np.vstack([embed(texts[i : i + BATCH]) for i in range(0, len(texts), BATCH)])
+    """The texts' vectors, in their order. They are embedded shortest first, so a batch pads
+    its texts to about their own length (the vectors are the same, sooner)."""
+    order = sorted(range(len(texts)), key=lambda i: (len(texts[i]), i))
+    by_length = [texts[i] for i in order]
+    vectors = np.vstack([embed(by_length[i : i + BATCH]) for i in range(0, len(texts), BATCH)])
+    out = np.empty_like(vectors)
+    out[order] = vectors
+    return out
 
 
 def kmeans(x: Matrix, k: int, seed: int = SEED, iterations: int = SPLIT_ITERATIONS) -> Matrix:
@@ -384,35 +392,35 @@ def build(
     min_size: int = MIN_SIZE,
     max_leaves: int = MAX_LEAVES,
     deadline_minutes: float = DEADLINE_MINUTES,
+    sample: int = SAMPLE,
     progress: Callable[[str], None] | None = None,
 ) -> int:
-    """Embed, cluster and write posts.npy, posts.json and posts.md to `directory`. Returns the
-    number of clusters. The deadline counts from the start, embedding included."""
+    """Embed a seeded sample of `sample` sentences, cluster them and write posts.npy,
+    posts.json and posts.md to `directory`. Returns the number of clusters. The deadline counts
+    from the start, embedding included."""
     deadline = time.monotonic() + deadline_minutes * 60
-    texts = sorted(sentences.feeds)
+    every = sorted(sentences.feeds)
+    picked = np.random.default_rng(SEED).permutation(len(every))[:sample]
+    texts = [every[i] for i in sorted(picked)]
     if len(texts) < 2 * min_size:
         raise ClustersError(f"{len(texts)} sentences: too few to cluster (at least {2 * min_size})")
+    if progress:
+        progress(f"embedding {len(texts)} of {len(every)} sentences")
     x = embed_all(texts, embed)
     xc = centred(x)
-    rng = np.random.default_rng(SEED)
-    sample = (
-        np.arange(len(texts))
-        if len(texts) <= MAX_SENTENCES
-        else np.sort(rng.choice(len(texts), MAX_SENTENCES, replace=False))
-    )
     if progress:
-        progress(f"{len(texts)} sentences embedded; splitting {len(sample)} of them")
+        progress("embedded; splitting")
     tree = grow(
-        xc[sample],
-        [words_of(texts[i]) for i in sample],
-        [sentences.feeds[texts[i]] for i in sample],
+        xc,
+        [words_of(t) for t in texts],
+        [sentences.feeds[t] for t in texts],
         min_size=min_size,
         max_leaves=max_leaves,
         deadline=deadline,
         progress=progress,
     )
-    leaf_centres = np.stack([_unit(xc[sample][rows].sum(0)) for rows in tree.leaves])
-    labels = assign(xc, refine(xc[sample], leaf_centres, REFINE_ITERATIONS))
+    leaf_centres = np.stack([_unit(xc[rows].sum(0)) for rows in tree.leaves])
+    labels = assign(xc, refine(xc, leaf_centres, REFINE_ITERATIONS))
     kept = np.unique(labels)  # a leaf the refinement emptied is dropped
     labels = np.searchsorted(kept, labels)
     why = [tree.why[j] for j in kept]
@@ -452,7 +460,7 @@ def build(
         "built_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "posts_commit": posts_commit,
         "sentences": len(texts),
-        "split_on": len(sample),
+        "sentences_in_all": len(every),
         "files": sentences.files,
         "files_with_posts": sentences.files_with_posts,
         "listed_feeds": len(sentences.listed),
@@ -467,7 +475,7 @@ def build(
             "max_leaves": max_leaves,
             "max_depth": MAX_DEPTH,
             "deadline_minutes": deadline_minutes,
-            "max_sentences": MAX_SENTENCES,
+            "sample": sample,
             "fit_sample": FIT_SAMPLE,
             "dip_sample": DIP_SAMPLE,
             "refine_iterations": REFINE_ITERATIONS,
