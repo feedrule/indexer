@@ -16,9 +16,9 @@ Written to data/clusters/ (the binaries branch holds them, see clusters.yml):
                  cluster first (20261214-010643-0001), and <slug> only a hint of the label
       cluster.yaml  id, label (the top word closest to the centre; may be edited by hand, then
                     label_by: hand), match (the similarity from which a sentence gets the label:
-                    the members' p10 at first), counts, nearest cluster, the members'
-                    similarity percentiles, top words, and sample sentences between each two
-                    neighbouring percentiles
+                    the members' p10 at first; may be edited by hand), counts, nearest
+                    cluster, the members' similarity percentiles, top words, and sample
+                    sentences between each two neighbouring percentiles
       centre.npy    the unit centre, 384 float16
     posts-NN.md  the same, for reading; largest first, in REPORT_PARTS files (posts-01.md to
                  posts-10.md) small enough to open
@@ -254,7 +254,7 @@ def build(
                 "label": label,
                 "label_by": "word",
                 "label_score": round(label_score, 3),
-                "match": {"similarity": spread["p10"], "from": "p10"},
+                "match": {"similarity": spread["p10"]},
                 "sentences": len(members),
                 "feeds": len(feeds),
                 "feeds_per_sentence": round(len(feeds) / max(1, len(members)), 3),

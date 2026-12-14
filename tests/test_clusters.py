@@ -191,7 +191,7 @@ def test_build_writes_a_folder_per_cluster_metadata_and_a_readable_report(
         spread = c["similarity"]
         assert list(spread) == ["min", "p5", "p10", "p25", "p50", "p75", "p90", "max"]
         assert list(spread.values()) == sorted(spread.values())
-        assert c["match"] == {"similarity": spread["p10"], "from": "p10"}
+        assert c["match"] == {"similarity": spread["p10"]}
         assert c["nearest"]["id"] in {f["id"] for f in found_clusters} - {c["id"]}
         assert list(c["samples"]) == [
             "p90-max",
