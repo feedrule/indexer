@@ -1,7 +1,7 @@
-# Clusters the sentences of recent posts (as many clusters as the data has) and pushes them to
-# the `binaries` branch (data/clusters/posts.{npy,json,md}). By hand only: experimental. The sentences are the post titles
-# and descriptions of the posts branch's files (written by publish.yml) and of the rejected
-# proposals on the proposals branch.
+# Clusters a random sample of the sentences of recent posts (input sample, 100,000 by default)
+# into 500 clusters and pushes them to the `binaries` branch (data/clusters/posts.{npy,json,md}).
+# By hand only: experimental. The sentences are the post titles and descriptions of the posts
+# branch's files (written by publish.yml) and of the rejected proposals on the proposals branch.
 #
 # The container reads checked-out files only: no database, no network, no token. The push to
 # binaries happens on the runner: it keeps the branch's other files, replaces data/clusters/, and
@@ -10,6 +10,11 @@ name: clusters
 
 on:
   workflow_dispatch:
+    inputs:
+      sample:
+        description: Sentences embedded and clustered, picked at random (the same ones each run)
+        type: number
+        default: 100000
 
 permissions:
   contents: write # to push the binaries branch
@@ -45,10 +50,13 @@ jobs:
         run: docker compose build clusters
 
       - name: Cluster
+        env:
+          SAMPLE: ${{ inputs.sample || 100000 }}
         run: |
           mkdir -p data/clusters data/proposals
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T clusters \
-            clusters --posts posts --posts-commit "$(git -C published rev-parse HEAD)"
+            clusters --posts posts --posts-commit "$(git -C published rev-parse HEAD)" \
+            --sample "$SAMPLE"
 
       - name: Push to the binaries branch
         env:
