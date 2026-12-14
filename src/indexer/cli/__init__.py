@@ -13,7 +13,7 @@ Commands, in pipeline order:
   train        train the proposal filter on the reviewed proposals (data/proposals/)
   review       apply a model's review (prompts/review-proposals.md) to a proposal file
   review-cycle Haiku reviews a proposal file, then Opus double-checks it; each pass pushed
-  clusters     cluster the sentences of recent posts (posts branch, rejected proposals)
+  clusters     cluster the sentences of recent posts (posts branch, rejected proposals) with k-means
   search-index build the sharded JSON search index from previews and posts (proof of concept)
 """
 
