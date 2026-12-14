@@ -162,8 +162,10 @@ def test_build_writes_centres_metadata_and_a_readable_report(tmp_path: Path) -> 
     stats = sorted((c["sentences"], c["feeds"], c["rejected_feeds"]) for c in meta["clusters"])
     assert stats == [(12, 3, 0), (12, 3, 1), (13, 3, 0)]  # one topic each; cars has the reject
     assert all(c["top_words"] for c in meta["clusters"])
-    report = (out / "posts.md").read_text(encoding="utf-8")
-    assert report.startswith("# 3 clusters of 37 sentences\n")
+    assert sorted(p.name for p in out.glob("*.md")) == ["posts-01.md", "posts-02.md", "posts-03.md"]
+    report = "".join((out / f"posts-0{i}.md").read_text(encoding="utf-8") for i in (1, 2, 3))
+    assert report.startswith("# 3 clusters of 37 sentences, part 1 of 3\n")
+    assert "[next](posts-02.md)" in report and "[previous](posts-02.md)" in report
     examples = [line for line in report.splitlines() if line.startswith("- ")]
     assert len(examples) == 3 * clusters.EXAMPLES
     assert all(line.startswith("- `") and line.endswith("`") for line in examples)
@@ -232,3 +234,25 @@ def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
 def test_embed_all_keeps_the_texts_order() -> None:
     texts = ["a much longer text about cakes", "cats", "short cars"]
     assert np.array_equal(clusters.embed_all(texts, fake_embed), fake_embed(texts))
+
+
+def test_the_report_comes_in_ten_parts_largest_first() -> None:
+    meta: dict[str, object] = {
+        "rows": 25,
+        "sentences": 25,
+        "listed_feeds": 1,
+        "files_with_posts": 1,
+        "files": 1,
+        "rejected_feeds": 0,
+        "built_at": "now",
+    }
+    found = [
+        {"sentences": j + 1, "feeds": 1, "rejected_feeds": 0, "top_words": [], "examples": []}
+        for j in range(25)
+    ]
+    parts = clusters.render(meta, found)  # type: ignore[arg-type]
+    assert len(parts) == clusters.REPORT_PARTS
+    headings = [line for part in parts for line in part.splitlines() if line.startswith("## ")]
+    assert headings == [f"## Cluster {j}" for j in range(24, -1, -1)]  # each once, largest first
+    assert "Clusters 1 to 2 by size. [next](posts-02.md)." in parts[0]
+    assert "Clusters 23 to 25 by size. [previous](posts-09.md)." in parts[-1]

@@ -1,8 +1,8 @@
 # Clusters a random sample of the sentences of recent posts (input sample, 100,000 by default)
 # into K clusters (input k, 500 by default) and pushes them to the `binaries` branch
-# (data/clusters/posts.{npy,json,md}). By hand only: experimental. The sentences are the post
-# titles and descriptions of the posts branch's files (written by publish.yml) and of the
-# rejected proposals on the proposals branch.
+# (data/clusters/posts.{npy,json} and the report, posts-01.md to posts-10.md). By hand only:
+# experimental. The sentences are the post titles and descriptions of the posts branch's files
+# (written by publish.yml) and of the rejected proposals on the proposals branch.
 #
 # The container reads checked-out files only: no database, no network, no token. The push to
 # binaries happens on the runner: it keeps the branch's other files, replaces data/clusters/, and
@@ -72,7 +72,7 @@ jobs:
           git worktree add -q --detach binaries FETCH_HEAD
           rm -rf binaries/data/clusters
           mkdir -p binaries/data/clusters
-          cp data/clusters/posts.npy data/clusters/posts.json data/clusters/posts.md \
+          cp data/clusters/posts.npy data/clusters/posts.json data/clusters/posts-*.md \
             binaries/data/clusters/
           cd binaries
           git checkout -q --orphan next

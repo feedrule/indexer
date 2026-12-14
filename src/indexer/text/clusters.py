@@ -13,10 +13,11 @@ Written to data/clusters/ (the binaries branch holds them, see clusters.yml):
 
     posts.npy   K x 384 cluster centres, unit length, float16 (as an embedding set's matrix)
     posts.json  how they were built, and per cluster: sentences, feeds, rejected feeds, top words
-    posts.md    per cluster: counts, top words and example sentences, for reading
+    posts-NN.md per cluster: counts, top words and example sentences, for reading; largest
+                first, in REPORT_PARTS files (posts-01.md to posts-10.md) small enough to open
 
 Feeds are counted per cluster, not just sentences: a cluster whose sentences come from one or
-two feeds says little about other feeds. Everything here is untrusted text: posts.md shows it in
+two feeds says little about other feeds. Everything here is untrusted text: the report shows it in
 code spans, one line each (no links, mentions or markup).
 """
 
@@ -35,7 +36,8 @@ from indexer.sources import SourceError, proposal_documents
 from indexer.text.embeddings import BATCH, MODEL_NAME, Embed, sha256
 
 CLUSTERS_DIR = Path("data/clusters")
-NAME = "posts"  # posts.npy, posts.json, posts.md
+NAME = "posts"  # posts.npy, posts.json, posts-01.md ...
+REPORT_PARTS = 10
 K = 500
 SEED = 0
 ITERATIONS = 40
@@ -197,7 +199,7 @@ def build(
     sample: int = SAMPLE,
 ) -> int:
     """Embed a seeded sample of `sample` sentences, cluster them and write posts.npy,
-    posts.json and posts.md to `directory`. Returns the number of sentences clustered."""
+    posts.json and posts-NN.md to `directory`. Returns the number of sentences clustered."""
     every = sorted(sentences.feeds)
     picked = np.random.default_rng(SEED).permutation(len(every))[:sample]
     texts = [every[i] for i in sorted(picked)]
@@ -246,21 +248,48 @@ def build(
         "clusters": [{key: c[key] for key in c if key != "examples"} for c in clusters],
     }
     (directory / f"{NAME}.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    (directory / f"{NAME}.md").write_text(render(meta, clusters), encoding="utf-8")
+    parts = render(meta, clusters)
+    for i, part in enumerate(parts, 1):
+        (directory / f"{NAME}-{i:02d}.md").write_text(part, encoding="utf-8")
     return len(texts)
 
 
-def render(meta: dict[str, object], clusters: list[dict[str, object]]) -> str:
+def render(meta: dict[str, object], clusters: list[dict[str, object]]) -> list[str]:
+    """The report, largest cluster first, in REPORT_PARTS parts (fewer for fewer clusters)."""
+    order = sorted(range(len(clusters)), key=lambda j: (-int(str(clusters[j]["sentences"])), j))
+    count = max(1, min(REPORT_PARTS, len(order)))
+    bounds = [i * len(order) // count for i in range(count + 1)]  # parts differ by 1 at most
+    return [
+        _render_part(meta, clusters, order[bounds[i] : bounds[i + 1]], i, count, bounds[i])
+        for i in range(count)
+    ]
+
+
+def _render_part(
+    meta: dict[str, object],
+    clusters: list[dict[str, object]],
+    order: list[int],
+    index: int,
+    parts: int,
+    start: int,
+) -> str:
+    links = [
+        f"[{label}]({NAME}-{n + 1:02d}.md)"
+        for label, n in (("previous", index - 1), ("next", index + 1))
+        if 0 <= n < parts
+    ]
     lines = [
-        f"# {meta['rows']} clusters of {meta['sentences']} sentences",
+        f"# {meta['rows']} clusters of {meta['sentences']} sentences, part {index + 1} of {parts}",
         "",
         f"From the recent posts of {meta['listed_feeds']} listed feeds (posts files with posts:"
         f" {meta['files_with_posts']} of {meta['files']}) and {meta['rejected_feeds']}"
         f" rejected proposals. Built {meta['built_at']}. Largest first; examples are the"
         " sentences closest to the centre. Untrusted text.",
         "",
+        f"Clusters {start + 1} to {start + len(order)} by size."
+        + (f" {', '.join(links).capitalize()}." if links else ""),
+        "",
     ]
-    order = sorted(range(len(clusters)), key=lambda j: (-int(str(clusters[j]["sentences"])), j))
     for j in order:
         c = clusters[j]
         words = c["top_words"]
