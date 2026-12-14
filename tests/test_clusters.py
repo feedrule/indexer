@@ -183,11 +183,7 @@ def test_build_writes_a_folder_per_cluster_metadata_and_a_readable_report(
     assert stats == [("cats", 13, 3, 0), ("cakes", 12, 3, 0), ("cars", 12, 3, 1)]
     for c in found_clusters:
         best = max(c["top_words"], key=lambda w: w["similarity"])  # the label: closest top word
-        assert (c["label"], c["label_score"], c["label_by"]) == (
-            best["word"],
-            best["similarity"],
-            "word",
-        )
+        assert c["label"] == best["word"]
         spread = c["similarity"]
         assert list(spread) == ["min", "p5", "p10", "p25", "p50", "p75", "p90", "max"]
         assert list(spread.values()) == sorted(spread.values())
@@ -323,7 +319,6 @@ def test_the_report_comes_in_ten_parts_in_order() -> None:
         {
             "id": f"id-{j}",
             "label": "x",
-            "label_score": 0.5,
             "match": {"similarity": 0.4},
             "sentences": 25 - j,
             "feeds": 1,

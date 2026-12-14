@@ -14,9 +14,9 @@ Written to data/clusters/ (the binaries branch holds them, see clusters.yml):
     posts.json   how they were built: model hashes, posts commit, sample, K, date
     <id>-<slug>/ one folder per cluster; <id> is the build's UTC start and a counter, largest
                  cluster first (20261214-010643-0001), and <slug> only a hint of the label
-      cluster.yaml  id, label (the top word closest to the centre; may be edited by hand, then
-                    label_by: hand), match (the similarity from which a sentence gets the label:
-                    the members' p10 at first; may be edited by hand), counts, nearest
+      cluster.yaml  id, label (the top word closest to the centre at first; may be edited by
+                    hand), match (the similarity from which a sentence gets the label: the
+                    members' p10 at first; may be edited by hand), counts, nearest
                     cluster, the members' similarity percentiles, top words, and sample
                     sentences between each two neighbouring percentiles
       centre.npy    the unit centre, 384 float16
@@ -245,15 +245,13 @@ def build(
         members = np.flatnonzero(labels == j)
         feeds = set().union(*(sentences.feeds[texts[i]] for i in members))
         scored = [(w, float(word_vectors[w] @ centres[j])) for w in words[j]]
-        label, label_score = max(scored, key=lambda ws: ws[1], default=("", 0.0))
+        label = max(scored, key=lambda ws: ws[1], default=("", 0.0))[0]
         spread = _percentiles(similarity[members])
         nearest = int(np.argmax(between[j]))
         clusters.append(
             {
                 "id": ids[j],
                 "label": label,
-                "label_by": "word",
-                "label_score": round(label_score, 3),
                 "match": {"similarity": spread["p10"]},
                 "sentences": len(members),
                 "feeds": len(feeds),
@@ -406,7 +404,7 @@ def _render_part(
             f"## {c['id']} {_code(c['label'])}",
             "",
             f"{c['sentences']} sentences, {c['feeds']} feeds, {c['rejected_feeds']} of them"
-            f" rejected. Label score {c['label_score']}, match from {c['match']['similarity']}."
+            f" rejected. Match from {c['match']['similarity']}."
             f" Nearest cluster {nearest['id']} ({nearest['similarity']}).",
             "",
             "Top words: "
