@@ -17,8 +17,8 @@ Written to data/clusters/ (the binaries branch holds them, see clusters.yml):
       cluster.yaml  id, label (the top word closest to the centre at first; may be edited by
                     hand), match (the similarity from which a sentence gets the label: the
                     members' p10 at first; may be edited by hand), counts, nearest
-                    cluster, the members' similarity percentiles, top words, and sample
-                    sentences between each two neighbouring percentiles
+                    cluster, the members' similarity percentiles, and sample sentences
+                    between each two neighbouring percentiles
       centre.npy    the unit centre, 384 float16
     posts-NN.md  the same, for reading; largest first, in REPORT_PARTS files (posts-01.md to
                  posts-10.md) small enough to open
@@ -259,7 +259,6 @@ def build(
                 "rejected_feeds": len(feeds & sentences.rejected),
                 "nearest": {"id": ids[nearest], "similarity": round(float(between[j, nearest]), 3)},
                 "similarity": spread,
-                "top_words": [{"word": w, "similarity": round(s, 3)} for w, s in scored],
                 "samples": _samples(texts, x, members, similarity[members], spread, j),
             }
         )
@@ -406,9 +405,6 @@ def _render_part(
             f"{c['sentences']} sentences, {c['feeds']} feeds, {c['rejected_feeds']} of them"
             f" rejected. Match from {c['match']['similarity']}."
             f" Nearest cluster {nearest['id']} ({nearest['similarity']}).",
-            "",
-            "Top words: "
-            + ", ".join(f"{_code(w['word'])} {w['similarity']}" for w in c["top_words"]),
             "",
         ]
         for band, picks in c["samples"].items():
