@@ -25,8 +25,21 @@ only in the database, are lost for good.
 ## Clusters (experimental)
 
 `clusters.yml` groups the sentences of recent posts into clusters, for future spam detection.
-Nothing uses the output yet. It is pushed to the `binaries` branch. To look at it:
+Nothing uses the output yet. Each run pushes a new branch named after its start,
+`clusters-<yyyymmdd-HHMMSS>`, which holds `data/clusters/`: one folder per cluster (its
+`cluster.yaml` and centre), the run's description and a report to read.
+
+The `clusters` branch keeps the clusters chosen by hand. It is never force-pushed, so hand edits
+to a cluster (its label, or the similarity from which a sentence gets it) keep their history.
+Copy the folders worth keeping from a run's branch, then delete that branch:
 
 ```sh
-git fetch origin binaries && git checkout origin/binaries -- data/clusters
+git fetch origin clusters-20261214-010643
+git switch clusters  # the first time: git switch --orphan clusters
+git checkout FETCH_HEAD -- data/clusters/20261214-010643-0001-vibe-coding
+git commit -m "Clusters: vibe coding" && git push
+git push origin --delete clusters-20261214-010643
 ```
+
+A cluster's id is the run's start and a counter, so clusters from different runs never collide,
+but the same topic can come from two runs: keep it from one.

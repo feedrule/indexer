@@ -55,7 +55,8 @@ There is no other backend server.
 - `cleanup` deletes rows and columns from the database that are no longer needed.
 - `clusters` An experimental pipeline that maps the sentences of recent posts (posts branch and
   rejected proposals) into meaning vectors using MiniLM, groups them into 500 unsupervised
-  clusters, and publishes the results on the "binaries" branch. The output is not used yet.
+  clusters, and pushes them to a new `clusters-<timestamp>` branch. The clusters worth keeping
+  are copied by hand into the `clusters` branch, never force-pushed. The output is not used yet.
 - `embeddings` maps every topic in `topics.txt` into a meaning vector and saves them all in `topics.npy`.
 - `undo` un-indexes feeds that should not have been added (a URL still in a source comes back).
 

@@ -1,13 +1,14 @@
 # Clusters a random sample of the sentences of recent posts (input sample, 100,000 by default)
-# into K clusters (input k, 500 by default) and pushes them to the `binaries` branch
-# (data/clusters/: posts.json, a folder per cluster, and the report in posts-01.md to
-# posts-10.md). By hand only: experimental. The sentences are the post titles and descriptions
+# into K clusters (input k, 500 by default) and pushes them to a new branch,
+# clusters-<yyyymmdd-HHMMSS> (the build's UTC start, the prefix of every cluster id in it):
+# data/clusters/ with posts.json, a folder per cluster, and the report in posts-01.md to
+# posts-10.md. The clusters worth keeping are copied by hand into the `clusters` branch
+# (develop/06-maintenance.md). By hand only: experimental. The sentences are the post titles and descriptions
 # of the posts branch's files (written by publish.yml) and of the rejected proposals on the
 # proposals branch.
 #
-# The container reads checked-out files only: no database, no network, no token. The push to
-# binaries happens on the runner: it keeps the branch's other files, replaces data/clusters/, and
-# force-pushes the result as one new commit (the branch has no history).
+# The container reads checked-out files only: no database, no network, no token. The push
+# happens on the runner: one orphan commit on a branch that did not exist (never a force-push).
 name: clusters
 
 on:
@@ -23,10 +24,10 @@ on:
         default: 500
 
 permissions:
-  contents: write # to push the binaries branch
+  contents: write # to push the run's branch
 
 concurrency:
-  group: binaries # shared with train.yml: both force-push the binaries branch, keeping the other's files
+  group: clusters
   cancel-in-progress: false
 
 jobs:
@@ -65,19 +66,20 @@ jobs:
             clusters --posts posts --posts-commit "$(git -C published rev-parse HEAD)" \
             --sample "$SAMPLE" -k "$K"
 
-      - name: Push to the binaries branch
+      - name: Push to a new branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch -q --depth 1 origin binaries
-          git worktree add -q --detach binaries FETCH_HEAD
-          rm -rf binaries/data/clusters
-          mkdir -p binaries/data/clusters
-          cp -R data/clusters/. binaries/data/clusters/
-          cd binaries
-          git checkout -q --orphan next
+          built="$(jq -r .built_at data/clusters/posts.json)"
+          branch="clusters-$(date -u -d "$built" +%Y%m%d-%H%M%S)"
+          git init -q -b "$branch" run
+          mkdir -p run/data/clusters
+          cp -R data/clusters/. run/data/clusters/
+          cd run
           git add -A
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -q -m "Cluster the sentences of recent posts, $(date -u +%F)"
-          git push --force -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" next:binaries
+              commit -q -m "Cluster the sentences of recent posts, $built"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "$branch:refs/heads/$branch"
+          echo "Pushed $branch"
