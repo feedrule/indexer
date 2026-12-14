@@ -1,5 +1,6 @@
 """indexer clusters: cluster the sentences of recent posts (the posts branch's and the rejected
-proposals') into data/clusters/posts.{npy,json,md} with MiniLM and k-means."""
+proposals') into data/clusters/ (posts.json, a folder per cluster, posts-NN.md) with MiniLM and
+k-means."""
 
 import argparse
 import sys
@@ -78,9 +79,5 @@ async def run(args: argparse.Namespace) -> int:
     except (OSError, SourceError, clusters.ClustersError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    out = args.directory / clusters.NAME
-    print(
-        f"{count} of {len(sentences.feeds)} sentences in {args.k} clusters:"
-        f" {out}.npy, .json and .md"
-    )
+    print(f"{count} of {len(sentences.feeds)} sentences in {args.k} clusters, in {args.directory}")
     return 0

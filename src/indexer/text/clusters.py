@@ -11,10 +11,17 @@ A seeded sample of the distinct sentences (SAMPLE) is embedded with MiniLM, then
 k-means (seeded, so the same sentences give the same clusters) groups them into K clusters.
 Written to data/clusters/ (the binaries branch holds them, see clusters.yml):
 
-    posts.npy   K x 384 cluster centres, unit length, float16 (as an embedding set's matrix)
-    posts.json  how they were built, and per cluster: sentences, feeds, rejected feeds, top words
-    posts-NN.md per cluster: counts, top words and example sentences, for reading; largest
-                first, in REPORT_PARTS files (posts-01.md to posts-10.md) small enough to open
+    posts.json   how they were built: model hashes, posts commit, sample, K, date
+    <id>-<slug>/ one folder per cluster; <id> is the build's UTC start and a counter, largest
+                 cluster first (20261214-010643-0001), and <slug> only a hint of the label
+      cluster.yaml  id, label (the top word closest to the centre; may be edited by hand, then
+                    label_by: hand), match (the similarity from which a sentence gets the label:
+                    the members' p10 at first), counts, nearest cluster, the members'
+                    similarity percentiles, top words, and sample sentences between each two
+                    neighbouring percentiles
+      centre.npy    the unit centre, 384 float16
+    posts-NN.md  the same, for reading; largest first, in REPORT_PARTS files (posts-01.md to
+                 posts-10.md) small enough to open
 
 Feeds are counted per cluster, not just sentences: a cluster whose sentences come from one or
 two feeds says little about other feeds. Everything here is untrusted text: the report shows it in
@@ -23,20 +30,23 @@ code spans, one line each (no links, mentions or markup).
 
 import json
 import re
+import unicodedata
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import yaml
 
 from indexer.sources import SourceError, proposal_documents
 from indexer.text.embeddings import BATCH, MODEL_NAME, Embed, sha256
 
 CLUSTERS_DIR = Path("data/clusters")
-NAME = "posts"  # posts.npy, posts.json, posts-01.md ...
+NAME = "posts"  # posts.json, posts-01.md ...
 REPORT_PARTS = 10
 K = 500
 SEED = 0
@@ -44,7 +54,11 @@ ITERATIONS = 40
 MIN_WORDS = 3  # shorter sentences ("Here they are.") carry no topic
 MIN_SENTENCES_PER_CLUSTER = 10  # refuse to build K clusters from fewer than K x this sentences
 SAMPLE = 100_000  # sentences embedded and clustered (seeded sample): a few minutes of MiniLM
-EXAMPLES = 6
+PERCENTILES = (5, 10, 25, 50, 75, 90)  # of the members' similarity to the centre
+SAMPLES_PER_BAND = 3  # sentences shown between each two neighbouring percentiles
+NEAR_DUPLICATE = 0.95  # a sample this close to one already picked is skipped
+SLUG_LENGTH = 40  # of the label in a cluster's folder name
+LINE_LENGTH = 300  # characters kept of a sample sentence
 TOP_WORDS = 10
 _STOP_WORDS = (  # left out of a cluster's top words
     "a an the and or but of to in on for with at by from as is are was were be been it its this"
@@ -197,9 +211,13 @@ def build(
     k: int = K,
     posts_commit: str | None = None,
     sample: int = SAMPLE,
+    now: datetime | None = None,
 ) -> int:
-    """Embed a seeded sample of `sample` sentences, cluster them and write posts.npy,
-    posts.json and posts-NN.md to `directory`. Returns the number of sentences clustered."""
+    """Embed a seeded sample of `sample` sentences, cluster them and write posts.json, one folder
+    per cluster and posts-NN.md to `directory`. Returns the number of sentences clustered."""
+    started = now or datetime.now(UTC)
+    if directory.is_dir() and any(p.is_dir() for p in directory.iterdir()):
+        raise ClustersError(f"{directory} already holds clusters: write to an empty directory")
     every = sorted(sentences.feeds)
     picked = np.random.default_rng(SEED).permutation(len(every))[:sample]
     texts = [every[i] for i in sorted(picked)]
@@ -213,31 +231,55 @@ def build(
     labels = assign(x, centres)
     similarity = (x * centres[labels]).sum(1)
     words = top_words(texts, labels, k)
+    vocabulary = sorted({w for ws in words for w in ws})
+    word_vectors = dict(zip(vocabulary, embed_all(vocabulary, embed), strict=True))
+    between = centres @ centres.T
+    np.fill_diagonal(between, -np.inf)
+    sizes = np.bincount(labels, minlength=k)
+    order = sorted(range(k), key=lambda j: (-sizes[j], j))  # the counter: largest first
+    stamp = started.strftime("%Y%m%d-%H%M%S")
+    width = max(4, len(str(k)))
+    ids = {j: f"{stamp}-{n:0{width}d}" for n, j in enumerate(order, 1)}
     clusters = []
-    for j in range(k):
+    for j in order:
         members = np.flatnonzero(labels == j)
         feeds = set().union(*(sentences.feeds[texts[i]] for i in members))
-        best = members[np.argsort(-similarity[members], kind="stable")][:EXAMPLES]
+        scored = [(w, float(word_vectors[w] @ centres[j])) for w in words[j]]
+        label, label_score = max(scored, key=lambda ws: ws[1], default=("", 0.0))
+        spread = _percentiles(similarity[members])
+        nearest = int(np.argmax(between[j]))
         clusters.append(
             {
+                "id": ids[j],
+                "label": label,
+                "label_by": "word",
+                "label_score": round(label_score, 3),
+                "match": {"similarity": spread["p10"], "from": "p10"},
                 "sentences": len(members),
                 "feeds": len(feeds),
+                "feeds_per_sentence": round(len(feeds) / max(1, len(members)), 3),
                 "rejected_feeds": len(feeds & sentences.rejected),
-                "top_words": words[j],
-                "examples": [texts[i] for i in best],
+                "nearest": {"id": ids[nearest], "similarity": round(float(between[j, nearest]), 3)},
+                "similarity": spread,
+                "top_words": [{"word": w, "similarity": round(s, 3)} for w, s in scored],
+                "samples": _samples(texts, x, members, similarity[members], spread, j),
             }
         )
     directory.mkdir(parents=True, exist_ok=True)
-    np.save(directory / f"{NAME}.npy", centres.astype(np.float16))
+    for j, c in zip(order, clusters, strict=True):
+        folder = directory / folder_name(str(c["id"]), str(c["label"]))
+        folder.mkdir()
+        (folder / "cluster.yaml").write_text(_dump(c), encoding="utf-8")
+        np.save(folder / "centre.npy", centres[j].astype(np.float16))
     meta = {
-        "rows": k,
+        "clusters": k,
         "dim": int(centres.shape[1]),
         "dtype": "float16",
         "model": MODEL_NAME,
         "model_sha256": sha256(model),
         "tokenizer_sha256": sha256(tokenizer),
         "seed": SEED,
-        "built_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "built_at": started.isoformat(timespec="seconds"),
         "posts_commit": posts_commit,
         "sentences": len(texts),
         "sentences_in_all": len(every),
@@ -245,33 +287,99 @@ def build(
         "files_with_posts": sentences.files_with_posts,
         "listed_feeds": len(sentences.listed),
         "rejected_feeds": len(sentences.rejected),
-        "clusters": [{key: c[key] for key in c if key != "examples"} for c in clusters],
     }
     (directory / f"{NAME}.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    parts = render(meta, clusters)
-    for i, part in enumerate(parts, 1):
+    for i, part in enumerate(render(meta, clusters), 1):
         (directory / f"{NAME}-{i:02d}.md").write_text(part, encoding="utf-8")
     return len(texts)
 
 
-def render(meta: dict[str, object], clusters: list[dict[str, object]]) -> list[str]:
-    """The report, largest cluster first, in REPORT_PARTS parts (fewer for fewer clusters)."""
-    order = sorted(range(len(clusters)), key=lambda j: (-int(str(clusters[j]["sentences"])), j))
-    count = max(1, min(REPORT_PARTS, len(order)))
-    bounds = [i * len(order) // count for i in range(count + 1)]  # parts differ by 1 at most
+def _percentiles(similarity: npt.NDArray[np.float32]) -> dict[str, float]:
+    """The members' similarity to the centre: min, the PERCENTILES and max, rounded."""
+    values = np.percentile(similarity, [0, *PERCENTILES, 100])
+    names = ["min", *(f"p{p}" for p in PERCENTILES), "max"]
+    return {name: round(float(v), 3) for name, v in zip(names, values, strict=True)}
+
+
+def _samples(
+    texts: Sequence[str],
+    x: Matrix,
+    members: npt.NDArray[np.intp],
+    similarity: npt.NDArray[np.float32],
+    spread: dict[str, float],
+    seed: int,
+) -> dict[str, list[dict[str, object]]]:
+    """Up to SAMPLES_PER_BAND members picked at random (seeded) between each two neighbouring
+    percentiles, closest band first. A sentence within NEAR_DUPLICATE of one already picked
+    is skipped, so a band shows different sentences."""
+    rng = np.random.default_rng([SEED, seed])
+    names, edges = list(spread), list(spread.values())
+    picked: list[int] = []
+    out: dict[str, list[dict[str, object]]] = {}
+    for b in range(len(edges) - 2, -1, -1):  # p90-max first, min-p5 last
+        low, high = edges[b], edges[b + 1]
+        rounded = np.round(similarity, 3)
+        inside = (rounded >= low) & ((rounded < high) | (b == len(edges) - 2))
+        band: list[tuple[float, str]] = []
+        for i in rng.permutation(np.flatnonzero(inside)):
+            if len(band) == SAMPLES_PER_BAND:
+                break
+            row = members[i]
+            if picked and float(np.max(x[picked] @ x[row])) > NEAR_DUPLICATE:
+                continue
+            picked.append(int(row))
+            band.append((float(similarity[i]), texts[row]))
+        out[f"{names[b]}-{names[b + 1]}"] = [
+            {"similarity": round(s, 3), "text": _line(t)} for s, t in sorted(band, reverse=True)
+        ]
+    return out
+
+
+def folder_name(cluster_id: str, label: str) -> str:
+    """The cluster's folder: its id, then the label as a hint (a-z, 0-9 and dashes only, accents
+    dropped, at most SLUG_LENGTH characters), or the id alone when nothing of the label is left.
+    The id inside cluster.yaml is what counts; the name may go stale after a relabel."""
+    folded = unicodedata.normalize("NFKD", label).encode("ascii", "ignore").decode().lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", folded).strip("-")[:SLUG_LENGTH].rstrip("-")
+    return f"{cluster_id}-{slug}" if slug else cluster_id
+
+
+class _Dumper(yaml.SafeDumper):
+    """safe_dump's writer, with nested lists indented under their key and never an alias."""
+
+    def increase_indent(self, flow: bool = False, indentless: bool = False) -> None:
+        super().increase_indent(flow, False)
+
+    def ignore_aliases(self, data: Any) -> bool:
+        return True
+
+
+def _dump(cluster: dict[str, object]) -> str:
+    """cluster.yaml: block style, keys in order, text as is and one line per value. safe_dump
+    quotes whatever YAML would otherwise read as something else."""
+    return yaml.dump(
+        cluster,
+        Dumper=_Dumper,
+        default_flow_style=False,
+        sort_keys=False,
+        allow_unicode=True,
+        width=1_000_000,
+    )
+
+
+def render(meta: dict[str, object], clusters: list[dict[str, Any]]) -> list[str]:
+    """The report, clusters in the order given (largest first), in REPORT_PARTS parts (fewer
+    for fewer clusters)."""
+    count = max(1, min(REPORT_PARTS, len(clusters)))
+    bounds = [i * len(clusters) // count for i in range(count + 1)]  # parts differ by 1 at most
     return [
-        _render_part(meta, clusters, order[bounds[i] : bounds[i + 1]], i, count, bounds[i])
+        _render_part(meta, clusters[bounds[i] : bounds[i + 1]], i, count, bounds[i])
         for i in range(count)
     ]
 
 
 def _render_part(
-    meta: dict[str, object],
-    clusters: list[dict[str, object]],
-    order: list[int],
-    index: int,
-    parts: int,
-    start: int,
+    meta: dict[str, object], clusters: list[dict[str, Any]], index: int, parts: int, start: int
 ) -> str:
     links = [
         f"[{label}]({NAME}-{n + 1:02d}.md)"
@@ -279,36 +387,44 @@ def _render_part(
         if 0 <= n < parts
     ]
     lines = [
-        f"# {meta['rows']} clusters of {meta['sentences']} sentences, part {index + 1} of {parts}",
+        f"# {meta['clusters']} clusters of {meta['sentences']} sentences,"
+        f" part {index + 1} of {parts}",
         "",
         f"From the recent posts of {meta['listed_feeds']} listed feeds (posts files with posts:"
         f" {meta['files_with_posts']} of {meta['files']}) and {meta['rejected_feeds']}"
-        f" rejected proposals. Built {meta['built_at']}. Largest first; examples are the"
-        " sentences closest to the centre. Untrusted text.",
+        f" rejected proposals. Built {meta['built_at']}. Largest first; the label is the top"
+        " word closest to the centre; samples are picked between percentiles of the members'"
+        " similarity to the centre, closest first. Untrusted text.",
         "",
-        f"Clusters {start + 1} to {start + len(order)} by size."
+        f"Clusters {start + 1} to {start + len(clusters)} by size."
         + (f" {', '.join(links).capitalize()}." if links else ""),
         "",
     ]
-    for j in order:
-        c = clusters[j]
-        words = c["top_words"]
-        examples = c["examples"]
-        assert isinstance(words, list) and isinstance(examples, list)
+    for c in clusters:
+        nearest = c["nearest"]
         lines += [
-            f"## Cluster {j}",
+            f"## {c['id']} {_code(c['label'])}",
             "",
             f"{c['sentences']} sentences, {c['feeds']} feeds, {c['rejected_feeds']} of them"
-            f" rejected. Top words: {', '.join(_code(w) for w in words)}",
+            f" rejected. Label score {c['label_score']}, match from {c['match']['similarity']}."
+            f" Nearest cluster {nearest['id']} ({nearest['similarity']}).",
             "",
-            *(f"- {_code(e)}" for e in examples),
+            "Top words: "
+            + ", ".join(f"{_code(w['word'])} {w['similarity']}" for w in c["top_words"]),
             "",
         ]
+        for band, picks in c["samples"].items():
+            lines += [f"- {band} {p['similarity']} {_code(p['text'])}" for p in picks]
+        lines.append("")
     return "\n".join(lines)
+
+
+def _line(text: str) -> str:
+    """Untrusted text as one printable line of at most LINE_LENGTH characters."""
+    one_line = " ".join(text.split())  # newlines and tabs become spaces first
+    return "".join(c for c in one_line if c.isprintable())[:LINE_LENGTH]
 
 
 def _code(text: str) -> str:
     """Untrusted text as one inline code span: printable, one line, no backticks."""
-    one_line = " ".join(text.split())  # newlines and tabs become spaces first
-    clean = "".join(c for c in one_line if c.isprintable()).replace("`", "'")
-    return f"`{clean[:200]}`"
+    return f"`{_line(text).replace('`', "'")[:200]}`"

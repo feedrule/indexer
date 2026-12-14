@@ -2,10 +2,13 @@
 
 import json
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
+import yaml
 
 from indexer.cli import parser
 from indexer.text import clusters
@@ -128,7 +131,19 @@ recent_posts:
     ]
 
 
-def test_build_writes_centres_metadata_and_a_readable_report(tmp_path: Path) -> None:
+NOW = datetime(2026, 12, 14, 1, 6, 43, tzinfo=UTC)
+
+
+def read_clusters(out: Path) -> list[dict[str, Any]]:
+    return [
+        yaml.safe_load((f / "cluster.yaml").read_text(encoding="utf-8"))
+        for f in sorted(p for p in out.iterdir() if p.is_dir())
+    ]
+
+
+def test_build_writes_a_folder_per_cluster_metadata_and_a_readable_report(
+    tmp_path: Path,
+) -> None:
     found = Sentences()
     for i in range(12):
         for topic in TOPICS:
@@ -144,34 +159,91 @@ def test_build_writes_centres_metadata_and_a_readable_report(tmp_path: Path) -> 
     tokenizer.write_bytes(b"tokenizer")
     out = tmp_path / "clusters"
 
-    count = build(found, fake_embed, model, tokenizer, out, k=3, posts_commit="abc123")
+    count = build(found, fake_embed, model, tokenizer, out, k=3, posts_commit="abc123", now=NOW)
 
     assert count == 37
-    centres = np.load(out / "posts.npy")
-    assert centres.shape == (3, 8) and centres.dtype == np.float16
-    assert np.allclose(np.linalg.norm(centres.astype(np.float32), axis=1), 1, atol=1e-2)
     meta = json.loads((out / "posts.json").read_text(encoding="utf-8"))
-    assert (meta["rows"], meta["dim"], meta["sentences"], meta["posts_commit"]) == (
+    assert (meta["clusters"], meta["dim"], meta["sentences"], meta["posts_commit"]) == (
         3,
         8,
         37,
         "abc123",
     )
-    assert meta["sentences_in_all"] == 37
+    assert (meta["sentences_in_all"], meta["built_at"]) == (37, "2026-12-14T01:06:43+00:00")
     assert (meta["listed_feeds"], meta["rejected_feeds"]) == (8, 1)
-    stats = sorted((c["sentences"], c["feeds"], c["rejected_feeds"]) for c in meta["clusters"])
-    assert stats == [(12, 3, 0), (12, 3, 1), (13, 3, 0)]  # one topic each; cars has the reject
-    assert all(c["top_words"] for c in meta["clusters"])
+    folders = sorted(p.name for p in out.iterdir() if p.is_dir())
+    assert folders == [
+        "20261214-010643-0001-cats",
+        "20261214-010643-0002-cakes",
+        "20261214-010643-0003-cars",
+    ]
+    found_clusters = read_clusters(out)
+    assert [c["id"] for c in found_clusters] == [f[:20] for f in folders]
+    stats = [(c["label"], c["sentences"], c["feeds"], c["rejected_feeds"]) for c in found_clusters]
+    assert stats == [("cats", 13, 3, 0), ("cakes", 12, 3, 0), ("cars", 12, 3, 1)]
+    for c in found_clusters:
+        best = max(c["top_words"], key=lambda w: w["similarity"])  # the label: closest top word
+        assert (c["label"], c["label_score"], c["label_by"]) == (
+            best["word"],
+            best["similarity"],
+            "word",
+        )
+        spread = c["similarity"]
+        assert list(spread) == ["min", "p5", "p10", "p25", "p50", "p75", "p90", "max"]
+        assert list(spread.values()) == sorted(spread.values())
+        assert c["match"] == {"similarity": spread["p10"], "from": "p10"}
+        assert c["nearest"]["id"] in {f["id"] for f in found_clusters} - {c["id"]}
+        assert list(c["samples"]) == [
+            "p90-max",
+            "p75-p90",
+            "p50-p75",
+            "p25-p50",
+            "p10-p25",
+            "p5-p10",
+            "min-p5",
+        ]
+        picks = [p for band in c["samples"].values() for p in band]
+        assert picks and all(len(band) <= 3 for band in c["samples"].values())
+        assert all(spread["min"] <= p["similarity"] <= spread["max"] for p in picks)
+        centre = np.load(out / next(f for f in folders if f.startswith(c["id"])) / "centre.npy")
+        assert centre.shape == (8,) and centre.dtype == np.float16
+        assert abs(np.linalg.norm(centre.astype(np.float32)) - 1) < 1e-2
     assert sorted(p.name for p in out.glob("*.md")) == ["posts-01.md", "posts-02.md", "posts-03.md"]
     report = "".join((out / f"posts-0{i}.md").read_text(encoding="utf-8") for i in (1, 2, 3))
     assert report.startswith("# 3 clusters of 37 sentences, part 1 of 3\n")
+    assert "## 20261214-010643-0001 `cats`" in report
     assert "[next](posts-02.md)" in report and "[previous](posts-02.md)" in report
-    examples = [line for line in report.splitlines() if line.startswith("- ")]
-    assert len(examples) == 3 * clusters.EXAMPLES
-    assert all(line.startswith("- `") and line.endswith("`") for line in examples)
+    samples = [line for line in report.splitlines() if line.startswith("- ")]
+    assert samples and all(line.endswith("`") and line.count("`") == 2 for line in samples)
     # the same input gives the same clusters
-    build(found, fake_embed, model, tokenizer, tmp_path / "again", k=3)
-    assert (tmp_path / "again" / "posts.npy").read_bytes() == (out / "posts.npy").read_bytes()
+    build(found, fake_embed, model, tokenizer, tmp_path / "again", k=3, now=NOW)
+    assert read_clusters(tmp_path / "again") == found_clusters
+    for f in folders:
+        again = (tmp_path / "again" / f / "centre.npy").read_bytes()
+        assert again == (out / f / "centre.npy").read_bytes()
+    with pytest.raises(ClustersError, match="already holds clusters"):
+        build(found, fake_embed, model, tokenizer, out, k=3)
+
+
+def test_samples_skip_near_duplicates() -> None:
+    texts = ["cats a", "cats b", "cats c", "cars a"]
+    x = np.array([[1, 0], [1, 0], [1, 0], [0.8, 0.6]], dtype=np.float32)
+    members = np.arange(4)
+    similarity = x @ np.array([1, 0], dtype=np.float32)
+    spread = clusters._percentiles(similarity)
+    picks = clusters._samples(texts, x, members, similarity, spread, 0)
+    shown = [p["text"] for band in picks.values() for p in band]
+    assert len(shown) == 2 and "cars a" in shown  # the three identical cats vectors show once
+
+
+def test_folder_name_is_the_id_and_a_plain_hint_of_the_label() -> None:
+    assert clusters.folder_name("20261214-010643-0001", "vibe coding") == (
+        "20261214-010643-0001-vibe-coding"
+    )
+    assert clusters.folder_name("x", "llm's") == "x-llm-s"
+    assert clusters.folder_name("x", "Café ../../etc") == "x-cafe-etc"
+    assert clusters.folder_name("x", "中文") == "x"
+    assert clusters.folder_name("x", "a" * 60) == "x-" + "a" * clusters.SLUG_LENGTH
 
 
 def test_build_refuses_too_few_sentences(tmp_path: Path) -> None:
@@ -223,12 +295,13 @@ def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
         build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "a", 2, sample=25) == 25
     )
     meta = json.loads((tmp_path / "a" / "posts.json").read_text(encoding="utf-8"))
-    assert (len(seen), meta["sentences"], meta["sentences_in_all"]) == (25, 25, 40)
-    assert sum(c["sentences"] for c in meta["clusters"]) == 25
-    first = sorted(seen)
+    sentences = [s for s in seen if "about" in s]  # the label words are embedded too
+    assert (len(sentences), meta["sentences"], meta["sentences_in_all"]) == (25, 25, 40)
+    assert sum(c["sentences"] for c in read_clusters(tmp_path / "a")) == 25
+    first = sorted(sentences)
     seen.clear()
     build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "b", 2, sample=25)
-    assert sorted(seen) == first  # the same sample every time
+    assert sorted(s for s in seen if "about" in s) == first  # the same sample every time
 
 
 def test_embed_all_keeps_the_texts_order() -> None:
@@ -236,9 +309,9 @@ def test_embed_all_keeps_the_texts_order() -> None:
     assert np.array_equal(clusters.embed_all(texts, fake_embed), fake_embed(texts))
 
 
-def test_the_report_comes_in_ten_parts_largest_first() -> None:
+def test_the_report_comes_in_ten_parts_in_order() -> None:
     meta: dict[str, object] = {
-        "rows": 25,
+        "clusters": 25,
         "sentences": 25,
         "listed_feeds": 1,
         "files_with_posts": 1,
@@ -247,12 +320,23 @@ def test_the_report_comes_in_ten_parts_largest_first() -> None:
         "built_at": "now",
     }
     found = [
-        {"sentences": j + 1, "feeds": 1, "rejected_feeds": 0, "top_words": [], "examples": []}
+        {
+            "id": f"id-{j}",
+            "label": "x",
+            "label_score": 0.5,
+            "match": {"similarity": 0.4},
+            "sentences": 25 - j,
+            "feeds": 1,
+            "rejected_feeds": 0,
+            "nearest": {"id": "id-0", "similarity": 0.3},
+            "top_words": [],
+            "samples": {},
+        }
         for j in range(25)
     ]
-    parts = clusters.render(meta, found)  # type: ignore[arg-type]
+    parts = clusters.render(meta, found)
     assert len(parts) == clusters.REPORT_PARTS
     headings = [line for part in parts for line in part.splitlines() if line.startswith("## ")]
-    assert headings == [f"## Cluster {j}" for j in range(24, -1, -1)]  # each once, largest first
+    assert headings == [f"## id-{j} `x`" for j in range(25)]  # each once, in the order given
     assert "Clusters 1 to 2 by size. [next](posts-02.md)." in parts[0]
     assert "Clusters 23 to 25 by size. [previous](posts-09.md)." in parts[-1]
