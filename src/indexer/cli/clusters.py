@@ -1,5 +1,5 @@
 """indexer clusters: cluster the sentences of recent posts (the posts branch's and the rejected
-proposals') into data/clusters/ (posts.json, a folder per cluster, posts-NN.md) with MiniLM and
+proposals') into data/clusters/ (posts.json, a folder per cluster, index.md) with MiniLM and
 k-means."""
 
 import argparse

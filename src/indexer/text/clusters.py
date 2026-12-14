@@ -20,12 +20,12 @@ Written to data/clusters/ (the binaries branch holds them, see clusters.yml):
                     cluster, the members' similarity percentiles, and sample sentences
                     between each two neighbouring percentiles
       centre.npy    the unit centre, 384 float16
-    posts-NN.md  the same, for reading; largest first, in REPORT_PARTS files (posts-01.md to
-                 posts-10.md) small enough to open
+    index.md     a link to each cluster.yaml and its number of sentences, largest first
 
 Feeds are counted per cluster, not just sentences: a cluster whose sentences come from one or
-two feeds says little about other feeds. Everything here is untrusted text: the report shows it in
-code spans, one line each (no links, mentions or markup).
+two feeds says little about other feeds. Everything here is untrusted text: cluster.yaml holds it
+in YAML strings (one printable line each, quoted by safe_dump where needed), and index.md shows
+folder names only (a-z, 0-9 and dashes).
 """
 
 import json
@@ -46,8 +46,8 @@ from indexer.sources import SourceError, proposal_documents
 from indexer.text.embeddings import BATCH, MODEL_NAME, Embed, sha256
 
 CLUSTERS_DIR = Path("data/clusters")
-NAME = "posts"  # posts.json, posts-01.md ...
-REPORT_PARTS = 10
+NAME = "posts"  # posts.json
+INDEX = "index.md"
 K = 500
 SEED = 0
 ITERATIONS = 40
@@ -214,7 +214,7 @@ def build(
     now: datetime | None = None,
 ) -> int:
     """Embed a seeded sample of `sample` sentences, cluster them and write posts.json, one folder
-    per cluster and posts-NN.md to `directory`. Returns the number of sentences clustered."""
+    per cluster and index.md to `directory`. Returns the number of sentences clustered."""
     started = now or datetime.now(UTC)
     if directory.is_dir() and any(p.is_dir() for p in directory.iterdir()):
         raise ClustersError(f"{directory} already holds clusters: write to an empty directory")
@@ -286,8 +286,7 @@ def build(
         "rejected_feeds": len(sentences.rejected),
     }
     (directory / f"{NAME}.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    for i, part in enumerate(render(meta, clusters), 1):
-        (directory / f"{NAME}-{i:02d}.md").write_text(part, encoding="utf-8")
+    (directory / INDEX).write_text(render(meta, clusters), encoding="utf-8")
     return len(texts)
 
 
@@ -364,61 +363,24 @@ def _dump(cluster: dict[str, object]) -> str:
     )
 
 
-def render(meta: dict[str, object], clusters: list[dict[str, Any]]) -> list[str]:
-    """The report, clusters in the order given (largest first), in REPORT_PARTS parts (fewer
-    for fewer clusters)."""
-    count = max(1, min(REPORT_PARTS, len(clusters)))
-    bounds = [i * len(clusters) // count for i in range(count + 1)]  # parts differ by 1 at most
-    return [
-        _render_part(meta, clusters[bounds[i] : bounds[i + 1]], i, count, bounds[i])
-        for i in range(count)
-    ]
-
-
-def _render_part(
-    meta: dict[str, object], clusters: list[dict[str, Any]], index: int, parts: int, start: int
-) -> str:
-    links = [
-        f"[{label}]({NAME}-{n + 1:02d}.md)"
-        for label, n in (("previous", index - 1), ("next", index + 1))
-        if 0 <= n < parts
-    ]
+def render(meta: dict[str, object], clusters: list[dict[str, Any]]) -> str:
+    """index.md: a link to each cluster's cluster.yaml and its number of sentences, in the order
+    given (largest first)."""
     lines = [
-        f"# {meta['clusters']} clusters of {meta['sentences']} sentences,"
-        f" part {index + 1} of {parts}",
+        f"# {meta['clusters']} clusters of {meta['sentences']} sentences",
         "",
         f"From the recent posts of {meta['listed_feeds']} listed feeds (posts files with posts:"
         f" {meta['files_with_posts']} of {meta['files']}) and {meta['rejected_feeds']}"
-        f" rejected proposals. Built {meta['built_at']}. Largest first; the label is the top"
-        " word closest to the centre; samples are picked between percentiles of the members'"
-        " similarity to the centre, closest first. Untrusted text.",
-        "",
-        f"Clusters {start + 1} to {start + len(clusters)} by size."
-        + (f" {', '.join(links).capitalize()}." if links else ""),
+        f" rejected proposals. Built {meta['built_at']}. Largest first.",
         "",
     ]
     for c in clusters:
-        nearest = c["nearest"]
-        lines += [
-            f"## {c['id']} {_code(c['label'])}",
-            "",
-            f"{c['sentences']} sentences, {c['feeds']} feeds, {c['rejected_feeds']} of them"
-            f" rejected. Match from {c['match']['similarity']}."
-            f" Nearest cluster {nearest['id']} ({nearest['similarity']}).",
-            "",
-        ]
-        for band, picks in c["samples"].items():
-            lines += [f"- {band} {p['similarity']} {_code(p['text'])}" for p in picks]
-        lines.append("")
-    return "\n".join(lines)
+        folder = folder_name(str(c["id"]), str(c["label"]))
+        lines.append(f"- [{folder}]({folder}/cluster.yaml): {c['sentences']} sentences")
+    return "\n".join(lines) + "\n"
 
 
 def _line(text: str) -> str:
     """Untrusted text as one printable line of at most LINE_LENGTH characters."""
     one_line = " ".join(text.split())  # newlines and tabs become spaces first
     return "".join(c for c in one_line if c.isprintable())[:LINE_LENGTH]
-
-
-def _code(text: str) -> str:
-    """Untrusted text as one inline code span: printable, one line, no backticks."""
-    return f"`{_line(text).replace('`', "'")[:200]}`"

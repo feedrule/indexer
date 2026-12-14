@@ -141,7 +141,7 @@ def read_clusters(out: Path) -> list[dict[str, Any]]:
     ]
 
 
-def test_build_writes_a_folder_per_cluster_metadata_and_a_readable_report(
+def test_build_writes_a_folder_per_cluster_metadata_and_an_index(
     tmp_path: Path,
 ) -> None:
     found = Sentences()
@@ -202,13 +202,14 @@ def test_build_writes_a_folder_per_cluster_metadata_and_a_readable_report(
         centre = np.load(out / next(f for f in folders if f.startswith(c["id"])) / "centre.npy")
         assert centre.shape == (8,) and centre.dtype == np.float16
         assert abs(np.linalg.norm(centre.astype(np.float32)) - 1) < 1e-2
-    assert sorted(p.name for p in out.glob("*.md")) == ["posts-01.md", "posts-02.md", "posts-03.md"]
-    report = "".join((out / f"posts-0{i}.md").read_text(encoding="utf-8") for i in (1, 2, 3))
-    assert report.startswith("# 3 clusters of 37 sentences, part 1 of 3\n")
-    assert "## 20261214-010643-0001 `cats`" in report
-    assert "[next](posts-02.md)" in report and "[previous](posts-02.md)" in report
-    samples = [line for line in report.splitlines() if line.startswith("- ")]
-    assert samples and all(line.endswith("`") and line.count("`") == 2 for line in samples)
+    assert sorted(p.name for p in out.glob("*.md")) == ["index.md"]
+    index = (out / "index.md").read_text(encoding="utf-8")
+    assert index.startswith("# 3 clusters of 37 sentences\n")
+    links = [line for line in index.splitlines() if line.startswith("- ")]
+    assert links == [
+        f"- [{f}]({f}/cluster.yaml): {c['sentences']} sentences"
+        for f, c in zip(folders, found_clusters, strict=True)
+    ]
     # the same input gives the same clusters
     build(found, fake_embed, model, tokenizer, tmp_path / "again", k=3, now=NOW)
     assert read_clusters(tmp_path / "again") == found_clusters
@@ -265,14 +266,6 @@ def test_clusters_command_defaults() -> None:
     assert (args.posts_commit, args.sample) == (None, 100_000)
 
 
-def test_untrusted_text_becomes_one_code_span() -> None:
-    # no backtick can end the span, so links, mentions and markup stay plain text
-    assert clusters._code("My `cats`\nmeet @someone at [a](https://x.example)\x07") == (
-        "`My 'cats' meet @someone at [a](https://x.example)`"
-    )
-    assert len(clusters._code("word " * 100)) == 202  # capped at 200 characters, plus the ticks
-
-
 def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
     found = Sentences()
     for i in range(40):
@@ -301,34 +294,3 @@ def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
 def test_embed_all_keeps_the_texts_order() -> None:
     texts = ["a much longer text about cakes", "cats", "short cars"]
     assert np.array_equal(clusters.embed_all(texts, fake_embed), fake_embed(texts))
-
-
-def test_the_report_comes_in_ten_parts_in_order() -> None:
-    meta: dict[str, object] = {
-        "clusters": 25,
-        "sentences": 25,
-        "listed_feeds": 1,
-        "files_with_posts": 1,
-        "files": 1,
-        "rejected_feeds": 0,
-        "built_at": "now",
-    }
-    found = [
-        {
-            "id": f"id-{j}",
-            "label": "x",
-            "match": {"similarity": 0.4},
-            "sentences": 25 - j,
-            "feeds": 1,
-            "rejected_feeds": 0,
-            "nearest": {"id": "id-0", "similarity": 0.3},
-            "samples": {},
-        }
-        for j in range(25)
-    ]
-    parts = clusters.render(meta, found)
-    assert len(parts) == clusters.REPORT_PARTS
-    headings = [line for part in parts for line in part.splitlines() if line.startswith("## ")]
-    assert headings == [f"## id-{j} `x`" for j in range(25)]  # each once, in the order given
-    assert "Clusters 1 to 2 by size. [next](posts-02.md)." in parts[0]
-    assert "Clusters 23 to 25 by size. [previous](posts-09.md)." in parts[-1]

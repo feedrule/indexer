@@ -27,7 +27,7 @@ only in the database, are lost for good.
 `clusters.yml` groups the sentences of recent posts into clusters, for future spam detection.
 Nothing uses the output yet. Each run pushes a new branch named after its start,
 `clusters-<yyyymmdd-HHMMSS>`, which holds `data/clusters/`: one folder per cluster (its
-`cluster.yaml` and centre), the run's description and a report to read.
+`cluster.yaml` and centre), the run's description, and an index linking to each cluster.
 
 The `clusters` branch keeps the clusters chosen by hand. It is never force-pushed, so hand edits
 to a cluster (its label, or the similarity from which a sentence gets it) keep their history.
