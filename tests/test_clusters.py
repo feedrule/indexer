@@ -132,6 +132,7 @@ recent_posts:
 
 
 NOW = datetime(2026, 12, 14, 1, 6, 43, tzinfo=UTC)
+NEXT = datetime(2026, 12, 15, 12, 0, 0, tzinfo=UTC)
 
 
 def read_clusters(out: Path) -> list[dict[str, Any]]:
@@ -264,6 +265,7 @@ def test_clusters_command_defaults() -> None:
         "data/proposals",
     )
     assert (args.posts_commit, args.sample) == (None, 100_000)
+    assert (args.known, args.cutoff, args.seed) == (None, 0.94, None)
 
 
 def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
@@ -279,7 +281,8 @@ def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
     (tmp_path / "m").write_bytes(b"m")
     (tmp_path / "t").write_bytes(b"t")
     assert (
-        build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "a", 2, sample=25) == 25
+        build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "a", 2, sample=25, seed=7)
+        == 25
     )
     meta = json.loads((tmp_path / "a" / "posts.json").read_text(encoding="utf-8"))
     sentences = [s for s in seen if "about" in s]  # the label words are embedded too
@@ -287,8 +290,68 @@ def test_build_embeds_a_seeded_sample_only(tmp_path: Path) -> None:
     assert sum(c["sentences"] for c in read_clusters(tmp_path / "a")) == 25
     first = sorted(sentences)
     seen.clear()
-    build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "b", 2, sample=25)
-    assert sorted(s for s in seen if "about" in s) == first  # the same sample every time
+    build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "b", 2, sample=25, seed=7)
+    assert sorted(s for s in seen if "about" in s) == first  # the same seed, the same sample
+    seen.clear()
+    build(found, counting, tmp_path / "m", tmp_path / "t", tmp_path / "c", 2, sample=25, seed=8)
+    assert sorted(s for s in seen if "about" in s) != first
+
+
+def test_build_seeds_from_its_start_by_default(tmp_path: Path) -> None:
+    found = Sentences()
+    for i in range(40):
+        found.add(f"https://{i % 4}.example/feed", [f"Post {i} about {TOPICS[i % 3]} today."])
+    (tmp_path / "m").write_bytes(b"m")
+    (tmp_path / "t").write_bytes(b"t")
+    build(found, fake_embed, tmp_path / "m", tmp_path / "t", tmp_path / "a", 2, now=NOW)
+    meta = json.loads((tmp_path / "a" / "posts.json").read_text(encoding="utf-8"))
+    assert meta["seed"] == 20261214010643
+
+
+def test_build_leaves_out_clusters_too_close_to_kept_ones(tmp_path: Path) -> None:
+    found = Sentences()
+    for i in range(12):
+        for topic in TOPICS:
+            found.add(f"https://{topic}.example/feed", [f"Post number {i} about {topic} here."])
+    model, tokenizer = tmp_path / "model.onnx", tmp_path / "tokenizer.json"
+    model.write_bytes(b"model")
+    tokenizer.write_bytes(b"tokenizer")
+    kept = tmp_path / "kept"
+    build(found, fake_embed, model, tokenizer, kept, k=3, now=NOW)
+    for folder in kept.glob("*-cars"):  # cars is not kept: it comes back as a new cluster
+        for f in folder.iterdir():
+            f.unlink()
+        folder.rmdir()
+    cakes = next(kept.glob("*-cakes"))
+    cakes.rename(kept / f"{cakes.name[:20]}-relabelled")  # the id counts, not the label
+    known = clusters.read_known(kept)
+    assert known[0] == sorted(p.name[:20] for p in kept.glob("2026*"))
+    assert len(known[0]) == 2
+    assert np.allclose(np.linalg.norm(known[1], axis=1), 1, atol=1e-5)
+    out = tmp_path / "next"
+
+    build(found, fake_embed, model, tokenizer, out, k=3, now=NEXT, known=known)
+
+    found_clusters = read_clusters(out)
+    assert [(c["id"], c["label"]) for c in found_clusters] == [("20261215-120000-0001", "cars")]
+    assert "nearest" not in found_clusters[0]  # no other new cluster
+    assert found_clusters[0]["nearest_known"]["id"] in known[0]
+    assert found_clusters[0]["nearest_known"]["similarity"] < clusters.CUTOFF
+    meta = json.loads((out / "posts.json").read_text(encoding="utf-8"))
+    assert (meta["clusters"], meta["k"], meta["known"], meta["cutoff"]) == (1, 3, 2, 0.94)
+
+    cars = found_clusters[0]["nearest_known"]["similarity"]
+    lower = tmp_path / "lower"
+    build(
+        found, fake_embed, model, tokenizer, lower, k=3, now=NEXT, known=known, cutoff=cars - 0.001
+    )
+    assert read_clusters(lower) == []  # cars is that close to a kept cluster too
+    (kept / "stray").mkdir()
+    np.save(kept / "stray" / "centre.npy", known[1][0])
+    with pytest.raises(ClustersError, match="not a cluster folder"):
+        clusters.read_known(kept)
+    with pytest.raises(ClustersError, match="no "):
+        clusters.read_known(tmp_path / "empty")
 
 
 def test_embed_all_keeps_the_texts_order() -> None:

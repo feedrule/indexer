@@ -1,5 +1,6 @@
-# Clusters a random sample of the sentences of recent posts (input sample, 100,000 by default)
-# into K clusters (input k, 500 by default) and pushes them to a new branch,
+# Clusters a random sample of the sentences of recent posts (input sample, 100,000 by default,
+# another sample each run) into K clusters (input k, 500 by default), leaves out those within
+# the input cutoff of a cluster kept on the `clusters` branch, and pushes the rest to a new branch,
 # clusters-<yyyymmdd-HHMMSS> (the build's UTC start, the prefix of every cluster id in it):
 # data/clusters/ with posts.json, a folder per cluster, and index.md (a link to each). The
 # clusters worth keeping are copied by hand into the `clusters` branch (develop/06-maintenance.md).
@@ -14,13 +15,17 @@ on:
   workflow_dispatch:
     inputs:
       sample:
-        description: Sentences embedded and clustered, picked at random (the same ones each run)
+        description: Sentences embedded and clustered, picked at random (other ones each run)
         type: number
         default: 100000
       k:
         description: Number of clusters (at least 10 sentences of the sample per cluster)
         type: number
         default: 500
+      cutoff:
+        description: Similarity to a kept cluster from which a new one is left out
+        type: number
+        default: 0.94
 
 permissions:
   contents: write # to push the run's branch
@@ -52,6 +57,13 @@ jobs:
           path: proposals
           persist-credentials: false
 
+      - name: Check out the clusters branch (the kept clusters)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: clusters
+          path: kept
+          persist-credentials: false
+
       - name: Build image
         run: docker compose build clusters
 
@@ -59,11 +71,12 @@ jobs:
         env:
           SAMPLE: ${{ inputs.sample || 100000 }}
           K: ${{ inputs.k || 500 }}
+          CUTOFF: ${{ inputs.cutoff || 0.94 }}
         run: |
           mkdir -p data/clusters data/proposals
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T clusters \
             clusters --posts posts --posts-commit "$(git -C published rev-parse HEAD)" \
-            --sample "$SAMPLE" -k "$K"
+            --sample "$SAMPLE" -k "$K" --known kept --cutoff "$CUTOFF"
 
       - name: Push to a new branch
         env:

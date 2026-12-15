@@ -8,17 +8,22 @@ sources:
   (`[commoncrawl] exclude_keywords`) in their text, so none of that reaches the examples.
 
 A seeded sample of the distinct sentences (SAMPLE) is embedded with MiniLM, then spherical
-k-means (seeded, so the same sentences give the same clusters) groups them into K clusters.
-Written to data/clusters/ (the binaries branch holds them, see clusters.yml):
+k-means (seeded, so the same sentences and seed give the same clusters) groups them into K
+clusters. The seed is the build's start unless given, so each run samples other sentences. With
+the kept clusters (the `clusters` branch's centres, `read_known`), a cluster whose centre is
+within CUTOFF of a kept one is a rediscovery and is left out. Written to data/clusters/ (a
+clusters-<timestamp> branch holds them, see clusters.yml):
 
-    posts.json   how they were built: model hashes, posts commit, sample, K, date
+    posts.json   how they were built: model hashes, posts commit, sample, seed, K, kept
+                 clusters, cutoff, date
     <id>-<slug>/ one folder per cluster; <id> is the build's UTC start and a counter, largest
                  cluster first (20261214-010643-0001), and <slug> only a hint of the label
       cluster.yaml  id, label (the top word closest to the centre at first; may be edited by
                     hand), match (the similarity from which a sentence gets the label: the
                     members' p10 at first; may be edited by hand), counts, nearest
-                    cluster, the members' similarity percentiles, and sample sentences
-                    between each two neighbouring percentiles
+                    new cluster, nearest kept cluster, the members' similarity
+                    percentiles, and sample sentences between each two neighbouring
+                    percentiles
       centre.npy    the unit centre, 384 float16
     index.md     a link to each cluster.yaml and its number of sentences, largest first
 
@@ -51,6 +56,7 @@ INDEX = "index.md"
 K = 500
 SEED = 0
 ITERATIONS = 40
+CUTOFF = 0.94  # a new centre this similar to a kept one is that cluster again (kept pairs: <0.94)
 MIN_WORDS = 3  # shorter sentences ("Here they are.") carry no topic
 MIN_SENTENCES_PER_CLUSTER = 10  # refuse to build K clusters from fewer than K x this sentences
 SAMPLE = 100_000  # sentences embedded and clustered (seeded sample): a few minutes of MiniLM
@@ -69,6 +75,7 @@ _STOP_WORDS = (  # left out of a cluster's top words
 )
 _STOP = frozenset(_STOP_WORDS.split())
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+_ID = re.compile(r"\d{8}-\d{6}-\d+")
 _WORD = re.compile(r"[a-z][a-z'+#-]{2,}")
 
 Matrix = npt.NDArray[np.float32]
@@ -142,6 +149,22 @@ def read_rejects(directory: Path, keywords: frozenset[str], into: Sentences) -> 
             into.add(feed["url"], texts[1:])  # the posts, not the feed's title
 
 
+def read_known(directory: Path) -> tuple[list[str], Matrix]:
+    """The kept clusters' ids and unit centres, from directory/<id>-<slug>/centre.npy (the
+    `clusters` branch's data/clusters/)."""
+    ids, rows = [], []
+    for path in sorted(directory.glob("*/centre.npy")):
+        found = _ID.match(path.parent.name)
+        if not found:
+            raise ClustersError(f"{path.parent}: not a cluster folder (<id>-<slug>)")
+        ids.append(found.group())
+        rows.append(np.load(path, allow_pickle=False).astype(np.float32))
+    if not rows:
+        raise ClustersError(f"{directory}: no */centre.npy")
+    centres = np.vstack(rows)
+    return ids, centres / np.linalg.norm(centres, axis=1, keepdims=True)
+
+
 def embed_all(texts: Sequence[str], embed: Embed) -> Matrix:
     """The texts' vectors, in their order. They are embedded shortest first, so a batch pads
     its texts to about their own length (the vectors are the same, sooner)."""
@@ -212,31 +235,45 @@ def build(
     posts_commit: str | None = None,
     sample: int = SAMPLE,
     now: datetime | None = None,
+    seed: int | None = None,
+    known: tuple[list[str], Matrix] | None = None,
+    cutoff: float = CUTOFF,
 ) -> int:
     """Embed a seeded sample of `sample` sentences, cluster them and write posts.json, one folder
-    per cluster and index.md to `directory`. Returns the number of sentences clustered."""
+    per new cluster and index.md to `directory`: the clusters within `cutoff` of a `known` one
+    (`read_known`) are left out. The seed is the start time's digits unless given. Returns the
+    number of sentences clustered."""
     started = now or datetime.now(UTC)
+    seed = int(started.strftime("%Y%m%d%H%M%S")) if seed is None else seed
     if directory.is_dir() and any(p.is_dir() for p in directory.iterdir()):
         raise ClustersError(f"{directory} already holds clusters: write to an empty directory")
     every = sorted(sentences.feeds)
-    picked = np.random.default_rng(SEED).permutation(len(every))[:sample]
+    picked = np.random.default_rng(seed).permutation(len(every))[:sample]
     texts = [every[i] for i in sorted(picked)]
     if len(texts) < k * MIN_SENTENCES_PER_CLUSTER:
         raise ClustersError(
             f"{len(texts)} sentences: too few for {k} clusters"
             f" (at least {k * MIN_SENTENCES_PER_CLUSTER})"
         )
+    print(f"Embedding {len(texts)} sentences", flush=True)
     x = embed_all(texts, embed)
-    centres = kmeans(x, k)
+    print(f"Clustering them into {k} clusters", flush=True)
+    centres = kmeans(x, k, seed)
     labels = assign(x, centres)
     similarity = (x * centres[labels]).sum(1)
     words = top_words(texts, labels, k)
     vocabulary = sorted({w for ws in words for w in ws})
     word_vectors = dict(zip(vocabulary, embed_all(vocabulary, embed), strict=True))
+    known_ids, known_centres = known or ([], np.empty((0, centres.shape[1]), np.float32))
+    to_known = centres @ known_centres.T
+    closest = to_known.argmax(1) if known_ids else np.zeros(k, dtype=np.intp)
+    new = [j for j in range(k) if not known_ids or to_known[j, closest[j]] < cutoff]
+    print(f"{len(new)} new clusters, {k - len(new)} within {cutoff} of a kept one", flush=True)
     between = centres @ centres.T
     np.fill_diagonal(between, -np.inf)
+    between[:, sorted(set(range(k)) - set(new))] = -np.inf  # the nearest is a new one
     sizes = np.bincount(labels, minlength=k)
-    order = sorted(range(k), key=lambda j: (-sizes[j], j))  # the counter: largest first
+    order = sorted(new, key=lambda j: (-sizes[j], j))  # the counter: largest first
     stamp = started.strftime("%Y%m%d-%H%M%S")
     width = max(4, len(str(k)))
     ids = {j: f"{stamp}-{n:0{width}d}" for n, j in enumerate(order, 1)}
@@ -247,35 +284,47 @@ def build(
         scored = [(w, float(word_vectors[w] @ centres[j])) for w in words[j]]
         label = max(scored, key=lambda ws: ws[1], default=("", 0.0))[0]
         spread = _percentiles(similarity[members])
-        nearest = int(np.argmax(between[j]))
-        clusters.append(
-            {
-                "id": ids[j],
-                "label": label,
-                "match": {"similarity": spread["p10"]},
-                "sentences": len(members),
-                "feeds": len(feeds),
-                "feeds_per_sentence": round(len(feeds) / max(1, len(members)), 3),
-                "rejected_feeds": len(feeds & sentences.rejected),
-                "nearest": {"id": ids[nearest], "similarity": round(float(between[j, nearest]), 3)},
-                "similarity": spread,
-                "samples": _samples(texts, x, members, similarity[members], spread, j),
+        cluster: dict[str, object] = {
+            "id": ids[j],
+            "label": label,
+            "match": {"similarity": spread["p10"]},
+            "sentences": len(members),
+            "feeds": len(feeds),
+            "feeds_per_sentence": round(len(feeds) / max(1, len(members)), 3),
+            "rejected_feeds": len(feeds & sentences.rejected),
+        }
+        if len(order) > 1:  # the nearest other new cluster
+            nearest = int(np.argmax(between[j]))
+            cluster["nearest"] = {
+                "id": ids[nearest],
+                "similarity": round(float(between[j, nearest]), 3),
             }
-        )
+        if known_ids:
+            kept = int(closest[j])
+            cluster["nearest_known"] = {
+                "id": known_ids[kept],
+                "similarity": round(float(to_known[j, kept]), 3),
+            }
+        cluster["similarity"] = spread
+        cluster["samples"] = _samples(texts, x, members, similarity[members], spread, j)
+        clusters.append(cluster)
     directory.mkdir(parents=True, exist_ok=True)
     for j, c in zip(order, clusters, strict=True):
         folder = directory / folder_name(str(c["id"]), str(c["label"]))
         folder.mkdir()
         (folder / "cluster.yaml").write_text(_dump(c), encoding="utf-8")
         np.save(folder / "centre.npy", centres[j].astype(np.float16))
-    meta = {
-        "clusters": k,
+    meta: dict[str, object] = {
+        "clusters": len(order),
+        "k": k,
+        "known": len(known_ids),
+        "cutoff": cutoff if known_ids else None,
         "dim": int(centres.shape[1]),
         "dtype": "float16",
         "model": MODEL_NAME,
         "model_sha256": sha256(model),
         "tokenizer_sha256": sha256(tokenizer),
-        "seed": SEED,
+        "seed": seed,
         "built_at": started.isoformat(timespec="seconds"),
         "posts_commit": posts_commit,
         "sentences": len(texts),

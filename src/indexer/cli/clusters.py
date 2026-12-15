@@ -1,6 +1,6 @@
 """indexer clusters: cluster the sentences of recent posts (the posts branch's and the rejected
 proposals') into data/clusters/ (posts.json, a folder per cluster, index.md) with MiniLM and
-k-means."""
+k-means, leaving out those too close to a kept cluster (--known)."""
 
 import argparse
 import sys
@@ -46,13 +46,32 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help=f"where the files are written (default {clusters.CLUSTERS_DIR})",
     )
     parser.add_argument(
+        "--known",
+        type=Path,
+        help="the kept clusters (the clusters branch's data/clusters/): a new cluster too close"
+        " to one is left out",
+    )
+    parser.add_argument(
+        "--cutoff",
+        type=float,
+        default=clusters.CUTOFF,
+        help="similarity of a new centre to a kept one from which it is left out"
+        f" (default {clusters.CUTOFF})",
+    )
+    parser.add_argument(
+        "--seed", type=int, help="for the sample and k-means (default: the start time's digits)"
+    )
+    parser.add_argument(
         "--posts-commit", help="the posts branch commit the posts come from (recorded)"
     )
 
 
 async def run(args: argparse.Namespace) -> int:
-    if args.k < 2 or args.sample < 1:
-        print("error: -k must be at least 2 and --sample positive", file=sys.stderr)
+    if args.k < 2 or args.sample < 1 or not 0 < args.cutoff <= 1:
+        print(
+            "error: -k must be at least 2, --sample positive and --cutoff in (0, 1]",
+            file=sys.stderr,
+        )
         return 2
     try:
         keywords = load_config(args.sources).commoncrawl_exclude_keywords
@@ -65,6 +84,9 @@ async def run(args: argparse.Namespace) -> int:
             f" and {len(sentences.rejected)} rejected proposals",
             flush=True,
         )
+        known = clusters.read_known(args.known) if args.known else None
+        if known:
+            print(f"{len(known[0])} kept clusters in {args.known}", flush=True)
         model, tokenizer = model_paths(None, None)
         count = clusters.build(
             sentences,
@@ -75,9 +97,12 @@ async def run(args: argparse.Namespace) -> int:
             args.k,
             args.posts_commit,
             args.sample,
+            seed=args.seed,
+            known=known,
+            cutoff=args.cutoff,
         )
     except (OSError, SourceError, clusters.ClustersError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    print(f"{count} of {len(sentences.feeds)} sentences in {args.k} clusters, in {args.directory}")
+    print(f"{count} of {len(sentences.feeds)} sentences clustered, in {args.directory}")
     return 0
