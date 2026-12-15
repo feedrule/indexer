@@ -32,7 +32,8 @@ There is no other backend server.
   - `data/proposals` from the `proposals` branch with `accept: true`.
 - The `check` pipeline selects the never-checked and oldest-checked feeds from the `inputs` table,
   runs the health checks on them (live and active), and assigns them languages
-  (using fastText) and topics (using MiniLM).
+  (using fastText) and topics (the labels of the kept clusters their English sentences fall in,
+  using MiniLM).
   It inserts the check result in the `health_checks` table for each success and failure.
 - The `publish` pipeline publishes the files in the `output` and `posts` directory,
   which contain the GitHub pages site and other data assets. It takes feeds that are live and active only.
@@ -53,12 +54,11 @@ There is no other backend server.
 
 - `drop-tables` deletes all tables in the database after confirmation.
 - `cleanup` deletes rows and columns from the database that are no longer needed.
-- `clusters` An experimental pipeline that maps a random sample of the sentences of recent posts
+- `clusters` A pipeline that maps a random sample of the sentences of recent posts
   (posts branch and rejected proposals) into meaning vectors using MiniLM, groups them into
   unsupervised clusters with k-means, and pushes those not too close to a kept cluster to a new
   `clusters-<timestamp>` branch. The clusters worth keeping are copied by hand into the
-  `clusters` branch, never force-pushed. The output is not used yet.
-- `embeddings` maps every topic in `topics.txt` into a meaning vector and saves them all in `topics.npy`.
+  `clusters` branch, never force-pushed. The check pipeline reads that branch for topics.
 - `undo` un-indexes feeds that should not have been added (a URL still in a source comes back).
 
 ## Constraints
@@ -120,10 +120,13 @@ Don't change, undo or work around any of these without asking the user.
   punished. If every date is in the future, the feed has no date.
 - Topics:
   - Precision first: thresholds favour right topics over more topics.
-  - Authors' tags are evidence only, never stored.
-  - Fallback: the first label of the newest labelled English item.
-- Embedding sets share one layout (`data/embeddings/<name>.{npy,json}`) and are never
-  edited by hand.
+  - A topic is a non-filler label of the kept clusters shared by at least 2 distinct sentences
+    (post titles and descriptions) of the feed's English items. No authors' tags, no feed title
+    or subtitle, no fallback.
+  - Topic names change only on the `clusters` branch (relabel, merge, keep new clusters).
+  - `data/topics/synonyms.tsv` is applied at export only until every feed has been checked
+    again with the clusters, then removed.
+  - The cluster centres belong to the pinned MiniLM: changing the model means clustering again.
 
 **Publishing**
 - A feed is listed with a successful check in the last 180 days and an item in the
@@ -178,9 +181,9 @@ Don't change, undo or work around any of these without asking the user.
   env.
 - Workflows run `docker compose run --rm --no-deps -T`.
   - Permissions: `contents: read`, except the workflows that push (publish, proposals,
-    embeddings, clusters: `write`) and cleanup (`issues: write`); `persist-credentials: false`.
+    clusters: `write`) and cleanup (`issues: write`); `persist-credentials: false`.
   - One shared concurrency group (`indexer-db`), except publish and proposals (read-only on the
-    database, their own queued groups), embeddings and clusters (no database, their own groups).
+    database, their own queued groups) and clusters (no database, its own group).
   - Supabase goes through the IPv4 session pooler.
 - All DB writes share one connection; `Database` serializes them with a lock.
 - `SPEC.md` is copied into the output; keep it in sync with export (a test checks it).
