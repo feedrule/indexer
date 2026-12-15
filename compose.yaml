@@ -91,6 +91,7 @@ services:
     <<: *indexer
     volumes:
       - ./data:/work/data:ro
+      - ./kept/data/clusters:/work/kept:ro # the clusters branch's data/clusters/: the topics
     command: ["run", "data/urls.txt"]
 
   # Writes the published lists to ./output (cleared first) and the posts files into ./posts (a
@@ -142,24 +143,6 @@ services:
       - posts/data/posts
       - --output-dir
       - output/docs/search
-
-  # Rebuilds the embedding sets in data/embeddings/ (the set "topics" from data/topics/topics.txt)
-  # with the image's MiniLM. No database, no network:
-  #   HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm embeddings
-  embeddings:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: indexer:0.1.0
-    read_only: true
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    network_mode: none
-    user: "${HOST_UID:-10001}:${HOST_GID:-10001}" # owns what it writes
-    volumes:
-      - ./data:/work/data:ro # the sources
-      - ./data/embeddings:/work/data/embeddings # the sets (indexer embeddings)
-    command: ["embeddings"]
 
   # Clusters the sentences of recent posts into data/clusters/ (clusters.yml pushes them to a
   # clusters-<timestamp> branch): the posts files of a checkout of the posts branch in ./published, and the

@@ -72,7 +72,7 @@ _STOP_WORDS = (  # left out of a cluster's top words
     " get got one two new don didn doesn isn wasn"
 )
 _STOP = frozenset(_STOP_WORDS.split())
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 _ID = re.compile(r"\d{8}-\d{6}-\d+")
 _WORD = re.compile(r"[a-z][a-z'+#-]{2,}")
 
@@ -102,7 +102,7 @@ class Sentences:
 def split(text: str | None) -> list[str]:
     """Sentences of at least MIN_WORDS words, whitespace collapsed."""
     text = " ".join((text or "").split())
-    return [s for s in _SENTENCE_END.split(text) if len(s.split()) >= MIN_WORDS]
+    return [s for s in SENTENCE_END.split(text) if len(s.split()) >= MIN_WORDS]
 
 
 def read_posts(directory: Path, into: Sentences) -> None:
@@ -149,17 +149,19 @@ def read_rejects(directory: Path, keywords: frozenset[str], into: Sentences) -> 
 
 @dataclass
 class Known:
-    """The kept clusters: ids, unit centres, and the similarity from which each matches."""
+    """The kept clusters: ids, unit centres, the similarity from which each matches a sentence,
+    and labels (as in cluster.yaml: "rust", "filler-dates")."""
 
     ids: list[str]
     centres: Matrix
     match: npt.NDArray[np.float32]
+    labels: list[str]
 
 
 def read_known(directory: Path) -> Known:
-    """The kept clusters, from directory/<id>-<slug>/centre.npy and the match similarity of its
-    cluster.yaml (the `clusters` branch's data/clusters/)."""
-    ids, rows, match = [], [], []
+    """The kept clusters, from directory/<id>-<slug>/centre.npy and the match similarity and label
+    of its cluster.yaml (the `clusters` branch's data/clusters/)."""
+    ids, rows, match, labels = [], [], [], []
     for path in sorted(directory.glob("*/centre.npy")):
         found = _ID.match(path.parent.name)
         if not found:
@@ -169,8 +171,9 @@ def read_known(directory: Path) -> Known:
         try:
             cluster = yaml.safe_load((path.parent / "cluster.yaml").read_text(encoding="utf-8"))
             match.append(float(cluster["match"]["similarity"]))
+            labels.append(str(cluster["label"]))
         except (OSError, yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
-            raise ClustersError(f"{path.parent}: no match similarity: {exc}") from exc
+            raise ClustersError(f"{path.parent}: no match similarity or label: {exc}") from exc
     if not rows:
         raise ClustersError(f"{directory}: no */centre.npy")
     centres = np.vstack(rows)
@@ -178,6 +181,7 @@ def read_known(directory: Path) -> Known:
         ids,
         centres / np.linalg.norm(centres, axis=1, keepdims=True),
         np.array(match, dtype=np.float32),
+        labels,
     )
 
 
@@ -280,7 +284,9 @@ def build(
     words = top_words(texts, labels, k)
     vocabulary = sorted({w for ws in words for w in ws})
     word_vectors = dict(zip(vocabulary, embed_all(vocabulary, embed), strict=True))
-    known = known or Known([], np.empty((0, centres.shape[1]), np.float32), np.empty(0, np.float32))
+    known = known or Known(
+        [], np.empty((0, centres.shape[1]), np.float32), np.empty(0, np.float32), []
+    )
     known_ids, known_centres = known.ids, known.centres
     matched = (centres @ known_centres.T >= known.match + margin).any(1)
     new = [j for j in range(k) if not matched[j]]

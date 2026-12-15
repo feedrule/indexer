@@ -27,7 +27,6 @@ from indexer.errors import CheckError, ErrorCode
 from indexer.net.domains import parent_domain_of
 from indexer.net.fetch import FetchResult
 from indexer.text.language import feed_languages
-from indexer.text.topics import Post
 
 log = logging.getLogger(__name__)
 CPU_THREADS = min(4, os.cpu_count() or 1)
@@ -81,14 +80,7 @@ class SupportsLanguages(Protocol):  # indexer.text.language.LanguageModel
 
 
 class SupportsTopics(Protocol):  # indexer.text.topics.TopicModel
-    def topics(
-        self,
-        posts: Sequence[Post],
-        title: str | None = None,
-        subtitle: str | None = None,
-        *,
-        first_label: bool = True,
-    ) -> list[str]: ...
+    def topics(self, texts: Sequence[str]) -> list[str]: ...
 
 
 @dataclass(slots=True)
@@ -119,7 +111,7 @@ class CheckRow:
     title: str | None = None
     subtitle: str | None = None
     language: str | None = None  # detected on the items: "de, en" (indexer.text.language)
-    topics: str | None = None  # from the English items, most similar first (indexer.text.topics)
+    topics: str | None = None  # from the English items, most sentences first (indexer.text.topics)
     media_type: str | None = None
     icon: str | None = None
     logo: str | None = None
@@ -197,22 +189,10 @@ async def check_one(
             per_post = await _cpu(_post_languages, languages, info.item_texts)
             labels = feed_languages(per_post)
             row.language = ", ".join(labels) or None
-            # Topic names and MiniLM are English: only the English items count. Their tags are
-            # evidence only, never stored; the author's first label stands in for the model only
-            # when "en" is among the feed's detected languages (row.language).
-            posts = [
-                Post(info.item_texts[i], info.item_tags[i])
-                for i, code in enumerate(per_post)
-                if code == "en"
-            ]
-            if topics is not None and posts:
-                found = await _cpu(
-                    topics.topics,
-                    posts,
-                    info.title,
-                    info.subtitle,
-                    first_label="en" in labels,  # our detected languages (row.language)
-                )
+            # The clusters and MiniLM are English: only the English items count.
+            english = [info.item_texts[i] for i, code in enumerate(per_post) if code == "en"]
+            if topics is not None and english:
+                found = await _cpu(topics.topics, english)
                 row.topics = ", ".join(found) or None
         row.media_type = info.media_type
         row.icon = info.icon

@@ -11,9 +11,9 @@ from pathlib import Path
 from indexer.db import DEFAULT_DATABASE_URL, Database
 from indexer.net.fetch import FetchConfig, open_fetcher
 from indexer.sources import SourceError, SourcesConfig, load_config
-from indexer.text.embeddings import EmbeddingsError
+from indexer.text.clusters import ClustersError
 from indexer.text.language import MODEL_ENV, LanguageModel
-from indexer.text.topics import TopicModel, TopicsError
+from indexer.text.topics import KEPT_DIR, TopicModel
 
 type BodyFetch = Callable[..., Awaitable[bytes]]  # fetch(url, headers=None) -> body
 
@@ -72,9 +72,9 @@ def topic_model() -> TopicModel | None:
     """The topic model, or None after printing why it could not be loaded."""
     try:
         return TopicModel.load()
-    except (OSError, ValueError, RuntimeError, TopicsError, EmbeddingsError) as exc:
+    except (OSError, ValueError, RuntimeError, ClustersError) as exc:
         print(
-            f"error: cannot load the topic model, data/topics or data/embeddings: {exc}",
+            f"error: cannot load the topic model or the kept clusters ({KEPT_DIR}/): {exc}",
             file=sys.stderr,
         )
         return None

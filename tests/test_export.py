@@ -24,6 +24,7 @@ from indexer.publish.export import (
     clean_output_dir,
     posts_path,
     preview_path,
+    read_synonyms,
     render_links,
     render_opml,
     render_posts,
@@ -924,3 +925,12 @@ def test_sitemap_topics_stay_within_25_urls() -> None:
     picked = site.sitemap_topics()
     assert 0 < len(picked) <= site.SITEMAP_MAX_TOPICS == 22
     assert len(set(picked)) == len(picked)
+
+
+def test_read_synonyms_resolves_chains_and_skips_comments(tmp_path: Path) -> None:
+    path = tmp_path / "synonyms.tsv"
+    path.write_text("# a comment\nfloss\tfoss\nfoss\topen-source\nx\ty\ny\tx\n\nbad line\n")
+    syn = read_synonyms(path)
+    assert syn["floss"] == "open-source" and syn["foss"] == "open-source"
+    assert syn["x"] in {"x", "y"}  # a loop ends instead of hanging
+    assert "bad line" not in syn

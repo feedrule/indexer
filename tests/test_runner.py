@@ -11,7 +11,6 @@ from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow, Previous, check_one, run_checks
 from indexer.net.domains import registrable_domain
 from indexer.net.fetch import FetchResult
-from indexer.text.topics import Post
 
 
 class ExplodingFetcher:
@@ -104,31 +103,17 @@ async def test_topics_come_from_the_english_items_only() -> None:
 
     class Model:
         def __init__(self) -> None:
-            self.seen: list[Post] = []
-            self.about: list[tuple[str | None, str | None]] = []
-            self.first_label: list[bool] = []
+            self.seen: list[str] = []
 
-        def topics(
-            self,
-            posts: Sequence[Post],
-            title: str | None = None,
-            subtitle: str | None = None,
-            *,
-            first_label: bool = True,
-        ) -> list[str]:
-            self.seen.extend(posts)
-            self.about.append((title, subtitle))
-            self.first_label.append(first_label)
+        def topics(self, texts: Sequence[str]) -> list[str]:
+            self.seen.extend(texts)
             return ["rust", "python"]
 
     model = Model()
     urls = ["https://a.example/feed"]
     (row,) = await run_checks(urls, OneFeedFetcher(), languages=Languages(), topics=model)
     assert row.language == "de, en"
-    assert [p.text.split(".")[0] for p in model.seen] == ["Rust tips", "Rust news", "Python notes"]
-    assert [tuple(p.tags) for p in model.seen] == [("Rust",), ("Rust",), ("Python",)]
-    assert model.about == [(None, None)]  # this feed has no title or subtitle
-    assert model.first_label == [True]  # "en" is among the detected languages
+    assert [t.split(".")[0] for t in model.seen] == ["Rust tips", "Rust news", "Python notes"]
     assert row.topics == "rust, python"  # stored comma separated
 
     (plain,) = await run_checks(urls, OneFeedFetcher())
@@ -136,31 +121,19 @@ async def test_topics_come_from_the_english_items_only() -> None:
     assert plain.item_texts[0].startswith("Rust tips.")  # kept on the row for proposals
 
 
-async def test_no_first_label_fallback_unless_detected_english() -> None:
-    class MostlyGerman:  # one English item of four: "en" is not among the feed's languages
+async def test_no_english_items_no_topics() -> None:
+    class German:
         def post_languages(self, texts: Sequence[str]) -> list[str | None]:
-            return ["en" if t.startswith("Python") else "de" for t in texts]
+            return ["de" for _ in texts]
 
     class Model:
-        def __init__(self) -> None:
-            self.first_label: list[bool] = []
+        def topics(self, texts: Sequence[str]) -> list[str]:
+            raise AssertionError("not called without English items")
 
-        def topics(
-            self,
-            posts: Sequence[Post],
-            title: str | None = None,
-            subtitle: str | None = None,
-            *,
-            first_label: bool = True,
-        ) -> list[str]:
-            self.first_label.append(first_label)
-            return []
-
-    model = Model()
     (row,) = await run_checks(
-        ["https://a.example/feed"], OneFeedFetcher(), languages=MostlyGerman(), topics=model
+        ["https://a.example/feed"], OneFeedFetcher(), languages=German(), topics=Model()
     )
-    assert row.language == "de" and model.first_label == [False] and row.topics is None
+    assert row.language == "de" and row.topics is None
 
 
 async def test_cpu_work_never_blocks_the_event_loop() -> None:

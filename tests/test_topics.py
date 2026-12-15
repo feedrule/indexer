@@ -1,284 +1,133 @@
-"""Topics from English item titles. A fake embedder and a tiny topic matrix stand in for MiniLM and
-data/topics (tests never need the model or the network)."""
+"""Feed topics from the kept clusters (indexer.text.topics), with a fake embedder and synthetic
+cluster folders: no MiniLM, no network."""
 
 from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
 import pytest
+import yaml
 
-from indexer.text.embeddings import EmbeddingsError, Vectors, write_set
-from indexer.text.topics import (
-    ABOUT_WEIGHT,
-    AUTHOR_MIN_SCORE,
-    MARGIN,
-    MAX_ITEM_TAGS,
-    MIN_SCORE,
-    TOP,
-    Post,
-    TopicIndex,
-    TopicModel,
-    TopicsError,
-    about_text,
-    author_topics,
-    build_index,
-    feed_topics,
-    first_author_topic,
-    load_index,
-    name_text,
-    read_synonyms,
-    tag_key,
-)
+from indexer.text.clusters import ClustersError, Known, read_known
+from indexer.text.embeddings import Vectors
+from indexer.text.topics import TOP, TopicModel, feed_topics, nearest_labels, sentences
 
-AXES = ("rust", "python", "food", "music", "cars", "film", "art")
-
-
-def unit(*weights: float) -> Vectors:
-    v = np.array(weights, dtype=np.float32)
-    return v / np.linalg.norm(v)
+AXES = ("rust", "python", "food", "music", "cars", "film", "art", "thanks")
 
 
 def fake_embed(texts: Sequence[str]) -> Vectors:
-    """Each text points along the axes of the words it contains (a word per axis)."""
+    """Each text points along the axes of the words it contains; a text with none points along
+    a ninth axis no cluster is near."""
     rows = []
     for text in texts:
-        words = text.lower().split()
-        rows.append(unit(*[1.0 if axis in words else 0.0 for axis in AXES] + [0.01]))
+        words = text.lower().replace(".", " ").split()
+        v = np.array([1.0 if axis in words else 0.0 for axis in AXES] + [0.0], dtype=np.float32)
+        if not v.any():
+            v[-1] = 1.0
+        rows.append(v / np.linalg.norm(v))
     return np.array(rows, dtype=np.float32)
 
 
-def index(names: Sequence[str], synonyms: dict[str, str] | None = None) -> TopicIndex:
-    """One topic per name, along the axis named like it (or like its first word)."""
-    matrix = np.array(
-        [unit(*[1.0 if n.split("-")[0] == a else 0.0 for a in AXES] + [0.01]) for n in names],
-        dtype=np.float32,
+def kept(*clusters: tuple[str, str, float]) -> Known:
+    """Clusters (axis, label, match): each centre is its axis."""
+    centres = fake_embed([axis for axis, _, _ in clusters])
+    return Known(
+        [f"20261214-174050-{i:04d}" for i in range(1, len(clusters) + 1)],
+        centres,
+        np.array([m for _, _, m in clusters], dtype=np.float32),
+        [label for _, label, _ in clusters],
     )
-    return TopicIndex(tuple(names), matrix, synonyms or {})
 
 
-def test_the_closest_topics_most_similar_first() -> None:
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art"])
-    assert feed_topics(["rust ownership", "rust lifetimes"], fake_embed, idx) == ["rust"]
-    # two topics equally present: both kept (each within MARGIN of the best)
-    topics = feed_topics(["rust and python", "python and rust"], fake_embed, idx)
-    assert set(topics) == {"rust", "python"}
+KEPT = kept(
+    ("rust", "rust", 0.5),
+    ("python", "python", 0.5),
+    ("food", "cooking", 0.5),
+    ("music", "music", 0.5),
+    ("cars", "cars", 0.5),
+    ("film", "movies", 0.5),
+    ("art", "art", 0.5),
+    ("thanks", "filler-thanks", 0.5),
+)
 
 
-def test_only_topics_close_to_the_best_are_kept() -> None:
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art"])
-    titles = ["rust ownership", "rust lifetimes", "rust and python"]  # mostly rust
-    assert feed_topics(titles, fake_embed, idx) == ["rust"]  # python is more than MARGIN behind
+def test_sentences_keep_the_title_and_the_longer_sentences() -> None:
+    assert sentences("Rust!. Async Rust is fun. Yes it is. Ok.  Three  words  here.") == [
+        "Rust!.",
+        "Async Rust is fun.",
+        "Yes it is.",
+        "Three words here.",
+    ]
+    assert sentences("  ") == []
 
 
-def test_a_vague_feed_gets_no_topics() -> None:
-    # every topic about equally close: nothing stands out by MIN_SPREAD
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art", "rust-2"])
-    assert feed_topics([" ".join(AXES)], fake_embed, idx) == []
+def test_the_labels_of_at_least_two_sentences_most_first() -> None:
+    texts = [
+        "Rust tips. Rust is fast here. Python is slow here.",
+        "Rust news. Python again for us. Food at the end.",
+    ]
+    assert feed_topics(texts, fake_embed, KEPT) == ["rust", "python"]  # food: one sentence
 
 
-def test_nothing_close_enough() -> None:
-    idx = index(["food", "music"])
-    assert feed_topics(["rust tips", "python tricks"], fake_embed, idx) == []
+def test_ties_keep_the_order_of_first_appearance() -> None:
+    texts = ["Python one. Python two here.", "Rust one. Rust two here."]
+    assert feed_topics(texts, fake_embed, KEPT) == ["python", "rust"]
+
+
+def test_a_repeated_sentence_counts_once() -> None:
+    texts = ["Food post. By the food team.", "Rust post. By the food team."]
+    assert feed_topics(texts, fake_embed, KEPT) == ["cooking"]  # 2 distinct, not 3
+    texts = ["A post. By the food team.", "Another post. By the food team."]
+    assert feed_topics(texts, fake_embed, KEPT) == []  # the same sentence twice is one
+
+
+def test_fillers_are_never_topics() -> None:
+    texts = ["Thanks all. Thanks for reading this.", "Thanks again. Many thanks to you."]
+    assert feed_topics(texts, fake_embed, KEPT) == []
+
+
+def test_a_sentence_below_its_cluster_match_gets_no_label() -> None:
+    strict = kept(("rust", "rust", 0.9), ("python", "python", 0.5))
+    texts = ["Rust only. Rust only again."]  # 1.0 from rust's centre
+    assert feed_topics(texts, fake_embed, strict) == ["rust"]
+    texts = ["Rust and python. Rust and python too."]  # 0.71 from both, rust's first
+    assert feed_topics(texts, fake_embed, strict) == []  # only the nearest counts: rust, < 0.9
 
 
 def test_at_most_top_topics() -> None:
-    names = [f"rust-{i}" for i in range(TOP + 2)] + ["food", "music"]  # 7 equal, then far
-    topics = feed_topics(["rust tips", "rust news"], fake_embed, index(names))
-    assert len(topics) == TOP
-    assert MARGIN > 0 and MIN_SCORE < 1
+    texts = [f"{axis} one. {axis} two here." for axis in AXES[:7]]
+    assert len(feed_topics(texts, fake_embed, KEPT)) == TOP
 
 
-def test_synonyms_map_to_one_canonical_name() -> None:
-    idx = index(["rust", "rust-lang", "food"], {"rust-lang": "rust"})
-    assert feed_topics(["rust news", "rust release"], fake_embed, idx) == ["rust"]
+def test_no_text_no_topics() -> None:
+    assert feed_topics([], fake_embed, KEPT) == []
+    assert feed_topics(["", "  "], fake_embed, KEPT) == []
 
 
-def test_no_titles() -> None:
-    idx = index(["rust"])
-    assert feed_topics([], fake_embed, idx) == []
-    assert feed_topics(["  ", ""], fake_embed, idx) == []
-
-
-def test_read_synonyms_resolves_chains_and_skips_comments(tmp_path: Path) -> None:
-    path = tmp_path / "synonyms.tsv"
-    path.write_text("# a comment\nfloss\tfoss\nfoss\topen-source\nx\ty\ny\tx\n\nbad line\n")
-    syn = read_synonyms(path)
-    assert syn["floss"] == "open-source" and syn["foss"] == "open-source"
-    assert syn["x"] in {"x", "y"}  # a loop ends instead of hanging
-    assert "bad line" not in syn
-
-
-def write_index(
-    directory: Path, names: Sequence[str], model: Path, tokenizer: Path, embeddings: Path
-) -> None:
-    """topics.txt and synonyms.tsv in `directory`, the "topics" embedding set in `embeddings`."""
-    directory.mkdir(exist_ok=True)
-    (directory / "topics.txt").write_text("".join(f"{n}\n" for n in names))
-    (directory / "synonyms.tsv").write_text("old\tnew\n")
-
-    def ones(texts: Sequence[str]) -> Vectors:
-        return np.ones((len(texts), 4), dtype=np.float32)
-
-    write_set("topics", names, [directory / "topics.txt"], ones, model, tokenizer, embeddings)
-
-
-def test_load_index(tmp_path: Path) -> None:
-    model, tokenizer = tmp_path / "m.onnx", tmp_path / "t.json"
-    model.write_bytes(b"model")
-    tokenizer.write_bytes(b"tokenizer")
-    write_index(tmp_path / "tags", ["a", "b"], model, tokenizer, tmp_path / "emb")
-    idx = load_index(tmp_path / "tags", model, tokenizer, tmp_path / "emb")
-    assert idx.names == ("a", "b") and idx.matrix.shape == (2, 4)
-    assert idx.matrix.dtype == np.float32 and idx.synonyms == {"old": "new"}
-
-
-@pytest.mark.parametrize("changed", ["topics", "model", "tokenizer"])
-def test_a_stale_matrix_is_refused(tmp_path: Path, changed: str) -> None:
-    model, tokenizer = tmp_path / "m.onnx", tmp_path / "t.json"
-    model.write_bytes(b"model")
-    tokenizer.write_bytes(b"tokenizer")
-    tags = tmp_path / "tags"
-    write_index(tags, ["a", "b"], model, tokenizer, tmp_path / "emb")
-    {
-        "topics": tags / "topics.txt",
-        "model": model,
-        "tokenizer": tokenizer,
-    }[changed].write_text("changed\n")
-    with pytest.raises(EmbeddingsError, match="stale"):
-        load_index(tags, model, tokenizer, tmp_path / "emb")
-
-
-def test_a_matrix_without_one_row_per_name_is_refused(tmp_path: Path) -> None:
-    model, tokenizer = tmp_path / "m.onnx", tmp_path / "t.json"
-    model.write_bytes(b"model")
-    tokenizer.write_bytes(b"tokenizer")
-    tags = tmp_path / "tags"
-    write_index(tags, ["a", "b"], model, tokenizer, tmp_path / "emb")
-    np.save(tmp_path / "emb" / "topics.npy", np.ones((3, 4), dtype=np.float16))
-    with pytest.raises(EmbeddingsError, match="rows"):
-        load_index(tags, model, tokenizer, tmp_path / "emb")
-
-
-def test_tag_key_and_topic_of() -> None:
-    assert tag_key("#AI") == "ai" and tag_key("Web Dev") == "webdev" and tag_key("C++") == "c++"
-    assert tag_key("Café") == "cafe" and tag_key("  ") == ""
-    idx = index(["web-dev", "books", "rust", "rust-lang"], {"rust-lang": "rust"})
-    assert idx.topic_of("Web_Dev") == "web-dev"
-    assert idx.topic_of("book") == "books" and idx.topic_of("Book") == "books"  # singular, case
-    assert idx.topic_of("Rust Lang") == "rust"  # a synonym's spelling
-    assert idx.topic_of("journal") is None and idx.topic_of("") is None
-
-
-def test_author_topics_frequency_and_stuffing() -> None:
-    idx = index(["rust", "python", "food", "music"])
-    tags = [["Rust"], ["rust", "food"], ["python"], [], []]
-    assert author_topics(tags, idx) == {"rust"}  # 2 of 5; python and food only once
-    assert author_topics([["rust"], ["rust"], *[[]] * 9], idx) == set()  # 2 of 11: under 20%
-    stuffed = [["rust", *(f"x{i}" for i in range(MAX_ITEM_TAGS))]] * 5  # 11 tags each: ignored
-    assert author_topics(stuffed, idx) == set()
-
-
-def test_author_backed_topics_are_added_when_plausible() -> None:
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art"])
-    texts = ["rust ownership", "rust and python", "rust and python"]  # rust 0.86, python 0.50
-    assert feed_topics(texts, fake_embed, idx) == ["rust"]  # python is beyond MARGIN
-    tags = [["Python"], ["python"], ["food"]]
-    # python is plausible (scores well above AUTHOR_MIN_SCORE): added after the model's picks
-    assert feed_topics(texts, fake_embed, idx, tags) == ["rust", "python"]
-    # food is backed by 2 items but implausible for these posts (scores ~0): not added
-    assert feed_topics(texts, fake_embed, idx, [["food"], ["food"], []]) == ["rust"]
-    assert AUTHOR_MIN_SCORE > 0.0
-
-
-def test_author_backed_topics_fill_in_when_the_model_picks_nothing() -> None:
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art", "rust-2"])
-    texts = [" ".join(AXES)]  # vague: the model alone picks nothing
-    assert feed_topics(texts, fake_embed, idx) == []
-    assert feed_topics(texts * 2, fake_embed, idx, [["cars"], ["cars"]]) == ["cars"]
-
-
-def test_about_text_needs_a_subtitle_of_its_own() -> None:
-    assert (
-        about_text("Food in Jars", "A blog about canning.") == "Food in Jars. A blog about canning"
-    )
-    assert about_text("My Site", "Just another WordPress site") is None  # boilerplate only
-    assert about_text("Max", "Recent content in Max's Webpage on Max") is None
-    assert about_text("Feep! blog", None) is None  # a name alone
-    assert about_text("PinePods Docs Blog", "PinePods Docs Blog") is None  # the title again
-    assert about_text("mrcoles.com feed", "mrcoles.com posts feed") is None
-    assert (
-        about_text(None, "Notes on machine learning and data")
-        == "Notes on machine learning and data"
-    )
-    assert about_text(None, None) is None
-
-
-def test_the_feed_description_counts_like_several_items() -> None:
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art"])
-    texts = ["rust ownership", "python packaging"]  # rust and python tie
-    tied = feed_topics(texts, fake_embed, idx)
-    assert set(tied) == {"rust", "python"}
-    assert ABOUT_WEIGHT > 1
-    assert feed_topics(texts, fake_embed, idx, about="all about rust") == ["rust"]
-
-
-def test_topic_model_takes_plain_posts() -> None:
-    model = TopicModel(
-        index(["food", "rust", "python", "music", "cars", "film", "art"]), fake_embed
-    )
-    posts = [Post("rust ownership", ("Python",)), Post("rust and python"), Post("rust and python")]
-    assert model.topics(posts) == ["rust"]
-    posts = [Post("rust ownership", ("Python",)), Post("rust and python", ("python",)), posts[2]]
-    assert model.topics(posts) == ["rust", "python"]  # the authors' tags back python
-    # a feed description all about rust pulls the feed away from python: no longer plausible
-    assert model.topics(posts, "Ferris", "All about rust and nothing else") == ["rust"]
-    assert model.topics([]) == []
-
-
-def test_build_index_then_load_it(tmp_path: Path) -> None:
-    model, tokenizer = tmp_path / "m.onnx", tmp_path / "t.json"
-    model.write_bytes(b"model")
-    tokenizer.write_bytes(b"tokenizer")
-    tags = tmp_path / "tags"
-    tags.mkdir()
-    (tags / "topics.txt").write_text("rust\nfood\n\npython-packaging\n")
-    (tags / "synonyms.tsv").write_text("")
-    seen: list[str] = []
-
-    def embed(texts: Sequence[str]) -> Vectors:
-        seen.extend(texts)
-        return fake_embed(texts)
-
-    assert build_index(tags, model, tokenizer, embed, tmp_path / "emb") == 3
-    assert seen == ["rust", "food", "python packaging"]  # words, in file order
-    assert sorted(p.name for p in (tmp_path / "emb").iterdir()) == ["topics.json", "topics.npy"]
-    idx = load_index(tags, model, tokenizer, tmp_path / "emb")  # the hashes match: not stale
-    assert idx.names == ("rust", "food", "python-packaging") and idx.matrix.shape == (3, 8)
-    assert np.allclose(idx.matrix, fake_embed(seen), atol=1e-3)  # float16
-    assert name_text("web_dev-tools") == "web dev tools"
-
-
-def test_build_index_refuses_an_empty_list(tmp_path: Path) -> None:
-    (tmp_path / "topics.txt").write_text("\n")
-    with pytest.raises(TopicsError, match="no topic names"):
-        build_index(tmp_path, tmp_path / "m", tmp_path / "t", fake_embed, tmp_path / "emb")
-
-
-def test_the_authors_first_label_when_nothing_else_picks_a_topic() -> None:
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art", "rust-2"])
-    vague = [" ".join(AXES)] * 3  # the model alone picks nothing
-    # the newest item with labels decides, by its first label only; implausible or not
-    assert feed_topics(vague, fake_embed, idx, [[], ["Music", "food"], ["cars"]]) == ["music"]
-    # its first label names no topic: nothing (the next label and older items are not tried)
-    assert feed_topics(vague, fake_embed, idx, [["journal", "food"], ["cars"]]) == []
-    assert feed_topics(vague, fake_embed, idx, [[], []]) == []
-    # a post without usable text still has its labels
-    assert first_author_topic([["Film"]], idx) == ["film"]
-    assert feed_topics(["  "], fake_embed, idx, [["Film"]]) == ["film"]
-
-
-def test_the_first_label_is_not_used_when_the_model_picks_a_topic() -> None:
-    idx = index(["food", "rust", "python", "music", "cars", "film", "art"])
-    assert feed_topics(["rust ownership", "rust lifetimes"], fake_embed, idx, [["food"]]) == [
-        "rust"
+def test_nearest_labels_show_each_sentence() -> None:
+    assert nearest_labels(["Rust post. Nothing known here.", "Rust post."], fake_embed, KEPT) == [
+        ("Rust post.", "rust"),
+        ("Nothing known here.", ""),
     ]
+
+
+def write_clusters(directory: Path, clusters: Sequence[tuple[str, str, float]]) -> None:
+    for i, (axis, label, match) in enumerate(clusters, 1):
+        folder = directory / f"20261214-174050-{i:04d}-{label}"
+        folder.mkdir(parents=True)
+        np.save(folder / "centre.npy", fake_embed([axis])[0].astype(np.float16))
+        cluster = {"id": folder.name[:20], "label": label, "match": {"similarity": match}}
+        (folder / "cluster.yaml").write_text(yaml.safe_dump(cluster), encoding="utf-8")
+
+
+def test_the_model_reads_the_kept_clusters_on_the_fly(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_clusters(tmp_path / "kept", [("rust", "rust", 0.5), ("thanks", "filler-thanks", 0.5)])
+    found = read_known(tmp_path / "kept")
+    assert found.labels == ["rust", "filler-thanks"]
+    monkeypatch.setattr("indexer.text.topics.load_embedder", lambda model, tokenizer: fake_embed)
+    model = TopicModel.load(tmp_path / "kept", tmp_path / "m", tmp_path / "t")
+    assert model.topics(["Rust one. Rust two here. Thanks for reading."]) == ["rust"]
+    with pytest.raises(ClustersError):
+        TopicModel.load(tmp_path / "missing", tmp_path / "m", tmp_path / "t")

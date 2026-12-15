@@ -12,10 +12,12 @@ from indexer.publish.export import (
     POSTS_URL,
     SITE_URL,
     ExportError,
+    read_synonyms,
     with_synonyms,
     write_output,
 )
-from indexer.text.topics import TOPICS_DIR, read_synonyms
+
+SYNONYMS = Path("data/topics/synonyms.tsv")  # until every feed's topics come from the clusters
 
 NAME = "export"
 HELP = "write the data files (output/topic/<topic>/...) and the website (output/docs/)"
@@ -38,9 +40,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--synonyms",
         type=Path,
-        default=TOPICS_DIR / "synonyms.tsv",
-        help="topic names mapped to their canonical name before publishing"
-        f" (default {TOPICS_DIR / 'synonyms.tsv'})",
+        default=SYNONYMS,
+        help=f"topic names mapped to their canonical name before publishing (default {SYNONYMS})",
     )
     parser.add_argument(
         "--site-url",

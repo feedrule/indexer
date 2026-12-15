@@ -328,6 +328,7 @@ def test_build_leaves_out_clusters_a_kept_one_would_match(tmp_path: Path) -> Non
     assert known.ids == sorted(p.name[:20] for p in kept.glob("2026*"))
     assert len(known.ids) == 2
     assert np.allclose(np.linalg.norm(known.centres, axis=1), 1, atol=1e-5)
+    assert known.labels == [c["label"] for c in read_clusters(kept)]
     assert list(known.match) == [
         pytest.approx(c["match"]["similarity"]) for c in read_clusters(kept)
     ]
@@ -352,7 +353,7 @@ def test_build_leaves_out_clusters_a_kept_one_would_match(tmp_path: Path) -> Non
     with pytest.raises(ClustersError, match="no "):
         clusters.read_known(tmp_path / "empty")
     (kept / "stray").rename(kept / "20261215-120000-0009-stray")
-    with pytest.raises(ClustersError, match="no match similarity"):
+    with pytest.raises(ClustersError, match="no match similarity or label"):
         clusters.read_known(kept)
 
 
