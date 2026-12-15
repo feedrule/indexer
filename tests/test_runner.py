@@ -85,9 +85,12 @@ class OneFeedFetcher:
     BODY = (
         "<rss><channel>"
         + "".join(
-            f"<item><title>{t}</title><description>{'words ' * 10}</description>"
+            f"<item><title>{t}</title><link>https://a.example/{i}</link>"
+            f"<description>{'words ' * 10}</description>"
             f"<category>{t.split()[0]}</category></item>"
-            for t in ("Rust tips", "Hallo Welt", "Rust news", "Hallo again", "Python notes")
+            for i, t in enumerate(
+                ("Rust tips", "Hallo Welt", "Rust news", "Hallo again", "Python notes")
+            )
         )
         + "</channel></rss>"
     ).encode()
@@ -112,8 +115,10 @@ async def test_topics_come_from_the_english_items_only() -> None:
     model = Model()
     urls = ["https://a.example/feed"]
     (row,) = await run_checks(urls, OneFeedFetcher(), languages=Languages(), topics=model)
-    assert row.language == "de, en"
-    assert [t.split(".")[0] for t in model.seen] == ["Rust tips", "Rust news", "Python notes"]
+    assert row.language == "de, en"  # from every item
+    # topics: from the recent posts (the 3 the posts branch publishes), the English ones only
+    assert [p.title for p in row.recent_posts] == ["Rust tips", "Hallo Welt", "Rust news"]
+    assert model.seen == [f"Rust tips. {'words ' * 9}words", f"Rust news. {'words ' * 9}words"]
     assert row.topics == "rust, python"  # stored comma separated
 
     (plain,) = await run_checks(urls, OneFeedFetcher())

@@ -39,11 +39,14 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
 
 - **Language**: fastText guesses the language of each recent post. A language becomes one of the
   feed's labels when enough posts are in it.
-- **Topics**: only for feeds with English posts. Each post's title and sentences are embedded
+- **Topics**: only for feeds with English posts, and only from their recent posts: the same text
+  the `posts` branch publishes, so a feed's topics can be checked against it. Each post's title
+  and sentences are embedded
   with MiniLM, and each sentence takes the label of the kept cluster it falls in (the `clusters`
   branch, see [Maintenance](06-maintenance.md)), if it is close enough to that cluster's centre.
   Filler clusters take the asides and boilerplate every blog has, and never become topics. A
-  feed's topics are the labels that several of its sentences share, most common first. Text
+  feed's topics are the few labels that come back across its posts, most common first: one post's
+  subject is not enough. Text
   repeated on every post, such as a byline, counts once. Nothing else is used: not the feed's
   own title, nor the authors' tags. A feed whose sentences share no label gets no topic.
 

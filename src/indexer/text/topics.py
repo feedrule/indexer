@@ -4,17 +4,19 @@ Plain text only: no RSS parsing, no language detection, no database.
     model = TopicModel.load()  # the kept clusters (a checkout of the clusters branch), MiniLM
     model.topics(["Async Rust without the pain. Futures are...", ...])  # -> ["rust"]
 
-The caller passes the English posts' texts: each one's title, then the start of its description
-(the checker's item texts). Each text is split into sentences (`sentences`: the title always, then
+The caller passes the English posts' texts: each one's title, then its description (the checker
+passes the feed's recent posts, the text the posts branch publishes, so topics can be checked
+against it). Each text is split into sentences (`sentences`: the title always, then
 the sentences of at least `clusters.MIN_WORDS` words), and each distinct sentence of the feed
 counts once, so text repeated on every post (a byline, a sign-off) counts for one sentence. Each
 sentence is embedded with MiniLM and takes the label of its nearest kept cluster if its
 similarity reaches that cluster's match similarity (cluster.yaml, edited by hand on the
 `clusters` branch). Filler clusters ("filler-..." labels) take asides and boilerplate and never
 become topics. A feed's topics are the labels of at least MIN_SENTENCES sentences from at least
-MIN_POSTS posts, most sentences first, at most TOP. The feed's own title and subtitle are not
-used, nor the authors' tags. Agreed 2026-12-15 on 30 random English feeds: about 9% of the
-topics clearly wrong, against about 27% for the former method (names in a fixed list).
+MIN_POSTS posts (a subject the feed returns to, not one post's), most sentences first, at most
+TOP. The feed's own title and subtitle are not used, nor the authors' tags. Agreed 2026-12-15
+after the first checked batch: with 2 sentences from any post and up to 5 topics, the last
+topics were often one post's subject.
 
 The centres only make sense for the MiniLM that built them: changing the model means
 clustering again (see the Dockerfile).
@@ -31,9 +33,9 @@ from indexer.text.embeddings import Embed, load_embedder, model_paths
 
 KEPT_DIR = Path("kept")  # the clusters branch's data/clusters/, as the check service mounts it
 FILLER = "filler-"  # a label starting with this is never a topic
-TOP = 5  # topics per feed, at most
+TOP = 3  # topics per feed, at most
 MIN_SENTENCES = 2  # distinct sentences with the label, at least
-MIN_POSTS = 1  # posts those sentences come from, at least (2 to try on real check data)
+MIN_POSTS = 2  # posts those sentences come from, at least
 
 
 def sentences(text: str) -> list[str]:

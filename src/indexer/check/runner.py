@@ -49,6 +49,12 @@ def _post_languages(model: "SupportsLanguages", texts: Sequence[str]) -> list[st
         return model.post_languages(texts)
 
 
+def _post_text(post: RecentPost) -> str:
+    """A recent post as the topics read it: its title, then its description."""
+    title, description = (post.title or "").strip(), (post.description or "").strip()
+    return f"{title}. {description}" if title and description else title or description
+
+
 class SupportsFetch(Protocol):
     async def fetch(
         self, raw_url: str, headers: Mapping[str, str] | None = None
@@ -189,11 +195,15 @@ async def check_one(
             per_post = await _cpu(_post_languages, languages, info.item_texts)
             labels = feed_languages(per_post)
             row.language = ", ".join(labels) or None
-            # The clusters and MiniLM are English: only the English items count.
-            english = [info.item_texts[i] for i, code in enumerate(per_post) if code == "en"]
-            if topics is not None and english:
-                found = await _cpu(topics.topics, english)
-                row.topics = ", ".join(found) or None
+            # Topics come from the recent posts, the text the posts branch publishes, so they can
+            # be checked against it. The clusters and MiniLM are English: only English posts count.
+            recent = [_post_text(p) for p in info.recent_posts]
+            recent = [t for t in recent if t]
+            if topics is not None and recent:
+                codes = await _cpu(_post_languages, languages, recent)
+                english = [t for t, code in zip(recent, codes, strict=True) if code == "en"]
+                if english:
+                    row.topics = ", ".join(await _cpu(topics.topics, english)) or None
         row.media_type = info.media_type
         row.icon = info.icon
         row.logo = info.logo

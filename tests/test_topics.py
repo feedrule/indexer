@@ -70,8 +70,15 @@ def test_the_labels_of_at_least_two_sentences_most_first() -> None:
 
 
 def test_ties_keep_the_order_of_first_appearance() -> None:
-    texts = ["Python one. Python two here.", "Rust one. Rust two here."]
+    texts = ["Python one. Rust one here.", "Rust two. Python two here."]
     assert feed_topics(texts, fake_embed, KEPT) == ["python", "rust"]
+
+
+def test_a_label_from_one_post_only_is_not_a_topic() -> None:
+    texts = ["Rust one. Rust two here. Rust three here.", "Python post. Python again here."]
+    assert feed_topics(texts, fake_embed, KEPT) == []  # each subject is one post's
+    texts.append("Rust post. Food at the end.")
+    assert feed_topics(texts, fake_embed, KEPT) == ["rust"]
 
 
 def test_a_repeated_sentence_counts_once() -> None:
@@ -88,15 +95,15 @@ def test_fillers_are_never_topics() -> None:
 
 def test_a_sentence_below_its_cluster_match_gets_no_label() -> None:
     strict = kept(("rust", "rust", 0.9), ("python", "python", 0.5))
-    texts = ["Rust only. Rust only again."]  # 1.0 from rust's centre
+    texts = ["Rust only.", "Rust only again."]  # 1.0 from rust's centre
     assert feed_topics(texts, fake_embed, strict) == ["rust"]
-    texts = ["Rust and python. Rust and python too."]  # 0.71 from both, rust's first
+    texts = ["Rust and python.", "Rust and python too."]  # 0.71 from both, rust's first
     assert feed_topics(texts, fake_embed, strict) == []  # only the nearest counts: rust, < 0.9
 
 
 def test_at_most_top_topics() -> None:
-    texts = [f"{axis} one. {axis} two here." for axis in AXES[:7]]
-    assert len(feed_topics(texts, fake_embed, KEPT)) == TOP
+    texts = [t for axis in AXES[:7] for t in (f"{axis} one.", f"{axis} two here.")]
+    assert len(feed_topics(texts, fake_embed, KEPT)) == TOP == 3
 
 
 def test_no_text_no_topics() -> None:
@@ -128,6 +135,6 @@ def test_the_model_reads_the_kept_clusters_on_the_fly(
     assert found.labels == ["rust", "filler-thanks"]
     monkeypatch.setattr("indexer.text.topics.load_embedder", lambda model, tokenizer: fake_embed)
     model = TopicModel.load(tmp_path / "kept", tmp_path / "m", tmp_path / "t")
-    assert model.topics(["Rust one. Rust two here. Thanks for reading."]) == ["rust"]
+    assert model.topics(["Rust one. Thanks for reading.", "Rust two here."]) == ["rust"]
     with pytest.raises(ClustersError):
         TopicModel.load(tmp_path / "missing", tmp_path / "m", tmp_path / "t")
