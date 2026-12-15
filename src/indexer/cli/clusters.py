@@ -1,6 +1,6 @@
 """indexer clusters: cluster the sentences of recent posts (the posts branch's and the rejected
 proposals') into data/clusters/ (posts.json, a folder per cluster, index.md) with MiniLM and
-k-means, leaving out those too close to a kept cluster (--known)."""
+k-means, leaving out those a kept cluster would match (--known)."""
 
 import argparse
 import sys
@@ -48,15 +48,15 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--known",
         type=Path,
-        help="the kept clusters (the clusters branch's data/clusters/): a new cluster too close"
-        " to one is left out",
+        help="the kept clusters (the clusters branch's data/clusters/): a new cluster whose centre"
+        " one would match is left out",
     )
     parser.add_argument(
-        "--cutoff",
+        "--margin",
         type=float,
-        default=clusters.CUTOFF,
-        help="similarity of a new centre to a kept one from which it is left out"
-        f" (default {clusters.CUTOFF})",
+        default=0.0,
+        help="added to each kept cluster's match similarity: above 0 reports more new clusters,"
+        " below 0 fewer (default 0)",
     )
     parser.add_argument(
         "--seed", type=int, help="for the sample and k-means (default: the start time's digits)"
@@ -67,11 +67,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 
 async def run(args: argparse.Namespace) -> int:
-    if args.k < 2 or args.sample < 1 or not 0 < args.cutoff <= 1:
-        print(
-            "error: -k must be at least 2, --sample positive and --cutoff in (0, 1]",
-            file=sys.stderr,
-        )
+    if args.k < 2 or args.sample < 1:
+        print("error: -k must be at least 2 and --sample positive", file=sys.stderr)
         return 2
     try:
         keywords = load_config(args.sources).commoncrawl_exclude_keywords
@@ -86,7 +83,7 @@ async def run(args: argparse.Namespace) -> int:
         )
         known = clusters.read_known(args.known) if args.known else None
         if known:
-            print(f"{len(known[0])} kept clusters in {args.known}", flush=True)
+            print(f"{len(known.ids)} kept clusters in {args.known}", flush=True)
         model, tokenizer = model_paths(None, None)
         count = clusters.build(
             sentences,
@@ -99,7 +96,7 @@ async def run(args: argparse.Namespace) -> int:
             args.sample,
             seed=args.seed,
             known=known,
-            cutoff=args.cutoff,
+            margin=args.margin,
         )
     except (OSError, SourceError, clusters.ClustersError) as exc:
         print(f"error: {exc}", file=sys.stderr)

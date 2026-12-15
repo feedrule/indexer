@@ -1,6 +1,6 @@
 # Clusters a random sample of the sentences of recent posts (input sample, 100,000 by default,
-# another sample each run) into K clusters (input k, 500 by default), leaves out those within
-# the input cutoff of a cluster kept on the `clusters` branch, and pushes the rest to a new branch,
+# another sample each run) into K clusters (input k, 500 by default), leaves out those a cluster
+# kept on the `clusters` branch would match (input margin), and pushes the rest to a new branch,
 # clusters-<yyyymmdd-HHMMSS> (the build's UTC start, the prefix of every cluster id in it):
 # data/clusters/ with posts.json, a folder per cluster, and index.md (a link to each). The
 # clusters worth keeping are copied by hand into the `clusters` branch (develop/06-maintenance.md).
@@ -22,10 +22,10 @@ on:
         description: Number of clusters (at least 10 sentences of the sample per cluster)
         type: number
         default: 500
-      cutoff:
-        description: Similarity to a kept cluster from which a new one is left out
+      margin:
+        description: Added to the kept clusters' match similarity (above 0 reports more clusters)
         type: number
-        default: 0.94
+        default: 0
 
 permissions:
   contents: write # to push the run's branch
@@ -71,12 +71,12 @@ jobs:
         env:
           SAMPLE: ${{ inputs.sample || 100000 }}
           K: ${{ inputs.k || 500 }}
-          CUTOFF: ${{ inputs.cutoff || 0.94 }}
+          MARGIN: ${{ inputs.margin || 0 }}
         run: |
           mkdir -p data/clusters data/proposals
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T clusters \
             clusters --posts posts --posts-commit "$(git -C published rev-parse HEAD)" \
-            --sample "$SAMPLE" -k "$K" --known kept --cutoff "$CUTOFF"
+            --sample "$SAMPLE" -k "$K" --known kept --margin "$MARGIN"
 
       - name: Push to a new branch
         env:

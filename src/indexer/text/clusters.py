@@ -10,12 +10,12 @@ sources:
 A seeded sample of the distinct sentences (SAMPLE) is embedded with MiniLM, then spherical
 k-means (seeded, so the same sentences and seed give the same clusters) groups them into K
 clusters. The seed is the build's start unless given, so each run samples other sentences. With
-the kept clusters (the `clusters` branch's centres, `read_known`), a cluster whose centre is
-within CUTOFF of a kept one is a rediscovery and is left out. Written to data/clusters/ (a
-clusters-<timestamp> branch holds them, see clusters.yml):
+the kept clusters (the `clusters` branch's, `read_known`), a cluster whose centre a kept one
+would match, like a sentence (its match similarity, plus a margin), is not new and is left
+out. Written to data/clusters/ (a clusters-<timestamp> branch holds them, see clusters.yml):
 
     posts.json   how they were built: model hashes, posts commit, sample, seed, K, kept
-                 clusters, cutoff, date
+                 clusters, margin, date
     <id>-<slug>/ one folder per cluster; <id> is the build's UTC start and a counter, largest
                  cluster first (20261214-010643-0001), and <slug> only a hint of the label
       cluster.yaml  id, label (the top word closest to the centre at first; may be edited by
@@ -55,7 +55,6 @@ INDEX = "index.md"
 K = 500
 SEED = 0
 ITERATIONS = 40
-CUTOFF = 0.94  # a new centre this similar to a kept one is that cluster again (kept pairs: <0.94)
 MIN_WORDS = 3  # shorter sentences ("Here they are.") carry no topic
 MIN_SENTENCES_PER_CLUSTER = 10  # refuse to build K clusters from fewer than K x this sentences
 SAMPLE = 100_000  # sentences embedded and clustered (seeded sample): a few minutes of MiniLM
@@ -148,20 +147,38 @@ def read_rejects(directory: Path, keywords: frozenset[str], into: Sentences) -> 
             into.add(feed["url"], texts[1:])  # the posts, not the feed's title
 
 
-def read_known(directory: Path) -> tuple[list[str], Matrix]:
-    """The kept clusters' ids and unit centres, from directory/<id>-<slug>/centre.npy (the
-    `clusters` branch's data/clusters/)."""
-    ids, rows = [], []
+@dataclass
+class Known:
+    """The kept clusters: ids, unit centres, and the similarity from which each matches."""
+
+    ids: list[str]
+    centres: Matrix
+    match: npt.NDArray[np.float32]
+
+
+def read_known(directory: Path) -> Known:
+    """The kept clusters, from directory/<id>-<slug>/centre.npy and the match similarity of its
+    cluster.yaml (the `clusters` branch's data/clusters/)."""
+    ids, rows, match = [], [], []
     for path in sorted(directory.glob("*/centre.npy")):
         found = _ID.match(path.parent.name)
         if not found:
             raise ClustersError(f"{path.parent}: not a cluster folder (<id>-<slug>)")
         ids.append(found.group())
         rows.append(np.load(path, allow_pickle=False).astype(np.float32))
+        try:
+            cluster = yaml.safe_load((path.parent / "cluster.yaml").read_text(encoding="utf-8"))
+            match.append(float(cluster["match"]["similarity"]))
+        except (OSError, yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
+            raise ClustersError(f"{path.parent}: no match similarity: {exc}") from exc
     if not rows:
         raise ClustersError(f"{directory}: no */centre.npy")
     centres = np.vstack(rows)
-    return ids, centres / np.linalg.norm(centres, axis=1, keepdims=True)
+    return Known(
+        ids,
+        centres / np.linalg.norm(centres, axis=1, keepdims=True),
+        np.array(match, dtype=np.float32),
+    )
 
 
 def embed_all(texts: Sequence[str], embed: Embed) -> Matrix:
@@ -235,13 +252,13 @@ def build(
     sample: int = SAMPLE,
     now: datetime | None = None,
     seed: int | None = None,
-    known: tuple[list[str], Matrix] | None = None,
-    cutoff: float = CUTOFF,
+    known: Known | None = None,
+    margin: float = 0.0,
 ) -> int:
     """Embed a seeded sample of `sample` sentences, cluster them and write posts.json, one folder
-    per new cluster and index.md to `directory`: the clusters within `cutoff` of a `known` one
-    (`read_known`) are left out. The seed is the start time's digits unless given. Returns the
-    number of sentences clustered."""
+    per new cluster and index.md to `directory`: a cluster whose centre a `known` one would
+    match (its similarity at least that cluster's match plus `margin`) is left out. The seed
+    is the start time's digits unless given. Returns the number of sentences clustered."""
     started = now or datetime.now(UTC)
     seed = int(started.strftime("%Y%m%d%H%M%S")) if seed is None else seed
     if directory.is_dir() and any(p.is_dir() for p in directory.iterdir()):
@@ -263,9 +280,11 @@ def build(
     words = top_words(texts, labels, k)
     vocabulary = sorted({w for ws in words for w in ws})
     word_vectors = dict(zip(vocabulary, embed_all(vocabulary, embed), strict=True))
-    known_ids, known_centres = known or ([], np.empty((0, centres.shape[1]), np.float32))
-    new = [j for j in range(k) if not known_ids or (known_centres @ centres[j]).max() < cutoff]
-    print(f"{len(new)} new clusters, {k - len(new)} within {cutoff} of a kept one", flush=True)
+    known = known or Known([], np.empty((0, centres.shape[1]), np.float32), np.empty(0, np.float32))
+    known_ids, known_centres = known.ids, known.centres
+    matched = (centres @ known_centres.T >= known.match + margin).any(1)
+    new = [j for j in range(k) if not matched[j]]
+    print(f"{len(new)} new clusters, {k - len(new)} matched by a kept one", flush=True)
     sizes = np.bincount(labels, minlength=k)
     order = sorted(new, key=lambda j: (-sizes[j], j))  # the counter: largest first
     stamp = started.strftime("%Y%m%d-%H%M%S")
@@ -309,7 +328,7 @@ def build(
     meta: dict[str, object] = {
         "clusters": len(order),
         "known": len(known_ids),
-        "cutoff": cutoff if known_ids else None,
+        "margin": margin if known_ids else None,
         "dim": int(centres.shape[1]),
         "dtype": "float16",
         "model": MODEL_NAME,
