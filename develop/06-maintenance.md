@@ -29,8 +29,8 @@ Nothing uses the output yet. Each run pushes a new branch named after its start,
 `clusters-<yyyymmdd-HHMMSS>`, which holds `data/clusters/`: one folder per cluster (its
 `cluster.yaml` and centre), the run's description, and an index linking to each cluster.
 Each run clusters another random sample of sentences, and leaves out the clusters that are
-too close to one already kept on the `clusters` branch: a run proposes new topics only. Each
-proposed cluster names the nearest kept one, so a near miss can be judged by hand.
+too close to one already kept on the `clusters` branch: a run proposes new topics only. A
+cluster's nearest can be a kept one, so a near miss can be judged by hand.
 
 The `clusters` branch keeps the clusters chosen by hand. It is never force-pushed, so hand edits
 to a cluster (its label, or the similarity from which a sentence gets it) keep their history.

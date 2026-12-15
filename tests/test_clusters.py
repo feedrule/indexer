@@ -334,13 +334,12 @@ def test_build_leaves_out_clusters_too_close_to_kept_ones(tmp_path: Path) -> Non
 
     found_clusters = read_clusters(out)
     assert [(c["id"], c["label"]) for c in found_clusters] == [("20261215-120000-0001", "cars")]
-    assert "nearest" not in found_clusters[0]  # no other new cluster
-    assert found_clusters[0]["nearest_known"]["id"] in known[0]
-    assert found_clusters[0]["nearest_known"]["similarity"] < clusters.CUTOFF
+    assert found_clusters[0]["nearest"]["id"] in known[0]  # the nearest may be a kept one
+    assert found_clusters[0]["nearest"]["similarity"] < clusters.CUTOFF
     meta = json.loads((out / "posts.json").read_text(encoding="utf-8"))
-    assert (meta["clusters"], meta["k"], meta["known"], meta["cutoff"]) == (1, 3, 2, 0.94)
+    assert (meta["clusters"], meta["known"], meta["cutoff"]) == (1, 2, 0.94)
 
-    cars = found_clusters[0]["nearest_known"]["similarity"]
+    cars = found_clusters[0]["nearest"]["similarity"]
     lower = tmp_path / "lower"
     build(
         found, fake_embed, model, tokenizer, lower, k=3, now=NEXT, known=known, cutoff=cars - 0.001

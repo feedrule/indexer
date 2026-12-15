@@ -21,9 +21,8 @@ clusters-<timestamp> branch holds them, see clusters.yml):
       cluster.yaml  id, label (the top word closest to the centre at first; may be edited by
                     hand), match (the similarity from which a sentence gets the label: the
                     members' p10 at first; may be edited by hand), counts, nearest
-                    new cluster, nearest kept cluster, the members' similarity
-                    percentiles, and sample sentences between each two neighbouring
-                    percentiles
+                    cluster (new or kept), the members' similarity percentiles, and
+                    sample sentences between each two neighbouring percentiles
       centre.npy    the unit centre, 384 float16
     index.md     a link to each cluster.yaml and its number of sentences, largest first
 
@@ -265,49 +264,42 @@ def build(
     vocabulary = sorted({w for ws in words for w in ws})
     word_vectors = dict(zip(vocabulary, embed_all(vocabulary, embed), strict=True))
     known_ids, known_centres = known or ([], np.empty((0, centres.shape[1]), np.float32))
-    to_known = centres @ known_centres.T
-    closest = to_known.argmax(1) if known_ids else np.zeros(k, dtype=np.intp)
-    new = [j for j in range(k) if not known_ids or to_known[j, closest[j]] < cutoff]
+    new = [j for j in range(k) if not known_ids or (known_centres @ centres[j]).max() < cutoff]
     print(f"{len(new)} new clusters, {k - len(new)} within {cutoff} of a kept one", flush=True)
-    between = centres @ centres.T
-    np.fill_diagonal(between, -np.inf)
-    between[:, sorted(set(range(k)) - set(new))] = -np.inf  # the nearest is a new one
     sizes = np.bincount(labels, minlength=k)
     order = sorted(new, key=lambda j: (-sizes[j], j))  # the counter: largest first
     stamp = started.strftime("%Y%m%d-%H%M%S")
     width = max(4, len(str(k)))
     ids = {j: f"{stamp}-{n:0{width}d}" for n, j in enumerate(order, 1)}
+    others = np.vstack([centres[order], known_centres])  # the nearest: new or kept
+    other_ids = [ids[j] for j in order] + known_ids
+    between = centres[order] @ others.T
+    np.fill_diagonal(between, -np.inf)
     clusters = []
-    for j in order:
+    for n, j in enumerate(order):
         members = np.flatnonzero(labels == j)
         feeds = set().union(*(sentences.feeds[texts[i]] for i in members))
         scored = [(w, float(word_vectors[w] @ centres[j])) for w in words[j]]
         label = max(scored, key=lambda ws: ws[1], default=("", 0.0))[0]
         spread = _percentiles(similarity[members])
-        cluster: dict[str, object] = {
-            "id": ids[j],
-            "label": label,
-            "match": {"similarity": spread["p10"]},
-            "sentences": len(members),
-            "feeds": len(feeds),
-            "feeds_per_sentence": round(len(feeds) / max(1, len(members)), 3),
-            "rejected_feeds": len(feeds & sentences.rejected),
-        }
-        if len(order) > 1:  # the nearest other new cluster
-            nearest = int(np.argmax(between[j]))
-            cluster["nearest"] = {
-                "id": ids[nearest],
-                "similarity": round(float(between[j, nearest]), 3),
+        nearest = int(np.argmax(between[n]))
+        clusters.append(
+            {
+                "id": ids[j],
+                "label": label,
+                "match": {"similarity": spread["p10"]},
+                "sentences": len(members),
+                "feeds": len(feeds),
+                "feeds_per_sentence": round(len(feeds) / max(1, len(members)), 3),
+                "rejected_feeds": len(feeds & sentences.rejected),
+                "nearest": {
+                    "id": other_ids[nearest],
+                    "similarity": round(float(between[n, nearest]), 3),
+                },
+                "similarity": spread,
+                "samples": _samples(texts, x, members, similarity[members], spread, j),
             }
-        if known_ids:
-            kept = int(closest[j])
-            cluster["nearest_known"] = {
-                "id": known_ids[kept],
-                "similarity": round(float(to_known[j, kept]), 3),
-            }
-        cluster["similarity"] = spread
-        cluster["samples"] = _samples(texts, x, members, similarity[members], spread, j)
-        clusters.append(cluster)
+        )
     directory.mkdir(parents=True, exist_ok=True)
     for j, c in zip(order, clusters, strict=True):
         folder = directory / folder_name(str(c["id"]), str(c["label"]))
@@ -316,7 +308,6 @@ def build(
         np.save(folder / "centre.npy", centres[j].astype(np.float16))
     meta: dict[str, object] = {
         "clusters": len(order),
-        "k": k,
         "known": len(known_ids),
         "cutoff": cutoff if known_ids else None,
         "dim": int(centres.shape[1]),
