@@ -24,8 +24,8 @@ only in the database, are lost for good.
 
 ## Clusters (experimental)
 
-`clusters.yml` groups the sentences of recent posts into clusters, for future spam detection.
-Nothing uses the output yet. Each run pushes a new branch named after its start,
+`clusters.yml` groups the sentences of recent posts into clusters. The clusters kept on the
+`clusters` branch give feeds their topics (see [Data model](07-data-model.md)). Each run pushes a new branch named after its start,
 `clusters-<yyyymmdd-HHMMSS>`, which holds `data/clusters/`: one folder per cluster (its
 `cluster.yaml` and centre), the run's description, and an index linking to each cluster.
 Each run clusters another random sample of sentences, and leaves out the clusters that one

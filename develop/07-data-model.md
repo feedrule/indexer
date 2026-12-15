@@ -39,35 +39,27 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
 
 - **Language**: fastText guesses the language of each recent post. A language becomes one of the
   feed's labels when enough posts are in it.
-- **Topics**: only for feeds with English posts. The posts, plus the feed's title and subtitle, are
-  embedded with MiniLM and compared with every name in `data/topics/topics.txt`. A feed gets the
-  few closest names only if they clearly stand out; a vague feed gets none. Precision comes first:
-  no topic is better than a wrong one.
-- **Authors' tags** are used as evidence: a tag that names a topic and fits the posts can be
-  added. Tags are never stored.
-- **Fallback**: a feed still without a topic takes the first tag of its newest tagged English post,
-  if that tag names a topic. A wrong topic is then at least one the author chose.
+- **Topics**: only for feeds with English posts. Each post's title and sentences are embedded
+  with MiniLM, and each sentence takes the label of the kept cluster it falls in (the `clusters`
+  branch, see [Maintenance](06-maintenance.md)), if it is close enough to that cluster's centre.
+  Filler clusters take the asides and boilerplate every blog has, and never become topics. A
+  feed's topics are the labels that several of its sentences share, most common first. Text
+  repeated on every post, such as a byline, counts once. Nothing else is used: not the feed's
+  own title, nor the authors' tags. A feed whose sentences share no label gets no topic.
 
-To change the topics, edit `data/topics/topics.txt` (and `synonyms.tsv` for other names of the
-same topic). The `embeddings` workflow rebuilds the topic vectors, and checks refuse to run with
-stale ones.
+To change the topics, edit the clusters: relabel one, raise its match similarity, or keep a new
+one from a clusters run. Checks read the `clusters` branch as it is, so the next check of each
+feed uses the change. The clusters only make sense for the MiniLM that built them: changing the
+model means clustering again.
 
 Try the models on any text, without a feed or a database:
 
 ```sh
-docker compose run --rm --no-deps check topics --title "Food in Jars" \
-  --subtitle "A blog about canning, pickling, and cooking from scratch" \
-  "Salted Vanilla Fig Jam. A sweet and salty jam" "How to Can Frozen Fruit. ..."
+git worktree add --detach kept origin/clusters  # the kept clusters, once (mounted from kept/)
+docker compose run --rm --no-deps check topics --sentences \
+  "Salted Vanilla Fig Jam. A sweet and salty jam..." "How to Can Frozen Fruit. ..."
 docker compose run --rm --no-deps check languages "Ein Beitrag auf Deutsch." "A post in English."
 ```
-
-## Embedding sets
-
-Precomputed MiniLM vectors live in `data/embeddings/` as pairs of files: `<name>.npy` (the vectors)
-and `<name>.json` (what they were built from, with checksums of the model and the source files).
-Loading a set fails if anything it was built from has changed, so a stale set is never used
-silently. Rebuild sets with `indexer embeddings` (or let `embeddings.yml` do it); never edit them
-by hand. Today there is one set, `topics`.
 
 ## Proposal filter
 

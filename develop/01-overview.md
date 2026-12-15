@@ -63,8 +63,7 @@ stops everything (add `-v` to delete the data).
 | write the statistics page | `indexer stats` | `stats` | `publish.yml` |
 | delete old checks | `indexer cleanup` | `cleanup` | `cleanup.yml` |
 | delete the URLs in `data/undo.txt` | `indexer undo data/undo.txt` | `undo` | `undo.yml` |
-| rebuild the topic vectors | `indexer embeddings` | `embeddings` | `embeddings.yml` |
-| cluster recent posts (experimental) | `indexer clusters --posts DIR` | `clusters` | `clusters.yml` |
+| cluster recent posts (the topics come from the kept clusters) | `indexer clusters --posts DIR` | `clusters` | `clusters.yml` |
 | **delete every table and all data** | `indexer drop-tables --yes` | `drop-tables` | `drop-tables.yml` |
 
 Each command has `--help`. Each workflow's schedule is in its `on:` block.
