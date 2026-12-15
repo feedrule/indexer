@@ -1,5 +1,5 @@
-"""Feed topics from the kept clusters (indexer.text.topics), with a fake embedder and synthetic
-cluster folders: no MiniLM, no network."""
+"""Post and feed topics from the kept clusters (indexer.text.topics), with a fake embedder and
+synthetic cluster folders: no MiniLM, no network."""
 
 from collections.abc import Sequence
 from pathlib import Path
@@ -10,7 +10,15 @@ import yaml
 
 from indexer.text.clusters import ClustersError, Known, read_known
 from indexer.text.embeddings import Vectors
-from indexer.text.topics import TOP, TopicModel, feed_topics, nearest_labels, sentences
+from indexer.text.topics import (
+    CONTEXT,
+    TOP,
+    TopicModel,
+    feed_topics,
+    nearest_labels,
+    post_topics,
+    sentences,
+)
 
 AXES = ("rust", "python", "food", "music", "cars", "film", "art", "thanks")
 
@@ -61,31 +69,42 @@ def test_sentences_keep_the_title_and_the_longer_sentences() -> None:
     assert sentences("  ") == []
 
 
-def test_the_labels_of_at_least_two_sentences_most_first() -> None:
-    texts = [
-        "Rust tips. Rust is fast here. Python is slow here.",
-        "Rust news. Python again for us. Food at the end.",
-    ]
-    assert feed_topics(texts, fake_embed, KEPT) == ["rust", "python"]  # food: one sentence
+def test_each_post_gets_its_labels_most_sentences_first() -> None:
+    texts = ["Rust tips. Rust is fast here. Python is slow here.", "Food post. Food again here."]
+    assert post_topics(texts, fake_embed, KEPT) == [["rust", "python"], ["cooking"]]
+
+
+def test_one_sentence_is_enough() -> None:
+    assert post_topics(["Rust post."], fake_embed, KEPT) == [["rust"]]
+
+
+def test_the_feed_puts_its_posts_topics_together_each_once() -> None:
+    texts = ["Rust tips. Python is slow here.", "Food post.", "Rust news. Music for us here."]
+    assert feed_topics(texts, fake_embed, KEPT) == ["rust", "python", "cooking", "music"]
 
 
 def test_ties_keep_the_order_of_first_appearance() -> None:
-    texts = ["Python one. Rust one here.", "Rust two. Python two here."]
-    assert feed_topics(texts, fake_embed, KEPT) == ["python", "rust"]
+    assert post_topics(["Python one. Rust one here."], fake_embed, KEPT) == [["python", "rust"]]
 
 
-def test_a_label_from_one_post_only_is_not_a_topic() -> None:
-    texts = ["Rust one. Rust two here. Rust three here.", "Python post. Python again here."]
-    assert feed_topics(texts, fake_embed, KEPT) == []  # each subject is one post's
-    texts.append("Rust post. Food at the end.")
-    assert feed_topics(texts, fake_embed, KEPT) == ["rust"]
+def test_a_label_counts_only_if_the_whole_post_is_near_it() -> None:
+    # 5 "rust-food" clusters point at the whole post (rust and food), nearer it than "rust" is
+    mixed = fake_embed(["rust food"])[0]
+    clusters = Known(
+        [f"20261214-174050-{i:04d}" for i in range(1, 7)],
+        np.vstack([fake_embed(["rust"])[0]] + [mixed] * CONTEXT),
+        np.full(6, 0.5, dtype=np.float32),
+        ["rust"] + ["rust-food"] * CONTEXT,
+    )
+    text = "Rust here. Food is good. Food is great."
+    # "Rust here." is nearest "rust" (1.0), but "rust" is not among the post's CONTEXT nearest
+    assert post_topics([text], fake_embed, clusters) == [["rust-food"]]
+    assert post_topics([text], fake_embed, kept(("rust", "rust", 0.5))) == [["rust"]]
 
 
-def test_a_repeated_sentence_counts_once() -> None:
-    texts = ["Food post. By the food team.", "Rust post. By the food team."]
-    assert feed_topics(texts, fake_embed, KEPT) == ["cooking"]  # 2 distinct, not 3
-    texts = ["A post. By the food team.", "Another post. By the food team."]
-    assert feed_topics(texts, fake_embed, KEPT) == []  # the same sentence twice is one
+def test_a_repeated_sentence_counts_in_each_post() -> None:
+    texts = ["Food post here.", "Rust post. Food post here."]
+    assert post_topics(texts, fake_embed, KEPT) == [["cooking"], ["rust", "cooking"]]
 
 
 def test_fillers_are_never_topics() -> None:
@@ -95,20 +114,19 @@ def test_fillers_are_never_topics() -> None:
 
 def test_a_sentence_below_its_cluster_match_gets_no_label() -> None:
     strict = kept(("rust", "rust", 0.9), ("python", "python", 0.5))
-    texts = ["Rust only.", "Rust only again."]  # 1.0 from rust's centre
-    assert feed_topics(texts, fake_embed, strict) == ["rust"]
-    texts = ["Rust and python.", "Rust and python too."]  # 0.71 from both, rust's first
-    assert feed_topics(texts, fake_embed, strict) == []  # only the nearest counts: rust, < 0.9
+    assert feed_topics(["Rust only."], fake_embed, strict) == ["rust"]  # 1.0 from rust's centre
+    # 0.71 from both, rust's first: only the nearest counts, and it is < 0.9
+    assert feed_topics(["Rust and python."], fake_embed, strict) == []
 
 
-def test_at_most_top_topics() -> None:
-    texts = [t for axis in AXES[:7] for t in (f"{axis} one.", f"{axis} two here.")]
-    assert len(feed_topics(texts, fake_embed, KEPT)) == TOP == 3
+def test_at_most_top_topics_per_post() -> None:
+    text = ". ".join(f"{axis} is here" for axis in AXES[:7])
+    assert len(post_topics([text], fake_embed, KEPT)[0]) == TOP == 3
 
 
 def test_no_text_no_topics() -> None:
     assert feed_topics([], fake_embed, KEPT) == []
-    assert feed_topics(["", "  "], fake_embed, KEPT) == []
+    assert post_topics(["", "  "], fake_embed, KEPT) == [[], []]
 
 
 def test_nearest_labels_show_each_sentence() -> None:

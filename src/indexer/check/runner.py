@@ -117,7 +117,7 @@ class CheckRow:
     title: str | None = None
     subtitle: str | None = None
     language: str | None = None  # detected on the items: "de, en" (indexer.text.language)
-    topics: str | None = None  # from the English items, most sentences first (indexer.text.topics)
+    topics: str | None = None  # each English recent post's, put together (indexer.text.topics)
     media_type: str | None = None
     icon: str | None = None
     logo: str | None = None

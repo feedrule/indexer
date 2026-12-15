@@ -44,10 +44,11 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
   and sentences are embedded with MiniLM, and each sentence takes the label of the kept cluster
   it falls in (the `clusters` branch, see [Maintenance](06-maintenance.md)), if it is close
   enough to that cluster's centre. Filler clusters take the asides and boilerplate every blog
-  has, and never become topics. A feed's topics are the few labels that come back across its
-  posts, most common first: one post's subject is not enough. Text repeated on every post, such
-  as a byline, counts once. Nothing else is used: not the feed's own title, nor the authors'
-  tags. A feed whose posts share no label gets no topic.
+  has, and never become topics. Topics are assigned per post: a sentence's label counts only if
+  the whole post, embedded as one text, is also near that label, so the post's context rules
+  out a word's other senses. A post's topics are its few labels with the most sentences. A
+  feed's topics are its posts' topics put together, each once, with no further rule. Nothing
+  else is used: not the feed's own title, nor the authors' tags.
 
 To change the topics, edit the clusters: relabel one, raise its match similarity, or keep a new
 one from a clusters run. Checks read the `clusters` branch as it is, so the next check of each

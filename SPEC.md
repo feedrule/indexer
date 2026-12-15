@@ -25,7 +25,7 @@ Topic names are lower-case `a-z`, `0-9`, `-`, `_`, `+` and `#` (`rust`, `web-dev
 - `bytes`: the feed's size at the last successful check.
 - `last`: the date of the newest post, `YYYY-MM-DD`.
 - `languages`: the languages detected in its posts, as ISO 639 codes (may be empty).
-- `topics`: topic names, most relevant first, at most 5 (may be empty). Only those in
+- `topics`: topic names, those of its newest post first, at most 9 (may be empty). Only those in
   `topic/topics.txt` have a folder.
 - `source`: the list the feed was found in: `name` (e.g. `kagisearch/smallweb`, or `null`) and
   `license` (e.g. `MIT`).
