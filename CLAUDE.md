@@ -120,9 +120,10 @@ Don't change, undo or work around any of these without asking the user.
   punished. If every date is in the future, the feed has no date.
 - Topics:
   - Precision first: thresholds favour right topics over more topics.
-  - A topic is a non-filler label of the kept clusters shared by at least 2 distinct sentences
-    (post titles and descriptions) of the feed's English items. No authors' tags, no feed title
-    or subtitle, no fallback.
+  - Topics come from the feed's English recent posts (the ones the posts branch publishes): a
+    topic is a non-filler label of the kept clusters shared by at least 2 distinct sentences
+    from at least 2 posts; at most 3 per feed. No authors' tags, no feed title or subtitle,
+    no fallback.
   - Topic names change only on the `clusters` branch (relabel, merge, keep new clusters).
   - `data/topics/synonyms.tsv` is applied at export only until every feed has been checked
     again with the clusters, then removed.
