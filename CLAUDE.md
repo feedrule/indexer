@@ -131,7 +131,7 @@ Don't change, undo or work around any of these without asking the user.
 **Publishing**
 - A feed is listed with a successful check in the last 180 days and an item in the
   last year.
-- All external links must be `nofollow`, except for feedrule.com and the feed sources on the home page.
+- Consider using `nofollow` on templates that produce a large number of links.
 
 - Topic pages under 3 feeds: `noindex` and not in the sitemap.
 - Data files stay outside `docs/`, linked on raw.githubusercontent.com,

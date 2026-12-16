@@ -162,7 +162,11 @@ def test_feedrule_link_is_prefilled_and_encoded() -> None:
     assert '<td class="feed">\n<a class="title"' in html
     icon = '<img src="../../feedrule.svg" width="20" height="20" alt="Email digest by Feedrule">'
     assert f"{icon}</a>\n</td>" in html
-    # feed and site links are nofollow; feedrule.com links are not
+    # links repeated for every feed are nofollow; the other feedrule.com links are not
+    assert (
+        '<a class="digest corner" href="https://feedrule.com/?feed=https://f1.example/feed"'
+        ' rel="nofollow" title=' in html
+    )
     digest = hashlib.sha256(b"https://f1.example/feed").hexdigest()
     # the title and "Website" link to the website; "Feed" to the feed
     assert '<a class="title" href="https://f1.example/" rel="nofollow">T</a>' in html

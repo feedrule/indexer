@@ -10,7 +10,7 @@ raw.githubusercontent.com, so they don't count toward the Pages size limit.
 The pages are Jinja templates (publish/templates/) with autoescaping on, so every value from
 a feed is escaped unless marked safe (nothing is). Escaping does not make a URL safe, so a link
 is only written for an http(s) URL (`safe_href`: a feed's site URL could be `javascript:`).
-Links to the feeds and their sites are rel="nofollow"; links to feedrule.com are not. The
+Links repeated for every feed (the feed, its site, the email digest) are rel="nofollow". The
 preview page's script takes only a 64-hex parameter, builds the page with textContent (never
 HTML) and links only http(s) URLs. The review page does the same with the proposal file it
 loads (parsed with the vendored js-yaml, JS_YAML), and edits only the file's accept, learn and
