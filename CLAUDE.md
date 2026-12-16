@@ -126,8 +126,6 @@ Don't change, undo or work around any of these without asking the user.
     posts' topics put together, each once, with no further processing (at most 9). No authors'
     tags, no feed title or subtitle, no fallback.
   - Topic names change only on the `clusters` branch (relabel, merge, keep new clusters).
-  - `data/topics/synonyms.tsv` is applied at export only until every feed has been checked
-    again with the clusters, then removed.
   - The cluster centres belong to the pinned MiniLM: changing the model means clustering again.
 
 **Publishing**
