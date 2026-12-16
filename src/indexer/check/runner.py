@@ -222,13 +222,16 @@ async def run_checks(
     languages: SupportsLanguages | None = None,
     topics: SupportsTopics | None = None,
     previous: Mapping[str, Previous] | None = None,
+    in_flight: int = 100,
 ) -> list[CheckRow]:
-    """Check every URL; those in `previous` conditionally."""
+    """Check every URL, at most `in_flight` at once; those in `previous` conditionally."""
+    slots = asyncio.Semaphore(in_flight)
 
     async def one(url: str) -> CheckRow:
-        row = await check_one(fetcher, url, languages, topics, (previous or {}).get(url))
-        if on_row is not None:
-            await on_row(row)
+        async with slots:
+            row = await check_one(fetcher, url, languages, topics, (previous or {}).get(url))
+            if on_row is not None:
+                await on_row(row)
         return row
 
     return list(await asyncio.gather(*(one(u) for u in urls)))

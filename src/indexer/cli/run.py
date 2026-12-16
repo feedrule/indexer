@@ -103,8 +103,16 @@ async def run(args: argparse.Namespace) -> int:
                 print(f"{checked} feeds checked", flush=True)
 
         async with open_fetcher(config) as fetcher:
+            # Twice the fetches: the next bodies are ready when the CPU pool frees up, and the
+            # rest are not fetched yet (so not held in memory).
             rows = await run_checks(
-                urls, fetcher, on_row=record, languages=languages, topics=model, previous=previous
+                urls,
+                fetcher,
+                on_row=record,
+                languages=languages,
+                topics=model,
+                previous=previous,
+                in_flight=2 * args.concurrency,
             )
         await db.finish_run(run_id)
 

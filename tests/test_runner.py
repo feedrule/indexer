@@ -203,3 +203,27 @@ async def test_no_validators_no_conditional_fetch() -> None:
     fetcher = NotModifiedFetcher()
     await check_one(fetcher, "https://a.example/feed", previous=Previous(item_count=3))
     assert fetcher.sent is None
+
+
+async def test_at_most_in_flight_urls_are_checked_at_once() -> None:
+    now = peak = 0
+
+    class CountingFetcher:
+        async def fetch(
+            self, raw_url: str, headers: Mapping[str, str] | None = None
+        ) -> FetchResult:
+            nonlocal now, peak
+            now += 1
+            peak = max(peak, now)
+            await asyncio.sleep(0.01)
+            return FetchResult(url=raw_url, http_status=200, body=b"<rss><channel/></rss>")
+
+    async def on_row(row: CheckRow) -> None:
+        nonlocal now
+        await asyncio.sleep(0.01)  # a slow store still holds the slot
+        now -= 1
+
+    urls = [f"https://h{i}.example/feed" for i in range(30)]
+    rows = await run_checks(urls, CountingFetcher(), on_row=on_row, in_flight=4)
+    assert [r.url for r in rows] == urls and all(r.error is None for r in rows)
+    assert peak == 4
