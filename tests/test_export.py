@@ -24,14 +24,12 @@ from indexer.publish.export import (
     clean_output_dir,
     posts_path,
     preview_path,
-    read_synonyms,
     render_links,
     render_opml,
     render_posts,
     render_preview,
     top_topics,
     topic_slug,
-    with_synonyms,
     write_output,
 )
 from indexer.publish.site import (
@@ -868,24 +866,6 @@ def test_source_selector_lists_the_page_sources_in_order() -> None:
     assert 'id="source"' not in page(single)  # one source: nothing to choose
 
 
-def test_with_synonyms_maps_stored_topics_at_publish_time() -> None:
-    synonyms = {"quantum-computing": "quantum", "quantum-physics": "quantum", "film": "movies"}
-    feeds = [
-        feed(1, "quantum-computing, rust, quantum-physics"),
-        feed(2, "film"),
-        feed(3, "rust"),
-        feed(4, None),
-    ]
-    mapped = with_synonyms(feeds, synonyms)
-    assert [f.topics for f in mapped] == ["quantum, rust", "movies", "rust", None]
-    assert mapped[2] is feeds[2] and mapped[3] is feeds[3]  # untouched
-    assert {t.name: len(t.feeds) for t in top_topics(mapped)} == {
-        "rust": 2,
-        "movies": 1,
-        "quantum": 1,
-    }
-
-
 def test_preview_source_names_the_list() -> None:
     def source(url: str | None, license: str | None = None) -> object:
         doc = json.loads(render_preview(replace(feed(1), source=url, source_license=license)))
@@ -925,12 +905,3 @@ def test_sitemap_topics_stay_within_25_urls() -> None:
     picked = site.sitemap_topics()
     assert 0 < len(picked) <= site.SITEMAP_MAX_TOPICS == 22
     assert len(set(picked)) == len(picked)
-
-
-def test_read_synonyms_resolves_chains_and_skips_comments(tmp_path: Path) -> None:
-    path = tmp_path / "synonyms.tsv"
-    path.write_text("# a comment\nfloss\tfoss\nfoss\topen-source\nx\ty\ny\tx\n\nbad line\n")
-    syn = read_synonyms(path)
-    assert syn["floss"] == "open-source" and syn["foss"] == "open-source"
-    assert syn["x"] in {"x", "y"}  # a loop ends instead of hanging
-    assert "bad line" not in syn

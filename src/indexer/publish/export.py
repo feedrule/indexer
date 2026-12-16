@@ -11,11 +11,9 @@ normally (never forced) before it force-pushes the output.
 
 A feed is listed when it had a successful check in the last `success_days` days and its newest
 item (as of its latest successful check) is less than `item_years` years old. Its topics are
-chosen from its posts when it is checked (see `indexer.text.topics`), and mapped again through
-data/topics/synonyms.tsv here (`with_synonyms`): topics stored before they came from the kept
-clusters (2026-12-15) may still be variants until every feed is checked again, after which the
-synonyms go. Only the `top` topics with the most listed feeds
-get a directory; output/all has every listed feed, including those with no topic.
+chosen from its posts when it is checked (see `indexer.text.topics`). Only the `top` topics with
+the most listed feeds get a directory; output/all has every listed feed, including those with no
+topic.
 
 Everything here comes from untrusted feeds, so text is escaped for HTML and XML, and topic
 names are checked again before they become directory names. The output directory is cleared
@@ -28,7 +26,7 @@ import re
 import shutil
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import datetime
 from email.utils import format_datetime
 from pathlib import Path
@@ -76,36 +74,6 @@ class ListedFeed:
         """The feed's topics, most similar first; only names that make a safe directory."""
         names = [t.strip() for t in (self.topics or "").split(",")]
         return [t for t in dict.fromkeys(names) if t and SLUG.fullmatch(topic_slug(t))]
-
-
-def read_synonyms(path: Path) -> dict[str, str]:
-    """variant -> canonical (one TAB-separated pair per line, # comments), with chains resolved
-    (a -> b -> c gives a -> c)."""
-    pairs: dict[str, str] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip() and not line.startswith("#"):
-            variant, _, canonical = line.partition("\t")
-            if variant.strip() and canonical.strip():
-                pairs[variant.strip()] = canonical.strip()
-    resolved: dict[str, str] = {}
-    for variant in pairs:
-        name, seen = variant, {variant}
-        while name in pairs and pairs[name] not in seen:
-            name = pairs[name]
-            seen.add(name)
-        resolved[variant] = name
-    return resolved
-
-
-def with_synonyms(feeds: Iterable[ListedFeed], synonyms: Mapping[str, str]) -> list[ListedFeed]:
-    """The feeds with each stored topic mapped to its canonical name (variant -> canonical, as
-    `read_synonyms` gives), keeping the order and the first of any repeats."""
-    mapped = []
-    for feed in feeds:
-        names = [synonyms.get(t.strip(), t.strip()) for t in (feed.topics or "").split(",")]
-        topics = ", ".join(dict.fromkeys(n for n in names if n)) or None
-        mapped.append(feed if topics == feed.topics else replace(feed, topics=topics))
-    return mapped
 
 
 def topic_slug(name: str) -> str:

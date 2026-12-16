@@ -12,12 +12,8 @@ from indexer.publish.export import (
     POSTS_URL,
     SITE_URL,
     ExportError,
-    read_synonyms,
-    with_synonyms,
     write_output,
 )
-
-SYNONYMS = Path("data/topics/synonyms.tsv")  # until every feed's topics come from the clusters
 
 NAME = "export"
 HELP = "write the data files (output/topic/<topic>/...) and the website (output/docs/)"
@@ -36,12 +32,6 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         type=Path,
         default=Path("SPEC.md"),
         help="copied into the output as SPEC.md (default SPEC.md)",
-    )
-    parser.add_argument(
-        "--synonyms",
-        type=Path,
-        default=SYNONYMS,
-        help=f"topic names mapped to their canonical name before publishing (default {SYNONYMS})",
     )
     parser.add_argument(
         "--site-url",
@@ -91,13 +81,8 @@ async def run(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 2
-    try:
-        synonyms = read_synonyms(args.synonyms)
-    except OSError as exc:
-        print(f"error: cannot read the synonyms ({args.synonyms}): {exc}", file=sys.stderr)
-        return 1
     async with database(args) as db:
-        feeds = with_synonyms(await db.listed_feeds(args.success_days, args.item_years), synonyms)
+        feeds = await db.listed_feeds(args.success_days, args.item_years)
         tracked = await db.inputs_by_source()
     try:
         topics = write_output(
