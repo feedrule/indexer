@@ -18,6 +18,10 @@ on:
         description: Never pick a URL checked less than this many minutes ago
         type: number
         default: 1440
+      refresh-days:
+        description: Re-fetch in full (no ETag or Last-Modified, so no 304) feeds parsed more than this many days ago; 0 re-fetches every feed
+        type: number
+        default: 30
 
 permissions:
   contents: read # this job fetches untrusted content; it never needs to write to the repo
@@ -44,6 +48,8 @@ jobs:
       # environment, never interpolated into the script.
       BATCH: ${{ inputs.batch || 2000 }}
       COOLDOWN_MINUTES: ${{ inputs.check-cooldown-minutes || 1440 }}
+      # 0 is a valid choice here, so the fallback cannot be ||: format() keeps it.
+      REFRESH_DAYS: ${{ inputs.refresh-days == null && 30 || format('{0}', inputs.refresh-days) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,4 +72,4 @@ jobs:
         run: >-
           docker compose run --rm --no-deps -T check
           run --from-inputs --batch "$BATCH" --check-cooldown-minutes "$COOLDOWN_MINUTES"
-          --concurrency 50 -v
+          --refresh-days "$REFRESH_DAYS" --concurrency 50 -v
