@@ -14,6 +14,7 @@ from indexer.text.topics import (
     CONTEXT,
     TOP,
     TopicModel,
+    assess,
     feed_topics,
     nearest_labels,
     post_topics,
@@ -156,3 +157,27 @@ def test_the_model_reads_the_kept_clusters_on_the_fly(
     assert model.topics(["Rust one. Thanks for reading.", "Rust two here."]) == ["rust"]
     with pytest.raises(ClustersError):
         TopicModel.load(tmp_path / "missing", tmp_path / "m", tmp_path / "t")
+
+
+def test_penalties_count_distinct_sentences_in_marked_clusters() -> None:
+    marked = kept(("rust", "rust", 0.5), ("food", "cooking", 0.5), ("thanks", "filler-thanks", 0.9))
+    marked.penalty = frozenset({marked.ids[1], marked.ids[2]})  # cooking and filler-thanks
+    texts = ["Food post here. Thanks to you all.", "Food post here. Rust and food.", "Rust only."]
+    found = assess(texts, fake_embed, marked)
+    # "Food post here." twice counts once; "Thanks to you all." (a filler) counts; "Rust and food."
+    # is nearest rust (first of the ties), not a marked cluster
+    assert found.penalties == 2
+    assert found.post_topics == post_topics(texts, fake_embed, marked)  # topics unchanged
+    strict = kept(("food", "cooking", 0.99))
+    strict.penalty = frozenset(strict.ids)
+    assert assess(["Food and rust."], fake_embed, strict).penalties == 0  # below its match
+    assert assess([], fake_embed, marked).penalties == 0
+
+
+def test_read_known_reads_the_penalty_action(tmp_path: Path) -> None:
+    write_clusters(tmp_path / "kept", [("rust", "rust", 0.5), ("food", "selling", 0.5)])
+    (selling,) = (tmp_path / "kept").glob("*-selling/cluster.yaml")
+    cluster = yaml.safe_load(selling.read_text())
+    selling.write_text(yaml.safe_dump({**cluster, "action": {"name": "penalty"}}))
+    found = read_known(tmp_path / "kept")
+    assert found.penalty == {found.ids[1]}

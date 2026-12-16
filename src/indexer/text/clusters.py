@@ -150,18 +150,22 @@ def read_rejects(directory: Path, keywords: frozenset[str], into: Sentences) -> 
 @dataclass
 class Known:
     """The kept clusters: ids, unit centres, the similarity from which each matches a sentence,
-    and labels (as in cluster.yaml: "rust", "filler-dates")."""
+    labels (as in cluster.yaml: "rust", "filler-dates"), and the ids of those whose cluster.yaml
+    says `action: {name: penalty}` (promotional, SEO, press-release and organisation-news text:
+    proposals count their sentences)."""
 
     ids: list[str]
     centres: Matrix
     match: npt.NDArray[np.float32]
     labels: list[str]
+    penalty: frozenset[str] = frozenset()
 
 
 def read_known(directory: Path) -> Known:
     """The kept clusters, from directory/<id>-<slug>/centre.npy and the match similarity and label
     of its cluster.yaml (the `clusters` branch's data/clusters/)."""
     ids, rows, match, labels = [], [], [], []
+    penalty: set[str] = set()
     for path in sorted(directory.glob("*/centre.npy")):
         found = _ID.match(path.parent.name)
         if not found:
@@ -172,6 +176,9 @@ def read_known(directory: Path) -> Known:
             cluster = yaml.safe_load((path.parent / "cluster.yaml").read_text(encoding="utf-8"))
             match.append(float(cluster["match"]["similarity"]))
             labels.append(str(cluster["label"]))
+            action = cluster.get("action")
+            if isinstance(action, dict) and action.get("name") == "penalty":
+                penalty.add(found.group())
         except (OSError, yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
             raise ClustersError(f"{path.parent}: no match similarity or label: {exc}") from exc
     if not rows:
@@ -182,6 +189,7 @@ def read_known(directory: Path) -> Known:
         centres / np.linalg.norm(centres, axis=1, keepdims=True),
         np.array(match, dtype=np.float32),
         labels,
+        frozenset(penalty),
     )
 
 

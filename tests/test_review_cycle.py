@@ -94,6 +94,12 @@ def test_the_semi_review_cuts_each_description() -> None:
     assert f"description: {LONG[:100]}…" in cut and LONG[:101] not in cut
 
 
+def test_the_reviewer_is_not_shown_topics_or_penalties() -> None:
+    feed = {**proposal_feeds(FILE)[0], "topics": ["selling"], "penalties": 7}
+    shown = for_reviewer(feed)
+    assert "selling" not in shown and "penalties" not in shown and "topics" not in shown
+
+
 def test_top_rejects_by_score_rounded_up() -> None:
     feeds = [
         {"url": u, "accept": u in (A, B), "score": s}

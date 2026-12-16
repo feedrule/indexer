@@ -69,6 +69,10 @@ class Proposal:
     generator: str | None = None  # their `<meta name="generator">`
     og_type: str | None = None  # their `<meta property="og:type">`
     theme: str | None = None  # the WordPress theme they load
+    # From the English recent posts and the kept clusters (`with_topics`), for people only: to
+    # measure later against reviewed proposals; the reviewing model and the score don't see them.
+    topics: tuple[str, ...] | None = None  # as the check pipeline assigns them; None: not run
+    penalties: int | None = None  # sentences in clusters marked `action: penalty`
 
 
 @dataclass(slots=True)
@@ -235,6 +239,19 @@ def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | N
         og_type=advertisers.og_type if advertisers else None,
         theme=advertisers.theme if advertisers else None,
     )
+
+
+def with_topics(
+    proposals: Iterable[Proposal], assess: Callable[[Sequence[RecentPost]], tuple[list[str], int]]
+) -> list[Proposal]:
+    """The proposals with their topics and penalties, as `assess` finds them in their recent
+    posts (the CLI's: the English ones, through `TopicModel.assess`). Run on the proposals only,
+    never on every checked feed: MiniLM is slow."""
+    out = []
+    for p in proposals:
+        topics, penalties = assess(p.recent_posts)
+        out.append(replace(p, topics=tuple(topics), penalties=penalties))
+    return out
 
 
 def _top_categories(item_tags: Sequence[Sequence[str]]) -> tuple[tuple[str, int], ...]:

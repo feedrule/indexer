@@ -55,6 +55,16 @@ def _post_text(post: RecentPost) -> str:
     return f"{title}. {description}" if title and description else title or description
 
 
+def english_post_texts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> list[str]:
+    """The texts the topics read (`_post_text`) of the recent posts fastText calls English: the
+    clusters and MiniLM are English."""
+    recent = [t for t in (_post_text(p) for p in posts) if t]
+    if not recent:
+        return []
+    codes = _post_languages(languages, recent)
+    return [t for t, code in zip(recent, codes, strict=True) if code == "en"]
+
+
 class SupportsFetch(Protocol):
     async def fetch(
         self, raw_url: str, headers: Mapping[str, str] | None = None
@@ -197,11 +207,8 @@ async def check_one(
             row.language = ", ".join(labels) or None
             # Topics come from the recent posts, the text the posts branch publishes, so they can
             # be checked against it. The clusters and MiniLM are English: only English posts count.
-            recent = [_post_text(p) for p in info.recent_posts]
-            recent = [t for t in recent if t]
-            if topics is not None and recent:
-                codes = await _cpu(_post_languages, languages, recent)
-                english = [t for t, code in zip(recent, codes, strict=True) if code == "en"]
+            if topics is not None:
+                english = await _cpu(english_post_texts, languages, info.recent_posts)
                 if english:
                     row.topics = ", ".join(await _cpu(topics.topics, english)) or None
         row.media_type = info.media_type

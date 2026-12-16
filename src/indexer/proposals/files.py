@@ -25,6 +25,10 @@ reviewer needs:
       kids: 9
     authors:
       Jo Bloggs: 30
+    topics:
+      - budgeting
+      - children
+    penalties: 2
     found_in: https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/.../...warc.wat.gz
     recent_posts:
       - link: https://missfrugalmommy.com/ten-ways/
@@ -47,6 +51,12 @@ links to (registrable domains, with counts, at most 5, most linked first; left o
 are none) and `sponsored: true` marks a post with affiliate or sponsored links
 (`check.post_links`; left out otherwise). A post's description is a list of lines of at most 60
 characters, for reading on a phone.
+
+`topics` are the labels the check pipeline would give the feed (from its English recent posts and
+the kept clusters, `indexer.text.topics`), and `penalties` counts its sentences that fall in a
+cluster marked `action: penalty` (promotional, SEO, press-release and organisation-news text).
+Both are recorded to be measured against reviewed proposals later: the reviewing model is not
+shown them (`review.REVIEWER_FIELDS`) and the proposal score doesn't read them.
 
 A reviewer sets `accept: true` on each feed they want (optionally `reason: <reason>` on a
 rejected one, see training.py REJECT_REASONS; `learn: false` on a feed the proposal model
@@ -160,6 +170,10 @@ def _entry(s: Proposal) -> dict[str, Any]:
             authors[key] = authors.get(key, 0) + n
         if authors:
             entry["authors"] = authors
+    if s.topics is not None:
+        entry["topics"] = [_one_line(t, 50) for t in s.topics]
+    if s.penalties is not None:
+        entry["penalties"] = s.penalties
     entry["found_in"] = s.wat_url
     posts = []
     for post in s.recent_posts:

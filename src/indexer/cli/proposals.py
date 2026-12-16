@@ -7,13 +7,15 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
-from indexer.check.runner import CheckRow, run_checks
+from indexer.check.feed import RecentPost
+from indexer.check.runner import CheckRow, english_post_texts, run_checks
 from indexer.cli.common import (
     add_database_url,
     body_fetch,
     database,
     language_model,
     sources_config,
+    topic_model,
 )
 from indexer.net.fetch import FetchConfig, open_fetcher
 from indexer.proposals import files
@@ -106,7 +108,7 @@ async def run(args: argparse.Namespace) -> int:
         return 2
     if (config := sources_config(args.config)) is None:
         return 2
-    if (languages := language_model()) is None:
+    if (languages := language_model()) is None or (topics := topic_model()) is None:
         return 2
     started = datetime.now(UTC)
     slice_bytes = args.slice_mb * 1024 * 1024
@@ -153,7 +155,11 @@ async def run(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    new = result.rows
+    def assess(posts: Sequence[RecentPost]) -> tuple[list[str], int]:
+        english = english_post_texts(languages, posts)
+        return topics.assess(english) if english else ([], 0)
+
+    new = proposals_run.with_topics(result.rows, assess)
     steps = files.funnel(result, args.slice_mb, args.active_days)
     rejected = files.rejections(result)
     if new:

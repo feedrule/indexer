@@ -81,6 +81,13 @@ jobs:
           path: proposals
           persist-credentials: false
 
+      - name: Check out the clusters branch (the kept clusters, for topics and penalties)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: clusters
+          path: kept
+          persist-credentials: false
+
       - name: Build images
         run: docker compose build liquibase proposals
 

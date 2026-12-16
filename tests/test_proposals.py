@@ -28,7 +28,7 @@ from indexer.proposals.filters import (
     rejection,
     served_url,
 )
-from indexer.proposals.run import _CHECK_BATCH, Proposal, propose
+from indexer.proposals.run import _CHECK_BATCH, Proposal, propose, with_topics
 from indexer.proposals.wat import (
     _INDEX_URL,
     DATA_URL,
@@ -966,3 +966,18 @@ def _one_slice(feeds: int) -> tuple[Fetch, Fetch]:
         return data
 
     return fetch, fetch_slice
+
+
+def test_with_topics_assesses_each_proposal_from_its_recent_posts() -> None:
+    post = RecentPost("https://a.example/1", "Rust tips", "Async rust.", "2026-11-12")
+    when = datetime(2026, 11, 12, tzinfo=UTC)
+    feeds = [Proposal("https://a.example/feed", "w", "A", "en", when, recent_posts=(post,))]
+    seen: list[tuple[RecentPost, ...]] = []
+
+    def assess(posts: Sequence[RecentPost]) -> tuple[list[str], int]:
+        seen.append(tuple(posts))
+        return ["rust"], 3
+
+    (out,) = with_topics(feeds, assess)
+    assert (out.topics, out.penalties) == (("rust",), 3) and seen == [(post,)]
+    assert feeds[0].topics is None  # the input is left as it was

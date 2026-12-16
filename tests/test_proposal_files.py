@@ -108,6 +108,14 @@ def test_entries_say_whether_a_post_is_future_dated() -> None:
     assert feed["future_dated"] is False
 
 
+def test_entries_record_topics_and_penalties_when_assessed() -> None:
+    assessed = replace(proposal("https://a.example/feed", "A"), topics=("rust", "c++"), penalties=0)
+    plain = proposal("https://b.example/feed", "B")
+    a, b = proposal_documents(render_entries([assessed, plain], "C", date(2026, 1, 1)).encode())
+    assert (a["topics"], a["penalties"]) == (["rust", "c++"], 0)
+    assert "topics" not in b and "penalties" not in b  # not assessed: left out
+
+
 def test_entries_show_the_website_and_each_posts_date() -> None:
     posts = (
         RecentPost("https://a.example/1", "One", None, "2026-11-20"),
