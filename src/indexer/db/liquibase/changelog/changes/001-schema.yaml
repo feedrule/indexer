@@ -1,11 +1,14 @@
-# The whole schema (the former changesets 001 to 009, squashed on 2026-11-16; every database
-# was then reset, on 2026-11-17, so this one creates the tables from scratch; edited again
-# that day to drop the unused columns health_checks.conditional and feeds.discovered_feed_url,
-# and on 2026-11-18 to fold in the former 002 to 005 (languages and topics) after another reset).
+# The whole schema as it is now: every table, column and comment. On a new, empty database it
+# creates the tables; on a database that already has them, Liquibase only marks it as run.
 databaseChangeLog:
   - changeSet:
-      id: 001-schema
+      id: 001-schema-2026-12-18
       author: feedrule-indexer
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - tableExists:
+                tableName: runs
       changes:
         - createTable:
             tableName: runs
@@ -85,6 +88,20 @@ databaseChangeLog:
                   name: ip_address
                   type: INET
                   remarks: Final hop's peer address, or the last address a connection was tried to
+              - column:
+                  name: recent_posts
+                  type: JSONB
+                  remarks: >-
+                    The feed's most recent posts, newest first: [{link, title, description}]
+                    (untrusted text, links never fetched); null on a failed check, and cleared
+                    by `indexer cleanup` after a few days
+              - column:
+                  name: oldest_item_date
+                  type: TIMESTAMP WITH TIME ZONE
+                  remarks: >-
+                    The oldest item date of a parsed feed, ignoring dates more than a day
+                    ahead like last_item_date; null on a failure; a 304 carries the previous
+                    successful check's
         # One row per URL per run; the same index serves lookups by URL.
         - addUniqueConstraint:
             tableName: health_checks
