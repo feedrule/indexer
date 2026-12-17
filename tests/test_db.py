@@ -572,6 +572,8 @@ async def test_conditional_check_keeps_the_feed() -> None:
         run_id = await db.start_run()
         parsed = datetime.now(UTC) - timedelta(days=2)
         newest = datetime(2026, 11, 20, tzinfo=UTC)
+        post = RecentPost("https://indexer-304.example/p", "P", "D", "2026-11-20")
+        posts = (post._replace(topics=("rust", "c++")), post._replace(topics=()), post)
         for u in (url, stale, plain):
             validators = (None, None) if u == plain else ('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT")
             row = CheckRow(
@@ -586,13 +588,14 @@ async def test_conditional_check_keeps_the_feed() -> None:
                 last_modified=validators[1],
                 title="Kept",
                 oldest_item_date=datetime(2026, 9, 1, tzinfo=UTC),
-                recent_posts=(RecentPost("https://indexer-304.example/p", "P", "D", "2026-11-20"),),
+                recent_posts=posts,
             )
             await db.insert_check(run_id, row)
         await conn.execute(
             "UPDATE feeds SET parsed_at = now() - interval '40 days' WHERE url = %s", (stale,)
         )
         previous = await db.previous_checks([url, stale, plain], 30)
+        assert previous[url].recent_posts == posts  # topics included, or None if not assigned
         assert set(previous) == {url}  # stale: parsed too long ago; plain: no validators
         assert previous[url].headers() == {
             "If-None-Match": '"v1"',

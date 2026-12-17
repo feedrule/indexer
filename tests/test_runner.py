@@ -108,9 +108,9 @@ async def test_topics_come_from_the_english_items_only() -> None:
         def __init__(self) -> None:
             self.seen: list[str] = []
 
-        def topics(self, texts: Sequence[str]) -> list[str]:
+        def post_topics(self, texts: Sequence[str]) -> list[list[str]]:
             self.seen.extend(texts)
-            return ["rust", "python"]
+            return [["rust"], ["python", "rust"]]
 
     model = Model()
     urls = ["https://a.example/feed"]
@@ -119,10 +119,13 @@ async def test_topics_come_from_the_english_items_only() -> None:
     # topics: from the recent posts (the 3 the posts branch publishes), the English ones only
     assert [p.title for p in row.recent_posts] == ["Rust tips", "Hallo Welt", "Rust news"]
     assert model.seen == [f"Rust tips. {'words ' * 9}words", f"Rust news. {'words ' * 9}words"]
-    assert row.topics == "rust, python"  # stored comma separated
+    assert row.topics == "rust, python"  # the posts', each once, stored comma separated
+    # each post keeps its own; the German one between them has none
+    assert [p.topics for p in row.recent_posts] == [("rust",), (), ("python", "rust")]
 
     (plain,) = await run_checks(urls, OneFeedFetcher())
     assert plain.language is None and plain.topics is None  # no language model: neither runs
+    assert [p.topics for p in plain.recent_posts] == [None] * 3  # not assigned: unknown
     assert plain.item_texts[0].startswith("Rust tips.")  # kept on the row for proposals
 
 
@@ -132,13 +135,14 @@ async def test_no_english_items_no_topics() -> None:
             return ["de" for _ in texts]
 
     class Model:
-        def topics(self, texts: Sequence[str]) -> list[str]:
+        def post_topics(self, texts: Sequence[str]) -> list[list[str]]:
             raise AssertionError("not called without English items")
 
     (row,) = await run_checks(
         ["https://a.example/feed"], OneFeedFetcher(), languages=German(), topics=Model()
     )
     assert row.language == "de" and row.topics is None
+    assert [p.topics for p in row.recent_posts] == [()] * 3
 
 
 async def test_cpu_work_never_blocks_the_event_loop() -> None:

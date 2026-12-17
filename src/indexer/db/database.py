@@ -16,7 +16,7 @@ from psycopg import sql
 from psycopg.rows import class_row, dict_row
 from psycopg.types.json import Jsonb
 
-from indexer.check.feed import STORED_POST_FIELDS, RecentPost
+from indexer.check.feed import read_stored_post, stored_post
 from indexer.check.runner import CheckRow, Previous
 from indexer.db.models import Feed, HealthCheck, Input, IPAddress, Model, Run, columns, values
 from indexer.net.urls import KnownFeeds
@@ -103,9 +103,7 @@ class Database:
                 file_size=size,
                 ttl=ttl,
                 oldest_item_date=oldest,
-                recent_posts=tuple(
-                    RecentPost(**{k: p.get(k) for k in STORED_POST_FIELDS}) for p in posts or []
-                ),
+                recent_posts=tuple(read_stored_post(p) for p in posts or []),
             )
         return found
 
@@ -316,11 +314,7 @@ def _inet(value: str | None) -> IPAddress | None:
 
 def _health_check(run_id: int, row: CheckRow) -> HealthCheck:
     fields = {name: getattr(row, name) for name in _CHECK_FIELDS}
-    posts = (
-        [{k: getattr(p, k) for k in STORED_POST_FIELDS} for p in row.recent_posts]
-        if row.error is None
-        else []
-    )
+    posts = [stored_post(p) for p in row.recent_posts] if row.error is None else []
     return HealthCheck(
         run_id=run_id, ip_address=_inet(row.ip_address), recent_posts=posts or None, **fields
     )

@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from email.utils import format_datetime
 from pathlib import Path
+from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 from xml.sax.saxutils import quoteattr
 
@@ -60,9 +61,10 @@ class ListedFeed:
     subtitle: str | None = None  # Atom <subtitle> or RSS <description>
     source: str | None = None  # inputs.source: the list file it came from (or its homepage)
     source_license: str | None = None  # that list's SPDX license id
-    # The latest successful check's most recent posts, [{link, title, description, date}], newest
-    # first; None once cleanup has cleared them (after a few days).
-    recent_posts: list[dict[str, str | None]] | None = None
+    # The latest successful check's most recent posts, [{link, title, description, date, topics}],
+    # newest first (no topics if the check did not assign any: `check.feed.stored_post`); None
+    # once cleanup has cleared them (after a few days).
+    recent_posts: list[dict[str, Any]] | None = None
     # the latest check, whatever its outcome (a failing feed is still tried on schedule)
     last_checked_at: datetime | None = None
 
@@ -72,8 +74,13 @@ class ListedFeed:
 
     def topic_names(self) -> list[str]:
         """The feed's topics, most similar first; only names that make a safe directory."""
-        names = [t.strip() for t in (self.topics or "").split(",")]
-        return [t for t in dict.fromkeys(names) if t and SLUG.fullmatch(topic_slug(t))]
+        return _safe_topics((self.topics or "").split(","))
+
+
+def _safe_topics(names: Iterable[str]) -> list[str]:
+    """The topic names that make a safe directory, in order, each once."""
+    stripped = dict.fromkeys(name.strip() for name in names)
+    return [t for t in stripped if t and SLUG.fullmatch(topic_slug(t))]
 
 
 def topic_slug(name: str) -> str:
@@ -169,11 +176,13 @@ def render_posts(feed: ListedFeed) -> str:
 
         {"url": "https://...",
          "posts": [{"link": "https://...", "title": "...", "description": "...",
-                    "date": "2026-11-14"}]}
+                    "date": "2026-11-14", "topics": ["rust"]}]}
 
     posts are the feed's most recent posts, newest first (at most 3): link is http(s) or null,
     title, description (the start of the post) and date (the post's newest date, a UTC day) may
-    be null. All text is untrusted plain text."""
+    be null. topics are the post's own, most sentences first, empty if it has none or is not
+    English; the key is missing if the feed was last read before topics were kept per post. All
+    text is untrusted plain text."""
     doc = {
         "url": feed.url,
         "posts": _posts(feed),
@@ -220,22 +229,25 @@ def _newest_first(feed: ListedFeed) -> tuple[float, str]:
     return (-ts, feed.url)
 
 
-def _posts(feed: ListedFeed) -> list[dict[str, str | None]]:
+def _posts(feed: ListedFeed) -> list[dict[str, Any]]:
     return [_post(p) for p in feed.recent_posts or ()]
 
 
-def _post(post: Mapping[str, str | None]) -> dict[str, str | None]:
+def _post(post: Mapping[str, Any]) -> dict[str, Any]:
     def text(key: str) -> str | None:
         value = post.get(key)
         return " ".join(value.split()) or None if isinstance(value, str) else None
 
-    link, day = post.get("link"), post.get("date")
-    return {
+    link, day, topics = post.get("link"), post.get("date"), post.get("topics")
+    out: dict[str, Any] = {
         "link": site.safe_href(link) if isinstance(link, str) else None,
         "title": text("title"),
         "description": text("description"),
         "date": day if isinstance(day, str) and DAY.fullmatch(day) else None,
     }
+    if isinstance(topics, list):
+        out["topics"] = _safe_topics(t for t in topics if isinstance(t, str))
+    return out
 
 
 def _source(feed: ListedFeed) -> dict[str, str | None] | None:

@@ -13,10 +13,10 @@ import email.utils
 import html
 import re
 import urllib.parse
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import NamedTuple, TypedDict
+from typing import Any, NamedTuple, TypedDict
 from xml.etree.ElementTree import Element, ParseError
 
 from defusedxml import DefusedXmlException
@@ -88,10 +88,34 @@ class RecentPost(NamedTuple):
     # (`post_links`). Untrusted, never fetched.
     links: tuple[tuple[str, int], ...] = ()
     sponsored: bool = False
+    # Its topics (`indexer.text.topics`), set by the check: empty if it has none or is not
+    # English, None if topics were not assigned. Stored, unless None.
+    topics: tuple[str, ...] | None = None
 
 
-# The RecentPost fields stored in health_checks.recent_posts (and so in the posts branch).
+# The RecentPost fields stored in health_checks.recent_posts (and so in the posts branch), with
+# `topics` when they were assigned.
 STORED_POST_FIELDS = ("link", "title", "description", "date")
+
+
+def stored_post(post: RecentPost) -> dict[str, Any]:
+    """A recent post as health_checks.recent_posts stores it."""
+    stored: dict[str, Any] = {k: getattr(post, k) for k in STORED_POST_FIELDS}
+    if post.topics is not None:
+        stored["topics"] = list(post.topics)
+    return stored
+
+
+def read_stored_post(stored: Mapping[str, Any]) -> RecentPost:
+    """The recent post `stored_post` stored; its topics are None if it was stored without."""
+    topics = stored.get("topics")
+    return RecentPost(
+        link=stored["link"],
+        title=stored.get("title"),
+        description=stored.get("description"),
+        date=stored.get("date"),
+        topics=None if topics is None else tuple(topics),
+    )
 
 
 @dataclass(frozen=True, slots=True)

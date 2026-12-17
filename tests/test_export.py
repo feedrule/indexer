@@ -532,6 +532,16 @@ def test_posts_files_keep_the_posts_and_previews_link_them(tmp_path: Path) -> No
     assert preview["posts_url"] == f"https://p.example/posts/{posts_path(with_posts.url)}"
 
 
+def test_posts_files_give_each_post_its_topics() -> None:
+    post = {"link": "https://f1.example/a", "title": "A", "description": None, "date": None}
+    topics = (["rust", "c++", "../evil", 7], [], None)
+    posts = [post if t is None else {**post, "topics": t} for t in topics]
+    out = json.loads(render_posts(replace(feed(1), recent_posts=posts)))["posts"]
+    assert out[0]["topics"] == ["rust", "c++"]  # names that make a safe directory only
+    assert out[1]["topics"] == []
+    assert "topics" not in out[2]  # last read before topics were kept per post: unknown
+
+
 def test_posts_files_change_only_with_the_posts(tmp_path: Path) -> None:
     out, posts = tmp_path / "out", tmp_path / "posts"
     posts.mkdir()

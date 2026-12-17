@@ -124,6 +124,10 @@ class TopicModel:
         model, tokenizer = model_paths(model, tokenizer)
         return cls(kept, load_embedder(model, tokenizer))
 
+    def post_topics(self, texts: Sequence[str]) -> list[list[str]]:
+        """Each English post's topics, from its text."""
+        return post_topics(texts, self.embed, self.kept)
+
     def topics(self, texts: Sequence[str]) -> list[str]:
         """The feed's topics from its English posts' texts: each post's, in order, each once."""
         return feed_topics(texts, self.embed, self.kept)

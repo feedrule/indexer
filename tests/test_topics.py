@@ -154,7 +154,8 @@ def test_the_model_reads_the_kept_clusters_on_the_fly(
     assert found.labels == ["rust", "filler-thanks"]
     monkeypatch.setattr("indexer.text.topics.load_embedder", lambda model, tokenizer: fake_embed)
     model = TopicModel.load(tmp_path / "kept", tmp_path / "m", tmp_path / "t")
-    assert model.topics(["Rust one. Thanks for reading.", "Rust two here."]) == ["rust"]
+    texts = ["Rust one. Thanks for reading.", "Rust two here."]
+    assert model.topics(texts) == ["rust"] and model.post_topics(texts) == [["rust"], ["rust"]]
     with pytest.raises(ClustersError):
         TopicModel.load(tmp_path / "missing", tmp_path / "m", tmp_path / "t")
 

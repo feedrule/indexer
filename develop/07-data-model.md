@@ -47,7 +47,8 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
   has, and never become topics. Topics are assigned per post: a sentence's label counts only if
   the whole post, embedded as one text, is also near that label, so the post's context rules
   out a word's other senses. A post's topics are its few labels with the most sentences. A
-  feed's topics are its posts' topics put together, each once, with no further rule. Nothing
+  feed's topics are its posts' topics put together, each once, with no further rule. Each post
+  keeps its own in `recent_posts`, and so in its feed's file on the `posts` branch. Nothing
   else is used: not the feed's own title, nor the authors' tags.
 
 To change the topics, edit the clusters: relabel one, raise its match similarity, or keep a new

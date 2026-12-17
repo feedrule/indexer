@@ -55,14 +55,19 @@ def _post_text(post: RecentPost) -> str:
     return f"{title}. {description}" if title and description else title or description
 
 
-def english_post_texts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> list[str]:
-    """The texts the topics read (`_post_text`) of the recent posts fastText calls English: the
-    clusters and MiniLM are English."""
-    recent = [t for t in (_post_text(p) for p in posts) if t]
+def _english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> dict[int, str]:
+    """The texts the topics read (`_post_text`) of the recent posts fastText calls English, by
+    their position in `posts`: the clusters and MiniLM are English."""
+    recent = {i: text for i, p in enumerate(posts) if (text := _post_text(p))}
     if not recent:
-        return []
-    codes = _post_languages(languages, recent)
-    return [t for t, code in zip(recent, codes, strict=True) if code == "en"]
+        return {}
+    codes = _post_languages(languages, list(recent.values()))
+    return {i: t for (i, t), code in zip(recent.items(), codes, strict=True) if code == "en"}
+
+
+def english_post_texts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> list[str]:
+    """The texts of the English recent posts (`_english_posts`), in order."""
+    return list(_english_posts(languages, posts).values())
 
 
 class SupportsFetch(Protocol):
@@ -96,7 +101,7 @@ class SupportsLanguages(Protocol):  # indexer.text.language.LanguageModel
 
 
 class SupportsTopics(Protocol):  # indexer.text.topics.TopicModel
-    def topics(self, texts: Sequence[str]) -> list[str]: ...
+    def post_topics(self, texts: Sequence[str]) -> list[list[str]]: ...
 
 
 @dataclass(slots=True)
@@ -208,9 +213,16 @@ async def check_one(
             # Topics come from the recent posts, the text the posts branch publishes, so they can
             # be checked against it. The clusters and MiniLM are English: only English posts count.
             if topics is not None:
-                english = await _cpu(english_post_texts, languages, info.recent_posts)
-                if english:
-                    row.topics = ", ".join(await _cpu(topics.topics, english)) or None
+                english = await _cpu(_english_posts, languages, info.recent_posts)
+                texts = list(english.values())
+                found = await _cpu(topics.post_topics, texts) if texts else []
+                by_post = dict(zip(english, found, strict=True))
+                row.recent_posts = tuple(
+                    post._replace(topics=tuple(by_post.get(i, ())))
+                    for i, post in enumerate(info.recent_posts)
+                )
+                # The feed's: its posts' put together, in order, each once.
+                row.topics = ", ".join(dict.fromkeys(t for ts in found for t in ts)) or None
         row.media_type = info.media_type
         row.icon = info.icon
         row.logo = info.logo
