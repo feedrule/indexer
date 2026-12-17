@@ -28,9 +28,9 @@ feeds only.
   files on raw.githubusercontent.com, so they don't count toward the Pages size limit.
 - **`posts`** holds one file per feed with its recent posts. The database keeps posts only for a
   few days, so this branch is where they live. Export never deletes a posts file, and the same
-  posts produce the same bytes, so unchanged feeds make no commit. It is pushed normally, never
-  replaced, and before `output`, so a preview never links a missing file. `compact-posts.yml`
-  squashes its history now and then, since nothing reads old versions.
+  posts produce the same bytes, so unchanged feeds make no commit. It is pushed normally, before
+  `output`, so a preview never links a missing file. `compact-posts.yml` squashes its history
+  daily and deletes the files of feeds that are no longer listed.
 
 ## The website
 

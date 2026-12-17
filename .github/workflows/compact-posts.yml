@@ -1,11 +1,11 @@
-# Daily: when the `posts` branch has more than MAX_COMMITS commits, replaces its history with one
-# commit holding the same files (the same tree), so the history of rewritten posts files stops
-# growing the repository. Nothing reads that history: previews, search and clusters use the tip.
-# GitHub frees the old objects later, by its own garbage collection.
+# Daily: replaces the `posts` branch with one commit holding its files, minus the posts files of
+# feeds that are no longer listed (no preview on the `output` branch). Nothing reads its history:
+# previews, search and clusters use the tip. GitHub frees the old objects later, by its own
+# garbage collection. If more than 5% of the posts files would go, it stops and changes nothing.
 #
-# Only git, no container and no database. It fetches the last MAX_COMMITS + 1 commits (shallow),
-# enough to count them and to reuse the tip's tree. The push is --force-with-lease on the fetched
-# tip, and the job shares publish's concurrency group, so posts pushed by publish are never lost.
+# Only git, no container and no database. It shares publish's concurrency group, so the output
+# branch is the latest publish's, and the push is --force-with-lease on the fetched tip, so posts
+# pushed by publish are never lost.
 name: compact-posts
 
 on:
@@ -24,8 +24,6 @@ jobs:
   compact:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    env:
-      MAX_COMMITS: 10
     steps:
       - name: Compact the posts branch
         env:
@@ -35,15 +33,29 @@ jobs:
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git init -q --bare posts.git
           cd posts.git
-          git fetch -q --no-tags --depth="$((MAX_COMMITS + 1))" "$remote" posts:refs/heads/posts
-          count="$(git rev-list --count posts)"
-          if [ "$count" -le "$MAX_COMMITS" ]; then
-            echo "posts has $count commits (at most $MAX_COMMITS): nothing to compact"
+          git fetch -q --no-tags --depth=2 "$remote" posts:refs/heads/posts
+          git fetch -q --no-tags --depth=1 --filter=blob:none "$remote" output:refs/heads/output
+          git ls-tree -r --name-only posts data/posts/ | sed 's|^data/posts/||' | sort > ../posts.txt
+          git ls-tree -r --name-only output previews/ | sed 's|^previews/||' | sort > ../listed.txt
+          comm -23 ../posts.txt ../listed.txt > ../dangling.txt
+          total="$(wc -l < ../posts.txt)" dangling="$(wc -l < ../dangling.txt)"
+          echo "$dangling of $total posts files belong to feeds no longer listed"
+          if [ "$((dangling * 20))" -gt "$total" ]; then
+            echo "error: more than 5% of the posts files would be deleted; nothing changed" >&2
+            exit 1
+          fi
+          export GIT_INDEX_FILE="$PWD/../index"
+          git read-tree posts
+          sed 's|^|0 0000000000000000000000000000000000000000\tdata/posts/|' ../dangling.txt \
+            | git update-index --index-info
+          tree="$(git write-tree)"
+          if [ "$tree" = "$(git rev-parse 'posts^{tree}')" ] && [ "$(git rev-list --count posts)" -eq 1 ]; then
+            echo "posts is one commit with no files to delete: nothing to do"
             exit 0
           fi
           old="$(git rev-parse posts)"
           new="$(git -c user.name="github-actions[bot]" \
                      -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-                     commit-tree "posts^{tree}" -m "Recent posts, compacted $(date -u +%F)")"
+                     commit-tree "$tree" -m "Recent posts, compacted $(date -u +%F)")"
           git push -q --force-with-lease="refs/heads/posts:$old" "$remote" "$new:refs/heads/posts"
-          echo "posts compacted: more than $MAX_COMMITS commits -> 1 ($old -> $new)"
+          echo "posts compacted, $dangling files deleted ($old -> $new)"

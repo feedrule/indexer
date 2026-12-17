@@ -145,8 +145,7 @@ Don't change, undo or work around any of these without asking the user.
 
 - Posts branch: one file per feed, `{url, posts}`.
   - No check date, so the same posts give the same bytes.
-  - Never force-pushed; export never deletes a file.
-    A compaction pipeline will be developed later when needed.
+  - Export never deletes a file.
   - The container never sees .git or a token.
 
 - Search (experimental): a static index, no backend.
