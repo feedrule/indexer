@@ -736,7 +736,9 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     )  # type: ignore[union-attr]
     assert len(topics) == INDEX_TOPICS + 21 and topics[0] == ["t000", "t000", 2]
     assert ["c#", "csharp", 1] in topics  # name, slug (the filter links to topic/<slug>/), feeds
-    assert (tmp_path / "o" / "docs" / "topic" / "t069" / "index.html").exists()  # published
+    last = f"t{INDEX_TOPICS + 19:03d}"  # not on the home page, but published
+    assert last not in shown
+    assert (tmp_path / "o" / "docs" / "topic" / last / "index.html").exists()
     # the same box searches the feeds: search/ (indexer search-index) and the previews
     assert 'SEARCH = "search/"' in index and "previews/" in index
     assert "CARDS = 5," in index
