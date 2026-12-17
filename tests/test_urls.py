@@ -2,7 +2,7 @@
 
 import pytest
 
-from indexer.net.urls import drop_excluded, strip_session, valid_urls
+from indexer.net.urls import KnownFeeds, drop_excluded, feed_key, strip_session, valid_urls
 
 
 def test_valid_urls_canonicalizes_dedupes_and_counts_invalid() -> None:
@@ -60,3 +60,44 @@ def test_drop_excluded_matches_registrable_domains_only() -> None:
 )
 def test_strip_session(url: str, expected: str | None) -> None:
     assert strip_session(url) == (expected or url)
+
+
+@pytest.mark.parametrize(
+    ("key", "urls"),
+    [
+        (
+            "x.example",
+            [
+                "https://x.example/feed",
+                "http://www.x.example/feed/atom/",
+                "http://x.example:443/feed//",
+                "https://x.example/rss.xml",
+                "https://x.example/index.xml",
+                "https://x.example/Atom.XML",
+                "https://x.example/feeds/rss.php",
+                "https://x.example/?feed=rss2",
+                "https://x.example/feed/?type=rss",
+                "https://x.example/feed?PHPSESSID=abc",
+            ],
+        ),
+        ("x.example/blog", ["https://x.example/blog/feed", "https://x.example/blog/atom.xml"]),
+        ("x.example/comments", ["https://x.example/comments/feed/"]),
+        ("x.example/feed/podcast", ["https://x.example/feed/podcast/"]),
+        ("x.example/Blog", ["https://x.example/Blog/feed"]),  # paths are case-sensitive
+        ("blog.x.example", ["https://blog.x.example/feed"]),
+        ("x.example/news.xml", ["https://x.example/news.xml"]),
+        ("x.example/f?id=7", ["https://x.example/f?id=7&format=rss"]),
+    ],
+)
+def test_feed_key(key: str, urls: list[str]) -> None:
+    assert [feed_key(url) for url in urls] == [key] * len(urls)
+
+
+def test_known_feeds_finds_the_url_we_have() -> None:
+    known = KnownFeeds(["http://a.example/feed", "https://a.example/atom.xml"])
+    assert known.find("https://a.example/atom.xml") == "https://a.example/atom.xml"  # exact first
+    assert known.find("https://www.a.example/rss") == "http://a.example/feed"  # then the oldest
+    assert known.find("https://b.example/feed") is None
+    known.add("http://b.example/feed", works=False)
+    assert known.find("http://b.example/feed") == "http://b.example/feed"
+    assert known.find("https://b.example/feed") is None  # a dead URL keeps no other one out

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from indexer.cli.common import add_database_url, body_fetch, database, sources_config
 from indexer.net.fetch import FetchConfig
-from indexer.sources import SourceError, collect_inputs, download
+from indexer.sources import SourceError, collect_inputs, download, skip_known
 
 NAME = "load-inputs"
 HELP = "load every URL from the sources in a config into the inputs table"
@@ -30,10 +30,13 @@ async def run(args: argparse.Namespace) -> int:
         return 1
     result = collect_inputs(config, downloaded)
     async with database(args) as db:
-        inserted, reattributed = await db.upsert_inputs(result.rows, config.license_tiers)
+        known = await db.known_feeds()
+        rows, skipped = skip_known(result.rows, known, config.license_tiers)
+        inserted, reattributed = await db.upsert_inputs(rows, config.license_tiers)
     print(
-        f"{len(result.rows)} unique URLs: {inserted} new, {reattributed} moved to a more"
-        f" permissive source, {len(result.rows) - inserted - reattributed} unchanged"
+        f"{len(result.rows)} unique URLs, {skipped} skipped (the feed is there under another URL);"
+        f" {len(rows)} loaded: {inserted} new, {reattributed} moved to a more permissive source,"
+        f" {len(rows) - inserted - reattributed} unchanged"
     )
     for s in config.sources:
         if s.name not in failures:

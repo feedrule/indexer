@@ -10,6 +10,17 @@ from indexer.net.validate import validate_url
 
 SESSION_PARAMS = frozenset({"sid", "phpsessid", "jsessionid", "sessionid", "session_id"})
 _PATH_SESSION = re.compile(r";jsessionid=[^/?#]*", re.IGNORECASE)
+# What feed_key() ignores: a path's last segments when they only say "the feed" or its format
+# (feed, rss, atom.xml, index.xml, ...), and the query parameters that pick a format.
+_FEED_WORD = r"(?:feeds?|rss2?|atom|rdf)"
+_FEED_SEGMENT = re.compile(
+    rf"{_FEED_WORD}|(?:index|{_FEED_WORD})\.(?:xml|rss|atom|rdf|json|php)", re.IGNORECASE
+)
+_FORMAT_PARAM = re.compile(
+    r"feed=(?:feed|rss2?|atom|rdf)|format=(?:feed|rss2?|atom|xml)|type=(?:rss|atom|100)"
+    r"|alt=(?:rss|atom)",
+    re.IGNORECASE,
+)
 
 
 def valid_urls(urls: Iterable[str]) -> tuple[list[tuple[str, str]], int]:
@@ -55,3 +66,42 @@ def strip_session(url: str) -> str:
     if (path, query) == (parts.path, parts.query):
         return url
     return urlunsplit(parts._replace(path=path, query=query))
+
+
+def feed_key(url: str) -> str:
+    """Equal for two URLs that are very likely the same feed. Only for comparing: never stored,
+    fetched or published. Ignores http/https, the port, `www.`, trailing slashes, session
+    identifiers, and the feed's name or format at the end of the path or in the query:
+    `http://www.x.example/feed/atom/` and `https://x.example/rss.xml` are both `x.example`,
+    while `https://x.example/blog/feed` is `x.example/blog`."""
+    parts = urlsplit(strip_session(url))
+    host = (parts.hostname or "").removeprefix("www.")  # hostname is lower case
+    path = [segment for segment in parts.path.split("/") if segment]
+    while path and _FEED_SEGMENT.fullmatch(path[-1]):
+        path.pop()
+    query = "&".join(p for p in parts.query.split("&") if p and not _FORMAT_PARAM.fullmatch(p))
+    return "/".join([host, *path]) + (f"?{query}" if query else "")
+
+
+class KnownFeeds:
+    """The feeds we already have: the one answer to "is this feed in the list?" for the input
+    and proposals pipelines. A feed is known under its exact URL or another URL with the same
+    feed_key()."""
+
+    def __init__(self, urls: Iterable[str] = ()) -> None:
+        self._urls: set[str] = set()
+        self._by_key: dict[str, str] = {}
+        for url in urls:
+            self.add(url)
+
+    def add(self, url: str, *, works: bool = True) -> None:
+        """`works=False` (checked, never parsed): known under this exact URL only, so a dead
+        URL does not keep out another one of the same feed."""
+        self._urls.add(url)
+        if works:
+            self._by_key.setdefault(feed_key(url), url)
+
+    def find(self, url: str) -> str | None:
+        """The URL we have this feed under: `url` itself if we have it, else the first added
+        with the same key, else None."""
+        return url if url in self._urls else self._by_key.get(feed_key(url))

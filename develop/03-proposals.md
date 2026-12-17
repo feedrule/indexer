@@ -15,7 +15,7 @@ fresh crawl can't tell you.
 2. Keep only links that look like a site's main feed: no comment, category or tag feeds, no
    forums or wikis. These rules look at the URL only (`proposals/feed_links.py`).
 3. Skip feeds we already know: those in the inputs table or in any proposal file, accepted or
-   rejected.
+   rejected, under any URL of the same feed (see Duplicates in [Inputs](02-inputs.md)).
 4. Check the rest, one feed per site, and keep those that pass the content filters
    (`proposals/filters.py`): alive, posting recently, in English, served over https, with enough
    real text to judge, and no signs of spam or a business site.

@@ -51,8 +51,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         type=Path,
         default=Path("data/proposals"),
         help="write proposals to a new <yyyymm>/<dd-HHMMSS>.yaml here (UTC), and the same feeds"
-        " as OPML in a .opml file beside it; URLs already in"
-        " its files or in inputs are skipped (default data/proposals: the"
+        " as OPML in a .opml file beside it; feeds already in"
+        " its files or in inputs, under any URL, are skipped (default data/proposals: the"
         " proposals branch's)",
     )
     parser.add_argument(
@@ -134,8 +134,9 @@ async def run(args: argparse.Namespace) -> int:
             async def check(urls: Sequence[str]) -> list[CheckRow]:
                 return await run_checks(urls, checker, languages=languages)
 
-            async def known(urls: Sequence[str]) -> set[str]:
-                return {u for u in urls if u in in_file} | await db.known_inputs(list(urls))
+            known = await db.known_feeds()
+            for url in in_file:
+                known.add(url)
 
             proposals_run.log.setLevel(logging.INFO)  # show the run's progress
             result = await proposals_run.propose(

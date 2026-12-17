@@ -13,6 +13,7 @@ import pytest
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow
+from indexer.net.urls import KnownFeeds
 from indexer.proposals.feed_links import (
     MAX_META,
     filter_page_links,
@@ -724,9 +725,8 @@ async def test_proposals_skips_known_urls_before_and_after_checking() -> None:
             for u in urls
         ]
 
-    async def known(urls: Sequence[str]) -> set[str]:
-        return {u for u in urls if u in {"https://s0.example/feed", "https://moved.example/feed"}}
-
+    # both known under another URL of the same feed
+    known = KnownFeeds(["http://www.s0.example/rss.xml", "https://moved.example/feed/atom/"])
     result = await propose(
         fetch, fetch_slice, check, years_ago=5, active_days=365, known=known, now=NOW
     )

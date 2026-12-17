@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from indexer.net.urls import valid_urls
+from indexer.net.urls import KnownFeeds, valid_urls
 from indexer.sources import (
     InputRow,
     Source,
@@ -15,6 +15,7 @@ from indexer.sources import (
     extract_urls,
     load_config,
     proposal_documents,
+    skip_known,
 )
 
 REPO_CONFIG = Path(__file__).parent.parent / "data" / "sources.toml"
@@ -376,3 +377,31 @@ def test_repo_config_excludes_adult_keywords() -> None:
 def test_exclude_domains_loaded(tmp_path: Path) -> None:
     text = GOOD.replace("[[source]]", '[exclude]\ndomains = ["YouTube.com."]\n\n[[source]]', 1)
     assert load_config(write(tmp_path, text)).exclude_domains == {"youtube.com"}
+
+
+def test_skip_known_keeps_one_url_per_feed() -> None:
+    known = KnownFeeds(["http://old.example/feed"])
+    known.add("http://dead.example/feed", works=False)
+    rows = [
+        InputRow("https://www.old.example/rss.xml", "cc0", "CC0-1.0"),
+        InputRow("http://old.example/feed", "mit", "MIT"),
+        InputRow("http://dead.example/feed", "mit", "MIT"),
+        InputRow("https://dead.example/feed", "mit", "MIT"),
+        InputRow("http://new.example/feed", "cc0", "CC0-1.0"),
+        InputRow("https://new.example/feed/", "mit", "MIT"),
+        InputRow("https://new.example/atom.xml", "mit", "MIT"),
+        InputRow("https://new.example/blog/feed", "mit", "MIT"),
+    ]
+    loaded, skipped = skip_known(rows, known, TIERS)
+    assert skipped == 3
+    assert {row.url: row.source for row in loaded} == {
+        "http://old.example/feed": "cc0",  # the URL we have, with the more permissive source
+        "http://dead.example/feed": "mit",
+        "https://dead.example/feed": "mit",  # the one we have never worked
+        "https://new.example/feed/": "cc0",  # https first, then in order
+        "https://new.example/blog/feed": "mit",  # another feed of the site
+    }
+    assert len(loaded) == 5
+    # the next load changes nothing
+    again, skipped = skip_known(rows, known, TIERS)
+    assert {row.url for row in again} == {row.url for row in loaded} and skipped == 3

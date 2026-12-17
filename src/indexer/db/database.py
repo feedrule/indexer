@@ -19,6 +19,7 @@ from psycopg.types.json import Jsonb
 from indexer.check.feed import STORED_POST_FIELDS, RecentPost
 from indexer.check.runner import CheckRow, Previous
 from indexer.db.models import Feed, HealthCheck, Input, IPAddress, Model, Run, columns, values
+from indexer.net.urls import KnownFeeds
 from indexer.publish.export import ListedFeed
 from indexer.publish.stats import CRAWL_LICENSE, DatabaseStats
 from indexer.sources import InputRow
@@ -108,10 +109,13 @@ class Database:
             )
         return found
 
-    async def known_inputs(self, urls: Sequence[str]) -> set[str]:
-        """Those of `urls` that are already inputs."""
-        cur = await self._conn.execute(_query("known_inputs"), {"urls": list(urls)})
-        return {row[0] for row in await cur.fetchall()}
+    async def known_feeds(self) -> KnownFeeds:
+        """Every input, oldest first. Reads the whole table (a few MB): the keys are computed
+        here, not stored, so their rules can change without a migration."""
+        known = KnownFeeds()
+        for url, works in await self._rows(_query("known_feeds"), {}):
+            known.add(url, works=works)
+        return known
 
     async def insert_check(self, run_id: int, row: CheckRow) -> None:
         """Store one check, in one transaction:

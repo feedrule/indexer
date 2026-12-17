@@ -33,6 +33,16 @@ scheme, credential and port rules.
 - **Licenses.** A URL found in several lists is credited to the most permissive one, by the
   `[licenses] ranking` (on a tie, the source listed first). Re-loading only moves a URL to a
   strictly more permissive source. Only openly licensed lists are used.
+- **Duplicates.** A new URL is skipped if we already have its feed under another URL. Two URLs
+  count as the same feed when `feed_key` (`net/urls.py`) is equal: it ignores http/https, `www.`,
+  trailing slashes, session ids, and the feed's name or format at the end of the URL (`/feed/`,
+  `/rss.xml`, `/atom`, `?feed=rss2`). The path before that counts, so `/blog/feed` and `/feed`
+  stay two feeds. The URL we have stays, and takes the skipped one's source if that is strictly
+  more permissive; between two new URLs, https wins, then the first listed. A URL that was
+  checked and never worked does not keep out another one. The key is only compared, never
+  stored: each load reads all the inputs and computes it, so its rules can change without a
+  migration. It never looks at posts: the same blog on two domains is not caught, and nothing
+  already in the table is removed.
 - **Exclusions.** Feeds on the registrable domains in `[exclude] domains` (and their subdomains)
   are never loaded.
 - **Failures.** A source that fails (file gone, malformed) is skipped and reported, and the

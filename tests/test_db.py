@@ -414,17 +414,26 @@ async def test_delete_urls_from_every_table() -> None:
         await db.close()
 
 
-async def test_known_inputs() -> None:
+async def test_known_feeds() -> None:
     assert DSN is not None
-    url = "https://indexer-test.example/known"
+    new, works, dead = urls = [f"https://indexer-known-{i}.example/feed" for i in range(3)]
     db = await Database.connect(DSN)
     try:
-        await db._conn.execute("DELETE FROM inputs WHERE url = %s", (url,))
-        assert await db.known_inputs([url, "https://indexer-test.example/x"]) == set()
-        await db.upsert_inputs([InputRow(url, "src", "MIT")], {"MIT": 0})
-        assert await db.known_inputs([url, "https://indexer-test.example/x"]) == {url}
-        assert await db.known_inputs([]) == set()
-        await db._conn.execute("DELETE FROM inputs WHERE url = %s", (url,))
+        await db.delete_urls(urls)
+        assert (await db.known_feeds()).find(new) is None
+        await db.upsert_inputs([InputRow(u, "src", "MIT") for u in urls], {"MIT": 0})
+        runs = [await db.start_run(), await db.start_run()]
+        now = datetime.now(UTC)
+        await db.insert_check(runs[0], CheckRow(url=works, checked_at=now, title="t"))
+        await db.insert_check(runs[1], CheckRow(url=works, checked_at=now, error="timeout"))
+        await db.insert_check(runs[1], CheckRow(url=dead, checked_at=now, error="timeout"))
+        known = await db.known_feeds()
+        assert [known.find(u) for u in urls] == urls
+        # under another URL: not the one that was checked and never worked
+        others = [u.replace("https://", "http://www.") + "/atom/" for u in urls]
+        assert [known.find(u) for u in others] == [new, works, None]
+        await db.delete_urls(urls)
+        await db._conn.execute("DELETE FROM runs WHERE id = ANY(%s)", (runs,))
     finally:
         await db.close()
 

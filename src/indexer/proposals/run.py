@@ -5,13 +5,13 @@ active today, proposed for review.
     2. download the file's first slice and list the feeds its pages advertise,  wat.py,
        minus those the URL rules skip                                          feed_links.py
     3. drop the feeds whose advertising pages link a phone number (`tel:`), and
-       the URLs we already know; at most 10 per site, the shortest first
+       the feeds we already know; at most 10 per site, the shortest first
     4. check them in random order, a batch at a time, keep those that pass      filters.py
        (and, given a minimum, score at least that) and, of those on one site, the shortest URL
     5. stop once `max_feeds` sites have one
 
-The fetching, checking and "do we know this URL" functions are passed in (the CLI gives the real
-ones, tests give fakes).
+The fetching and checking functions are passed in (the CLI gives the real ones, tests give fakes),
+and so are the feeds we already know.
 """
 
 import logging
@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow
+from indexer.net.urls import KnownFeeds
 from indexer.proposals.feed_links import WatScan, scan_wat
 from indexer.proposals.filters import (
     Reason,
@@ -42,8 +43,6 @@ _MAX_AUTHORS = 5  # authors shown per proposed feed
 _MAX_PER_SITE = 10  # feeds checked per site, shortest URLs first (the shortest that passes wins)
 
 type _Check = Callable[[Sequence[str]], Awaitable[Iterable[CheckRow]]]
-# Which of these URLs are already proposed or in the inputs table.
-type _Known = Callable[[Sequence[str]], Awaitable[set[str]]]
 # The model's score of each proposal (0 to 1), given the crawl they come from.
 type _Score = Callable[[Sequence[Proposal], str], list[float]]
 
@@ -109,7 +108,7 @@ async def propose(
     years_ago: int,
     active_days: int,
     max_feeds: int | None = None,
-    known: _Known | None = None,
+    known: KnownFeeds | None = None,
     exclude: frozenset[str] = frozenset(),
     keywords: frozenset[str] = frozenset(),
     rng: random.Random | None = None,
@@ -118,13 +117,13 @@ async def propose(
     min_score: float | None = None,
 ) -> ProposalsResult:
     """Runs steps 1-5 above. `fetch_slice` is the range request for the WAT file; `known` (if
-    given) drops URLs we already have; `exclude` holds excluded domains, `keywords` excluded
-    title words. Given `score` and `min_score`, a feed scoring below the minimum is dropped like
-    one failing a rule, so the run goes on until `max_feeds` pass it too. At most `max_feeds`
-    proposals are returned (all of them if None)."""
+    given) holds the feeds we already have, dropped under any of their URLs; `exclude` holds
+    excluded domains, `keywords` excluded title words. Given `score` and `min_score`, a feed
+    scoring below the minimum is dropped like one failing a rule, so the run goes on until
+    `max_feeds` pass it too. At most `max_feeds` proposals are returned (all of them if None)."""
     rng = rng or random.Random()
     now = now or datetime.now(UTC)
-    known = known or _nothing_known
+    known = known or KnownFeeds()
     rules = Rules(now, active_days, exclude, keywords)
 
     # 1-2. One WAT slice and the feeds it advertises.
@@ -145,7 +144,7 @@ async def propose(
     result = ProposalsResult(crawl, scan)
 
     # 3. The URLs worth checking.
-    to_check = await _candidates(scan, result, known, rng)
+    to_check = _candidates(scan, result, known, rng)
     log.info(
         "%d candidates (%d with a phone link, %d already known, %d beyond %d per site),"
         " %d to check",
@@ -163,7 +162,7 @@ async def propose(
         batch = to_check[start : start + _CHECK_BATCH]
         result.checked += len(batch)
         new = [s for row in await check(batch) if (s := _judge(row, rules, result))]
-        new = await _unknown(new, known, result)
+        new = _unknown(new, known, result)
         if score is not None and min_score is not None and new:
             scored = [replace(p, score=v) for p, v in zip(new, score(new, crawl), strict=True)]
             new = [p for p in scored if p.score is not None and p.score >= min_score]
@@ -180,11 +179,11 @@ async def propose(
     return result
 
 
-async def _candidates(
-    scan: WatScan, result: ProposalsResult, known: _Known, rng: random.Random
+def _candidates(
+    scan: WatScan, result: ProposalsResult, known: KnownFeeds, rng: random.Random
 ) -> list[str]:
     """Every page's feed links, each once, minus those whose advertising pages link a phone
-    number and the URLs we already know, at most _MAX_PER_SITE per site, in random order (so
+    number and the feeds we already know, at most _MAX_PER_SITE per site, in random order (so
     stopping early keeps a random subset)."""
     urls = {url for links in scan.page_feeds for url in links}  # a site's pages repeat its feed
     result.candidates = len(urls)
@@ -193,7 +192,7 @@ async def _candidates(
     phone = {url for url in urls if (a := scan.advertisers.get(url)) and a.tel}
     result.phone = len(phone)
     urls -= phone
-    already = await known(sorted(urls))
+    already = {url for url in urls if known.find(url)}
     result.known += len(already)
     new = _shortest_per_site(urls - already, _MAX_PER_SITE)
     result.over_site_limit = len(urls) - len(already) - len(new)
@@ -277,21 +276,15 @@ def _top_authors(item_authors: Sequence[str | None]) -> tuple[tuple[str, int], .
     return tuple((names[key], n) for key, n in ranked[:_MAX_AUTHORS])
 
 
-async def _unknown(
-    proposals: list[Proposal], known: _Known, result: ProposalsResult
+def _unknown(
+    proposals: list[Proposal], known: KnownFeeds, result: ProposalsResult
 ) -> list[Proposal]:
-    """Drops proposals whose served URL we already have (a redirect can lead to one)."""
-    if not proposals:
-        return []
-    already = await known([s.url for s in proposals])
-    result.known += len(already)
-    return [s for s in proposals if s.url not in already]
+    """Drops proposals whose served URL is a feed we already have (a redirect can lead to one)."""
+    new = [s for s in proposals if known.find(s.url) is None]
+    result.known += len(proposals) - len(new)
+    return new
 
 
 def _site(url: str) -> str:
     """The host without www., so users of shared hosts (x.blog.fc2.com, y.free.fr) stay apart."""
     return (urlsplit(url).hostname or "").lower().removeprefix("www.")
-
-
-async def _nothing_known(urls: Sequence[str]) -> set[str]:
-    return set()

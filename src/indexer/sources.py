@@ -14,7 +14,8 @@ feeds marked `accept: true` count).
 collect_inputs() turns the downloaded lists into rows for the `inputs` table: every valid URL
 (the same scheme, credential and port rules as a check), minus excluded domains, each credited
 to the most permissive source it was found in (by the [licenses] ranking; on a tie, the source
-listed first in the config).
+listed first in the config). skip_known() then leaves out the new URLs of feeds we already have
+under another URL.
 """
 
 import html
@@ -22,8 +23,8 @@ import re
 import tomllib
 import urllib.parse
 from collections import Counter
-from collections.abc import Awaitable, Callable, Mapping
-from dataclasses import dataclass, field
+from collections.abc import Awaitable, Callable, Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
 from xml.etree.ElementTree import ParseError
@@ -32,7 +33,7 @@ import yaml
 from defusedxml import DefusedXmlException
 from defusedxml import ElementTree as SafeET
 
-from indexer.net.urls import drop_excluded, valid_urls
+from indexer.net.urls import KnownFeeds, drop_excluded, valid_urls
 
 type Fetch = Callable[[str], Awaitable[bytes]]
 _XML_URL_ATTR = re.compile(rb"""\bxmlUrl\s*=\s*(?:"([^"<]*)"|'([^'<]*)')""")
@@ -245,6 +246,28 @@ def collect_inputs(config: SourcesConfig, downloaded: Downloaded) -> InputsResul
         result.attributed[name] += 1
     result.rows = list(best.values())
     return result
+
+
+def skip_known(
+    rows: Iterable[InputRow], known: KnownFeeds, license_tiers: Mapping[str, int]
+) -> tuple[list[InputRow], int]:
+    """The rows to load, and how many URLs were left out because we have their feed under
+    another URL, in `known` or earlier in `rows` (https first, then in order). The URL we have
+    stays and takes the skipped one's source if that is more permissive. Adds the new URLs to
+    `known`. One row per URL, as upsert_inputs needs."""
+    out: dict[str, InputRow] = {}
+    skipped = 0
+    for row in sorted(rows, key=lambda row: not row.url.startswith("https://")):
+        url = known.find(row.url)
+        if url is None:
+            url = row.url
+            known.add(url)
+        skipped += url != row.url
+        best = out.get(url)
+        tier = license_tiers[row.source_license]
+        if best is None or tier < license_tiers[best.source_license]:
+            out[url] = replace(row, url=url)
+    return list(out.values()), skipped
 
 
 def _require(table: dict[str, Any], key: str, kind: type, where: str) -> Any:
