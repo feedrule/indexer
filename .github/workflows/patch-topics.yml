@@ -1,0 +1,134 @@
+# Temporary: gives the posts already on the `posts` branch their topics, once
+# (scripts/patch_topics.py). Runs when this file is pushed. Delete both when it has run; running it
+# again only fills in posts still without topics.
+#
+# `compute` runs the models on the posts files: no network, no database, no token. `patch` is short
+# and shares publish's concurrency group, so neither the posts nor the feeds' topics change under
+# it: it migrates the schema first, as publish does (005 clears the stored posts without topics,
+# which publish would write over the patched files), then pushes one normal commit.
+name: patch-topics
+
+on:
+  push:
+    branches: [develop]
+    paths: [.github/workflows/patch-topics.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the posts branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: posts
+          path: published
+          persist-credentials: false
+
+      - name: Check out the clusters branch (the kept clusters)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: clusters
+          path: kept
+          persist-credentials: false
+
+      - name: Build image
+        run: docker compose build clusters
+
+      - name: Work out the topics
+        run: |
+          mkdir -p data/clusters
+          HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T \
+            -v "$PWD/scripts/patch_topics.py:/work/patch_topics.py:ro" --entrypoint python clusters \
+            patch_topics.py compute posts kept data/clusters/patch-topics.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: patch-topics
+          path: data/clusters/patch-topics.json
+          if-no-files-found: error
+          retention-days: 7
+
+  patch:
+    needs: compute
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # to push to the posts branch
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build images
+        run: docker compose build liquibase clusters
+
+      - name: Migrate schema
+        env:
+          LIQUIBASE_COMMAND_URL: jdbc:postgresql://${{ secrets.SUPABASE_DB_HOST }}:${{ secrets.SUPABASE_DB_PORT }}/${{ secrets.SUPABASE_DB_NAME }}?sslmode=require
+          LIQUIBASE_COMMAND_USERNAME: ${{ secrets.SUPABASE_DB_USER }}
+          LIQUIBASE_COMMAND_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: docker compose run --rm --no-deps -T liquibase
+
+      - name: Check out the posts branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: posts
+          path: posts
+          persist-credentials: false
+
+      - name: Check out the previews (the feeds' topics)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: output
+          path: listed
+          sparse-checkout: previews
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: patch-topics
+          path: computed
+
+      - name: Patch the posts files
+        run: |
+          mkdir -p data/clusters
+          mv posts/.git posts.git
+          HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T \
+            -v "$PWD/scripts/patch_topics.py:/work/patch_topics.py:ro" \
+            -v "$PWD/computed:/work/computed:ro" \
+            -v "$PWD/posts/data/posts:/work/latest" \
+            -v "$PWD/listed/previews:/work/previews:ro" --entrypoint python clusters \
+            patch_topics.py apply computed/patch-topics.json latest previews
+
+      - name: Push to the posts branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf posts/.git
+          git() { command git --git-dir=posts.git --work-tree=posts "$@"; }
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to patch"
+            exit 0
+          fi
+          if [ -n "$(git diff --cached --no-renames --name-only --diff-filter=m)" ]; then
+            echo "::error::files were added or deleted, not only changed"
+            exit 1
+          fi
+          git diff --cached --shortstat
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Topics of the posts already here, $(date -u +%F)"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:posts
