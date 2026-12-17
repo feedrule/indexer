@@ -63,6 +63,16 @@
     out.append(text.slice(at));
     return out;
   };
+  // Topic names as links to their topic pages; a name that makes no safe slug is left out.
+  const chips = (names) => {
+    const topics = el("p", "ftopics");
+    for (const name of names) {
+      const slug = String(name).replaceAll("+", "plus").replaceAll("#", "sharp");
+      const a = el("a", null, name);
+      if (/^[a-z0-9_-]{1,100}$/.test(slug)) { a.href = `../topic/${slug}/`; topics.append(a); }
+    }
+    return topics;
+  };
   const json = async (url) => {
     const r = await fetch(url);
     if (r.status === 404) return null;
@@ -113,15 +123,7 @@
       page.append(from);
     }
 
-    if (feed.topics?.length) {
-      const topics = el("p", "ftopics");
-      for (const name of feed.topics) {
-        const slug = String(name).replaceAll("+", "plus").replaceAll("#", "sharp");
-        const a = el("a", null, name);
-        if (/^[a-z0-9_-]{1,100}$/.test(slug)) { a.href = `../topic/${slug}/`; topics.append(a); }
-      }
-      page.append(topics);
-    }
+    if (feed.topics?.length) page.append(chips(feed.topics));
 
     page.append(el("h2", null, "Recent posts"));
     const posts = (stored && Array.isArray(stored.posts) ? stored.posts : []);
@@ -146,6 +148,8 @@
         p.append(marked(cut(text, EXCERPT)));
         item.append(p);
       }
+      // the post's own topics; none shown when it has none or they are not known yet
+      if (Array.isArray(post.topics) && post.topics.length) item.append(chips(post.topics));
       list.append(item);
     }
     page.append(list);
