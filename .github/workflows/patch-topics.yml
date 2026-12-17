@@ -45,7 +45,7 @@ jobs:
 
       - name: Work out the topics
         run: |
-          mkdir -p data/clusters
+          mkdir -p data/clusters data/proposals # mountpoints: the root is read-only
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T \
             -v "$PWD/scripts/patch_topics.py:/work/patch_topics.py:ro" --entrypoint python clusters \
             patch_topics.py compute posts kept data/clusters/patch-topics.json
@@ -103,7 +103,7 @@ jobs:
 
       - name: Patch the posts files
         run: |
-          mkdir -p data/clusters
+          mkdir -p data/clusters data/proposals # mountpoints: the root is read-only
           mv posts/.git posts.git
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T \
             -v "$PWD/scripts/patch_topics.py:/work/patch_topics.py:ro" \
