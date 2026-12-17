@@ -274,7 +274,7 @@ def test_write_output(tmp_path: Path) -> None:
     assert (docs / "feedrule.svg").read_bytes().startswith(b"<svg ")
     index = (docs / "index.html").read_text()
     assert '<a href="topic/css/">css<span class="n">2</span></a>' in index
-    assert "3 RSS and Atom feeds that work" in index
+    assert "Search 3 feeds by any word or topic" in index
     assert f'<link rel="canonical" href="{SITE}">' in index
     assert f'<meta property="og:image" content="{SITE}og.png">' in index
     assert (docs / "og.png").read_bytes().startswith(b"\x89PNG")
@@ -360,8 +360,9 @@ def test_all_lists_every_feed_with_a_topic_or_not(tmp_path: Path) -> None:
     assert root.findtext("./head/title") == "All active feeds"
     assert [o.get("xmlUrl") for o in root.findall("./body/outline")] == urls
     index = (out / "docs" / "index.html").read_text()
-    assert "4 RSS and Atom feeds that work" in index
-    assert "at least one post in the last 5 years." in index
+    assert "Search 4 feeds by any word or topic" in index
+    assert "lists 4 active RSS and Atom feeds in 1 topics" in index
+    assert "works and has posted in the last 5 years." in index
     assert "all/links.txt" not in index and "all/feeds.opml" not in index  # too big to offer
     assert not (out / "topic" / "all").exists()  # all/ is outside topic/: no clash
 

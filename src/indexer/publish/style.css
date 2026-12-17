@@ -1,4 +1,4 @@
-/* Active RSS feeds: feedrule.com's colours (Tailwind zinc + orange) in light;
+/* Search RSS feeds: feedrule.com's colours (Tailwind zinc + orange) in light;
    a softer slate and muted orange in dark, for lower contrast. */
 :root {
   --bg: #ffffff;
@@ -42,6 +42,7 @@ a:hover { text-decoration: underline; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 600; }
 .brand:hover { text-decoration: none; }
+.bar .brand-h { margin: 0; font: inherit; letter-spacing: normal; } /* the home page's h1 */
 .button {
   display: inline-block;
   padding: 7px 14px;
@@ -56,6 +57,7 @@ a:hover { text-decoration: underline; }
 .button.ghost { background: transparent; color: var(--fg); border: 1px solid var(--border); }
 button.button { cursor: pointer; font-family: inherit; border: 1px solid transparent; }
 .more { margin-top: 16px; text-align: center; }
+.more:has(> [hidden]) { display: none; }
 .source-pick { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
 .source-pick label { flex: none; font-weight: 600; }
 /* the select is as wide as its longest option: let it shrink to the row, or a phone's page widens */
@@ -77,6 +79,7 @@ h2 { font-size: 20px; margin: 36px 0 8px; }
   border: 1px solid var(--border);
   font-size: 15px;
 }
+.tip.after { margin: 28px 0 0; }
 .tip img { flex: none; margin-top: 2px; }
 
 .filter {
@@ -90,6 +93,9 @@ h2 { font-size: 20px; margin: 36px 0 8px; }
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+.filter.big { max-width: none; padding: 12px 16px; margin: 4px 0 8px; font-size: 17px; border-radius: 10px; }
+#popular h2 { margin: 28px 0 12px; }
+#found { margin-top: 20px; }
 .filter:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .topics { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .topics a {
@@ -192,6 +198,7 @@ footer a { color: var(--muted); text-decoration: underline; }
 
 @media (max-width: 560px) {
   h1 { font-size: 26px; }
+  .filter.big { padding: 10px 12px; font-size: 16px; } /* its placeholder fits */
 }
 
 /* the proposal review page */
