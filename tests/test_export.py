@@ -875,8 +875,8 @@ def test_source_selector_lists_every_source_on_every_topic_page() -> None:
     every = [("", "All sources")] + [(s.name, s.name) for s in SOURCES]  # no Unknown: none today
     assert re.findall(r'<option value="([^"]*)">([^<]*)</option>', html) == every
     assert sorted(re.findall(r'<tr data-source="([^"]*)">', html)) == [
+        "Feedrule Indexer",
         "Unknown",
-        "data/proposals/",
         "kagisearch/smallweb",
         "kagisearch/smallweb",
     ]
@@ -891,7 +891,7 @@ def test_preview_source_names_the_list() -> None:
         return doc["source"]
 
     repo = "https://github.com/feedrule/indexer"
-    proposals = {"name": "data/proposals/", "license": "Common Crawl terms"}
+    proposals = {"name": "Feedrule Indexer", "license": "Common Crawl terms"}
     branch = f"{repo}/tree/proposals/data/proposals"
     assert source(branch, "LicenseRef-CommonCrawl-ToU") == proposals
     # loaded before the proposals moved to their branch: their old folder and file

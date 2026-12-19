@@ -116,11 +116,12 @@ class Source(NamedTuple):
     license_url: str  # or ""
     feeds: str  # what it has
     how: str  # a "how" link, or ""
+    path: str = ""  # what its inputs.source URLs hold (source_of), if not the name
 
 
 def source_of(url: str | None) -> Source | None:
-    """The entry of SOURCES an inputs.source URL belongs to: the first whose name (without a
-    trailing slash) is in the URL's path. That matches a list's raw file URLs
+    """The entry of SOURCES an inputs.source URL belongs to: the first whose path (else name,
+    without a trailing slash) is in the URL's path. That matches a list's raw file URLs
     (raw.githubusercontent.com/kagisearch/smallweb/...) and this repository's files under any
     branch or old name (.../data/survivors.txt). Feeds loaded from data/survivors/ (the proposals
     before they moved to the proposals branch) keep that source: they belong to data/proposals/.
@@ -128,7 +129,7 @@ def source_of(url: str | None) -> Source | None:
     path = urlsplit(url).path if url else ""
     for old, new in _OLD_NAMES.items():
         path = path.replace(old, new)
-    return next((s for s in SOURCES if s.name.rstrip("/") in path), None)
+    return next((s for s in SOURCES if (s.path or s.name).rstrip("/") in path), None)
 
 
 _OLD_NAMES = {"data/survivors": "data/proposals"}  # an inputs.source path -> its entry's
@@ -503,10 +504,10 @@ SOURCES = (
     Source("matthiasjost/dotnet-creators-opml",
            "https://github.com/matthiasjost/dotnet-creators-opml",
            "MIT", "", ".NET blogs", ""),
-    Source("data/proposals/", f"{REPO}/tree/proposals/data/proposals",
+    Source("Feedrule Indexer", f"{REPO}/tree/proposals/data/proposals",
            "Common Crawl terms", "https://commoncrawl.org/terms-of-use",
            "old feeds still active today, reviewed by hand",
-           f"{REPO}/tree/proposals/data/proposals#readme"),
+           f"{REPO}/tree/proposals/data/proposals#readme", "data/proposals/"),
     Source("data/submissions.txt", f"{REPO}/blob/develop/data/submissions.txt",
            "MIT", "", "feeds submitted to the project", ""),
 )  # fmt: skip
