@@ -12,7 +12,9 @@ rank in search (generic explainers, listicles, gift guides), to repost what othe
 inform an organisation's own members (a school, church, club, council or company). A named
 person writing for an organisation still counts as the organisation: sermons and devotions for
 a congregation, and an institute's, agency's or charity's own reports, analyses and releases,
-score low. Score low too when it is a little-known local news site. A person's blog, an
+score low. Score low too when it is a little-known local news site, or when it exists to push
+conspiracy theories or health misinformation, or to attack people for their race, religion or
+origin; strong political opinions, from any side, don't count against a feed. A person's blog, an
 independent magazine, a researcher, a hobbyist, a well-known newsroom or a political blog of any
 side scores high, however narrow the subject.
 
