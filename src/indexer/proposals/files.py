@@ -17,6 +17,8 @@ reviewer needs:
     site: https://missfrugalmommy.com/
     language: en
     last_post: 2026-11-12
+    oldest_post: 2024-03-02
+    item_count: 10
     future_dated: false
     about: Saving money with kids, one small habit at a time, every week
     posts_read: 30
@@ -42,6 +44,9 @@ reviewer needs:
           - We spend too much on food. Here are ten things that we
           - changed...
 
+`oldest_post` and `item_count` are the feed's oldest item date and how many items it holds
+today: with last_post, how long and how often it has posted (10 items over 3 years, or 4 in
+one day). Both are for people: the reviewing model is not shown them.
 `future_dated` is true when some post is dated more than a day ahead (a "pinned" post dated
 2099, a typo): that date is ignored, so last_post and the posts' dates are the real ones.
 `authors` are who wrote the posts read (names only, never an email address; at most 5, most
@@ -152,6 +157,10 @@ def _entry(s: Proposal) -> dict[str, Any]:
         entry["site"] = site
     entry["language"] = _one_line(s.language, 200) or None
     entry["last_post"] = s.last_item_date.date()
+    if s.oldest_item_date is not None:
+        entry["oldest_post"] = s.oldest_item_date.date()
+    if s.item_count is not None:
+        entry["item_count"] = s.item_count
     entry["future_dated"] = s.future_dated
     if subtitle := _one_line(s.subtitle, _MAX_SUBTITLE):
         entry["about"] = subtitle

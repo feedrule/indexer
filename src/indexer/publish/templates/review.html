@@ -177,10 +177,23 @@
     if (about && about.toLowerCase() !== title.toLowerCase()) page.append(el("p", "sub", about));
     const meta = el("p", "meta");
     meta.append(link(site, "Website"), " · ", link(feed.url, "Feed"));
+    if (site) {
+      // The site in the Wayback Machine in its crawl's year, and a search for its name elsewhere.
+      const host = new URL(site).hostname, crawl = /CC-MAIN-(\d{4})-/.exec(line(feed.found_in));
+      meta.append(" · ", link(`https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}`,
+        crawl ? `Wayback ${crawl[1]}` : "Wayback"));
+      const domain = host.replace(/^www\./, ""), name = title === feed.url ? domain : `"${title}"`;
+      meta.append(" · ", link(`https://duckduckgo.com/?q=${encodeURIComponent(`${name} -site:${domain}`)}`,
+        "Search"));
+    }
     page.append(meta);
     const facts = [];
     if (feed.language) facts.push(`Language: ${line(feed.language)}`);
     if (feed.last_post) facts.push(`Last post: ${line(feed.last_post)}`);
+    if (feed.item_count != null) {
+      facts.push(`${line(feed.item_count)} posts in the feed` +
+        (feed.oldest_post ? `, the oldest ${line(feed.oldest_post)}` : ""));
+    }
     if (feed.posts_read != null) facts.push(`${line(feed.posts_read)} posts read`);
     if (feed.future_dated === true) facts.push("some posts dated in the future");
     if (facts.length) page.append(el("p", "meta", facts.join(" · ")));
@@ -194,6 +207,10 @@
     const cats = counts(feed.categories), authors = counts(feed.authors);
     if (cats) page.append(el("p", "meta", `Categories: ${cats}`));
     if (authors) page.append(el("p", "meta", `Authors: ${authors}`));
+    // The topics the site would give it and its penalty sentences (not shown to the model either).
+    const topics = Array.isArray(feed.topics) ? feed.topics.map(line).filter(Boolean) : null;
+    if (topics) page.append(el("p", "meta", `Topics: ${topics.length ? topics.join(", ") : "none"}`));
+    if (typeof feed.penalties === "number") page.append(el("p", "meta", `Penalties: ${feed.penalties}`));
     const was = [];
     if (feed.accept === true) was.push("accept: true");
     else if (rejected(feed)) was.push("accept: false");

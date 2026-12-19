@@ -48,7 +48,8 @@ You can review:
 - **on the site**, at `review/?p=<yyyymmdd-HHMMSS>` (the summary links it), one feed at a time; it
   saves nothing, so download the result and commit it on the branch. Feeds already rejected are
   hidden, and so are those the model review left unsure; add `&rejected=1` or `&unsure=1` to
-  show them too;
+  show them too. Besides the file's fields, each feed links to the site in the Wayback Machine
+  in its crawl's year and to a web search for its name;
 - **with a model**: `indexer review FILE` asks Haiku about each feed, and `indexer review-cycle FILE`
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score
   liked best). When Opus's full read scores a feed 3 (unsure), the proposal score decides it:

@@ -638,6 +638,10 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert "score(feeds[x]) - score(feeds[y]) || x - y" in html  # lowest score first
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
     assert "localStorage" not in html and "sessionStorage" not in html  # nothing is stored
+    # links to the site in its crawl's year in the Wayback Machine, and to a search for its name
+    assert 'https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}' in html
+    assert "https://duckduckgo.com/?q=${encodeURIComponent(" in html
+    assert "Topics: " in html and "Penalties: " in html and "posts in the feed" in html
     assert "review" not in (out / "docs" / "sitemap.xml").read_text()
 
 

@@ -64,6 +64,8 @@ class Proposal:
     site_url: str | None = None  # the website the feed names (untrusted, never fetched)
     authors: tuple[tuple[str, int], ...] = ()  # the posts' authors: (name, posts), top
     future_dated: bool = False  # some post dated in the future (that date ignored)
+    item_count: int | None = None  # items in the feed today
+    oldest_item_date: datetime | None = None  # its oldest item date (none in the future)
     # What the pages advertising it said in the crawl (feed_links.Advertisers; untrusted):
     generator: str | None = None  # their `<meta name="generator">`
     og_type: str | None = None  # their `<meta property="og:type">`
@@ -234,6 +236,8 @@ def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | N
         site_url=row.site_url,
         authors=_top_authors(row.item_authors),
         future_dated=row.future_dated,
+        item_count=row.item_count,
+        oldest_item_date=row.oldest_item_date,
         generator=advertisers.generator if advertisers else None,
         og_type=advertisers.og_type if advertisers else None,
         theme=advertisers.theme if advertisers else None,

@@ -52,6 +52,8 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
                 generator="WordPress\n6.4",
                 og_type="article",
                 theme="twentytwenty",
+                item_count=10,
+                oldest_item_date=datetime(2024, 3, 2, 8, tzinfo=UTC),
             )
         ],
         "CC-MAIN-2021-49",
@@ -69,6 +71,8 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
         "title: Miss Frugal Mommy\n"
         "language: en\n"
         "last_post: 2026-11-12\n"
+        "oldest_post: 2024-03-02\n"
+        "item_count: 10\n"
         "future_dated: false\n"
         "about: Saving money with kids\n"
         "wat:\n"
@@ -95,6 +99,7 @@ def test_entries_are_yaml_documents_starting_at_accept_false() -> None:
     bare = render_entries([proposal("https://a.example/f", "A")], "C", date(2026, 1, 1))
     assert "about:" not in bare and "categories:" not in bare and "authors:" not in bare
     assert "wat:" not in bare  # nothing known of the advertising pages
+    assert "oldest_post:" not in bare and "item_count:" not in bare  # not known either
     assert "recent_posts: []\n" in bare
 
 
