@@ -45,8 +45,8 @@ the one piece of HTML: the preview and topic pages (`templates/posts.js`) parse 
 allowed elements again, with only links and https images keeping a URL.
 
 A topic page's HTML holds its 20 most recently active feeds; past those, "Show more" reads the
-topic's `links.txt` once and builds the next rows from the feeds' previews. Each row's "Recent
-posts" shows the feed's posts about the topic, from its posts file, fetched once: when the pointer
+topic's `links.txt` once and builds the next rows from the feeds' previews. Each row's "Posts"
+shows the feed's posts about the topic, from its posts file, fetched once: when the pointer
 rests on it (150 ms) or focus reaches it, or else when it opens. One row is open at a time.
 
 Small topic pages are `noindex` and left out of the sitemap, so search engines don't see thin
