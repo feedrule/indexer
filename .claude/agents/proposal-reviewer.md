@@ -19,10 +19,9 @@ rank in search (generic explainers, listicles, gift guides), to repost what othe
 inform an organisation's own members (a school, church, club, council or company). A named
 person writing for an organisation still counts as the organisation: sermons and devotions for
 a congregation, and an institute's, agency's or charity's own reports, analyses and releases,
-score low. Score low
-too when it has stopped (its last post says it is closing or moving) or is a little-known local
-news site. A person's blog, an independent magazine, a researcher, a hobbyist, a well-known
-newsroom or a political blog of any side scores high, however narrow the subject.
+score low. Score low too when it is a little-known local news site. A person's blog, an
+independent magazine, a researcher, a hobbyist, a well-known newsroom or a political blog of any
+side scores high, however narrow the subject.
 
 ## The feed
 
