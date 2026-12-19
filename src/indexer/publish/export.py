@@ -34,6 +34,7 @@ from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 from xml.sax.saxutils import quoteattr
 
+from indexer.check import post_html
 from indexer.publish import site
 
 MARKER = ".indexer-output"
@@ -181,7 +182,9 @@ def render_posts(feed: ListedFeed) -> str:
     posts are the feed's most recent posts, newest first (at most 3): link is http(s) or null,
     title, description (the start of the post) and date (the post's newest date, a UTC day) may
     be null. topics are the post's own, most sentences first, empty if it has none or is not
-    English; the key is missing if the feed was last read before topics were kept per post. All
+    English; the key is missing if the feed was last read before topics were kept per post.
+    description_html, when present, is the start of the post as sanitized HTML (`post_html`:
+    structure, links, a few images, bold, italic and underline), cleaned again here. All other
     text is untrusted plain text."""
     doc = {
         "url": feed.url,
@@ -247,6 +250,8 @@ def _post(post: Mapping[str, Any]) -> dict[str, Any]:
     }
     if isinstance(topics, list):
         out["topics"] = _safe_topics(t for t in topics if isinstance(t, str))
+    if isinstance(rich := post.get("description_html"), str) and (rich := post_html.clean(rich)):
+        out["description_html"] = rich  # cleaned again: the database is not trusted either
     return out
 
 

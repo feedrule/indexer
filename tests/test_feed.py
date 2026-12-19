@@ -316,7 +316,12 @@ def test_recent_posts_have_a_title_and_the_start_of_the_description() -> None:
       <item><link>https://a.example/2</link></item>
     </channel></rss>"""
     assert parse_feed(rss).recent_posts == (
-        RecentPost("https://a.example/1", "First & best", "Hello world"),  # markup stripped
+        RecentPost(  # markup stripped from the description, kept (sanitized) beside it
+            "https://a.example/1",
+            "First & best",
+            "Hello world",
+            description_html="<p>Hello <b>world</b></p>",
+        ),
         RecentPost("https://a.example/2", None, None),
     )
     text = "x" * 3 * MAX_POST_DESCRIPTION_LEN

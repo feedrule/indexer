@@ -22,6 +22,7 @@ from xml.etree.ElementTree import Element, ParseError
 from defusedxml import DefusedXmlException
 from defusedxml import ElementTree as SafeET
 
+from indexer.check.post_html import description_html
 from indexer.check.post_links import PostLinks, post_links
 from indexer.errors import CheckError, ErrorCode
 
@@ -52,6 +53,7 @@ MAX_POST_DESCRIPTION_LEN = 1000
 AUDIO_EXTENSIONS = (".mp3", ".m4a", ".aac", ".ogg", ".oga", ".opus", ".wav", ".flac")
 VIDEO_EXTENSIONS = (".mp4", ".m4v", ".webm", ".mov", ".mkv")
 _TAG = re.compile(r"<[^>]*>")
+_XHTML_ATTRS = ("href", "src", "alt")
 # Elements whose content is code, not text: dropped whole (to the end if never closed).
 _CODE = re.compile(r"<(script|style|noscript|template)\b.*?(</\1\s*>|$)", re.IGNORECASE | re.DOTALL)
 
@@ -91,6 +93,8 @@ class RecentPost(NamedTuple):
     # Its topics (`indexer.text.topics`), set by the check: empty if it has none or is not
     # English, None if topics were not assigned. Stored, unless None.
     topics: tuple[str, ...] | None = None
+    # The start of the description as sanitized HTML (`post_html`). Stored, unless None.
+    description_html: str | None = None
 
 
 # The RecentPost fields stored in health_checks.recent_posts (and so in the posts branch), with
@@ -103,6 +107,8 @@ def stored_post(post: RecentPost) -> dict[str, Any]:
     stored: dict[str, Any] = {k: getattr(post, k) for k in STORED_POST_FIELDS}
     if post.topics is not None:
         stored["topics"] = list(post.topics)
+    if post.description_html is not None:
+        stored["description_html"] = post.description_html
     return stored
 
 
@@ -115,6 +121,7 @@ def read_stored_post(stored: Mapping[str, Any]) -> RecentPost:
         description=stored.get("description"),
         date=stored.get("date"),
         topics=None if topics is None else tuple(topics),
+        description_html=stored.get("description_html"),
     )
 
 
@@ -504,12 +511,12 @@ def _recent_posts(
             continue
         # The longest: RSS <description> and Atom <summary> are often an excerpt of the post
         # that <content:encoded> or <content> has in full (WordPress: ~55 words and "[…]").
-        texts = [
-            text
-            for tag in description_tags
-            if (text := _text_of(item.find(tag), markup=True, limit=MAX_POST_DESCRIPTION_LEN))
-        ]
-        description = max(texts, key=len, default=None)  # ties: the first
+        found: list[tuple[str, Element]] = []
+        for tag in description_tags:
+            el = item.find(tag)
+            if text := _text_of(el, markup=True, limit=MAX_POST_DESCRIPTION_LEN):
+                found.append((text, el))  # type: ignore[arg-type]  # el is not None: it has text
+        description, source = max(found, key=lambda f: len(f[0]), default=(None, None))
         day = when.astimezone(UTC).date().isoformat() if when else None
         links = _item_links(item, description_tags, link)
         posts[link] = RecentPost(
@@ -519,10 +526,38 @@ def _recent_posts(
             day,
             links.sites,
             links.sponsored,
+            description_html=(
+                None if source is None else description_html(_markup(source), clean_url(link))
+            ),
         )
         if len(posts) == MAX_RECENT_POSTS:
             break
     return tuple(posts.values())
+
+
+def _markup(el: Element) -> str:
+    """An item's description element as HTML: escaped HTML as text, or Atom XHTML content as
+    child elements, written back out (only the attributes `post_html` keeps; as text when nested
+    too deep to write)."""
+    if not len(el):
+        return "".join(el.itertext())
+    try:
+        return _xhtml(el)
+    except RecursionError:
+        return html.escape(" ".join(el.itertext()), quote=False)
+
+
+def _xhtml(el: Element) -> str:
+    parts = [html.escape(el.text or "", quote=False)]
+    for child in el:
+        if isinstance(child.tag, str):  # not a comment or processing instruction
+            tag = child.tag.rsplit("}", 1)[-1]
+            kept = "".join(
+                f' {k}="{html.escape(v)}"' for k, v in child.attrib.items() if k in _XHTML_ATTRS
+            )
+            parts.append(f"<{tag}{kept}>{_xhtml(child)}</{tag}>")
+        parts.append(html.escape(child.tail or "", quote=False))
+    return "".join(parts)
 
 
 def _item_links(item: Element, tags: tuple[str, ...], link: str) -> PostLinks:
