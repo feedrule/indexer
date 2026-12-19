@@ -1,0 +1,23 @@
+{
+  "url": "https://euroquis.nl/feed.xml",
+  "posts": [
+    {
+      "link": "https://euroquis.nl/blabla/2026/02/03/gpg.html",
+      "title": "GPG Update 2026",
+      "description": "A recent toot of mine got the response “friends don’t let friends use GPG” which, I suppose, is true enough. It certainly isn’t the attestation-friendly thing to use, and the opsec failures that are so easy with GPG-encrypted mail make it a hazard there. But for some things it’s all we’ve got, and I do like to sign Calamares releases and incidental FreeBSD things. And I am nominally the maintainer of the security/gnupg port on FreeBSD. So gpg.fail notwithstanding, here’s notes on my 2026 GPG key update. Previously in 2024 and 2025 I wrote down basically the same things: Things expire in about 13 months and I’ll have to remember then again, You can find my pubkey published on my personal and business sites, FreeBSD signature information is used rarely, but is available in the FreeBSD developers OpenPGP keys list , Codeberg will have signed commits in the Calamares repository with these keys. sec rsa4096/0x7FEA3DA6169C77D6 2016-06-11 [SC] [expires: 2027-02-03] Key fingerprint = 00AC D15E",
+      "date": "2026-02-02"
+    },
+    {
+      "link": "https://euroquis.nl/freebsd/2026/01/29/disk.html",
+      "title": "Ooo, what does this disk do?",
+      "description": "I have a pile of hard drives. 3.5” Spinning rust. There’s like a dozen of them, some labeled cryptically ( EBN D2 ), some infuriatingly ( 1 ) and some not-at-all. Probably most of them work. But how to effectively figure out what is on them? FreeBSD to the rescue. Hotplug Just Works All the drives are SATA. I do have an IDE drive, I use it for opening beer bottles. And an ST-225 for old-time’s sake. But SATA it is, and there’s spare SATA data- and power-cables dangling out the side of my PC. This particular machine runs FreeBSD 14.3, and connecting a drive (data first, then power) yields some messages in the system log. Old-school, the command to read these is still dmesg , which prints: ada3 at ahcich0 bus 0 scbus0 target 0 lun 0 ada3: <WDC WD3200AAKS-00SBA0 12.01B01> ATA-7 SATA 2.x device ada3: Serial Number WD-WMAPZ0561055 ada3: 300.000MB/s transfers (SATA 2.x, UDMA6, PIO 8192bytes) ada3: Command Queueing enabled ada3: 305245MB (625142448 512 byte sectors) That matches information p",
+      "date": "2026-01-28"
+    },
+    {
+      "link": "https://euroquis.nl/kde/2026/01/24/memory.html",
+      "title": "In praise of memory-leak-detection",
+      "description": "Nicolas Fella wrote a bit about enabling memory leak detection in KDE CI , and I thought I’d add some comments from a different software engineering environment (e.g. my work-work). Guidelines for Memory Management At work-work, we have a slightly peculiar software environment: Bleeding edge C++ use – C++23 if possible, 26 features being experimented-with – and a strong reliance on C++ language and library features. Use C++ containers, std::string (with an *implicit “here be UTF-8-encoded strings”), std::jthread , business-logic in standard C++ wherever possible. Qt 5.6.3, from 2017, for UI code. That’s pre-C++17. This leads to two guidelines about memory-management in our application: Use Qt’s memory model and ownership only for QWidget ’s inheritance tree, .. well, ok, incidentally for things inheriting from QObject . Use C++ resource management for all other memory-management. This does mean that depending on where in the codebase you’re working, you either have to be a “C++ purist”",
+      "date": "2026-01-23"
+    }
+  ]
+}

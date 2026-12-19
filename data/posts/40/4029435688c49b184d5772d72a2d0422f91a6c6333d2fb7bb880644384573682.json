@@ -1,0 +1,32 @@
+{
+  "url": "https://obelisk.club/feed.xml",
+  "posts": [
+    {
+      "link": "https://obelisk.club/blog/threejs-instancing-lab",
+      "title": "The instancing lab: 10,000 boxes, one draw call",
+      "description": "Our Three.js research page has been a list of proposed experiments since it launched. This post is about the first one that now actually runs: the instancing lab , a field of 10,000 boxes you can hover, drag and click, where the whole scene renders in one draw call — the counter in the corner proves it live. One mesh, one call The naive way to draw 10,000 boxes is 10,000 meshes. Each mesh is a separate draw call, and a browser that has to push ten thousand calls per frame will not hold 60 fps on anything but a desktop GPU. InstancedMesh flips this: one geometry, one material, one draw call, and a per-instance matrix plus color supplied through two buffers. Three.js draws the geometry 10,000 times in a single call, reading each instance's transform and color from the buffers. The lab's field is a 100 × 100 grid of boxes with a deterministic height jitter (a seeded mulberry32 PRNG, so every visitor sees the same landscape and our unit tests can assert exact lattice distances on a flat va",
+      "date": "2026-12-17",
+      "topics": [
+        "javascript",
+        "creative-coding"
+      ]
+    },
+    {
+      "link": "https://obelisk.club/blog/threejs-instancing-lab-zh",
+      "title": "实例化实验场：一万个方块，一次 draw call",
+      "description": "Three.js 研究 页面自上线以来一直是一份\"待验证实验\"清单。这篇复盘讲的是第一个真正跑起来的实验： 实例化实验场 ——一片可以悬停、拖动、点击的一万方块，整个场景只用 一次 draw call 渲染，角落里的计数器实时作证。 一个 mesh，一次调用 画一万个方块的天真做法是一万个 mesh：每个 mesh 一次 draw call，一帧推一万次调用的浏览器除了桌面 GPU 谁也撑不住 60 fps。 InstancedMesh 把这件事反过来：一份几何体、一份材质、一次 draw call，每个实例的矩阵和颜色走两个 buffer 传入，three.js 在单次调用里把几何体画一万遍。 实验场的地面是 100 × 100 的方块网格，高度带确定性抖动（种子化的 mulberry32 伪随机，所以每位访客看到同一片风景，单元测试也能在平整变体上断言精确的格点距离）。计数器读自 renderer.info.render.calls ——整个场景读数为 1 。我们的实测：硬件加速的浏览器里循环稳在 ~60 fps，连软件渲染的 webview 空闲时都在 60 以上（波扩散时的逐帧颜色写入会把它压到 30 多——这也是涟漪坚持用一遍数组扫描而不是 shader 的另一个理由）。 拾取是免费的 实验场覆盖的第二个研究课题是射线拾取。悬停会让方块变红： Raycaster 把指针射线与 InstancedMesh 求交，交点自带 instanceId ——就是实例 buffer 的下标。不需要逐方块挂事件、不需要任何簿记：GPU 侧的实例索引直接回到结果里，处理器把它映射成一个颜色和一个缩放。 一个实现细节：如果每次 pointermove 都拾取，就要建射线、遍历实例数据。处理器只存指针位置，拾取交给渲染循环、每帧至多一次。一万次 AABB 求交很便宜，但没必要在两帧之间做两遍。 不用 shader 的涟漪 点击方块，一圈黄波扫过场地。显而易见的实现是带时间 uniform 的自定义 shader，实验场刻意没用。点击时先把被点方块到其余 9,999 个方块的距离一次性算进一个 Float32Array ；之后每帧，围绕波前半径（ speed × elapsed ）的高斯带给出每个方块的权重，实例颜色按权重混向黄色——对扁平数组做一遍线性扫描，不编译 shader",
+      "date": "2026-12-17",
+      "topics": []
+    },
+    {
+      "link": "https://obelisk.club/blog/spritekit-macos-game-tutorial",
+      "title": "SpriteKit tutorial: a playable macOS game in 125 lines of Swift",
+      "description": "SpriteKit is Apple's 2D game engine, it ships in the OS, and you can build and run a complete, playable game from a Swift Package with no Xcode project and no assets. This guide does exactly that: a flappy-style dodge game in a single 125-line Swift file — a red box, gravity, scrolling pillars, a score, and a game-over screen — compiled and run on macOS with Swift 6.4.1 (Xcode's macOS 27.3 SDK, zero build warnings). The finished game running on macOS: a red player box falls past a blue pillar pair, with a score counter on top. Everything below was written and run before it was written up: the game builds with swift build , opens a real window with swift run , and every code block here is copied from that working file. The four bugs I hit in the first hour — gravity in meters, an invisible physics body, a boot-anchored clock, and a black view — are in the pitfalls section with the fixes. When SpriteKit is the right tool You want Reach for A 2D game with physics, particles and text on Ap",
+      "date": "2026-12-17",
+      "topics": [
+        "swift",
+        "apple"
+      ]
+    }
+  ]
+}

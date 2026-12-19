@@ -1,0 +1,23 @@
+{
+  "url": "https://matze.bloerg.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://bloerg.net/posts/margin-an-agent-review-tool/",
+      "title": "margin: an agent review tool",
+      "description": "It’s been two years since the last post, so …, what held me back? Primarily, a wonderful daughter found her way into my life, grounding me and giving a lot of purpose to life. Who would have thought, right? But that did not mean I have been slacking. wastebin has been chugging along, binge my binary installer and weave my final zk web frontend have seen the light of day, I finished the meater readout project, which was a great help for the first half year after birth of my daughter, etc. I just never came around writing about these things which would only interest five people in the world anyway. Now with agentic software development finding its way into people’s lives, that interest will approach zero. Software has become a commodity and frankly speaking: it’s alright. I love the puzzle aspects of programming and the good feeling of coming up with a clean and easy to understand architecture. But I also enjoy that LLM agents free me of the boring things around software development and",
+      "date": "2026-07-02"
+    },
+    {
+      "link": "https://bloerg.net/posts/inspecting-streams-for-hashing-purposes/",
+      "title": "Inspecting streams for hashing purposes",
+      "description": "This is a personal note on how to inspect async streams in order to hash the contents without storing and reading the stream once more. This might become the start of a a series of little code snippets that might be interesting to others as well. Code As an example fetch a URL and compute the SHA256 hash on it: use anyhow :: anyhow ; use futures :: StreamExt ; use sha2 :: Digest ; use std :: path :: PathBuf ; # [ tokio :: main ( flavor = \" current_thread \" ) ] async fn main ( ) -> Result < ( ) , anyhow :: Error > { let arg = std :: env :: args ( ) . skip ( 1 ) . next ( ) . ok_or ( anyhow! ( \" no URL given \" ) ) ? ; let url = url :: Url :: parse ( & arg ) ? ; let path = PathBuf :: try_from ( url . path ( ) ) ? ; let filename = path . file_name ( ) . ok_or ( anyhow! ( \" URL does not contain a filename \" ) ) ? ; let mut hasher = sha2 :: Sha256 :: new ( ) ; let stream = reqwest :: get ( url ) . await ? . bytes_stream ( ) . inspect ( | bytes | { if let Ok ( bytes ) = bytes { hasher . update",
+      "date": "2024-02-25"
+    },
+    {
+      "link": "https://bloerg.net/posts/building-rusticl/",
+      "title": "Building rusticl",
+      "description": "OpenCL has been with me for more than a decade, back when we decided to use it in our research project to make it the foundation for accelerating synchrotron imaging. Now, as history has shown, OpenCL never really took off, partially because Apple (the initial sponsor) dropped it but more importantly NVIDIA being very successful in locking in people with their proprietary CUDA solution. Nevertheless, support by all major GPU vendors is there to some degree, so software can be accelerated in a somewhat portable way. The degree AMD has taken is somewhat questionable though: they do support OpenCL either via their open ROCm stack but just for select GPUs and short support windows or via their proprietary amdgpu-pro packages. The latter is what I use today to enable OpenCL in Darktable but it is a hack because it involves downloading Debian packages from their website and extracting them correctly. Fast forward to 2022, Rust is on its way to become the premier systems language and heroes l",
+      "date": "2022-11-20"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "url": "https://sleeplessbeastie.eu/index.xml",
+  "posts": [
+    {
+      "link": "https://sleeplessbeastie.eu/2026/12/15/how-to-create-packages-mirror/",
+      "title": "How to create packages mirror",
+      "description": "Create a local Debian Trixie packages mirror using ftpsync to reduce bandwidth usage, speed up package installation, and provide offline access to packages. Note that ftpsync mirrors the entire Debian archive, including older releases and unstable. This configuration uses an exclude filter to limit translations to Polish and English only, but all suites will be mirrored, not just Trixie. Update package index. $ sudo apt update Hit:1 http://deb.debian.org/debian trixie InRelease Hit:2 http://security.debian.org trixie-security InRelease Hit:3 http://deb.debian.org/debian trixie-updates InRelease All packages are up to date. Inspect ftpsync description. $ apt show ftpsync Package: ftpsync Version: 20180513+nmu1 Priority: optional Section: admin Source: archvsync Maintainer: Debian Mirror Team Installed-Size: 118 kB Depends: default-mta | mail-transport-agent, rsync Recommends: curl Download-Size: 33.6 kB APT-Manual-Installed: yes APT-Sources: http://deb.debian.org/debian trixie/main amd6",
+      "date": "2026-12-15",
+      "topics": [
+        "debian",
+        "package-managers",
+        "packaging"
+      ]
+    },
+    {
+      "link": "https://sleeplessbeastie.eu/2026/12/08/how-to-fix-the-pycharm-suid-sandbox-helper-error-on-linux/",
+      "title": "How to fix the PyCharm SUID sandbox helper error on Linux",
+      "description": "Fix the PyCharm SUID sandbox helper error on Linux. Try to execute PyCharm. $ bin/pycharm.sh CompileCommand: exclude com/intellij/openapi/vfs/impl/FilePartNodeRoot.trieDescend bool exclude = true 2026-05-21 12:55:57,927 [ 1028] WARN - #c.i.c.ComponentStoreImpl - Duplicated scheme Light - old: Light, new Light 2026-05-21 12:55:58,388 [ 1489] WARN - #c.i.o.a.ActionStub - ActionGroup should be registered using <group> tag: id=\"WelcomeScreen.CreateDirectoryProject\" class=\"com.jetbrains.python.newProject.steps.PyCharmNewProjectStep\" 2026-05-21 12:56:27,642 [ 30743] WARN - #c.i.u.x.Binding - no accessors for com.intellij.openapi.projectRoots.Sdk Info | RdCoroutineScope | 47:DefaultDispatcher-worker-30 | RdCoroutineHost overridden 2026-05-21 12:56:28,748 [ 31849] WARN - #c.i.i.s.p.i.BundledSharedIndexPostStartupActivity - Skipped 1 pre-built shared indexes: bundled-js-predefined-1d06a55b98c1-468b59eb9661-JavaScript-PY-232.10335.17 [0521/125629.468069:FATAL:setuid_sandbox_host.cc(158)] The SUI",
+      "date": "2026-12-08",
+      "topics": [
+        "security-vulnerabilities",
+        "bugs"
+      ]
+    },
+    {
+      "link": "https://sleeplessbeastie.eu/2026/12/01/how-to-interactively-execute-command-output-line-by-line/",
+      "title": "How to interactively execute command output line by line",
+      "description": "Use a shell script to generate commands and confirm each one before executing it. Generate commands using a shell script. I am using shell script that will output command needed to prepare blog post after it is no longer a draft. $ ./scripts/hg_move.sh mv \"content/posts/2026/draft-1779027833.md\" \"content/posts/2026/2026-09-15-how-to-inspect-package-changelog.md\" Read each line and confirm before executing it. $ ./scripts/hg_move.sh | while read line; do echo \"$line\" read -p \"^-- Execute? [y/N] \" confirm < /dev/tty [[ \"$confirm\" == \"y\" ]] && eval \"$line\" done mv \"content/posts/2026/draft-1779027833.md\" \"content/posts/2026/2026-09-15-how-to-inspect-package-changelog.md\" ^-- Execute? [y/N] y This approach works with any command that outputs one operation per line.",
+      "date": "2026-12-01",
+      "topics": [
+        "command-line",
+        "file-paths"
+      ]
+    }
+  ]
+}

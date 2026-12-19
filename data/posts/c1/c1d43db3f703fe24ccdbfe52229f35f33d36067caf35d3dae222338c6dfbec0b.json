@@ -1,0 +1,34 @@
+{
+  "url": "https://albedolab.hashnode.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.albedoweb.com/fault-testing-four-multi-agent-systems",
+      "title": "Fault-testing four multi-agent systems: three real problems",
+      "description": "All run records, logs and the code to rerun the tests are in the fault-lab repository . The record behind each finding is listed in \"Run records\" at the end. I injected the failures every distributed system has to survive (crashes, hangs, late messages) into four popular systems that run teams of AI coding agents, and found three problems. Problem System What broke Runs Status 1 Hermes Agent, kanban A timeout ends the worker, but not the processes it started outside its process group 3/3 Reported in a comment on the narrower open #77862, whose fixes would not reach these processes 1 Multica The same 3/3 Known: #7615 1 OpenWorker Harness The same, with its shell timeout on Linux and its sandbox off (on by default; not tested with it on) 3/3 Not reported 2 Multica After the daemon crashes, a second agent starts on the same task while the first is still running 3/3 on v0.11.1, 3/3 on v0.14.1 Reported: #12944 ; fixed on main the same day, in the next release, Multica says 3 Multica A late",
+      "date": "2026-12-17",
+      "topics": [
+        "ai-agents",
+        "reliability"
+      ]
+    },
+    {
+      "link": "https://blog.albedoweb.com/split-one-coding-task-across-1-3-6-12-workers",
+      "title": "What it cost to split one coding task across 1, 3, 6 and 12 workers",
+      "description": "When you give a coding task to a team of agents, you cut it into parts, and each part goes to its own agent session. I call a part a node. Every extra node adds a boundary: a new session that has to read the code again and hand its work on to the next one. This article measures what that costs on one real task, cut for 1, 3, 6 and 12 workers. In short I took one real coding task and cut it into a graph of 1, 3, 6 and 12 worker nodes. The task, the models, the acceptance and the script that leads the graph stayed the same; only the cut changed. Each cut ran nine times, plus a control three times: 39 attempts. I expected two things from splitting the task: that a team of agents would handle work a single agent could not, and that it would finish faster. Neither happened. One cheap agent solved the task in all nine attempts, and the finer cuts were not faster, while each added node made the work bigger and the bill higher: twelve nodes cost 1.9 times as much as one. The takeaways are in s",
+      "date": "2026-12-03",
+      "topics": [
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://blog.albedoweb.com/what-it-took-for-five-coding-agents-to-beat-one",
+      "title": "What it took for five coding agents to beat one",
+      "description": "For the past few weeks I have been testing multi-agent setups on real development work. In this round I gave one task from my browser game to three setups: one agent alone, five agents on a plan I wrote, and five agents on a plan that a lead model wrote for them. Each setup ran the task six times, and the same hidden tests judged them all. The short version: if you split a coding task between several agents, what decides whether you gain time is what each agent is told to check. One agent alone took 36 minutes on average, five agents working side by side took 24. With my first instructions the five did more than three times the single agent's work, and a single line changed that. Below are five findings. Two of them (1 and 5) come with measurements; the other three come from what I saw in particular runs. The game the task came from: System Design Game , where you build a system and watch it handle traffic. It runs in the browser. The setup The task. Five independent changes to my brow",
+      "date": "2026-11-22",
+      "topics": [
+        "ai-agents",
+        "ai-coding"
+      ]
+    }
+  ]
+}

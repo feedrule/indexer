@@ -1,0 +1,34 @@
+{
+  "url": "https://gburghoorn.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://gburghoorn.com/posts/verilog-combinational-always/",
+      "title": "Verilog combinational always blocks",
+      "description": "Verilog provides three main ways to encode semantics: Structural Modeling defines the value of a net as an expression. Gate-Level Modeling defines the value of a net as a gate output. Behavioral Modeling defines the value of variables using a sequence of procedural statements. Below, you can see how to implement an AND -gate in all three ways. // Structural Modeling assign z = a & b; // Gate-Level Modeling and ( z , a, b); // Behavioral Modeling always @(*) z = a & b; However, these according to the Verilog standard 1 are quite different. Namely, the important difference is that z = a & b is not evaluated at the start of the simulation. Furthermore, according to the Verilog standard , there is no guarantee that an update to a or b at the start of the simulation will actually assign z , as the @(*) event-control might not have been evaluated yet. If we ignore the variable versus net difference for a second and we translate them into equivalent but less confusing behavioral modeling: //",
+      "date": "2026-12-14",
+      "topics": [
+        "programming-languages"
+      ]
+    },
+    {
+      "link": "https://gburghoorn.com/about-me/",
+      "title": "About Me",
+      "description": "Hi! My name is Gijs Burghoorn. I am passionate about Hardware Design, Security, Electronic Design Automation and contributing to open-source software. Education Over the years, I studied with a primary focus on computer security, software design and cryptography. Below is an overview of all the major parts of my education. Year University Program Note 2018 - 2020 Leiden University Mathematics Not Concluded 2018 - 2021 Leiden University Computer Science 2021 - 2022 Université Grenoble Alpes Informatics 2022 - 2022 TIMA Research Intern Fault Injection through Clock Glitching 2022 - 2023 Université Grenoble Alpes Cybersecurity 2023 - 2023 TIMA Research Intern Microarchitectural Emulation & Cache Timing 2023 - 2024 TU Delft PhD Candidate Not Concluded 2024 - 2025 Polars Software Engineer 2025 - 2029 Radboud University PhD Candidate Research I currently research Pre-silicon Side-Channel Analysis at part of the Digital Security (DiS) at the Radboud University. My focus is on models and simul",
+      "date": "2024-12-08",
+      "topics": [
+        "developer-bios",
+        "cs-education"
+      ]
+    },
+    {
+      "link": "https://gburghoorn.com/posts/just-nix-rust-wasm/",
+      "title": "Just a simple Nix Flake for Rust and WASM",
+      "description": "I struggled a lot to get Nix, Rust and WASM to collaborate and all the examples online on how to get it to work did not work or got really complicated. So here is my solution using rustPlatform.buildRustPackage . It is based on this article , but I just made a single file. This way you can adjust it as you would like. This also works in cargo workspaces. You only need to change the INSERT_PACKAGE_NAME to the name of your cargo package. { inputs = { nixpkgs . url = \"github:nixos/nixpkgs\" ; utils . url = \"github:numtide/flake-utils\" ; rust-overlay . url = \"github:oxalica/rust-overlay\" ; }; outputs = { self, nixpkgs, utils, rust-overlay }: utils.lib.eachDefaultSystem (system: let buildTarget = \"wasm32-unknown-unknown\" ; packageName = \"INSERT_PACKAGE_NAME\" ; pkgs = import nixpkgs { inherit system ; overlays = [ rust-overlay.overlays.default ]; }; rustToolchain = pkgs.rust-bin.stable.latest.default.override { targets = [ buildTarget ]; }; rustPlatform = pkgs.makeRustPlatform { cargo = rustT",
+      "date": "2024-04-05",
+      "topics": [
+        "rust",
+        "nix"
+      ]
+    }
+  ]
+}

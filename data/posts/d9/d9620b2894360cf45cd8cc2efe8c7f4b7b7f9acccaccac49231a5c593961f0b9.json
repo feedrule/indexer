@@ -1,0 +1,23 @@
+{
+  "url": "https://jeffkemponoracle.com/feed/",
+  "posts": [
+    {
+      "link": "https://jeffkemponoracle.com/2026/11/truncating-a-string-to-n-bytes-using-substrb/",
+      "title": "Truncating a string to N bytes using SUBSTRB",
+      "description": "A VARCHAR2 variable or database column is declared with a certain maximum size, expressed as a number of characters or bytes; a VARCHAR2(100 CHAR ) allows any string up to 100 characters, whereas a VARCHAR2(100 BYTE ) allows any string that can fit within 100 bytes . Both of these will accept single- and multi-byte characters; however they differ in how long a string they will accept. We can create a simple test case – construct a string with 3,999 single-byte characters, followed by a multi-byte character. We can examine the length of the string using LENGTH (to get the number of characters) and LENGTHB (to get the size in bytes): declare l_string varchar2(4000 char); begin l_string := lpad('a',3999,'a') || '€'; dbms_output.put_line('characters: ' || LENGTH(l_string)); dbms_output.put_line('bytes: ' || LENGTHB(l_string)); end; / characters: 4000 bytes: 4002 From this test case we can see that our final character (“€”) requires 3 bytes to store it. Note: these tests were run on a datab",
+      "date": "2026-11-04"
+    },
+    {
+      "link": "https://jeffkemponoracle.com/2026/07/dont-plan-it-document-it/",
+      "title": "Don’t Plan It, Document It",
+      "description": "The latest AI models are remarkably capable; but they’re not perfect. So how do you use AI for coding without letting it go off the rails? First, let’s get a few things out of the way. I do not use AI to write my articles for me. I do use AI for coding – but as a collaborator, not as a “vibe coder”. I personally review and understand every line of code deployed to production. Is it perfect? No. But it is a massive time-saver and accelerator. I use GPT-5.6 extensively for both work and personal coding projects. When I first started (not that long ago – yes I’m a late adopter) I was told to use Plan mode for any non-trivial coding task. That helped a lot because it allowed me to review the changes the AI intended to make before it wasted a lot of tokens building something I didn’t want. I rarely use Plan mode anymore. Instead, before writing the first line of code, I create a file. In my repositories, I have a docs folder. Under that, I create a folder for the feature, containing one or",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://jeffkemponoracle.com/2025/10/natural-sort-in-sql/",
+      "title": "Natural Sort in SQL",
+      "description": "To sort strings in SQL is fairly straightforward: select * from mytable order by name; This uses the default collation which is at its core based on a character-by-character comparison, which almost always matches what humans would consider to be the “right” order – unless decimal numbers are found, in which case this will sort strings like ‘abc-2000’ before ‘abc-30’. Natural Sort, on the other hand, compares strings using a more complex algorithm that finds embedded decimal numbers and sorts them according to their numeric value. I’ve taken the algorithm from https://github.com/sourcefrog/natsort and implemented it in PL/SQL: create or replace type natural_sort as object ( v varchar2(32767), order member function compare(p_other natural_sort) return integer ); / create or replace type body natural_sort as order member function compare(p_other natural_sort) return integer is function is_whitespace(a in char) return boolean is begin return a is not null and ascii(a) <= 32; end is_whites",
+      "date": "2025-10-27"
+    }
+  ]
+}

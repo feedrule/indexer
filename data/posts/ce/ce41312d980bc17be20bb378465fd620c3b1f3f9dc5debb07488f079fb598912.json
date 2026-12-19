@@ -1,0 +1,23 @@
+{
+  "url": "https://cairnc.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://cairnc.github.io/posts/understanding-the-dual-polytope/",
+      "title": "Understanding the Dual Polytope for Hull Simplification",
+      "description": "I was recently trying to simplify convex hulls. A common approach is to find all the face planes of the hull, merge or drop some of them, and then rebuild the hull from the planes that are left. There are two common ways to do the rebuild. The first is to make each plane a giant quad and clip it by every other plane, repeating this for each plane. The second is to take the convex hull of the face normals. Each face plane becomes the point , so this is the convex hull of the dual polytope , and its faces give the vertices of the simplified hull. I had trouble understanding the dual polytope, so this is a short explanation of it in terms of the level sets of the support function. Let be a convex polytope with vertices and the origin inside it. Its support function is Intuition The support function is piecewise linear. Its linear regions are wedges, one per vertex, where wedge is the set of directions whose support vertex is . On the sphere these wedges are the regions of the Gauss map .",
+      "date": "2026-09-28"
+    },
+    {
+      "link": "https://cairnc.github.io/posts/psa-collision-detection-is-an-optimization/",
+      "title": "PSA: Collision Detection is an optimization problem and GJK is Frank-Wolfe",
+      "description": "A few years ago in 2022 there was a great paper published Collision Detection Accelerated: An Optimization Perspective . From the abstract: In this work we leverage the fact that collision detection is fundamentally a convex optimization problem. In particular, we establish that the GJK algorithm is a specific sub-case of the well-established Frank-Wolfe (FW) algorithm. As far as I can tell, the paper was not shared much in the game programming community despite being linked on the GJK Wikipedia page . I have seen almost no discussion or exposition of Frank-Wolfe among game physics programmers. The goal of this blog post is to spread the word. As the authors show, there may still be ways to improve GJK using techniques from optimization. For the uninitiated, the Gilbert–Johnson–Keerthi (GJK) algorithm is an integral part of most modern video game physics engines and is used to detect when objects collide. It was discovered in 1988, and nowadays all the cool kids use it or some variant",
+      "date": "2025-07-21"
+    },
+    {
+      "link": "https://cairnc.github.io/posts/improvements-to-the-separating-axis/",
+      "title": "Improvements to the Separating Axis Test",
+      "description": "This article will assume some familiarity with narrow phase collision detection methods and associated geometric concepts such as the Minkowski sum. A few years ago I was watching Dirk’s great presentation, The Separating Axis Test between Convex Polyhedra ( video , slides ). Around the 18 minute mark (slide 29) he starts talking about overlaying Gauss maps of convex polyhedra to find the faces of their Minkowski difference. Figure 1: A gauss map for two convex hulls The upshot is that all faces of the minkowski difference are either: A face of shape A face of shape A cross product of an edge from and an edge from And most importantly, you can avoid a costly full support function evaluation in case #3 because you know a vertex that lies on the face. After letting that fact sink, I wondered — why can’t we skip the support function evaluation for all the points on the Gauss map? Turns out you can, the result is a version of the separating axis test that requires only one full support fun",
+      "date": "2025-07-09"
+    }
+  ]
+}

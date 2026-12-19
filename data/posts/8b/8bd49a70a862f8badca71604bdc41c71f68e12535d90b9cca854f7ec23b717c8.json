@@ -1,0 +1,23 @@
+{
+  "url": "https://brunoarine.com/index.xml",
+  "posts": [
+    {
+      "link": "https://brunoarine.com/blog/i-v-curve-of-a-few-solar-panels/",
+      "title": "I-V curve of a few small solar panels",
+      "description": "Shortly after diving heads down into the MeshCore craze, I naturally started amassing solar panels for my MeshCore-related projects. Upon working with these panels in practice, I realized that most of them are sold with notoriously deceptive technical specs. (A 10x10 cm panel delivering 5W? Seriously?) And when the ads try to be honest with regard to power output, you never know if they are talking about power at maximum power point or open-circuit voltage times short-circuit current (most likely). That said, I bought an adjustable electronic load and obtained the I-V curve for each one of the solar panels I had. Now I know how much juice I’d be injecting into my repeaters, and which charge controller is most appropriate for each panel. For this exercise, I let all the panels warm up for a while under the noon sun, and measured V and I of each panel while I increased the charge in small increments, and tried to keep the solar panels as perpendicular to the Sun as possible. Light intens",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://brunoarine.com/blog/org-crypt-gpg-error/",
+      "title": "org-crypt GPG error",
+      "description": "I’m running Doom Emacs v3.0.0-pre, and was trying to use org-crypt to encrypt org headings tagged with :crypt: . I couldn’t make it work, even by manually invoking org-encrypt-entries . The error message didn’t help: GPG error: \"Encrypt failed\", \"Exit\" Turns out epg-pinentry-mode should be loopback , but for some reason defaulted to nil in my setup. Here’s my working config now: ( use-package! org-crypt :config ( org-crypt-use-before-save-magic ) ( setq epg-gpg-program \"gpg\" ) ( setq org-tags-exclude-from-inheritance ( quote ( \"crypt\" ))) ( setq org-crypt-key nil ) ( setq epg-pinentry-mode 'loopback )) Thanks Daniel Clemente for keeping your Emacs notes public!",
+      "date": "2025-08-08"
+    },
+    {
+      "link": "https://brunoarine.com/blog/compiling-c-programs-on-freebsd/",
+      "title": "Compiling C Programs on FreeBSD",
+      "description": "Today I tried to install Simon Willison’s llm tool on FreeBSD. I use uv as my Python package manager, and no matter what I did, I was hitting the same error: $ uv tool install llm --with pysqlite3 ... In file included from src/blob.c:1: src/blob.h:4:10: fatal error: 'sqlite3.h' file not found 4 | #include \"sqlite3.h\" | ^~~~~~~~~~~ 1 error generated. error: command '/usr/bin/cc' failed with exit code 1 hint: This error likely indicates that you need to install a library that provides \"sqlite3.h\" for `pysqlite3@0.5.4` I had previously installed sqlite3 in the system with pkg install sqlite3 , which in fact bundles the header file mentioned above. The problem is that FreeBSD’s places this file in /usr/local/include . A quick check on where /usr/bin/cc (Clang C compiler) looks for header files can be verified with: $( cc -print-prog-name = cpp ) -v In my case, the command above returns: ... #include \"...\" search starts here: #include <...> search starts here: /.bastille/usr/lib/clang/19/in",
+      "date": "2025-07-29"
+    }
+  ]
+}

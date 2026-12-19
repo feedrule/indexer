@@ -1,0 +1,36 @@
+{
+  "url": "https://mrcat.au/atom.xml",
+  "posts": [
+    {
+      "link": "https://mrcat.au/blog/truffle_merge_explode/",
+      "title": "JITting machine code by writing an interpreter",
+      "description": "In the previous blog post , we added memory-mapped I/O devices to our RISC-V emulator. The next step I mentioned in that post was to add support for virtual disk drives and network adapters… which I have in fact done! I just haven’t written about it yet. But more important™ things have come up, and I have to write about them first. Prelude: Rewriting our emulator in Rust … Java? I’m currently (as of writing this blog post, that is!) doing an honours thesis in computer science, and for my thesis I’m very fortunate to be continuing to work in the space of RISC-V emulators! Less fortunately, the language I am working on RISC-V emulators in is Java, but this is for a very good reason: it allows me to make use of Truffle. Truffle? Truffle is a programming language implementation framework that, when paired with the GraalVM JVM implementation, allows the JVM to just-in-time compile the guest language code, even after the programmer having written only an AST-walking or (alternatively a) byte",
+      "date": "2026-12-13",
+      "topics": [
+        "rust"
+      ]
+    },
+    {
+      "link": "https://mrcat.au/projects/rivet/",
+      "title": "rivet",
+      "description": "Rivet is a toy RISC-V emulator I made as an excuse to learn Zig. As of now, it implements the RV64GC architecture, with an interpreted core written in Zig. The core has access to a few virtual devices through MMIO, including a serial port, real-time clock, hard drive, and ethernet adapter. This is enough to boot and run Linux! Usage The CLI requires exactly one file argument: either an ELF or a binary file to load into memory and run. If the file passed is an ELF file, rivet parses the program header and attempts to load it into memory at the specified locations. For binary files, rivet loads it into memory at 0x8000_0000 . ELF files have to be in memory Currently, rivet’s memory map is fixed, with only 0x8000_0000..=0xffff_ffff being deditated to main memory. If an ELF file attempts to load to memory regions outside of that, it will fail to load. The CLI also accepts a coupte of optional flags: --blk <FILE> : A path to a raw disk image to be provided to the guest as a virtio-blk devic",
+      "date": "2026-02-14",
+      "topics": [
+        "risc-v",
+        "zig",
+        "linux"
+      ]
+    },
+    {
+      "link": "https://mrcat.au/blog/how_to_devices/",
+      "title": "Teaching an emulator how to talk",
+      "description": "In the previous blog post , we made a RV64GC emulator that can pass all the architecture tests. Which is very cool in and of itself, but being able to run tests doesn’t necessarily mean we can run actual software. And in this case, we are v e r y very far away from being able to run something like Linux on this thing, so let’s start making progress towards that. What you might have realised with our emulator so far is that it doesn’t have any way to interact with the outside world, aside from the tohost mechanism we had to hack in for the tests to work. We need a bit more than that: we need memory-mapped I/O devices. We briefly talked about these in part 1, but let’s go over them again. What is memory, again? RV64I has a 56-bit physical address space, giving it 64 PiB of addressable memory. Most computers don’t have 64 PiB of RAM, though [citation needed] , so most of these addresses just don’t map to anything, and instead cause a Load Access Fault or Store/AMO Access Fault trap when a",
+      "date": "2025-06-23",
+      "topics": [
+        "emulators",
+        "cpu-architectures",
+        "linux"
+      ]
+    }
+  ]
+}

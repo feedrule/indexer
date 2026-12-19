@@ -1,0 +1,23 @@
+{
+  "url": "https://mveg.es/feed.xml",
+  "posts": [
+    {
+      "link": "https://mveg.es/posts/fizzbuzz-in-fortran-1/",
+      "title": "FizzBuzz in FORTRAN 1",
+      "description": "Fortran is the first high-level programming language. Its latest iteration, Fortran 2023 is a modern language by today’s standards. However, its very first version, released in 1956, is rather simple, containing only a small set of commands. To get a feel for what it was like, I'll walk through a FizzBuzz implementation in this post. Let's start with the code: c FizzBuzz program in FORTRAN 1 1 FORMAT ( I6 ) READ 1 , N DO 100 I = 1 , N IF ( XMODF ( I , 15 ) ) 100 , 10 , 20 2 FORMAT ( 8 Hfizzbuzz ) 10 PRINT 2 GO TO 100 20 IF ( XMODF ( I , 3 ) ) 100 , 30 , 40 3 FORMAT ( 4 Hfizz ) 30 PRINT 3 GO TO 100 40 IF ( XMODF ( I , 5 ) ) 100 , 50 , 60 4 FORMAT ( 4 Hbuzz ) 50 PRINT 4 GO TO 100 60 PRINT 1 , I 100 CONTINUE The layout The first thing to notice is the strict layout of the program. Comments are marked by a c at the start of the line. The actual code always starts at the 7th column. This is not just formatting convention, it is enforced by the language: A c in the first column marks a comme",
+      "date": "2026-02-13"
+    },
+    {
+      "link": "https://mveg.es/posts/optimizing-pytorch-docker-images-cut-size-by-60percent/",
+      "title": "Optimizing PyTorch Docker images: how to cut size by 60%",
+      "description": "When training neural networks on a cluster, using Docker containers is one of the easiest ways to package up all the dependencies. However, PyTorch and CUDA are both large libraries, which can make your Docker images quite hefty. For example, we might have the following dockerfile: FROM nvidia/cuda : 11.8.0 - cudnn8 - runtime - ubuntu22.04 RUN apt - get update && apt - get install - - no - install - recommends - y \\ build - essential \\ python3.10 \\ python3 - pip && \\ apt clean && rm - rf /var/lib/apt/lists/* RUN pip3 install torch torchvision torchaudio \\ - - index - url https : //download.pytorch.org/whl/cu118 It installs CUDA, Python, and PyTorch, providing a general-purpose setup for neural network training. However, the resulting image is a staggering 7.6 GB! Fortunately, with a few optimizations, you can significantly reduce the size of this image. You don't need CUDA Perhaps surprisingly, you don't need the CUDA runtime at all! PyTorch includes all the necessary CUDA binaries, so",
+      "date": "2024-08-10"
+    },
+    {
+      "link": "https://mveg.es/posts/eigenvalues-as-the-magnitude-of-the-matrix/",
+      "title": "Eigenvalues as the magnitude of the matrix",
+      "description": "Eigenvalues are a notoriously hard topic to understand. Their definition can be unintuitive, making it difficult to understand their usefulness. Recently, I've started explaining eigenvalues as the magnitude of a matrix, that generalizes the notion of \"big\" and \"small\" numbers. Magnitude of real numbers Take an arbitrary real number $x$. What is $x^n$ if $n$ is large? If $x=0$ or $1$ the answer is 0 or 1. If $x>1$ then $x^n$ is a large number. If $-1<x<1$ then $x^n$ will be close to 0. As shwon above, we can actually say quite a lot about $x^n$, without knowing what $x$ actually is. We only had to know its sign and magnitude. How do we generalize this to matrices? Is it even useful, talking about the high power of a matrix? Dynamical systems Let's model the following very simple system: a car moving at a constant speed of $v$, starting at position $x_0$. After one second, the position is: $$x_1=x_0+v$$ After two seconds: $$x_2=x_1+v$$ This can be written in the following matrix form: $",
+      "date": "2023-05-13"
+    }
+  ]
+}

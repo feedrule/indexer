@@ -1,0 +1,28 @@
+{
+  "url": "https://tomjn.com/feed/",
+  "posts": [
+    {
+      "link": "https://tomjn.com/2026/10/18/2026-theme-refresh/",
+      "title": "2026 Theme Refresh",
+      "description": "Surprise! I refreshed the site! I wanted to tighten things up, the old classic tomjn.com theme had gotten clunky as consecutive years took their toll. My priorities for the site have also changed significantly. I don’t need a talks post type anymore, or an archive of projects. Similarly with the rise of AI the value of individual frequent blog posts has crashed. I considered early on what co-writing with an AI regular posts would do, but realised quickly that aside from writing quality what would be the point when you could ask AI directly? So, I’ve created a much simpler full site editing theme with a basic archive and a homepage built from patterns. I’ve added dark mode, and adjusted the typography. Quattro Slab remains for headings and feature text, but I’ve introduced a new body typeface NV Halcyon , a variant of Merriweather from https://github.com/nicoverbruggen/ebook-fonts . I was tempted by Libron and may still make that change. Overall I’m happy with the result, and it paid of",
+      "date": "2026-10-18",
+      "topics": [
+        "ai-writing"
+      ]
+    },
+    {
+      "link": "https://tomjn.com/2024/02/29/filtering-blocks-when-allowed_block_types_all-is-a-boolean/",
+      "title": "Filtering Blocks When allowed_block_types_all is a boolean",
+      "description": "If you’re trying to filter which blocks are allowed in the WordPress block editor using allowed_block_types_all but the value is true/false it’s difficult to know what to do. I’ll cover every use case here: add_action( 'allowed_block_types_all', function( $blocks, \\WP_Block_Editor_Context $context ) { // what if $blocks is true/false? return $blocks; }, 10, 2 ); If It’s false This means no blocks are allowed. If you want to remove blocks then you don’t need to do anything and can return early. If you are trying to add blocks, return them as an array add_action( 'allowed_block_types_all', function( $blocks, \\WP_Block_Editor_Context $context ) { if ( empty( $blocks ) ) { // I only want this block to be available. return [ 'myblocks/block' ]; } return $blocks; }, 10, 2 ); Note that I’ve used empty here so that it also catches empty arrays as well as false . If It’s true This is the default value and means that all blocks are allowed. Unfortunately you can’t filter a boolean, but we can tu",
+      "date": "2024-02-29",
+      "topics": []
+    },
+    {
+      "link": "https://tomjn.com/2021/04/05/turning-off-reusable-blocks/",
+      "title": "Turning Off Reusable Blocks",
+      "description": "Reusable blocks are great! But they can be a problem. Sadly there is no neat off button, but we can get very close. Why remove them? On a shared site with user created content, reusable blocks could be modified and manipulated maliciously. It might also be a moderation concern, with users creating lewd content in reusable blocks that then appear in the UI. Removing The Reusable Blocks Tab Gutenberg adds a reusable blocks tab to the inserter that looks like this: After some digging, it appears that this tab does not have an off switch or tooggle, but it only shows if there are reusable blocks to select. This is also true of block patterns. The list of reusable blocks is stored in the block editors main settings object in the __experimentalReusableBlocks key. We can fool the editor into believing this is the case with this javascript snippet: wp.data.dispatch('core/block-editor').updateSettings( { __experimentalReusableBlocks: [] } ) Now that there are no reusable blocks in the settings,",
+      "date": "2021-04-05",
+      "topics": []
+    }
+  ]
+}

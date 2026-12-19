@@ -1,0 +1,23 @@
+{
+  "url": "https://supracarol.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://supracarol.github.io/2025/12/20/deploying-eks-cluster-terraform.html",
+      "title": "Deploying an EKS Cluster with Terraform",
+      "description": "Amazon Elastic Kubernetes Service (EKS) provides managed Kubernetes clusters on AWS. Terraform allows planning, deploying, and managing EKS clusters just as it does for other AWS resources. With over 4.9k GitHub stars, Terraform-AWS-EKS is a very popular third-party Terraform module for deploying EKS clusters. This module provides many features and configurability, but at the cost of an extra dependency and creating an extra layer of abstraction. If you would rather not use this module, or would just like to understand how to configure EKS resources on your own, I have published a minimal reference Terraform module: https://github.com/supracarol/terraform-eks-reference/ . Features Creates an EKS cluster in an existing VPC Configures necessary EKS add-ons for the cluster Creates a managed node group from a custom launch template Provides the ability to add extra security groups to your node group Configures ability to connect to worker node instances through SSM Add-Ons The following pl",
+      "date": "2025-12-20"
+    },
+    {
+      "link": "https://supracarol.github.io/2025/08/28/irsa-made-simple.html",
+      "title": "IRSA Made Simple",
+      "description": "Note: This post assumes an AWS Elastic Kubernetes (EKS) cluster. Using IRSA with other cluster providers is possible but requires extra configuration. What is IRSA? IAM Roles for Service Accounts (IRSA) is a way to give your Kubernetes pods permission to access AWS resources, like uploading files to S3 buckets or inserting items into Dynamodb. This is accomplished by linking the pod’s service account in Kubernetes to an IAM role in AWS, so that the pod effectively assumes the required AWS IAM role. Why IRSA? The simplest alternative to IRSA is to create an IAM user that can assume the necessary IAM role, and then create AWS credentials (Access Key Id and Secret Access Key) that can be passed to the pod as a Kubernetes secret. The downside to this is the creation of static credentials and the need to manage these credentials by creating Kubernetes secrets, rotating the keys, etc. IRSA allows your pods to assume IAM roles without the need to create and manage static credentials. How it w",
+      "date": "2025-08-28"
+    },
+    {
+      "link": "https://supracarol.github.io/2025/07/17/install-aider-with-pipx.html",
+      "title": "Use Pipx to Install Aider and Other Non-System-Managed Python Packages on Linux",
+      "description": "Bottom Line Up Front Aider is a popular AI-powered coding assistant for the command line. Here are the commands to install Aider using pipx: sudo apt update sudo apt install -y pipx # Adds .local/bin to PATH in .bashrc pipx ensurepath pipx install aider-chat # Required for aider to use playwright for web scraping: Installs playwright in the same virtual environment as aider # --include-apps installs the executable in a PATH-accessible location, e.g., `.local/bin` pipx inject --include-apps aider-chat playwright # Aider appears to require pandoc in addition to playwright when scraping sudo apt install -y pandoc # Download chromium for playwright (note: requires sudo to install additional dependencies from apt) playwright install --with-deps chromium # Required if you're using AWS Bedrock for your LLM pipx inject aider-chat boto3 The Problem with System-Managed Python Trying to install Aider with regular pip on Debian 12 results in this error: $ pip install -U aider-install error: extern",
+      "date": "2025-07-17"
+    }
+  ]
+}

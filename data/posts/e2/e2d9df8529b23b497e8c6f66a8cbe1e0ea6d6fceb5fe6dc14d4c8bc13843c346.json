@@ -1,0 +1,33 @@
+{
+  "url": "https://www.benashby.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.benashby.com/gstreamer-live-pipeline-start-order-race/",
+      "title": "A GStreamer source that pushes into a READY element stops for good, silently",
+      "description": "When you add a branch to a running GStreamer pipeline, a source that pushes its first buffer into a downstream element that is still in READY gets GST_FLOW_FLUSHING back, and its streaming task pauses for good. No data ever flows and no error reaches the bus. In a real-time audio engine I build as independent research (Rust, GStreamer, ONNX Runtime), file playback failed to start in 5 of 80 test runs under CPU load. A trace showed wavparse pausing its task 0.2 ms before decodebin3 reached PAUSED inside uridecodebin3 . I replaced uridecodebin3 with my own urisourcebin plus decodebin3 bin and ordered the states myself: 0 failures in 120 runs under the same load. A stress test I wrote for the other participants failed only in a release build: SIP calls were dead in 16, 19 and 20 of 20 iterations, while a debug build of the same test passed every iteration. The rule: on a live pipeline, bring new elements up sink to source, and start anything that has its own streaming thread last. Below a",
+      "date": "2026-12-17",
+      "topics": []
+    },
+    {
+      "link": "https://www.benashby.com/gstreamer-v4l2-decoder-partial-colorimetry/",
+      "title": "GStreamer V4L2 decoders refused partial colorimetry the driver had not probed",
+      "description": "GStreamer's V4L2 stateful decoders refused a stream whose colorimetry the driver had not returned at probe time. h264parse and h265parse report a stream with partly set colour tags as colorimetry=2:3:0:0 or 2:3:0:1 . On the two setups on record, both Qualcomm iris drivers, the sink pad of v4l2h264dec and v4l2h265dec did not list those values, and caps negotiation failed. With an explicit decoder you get not-negotiated (-4) . Inside decodebin3 you get a software decoder and no error. I fixed it in two commits to v4l2object in merge request 12602 , which merged to main on 2026-10-12 and was backported into GStreamer 1.28.9. Why it bites A colorimetry string in GStreamer caps is range:matrix:transfer:primaries . 2:3:0:1 is limited range, BT.709 matrix, unknown transfer, BT.709 primaries. h264parse and h265parse produce it from a VUI where transfer_characteristics is 2, the value H.273 calls unspecified (I did not reopen the spec for this post), so the stream is legal. FFmpeg wrote such st",
+      "date": "2026-12-17",
+      "topics": [
+        "digital-color",
+        "encoding-decoding",
+        "videos"
+      ]
+    },
+    {
+      "link": "https://www.benashby.com/kokoro-onnxruntime-cuda-graph-split/",
+      "title": "Kokoro-82M on ONNX Runtime CUDA: 161 ms to 41 ms by splitting the graph",
+      "description": "The stock ONNX export of Kokoro-82M takes 161 ms at p50 to synthesize a sentence on an RTX 3090 Ti under ONNX Runtime 1.24.4's CUDA provider. Splitting the graph in two brings that to 41 ms (real-time factor 0.046 to 0.012), and on an H100 it goes from 744 ms to 55 ms. Two things were slow. cuDNN rebuilt every Conv's plan whenever the decoder's frame count changed, which is nearly every sentence, at about 75 ms a call. And the STFT ran on the CPU, because the CUDA provider has no STFT kernel: 85 of 141 ms of a 256-frame decode. I cut the graph at the alignment with onnx.utils.Extractor (no PyTorch re-export), padded the decoder to 19 fixed lengths with exact masking, and replaced the STFT with a strided Conv. The costs: peak GPU memory goes from 2,344 to 5,136 MiB, session creation from 1.0 s to 16.5 s, and the split is slower on a CPU. Each configuration is a single run of 200 sentences. The output is checked with a loudness-envelope metric: the split graph comes out about 0.33 dB lou",
+      "date": "2026-12-17",
+      "topics": [
+        "performance",
+        "cuda"
+      ]
+    }
+  ]
+}

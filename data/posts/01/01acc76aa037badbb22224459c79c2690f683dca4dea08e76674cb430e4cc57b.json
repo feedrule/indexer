@@ -1,0 +1,31 @@
+{
+  "url": "https://vznjs.github.io/vx/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://vznjs.github.io/vx/blog/introducing-vx/",
+      "title": "vx is alpha: task orchestration you own",
+      "description": "vx is alpha. It works, you can use it today, and the config may still change before 1.0. vx is a task orchestrator. It runs your commands in the right order, skips what has not changed, and spreads the rest over your own machines. vx run build --all Tasks status cache ±usual time cpu mem outputs blocks worker task success miss — 74ms — — 25B 1 local packages/lib # build success miss — 13ms 33% 1.8MB 19B 0 local packages/app # build Summary vx 0.0.0 projects ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰ 2 in run · 2 total tasks ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰ 2 success · 2 total cache ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰ local 2↑ info 4 workers · local cache · run 01a28022-9c3f-7597-8aa7-e180fce3d6b3 time 428ms · max 74ms · avg 44ms · min 13ms That run built two projects and saved both to the cache. Start in any git checkout: Terminal window vx init The Quickstart takes five minutes. Why vx exists Section titled “Why vx exists” An open tool should n",
+      "date": "2026-12-16",
+      "topics": [
+        "virtualization"
+      ]
+    },
+    {
+      "link": "https://vznjs.github.io/vx/blog/host-every-vx-server/",
+      "title": "Host every vx server yourself",
+      "description": "vx needs no server. Three small servers add what one machine cannot, and you run all three. One command starts them: Terminal window docker compose up -d docker compose logs ✓ vx-dte-server listening on http://0.0.0.0:8080 ✓ vx-cache-server listening on http://0.0.0.0:8080/ ✓ vx-history-server listening on http://0.0.0.0:8080/ Each server prints one green line when it is up. The full file is on Servers . Three servers, three plugins Section titled “Three servers, three plugins” flowchart LR CI[your CI jobs] --> C[cache server] CI --> H[history server] CI --> R[relay] C --> B[(your bucket)] H --> D[(SQLite)] Server You get Plugin cache server every CI machine reuses what another built vxCache() history server a fresh runner starts the longest tasks first vxHistory() relay Distributed task execution dte() Skip the ones you do not need. vx still runs and caches on each machine. Each one runs where you already run things Section titled “Each one runs where you already run things” Server Cl",
+      "date": "2026-12-16",
+      "topics": [
+        "virtualization",
+        "docker"
+      ]
+    },
+    {
+      "link": "https://vznjs.github.io/vx/blog/how-vx-stays-solid/",
+      "title": "How vx stays solid: every bug becomes a test",
+      "description": "A stale cache hit is the worst bug a task orchestrator can have. The run is green and the bytes are wrong. vx spent six weeks hunting them before alpha. flowchart LR F[a bug is found] --> T[a test that fails] T --> X[the fix] X --> P[the test passes] P --> C[a conformance case] C --> S[run against six tools] A bug is fixed only with its test Section titled “A bug is fixed only with its test” Every fix lands with a test that fails without it. About 960 fix pull requests merged in those six weeks, each with its test. The core alone has 1,084 test files. They run as 84 parallel shards on every push. What a user sees becomes a case Section titled “What a user sees becomes a case” When a bug changes what a user would see, it also becomes a conformance case. A case is a small workspace, a few steps and what must hold afterwards. inputs/executable-bit Making an input executable runs the task again vx pass Nix pass Turborepo fail packages/a/dist/out.txt is \"plain\\n\", expected \"exec\\n\" Nx fail",
+      "date": "2026-12-16",
+      "topics": []
+    }
+  ]
+}

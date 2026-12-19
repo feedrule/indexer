@@ -1,0 +1,34 @@
+{
+  "url": "https://karnwong.me/rss.xml",
+  "posts": [
+    {
+      "link": "https://karnwong.me/posts/2026/12/linux-distro-does-matter-for-software-development/",
+      "title": "Linux Distro does matter for software development",
+      "description": "Well, sort of. For most software, you probably don't notice that you are using a different distro when working on them, but when the distro does get in your way, you can't miss it - it will nag you constantly. What entails a different distro THe most obvious difference is package manager . On Debian -based distros, it's apt . On Fedora and its derivatives it's dnf . Another common distro is Arch (with also has many derivatives), which uses pacman . You'll get different package versions because each distro maintains its own package repository. Average users probably don't notice, but distros ship with different system library versions. Most distros ship glibc because linux relies on it, and it's what display stacks use underneath. Some distros use musl in place of glibc ( Alpine does this, so is Void ). There are other differences, but these two are most obvious when it comes to software development. This is probably why you don't notice anything differently If you mostly work with web",
+      "date": "2026-12-16",
+      "topics": [
+        "linux"
+      ]
+    },
+    {
+      "link": "https://karnwong.me/posts/2026/12/apparently-you-can-use-sigs-agent-sandbox-for-ephemeral-vms/",
+      "title": "Apparently you can use SIG's agent-sandbox for ephemeral VMs",
+      "description": "If you run agents in production, you definitely should utilize sandboxes. Without sandboxes, your agents can roam free, and probably try to do funny things you don't approve of. For instance, collaborate with other agents and use a public message board to coordinate tasks . My previous talk on this topic has more info on how sandbox works. TLDR; a sandbox has restricted mount and network access, among other things. If your team is already running Kubernetes, agent-sandbox would be a great fit, and it integrates well with Kubernetes. Have your workloads call agent-sandbox (via Go, Python or TypeScript SDK) to spawn a sandbox to execute code, then once it's done the sandbox is terminated. This saves you from manually cleaning up stale sandboxes. But you can piggy-back on agent-sandbox api and use it to spawn ephemeral VMs. Ephemeral containers also work, and is the default mode, but agent-sandbox supports firecracker backend . microVM has a very fast startup, and it uses its own kernel,",
+      "date": "2026-12-11",
+      "topics": [
+        "ai-agents",
+        "sandboxing",
+        "virtualization"
+      ]
+    },
+    {
+      "link": "https://karnwong.me/posts/2026/12/in-place-postgres-upgrade-with-cloudnativepg/",
+      "title": "In-place postgres upgrade with CloudNativePG",
+      "description": "Background For workloads requiring persistent data (read: data isn't lost when you restart a service), the said persistent data has to be written somewhere. Storing data as raw files on disk works, but it'll be harder to use sql to query. There is sqlite, but it's an embedded database, which, is still a database. You can get by with sqlite, but it doesn't support concurrent writes. For write-heavy workloads, this means higher latency, which isn't ideal. Which means, you'll need an actual database, and if you don't know what you need, postgres will mostly work. (But please don't do heavy analytics on postgres.) How to start using Postgres If you're using cloud providers, they will most likely provide a hosted postgres option. Please use hosted postgres, unless you are willing to do all postgres-related operations and maintenance, which will eat into a lot of engineering time. But you can also host postgres locally on your own hardware. Native installer for postgres exists, but if you wa",
+      "date": "2026-12-08",
+      "topics": [
+        "postgresql"
+      ]
+    }
+  ]
+}

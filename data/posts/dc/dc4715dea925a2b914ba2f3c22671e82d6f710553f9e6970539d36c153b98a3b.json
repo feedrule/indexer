@@ -1,0 +1,36 @@
+{
+  "url": "https://fzakaria.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://fzakaria.com/2026/12/14/a-purely-functional-version-control-system",
+      "title": "A purely functional version control system",
+      "description": "Let’s try something different this time. I remember reading @djb describe a system called redo : an alternative to Makefiles. It offered no source, but described the properties and user experience it aimed to provide. The lure had been cast. The pages were enough: @apenwarr took that inspiration and implemented his own version of it . I have been publishing my own ideas and projects but people can’t help but comment on discussing whether it was AI-generated and to what extent. The conversation often misses the point: the ideas themselves and the systems they inspire are what matter. Below I will explore the idea of a purely functional version control system I have named drvcs and how it differs from traditional systems like Git. As of now, I have not published the implementation, to try and combat the P ( d o o m ) crowd. Okay back to the purely functional version control system. We have already agreed that it’s silly to check in generated files like a.out and delete the Makefile . Any",
+      "date": "2026-12-15",
+      "topics": [
+        "version-control",
+        "build-systems"
+      ]
+    },
+    {
+      "link": "https://fzakaria.com/2026/12/12/poor-mans-dynamic-derivations",
+      "title": "Poor man’s dynamic derivations",
+      "description": "Traditional Nix is all about derivations: pure functions from inputs to outputs. We refer to such systems as Applicative build systems, following the Build Systems à la Carte paper : you can compose derivations, but you cannot have the structure of the build graph depend on the results of builds. 1 What if you need the build graph to depend on the results of running a program? What if we want a Monadic build system, where the structure of the build graph can be determined dynamically? The new experimental dynamic derivations feature allows the structure of the build graph to depend on the results of running a program. If I don’t want to wait for that feature to mature, what else can I do? Nix has always had import-from-derivation (IFD) as a way to run a program during evaluation and use its output as an input to other derivations. The downside is that it pauses the evaluator to run the build, so it is forbidden in Nixpkgs . Can we cheat and run a program during evaluation, without trip",
+      "date": "2026-12-12",
+      "topics": [
+        "nix",
+        "programming"
+      ]
+    },
+    {
+      "link": "https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time",
+      "title": "QEMU is wasting your time",
+      "description": "NixOS tests are one of the best parts of nixpkgs and heavily underutilized. You can define tests based on a set of declarative NixOS configurations and use a Python shell to interact with them through QEMU as the backend. It’s like Docker Compose but good. The biggest hurdle with any orchestration tool is dealing with time. Services take time to start, timers take time to fire, caches take time to expire. These are all often done in a pull-based manner: you start something and then wait for it to reach the desired state. For NixOS tests running in QEMU, that pull-based waiting becomes painfully real. Of the 1,662 files under nixos/tests , 1,424 wait on something. Can we fast-forward time? What if the clock just skipped ahead? Rewind is a deterministic VM, and a deterministic VM controls its own clock. Aside This post is inspired by a discussion with Kiara , who has landed 18 pull requests in Rewind over the last month, nearly all of them with one goal: run NixOS tests in it. If you wan",
+      "date": "2026-12-11",
+      "topics": [
+        "nix",
+        "virtualization",
+        "testing"
+      ]
+    }
+  ]
+}

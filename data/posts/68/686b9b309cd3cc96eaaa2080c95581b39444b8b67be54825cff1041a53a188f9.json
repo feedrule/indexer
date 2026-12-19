@@ -1,0 +1,35 @@
+{
+  "url": "https://sublimecoding.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://sublimecoding.com/blog/run-claude-code-overnight",
+      "title": "How We Run Claude Code Overnight",
+      "description": "On November 21 I left a Claude Code session running overnight on the EnergyConnect repo. It worked for 3 hours 39 minutes. Then it stopped on a design question and sat there for about 8 hours, until morning. The question was a reasonable one. The agent could have asked it more than three hours earlier, before I left, and the session would have kept going. On December 2 it went differently and ended the same way. That run worked 2 hours 5 minutes and then sat idle for about 8 hours again. This time it hadn’t hit a question. It ran out of eligible work. Six tickets needed my approval of a plan first, because the repo has a rule that anything touching more than 3 files gets a plan reviewed before code is written. The agent followed the rule, and none of the six could start. I’m the founding engineer at EnergyConnect, and I wrote about how I run Claude Code from cron for the nightly error-triage job. That one is headless and runs on a schedule. This post is about the other kind: an interac",
+      "date": "2026-12-17",
+      "topics": [
+        "claude-code",
+        "outages"
+      ]
+    },
+    {
+      "link": "https://sublimecoding.com/blog/tsc-heap-out-of-memory-typescript-7",
+      "title": "tsc Ran Out of Heap: What Fixed It on 1.1M Lines",
+      "description": "This is the error, and the exit code was 134: FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory I hit it on the backend I work on as a founding engineer at EnergyConnect, a TypeScript program with about 1.1 million lines of type definitions in it. Every number below is from that backend and from my laptop. I’m not claiming any of it carries over to your code. The measurements are the useful part, because most of what comes up for this error is older posts that say “raise max-old-space-size” and stop. The fast answer: find out what limit Node actually has Raising the heap limit works, but first check what limit your process has right now, inside the same wrapper that runs your command. Node’s --max-old-space-size flag sets the maximum size of V8’s old memory section, in MiB. The docs don’t say what the limit is when you don’t set the flag. What I measured here is that the default follows the memory Node can see. This prints the real",
+      "date": "2026-12-16",
+      "topics": [
+        "bugs",
+        "memory-management"
+      ]
+    },
+    {
+      "link": "https://sublimecoding.com/blog/claude-code-prompt-audit",
+      "title": "Claude Code Prompt Audit: What It Flagged in My Setup",
+      "description": "Anthropic published an article on December 8 called Unhobbling agent harnesses , by Lance Martin. The argument is that a lot of the structure we added to agent setups for older models now costs money and adds nothing. It also points at two commands in the claude-api skill, harness-audit and prompt-audit , that go looking for those leftovers in your own files. I have a setup that is exactly the kind of thing it describes. This blog runs on a pipeline of agents . I write the brief, and a drafter, a citation verifier, an editorial reviewer and a preflight checker take it from there, with hooks, a stop gate and a long CLAUDE.md around them. I ran the audit on it the same day, twice, with two different commands. This post is the ledger: what it flagged, what I changed, what I refused to change, and two bugs the audit’s own fixes introduced. A note on the numbers from Anthropic’s article before I use any. They come from what the article calls a toy support-desk benchmark, with each anti-patt",
+      "date": "2026-12-15",
+      "topics": [
+        "ai-agents",
+        "audits"
+      ]
+    }
+  ]
+}

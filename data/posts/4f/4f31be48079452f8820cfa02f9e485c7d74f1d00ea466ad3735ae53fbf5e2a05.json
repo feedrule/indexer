@@ -1,0 +1,21 @@
+{
+  "url": "https://servletcloud.github.io/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://servletcloud.github.io/blog/2026/12/15/rebuilding-ci-for-ai-coding-agents.html",
+      "title": "From 2 Minutes to 15 Seconds for 1 Cent a Run: Rebuilding CI for AI Coding Agents",
+      "description": "Over the past two days, I spent some time rebuilding the test loop for my personal project. (I have not done the math on how many runs it takes to pay back two days of tinkering, mostly because I would rather not know.) My full verification suite (unit tests, integration tests against real PostgreSQL, Valkey , and S3-compatible RustFS , plus Playwright tests in Chromium) used to take around 2 minutes on my laptop. Now it runs in about 15 seconds, costs roughly 1 cent per run, and leaves my laptop completely quiet. To run it, I type: make verify There is no git push and no CI queue. It runs against my current working tree, uncommitted changes included. What surprised me most about these two days was where the time actually went. I started out provisioning 32 CPU cores in the cloud and snapshotting live Docker containers, and by the end I was shaving three seconds off the run by changing the scope of a Python mock. Why I Built This in the First Place Working with AI coding agents has cha",
+      "date": "2026-12-15",
+      "topics": []
+    },
+    {
+      "link": "https://servletcloud.github.io/blog/2025/05/04/pbt-1.html",
+      "title": "Property‑Based Testing: How a 10‑Minute Test Caught a Hidden Inconsistency",
+      "description": "Property‑based testing (PBT) often looks theoretical, but it can rescue everyday projects. I spent 10 minutes on a PBT check and spotted non‑idempotent behavior in Google’s popular libphonenumber library. Formatters We rely on formatters — like normalize_email() or PhoneNumberFormatter.format() — to make data look the same everywhere. In a microservices world, the same record can be saved dozens of times in one workflow, so an inconsistent formatter can quietly corrupt data and break audit trails. How many times have we all seen code like this in the model layer of our frameworks? I’m showing both Ruby and Java because this pattern pops up across languages: before_validation :normalize_email def normalize_email self . email = format_email ( email ) end or @PrePersist public void normalizePhone () { this . phone = PhoneFormatter . format ( phone ); } Looks familiar, doesn’t it? The Formatter Under Test import com.google.i18n.phonenumbers.NumberParseException ; import com.google.i18n.pho",
+      "date": "2025-05-04",
+      "topics": [
+        "testing"
+      ]
+    }
+  ]
+}

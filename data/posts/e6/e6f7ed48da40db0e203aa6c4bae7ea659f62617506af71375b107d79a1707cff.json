@@ -1,0 +1,23 @@
+{
+  "url": "https://pwning.systems/index.xml",
+  "posts": [
+    {
+      "link": "https://pwning.systems/posts/llm-memory-program-analysis/",
+      "title": "I accidentally turned LLM memory into program analysis",
+      "description": "Over the past few months I have been playing around quite a bit with LLM agents, particularly for vulnerability research. They are becoming surprisingly good at navigating large codebases, explaining unfamiliar subsystems and helping explore potential attack surfaces. However, once an investigation starts taking a few hours, I kept running into the same problem: the model would slowly lose track of what we had actually established. It might suggest an approach that we had already ruled out, forget that an assumption turned out to be false, or confidently continue reasoning from an observation that was no longer valid. Obviously, telling an LLM that something is wrong does not necessarily mean that it will stop believing all of the things that depended on it :)",
+      "date": "2026-08-28"
+    },
+    {
+      "link": "https://pwning.systems/posts/easy-apple-kernel-bug/",
+      "title": "A tale of a simple Apple kernel bug",
+      "description": "Earlier this year, I discovered a flaw in XNU , which is the kernel that Apple uses on both macOS and iOS. While it’s not a particularly complicated flaw, I wanted to explain how I discovered it and how it works, both so that I can motivate others and so that they can learn from my discovery. Within the memdev.c file (the ramdisk device driver), I found the source of the vulnerability, which was a write/read operation that exceeded the allowed range. Why are ramdisks such an intriguing target to look at? If you identify a bug in the driver, it may give you the ability to execute code in the kernel. Additionally, on some systems, you may be able to construct ramdisks with particular settings such that it is mapped to physical memory , which may give you the ability to read and write data to physical memory.",
+      "date": "2022-10-31"
+    },
+    {
+      "link": "https://pwning.systems/posts/php_filter_var_shenanigans/",
+      "title": "PHP filter_var shenanigans",
+      "description": "It is likely that we have all seen PHP filters that prevent us from encountering vulnerabilities. Here in this blog post, I’ll walk you through my thought process for bypassing a filter by looking for a bug in the filter itself in order to reach a bug! Let’s pretend we have the following code, which passes some user-input to filter_var() and uses the FILTER_VALIDATE_DOMAIN or FILTER FLAG HOSTNAME flag. This adds the functionality to validate hostnames on a per-host rationale (this means that they must begin with an alphanumeric character and must contain only alphanumerics or hyphens throughout their entire length). Following the successful completion of this check, the user-input will be used in a system command (thus potentially introducing a command injection vulnerability). The code that is generated will resemble something like the following.",
+      "date": "2022-03-26"
+    }
+  ]
+}

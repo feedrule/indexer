@@ -1,0 +1,33 @@
+{
+  "url": "https://thinkingeek.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://thinkingeek.com/2026/12/12/initial-experiment-with-jj/",
+      "title": "Initial experimentation with jj",
+      "description": "Jujutsu, jj for short, is a new tool in the space of version control systems (VCS) that builds on top of the very well-established git . At my day job, a colleague and I have been running a small experiment using jj to see whether it fits our usual workflows. Git is good git as a VCS is a powerful tool. I don’t consider myself a power user of git, after all, I only use a reduced set of its functionality, but when you drive a tool daily, you quickly identify the rough edges. In recent years, a number of welcome usability improvements have occurred; the more semantically meaningful replacements for the swiss-army knife git checkout , git switch and git restore , come to mind. Merge and conflict Because some of our work requires development, for the purpose of supporting research, on top of a very active project (LLVM), we benefit from keeping our downstream changes as close as possible to the upstream project for relevancy and ease of maintenance. Due to the high level of churn (intensif",
+      "date": "2026-12-12",
+      "topics": [
+        "jj-vcs",
+        "git"
+      ]
+    },
+    {
+      "link": "https://thinkingeek.com/2026/06/06/compute-vlast-part-3/",
+      "title": "The last bit – Part 3",
+      "description": "In the first instalment of this series, we saw a few alternatives to compute the last bit of a mask. Turns out there is yet another way to do compute it, but it relies on a policy of RVV. Let’s see this approach and use it to talk about why RVV has policies. The last bit Recall, from the first part , that we want to compute the last bit in a mask, that is, the highest numbered element that is set (enabled) in the mask. | element number | | | | 7 6 5 4 3 2 1 0 | vlast.m -------+------------------+----------- mask | 0 0 0 0 0 0 0 0 | -1 | 0 0 0 0 0 0 0 1 | 0 | 0 0 0 0 0 0 1 0 | 1 | 0 0 0 0 0 1 1 0 | 2 | 1 0 0 0 0 0 0 0 | 7 | 1 0 0 0 0 1 0 0 | 7 | 0 1 1 1 0 1 0 0 | 6 | 1 1 1 1 0 1 0 0 | 7 An LLVM intrinsic Due to my day job, I discovered that LLVM has an intrinsic function called llvm.experimental.vector.extract.last.active . This intrinsic receives a vector of values and a mask (a mask, in LLVM parlance, is a vector of i1 , where i1 stands for integer of 1 bit). This function extracts th",
+      "date": "2026-06-06",
+      "topics": [
+        "binary-bits"
+      ]
+    },
+    {
+      "link": "https://thinkingeek.com/2026/05/30/compute-vlast-part-2/",
+      "title": "The last bit – Part 2",
+      "description": "In the previous part we ended with a nifty way of computing the last bit of a mask using the prefix sum. The key of the approch is based on the fact that the last element of the prefix sum of a mask is either the population count or population count minus one. Let’s prove that using Lean. What we want to prove Given the following two definitions, we want to prove the presented Theorem. 0 \\end{array} \\right. ~ \\\\ ~ \\\\ \\mathbf{Theorem}. k > 0 \\rightarrow w_{k-1} = \\mathrm{popc}~v \\vee w_{k-1} = \\mathrm{popc}~v - 1 --> This is pretty obvious after thinking about it for a bit but we will prove it anyways. Lean Lean is a functional programming language built on top of a powerful formalism called calculus of constructions and supporting a thing called inductive types (types built on top of other types in a systematic way). But the most interesting part of Lean is its capability as a proof assistant. There is ample documentation of the Lean language covering the different users and use cases.",
+      "date": "2026-05-30",
+      "topics": [
+        "math-proofs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "url": "https://fredrickb.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://fredrickb.com/2026/12/14/upgrading-proxmox-to-9-3-in-the-homelab/",
+      "title": "Upgrading the Proxmox cluster to 9.3 in the homelab",
+      "description": "Upgraded the Proxmox cluster from 9.2 to 9.3 in the homelab. My thoughts thus far. New features The new Access Log to get an overview of all API-calls is a nice addition: Same for the APT history log: I noticed this part from the changelog: Setup the management network on a bond or VLAN during installation. The GUI, TUI, and automated installers now provide options to set up the management network on a bond, on a VLAN, or on both. I have a section in my own Proxmox installation docs because this functionality wasn’t in the installer prior to 9.3. This is what I have as part of my post-install steps on new hosts: auto lo iface lo inet loopback iface eno1 inet manual auto vmbr0 . 2 iface vmbr0 . 2 inet static address < host ip >/< cidr > gateway < gateway ip > auto vmbr0 iface vmbr0 inet manual bridge - ports eno1 bridge - stp off bridge - fd 0 bridge - vlan - aware yes bridge - vids 2 - 4094 This places the Proxmox host into my management VLAN ( 2 ) and makes the bridge VLAN-aware ( doc",
+      "date": "2026-12-14",
+      "topics": [
+        "proxmox"
+      ]
+    },
+    {
+      "link": "https://fredrickb.com/2026/10/21/upgrading-k3s-nodes-to-ubuntu-26-04-testing-debian-13-worker-nodes/",
+      "title": "Upgrading K3s nodes to Ubuntu 26.04, testing Debian 13 worker nodes",
+      "description": "It was about time to upgrade K3s nodes from Ubuntu 24.04 to Ubuntu 26.04. I’ve also wanted to test out using Debian 13 as K3s nodes for some time. Using Ansible to automate provisioning of cloud-init VM templates in Proxmox might still be one of the best investments I’ve made. This is the only change required in the role to have Ubuntu 26.04 and Debian 13 available: iso_images_to_download : ... - filename : debian-13-generic-amd64.qcow2 url : https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2 checksum : \" sha512:https://cloud.debian.org/images/cloud/trixie/latest/SHA512SUMS\" is_cloud_init_image : true cloud_init_vm_id : 9003 cloud_init_vm_instance_template_name : debian-13-genericcloud-amd64 enable_qemu_guest_agent : true - filename : ubuntu-26.04-server-cloudimg-amd64.img url : https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img checksum : \" sha256:https://cloud-images.ubuntu.com/releases/resolute/release/SHA2",
+      "date": "2026-10-21",
+      "topics": [
+        "kde",
+        "proxmox"
+      ]
+    },
+    {
+      "link": "https://fredrickb.com/2026/09/19/setting-up-falco-in-the-homelab/",
+      "title": "Setting up Falco in the homelab",
+      "description": "I’ve had a note in my backlog since 02.07.2023 with the title: “Setup Falco on K3s cluster when supported”. Over 3 years later its been setup and is now running in the homelab. Compared to the last time I tried setting it up (of which I just remember that something didn’t work), it now worked out of the box using the official Helm chart . One of the issues that I had to fix early on was tuning the kernel parameters which caused the falco daemonset to crash on one worker node: failed to create fsnotify watcher: too many open files After digging around I found some thresholds in a PR , setting them manually and killing the pod that was crashing fixed the issue: k8s-worker-2:~$ sudo sysctl -w fs.inotify.max_user_watches=65536 fs.inotify.max_user_watches = 65536 k8s-worker-2:~$ sudo sysctl -w fs.inotify.max_user_instances=8192 fs.inotify.max_user_instances = 8192 Logs from a new pod in the daemonset on the same worker node: falco Wed Sep 02 19:19:44 2026: [libs]: container: Enabled 'podman",
+      "date": "2026-09-19",
+      "topics": [
+        "compute-clusters"
+      ]
+    }
+  ]
+}

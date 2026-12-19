@@ -1,0 +1,23 @@
+{
+  "url": "https://knutaf.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://knutaf.com/blog/posts/20261115-wunge-and-the-debugger/",
+      "title": "Wunge and the Debugger",
+      "description": "At this point I am basically feature complete with wunge , my binary data multitool. The last feature I added, which I am writing about now, is rendering in the debugger, specifically in the Windows debugging engine using WinDbg syntax. Here's how you would use this kind of feature normally, without wunge. Say you made a C++ program with a struct definition like this: struct MyFancyType { int a; int b; int c; }; Then you compile it as mytool.exe and run it under the debugger. Let's say you found a memory address that you believe stores an instance of this data type: 0:000> dd 0x00000027`2ecff828 00000027`2ecff828 0000000d 00000017 0000002b 00000210 00000027`2ecff838 00000000 00000000 00000000 00000000 00000027`2ecff848 00000000 00000000 00000000 00000000 (dump DWORD values starting at address 0x000000272ecff828) You could then cast a memory address to that data type to visualize the memory as that struct. 0:000> dx (mytool!MyFancyType*)0x000000272ecff828 ((mytool!MyFancyType*)0x0000002",
+      "date": "2026-11-15"
+    },
+    {
+      "link": "https://knutaf.com/blog/posts/20260803-improving-wunge-evaluation-errors/",
+      "title": "Improving Wunge Evaluation Errors",
+      "description": "In the last post I went over improving parsing errors in wunge, my binary data multitool. The other type of error a user can encounter is an evaluation error . This is when an expression is syntactically correct but can't be evaluated because it doesn't make sense. Here's an example of that: >wunge rand_incl(4, 13 + 5 days) Error resolving expression: can't translate time diff to i64 What the user is trying to do is somewhat nonsensical: give me a random number between 4 and, uh, 13 + 5 days. 13 whats ? So there's a conversion error there, even though the input is syntactically correct. What's wrong with the error and how should it be improved? What's an \"i64\"? Maybe you can guess, but I should be clearer. Where did the error occur? I should add context about where in the input text it failed. Why was it trying to \"translate time diff to i64\"? I can spot it pretty clearly right now because it's such a short expression, but maybe it's not always that obvious. It's possible that simply a",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://knutaf.com/blog/posts/20260731-improving-wunge-parsing-errors/",
+      "title": "Improving Wunge Parsing Errors",
+      "description": "I recently released my binary data multitool program called wunge . At its core, it's an expression evaluator, so it does lexing, parsing, and evaluation. This is such well-worn ground that I based this program off of a toy C compiler I made by following a book called Writing a C Compiler , by Nora Sandler. I want to focus on one specific aspect I wanted to improve over the earlier code from my toy C compiler: error reporting. After all, I actually want people to use this thing, so it calls for a bit of polish. There are two major categories of errors that can occur: parsing errors and evaluation errors. They needed very different approaches, so this post will cover only parsing errors. Parsing errors can occur if the input is malformed, in other words, they're syntax errors . Let's start at the beginning by looking at some successful output: >wunge -o num 36 + -13 23 This seems fine. -o num means print just a number (as opposed to printing the result in decimal, hex, etc.). Anyway, wh",
+      "date": "2026-07-31"
+    }
+  ]
+}

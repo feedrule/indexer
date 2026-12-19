@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.mathieui.net/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.mathieui.net/slixmpp-1-18.html",
+      "title": "slixmpp v1.18.0",
+      "description": "Here is a new version for slixmpp, the python XMPP library. The highlight of this release is a fix for a possible man-in-the-middle, so I encourage everyone to upgrade, or apply a patch against their old version if required. Thanks to all contributors for this release! Security Handling of the error in previous versions would allow attackers to redirect the stream before STARTTLS. Direct TLS (added in slixmpp 1.10.0 and preferred) is not affected. The fixed code does not change the domain for which the connection is for, forcing the server handling the redirect to present a valid certificate for the domain initially requested. Additionally, it now checks that the redirect has been sent over a secure connection, as recommended by the RFC. If an update to the latest version is not possible, I encourage packagers to apply the simplest patch: diff --git a/slixmpp/basexmpp.py b/slixmpp/basexmpp.py index 5403dd3..ab6f124 100644 --- a/slixmpp/basexmpp.py +++ b/slixmpp/basexmpp.py @@ -751,7 +7",
+      "date": "2026-11-28"
+    },
+    {
+      "link": "https://blog.mathieui.net/tinc-notes.html",
+      "title": "Tinc notes",
+      "description": "Tinc is my VPN solution of choice, despite wireguard being the go-to option these days: It is ridiculously easy to setup (I have a set of ansible roles that do it trivially, used to be public but LLM scrapers want to kill my forgejo). Configuration is a breeze, you only need to generate keys and drop one config file per host. Its dynamic mesh routing means that if a node exists, it will be reachable, no questions asked; this is the killer feature for me, I don’t have to actually think about routing myself, and still reach computers which are not directly connected to the internet from anywhere, as long as I can reach one other node which shares a network. Debugging issues is easy. Multiplatform (but I don’t care about that bit, for now). It is mostly done software. It works, it has worked for decades. It’s not breaking anytime soon. Sadly, the protocol is not really documented, so while I was looking at ways to multiplex it through HAProxy, something stood out to me in wireshark: the T",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://blog.mathieui.net/slixmpp-1-17.html",
+      "title": "slixmpp v1.17.0",
+      "description": "Here is a new version for slixmpp, the python XMPP library. This release has one major deprecation, two bug fixes, several new features as well as plenty of improvements under the hood. Thanks to everyone involved! Deprecations Using BaseXMPP.__getitem__ , which usually translates to the xmpp[\"xep_XXXX\"] pattern in the code, is now deprecated. The proper way is using the plugin attribute for the exact same effect: xmpp.plugin[\"xep_XXXX\"] . This allows proper type checking of plugin usage. The version in which this pattern will be removed is not set in stone yet, but it is recommended to use .plugin , which already works in previous slixmpp versions too. Features Syndace, maintainer and author of many things OMEMO, among other responsibilities, has started work to provide the necessary foundations for Stanza Content Encryption ( XEP-0420 ). The HTTP Upload ( XEP-0363 ) plugin has been updated to the latest version, allowing to specify the purpose of the upload. The XEP-0300 (Use of Cryp",
+      "date": "2026-07-08"
+    }
+  ]
+}

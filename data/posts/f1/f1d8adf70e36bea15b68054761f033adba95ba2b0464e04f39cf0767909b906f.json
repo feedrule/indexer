@@ -1,0 +1,33 @@
+{
+  "url": "https://jameshartig.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://jameshartig.dev/2026-gke-cilium-bug",
+      "title": "Diagnosing a GKE ClusterIP Timeout",
+      "description": "We are in the process of migrating all of our services from GCE VMs to GKE Autopilot clusters. We have just about completed the migration in our development environment and we’ve been running our workloads in GKE for several months now without major issues. In order to facilitate migrating live without downtime, we sync Kubernetes services to Consul using consul-k8s so both Kubernetes and GCE services can discover each other. In GKE, Consul runs as a StatefulSet and DNS is accessible via a ClusterIP Service, consul-dns . Our applications make SRV queries to that service when looking up other internal services. In GKE, with Dataplane V2, ClusterIPs aren’t implemented by kube-proxy. A Cilium agent, anetd, on every node keeps a BPF map of entries and rewrites packets in the kernel. At the time of the incident, the cluster was running Cilium v1.18.7-gke1.35-gke.14. The Outage Just 4 seconds after the shutdown of a Consul pod, all of the pods on another node, named qfqb, in the GKE cluster",
+      "date": "2026-11-14",
+      "topics": [
+        "compute-clusters",
+        "kubernetes"
+      ]
+    },
+    {
+      "link": "https://jameshartig.dev/2026-looker-pdt-build-error",
+      "title": "Looker PDT Failure Caused by a Simple Typo",
+      "description": "Looker is a BI platform powered by a semantic layer written in LookML. Users can to create dashboards, explore data, and export reports all without needing to involve engineering. However, before that can happen, you need to format your data in a user-friendly way and anticipate usage patterns to speed up queries and reduce execution cost. One way is using a Persistent Derived Table (PDT) , which is esentially Looker’s version of a materialized view. Here’s an example of how you would define a PDT that is incrementally refreshed every hour: view: my_summary { derived_table: { sql_trigger_value: SELECT EXTRACT(HOUR FROM CURRENT_TIMESTAMP()) ;; increment_key: \"inserted_date\" sql: SELECT ... FROM ... WHERE {% incrementcondition %} inserted_time {% endincrementcondition %} ;; } dimension_group: inserted { type: time timeframes: [date, week, month, year] datatype: date sql: ${TABLE}.inserted_time ;; } } You’ll probably want to also define partition_keys , cluster_keys , increment_offset and",
+      "date": "2026-09-26",
+      "topics": [
+        "semantic-web"
+      ]
+    },
+    {
+      "link": "https://jameshartig.dev/2026-firestore-health-check",
+      "title": "Debugging Firestore Excessive Reads",
+      "description": "Update : Google noted that the Usage Dashboard is actually to blame and the underlying ListCollectionIds call is being billed correctly. The documentation was updated to add a clarification that listing collection IDs is reported incorrectly on the Usage Dashboard. I’ve been using Firestore for RateRudder because it is simple, free, hosted for me, and supports subcollections. The subcollections are extremely useful in a multi-tenancy schema because every tenant can have their own set of collections under their namespace. Firestore pricing is based on how many documents you read, write, or delete. The free tier includes 50,000 reads, 20,000 writes, and 20,000 deletes per day. The pricing for Writes and deletes are straightforward, but reads are complicated. You’re charged at least 1 read for every document scanned in order to fulfill a query, with a minimum of 1 per query. Additionally, you’re charged 1 read for every 1000 index entries except for specific single-field index queries . Y",
+      "date": "2026-04-14",
+      "topics": [
+        "collecting"
+      ]
+    }
+  ]
+}

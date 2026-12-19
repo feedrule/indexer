@@ -1,0 +1,23 @@
+{
+  "url": "https://mattrighetti.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://mattrighetti.com/2026/01/12/tty-and-buffering.html",
+      "title": "TTY and Buffering",
+      "description": "Every developer has at least once in their career stumbled upon the scenario where a program would not print something as they initially thought. A few years ago, you would search for an answer on StackOverflow and find a page stating the dreaded you have to flush the buffer I’d never been curious enough to dig into the 'why' until recently. Let’s take a look at a quick example: #include <stdio.h> #include <unistd.h> int main() { for (int i = 1; i <= 5; i++) { printf(\"line %d\\n\", i); sleep(1); } return 0; } If we compile and run this in our terminal, we’ll get the following: $ gcc -o cprint cprint.c $ ./cprint line 1 ← appears at t=1 line 2 ← appears at t=2 line 3 ← appears at t=3 line 4 ← appears at t=4 line 5 ← appears at t=5 Something different happens if you pipe the result: $ ./cprint | cat ← nothing for 5 seconds... line 1 ← appears at t=5 line 2 line 3 line 4 line 5 The answer lies in how buffering is handled in TTY and in non-TTY environments. A libc implementation will use lin",
+      "date": "2026-01-12"
+    },
+    {
+      "link": "https://mattrighetti.com/2025/06/04/too-many-files-open.html",
+      "title": "Too Many Open Files",
+      "description": "Recently I’ve been working on a pretty big rust project and to my surprise I couldn’t get tests to work properly. Running cargo test would start running all the tests in the repo and after a couple of milliseconds every single test would start to fail because of an error that I’m not very familiar with Io(Os { code: 24, kind: Other, message: \"Too many open files\" }) Fortunately, the error is pretty explicit and straightfoward so I was able to understand what was going on in a reasonable time. I’ve started digging a bit and learned some stuff along the way. Ever wondered how your programs juggle multiple tasks - reading files, sending data over the network, or even just displaying text on your screen - all at once? File descriptors are what make this all possible (in Unix systems). At its core, a file descriptor (often abbreviated as fd) is simply a positive integer used by the operating system kernel to identify an open file. In Unix, \"everything is a file.\" Contrary to what the word s",
+      "date": "2025-06-04"
+    },
+    {
+      "link": "https://mattrighetti.com/2025/05/03/authentication-with-axum.html",
+      "title": "Authentication with Axum",
+      "description": "Consider this scenario: you’re building a website that has a classic navbar at the top, this navbar has a button that reflects the user authentication status, showing a \"Profile\" button if the user is authenticated and showing a \"Login\" button in case the user is unauthenticated. This is a very common scenario, let’s sketch something quick using axum and askama. <!DOCTYPE html> <html lang=\"en\"> <head> <title>{% block title %}{% endblock %}</title> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> {% block head %}{% endblock %} </head> <body> <nav> <div> <div> {% if ctx.authed %} <a href=\"/profile\">Profile</a> {% else %} <a href=\"/login\">Login</a> {% endif %} </div> </div> </nav> {% block content %} {% endblock %} </body> </html> This will be our layout.jinja file that we can build upon. The template above would be served by an endpoint that looks like the following #[derive(Debug, Default)] pub struct Context { authed: bool, } #[derive(Te",
+      "date": "2025-05-03"
+    }
+  ]
+}

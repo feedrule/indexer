@@ -1,0 +1,23 @@
+{
+  "url": "https://osandamalith.com/feed/",
+  "posts": [
+    {
+      "link": "https://osandamalith.com/2026/07/17/i-thought-i-found-a-prime-pattern-that-breaks-rsa/?utm_source=rss&utm_medium=rss&utm_campaign=i-thought-i-found-a-prime-pattern-that-breaks-rsa",
+      "title": "I Thought I Found a Prime Pattern That Breaks RSA",
+      "description": "I didn’t. But working out why taught me more about RSA than any tutorial ever did, because it forced me to find the exact spot where the security lives and poke it. This post builds RSA from nothing, walks up to that spot, and then documents — with real code, real timings, and a real GPU — everything that happens when you push on it. If you can follow a bit of modular arithmetic, you can follow all of it. Part I — RSA from scratch The impossible-sounding problem Normal encryption has an obvious flaw. If I scramble a message with a key, you need the same key to unscramble it — so I have to get the key to you somehow. But if I could send you a key secretly, I could just send the message secretly and skip the whole thing. Public-key cryptography solves this with something that sounds like a contradiction: A key that locks but cannot unlock . I publish my locking key to the entire world. Anyone can lock a message to me. Nobody can unlock it — not even them, not even holding the locking key",
+      "date": "2026-07-17"
+    },
+    {
+      "link": "https://osandamalith.com/2026/07/07/a-phishing-email-a-fake-trial-and-a-real-backdoor/?utm_source=rss&utm_medium=rss&utm_campaign=a-phishing-email-a-fake-trial-and-a-real-backdoor",
+      "title": "Inside a TradingView Phishing Kill Chain: Dissecting a Self-Hosted ScreenConnect Phishing Campaign",
+      "description": "Kill chain overview The lure It started with a well-timed email: “Welcome! Your Free 1-Month Trial Has Started,” branded as TradingView, landing in my inbox with a friendly nudge to “Test Drive the Desktop App.” Given my public interest in algo trading, this wasn’t random spray, it was a targeted pretext. The email authenticated cleanly: SPF, DKIM, and DMARC all passed. But look closer at what they passed for: From: Tradingview <no-reply@reviews.io> dkim=pass header.i=@reviews.io dkim=pass header.i=@amazonses.com This isn’t spoofing in the classic sense, it’s abuse of a legitimate email service provider account . The display name says “Tradingview,” but the authenticated sending domain is reviews.io , relayed through Amazon SES. Most mail filters (and most humans) only check the display name, so this sails through as a trusted sender. More telling: the HTML template embeds tracking pixels and analytics parameters pointing at genuine TradingView infrastructure ( snowplow-pixel.tradingvi",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://osandamalith.com/2025/10/18/rtlregisterwait-shellcode-execution-poc/?utm_source=rss&utm_medium=rss&utm_campaign=rtlregisterwait-shellcode-execution-poc",
+      "title": "RtlRegisterWait Shellcode Execution PoC",
+      "description": "RtlRegisterWait is an undocumented Windows API that registers a callback function to be executed by a system managed thread pool when a specified object handle becomes signalled. /* [*] RtlRegisterWait Shellcode Execution PoC [*] Author: Osanda Malith Jayathissa - @OsandaMalith [*] www.osandamalith.com [*] Date: 13/10/2025 */ #include #include #include typedef NTSTATUS(NTAPI* RtlRegisterWait_t)( PHANDLE WaitHandle, HANDLE Handle, PVOID Callback, PVOID Context, ULONG Milliseconds, ULONG Flags ); typedef NTSTATUS(NTAPI* RtlDeregisterWait_t)( HANDLE WaitHandle ); #pragma section(\".text\") __declspec(allocate(\".text\")) unsigned char shellcode[] = { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 }; int main() { puts(\"[*] RtlRegisterWait Shellcode Execution PoC\"); puts(\"[*] Author: Osanda Malith Jayathissa - @OsandaMalith\"); puts(\"[*] www.osandamalith.com\\n\"); HMODULE ntdll = GetModuleHandleW(L\"ntdll.dll\"); RtlRegisterWait_t RtlRegisterWait = (RtlRegisterWait_t)GetProcAddress(ntdl",
+      "date": "2025-10-18"
+    }
+  ]
+}

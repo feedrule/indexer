@@ -1,0 +1,32 @@
+{
+  "url": "https://lcnr.de/feed.xml",
+  "posts": [
+    {
+      "link": "https://lcnr.de/blog/2026/12/10/implicit-default-traits-trait-definitions.html",
+      "title": "On implicit default traits and trait definitions",
+      "description": "It would be really nice to change Rust to support immoveable and unforgettable types. For this, we’re currently experimenting with adding new implicit default trait bounds in Rust with the goal of potentially adding Move and Forget traits. See the relevant Project Goal and zulip channel . We’re still very much experimenting here, but it is quite exciting. This work is also relevant for extern types and scalable vectors . I am approaching this from the perspective of “performance is hard”, and “allowing the ecosystem to migrate is hard”. There are other challenging issues here, but I am far less involved with these. This post is about ecosystem migration. We don’t want adding new implicit trait bounds to be a breaking change. We want library authors to update their crate to opt-out of these bounds without causing a breaking change. This does not work for trait definitions. A trait definition is both a promise to users of that trait, and a set of requirements for implementors of the trai",
+      "date": "2026-12-10",
+      "topics": [
+        "rust"
+      ]
+    },
+    {
+      "link": "https://lcnr.de/blog/2026/08/24/shiny-future-typeck.html",
+      "title": "rustc internal: a shiny future for HIR typeck",
+      "description": "This is not a blogpost for public consumption, it’s a note so that I don’t forgot about this myself. This stems from a 5 minute conversation with Boxy . HIR typeck does not care about free regions. It cares about bound regions, i.e. whether a type is for<'a> fn(&'a u32) or fn(&'static u32) matters, but whether a type is &'a u32 vs &'b u32 does not. We could mostly just use our internal 'erased everywhere in HIR typeck and don’t bother with any region information at all there. Separately, we’re currently removing higher-ranked subtyping. The fact that subtyping can impact trait selection is a nightmare and unfortunately that’s just currently the case. I’ve been looking into this with Santiago Pastorino , see #160461 . Once we’ve replaced higher-ranked subtyping with coercions we don’t need to differentiate between subtyping and equality in HIR typeck anymore and can just have a single way to relate things there. This would have a significant positive perf impact. We can remove Subtype o",
+      "date": "2026-08-24",
+      "topics": [
+        "rust"
+      ]
+    },
+    {
+      "link": "https://lcnr.de/blog/2026/03/06/always-applicable.html",
+      "title": "On always-applicable trait impls",
+      "description": "Specialization is cool and people really want it. We also already use it in the standard library a bunch for performance reasons. We only have information about free regions available during analysis. If we have to decide whether to specialize during codegen we do not have any region information available. One way around this is to require specialization to be lifetime independent. The used implementations have to be always applicable . This rule can either apply to impls, making sure any use of them is always applicable by construction, or to specific trait bounds. Requiring all impls used by specialization to be always applicable is not workable. We’ve implemented this for #[feature(min_specialization)] , an intended to be sound subset of full specialization for use in std. The requirements on impls are too strict, so there’s an internal #[rustc_unsafe_specialization_marker] attribute you put on traits which disables the check for impls. We end up using this marker pretty much any ti",
+      "date": "2026-03-06",
+      "topics": [
+        "software"
+      ]
+    }
+  ]
+}

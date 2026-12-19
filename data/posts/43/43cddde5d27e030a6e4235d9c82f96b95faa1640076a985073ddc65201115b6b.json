@@ -1,0 +1,36 @@
+{
+  "url": "https://kaka.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://kaka.bearblog.dev/gpu-debugging-in-mojo/",
+      "title": "Silent Failures: Debugging GPU Kernels (NVIDIA) in Mojo 🔥",
+      "description": "Long-form study notes, written December 2026 for Mojo 1.2.0. Every program, sanitizer and debugger output below comes from a real run on NVIDIA GPUs in Google Colab: a Tesla T4 for the programs and sanitizers, and an L4 for the debugger. The setup was CUDA driver 580.82.07, compute-sanitizer 2025.3.1 and cuda-gdb 13.0. Long sanitizer reports are trimmed where marked with \"…\". GPU programs rarely tell you when they're wrong. A kernel can read memory it doesn't own and still print the right answer. It can lose most of its work and finish without complaint. It can wait forever for threads that are waiting somewhere else. This post goes through four everyday bugs , one small step at a time, using examples simple enough to check in your head: More threads than data : doubling a list of 1000 numbers Index math that only works for square shapes : adding 100 to a 3×5 grid Threads waiting at different barriers : summing rounds of different lengths Many threads, one counter : counting values int",
+      "date": "2026-12-15",
+      "topics": [
+        "nvidia",
+        "cuda",
+        "gpu"
+      ]
+    },
+    {
+      "link": "https://kaka.bearblog.dev/most-of-us-are-gpu-poor-but-we-try-not-to-lose-hope/",
+      "title": "Most of Us Are \"GPU-Poor\", but We Try Not to Lose Hope",
+      "description": "Written December 2026 for Mojo 1.2.0, MAX 26.7, pixi, Google Colab CLI 0.8 and the Kaggle API 2.2.5. Every command and output below comes from real runs on December 14, 2026, from a MacBook with an Apple M3 Pro. Kaggle usernames and session IDs are replaced with placeholders. Mojo can program NVIDIA, AMD and Apple GPUs. But if you're learning GPU programming, sooner or later you need an NVIDIA GPU. Most tutorials, profilers and debuggers assume one, and some behavior (warp size, memory errors, what happens when a kernel misbehaves) differs between vendors. Not everyone can afford an NVIDIA card or a cloud GPU server. Two services rent you one for free, or close to it: Google Colab gives you a GPU machine you can keep running while you work. A Tesla T4 is available on the free tier when capacity allows; paid plans add faster GPUs. Kaggle gives free T4 GPU time every week (about 30 hours), as batch jobs. The catch is that both are built around notebooks in a browser. That's awkward when",
+      "date": "2026-12-15",
+      "topics": [
+        "gpu",
+        "nvidia"
+      ]
+    },
+    {
+      "link": "https://kaka.bearblog.dev/parallel-axis-summation-in-mojo/",
+      "title": "A Complete Guide to Parallel Axis Summation in Mojo 🔥",
+      "description": "Updated November 2026 for Mojo 1.2.0. The original post (01 Sep 2025) used GPU APIs that have since moved or been renamed. Both programs below have been compiled and run with Mojo 1.2.0, on an Apple M3 Pro GPU. A summary of what changed is at the end. When working with multidimensional arrays on GPUs, one of the most common operations you'll encounter is axis summation: reducing a tensor along a specific dimension. Today we'll explore two implementations that show the power of shared memory parallel reduction, covering both axis=0 (column-wise) and axis=1 (row-wise) summation. What is Axis Summation? Before diving into the GPU implementation, let's establish what we mean by axis summation. Imagine you have a 2D matrix like this: Matrix (8×16): Each element = row × 10 + column Axis operations: Axis=0 sum (↓): Sum down each column → 16 results [280, 288, 296, 304, ..., 384, 392, 400] Axis=1 sum (→): Sum across each row → 8 results [120, 280, 440, 600, 760, 920, 1080, 1240] Axis=0 sum (co",
+      "date": "2026-12-14",
+      "topics": [
+        "gpu",
+        "parallel-computing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.duy.dev/rss/",
+  "posts": [
+    {
+      "link": "https://blog.duy.dev/soft-deletes-need-a-retention-contract/",
+      "title": "Soft Deletes Need a Retention Contract",
+      "description": "A user deletes a project, the interface removes it from the list, and support restores it a week later. That seems straightforward until the project name has been reused, a background worker continues sending notifications, or an export still includes the deleted rows. A timestamp named deleted_at does not define those behaviors. Soft deletion is a lifecycle decision: retain an object while changing which operations may observe or modify it. Retention is a second decision: how long the retained representation exists and what eventually removes it. A dependable implementation gives both decisions explicit states, ownership, and tests. Define what deleted means to every reader Start with the product behavior. Can the owner restore the object? Can administrators inspect it? Do children disappear with their parent? Are scheduled jobs canceled? Is the object excluded from search and exports? Listing these readers often reveals that deletion crosses more boundaries than the primary detail pa",
+      "date": "2026-12-11",
+      "topics": [
+        "deletion"
+      ]
+    },
+    {
+      "link": "https://blog.duy.dev/api-retries-need-a-retry-budget/",
+      "title": "API Retries Need a Retry Budget",
+      "description": "A dependency becomes slow, so each caller retries twice. Its caller also retries twice. One user action can now produce nine downstream attempts, exactly when the dependency has the least capacity to handle them. Each retry policy looks modest in isolation. Together they make the incident worse. A retry budget limits the extra work the system is willing to create. It complements idempotency: an idempotent operation can still overload a service if repeated often enough. Designing retries means choosing which failures qualify, who owns the retry loop, how much time remains, and when the system should stop trying. Give one layer ownership of retries Draw the request path through the browser, gateway, application client, and downstream SDK. Identify which layers already retry and which failures they interpret. A transport may retry a connection failure before sending a request; an SDK may retry a throttling response; your application may retry the entire business operation. Those scopes ar",
+      "date": "2026-12-04",
+      "topics": [
+        "retries"
+      ]
+    },
+    {
+      "link": "https://blog.duy.dev/audit-logs-integrity-boundary/",
+      "title": "Audit Logs Need an Integrity Boundary",
+      "description": "A table called audit_log is useful for investigation, but its name does not make it trustworthy. If the same compromised application account can update business records and rewrite the corresponding audit rows, an attacker can change the event and its supposed evidence together. Integrity comes from a boundary: which component can append events, which component can alter history, and where an investigator obtains an independent expectation of what history should exist. Hashes can support that boundary, but they cannot create it by themselves. Define the evidence you need An audit event should identify an actor, action, target, outcome, and the relevant time or operation identity. The actor may be a service acting on behalf of a user, so preserve that relationship when it matters. Use structured fields with a documented schema rather than relying only on a prose message that changes between releases. Separate an attempted action from a committed result. A log written before a transactio",
+      "date": "2026-11-27",
+      "topics": [
+        "audits",
+        "logging"
+      ]
+    }
+  ]
+}

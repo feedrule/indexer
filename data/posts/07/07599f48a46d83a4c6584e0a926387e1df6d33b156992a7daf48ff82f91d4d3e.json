@@ -1,0 +1,34 @@
+{
+  "url": "https://train-it.eu/rss.xml",
+  "posts": [
+    {
+      "link": "https://train-it.eu/blog/customization-points-in-everyday-code/?utm_source=rss",
+      "title": "Customization points in everyday C++ code",
+      "description": "An imaging library has an old frame class that owns a raw pixel buffer. It has a deep-copying copy constructor and copy assignment, a destructor, and no move operations, which was normal for code of its age. Its author also wrote a swap that exchanges two pointers, so that swapping two frames doesn’t copy 8 MiB of pixels. Years later, somebody wraps frames in a generic strong type: #include <algorithm> #include <cstddef> #include <cstdint> #include <type_traits> #include <utility> namespace imaging { class frame { std :: size_t size_; std :: uint8_t * pixels_; public: explicit frame ( std :: size_t size ) : size_ (size), pixels_ ( new std :: uint8_t [size]{}) {} frame ( const frame & other ) : size_ (other.size_), pixels_ ( new std :: uint8_t [other.size_]) { std :: copy_n (other.pixels_, size_, pixels_); } frame & operator= ( const frame & other ) { frame copy (other); swap ( * this , copy); return * this ; } ~frame () { delete[] pixels_; } friend void swap ( frame & a , frame & b ) n",
+      "date": "2026-12-14",
+      "topics": [
+        "c++"
+      ]
+    },
+    {
+      "link": "https://train-it.eu/blog/modern-cpp-self-check-first-results/?utm_source=rss",
+      "title": "The first 235 results of the Modern C++ self-check",
+      "description": "One of the self-checks on this site is How modern is your C++? . It has 20 questions in four topics, five questions each, taken from the quiz material of Advanced Modern C++ . The quiz page says it is hard by design and that most experienced C++ engineers score between 20% and 50%. Between 23 July and 28 November 2026, it was finished 235 times, which is enough to compare against that line and to see which topics were the hardest for the people who took it. It is a different quiz from How solid are your C++ fundamentals? , the self-check I promoted much more, which was finished 682 times by 8 December with an average of 46.1%. Only one of the four topics here is about fundamentals, and it is the easiest one. Who took it Anyone can take the quiz, and it is anonymous. So the takers are the people who found the page and decided to finish it, and I don’t know who they are. How the quiz is scored Most questions have more than one correct option. A correct tick earns credit, a wrong tick can",
+      "date": "2026-12-09",
+      "topics": [
+        "c++"
+      ]
+    },
+    {
+      "link": "https://train-it.eu/blog/testing-async-code/?utm_source=rss",
+      "title": "Testing async code without sleeping",
+      "description": "Here is a test for a function that writes an event to a thread-safe audit log in the background: void record ( audit_log & log , event e ); // returns at once, the write runs on a thread pool TEST_CASE ( \"record appends the event\" ) { audit_log log; record (log, event{ \"login\" }); std :: this_thread :: sleep_for ( 100ms ); // the write should be done by now REQUIRE (log. size () == 1 ); } It passes. It also takes 100 ms to check a write that takes well under a millisecond, and the 100 ms is a guess about a machine the test doesn’t control. On a busy CI runner, the pool may not have run the write when the sleep ends, and the test fails for a reason that has nothing to do with record . If the test returns before the write runs, the write goes into an audit_log the test has already destroyed. That is the use-after-free that opened Part 7 . A longer sleep makes every run slower and still doesn’t make the test correct. The test sleeps because record gives it nothing to wait on. We will fix",
+      "date": "2026-12-07",
+      "topics": [
+        "testing",
+        "async-programming",
+        "multi-threading"
+      ]
+    }
+  ]
+}

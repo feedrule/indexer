@@ -1,0 +1,30 @@
+{
+  "url": "https://www.wlaurance.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.wlaurance.com/2026/12/green-ci-failed-deploy",
+      "title": "Green CI, failed deploy",
+      "description": "*Part 4 of 6 in my Postgres series from building Arc Research, first sent to my newsletter on December 17, 2026. Previous: [The loop I wrote in SQL instead](/2026/12/the-loop-i-wrote-in-sql-instead)* On October 19, the deploy of PR #183 died in `db:migrate`: ```text NameError: uninitialized constant CreateEIADailySeriesPoints Did you mean? CreateEiaDailySeriesPoints ``` CI had been green. CI had never run the migration. ## What happened Rails expects a migration's class name to match its filename, and Arc tells Rails that `eia` is the acronym `EIA`. So `create_eia_daily_series_points.rb` had to define `CreateEIADailySeriesPoints`. Mine defined `CreateEiaDailySeriesPoints`. CI missed it because CI builds the test database from `db/schema.rb`. Loading that file records every migration in `schema_migrations` as already run, so a new migration first executes in production. Until the one-line fix (#185) merged 39 minutes later, every deploy would fail the same way, #184's included. The app",
+      "date": "2026-12-17",
+      "topics": []
+    },
+    {
+      "link": "https://www.wlaurance.com/2026/12/postgres-bulk-insert-node-benchmark",
+      "title": "Bulk insert into Postgres from Node.js with VALUES, UNNEST, and COPY",
+      "description": "For a bulk insert from Node.js into Postgres, I start with a parameterized `INSERT … VALUES` when the batches are small. When the number of parameters starts dictating batch size, I use `UNNEST` with one array per column. For a large append-only import that can stream rows, I reach for `COPY FROM STDIN`. I tested all three on a Mac and a home gaming PC. `COPY` had the highest throughput and lowest peak client memory on both machines for both row widths. `UNNEST` beat `VALUES` on throughput in every driver-and-width comparison when each method used its fastest tested batch size. ## When a VALUES batch gets too big A parameterized `VALUES` insert typically sends one bind per value. A batch of 5,000 rows with 58 bound values each needs 290,000 parameters. Cutting it to 1,000 rows brings that down to 58,000. That matches what a Postgres.js user did after hitting `MAX_PARAMETERS_EXCEEDED`. [Postgres.js issue #64](https://github.com/porsager/postgres/issues/64) I probed the boundary with ins",
+      "date": "2026-12-16",
+      "topics": [
+        "postgresql"
+      ]
+    },
+    {
+      "link": "https://www.wlaurance.com/2026/12/the-loop-i-wrote-in-sql-instead",
+      "title": "The loop I wrote in SQL instead",
+      "description": "*Part 3 of 6 in my Postgres series from building Arc Research, first sent to my newsletter on December 15, 2026. Previous: [Write it once: upserts that pick a winner](/2026/12/write-it-once-upserts-that-pick-a-winner)* Arc already had a class that did weather math the app-side way: fetch the rows, group them, sum them, group again. When I wrote the ticket for Arc's weather view, I added one line: \"Aggregate in SQL (GROUP BY), not Ruby, the daily table is 242k rows.\" The SQL I pasted into that same ticket put every Saturday in the wrong week. ## What happened `weather_daily_observations` holds one row per weather station per day since January 1, 2006. It had 242,609 rows when I wrote the ticket in October and has 251,387 today. The loop version is `ReportWeekDegreeDays`, which feeds the storage model's weather features. It plucks the rows, groups them by date, sums the weighted values, then groups again by week. In Node, that's two `reduce` calls over an array you just fetched. The weat",
+      "date": "2026-12-15",
+      "topics": [
+        "sql"
+      ]
+    }
+  ]
+}

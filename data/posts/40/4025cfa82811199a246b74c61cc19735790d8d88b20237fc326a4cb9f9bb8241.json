@@ -1,0 +1,23 @@
+{
+  "url": "https://bitworking.org/news/feed/",
+  "posts": [
+    {
+      "link": "https://bitworking.org/news/2026/06/fixing-false-positives-in-the-homebrain/",
+      "title": "Fixing false positives in the HomeBrain",
+      "description": "So one the most pressing issues with the HomeBrain has been false positives, not that this is an issue solely with the HomeBrain, as both the Google and Alexa devices frequently get erroneously triggered and start yappingg about nothing nobody asked for. The issue was pressing because the HomeBrain was bad enough that it bothering my wife, so it moved to the top of the “fix” list. To understand the solution, first let’s look at the current system at a high level: User speaks │ ▼ ┌─────────────────┐ │ Microphone │ │ XMOS XU316 DSP │ │ AEC · NS · AGC │ └────────┬────────┘ │ 32-bit stereo │ PCM · 16 kHz ▼ ┌─────────────────┐ │ ESP32-S3 │ │ microWakeWord │ │ (on-device │ │ TFLite) │ └────────┬────────┘ │ wake + 1.5s │ prebuffer ▼ ┌─────────────────┐ │ MQTT │ └────────┬────────┘ │ ▼ ┌─────────────────┐ │ myjarvis │ │ Silero VAD │ └────────┬────────┘ │ speech end ▼ ┌─────────────────┐ │ faster-whisper │ │ STT │ └────────┬────────┘ │ transcript ▼ ┌─────────────────┐ │ **wake-word** │ │ **filt",
+      "date": "2026-06-05"
+    },
+    {
+      "link": "https://bitworking.org/news/2026/05/you-cant-unsee-the-duck/",
+      "title": "You can't un-see the duck",
+      "description": "Google released new icons for their apps today, which are nice, but don’t Google Meet and Google Keep look like pictures of the same duck, but from different perspectives?",
+      "date": "2026-05-20"
+    },
+    {
+      "link": "https://bitworking.org/news/2026/05/surprising-things-i-learned-putting-together-a-home-brain/",
+      "title": "Surprising things I learned putting together a Home Brain",
+      "description": "So, I’m trying to put together something I call a “Home Brain”, a conversational system I can interact with that not only allows me to control IoT devices in my home, but also contains personal knowledge I can access, and also more general knowledge (think wikipedia), and yet all this functionality should run locally, with no cloud services required. I initially started down this path with Home Assistant , adding all of our IoT devices into Home Assistant running on an RPi , which worked fine, but when I took the next step of buying a couple Home Assistant Voice Preview Edition devices I found the performance of the RPi was painfully slow. Moving the entire stack to my desktop off of the RPi made a huge difference, and this is where the paid Claude account paid for itself, with Claude planning and then scripting the entire migration process that went super smoothly. After that migration the voice path ran much faster, but digging into the HA implementation I saw that it was the equival",
+      "date": "2026-05-18"
+    }
+  ]
+}

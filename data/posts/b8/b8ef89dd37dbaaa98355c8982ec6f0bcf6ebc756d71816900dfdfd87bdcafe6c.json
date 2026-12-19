@@ -1,0 +1,32 @@
+{
+  "url": "https://jonathanmorais.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://jonathanmorais.github.io/blog/from-bare-metal-to-programmable-infrastructure/",
+      "title": "From Bare Metal to Programmable Infrastructure: Operating 60 Kubernetes Clusters with Kamaji, Cluster API, Metal3 and Ceph",
+      "description": "This is Part 1 of a series on running a bare-metal Kubernetes platform at scale. It unifies the two foundational pieces — the physical fleet and the orchestration layer — into one story, told through a hypothetical case study: an industrial Digital Twin platform running on bare metal. A later part covers the GPU and Token-as-a-Service layer that rides on top of all of this. Every number here comes from a representative build; treat them as illustrative engineering assumptions, not measured benchmarks or an SLA. Most bare-metal Kubernetes guides stop at provisioning: PXE-boot servers, install Kubernetes, call it a cluster. That’s not a platform. Consider an industrial company running a Digital Twin platform across 20 facilities . Three workload clusters per facility — edge acquisition, twin runtime, simulation/analytics — gives you 60 clusters backing systems that can’t simply stop. At that scale, each cluster needs its own control plane, its own node pools, its own upgrade cadence, and",
+      "date": "2026-12-09",
+      "topics": [
+        "kubernetes",
+        "compute-clusters"
+      ]
+    },
+    {
+      "link": "https://jonathanmorais.github.io/blog/cell-based-architectures-and-their-observability-a-survey/",
+      "title": "Do Your Cells Actually Stay Isolated? A Field Guide to Cell-Based Architectures",
+      "description": "This is the reader-friendly version of a survey paper I published on Zenodo: Cell-Based Architectures and Their Observability: A Survey . If you want the formal version — full methodology, tables and ~70 references — grab the PDF there (DOI 10.5281/zenodo.24697531 , CC BY 4.0). Big systems are expected to survive bad hardware, flaky networks, botched deploys and traffic spikes. You can’t prevent every failure, so the next best thing is to make sure a failure can only hurt a small slice of your users. The most complete expression of that idea is the cell-based architecture . The pitch is simple and almost too good: split your workload into independent copies called cells , send each customer to one cell, and if a cell falls over, only the customers in that cell are affected. Run ten cells, lose one, and 90% of your traffic never notices. Slack, Roblox, GitLab, AWS, Salesforce and Okta have all built on this pattern. But almost everything written about it lives in engineering blogs and p",
+      "date": "2026-11-30",
+      "topics": []
+    },
+    {
+      "link": "https://jonathanmorais.github.io/blog/what-i-learned-about-clickhouse-storage/",
+      "title": "What I Learned About How ClickHouse Stores Data on Disk",
+      "description": "I built a local Docker lab to study ClickHouse from the inside out. In this post I write up what I found about the storage layer : parts, Wide and Compact formats, LowCardinality, and compression codecs — all observed in practice, with real numbers from my cluster. The lab: the architecture behind the experiments Before talking about storage, let me show where I’m running everything. The lab is a single docker-compose.yml with up to 14 containers: replicated ClickHouse (3 nodes), ClickHouse Keeper (3 Raft quorum nodes), an OpenTelemetry pipeline in two roles (agent → gateway → ClickHouse), Grafana for exploring the data, and MinIO as a local S3 substitute for studying tiered storage. Telemetry reaches ClickHouse through one path only: the gateway. Only repl.* tables (ReplicatedMergeTree) exist on all three replicas; lab.* and otel.* live only on replica 1. The keepers store metadata, not data. Old partitions sink to MinIO via TTL. The dashed boxes are Compose profiles — they only come",
+      "date": "2026-11-26",
+      "topics": [
+        "data-storage",
+        "data"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://vidhukant.com/feed",
+  "posts": [
+    {
+      "link": null,
+      "title": "Getting Guestbook Notifications on EMail",
+      "description": "I use this server to power the guestbook on my website, but it gets annoying to ssh into my server and see if there are any updates, and there mostly aren't any. So, I built a script and added it as a cronjob so I get updates if there are any new entries, once every morning, and once every night. #!/usr/bin/env bash entries = $( /root/go/bin/guestbook dump ) if [ -z \" $( echo \" $entries \" | tr -d '[:space:]' ) \" ]; then echo \"[ $( date ) ] guestbook_notify: no new entries.\" else # replace vidhukant with your username/email address mail -s \"Daily Guestbook Update\" vidhukant <<< \" $entries \" fi Then, I added this to crontab. crontab -e This opens your user's crontab. Now add this line: 30 8,20 * * * /root/guestbook_notify.sh With this, if there are any entries, I get notified at 8:30 a.m. and 8:30 p.m. everyday! I just hope this doesn't introduce some sort of vulnerability... (beware if you try this, it's not my responsibility) Reply to this post via email",
+      "date": "2026-07-22"
+    },
+    {
+      "link": null,
+      "title": "Understanding EMail Ports",
+      "description": "When I first configured my EMail server I used a guide by Linode to get it working, and it asked me to allow a bunch of ports just to get my mailserver working. I just follwed the guide line-by-line not knowing what all of these things did. Its common knowledge that the SMTP protocol uses port 25, and I need to open ports for POP3 and IMAP, but most guides ask you to unblock 7 different ports! I recently figured out I don't even need all those, and maybe you don't too. Ports used by the EMail system The SMTP Ports The SMTP protocol is mostly only known for the infamous port 25 which is blocked by most ISPs to fight spam. But, in reality, it makes use of 3 ports: Port 25 Port 25 was originally the only port that SMTP used. It was used for both client-server and server-server connections. But, as the internet grew, a lot of spam was being generated through this port so the SMTP traffic was split into two functions: Submission and Relay . Port 25 also only supports unencrypted traffic. No",
+      "date": "2026-07-19"
+    },
+    {
+      "link": null,
+      "title": "How I added a guestbook to my static website",
+      "description": "I just added a guestbook to my website, you can find it here. . It's a page where you can write a message and I'll can add it to the webpage. Pretty neat. It's using this server which can be paired up with any static website. It supports templates which I use to generate zola shortcodes to represent each guestbook entry, but you can also generate pure html, or really whatever you want with it. No JavaScript needed1 If you have a static website and have been wanting to add a guestbook to your blog, do check this out, I hope this comes of use. There's example config over at the git repo, but if you're having trouble, you can contact me whenever you want, and I'll be happy to help. Don't forget to sign my guestbook! Reply to this post via email",
+      "date": "2026-02-06"
+    }
+  ]
+}

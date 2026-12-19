@@ -1,0 +1,23 @@
+{
+  "url": "https://mode13h.dev/feed",
+  "posts": [
+    {
+      "link": "https://mode13h.dev/is-fixed-point-still-relevant/",
+      "title": "Is Fixed-Point Still Relevant?",
+      "description": "Over the last six months I’ve been polishing and optimizing Tofu Engine ’s software renderer. Yeah, I know… a full and detailed devlog on this topic post is due, but while I’m organizing my thoughts on that, here’s an interesting byproduct the I think we shall talk about. :) After quite a bit of rework to the blitter code, the hot-loop part of the routines (namely, the (roto)scaler) have been rewritten as incremental. We start from a source coordinate, add a constant step for each destination pixel, sample the source texture, and move on. You know the drill. As a basic arithmetic type I’ve been using float since the very beginning, mostly on the assumption that modern CPUs (with their FPUs) and compilers are clever enough to operate on this type with roughly the same performance as integer types. But are we that this assumption is correct? While iterating through the destination area, every pixel coordinate (in the source texture) is computed as a float and then converted to int in ord",
+      "date": "2026-06-28"
+    },
+    {
+      "link": "https://mode13h.dev/garbage-collection/",
+      "title": "Garbage Collection",
+      "description": "Recently, I upgraded Lua from version 5.4.x to 5.5.0 . It has been a long-awaited minor release for our beloved embeddable scripting language. While running a few demos (just to make sure everything was behaving correctly) I noticed that, in at least two cases, a significant amount of memory kept accumulating without being released… to the point where the boids demo would freeze in less than a minute. A closer inspection revealed that the temporary objects created during the update() step were continuously piling up. But why? As it turned out, the engine’s continuous garbage-collection mode was poorly implemented. First of all, it was unnecessarily overcomplicated: there is no real need to track an arbitrary time window just to decide when to trigger a GC step. Moreover, the GC_MODE_CONTINUOUS mode itself was flawed, because the initial implementation did not take into account that executing a single LUA_GCSTEP roughly every ~15 seconds is not sufficient to keep up with aggressive allo",
+      "date": "2026-01-11"
+    },
+    {
+      "link": "https://mode13h.dev/reworked-image-loading/",
+      "title": "Reworked Image Loading",
+      "description": "A crucial concept behind the design of Tofu Engine is the idea of using palettized graphics. All image assets are PNG images, which are a popular choice for many other engines due to their lossless nature and wide support across graphics tools. During the loading process, an image is automatically converted from its original format (e.g. 32-bit ARGB). A reference palette (with a variable size of up to 256 colours) is used, and the best matching colour is computed for each pixel and stored into an 8-bit-per-pixel buffer. The value of each pixel in this buffer is an index to a palette entry (also known as a CLUT, or colour look-up table). Sounds simple enough, right? In practice, it’s that simple, and the initial implementation of the engine loading routine was as follows: 1) Load the PNG image into a 32-bit, WxH -sized buffer (A). 2) Allocate an 8-bit-per-pixel buffer B of size WxH. 3) For every pixel in buffer A, find the best matching colour in the palette and store it in buffer B. 4)",
+      "date": "2025-09-21"
+    }
+  ]
+}

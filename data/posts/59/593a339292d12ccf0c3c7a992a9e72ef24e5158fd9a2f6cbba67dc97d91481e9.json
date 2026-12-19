@@ -1,0 +1,23 @@
+{
+  "url": "https://www.darkchestnut.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.darkchestnut.com/2026/dependency-hell-revisited-updating-qlot-workflow/",
+      "title": "Dependency hell revisited, updating my Qlot workflow.",
+      "description": "I wrote on this topic before but the landscape has changed a lot since then. Skip to the new Qlot workflow . When you work on projects that become even slightly complex it is a matter of time until you run into problems where the specific version of a particular library becomes important. This happens in most, if not all, programming languages. In the Common Lisp environment Quicklisp has become the de facto standard for loading libraries, including fetching and loading their dependencies. Quicklisp distributes libraries in “distributions” which are point-in-time snapshots of all the known and working libraries at the time of distribution creation. An advantage of this approach is that you are guaranteed that all libraries available in the distribution can be loaded with any of the others. Some disadvantages are that 1) if a library was included in an older distribution but no longer loads cleanly, it gets removed from the distribution, and 2) libraries are only added or updated when a",
+      "date": "2026-04-12"
+    },
+    {
+      "link": "https://www.darkchestnut.com/2021/set-up-verbose-multi-threaded-standalone-applications/",
+      "title": "Set up Verbose for multi-threaded standalone applications.",
+      "description": "Although Verbose is one of few logging libraries that work with threaded applications (See Comparison of Common Lisp Logging Libraries ), I had some trouble getting it to work in my application. I have a Hunchentoot web application which handles each request in a separate thread that is built as a standalone executable. Getting Verbose to work in Slime was trivial but once I built the standalone, it kept crashing. The Verbose documentation provides all the information needed to make this setup work but not in a step-by-step fashion so this took me some time to figure out. To work with threaded applications Verbose must run inside a thread of its own. It tries to make life easier for the majority case by starting its thread as soon as it is loaded. Creating a standalone application requires that the running lisp image contains only a single running thread. The Verbose background thread prevents the binary from being built. This can be remedied by preventing Verbose from immediately star",
+      "date": "2021-11-20"
+    },
+    {
+      "link": "https://www.darkchestnut.com/2021/user-feedback-long-running-external-processes/",
+      "title": "User feedback during long running external processes.",
+      "description": "Sometimes it may be necessary to execute an external command that takes a long time to complete, long enough that the user needs visual feedback while it is running to show that the process is still alive. UIOP provides fantastic tools for running external commands in a portable manner but it was not obvious to me how to show the external command’s output to the user while it was still busy. I also wanted to execute the external command in a synchronous fashion, i.e. my lisp application must wait for the external command to finish before continuing. The need for synchronicity sent me down the wrong path of using the synchronous uiop:run-program . It only returns when the external command has finished, which means you can only process the command output once it is completed. I eventually realised I should use uiop:launch-program , the asynchronous version, and I came up with the following solution. In the example below the (ping) function pings a website and prints the results as they b",
+      "date": "2021-05-02"
+    }
+  ]
+}

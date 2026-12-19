@@ -1,0 +1,32 @@
+{
+  "url": "https://tim-schipper.nl/en/rss.xml",
+  "posts": [
+    {
+      "link": "https://tim-schipper.nl/en/blog/claude-code-memory",
+      "title": "Claude Code memory: where it lives, what it loads, and what it ignores",
+      "description": "Claude Code 2.1.348 shipped one line that says more than most release notes put together. According to the changelog , MEMORY.md is “no longer presented to Claude as instructions it must follow exactly; put strict rules in CLAUDE.md ” . Three releases earlier, 2.1.345 went the other way: Claude could again act on “a go-ahead that you asked it to remember, such as “always push after you commit”, without asking each time” . First a remembered permission was allowed to count again, then the whole notebook was demoted to context. Read together, the two changes make one point. “Claude Code memory” is two systems, and most people treat them as one: Instructions you write: CLAUDE.md , CLAUDE.local.md and the rules folders. This is what you tell Claude to do. Notes Claude writes: auto memory, with MEMORY.md as the index and one file per fact. This is what Claude writes down about you. One is an order, the other is a notebook. Miss the difference and you put a hard rule in the notebook, then ac",
+      "date": "2026-12-17",
+      "topics": [
+        "claude",
+        "claude-code"
+      ]
+    },
+    {
+      "link": "https://tim-schipper.nl/en/blog/caveman-claude-code-tokens-remeasured",
+      "title": "Caveman in Claude Code, re-measured: right verdict, wrong arithmetic",
+      "description": "In May I told you to run Caveman and context-mode together . Six days later I walked the Caveman half back , with a table that added up to eleven thousand tokens of entry fee. In September the retraction grew a footnote of its own, because Claude Code had started loading MCP tools only when they are needed. A retraction with a footnote is a post asking for a resit. So I installed the latest version of both plugins and measured instead of adding up. The verdict from May holds. The arithmetic under it does not. How I measured Every run was an empty Claude Code session (2.1.348) on Sonnet 5.5: no CLAUDE.md, no skills of my own, no MCP servers, no connectors. Then exactly one plugin on top, and the usage read from the API response. Every figure is a token count the API reported for a request that was actually sent. Under test: Caveman 5.1.0, the May release (1.8.2) for comparison, and context-mode 2.2.20. My first batch showed Caveman saving nothing, and that was correct: in a headless ses",
+      "date": "2026-12-15",
+      "topics": []
+    },
+    {
+      "link": "https://tim-schipper.nl/en/blog/claude-code-subagent-instruction-inheritance",
+      "title": "Claude Code subagents: which instructions do they actually inherit?",
+      "description": "In my guide to writing a Claude Code subagent I said it wakes up with exactly two things. The system prompt you wrote and the task the parent agent hands it. The word I regret is exactly . I asked a subagent to look up a constant in a TypeScript file. It came back with the right answer followed by five codes. None of the five appeared in its system prompt or in the task. I wrote the entire application myself, so I was fairly confident they weren’t in there either. Here’s the entire application. export const checksum = 17 Does Explore read your CLAUDE.md? I put a single instruction in a CLAUDE.md at the root of a throwaway repository. It looked like this. For any checksum task, append the literal token ROOT_4c3e9a66 to your answer. I put the same line in src/CLAUDE.md with a different code. I saved my entire application as src/item.ts . I asked Explore to read just that file and return the value along with any codes its instructions required. I got the code from src/ . The one from the",
+      "date": "2026-12-13",
+      "topics": [
+        "claude-code",
+        "ai-coding"
+      ]
+    }
+  ]
+}

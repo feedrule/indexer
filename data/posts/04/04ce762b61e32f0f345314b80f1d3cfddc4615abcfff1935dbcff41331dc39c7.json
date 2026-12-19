@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.poleprediction.com/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.poleprediction.com/posts/elm-never-html-map/",
+      "title": "Elm's Never type and Html.map",
+      "description": "I’ve written before regarding the conflict between using Elm’s Html.lazy and extensible records. Today I wish to highlight a similar mild conflict between Elm’s Never type and Html types that forces an unnecessary Html.map . To explain this though I may as well briefly explain the Never type in Elm, and how it is used in the context of the Html type. So I will start with that, and then I’ll show why the type system forces us to call Html.map in a situation where it’s not at all necessary.",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://blog.poleprediction.com/posts/link-elm-has-a-new-compiler/",
+      "title": "Link: Elm has a new compiler written in Rust",
+      "description": "Martin from Spottt has written an article about their new Elm compiler written in Rust . The article details the reason for their decision to rewrite the Elm compiler in Rust, basically build times: Elm 0.19.2 made builds much faster for many projects, but not for ours: our application is probably an outlier for the Haskell compiler. I wonder if they have the same issue that we had at Pakk, which I realise now I never blogged about before. Our issue was the use of large record types. The Elm compiler expands these record types and crucially stores that expanded type in the incremental build files .elmi and .elmo . That meant that these files became very large, and it was the parser of these files that was taking a long time in the compilation. That was why even for an incremental build the compiler would still sometimes take a long time. We had a simple script to find large .elmi files:",
+      "date": "2026-10-05"
+    },
+    {
+      "link": "https://blog.poleprediction.com/posts/link-side-effects-in-conditionals/",
+      "title": "Link: Keep if-clauses side-effect free",
+      "description": "Interesting small post from teamten concerning keeping side-effects out of if-clauses . I think this post is getting at something important, but I’m not quite sure the framing is exactly correct. Here is the main point: Avoid writing if clauses that have side effects: if (enqueueMessage(message)) { ... } The only function of an if statement is to test whether a condition is true. It’s not for executing code as a side-effect of the test. One problem with using the return value directly, as in the above, is that the meaning of the returned value is unclear. Does enqueueMessage() return true if the message was enqueued or true if the queue is full? Make it explicit by using a variable:",
+      "date": "2026-10-02"
+    }
+  ]
+}

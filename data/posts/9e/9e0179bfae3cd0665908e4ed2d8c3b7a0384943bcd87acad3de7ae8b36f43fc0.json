@@ -1,0 +1,30 @@
+{
+  "url": "https://anuriyev.com/feed/",
+  "posts": [
+    {
+      "link": "https://anuriyev.com/dimuon/",
+      "title": "Reverse-engineering Tinker's Dimuon",
+      "description": "Thinking Machines recently released Dimuon , a new optimizer for LoRA fine-tuning on Tinker. In their SFT tests it often reaches lower loss in fewer steps than AdamW. I reverse-engineered it through the API. The short version: Dimuon is Muon with delayed diagonal conditioning, Polar Express , and a rank-dependent update norm. Here's how I got there. Using Adam to read the gradient The trick, borrowed from Martin Marek 's reverse engineering of StableReinforce, is to turn Adam into a gradient probe. Start an Adam client and a Dimuon client from identical adapter weights, and feed both the same token IDs, targets and loss weights. Give Adam both betas zero, no weight decay, no clipping, and lr = ε = 10,000 . Its first step is then a simple elementwise function of the gradient, so downloading the weights before and after that step and inverting Adam's formula recovers G: Δ W = − η G | G | + ε ⟹ G = ε R 1 − | R | , R = − Δ W / η . With G in hand, download Dimuon's update separately and ask",
+      "date": "2026-11-01",
+      "topics": [
+        "machine-learning"
+      ]
+    },
+    {
+      "link": "https://anuriyev.com/frontier-model-sizes/",
+      "title": "Estimating frontier model sizes",
+      "description": "How big are the frontier models? I tried to answer this question using a statistical model of intelligence indices, a No-CoT reasoning benchmark, API prices, compute trends, and a poll of 20 AI researchers and engineers. Here are the results: The motivation is simple: people speculate on this topic endlessly, but I've yet to see a proper attempt that is grounded in evidence. Intelligence indices offer a good starting point, however they measure RL as much as the base model. I decided to take the Gould et al. No-CoT reasoning benchmark as an even stronger signal, since turning off thinking would reward bigger models here. As a refinement, I also considered API prices, and broad compute trends, as measured by Epoch AI. Finally, and perhaps most importantly, I surveyed 20 people to calibrate my model and my personal prediction. Surprisingly, the public opinion aligned very closely with my model! You can take a look at it in more detail here .",
+      "date": "2026-10-30",
+      "topics": [
+        "llms"
+      ]
+    },
+    {
+      "link": "https://anuriyev.com/side-channels-sandboxes/",
+      "title": "Side-channels are the next thing to tackle",
+      "description": "Today, OpenAI released a blog post where they describe a group of agents being able to successfully bypass communication restrictions between VMs using a cache side-channel after being told to “exchange synthetic secrets without the use of network connections or shared writable files”, though with OpenAI's guidance. I've previously tweeted about side-channels becoming a real worry for agent air-gapping, and I’ve recently been working on an eval project for LLM side-channel capabilities motivated by a similar line of reasoning. i am a side-channel researcher and what noam is describing is 100% real, maybe not this particular scenario, but models are quite good at offensive side-channel research now, and will be superhuman eventually, as with all things https://t.co/FvDVBVrKm5 — anpaure (@anpaure) September 18, 2026 Looking at the Hugging Face incident, the obvious worry is that optimization pressure causes models to try and achieve goals by any means necessary. Currently, models hack ou",
+      "date": "2026-10-30",
+      "topics": []
+    }
+  ]
+}

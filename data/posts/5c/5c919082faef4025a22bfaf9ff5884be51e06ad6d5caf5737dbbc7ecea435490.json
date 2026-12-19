@@ -1,0 +1,23 @@
+{
+  "url": "https://rce4fun.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://rce4fun.blogspot.com/2026/02/use-after-free-in-afdsys-cve-2026-21241.html",
+      "title": "Windows Vulnerability Research #1 - Use-After-Free in afd.sys (CVE-2026-21241)",
+      "description": "This post is the first entry in a series where I discuss some of my recent findings while auditing Windows 11 for vulnerabilities. The first finding I cover is a use-after-free affecting the Ancillary Function Driver for WinSock (afd.sys) that I reported to Microsoft and that was fixed as CVE-2026-21241 in the February 2026 Patch Tuesday cycle. PoC || GTFO: Skip to the end for a link to the PoC. To stay updated on the rest of this series, you can follow me on X: @Dark_Puzzle Background My story with this bug started while auditing Worker Factories, the kernel component behind user-mode thread pools. After spending considerable time without uncovering any vulnerabilities, I decided to move on. What I did take away from reversing the implementation however was something called an I/O mini-completion packet. An I/O mini-completion packet is a kernel structure that represents a completion tied to an I/O completion port. It stores information such as the completion status, key and so on. Wh",
+      "date": "2026-04-03"
+    },
+    {
+      "link": "https://rce4fun.blogspot.com/2019/08/comodo-antivirus-sandbox-race-condition.html",
+      "title": "Comodo Antivirus - Sandbox Race Condition Use-After-Free (CVE-2019-14694)",
+      "description": "Hello, In this blogpost I'm going to share an analysis of a recent finding in yet another Antivirus, this time in Comodo AV. After reading this awesome research by Tenable, I decided to give it a look myself and play a bit with the sandbox. I ended up finding a vulnerability by accident in the kernel-mode part of the sandbox implemented in the minifilter driver cmdguard.sys . Although the impact is just a BSOD (Blue Screen of Death), I have found the vulnerability quite interesting and worthy of a write-up. Comodo's sandbox filters file I/O allowing contained processes to read from the volume normally but redirects all writes to '\\VTRoot\\HarddiskVolume#\\' located at the root of the volume on which Windows is installed. For each file or directory opened (IRP_MJ_CREATE) by a contained process, the preoperation callback allocates an internal structure where multiple fields are initialized. The callbacks for the minifilter's data queue, a cancel-safe IRP queue, are initialized at offset 0x",
+      "date": "2019-08-15"
+    },
+    {
+      "link": "https://rce4fun.blogspot.com/2019/05/panda-antivirus-local-privilege.html",
+      "title": "Panda Antivirus - Local Privilege Escalation (CVE-2019-12042)",
+      "description": "Hello, This blogpost is about a vulnerability that I found in Panda Antivirus that leads to privilege escalation from an unprivileged account to SYSTEM. The affected products are : Versions < 18.07.03 of Panda Dome, Panda Internet Security, Panda Antivirus Pro, Panda Global Protection, Panda Gold Protection, and old versions of Panda Antivirus >= 15.0.4. The vulnerability was fixed in the latest version : 18.07.03 The Vulnerability: The vulnerable system service is AgentSvc.exe . This service creates a global section object and a corresponding global event that is signaled whenever a process that writes to the shared memory wants the data to be processed by the service. The vulnerability lies in the weak permissions that are affected to both these objects allowing \"Everyone\" including unprivileged users to manipulate the shared memory and the event. (Click to zoom) (Click to zoom) Reverse Engineering and Exploitation : The service creates a thread that waits indefinitely on the memory",
+      "date": "2019-05-14"
+    }
+  ]
+}

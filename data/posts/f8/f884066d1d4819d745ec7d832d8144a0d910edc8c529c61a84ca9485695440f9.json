@@ -1,0 +1,36 @@
+{
+  "url": "https://vegard.blog.engen.priv.no/?feed=rss2",
+  "posts": [
+    {
+      "link": "https://vegard.blog.engen.priv.no/?p=704",
+      "title": "CrowdSec Web Application Firewall – my next step to home lab security",
+      "description": "Running renovate updates and vulnerability scans and making sure my software stack is updated feels already pretty good. I also have a good firewall on the network layer. But there’s a different kind of firewall that’s quite popular, and that’s a layer7 firewall, on the application layer. And when it’s web applications we are talking about, the usual term is Web Application Firewall, short WAF. A WAF picks up the ball after the layer3 (network) firewall has done it’s job. The traffic is allowed on a general level, but there’s no guarantee that traffic isn’t attack traffic. Web Applications have bugs, and even though we try to patch them as fast as we can, there’s a few general type of attacks we can guard against. These are just some examples: SQL Injections and other failures of input sanization, These are tricks where you try to get the application to interpret the requests in a different way than intented, and treat the input as code. Guarding against this is often string matching,",
+      "date": "2026-12-14",
+      "topics": [
+        "firewalls",
+        "web-apps",
+        "security"
+      ]
+    },
+    {
+      "link": "https://vegard.blog.engen.priv.no/?p=701",
+      "title": "Stepping up the security game – vulnerability scans",
+      "description": "Keeping up with renovate PRs and reviewing and merging them often is a huge step in the right direction. However, sometimes it’s not truly enogh: Projects go unmaintained New versions of containers might not be built often enough for your taste Trusting someone else fully is never a good idea – verify is better! Running on kubernetes, we have the perfect environment to verify all we want, we can do things when new containers are merged, and we can run periodic jobs in the cluster that verifies all that we want. In my search for better security, I found Trivvy , It is an operator that can scan not only for vulnerabilities (CVEs), it can also catch a lot of bad security practises you might do when you set them up. Setting it up is actually a breeze, it’s just a matter of installing it as an application in my cluster. It has a helm chart, and there’s little you need to adjust to get it to work. I have focused on the vulnerability reports, but looking at the CRDs it provides, it’s obvious",
+      "date": "2026-12-12",
+      "topics": [
+        "containers",
+        "kubernetes"
+      ]
+    },
+    {
+      "link": "https://vegard.blog.engen.priv.no/?p=688",
+      "title": "A mesh VPN with tailscale and headscale",
+      "description": "Tailscale has been on my radar for long, but being on a self-hosted journey, I have intentionally tried limiting my reliance on external services. I was not aware that there exists an open source server, Headscale , I could self-host. The client, Tailscale, is not open source, but at least I can run it towards my own service. What is tailscale? Tailscale can be used for a lot of things. In essence, it’s a service that lets devices run dedicated Wireguard VPNs between each other. And with a control component, in my case Headscale, I can form a mesh network between my devices: My kubernetes cluster with a dedicated routing in-cluster tailscale. The node itself. My home computer(s) My cell phone My VPS at Linode …and sometimes, my work computer (which your company may or may not let you do) As headscale supports OIDC, I of course use Keycloak as my identiy provider. How I use Tailscale and Headscale I run headscale as normal POD in Kubernetes. There is a web-ingress, which is basically us",
+      "date": "2026-12-12",
+      "topics": [
+        "tailscale",
+        "vpn"
+      ]
+    }
+  ]
+}

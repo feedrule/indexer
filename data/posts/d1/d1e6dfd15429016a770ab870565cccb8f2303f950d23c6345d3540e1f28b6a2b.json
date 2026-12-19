@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.cubieserver.de/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.cubieserver.de/2026/troubleshooting-too-many-open-files-errors-in-my-homelab/",
+      "title": "Troubleshooting too many open files errors in my homelab",
+      "description": "Recently I started seeing error messages like the following whenever tailing (following) Kubernetes pod logs in my k3s homelab: 1 failed to create fsnotify watcher: too many open files These errors are not just happening inside the Kubernetes environment, but also when I directly SSH onto the host and execute commands, such as: 1 2 3 4 5 6 $ journalctl -fu ssh Insufficient watch descriptors available. Reverting to -n. Feb 16 20:48:01 hp-prodesk-g4 systemd [ 1 ] : Starting ssh.service - OpenBSD Secure Shell server... Feb 16 20:48:01 hp-prodesk-g4 sshd [ 665 ] : Server listening on 0.0.0.0 port 22. Feb 16 20:48:01 hp-prodesk-g4 sshd [ 665 ] : Server listening on :: port 22. Feb 16 20:48:01 hp-prodesk-g4 systemd [ 1 ] : Started ssh.service - OpenBSD Secure Shell server. While I’m running a fairly dense homelab (hosting a lot of different services and containers on the same machine), I was still a bit surprised to see these error messages, especially since they also occur outside of pods a",
+      "date": "2026-02-20"
+    },
+    {
+      "link": "https://blog.cubieserver.de/2025/reducing-heat-and-noise-of-my-homelab-mini-pc/",
+      "title": "Reducing heat and noise of my homelab mini PC",
+      "description": "Recently, the machine which I’m using for selfhosting various services at home has been getting increasingly noisy. This was starting to be annoying since HP Prodesk G4 is located in my living room as this happens to be the most convenient spot because it’s right next to the Internet router. Especially given the fact that the fan inside this machine is tiny (it’s essentially a standard laptop fan) and therefore makes a high pitched sound when it’s spins at high RPMs. While I have certainly increased the total amount of services I run on this machine, the overall CPU load did not seem to be any higher, i.e. it did not explain the need additional noise. I decided to order some thermal paste online and open the machine up to seee what’s going on (important: first do step 1, then step 2). I was expecting to maybe find old and dry thermal paste under the CPU heat sink, given the fact that I have been running this small device continuously for several years at this point. However, what I fou",
+      "date": "2025-11-15"
+    },
+    {
+      "link": "https://blog.cubieserver.de/2025/using-openshift-oauth-for-grafana-authentication/",
+      "title": "Using OpenShift OAuth for Grafana Authentication",
+      "description": "A common frustration among system administrators is user management: when I spin up a new tool in my cluster, the last thing I want to do is manage a separate set of credentials, or worse, hand out a single admin password for something like Grafana. I just want my users to log in with their existing cluster accounts. You can go the route of configuring Grafana’s generic OAuth2 integration , but I’ve found that to be a bit fiddly. You have to create an OAuth client manually, manage client secrets, and keep all the redirect URLs and discovery endpoints in sync. A cleaner solution is using OpenShift’s built-in oauth-proxy . This proxy sits in front of the Grafana application, intercepts requests, redirects users to the OpenShift login page, and then, upon successful login, passes their identity to Grafana. This post is a hands-on guide to setting this up. It’s the method I now use for a variety of internal apps that need protection and authentication. The general setup is not specific to",
+      "date": "2025-11-11"
+    }
+  ]
+}

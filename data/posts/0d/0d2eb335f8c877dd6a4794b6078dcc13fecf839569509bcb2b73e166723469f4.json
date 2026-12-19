@@ -1,0 +1,23 @@
+{
+  "url": "https://www.someodd.zip/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "4-ch over Gopher",
+      "description": "I wrote a tiny open source 4-ch.net viewer that runs over Gopher . The interesting part is the format. It uses my gopher applet style: a README that is also a literate Haskell script . You run it directly: ./4_ch.md No build system. No framework. Just runghc . Writing it this way felt like a strange inversion of TDD. Instead of tests, the README comes first. The code exists to obey the explanation. “README-driven design.” This works especially well for: small scripts teaching Haskell self-documenting infrastructure It breaks down for large systems. That is a feature. The applet plugs straight into Venusia , speaks RFC 1436 natively, and keeps dependencies close to zero. A 2000s textboard, viewed like its the 90s, implemented like a literate essay. Live here: gopher://gopher.someodd.zip:70/1/gateway/4_ch Source: https://github.com/someodd/small-gopher-applets/blob/master/4_ch.md Original content in gopherspace: gopher://gopher.someodd.zip:70/0/phlog/4_ch.gopher.txt",
+      "date": "2026-01-25"
+    },
+    {
+      "link": null,
+      "title": "The Missing Link in My TLS Chain",
+      "description": "I lost a few hours today to what looked like a cursed, haunted networking bug. Some people could reach https://gopher.someodd.zip just fine. Others got: “unable to get local issuer certificate” “unable to verify the first certificate” or Firefox HSTS hard failures. At first it smelled like DNS. Then IPv6. Then routers. Then ghosts. But the truth was smaller and more embarrassing. I was serving the wrong certificate file. Let’s Encrypt gives you four files: cert.pem - your site’s leaf certificate chain.pem - the intermediate CA (Lets Encrypt E7, etc) fullchain.pem - cert.pem + chain.pem together privkey.pem - your private key I had nginx configured to serve: cert.pem instead of: fullchain.pem Browsers usually fetch missing intermediates from the web, so most people never noticed. But strict TLS clients (curl, openssl, some bots, some browsers in certain modes) do not do that. They saw: “issued by Lets Encrypt E7” but were not given the E7 certificate so they could not build a trust chai",
+      "date": "2026-01-25"
+    },
+    {
+      "link": null,
+      "title": "ChatGopherPT: talking to LLMs over Gopher",
+      "description": "I’m the bastard who brought Chinese AI to the pre-web Internet. I wanted a way to talk to a language model that felt closer to a daemon than a platform. So I put ollama behind Gopher, using DeepSeek’s models. Available here: gopher://gopher.someodd.zip/1/gateway/ollama/list ChatGopherPT runs on my own server. It exposes local models as a plain text Gopher menu, accepts a prompt, and streams the reply line by line. Port 70 in, text out. That is the whole interface. There are no accounts to create and nothing to install beyond a Gopher client. There is no analytics pipeline, no consent banner, no invisible third party deciding how fast you get an answer. When it responds, it is because my machine did the work. Gopher keeps things honest. The protocol is small enough to understand fully. You can watch the traffic, reason about the behavior, and write a client in an afternoon. The result feels calm and legible. I like that this works from a terminal. I like that it works from Lynx. I like",
+      "date": "2026-01-20"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://rob-blinsinger-blog.pages.dev/feed.rss",
+  "posts": [
+    {
+      "link": "https://rob-blinsinger.dev/CLAUDE",
+      "title": "Blog — VitePress",
+      "description": "Blog — VitePress Visual QA for CSS / Layout Changes Any change to CSS, layout, or UI components must be validated visually before considering the task complete. Do not just screenshot and eyeball — run the programmatic overflow check at each viewport. Start the dev server with npx vitepress dev before testing. Viewports to test Mobile S : 320×568 (smallest device still in use — catches overflow) Mobile : 375×812 (most common iPhone size) Mobile L : 428×926 (large phones — iPhone Pro Max, big Androids) Tablet : 768×1024 (iPad — right at the max-width: 768px breakpoint) Desktop : 1440×900 (standard laptop) Validation steps (at each viewport) Resize browser with Playwright ( browser_resize ). Navigate to the affected page. Wait for content to load, then run this overflow check via browser_evaluate : js () => { const docWidth = document.documentElement.clientWidth; const overflows = []; document. querySelectorAll ( '*' ). forEach ( el => { if (el. closest ( '[style*=\"overflow\"]' )) return",
+      "date": "2026-03-28"
+    },
+    {
+      "link": "https://rob-blinsinger.dev/posts/2026-03-09-querying-a-lot-of-data-real-quick",
+      "title": "Querying a lot of data real quick",
+      "description": "Querying a lot of data real quick As discussed in AI Agents and Applesauce , I've been passively working on a recipe search engine for the past several years. The idea is simple: people should be able to discover recipes by any attribute: Nutrient information Categories and lifestyle Preparation Everyone's lifestyle has different dietary wants or needs. The primary focus of Foodie is to allow people easy access to that information. While the idea is simple, the implementation less so. The term \"search engine\" has an upfront and unsaid requirement, searching needs to be fast. Like blazing fast. To do this, I made a few upfront decisions: Cloudflare Workers for the API. Workers run on Cloudflare's edge network — execution is in the data center closest to the user, not in a single region. Cold start times are very fast and the free tier is extremely generous. PostgreSQL for data storage. It has been discussed to death that all you need is Postgres . GIN indexes, array columns, window func",
+      "date": "2026-03-09"
+    },
+    {
+      "link": "https://rob-blinsinger.dev/posts/2026-02-22-parsing-recipe-ingredients",
+      "title": "AI Agents and Applesauce",
+      "description": "AI Agents and Applesauce I’ve been passively working on a recipe search engine over the past few years (code named Foodie) which has led me into all sorts of interesting sub-problems. One of those areas is parsing ingredient labels and calculating accurate nutrition information. At the surface this sounds straightforward. A common label I use is 1/3 cup applesauce . A human being will be able to say: the food is applesauce the measurement is 1/3 cup Even this simple example has issues when trying to parse programmatically. For example: 1/3 may be represented different ways in different recipes, e.g. 1/3 , .333 , and \"One third\" Applesauce , applesauce , and APPLESAUCE are all equally valid and all equally found in the wild I’ve gone through multiple revisions of ingredient parsing — naive regex, rules matching, and all the way to an ML pipeline using PyTorch. Each solution worked some of the time but had noticeable functionality gaps. In a surprise to no one, LLMs (or as my children sa",
+      "date": "2026-02-22"
+    }
+  ]
+}

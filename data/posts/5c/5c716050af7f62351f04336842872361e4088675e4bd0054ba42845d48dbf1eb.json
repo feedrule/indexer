@@ -1,0 +1,23 @@
+{
+  "url": "https://uvdn7.github.io/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Altoids Project",
+      "description": "My 12-year-old son and I spent about two months on, what we call, the Altoids project. Here is the final product ( video ): It all started when I took him to MIT Swapfest for the first time. We saw an assembled robot from a couple’s booth; later we learned that it was from a kit . It was built by their daughter many years ago. After realizing I had come with my son, they gave us the robot for free. We also picked up a used ThinkPad laptop at a very reasonable price, which we used for the project. As any curious mind would, we disassembled the robot. Noticing that we were missing the control, we wanted to see which parts we could reuse. We took the 128x64 display off. But we couldn’t find the pinout for the display. We tried using AI, but it hallucinated so badly that it gave us a 20-pin pinout when the display only has 10 pins. After hours of searching around, we found the exact schematic posted on Arduino’s forum by a stranger on the Internet. God bless him. With the pinout, we finall",
+      "date": "2026-10-31"
+    },
+    {
+      "link": null,
+      "title": "Atomic Queue",
+      "description": "This post is about folly ’s AtomicQueue . It is a lock-free MPSC(multiple-producer-single-consumer) queue that only wakes up the consumer when necessary. It is mainly used as the notification queue for folly::EventBase , as a way to pass work from external threads to be executed on the EventBase thread. In this context, the EventBase is the consumer, and it always runs on the same thread. There can be many producers requesting work to be done inside the EventBase. The main loop of folly::EventBase basically does two things Call libevent’s event_base_loop() and block on epoll_wait if there are no pending tasks to be executed. If some event handlers are ready, the callbacks are executed inline (in event_base_loop() ). The callbacks can schedule more work to be done on the EventBase and they are called LoopCallbacks. Execute various tasks (drain the notification queue, aka external tasks, and loop callbacks, aka internal tasks). If the EventBase is blocked on epoll when someone adds a tas",
+      "date": "2026-04-29"
+    },
+    {
+      "link": null,
+      "title": "Integer Division in Bucketed Time Series",
+      "description": "This post is about a cool piece of integer math code in folly::BucketedTimeSeries . Context Folly, Facebook’s open-source C++ library, has a class template called folly::BucketedTimeSeries , which handles stats aggregation over a duration. For example, one might want to track the number of page views on a website over time. The user can have a BucketedTimeSeries for a minute worth of duration, split into 60 buckets. For each page view, we add 1 to the time series. The time-series keeps track of the total number of page views in 60 one-second buckets. If two counter bumps happen within the same bucket, they will be aggregated inside the same bucket. As time moves forward, the time series serves as a rolling window with stats collected in the last minute. First Integer (Floor) Division To maintain this ring buffer of buckets, one needs to map a timestamp to an index into the ring buffer. The math is auto timeIntoCurrentCycle = ( time . time_since_epoch () % duration_ ); return timeIntoCu",
+      "date": "2025-07-11"
+    }
+  ]
+}

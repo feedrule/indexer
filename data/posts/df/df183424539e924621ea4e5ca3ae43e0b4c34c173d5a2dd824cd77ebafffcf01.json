@@ -1,0 +1,26 @@
+{
+  "url": "https://www.wellobserve.com/index.php?rss=en",
+  "posts": [
+    {
+      "link": "https://www.wellobserve.com/?post=20251106191222",
+      "title": "一种智能网格的结构",
+      "description": "一种智能网格的结构 这是从 该道具的三维制作 以及对造型原理的引出的研究。 （目前没有具体实现，但本文的描述在原理上可靠并且应当能够制作为独立程序） Catmull-Clark 细分平滑算法具有各向同性的特点，这使它适合许多灵活造型的场景，但不适应具有曲率变化率强变化以及各向异性曲率特征/需要指定曲率倾向的造型场景（例如制作倒角、在广域曲面上无损地切割边界、方圆形体融合处的特征）。 使用在概念上类似 T-Spline 算法的具有额外信息的网格拓扑结构可以解决这个问题。例如： 在广域曲面上切割边界而不影响曲率 建立一个单纯的 Catmull-Clark 形式网格曲面（无需布置为纵横格样式），可在现有边和面“上”标记需要切割和重链接的点，此时可以“删除”外面的网格，在计算标记点的确切位置时使用原细分极限面，因此这些新增点（以及相连接的增补面？）可以受控于原网格控制面而最终位置在原网格极限面。 在切割边界上进一步连接形状 这些新的标记点依赖于原网格，在挤出/连接新的几何对象时，插值算法一路回溯到最原始的依赖点，因此网格会（？）从原极限面开始过渡到新形状。 要基于现有的曲率制作新的形状/特征，软件应提供触发以表示现在的造型要么作为标记点（位于原网格的切割和删除），要么完全是新层的几何。对挤出等修改视具体情况考虑。 其它要点 这种方式会使得网格中的任何一个点都可能依赖多个不同造型层的网格，因此不容易并行计算，但由于用于限制曲率变化的额外几何数量减少，总计算量不应会高出 Catmull-Clark 太多。 这种结构仍然允许非常自由的网格编辑，以及在任何阶段（相对容易地）修改整体造型，因为实际用于规范曲率的点、线很少。这是由于“标记点”记录的信息是相对于其所在边两点或者所在面各点的权重，因此更改网格几何造型会导致上层跟随变化，额外的修改可以包括附加几何的重新调整，直线上现在会存在更少的点。 对于形状约束点本身，应可选记录为边两头点的权重，这样调整时主体边始终保持直线。 总的来说这意味着拥有相同视觉拓扑结构的网格不再保证曲率一致，因为其最终造型取决于可见拓扑结构以外的更多信息。这种网格数据结构中的点与点、边与边之间不是等价关系。 在 TinyShed 中实现基础的演示功能还需要完成的先导内容 应不再区分 Mesh 和 MMesh ， 只使用 MMesh 并改变其数据结构以适应智能拓",
+      "date": "2026-12-08",
+      "topics": []
+    },
+    {
+      "link": "https://www.wellobserve.com/?post=20211020225213",
+      "title": "Internet Neighbour",
+      "description": "Internet Neighbour 链接到互联网上其他有趣的角落。 https://stumbled.to/ ↗ 随机去网站 https://rmkit.dev/blog ↗ reMarkable app制作博客 Humanoid History ↗ https://e05.code.blog/ ↗ 宇航美术博客 https://webring.xxiivv.com/ ↗ https://ninfex.com/ ↗ 人工索引的搜索引擎 https://www.bikeexif.com/ ↗ 摩托车 https://tinytexashouses.com/ ↗ https://skyvector.com/ ↗ https://opengeofiction.net ↗ 虚构地图 http://stargazer2006.online.fr/index.htm ↗ https://www.aerospaceprojectsreview.com/ ↗ https://e05.code.blog/ ↗ https://subconscious.substack.com/ ↗ http://www.logobook.com ↗ https://lieu.cblgh.org/ ↗ 搜索xxiivv电话本 https://www.quintbuchholz.de/ ↗ Quint Buchholz https://www.tomaswatson.com/art ↗ Tomas Watson Edward Loxton Knight http://www.a320.at ↗ http://wakrec.blogspot.com/ ↗ arduino风琴等 https://www.jaredpike.art/ ↗ FoldnFly ↗ http://www.michieldb.nl/ ↗ Posy http://narf.pl/ ↗ https://nicolemclaughlin.com ↗ https://www.640by480.com/ ↗ https://uer.ca/ ↗ Urban Exploration Resource https://maps.nls.uk/geo/explore/ ↗ 比对历史地图 The Big Artist Opportunities Dir",
+      "date": "2026-12-07",
+      "topics": []
+    },
+    {
+      "link": "https://www.wellobserve.com/?post=20261124210335",
+      "title": "“吴表面”验证程序“沃得构”的情况 / 对“吴表面”及其操作工具研究的阶段记录（9）",
+      "description": "Situation report of \"Wu-Surface\" verification program \"WolfPad\" / Research progress report of \"Wu-Surface\" and its manipulation tool (9) Redesigned Evaluation Logic of Transition Faces As the main part of the plan outlined in the end of the previous month, the entire interpolation logic of transition faces was completely overhauled. Now the design allows: Interpolations between different layers. Interpolations between Layer borders and upper level geometry. No algorithm was implemented for curvature interpolation between regular borders, since it will further muddle visual representation, and the downstream use case and necessity of such a feature is currently unclear. Some extra infrastructures are added & modified to effectively achieve this new transition face interpolation algorithm. This includes custom data smooth interpolation infrastructures for vertices, edges and faces in QMesh ; a modified transition layer representation/identification and dependency logic; a new method to f",
+      "date": "2026-12-01",
+      "topics": []
+    }
+  ]
+}

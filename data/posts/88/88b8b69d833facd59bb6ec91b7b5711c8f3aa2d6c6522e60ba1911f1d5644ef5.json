@@ -1,0 +1,33 @@
+{
+  "url": "https://www.kuniga.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.kuniga.me/blog/2026/12/13/mst-profiling.html",
+      "title": "PGO Profiling and Maximum Spanning Trees",
+      "description": "One aspect I like about compilers and operating systems is that they often leverage non-trivial data structures and algorithms . And while they might not be as theoretically advanced as those one studies in theoretical computer science, they have broad real-world applications. Case in point, in our previous post about Profile-Guided Optimization , I learned that LLVM uses a maximum spanning tree to reduce the overhead of profiling the code. It wasn’t obvious to me how it works, so I wanted to spend some time understanding this better. In this post, we’ll study this problem. Control-Flow Graph We can model a program as a directed graph determined by control-flow instructions such as conditionals and loops. For the use case we’re considering, the scope of this graph is a function. Suppose we have: fn my_function () { let mut t = 0 ; for ( i = 0 ; valid ( i ) && i < n ; i ++ ) { t += work ( i ); } t } The generated CFG could look like this: flowchart TD ENTRY[\"t = 0; i = 0\"] --> VALID{\"va",
+      "date": "2026-12-13",
+      "topics": [
+        "compilers"
+      ]
+    },
+    {
+      "link": "https://www.kuniga.me/blog/2026/12/10/pgo.html",
+      "title": "Profile-Guided Optimization",
+      "description": "Profile-Guided Optimization or PGO is a technique compilers can use to collect runtime data to generate more efficient binaries. Using runtime data to guide compilation dates back to at least 1971 as seen in Donald Knuth’s paper An empirical study of FORTRAN programs . LLVM first shipped PGO components in March 2004. In this post I’d like to share my notes on PGO. Usage Using PGO is pretty simple. Suppose we have a binary main.rs . We can compile it to emit PGO data via -Cprofile-generate=<directory> , for example: rustc main.rs -O -Cprofile-generate = /tmp/pgo-data/ -o instrumented It will write the PGO data to /tmp/pgo-data when the binary ./instrumented runs. By default, PGO accumulates data in memory and flushes it to disk upon exit. It’s possible to call C APIs in the application to flush. We can merge multiple files into one with the tool llvm-profdata : llvm-profdata merge -o /tmp/pgo.profdata /tmp/pgo-data Then we can compile our binary using that data via -Cprofile-use=<filena",
+      "date": "2026-12-10",
+      "topics": [
+        "compilers"
+      ]
+    },
+    {
+      "link": "https://www.kuniga.me/blog/2026/12/05/learning-in-the-age-of-ai.html",
+      "title": "Learning in the age of AI",
+      "description": "In 2023, I decided to study the book Complex Analysis by Lars V. Ahlfors. It took me until last year to finish it, and I estimate it took me over 250 hours of dedicated time. In hindsight, despite enjoying learning stuff, this was a very inefficient use of my finite time. In this past year, I completely changed how I learn due to AI. In this post, I would like to reflect more on this topic. My Learning Style Despite my challenges with Ahlfors, I have historically found textbooks better for learning than lectures and videos. Live lectures are actually worse than videos because you can’t pause or rewind them. However, learning with AI is much, much easier than learning from textbooks, so it has fundamentally changed how I study. It actually predates the giant leaps from the past year: I started using ChatGPT to complement my learning, but only in recent months have I fully abandoned the old ways I used to study. Nowadays, I exclusively learn by asking ChatGPT to provide an overview of a",
+      "date": "2026-12-05",
+      "topics": [
+        "learning",
+        "ai-in-education"
+      ]
+    }
+  ]
+}

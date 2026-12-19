@@ -1,0 +1,30 @@
+{
+  "url": "https://tauraamui.site/feed.xml",
+  "posts": [
+    {
+      "link": "https://tauraamui.site/blog/tsv-a-tour-with-real-footage",
+      "title": "TSV: a tour, with real footage",
+      "description": "Every NVR I've come across, the open source ones anyway (Frigate, ZoneMinder, Shinobi, Moonfire), is built the same way. The video goes in one place, and everything it knows about the video, what happened and when, goes in a database somewhere else. TSV doesn't have a database at all. The events live inside the video file itself, in the same file as the footage they point at. I've looked pretty hard and I couldn't find another NVR that works like this. The closest thing is the big closed boxes, Hikvision's recorders for example use their own on-disk format with an index built into it, but that's their own private format that nothing else can read, it's not something you can open up and build on. So as far as I can tell TSV is the first of its kind, or at the very least the first one you can actually look inside. And it turns out doing it this way gets you a surprising amount for free. There's no database to drift out of step with the files, deleting or copying an hour takes its events",
+      "date": "2026-12-11",
+      "topics": [
+        "videos"
+      ]
+    },
+    {
+      "link": "https://tauraamui.site/blog/why-i-wrote-my-own-cctv-format",
+      "title": "Why I wrote my own CCTV format",
+      "description": "I have a camera on my drive. What I want from it is simple: \"show me every car today\", quickly, from a box that does other things too. Every NVR I tried answers that question in two steps. Events sit in a database, footage sits in a pile of segment files, and every search is a database query followed by a hunt for the right segment and a seek to the right moment. So I wrote TSV, a container where the events and the video share the same file. One file per camera per hour Each file starts with a fixed 64 KiB search region: a header, a directory of the hour's chunks, and a table of up to 1,280 events. The camera's H.264 follows exactly as it arrived, in chunks of about a minute. Each chunk starts on a keyframe and carries its own keyframe index. An event entry doesn't store \"16:15:45\". It stores the byte offset of the keyframe to start playing from, in the same file. A search reads 64 KiB per hour and returns positions, not timestamps. Finding every person seen today reads half a megabyte",
+      "date": "2026-12-05",
+      "topics": [
+        "videos"
+      ]
+    },
+    {
+      "link": "https://tauraamui.site/blog/minecraft-prism-rollback-bug",
+      "title": "When rollback brings the blocks back",
+      "description": "I run a small Minecraft server for my family. Like a lot of server owners, I use Prism to log every block change and roll back griefing and accidents. The command I use most is something like this: /pr rollback since:10m p:tauraamui r:100 That means \"undo everything this player did in the last ten minutes, within 100 blocks of me.\" I'd always assumed this put the area back how it was. Yesterday I found out it doesn't, at least not always. The symptom I'd been building a few test blocks of red nether brick, placing some and breaking them again. Then I rolled the area back. The spots where I'd placed and then broken a block filled back up with red nether brick. Those spots had been air before I started, so a rollback should have left them as air. What the log actually says Prism keeps a separate entry for every action. Each entry records what the block became and what it replaced. I opened Prism's SQLite database and looked at one of those spots, at (-361, 105, 77): time action block rep",
+      "date": "2026-11-06",
+      "topics": []
+    }
+  ]
+}

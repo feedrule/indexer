@@ -1,0 +1,33 @@
+{
+  "url": "https://techmytalk.com/feed/",
+  "posts": [
+    {
+      "link": "https://techmytalk.com/2026/11/17/how-to-choose-chunk-sizes-and-rank-retrieved-chunks/",
+      "title": "How to Choose Chunk Sizes and Rank Retrieved Chunks",
+      "description": "In the last post I said: retrieve first, then generate. A reader asked the obvious next question — how do you choose the chunk size, and how do you decide which retrieved chunks actually reach the model? This post is the answer I promised. There is no single right chunk size. There is a default that works, a way to tell when it is wrong, and a ranking step that matters more than most people think. Why chunk size matters Chunking is the step where your documents get cut into pieces, each piece gets embedded, and those embeddings become what the retriever searches. Get the cut wrong and the best embedding model in the world cannot save you — the right passage is either split across two chunks, or buried inside a chunk about something else. Two failure modes, and they pull in opposite directions: Too small. A 64-token chunk is precise, but it has no context. “The company’s revenue grew by 3% over the previous quarter” is useless as a chunk — which company, which quarter? The retriever fin",
+      "date": "2026-11-17",
+      "topics": [
+        "file-sizes"
+      ]
+    },
+    {
+      "link": "https://techmytalk.com/2026/11/16/hybrid-search-reranking-the-production-default-for-rag/",
+      "title": "Hybrid Search + Reranking: the Production Default for RAG",
+      "description": "In the first post, I introduced retrieval-augmented generation: retrieve first, then generate. That works well until retrieval itself becomes the bottleneck. In production, the most common failure is not the language model. It is the retriever returning the wrong passages, or missing the right one entirely. This post is about the retrieval pipeline most production RAG systems actually run: keyword search and vector search side by side, fused with Reciprocal Rank Fusion, then reranked with a cross-encoder. The idea is straightforward. No single retrieval method is good at everything. Keyword search is precise but brittle. Vector search is broad but misses exact identifiers. Running both, and letting a reranker order the survivors, covers each method’s weakness. The rest of this post walks through each stage in order, what it costs, and when it does not help. The problem: two kinds of queries Every RAG corpus gets two kinds of questions, and each kind breaks a different retriever. The fi",
+      "date": "2026-11-16",
+      "topics": [
+        "search"
+      ]
+    },
+    {
+      "link": "https://techmytalk.com/2026/11/13/what-is-rag-a-practical-introduction-for-engineers/",
+      "title": "What is RAG? A Practical Introduction for Engineers",
+      "description": "After a long break, I am writing again on TechMyTalk — this time about the technology I work on every day: Retrieval-Augmented Generation, or RAG. What is RAG? A large language model (LLM) is good at language, but it does not know your company’s documents, your tickets, or your runbooks. RAG fixes that. Instead of asking the model to answer from memory alone, you first retrieve the relevant documents, then give them to the model along with the question. The model answers from your documents, not from what it happened to learn in training. In short: retrieve first, then generate. The three steps Index — Split your documents into chunks, turn each chunk into a vector embedding, and store them in a vector database such as Elasticsearch. Retrieve — Turn the user’s question into the same kind of embedding, search for the closest chunks, and rank them. A hybrid search — keyword (BM25) plus vector (kNN) — usually works better than either alone. Generate — Send the question plus the top retrie",
+      "date": "2026-11-13",
+      "topics": [
+        "search",
+        "llms"
+      ]
+    }
+  ]
+}

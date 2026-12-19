@@ -1,0 +1,31 @@
+{
+  "url": "https://acassis.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://acassis.wordpress.com/2026/12/17/using-the-siemens-logo-soft-comfort-on-linux/",
+      "title": "Using the Siemens LOGO! Soft Comfort on Linux",
+      "description": "I’m developing a project where I need to use a Siemens LOGO! PLC. Fortunately Siemens has support to Linux, but they don’t make your life easier anyway. First there is not FULL installation easily available, they assume everybody will get it when buying the PLC. Fortunately I found a file from plctop on Google Drive with the FULL installation: https://plctop.com/download-logo-soft-comfort-v8-4-google-drive/#google_vignette although it is for Windows, first I installed it using wine and the just copied the ~/.wine/c_drive/Program Files/Siemens/SoftComfort_V7/ to my ~/Simens/SoftComfort_V7, after that the Setup.bin for Siemens LOGO! V8.4 Upgrade accepted to be installed (seems like it just check if a .jar file exists). Then after trying to define my PLC at Tools -> Select Hardware I got this error message: According to Claude the issue is because Siemens developed it only for Suse Linux, then we need to fix it for Debian and other Linux. First find your network interface name ip -br link",
+      "date": "2026-12-17",
+      "topics": [
+        "logos",
+        "linux"
+      ]
+    },
+    {
+      "link": "https://acassis.wordpress.com/2026/11/15/my-computer-crashed-and-intel-gpu-was-the-guilt/",
+      "title": "My computer crashed and Intel GPU was the guilt",
+      "description": "After restart I asked Claude to analyze the root cause of the crash, here we go: Root cause: the Intel graphics chip froze, not gitk or the repository What the log shows (the boot that ended at 09:54 today): 09:53:58 i915: Resetting rcs0 for preemption time out 09:53:58 i915: *ERROR* GT0: rcs0 reset request timed out 09:53:58 i915: GPU HANG: ecode 12:1:87d7fef6, in Xorg [1828] 09:54:10 Fence expiration time out ... Xorg 09:54:19 i915: Resetting chip for stopped heartbeat on rcs0 09:54:19 i915: *ERROR* GT0: rcs0 reset request timed out (x4) I noticed that it happened when I ran gitk to see the commits of git repository and here is the explanation: Why gitk sets it off: - Your desktop is an X11 session (\"Ubuntu on Xorg\"). Xorg drives the Intel chip with the modesetting driver and glamor acceleration, and NVIDIA runs only as a PRIME secondary GPU. - gitk is a Tk program. Tk draws its graph lines and anti-aliased text through XRender, and glamor turns those into GPU commands that run insid",
+      "date": "2026-11-15",
+      "topics": [
+        "hardware-troubleshooting"
+      ]
+    },
+    {
+      "link": "https://acassis.wordpress.com/2026/11/04/entendendo-um-pouco-mais-sobre-solda-eletrodo/",
+      "title": "Entendendo um pouco mais sobre solda eletrodo",
+      "description": "Como o eletrodo funciona O eletrodo tem uma alma metálica (o arame que vira metal de adição) e um revestimento (fluxo). Ao queimar, o revestimento estabiliza o arco, gera gases que protegem a poça do ar, forma a escória que cobre e protege o cordão enquanto ele esfria, e pode adicionar elementos de liga ou pó de ferro. O tipo de revestimento é o que mais define o comportamento do eletrodo. Lendo a classificação AWS (ex.: E6013) “NK68” é a designação comercial do fabricante. O que importa tecnicamente é a classificação AWS A5.1 (aços carbono): E 60 1 3 . E indica eletrodo revestido. 60 é a resistência à tração mínima do metal depositado, em ksi: 60 ksi ≈ 420 MPa. Um E70xx tem 70 ksi ≈ 490 MPa. 1 é a posição de soldagem. 1 significa todas as posições, 2 significa plana e filete horizontal, e 4 significa todas as posições com a vertical descendente. 3 é o último dígito. Ele indica o tipo de revestimento e a corrente aceita: Final Exemplo Revestimento Corrente Característica 0 E6010 Celuló",
+      "date": "2026-11-04",
+      "topics": []
+    }
+  ]
+}

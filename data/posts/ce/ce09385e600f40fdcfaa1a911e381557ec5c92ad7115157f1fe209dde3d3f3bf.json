@@ -1,0 +1,23 @@
+{
+  "url": "https://jpountz.github.io/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "An ode to self-optimizing query plans",
+      "description": "Common wisdom is that databases should make decisions at the query planning stage and then hand over the plan to a dumb executor. This has several nice properties. Separation of concerns helps each tool focus on one thing and do it right: computing the cheapest possible plan in the planner, and squeezing the best efficiency out of the hardware in the executor. It’s easy to introspect how the database evaluates a query by simply looking at the produced plan. It’s easier to decompose complex queries into reusable building blocks. And more. But making the right decision up front is hard. Cost models help us compare plans, but they rely on simplifications: they may evaluate I/O costs and ignore CPU costs, they may assume that filter selectivity is uniform across the dataset, or that the various conjuncts of an And filter are not correlated. Sometimes we use thresholds and weights tuned on a representative set of queries. There are many reasons why a planner may not always make the optimal",
+      "date": "2026-06-04"
+    },
+    {
+      "link": null,
+      "title": "Why databases store their data differently",
+      "description": "I was recently chatting with a friend about database architecture, and why, for instance, OLTP databases and search engines are implemented very differently. This friend is familiar with computer science concepts, but not with database internals, so I tried to make the explanation as simple as I could. This post is an expanded version of the discussion we had. I focused on the storage layer, which is arguably the most distinctive implementation detail of a database, and shared my mental model of how databases store their data. The storage layer needs to lay out the data with two major constraints: data must be updatable, data must be searchable. Let’s review a few options. A: Search tree A natural strategy for making data searchable is to store it in a sorted data structure. A tree such as a binary search tree is a good starting point: it can answer point and range queries efficiently, and also support updates. Here is an example tree that maps a few numbers to their remainder when div",
+      "date": "2026-04-19"
+    },
+    {
+      "link": null,
+      "title": "Vectorized evaluation of disjunctive queries",
+      "description": "In a previous blog post , I explained how Lucene significantly improved query evaluation efficiency by migrating to a vectorized execution model, and described the algorithm that Lucene uses to evaluate conjunctive queries. In this blog post, I’ll describe the algorithm that Lucene uses to evaluate disjunctive queries, which is a bit more sophisticated. Block-max WAND (and its many variants) is the dominant query processing algorithm nowadays. If the metric you’re optimizing for is the number of times that you advance any underlying iterator, then it is the best algorithm. However, WAND also comes with overhead: everytime an underlying postings iterator is advanced, the “pivot” doc ID, ie. the minimum doc ID which still has a chance of producing a score that is greater than the current top-k-th score, needs to be re-evaluated. In fact, after implementing block-max WAND, the Lucene project got several reports of queries that had become slower. Some of them were due to some cases not bei",
+      "date": "2025-10-11"
+    }
+  ]
+}

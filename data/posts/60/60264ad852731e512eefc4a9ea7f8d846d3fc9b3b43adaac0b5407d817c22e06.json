@@ -1,0 +1,23 @@
+{
+  "url": "https://jt-hill.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://jt-hill.com/you-dont-hate-python/",
+      "title": "You don't hate Python. You hate other people's Python.",
+      "description": "I apologize for using the forbidden sentence structure, but it’s true. If you haven’t written Python since like 2016, you might not have been paying attention to the ongoing engoodening of the language. In the last 5-10 years Python has matured from a scripting language appropriate short-lived glue code to a powerful, expressive, fully-featured language for Serious software engineering. The dark times Python 2 was bad. Enough ink has been spilled over this that we don’t have to relitigate the question here ( UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 ). It had to go for the language to have a future. And so you may remember the Python 2 to 3 migration as the most painful software update since Y2K: chaos and destruction, rivers of blood, bodies piled in the streets, etc. Even more than other languages, Python lives and dies by its ecosystem, so the library ecosystem was the real chokepoint: NumPy didn’t support 3 until 2010, Django until 2013, countless smaller libraries n",
+      "date": "2026-03-16"
+    },
+    {
+      "link": "https://jt-hill.com/dropping-decimal/",
+      "title": "Decimal is sometimes wrong",
+      "description": "Credkit is dropping its usage of the Python Decimal class. I thought it was the solution to all my problems, but it was not. Decimal is always right Every quant dev, financial data engineer, and fintech developer will learn early: never use floating point for money . The classic example gets trotted out in every intro CS course: >>> 0.1 + 0.2 0.30000000000000004 Whoops! You can imagine how that’s a problem. There are cautionary tales about trading systems accumulating factional penny rounding errors into significant discrepancies. If you are working on a Python codebase, you may be pointed to the Decimal class to solve this problem . >>> from decimal import Decimal >>> Decimal( \"0.1\" ) + Decimal( \"0.2\" ) Decimal( '0.3' ) So when I started building credkit, a Python library for credit modeling, I did the Responsible Thing and used Python’s Decimal type throughout. Exact arithmetic. No rounding errors. A Serious tool for Serious Professionals. That was a mistake. The Ecosystem Problem He",
+      "date": "2025-11-28"
+    },
+    {
+      "link": "https://jt-hill.com/introducing-credkit/",
+      "title": "Introducing Credkit",
+      "description": "I got tired of fighting with QuantLib to model simple mortgages. So I built something easier. The Problem QuantLib is great for complex derivatives. But for simple amortizing consumer loans it’s complete overkill. You spend more time wrestling with schedule builders and leg constructors than actually modeling the loan. These are relatively simple instruments, so they should be similarly simple to model The Solution from credkit import Loan, Money, InterestRate loan = Loan.mortgage( principal = Money.from_float( 300000.0 ), annual_rate = InterestRate.from_percent( 6.5 ), term_years = 30 , ) payment = loan.calculate_payment() # ~$1,896.20/month schedule = loan.generate_schedule() # Done. That’s it. No ceremony, no fighting with abstractions designed for exotic swaps. What You Get Domain-specific primitives: Money , InterestRate , Spread types that actually make sense Day count conventions, payment frequencies, business day calendars Full amortization support (level payment, level princip",
+      "date": "2025-10-12"
+    }
+  ]
+}

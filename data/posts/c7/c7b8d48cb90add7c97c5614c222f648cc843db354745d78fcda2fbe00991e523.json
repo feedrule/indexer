@@ -1,0 +1,23 @@
+{
+  "url": "https://r3verii.github.io/feed",
+  "posts": [
+    {
+      "link": "https://r3verii.github.io/cve/2026/10/16/symfony-cache-control-redos.html",
+      "title": "CVE-2026-108082: Symfony ReDoS. One request. Seconds of CPU",
+      "description": "TL;DR A regex in symfony/http-foundation goes into catastrophic backtracking (ReDoS) if you send it a header built on purpose. On its own it’s worth little, but you find it reachable by default, remotely, unauthenticated, on basically every version of Symfony from 2018 to today, and therefore on everything built on top of it: Laravel, Drupal and friends. A single GET can pin a core at 100% for several seconds. With a hundred-ish requests you can time out a lot of Laravel webapps. CVE-2026-108082 , CVSS 8.7. Fixed by updating symfony/http-foundation to 6.4.48 / 7.4.21 / 8.1.9 (not the first patch round). The story I wasn’t looking for this. I’d started poking at how the various proxies, web servers and frameworks parse the Accept-* headers, just to see if anything fell out of the way they handle them. What fell out was a different header, Cache-Control , and a function that tokenizes all of them. Honestly I didn’t think it deserved a post, it’s a trivial regex dos. But the interesting p",
+      "date": "2026-10-16"
+    },
+    {
+      "link": "https://r3verii.github.io/cve/2026/04/14/haproxy-h3-standalone-fin-smuggling.html",
+      "title": "HAProxy HTTP/3 -> HTTP/1 Desync: Cross-Protocol Smuggling via a Standalone QUIC FIN (CVE-2026-33555)",
+      "description": "TL;DR — A single QUIC STREAM frame with zero payload and the FIN bit set is enough to trick HAProxy into forwarding a Content-Length: N request with zero body bytes to the backend. The backend waits for N bytes that never come. The next user’s request on the same pooled TCP connection gets its first N bytes eaten as the missing body. Result: cross-user, cross-protocol HTTP request smuggling. CVE-2026-33555 . Affected: HAProxy 2.6 through 3.3.5 with USE_QUIC=1 . Fixed in 3.3.6 / 3.2.15 / 3.0.19 / 2.8.20 / 2.6.25. Table of contents 0. What this post is 1. Context 2. The networking foundation 2.1 TCP vs UDP sockets: what the kernel gives you 2.2 HTTP/1.1: one request at a time, per connection 2.3 HTTP/2: application-level multiplexing 2.4 The residual problem: transport-level HoL blocking 2.5 HTTP/3 / QUIC: streams at the transport layer 2.6 Why QUIC had to be on UDP 2.7 A QUIC packet on the wire 2.8 Offset: the tape metaphor 2.9 The FIN bit: one bit, wrong layer 3. The bug 3.1 From wire",
+      "date": "2026-04-14"
+    },
+    {
+      "link": "https://r3verii.github.io/cve/2026/02/27/nodejs-toctou.html",
+      "title": "The Forgotten Bug: How a Node.js Core Design Flaw Enables HTTP Request Splitting",
+      "description": "RESPONSIBLE DISCLOSURE NOTICE This vulnerability was reported to Node.js through their HackerOne program. The Node.js security team has assessed it and determined it is not a vulnerability under their current threat model . This paper is published to inform the ecosystem and help developers protect their applications. Table of Contents Prologue: A Bug That Won’t Die The 2018 Precedent: CVE-2018-12116 The Root Cause: Anatomy of the TOCTOU Walking Through the Source Code “Possible” fix for the root cause The Impact Spectrum: From Header Injection to Request Splitting The Ecosystem Audit: 7 Vulnerable Libraries Library-by-Library Deep Dive Libraries That Got It Right Live Demo Node.js Response: “Not a Vulnerability” Call to Arms 1. Prologue: A Bug That Won’t Die In 2018, a researcher discovered that Node.js’s http.request() would happily pass Unicode characters through to the wire, where latin1 encoding would truncate them into CRLF bytes — enabling HTTP Request Splitting. It was assigned",
+      "date": "2026-02-27"
+    }
+  ]
+}

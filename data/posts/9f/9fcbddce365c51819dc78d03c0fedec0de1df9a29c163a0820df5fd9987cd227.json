@@ -1,0 +1,23 @@
+{
+  "url": "https://finnvolkel.com/feed",
+  "posts": [
+    {
+      "link": "https://finnvolkel.com/triplox-log-2-incremental-queries-in-triplox",
+      "title": "Triplox Log 2 - Incremental queries in Triplox",
+      "description": "The current implementation of Triplox contains two query engines. One for standard Datalog queries and one for incremental Datalog queries. The post tries to give some insight into the state of incremental queries in Triplox and the problems and issues one encounters when trying to support many incremental queries at once. Think of an incremental query as computing changes to the result set of a standard query. A standard query delivers a result set at a given point in time $t$. Let us call the database at that time $DB_t$. A transaction creates a new database $DB_{t+1}$. An incremental query gives you the changes of the standard query between $DB_t$ and $DB_{t+1}$ from a given $t$ onwards (this is sometimes written as $\\Delta DB$). Consider the query: { :find [ ?name ?residence ] :where [[ ?p :person/name ?name ] [ ?p :person/residence ?residence ]]} It computes the name and the residence of a person. A standard result would be: [[ \"Ada Lovelace\" \"12 St. James's Square\" ] [ \"Alan Turi",
+      "date": "2026-11-25"
+    },
+    {
+      "link": "https://finnvolkel.com/triplox-log-1-introduction",
+      "title": "Triplox Log 1 - Introduction",
+      "description": "I am working on a Datalog database engine à la Datomic on top of object storage. The system is called Triplox (a portemanteau of Triple and Blocks). In an attempt to become a better communicator I decided to start a little log to explain some concepts in Triplox. The backbone of the engine is SlateDB , a key-value store on top of object-storage. Think of SlateDB as RocksDB on top of object-storage. Datomic is the main inspiration and the data model, transaction semantics and query API closely follow Datomic. By making object storage the single source of truth, you get separation of storage and compute. SlateDB has a single writer and many readers architecture and that naturally translates to Triplox. In that sense it’s similar to Datomic. Triplox sits more in the traditional client/server camp compared to Datomic where the peer library gets embedded into the application code. The goals of Triplox are roughly the following (in no particular order): Object storage first. In it’s final ve",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://finnvolkel.com/more-thoughts-on-n-way-joins-in-dbsp",
+      "title": "More thoughts on N-way joins in DBSP",
+      "description": "Thoughts on N-way joins in DBSP and WCOJ in DBSP after some discussion on the Feldera Discord server I used the following recursive formula for multi-joins in Efficient multi-joins in DBSP \\[\\begin{align*} \\Delta_{1..i} &= \\Delta_{1..i-1} \\bowtie \\Delta R_i^A \\\\ &+ \\Delta_{1..i-1} \\bowtie (R_i^A)^{-1} \\\\ &+ \\Delta R_i^A \\bowtie (R_1^A)^{-1} \\bowtie \\dots \\bowtie (R_{i-1}^A)^{-1} \\end{align*}\\] From a discussion on the Feldera Discord 1 I learned that Feldera uses the following formula for multi-way joins. For completeness $A^\\Delta$ is the delta for relation $A$ arriving at the current batch and $A^{-1}$ is $A$ just before the current batch has been processed. Let’s say you want to compute the incremental query $(A \\bowtie B \\bowtie C)^\\Delta$. This can be written as \\[A^\\Delta \\bowtie B \\bowtie C \\enspace + \\enspace A^{-1} \\bowtie B^\\Delta \\bowtie C \\enspace + \\enspace A^{-1} \\bowtie B^{-1} \\bowtie C^\\Delta\\] you obtain the above by “collapsing” certain terms together from the fully e",
+      "date": "2026-04-10"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://ii4gsp.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://ii4gsp.github.io/iterm2-rce/",
+      "title": "iTerm2 Arbitrary Command Execution via Kitty Image Protocol APC Response Injection",
+      "description": "Introduction iTerm2’s Kitty image protocol implementation has an arbitrary command execution vulnerability in the file transmit error response path. An APC escape sequence embedded in any file is consumed by the VT100 parser and does not appear in the cat output itself, but the Kitty file transmit error response preserves literal newlines from a crafted file path and writes them to PTY stdin — the shell interprets these newlines as command separators, resulting in arbitrary command execution. This is a logic bug — no memory corruption or race condition required — and is 100% reproducible. It works on a default iTerm2 installation with no configuration changes, and triggers on all shells including bash, zsh, and fish . Affected Versions Affected Fixed Prerequisite 3.6.1 – 3.7.8 3.7.9 iTerm2 installed (default settings) Vulnerability Three independent issues combine into a single exploit chain: (1) the APC handler lacks the trust check present in OSC handlers, (2) the Kitty file transmit",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://ii4gsp.github.io/libreoffice-rce/",
+      "title": "CVE-2026-104692 / CVE-2026-104007 - LibreOffice RCE via ODF Form Datasource JDBC Code Execution",
+      "description": "Introduction This blog post describes how to exploit a remote code execution vulnerability in LibreOffice by combining two security vulnerabilities with several ODF document features to build a complete exploit chain. The exploit achieves arbitrary command execution on macOS, Windows, and Linux when a victim simply opens a crafted spreadsheet file, with no user interaction, no macro warning, and no security prompt. The vulnerabilities are tracked as CVE-2026-104692 and CVE-2026-104007. Affected Versions Affected Fixed Prerequisite ≤ 26.2.6.x 26.2.7 Java runtime installed and enabled in LibreOffice ≤ 26.8.1 26.8.2 Java runtime installed and enabled in LibreOffice Vulnerability Two independent vulnerabilities make this exploit possible. CVE-2026-104007 alone is sufficient for RCE via the Driver.connect() path, which bypasses the HSQLDB method whitelist entirely. The exploit demonstrates this on Linux, while on macOS and Windows it chains both CVEs through the HSQLDB CALL path. CVE-2026-1",
+      "date": "2026-11-17"
+    },
+    {
+      "link": "https://ii4gsp.github.io/cve-2026-49413/",
+      "title": "CVE-2026-49413 - FreeBSD LPE via Linuxulator AT_SECURE Logic Bug",
+      "description": "Introduction This blog post describes how to exploit a local privilege escalation vulnerability caused by a logic bug in FreeBSD’s Linuxulator subsystem. The vulnerability exists in the LINUX_AT_SECURE auxiliary vector generation during execve() of setuid Linux ELF binaries. Unlike typical kernel exploitation that requires race conditions or memory corruption, this is a deterministic logic bug — 100% reproducible with no timing dependency. Affected Versions All supported versions of FreeBSD with the Linuxulator ( linux.ko / linux64.ko ) loaded are affected. Systems that do not have either module loaded, or which do not have any set-uid/set-gid Linux executables, are not affected. Branch Fixed Version stable/15 15.1-STABLE releng/15.1 15.1-RC3-p1 releng/15.0 15.0-RELEASE-p10 stable/14 14.4-STABLE releng/14.4 14.4-RELEASE-p6 releng/14.3 14.3-RELEASE-p15 Vulnerability The FreeBSD Linuxulator provides Linux binary compatibility by emulating the Linux kernel ABI. When a Linux ELF binary is",
+      "date": "2026-06-11"
+    }
+  ]
+}

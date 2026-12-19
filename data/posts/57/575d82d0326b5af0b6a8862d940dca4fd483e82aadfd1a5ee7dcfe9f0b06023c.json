@@ -1,0 +1,36 @@
+{
+  "url": "https://blog.rot13.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.rot13.org/2026/10/hu-058-esp32-led-clock-turning-the-date-dash-into-a-smooth-pms3003-air-quality-indicator.html",
+      "title": "HU-058 ESP32 LED Clock: Turning the Date Dash into a Smooth PMS3003 Air Quality Indicator",
+      "description": "The HU-058 (often sold as the \"HU-058 DIY Digital Electronic Clock Kit\" on AliExpress) is an attractive desktop clock with large, four-digit 7-segment RGB LED blocks. Under the hood, rather than driving multiplexed segments through standard shift registers or dedicated MAX7219s, the kit uses two AiP33628 16-channel constant-current LED matrix drivers. When replaced or augmented with an ESP32 board, it becomes a versatile ESPHome-powered smart display. The physical layout features four 7-segment digits partitioned into two hour digits and two minute digits. In the middle space sits a colon (two distinct round dots) and a horizontal \"date dash\" bar (annunciator segment, LED 17). In standard clock mode, the colon blinks with the seconds or network state, but the date dash sits completely dark. Having an unlit RGB LED in the exact center of a desk clock seemed like a missed opportunity. I have a local Plantower PMS3003 particulate matter sensor streaming real-time PM2.5 readings over MQTT",
+      "date": "2026-10-19",
+      "topics": [
+        "leds",
+        "esp32"
+      ]
+    },
+    {
+      "link": "https://blog.rot13.org/2026/10/connecting-synology-nas-to-aaieduhr-saml-hurdles-and-a-local-oidc-claim-flattener.html",
+      "title": "Connecting Synology NAS to AAI@EduHr: SAML hurdles and a local OIDC claim flattener",
+      "description": "We recently deployed a department Synology DiskStation (DS223 running DSM 7.4.1) for collaborative research data storage. The requirement was simple: allow researchers from our faculty (FFZG) as well as colleagues from external Croatian academic institutions to log in using their national federated AAI@EduHr credentials, mapping them to local NAS accounts with private home directories, storage quotas, and shared folder ACLs. We did not want to maintain local passwords, nor did we want to run a heavy external identity broker (like Keycloak or FreeIPA) just for a storage appliance. Synology DSM has native support for both SAML 2.0 and OpenID Connect (OIDC) SSO clients. However, connecting Synology DSM to SRCE's SimpleSAMLphp-based AAI@EduHr identity federation revealed two interesting protocol mismatches that caused both SAML and OIDC to fail out of the box. Here is what went wrong and how we solved it with a 100-line local claim flattener daemon. The Synology Authorization Model Before",
+      "date": "2026-10-01",
+      "topics": [
+        "nas",
+        "single-sign-on"
+      ]
+    },
+    {
+      "link": "https://blog.rot13.org/2026/06/protecting-koha-from-web-crawlers---evolution-of-idea-in-last-year.html",
+      "title": "Protecting Koha from web crawlers - evolution of idea in last year",
+      "description": "I have already written about our attempts to keep Koha running under the load of web crawlers a year ago in Protecting Koha from web crawlers. However, since then, the situation has gotten worse. There are more crawlers, some of them are really poorly written and get stuck in loops, and some of them are so aggressive that they result in a denial of service. So, to fight that, we extended our approach into more comprehensive rules which deny requests, which fail2ban detects and adds to the iptables firewall so that the load of the server is under control. Our current setup looks like this: Apache Configuration (/etc/apache2/conf-available/block-aggressive-bots.conf) # FFZG Global Bot Mitigation Policy - Version 3.15 (Referer Priority) # 1. LEGITIMATE SOURCE DEFINITIONS # Mandate HTTPS Referer SetEnvIfNoCase Referer \"^https://koha\\.ffzg\\.(hr|unizg\\.hr)\" local_referer SetEnvIfNoCase Referer \"^https://knjiznica\\.ffzg\\.unizg\\.hr\" local_referer SetEnvIfNoCase Referer \"^https://.*koha\\.rot13\\",
+      "date": "2026-06-29",
+      "topics": [
+        "web-crawlers",
+        "ddos",
+        "bots"
+      ]
+    }
+  ]
+}

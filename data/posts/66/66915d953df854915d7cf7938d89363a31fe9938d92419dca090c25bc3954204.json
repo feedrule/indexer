@@ -1,0 +1,31 @@
+{
+  "url": "https://leinss.com/blog/?feed=rss2",
+  "posts": [
+    {
+      "link": "https://leinss.com/blog/?p=3827",
+      "title": "Sysinternals 30th Anniversary",
+      "description": "Sysinternals Filemon/Regmon was released back in September 1996 making it 30 years old. I remember amazing a technician with Filemon back in 2004. I can’t remember the program having an issue, but I was doing a two week training at another hospital. The program on the user’s computer was either crashing or not working correctly. I fired up Filemon on their computer, found an .INI file the program was reading from and proceded to rename the .INI file and then fire the program back up and it was fixed! That technician then started assigning his tickets to me which made me laugh. Soli Deo Gloria",
+      "date": "2026-12-07",
+      "topics": []
+    },
+    {
+      "link": "https://leinss.com/blog/?p=3796",
+      "title": "BlueScreenView: Lies and Damned Lies",
+      "description": "My Plex server running Windows 11 decided to go into a boot loop with a PAGE_FAULT_IN_NONPAGED_AREA BSOD over the weekend. I could, however, boot into safe mode just fine. In years past, you could spam the F8 key and get into safe mode, but no more. In order to get into safe mode, I had to boot to a WinPE disc and run bcdedit /set {default} safeboot network and restarted the computer. To remove it booting into safe mode: bcdedit /deletevalue {default} safeboot . Picking a system restore point to a few days ago did nothing to resolve the problem and for some reason, dism wasn’t playing ball with me ( it kept claiming it couldn’t find the installation source files for the repair ). I suspected some type of hardware problem after running BlueScreenView on C:\\windows\\memory.dmp and having it point to ntoskrnl.exe as being the problem, but then AI told me that BlueScreenView can be inaccurate and to try WinDBG. Unforunately, I could not install WinDBG in safe mode, but found a way around th",
+      "date": "2026-11-02",
+      "topics": [
+        "booting",
+        "reverse-engineering"
+      ]
+    },
+    {
+      "link": "https://leinss.com/blog/?p=3705",
+      "title": "Cannot Start ADFS Service: Error 1297",
+      "description": "We are currently in the process of upgrading our domain controllers from Windows Server 2016 to Windows Server 2022 and there appears to be some security hardening going on when you upgrade to Windows Server 2022 and are using the built-in Default Domain Controllers Policy. I patched our ADFS servers ending in even numbers this weekend and noticed in our monitoring system that the ADFS service wouldn’t start on the servers that were patched and restarted: I spent the next hour clearing the GPO cache and staring at the “Login as a service” and “Login as a batch job” settings in our server domain GPO. Our ADFS service account had both rights. I blocked all domain GPOs to said server and restarted the server, then the ADFS service started after SCM (services.msc) granted it some missing privilege when I started the service on demand. The solution was found via a Google search (quasi AI): The Active Directory Federation Services (AD FS) service failure is caused by missing User Rights Assi",
+      "date": "2026-01-25",
+      "topics": [
+        "debugging"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://aivarsk.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://aivarsk.com/2026/12/14/aix-7.2/",
+      "title": "AIX 7.2 / Power8 joins my build farm",
+      "description": "Got myself my own private AIX 7200-04-02-2027 | PowerPC_POWER8 for the C++ build farm. The whole weekend wasted staring at AIX LED numbers. 0554 and 100% CPU usage in loopled because hdisk0 ’s path in the boot image ( hd5 ) was marked missing/disabled. Console misconfiguration. Missing load64bit step to enable 64bit binaries. Everything useful lives inside Object Data Manager not text files under /etc/objrepos . And many more.. But now it’s building some C++17 code like a good boy. What a magnificent beast!",
+      "date": "2026-12-14",
+      "topics": [
+        "cpus",
+        "cpu-architectures"
+      ]
+    },
+    {
+      "link": "https://aivarsk.com/2026/11/26/hisstrace-my-own-strace/",
+      "title": "Hisstrace - my own strace",
+      "description": "strace was my go-to black-box debugging tool for many years. I used it to understand how applications written in C, Python, Java, Go work, where they froze, which files they are using, and many other questions. It had the annoying string cutting and formatting and I often had to write throw-away parsers of its output. Until I made my own strace in Python called hisstrace . The most powerful feature is that it uses Python’s coroutines to control the tracer: you await syscall entry or exit and act on that. For example, we can wait for establishing a connection on port 80 (the connect syscall) and then wait for all bytes sent and received for that file descriptor only by catching data before sendto syscall and after recvfrom syscall until the file descriptor is closed with the close syscall: from hisstrace import any_of , post , pre async def scenario (): call = await pre . connect () # curl probes Unix sockets first if call . sockaddr ( \"addr\" ). port != 80 : return # not the HTTP connec",
+      "date": "2026-11-26",
+      "topics": [
+        "syscall-tracing"
+      ]
+    },
+    {
+      "link": "https://aivarsk.com/2026/11/18/tuxedo-on-modern-linux/",
+      "title": "Running Oracle Tuxedo on modern Linux",
+      "description": "I resumed working on several of my side projects. One of them is tuxedo-python library for writing Oracle Tuxedo servers and clients in Python. While I did manage to install Tuxedo after several attempts, the modern glibc>=2.41 (I have 2.43, check with ldd --version ) no longer lets you dlopen() shared objects that are requesting an executable stack (RWE). This is the error message I got: an ImportError: libengine.so: cannot enable executable stack . That’s OK, my Ubuntu is not on the supported OS list. But I still want to run Tuxedo on it. And this is how I solved it and have not run into any issues. Yet. First you need to install the patchelf utility: sudo apt install patchelf After that you can clear the executable-stack flag on the PT_GNU_STACK header: it is changed from RWE to RW . I suspect it’s because Tuxedo 12.2 was built with an old toolchain. Fine for Tuxedo 12.2, but a bit surprising that the latest Oracle Tuxedo 22.1 needed the same treatment. Among other things it reduces",
+      "date": "2026-11-18",
+      "topics": [
+        "software-libraries",
+        "python"
+      ]
+    }
+  ]
+}

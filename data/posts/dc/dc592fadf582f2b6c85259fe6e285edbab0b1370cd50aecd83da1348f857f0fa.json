@@ -1,0 +1,23 @@
+{
+  "url": "https://psocha.co.uk/feed.xml",
+  "posts": [
+    {
+      "link": "https://psocha.co.uk/wireguard-via-local-socks",
+      "title": "WireGuard for your apps via a local SOCKS proxy on Docker",
+      "description": "I’m a huge fan of Docker Compose and I’m a huge fan of Wireguard. It keeps everything simple and modular. In many cases where you want to scrape some data you’ll hit issues with your datacenter IP, so offering a simple way to allow your applications to proxy out is ideal. The issue with Wireguard though is if you bring up wg0 with AllowedIPs = 0.0.0.0/0, every application on the host goes through the tunnel. For your laptop, that’s probably what you want, but for a single application on a server, it probably isn’t. So I’ve set up the following SOCKS5 on localhost which any application can point to and use. The setup services: wireguard: image: masipcat/wireguard-go:latest container_name: wg-go-client # privileged: AllowedIPs 0.0.0.0/0 routing inside the netns privileged: true devices: - /dev/net/tun:/dev/net/tun sysctls: - net.ipv4.ip_forward=1 volumes: - ./wg-client:/etc/wireguard # Publish the SOCKS port the socks service (shared netns) listens on ports: - \"127.0.0.1:1080:1080\" resta",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://psocha.co.uk/logchipper-a-log-aggregator-that-is-just-one-binary",
+      "title": "LogChipper: a simple log aggregator",
+      "description": "LogChipper is a simple log aggregator with a web UI, offered as a single self contained Docker image. I’ve used 3rd party log aggregation services in the past and they’re great. One line config change and they work. But what if you could host one yourself (almost) just as easily, with far more resources and for much less? That doesn’t really exist, at least not that I’ve found. The options are either heavy applications, need a lot of wiring, or are several products bolted together into one multi-GB tool. All that to ingest ~200MB of logs a month. So I built LogChipper: a self-hosted log collector and viewer written in Go. It stores your data in SQLite and ships as a single binary in a Docker image. How it works You send logs to it over syslog or HTTP, then search and live-tail them in the browser. That’s it really. The web UI runs on port :7070 and syslog listens on the standard port :514 over UDP or TCP. HTTP ingest takes JSON on /api/logs, or plain text on /api/logs/text with a coupl",
+      "date": "2026-09-26"
+    },
+    {
+      "link": "https://psocha.co.uk/yes-you-can-code-with-local-llms",
+      "title": "Yes, you can code with local LLMs",
+      "description": "No, you won’t get Opus levels of intelligence, but it is still pretty great. I’ve been running Claude Code with a local model in Ollama, and while it’s not out this world it’s still surprising you can run something this (dare I say … this good?) on consumer hardware. You get Haiku-ish levels of intelligence. Given that a year or so ago these models were far too big to run on average laptops, this is is a big win. I’m running this on a standard Macbook Pro M5, 32GB ram with Ollama and Claude Code. I’m using Claude Code as it’s a great model harness. I tried for fun to write one a while back, and I quickly realised that LLMs aren’t all that smart, but it’s the harness which gives it all its power and abaility. A good model with a bad harness is pretty useless. A good model with a great harness is still pretty powerful. I therefore affectionately call this my openclaude command, tweaked for the M5 32GB MBP: openclaude() { nohup ollama serve > /dev/null 2>&1 & CLAUDE_CODE_SKIP_PROMPT_HISTO",
+      "date": "2026-06-17"
+    }
+  ]
+}

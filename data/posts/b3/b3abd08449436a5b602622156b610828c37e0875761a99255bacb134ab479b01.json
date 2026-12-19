@@ -1,0 +1,32 @@
+{
+  "url": "https://mrkaran.dev/posts/atom.xml",
+  "posts": [
+    {
+      "link": "https://mrkaran.dev/posts/self-hosted-opentofu-control-plane/",
+      "title": "Why I'd rather run my own IaC control plane",
+      "description": "For the past few months I’ve been building Writ , a self-hosted control plane for OpenTofu. It sits between Git, CI, and your cloud account. CI asks it for plans, people review and apply them in a web UI or CLI, and Writ keeps the state and an audit log of every change. It’s a single Go binary backed by Postgres, and the source is on GitHub under Apache 2.0. Earlier this month, HashiCorp suspended HCP Terraform for over five days after finding unauthorized access. Only a small subset of customers were affected, but the suspension locked out everyone on the service. I started Writ before December because I wanted tighter control over which plans reach production, an AWS credential broker so CI never holds cloud credentials, and a way to sandbox providers and filter their network access. Why self-host an IaC control plane # I’m happy to pay for most SaaS. If an issue tracker or analytics dashboard is down for a day, work slows down and that’s about it. An IaC control plane is different.",
+      "date": "2026-12-15",
+      "topics": []
+    },
+    {
+      "link": "https://mrkaran.dev/posts/opencode-cliproxy-account-routing/",
+      "title": "Explicit Account Routing in OpenCode with CLIProxyAPI",
+      "description": "I juggle between personal and work accounts for both Claude and Codex, and I wanted all of them available in OpenCode . Most people set up local LLM proxies to pool their accounts into one bucket and auto-failover when a rate limit hits. I wanted the exact opposite. If I’m working on a company repo and hit a usage cap, the request should just fail. It should never quietly fall back to my personal account in the background. I use CLIProxyAPI to handle the OAuth logins, token refreshes, and upstream requests. It supports account-specific prefixes, so I can give each login a clear label like claude-work or codex-personal . Why a plugin? # Pointing OpenCode at the proxy is easy enough, but OpenCode doesn’t query /v1/models to discover what an endpoint actually serves. It only shows the models you hardcode in its config file. Maintaining that list by hand across multiple accounts gets old fast. To fix that, I wrote a small local OpenCode plugin ( local.cliproxy ) in TypeScript using @openco",
+      "date": "2026-10-21",
+      "topics": [
+        "ai-coding",
+        "oauth"
+      ]
+    },
+    {
+      "link": "https://mrkaran.dev/posts/karakeep-kindle/",
+      "title": "Jailbreaking a Kindle to Read My Bookmarks",
+      "description": "My Kindle Oasis mostly sat on the nightstand while I doomscrolled on the phone next to it. Meanwhile I kept saving articles to Karakeep , my self-hosted bookmark manager. Saving had become a way of closing tabs without guilt: everything was tagged and searchable, and I read almost none of it. One weekend I decided to fix that. The usual ways of getting an article onto a Kindle are emailing it to an @kindle.com address or dragging files over a USB cable, and I wasn’t going to do that every time I saved something. I wanted the Kindle to pull from Karakeep on its own. Getting there took a jailbreak, KOReader , and Tailscale. Now I save an article, add it to the Kindle Inbox list, sync in KOReader, and read it on the device. Jailbreaking the Oasis # Mine is a 10th-gen Oasis on firmware 5.16.x. Jailbreaks are specific to both model and firmware, and the methods change as Amazon ships updates, so any steps I paste here would be stale in a few months. I followed the Kindle Modding jailbreak g",
+      "date": "2026-08-09",
+      "topics": [
+        "kindle",
+        "bookmarks"
+      ]
+    }
+  ]
+}

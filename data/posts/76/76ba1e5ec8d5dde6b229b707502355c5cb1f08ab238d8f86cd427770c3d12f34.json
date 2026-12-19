@@ -1,0 +1,23 @@
+{
+  "url": "https://jrs-s.net/feed/",
+  "posts": [
+    {
+      "link": "https://jrs-s.net/2026/10/15/xigmanas-using-the-wrong-ufsid/",
+      "title": "XigmaNAS using the wrong UFSID",
+      "description": "Well, this was an interesting one. A client’s production XigmaNAS VM, running on UFS2 (because it’s a VM, and ZFS is on the host beneath it) needed expansion today. Unfortunately, expanding the size of /dev/vtbd1p1 removed its UFSID label–and just trying to recreate the same UFSID using the glabel command results in the partition getting the glabel label/ufsidnumbers , rather than simply ufsidnumbers ! The fix–and the only fix, as far as I could discover–is to edit /conf/config.xml on the XigmaNAS VM (either using Tools-->File Editor in the webUI, or on the command line), find the <mount> section which refers to the expired UFSID, then change the <devicespecialfile> attribute. If you actually have a new UFSID on your expanded partition, you can use that as the new value of <devicespecialfile> . I never got a new UFSID and couldn’t figure out how to create a proper one, so I just changed mine to the raw device name–which, for me, was /dev/vtbd1p1 . Once you’ve updated the <devicespecial",
+      "date": "2026-10-15"
+    },
+    {
+      "link": "https://jrs-s.net/2026/08/28/mounting-a-ufs2-volume-on-ubuntu-from-raw/",
+      "title": "Mounting a UFS2 volume on Ubuntu from .raw",
+      "description": "If you need to mount a UFS2 volume directly on Ubuntu–for example, from a snapshot of a XigmaNAS VM using UFS storage beneath a ZFS pool on the VM host–there are a few extra hurdles along the way. First, you need to scan the .raw file for partitions (if any). Do this with the loopback setup utility, losetup: losetup -fP /path/to/.raw Losetup, unfortunately, doesn’t give you any helpful output–like, say, what loopback devicename it just created. In order to find out, try using lsblk piped through grep loop–or even lsblk | grep loop | grep part, if you know for certain that your raw file has partitions! lsblk | grep loop | grep p1 └─loop19p1 259:0 0 3T 1 part Now that we know the devicename we want is /dev/loop19p1, we can actually mount it. But since this is a UFS2 partition from a XigmaNAS VM, we’re going to again need to take a couple of extra steps–Ubuntu’s kernel is capable of mounting the image, but it’s going to need a few extra arguments to help it figure that fact out. modprobe",
+      "date": "2026-08-28"
+    },
+    {
+      "link": "https://jrs-s.net/2026/07/02/ubuntu-26-04-kvm-netplan-and-networkmanager/",
+      "title": "Ubuntu 26.04, KVM, netplan, and NetworkManager",
+      "description": "Ubuntu has been getting less usable year by year ever since moving to systemd init. This year, the new papercut is that NetworkManager will violently conflict with–and override –anything you set in /etc/netplan, unless you manually tell it to bugger off. This is a particular problem on systems that need network bridges (like KVM hosts), since NetworkManager will confidently blow away any consistent configuration you’ve done in /etc/netplan, in favor of the “duh, let’s DHCP every NIC we can find, this is probably just somebody’s laptop” defaults NetworkManager assumes you’ll want… despite having manually configured the interfaces already! Configuration changes Short version follows. Here’s your /etc/netplan/00-installer-config.yaml , assuming you’ve got two interfaces named enp67s0 and enp69s0, and would like to create a bridge named br0: network: version: 2 renderer: networkd ethernets: enp67s0: dhcp4: false dhcp6: false enp69s0: dhcp4: false dhcp6: false bridges: br0: interfaces: [ en",
+      "date": "2026-07-03"
+    }
+  ]
+}

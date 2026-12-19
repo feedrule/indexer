@@ -1,0 +1,37 @@
+{
+  "url": "https://www.hdlfactory.com/index.xml",
+  "posts": [
+    {
+      "link": "https://www.hdlfactory.com/post/2026/12/15/a-board-that-answers-questions/",
+      "title": "A board that answers questions about itself",
+      "description": "FPGA development boards typically arrive with a user guide and several dense schematic diagrams. Determining basic wiring, such as the FPGA pin assignment for PCIe reset, often demands twenty minutes of manual schematic cross-referencing. To eliminate recurring pinout errors on the Alinx AX7A200B board, we built a dedicated repository that makes board pinouts queryable: a structured JSON database, compiled reference documentation, and automated validation tests. Three fragmented documents The hardware consists of two separate circuit boards. The AC7A200 System-on-Module (SoM) houses the Artix-7 FPGA, DDR3 SDRAM, SPI flash memory, and system oscillators. The baseboard carrier houses user-facing peripherals: the USB-UART bridge, status LEDs, pushbuttons, Ethernet PHY, HDMI transmitter, PCIe edge connector, SFP cages, and expansion headers. The two assemblies mate through dual high-density board-to-board connectors. Signals bridge across nets named after FPGA bank locations and differenti",
+      "date": "2026-12-15",
+      "topics": [
+        "hardware",
+        "fpgas",
+        "pcb-design"
+      ]
+    },
+    {
+      "link": "https://www.hdlfactory.com/post/2026/12/08/hdmi-video-in-txhdl/",
+      "title": "HDMI video in TxHDL, through an encoder chip",
+      "description": "The Alinx AX7A200B board transmits HDMI video through an onboard Silicon Image SiI9134 transmitter chip. Because the external transmitter chip handles physical TMDS serialization and encoding, the FPGA provides digital video inputs directly: a pixel clock, 24-bit RGB data, horizontal and vertical sync pulses, and data enable. Initial transmitter setup requires configuration register writes over an I2C bus. We implemented both video subsystems in TxHDL : A video raster generator with an integrated framebuffer programmable over AXI-Lite. A synthesizable I2C master that initializes the transmitter registers. Automated builds verify pixel timing against an accelerated test raster. A complete board implementation demonstrates 640-by-480 video output, synthesizing through Vivado into a valid FPGA bitstream.",
+      "date": "2026-12-08",
+      "topics": [
+        "hardware",
+        "videos",
+        "hdr"
+      ]
+    },
+    {
+      "link": "https://www.hdlfactory.com/post/2026/12/01/an-ethernet-mac-in-txhdl/",
+      "title": "An Ethernet MAC in TxHDL",
+      "description": "We implemented a Gigabit Ethernet Media Access Controller (MAC) in TxHDL . The architecture consists of a transmitter unit and a receiver unit of approximately eighty lines each, fronted by a three-register AXI-Lite peripheral. Automated builds simulate all three components against a loopback harness with injected frame corruption, cross-checking lowered Verilog and VHDL netlists. For the Alinx AX7A200B FPGA board, a hardware echo design wraps the MAC subsystems, compiling through Vivado into a validated bitstream. This post describes the MAC implementation, sizing optimizations, and board verification status.",
+      "date": "2026-12-01",
+      "topics": [
+        "ethernet",
+        "mac"
+      ]
+    }
+  ]
+}

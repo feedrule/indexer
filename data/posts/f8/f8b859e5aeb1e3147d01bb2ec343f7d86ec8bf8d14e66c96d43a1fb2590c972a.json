@@ -1,0 +1,23 @@
+{
+  "url": "https://parsecsreach.org/index.xml",
+  "posts": [
+    {
+      "link": "https://parsecsreach.org/post/svg_mountains/",
+      "title": "SVG Mountains",
+      "description": "Recently I’ve been playing with drawing stuff in web pages. Little procedurally generated toys like these brambles or these mountain ranges I thought I’d write up a little guide on what I do when I build these and how I think about the problems. Scaffolding To get started we need something to display stuff. Web browsers make this easy so lets make a web page with an SVG in it. Sure we could use python or rust or almost anything to generate SVGs but for this I’m going to use javascript and html. Create a file somewhere. Tradition and webserver ease means it should probably be called index.html unless you’ve got more things in your web site that you want to wrap around this. Inside this file we want to make the simplest svg we can get away with. <!DOCTYPE html> < html > < head > < title >Mountains</ title > </ head > < body style = \"margin:0; padding:0; background-color: black;\" > < svg id = \"image_root\" version = \"1.1\" xmlns = \"http://www.w3.org/2000/svg\" xmlns:svg = \"http://www.w3.org/",
+      "date": "2026-09-25"
+    },
+    {
+      "link": "https://parsecsreach.org/post/rust_workspaces_docker/",
+      "title": "Rust workspaces and docker",
+      "description": "Recently I’ve been working on a multi workspace rust project. It’s a client and server with some shared libraries and tools. I’ve managed to get it to build bits of its self in docker, with dependency caching, and a very minimal container image. Rust workspaces are a way to have a monorepo with several sub projects. You can define dependency versions globally across all the sub projects to make things consistent, you can keep slowly changing builds cached, and not have to build some bits if you are not working on them. My project is a multiplayer game. The game or client side is using bevy which is a very large dependency and one of the largest libraries that I’ve used with rust. The server is an actix-web and diesel based project. Which are also quite large. I really don’t want to be building bevy every time I change the web server, and vise versa. Also bevy is big enough my laptop with 16Gb of ram struggles to build it, some times it takes a couple of goes. The server needs to run in",
+      "date": "2026-04-16"
+    },
+    {
+      "link": "https://parsecsreach.org/post/pyo3_config_part_2/",
+      "title": "Using python to configure rust Part 2",
+      "description": "Continuing on from Part 1 If you’ve not read that you probably should before continuing here. Previously we setup a pyo3 project and ran some python code from rust which was able to create a rust class and return it to rust. (I think I can say rust a few more times in this paragraph. Rust rust rust) This is the kind of python config we are aiming to be able to use inside our rust program: @configure def configA (): return Config( name = \"blah\" ) @configure def configB (configA): return Config( name = configA . name + \"_with_something_extra\" ) @configure def configC (configA, configB): return Config( name = configB . name + \"_and_even_more_\" + configA . name, ) Note the use of the @configure decorator to mark functions that do configuration stuff. That is the first thing we are going to do today. Step 3: Find all the functions with the decorator Slight side bar: what the heck is a decorator? In python a decorator is a bit of syntactic sugar for wrapping a function in another one. Define",
+      "date": "2025-11-26"
+    }
+  ]
+}

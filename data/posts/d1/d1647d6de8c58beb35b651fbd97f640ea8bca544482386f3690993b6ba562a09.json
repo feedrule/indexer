@@ -1,0 +1,34 @@
+{
+  "url": "https://coders-home.de/en/feed",
+  "posts": [
+    {
+      "link": "https://coders-home.de/en/running-blkdiscard-on-a-samsung-pro-endurance-128gb-microsdxc-card-erase-error-110-2065.html",
+      "title": "Running blkdiscard on a SAMSUNG Pro Endurance 128GB microSDXC card: “erase error -110”",
+      "description": "… does not work without additional parameters. blkdiscard -v -f /dev/mmcblk0 yields mmc_erase: erase error -110, status 0x800 so fixating the TRIM steps from a single one to a step every 16M, by blkdiscard -v -f -p 16M /dev/mmcblk0 works. Afterwards I recommend formatting the card with the official sd-card formatting tool of the SD Card Association : SDCardFormatterv1.0.3_Linux_x86_64# ./format_sd /dev/mmcblk0 SD Card Formatter version 1.0.3 (build 3023.2.3.15) Developed by Tuxera Inc. Done [========================================================================================================================================================================================================] 100 % SDXC formatting of \"/dev/mmcblk0\" was successfully completed. Volume information: File system: exFAT Capacity: 119.2 GiB (128026935296 bytes) Free space: 119.2 GiB (128009764864 bytes) Cluster size: 128.0 kiB (131072 bytes)",
+      "date": "2026-12-08",
+      "topics": [
+        "sd-cards"
+      ]
+    },
+    {
+      "link": "https://coders-home.de/en/genesys-logic-gl9750-gl9755-issues-with-linux-kernels-and-sandisk-ultra-uhs-i-cards-2062.html",
+      "title": "Genesys Logic GL9750/GL9755 issues with Linux kernels and SanDisk Ultra UHS-I cards",
+      "description": "If you found this, you likely run a recent (0-5 years) Linux kernel and experience issues on your Lenovo or Dell business notebook with the integrated card reader. There is some serious issues with the named card reader hardware and some specific microSDXC cards that obtain their high data rates by using high clock speeds. In my case the combination of gray/white SanDisk Ultra 256 GB UHS-I cards and the GL9755 chipset is deadly. Data corruption, sudden hanging states, regular “the card is consuming too much power” messages in dmesg. The only current ways to get the cards to work stable: another SD card reader throtteling the clockspeed via sysfs downgrading the data rate by preventing the card reader entering its 1.8V mode (from 3.3V) required for SDR104 (the fast transfer mode required for UHS-I speeds) A bugreport detailing the issue(s) is here , but the issues were not really adressed yet. Another card I tested was a SAMSUNG Pro Endurance 128 GB UHS-I microSDXC, which showed the sam",
+      "date": "2026-12-07",
+      "topics": [
+        "sd-cards",
+        "hardware-troubleshooting",
+        "pc-hardware"
+      ]
+    },
+    {
+      "link": "https://coders-home.de/en/saltstack-not-recognizing-new-branches-even-if-configured-and-salt-master-restarted-1998.html",
+      "title": "Saltstack not recognizing new branches even if configured and salt-master restarted",
+      "description": "When working with Saltstack, it happens that when adding new branches via the salt-master configuration, the branches do not immediately get picked up. IMHO it is an unpractical flaw, but the people remaining to develop Saltstack may have other opinions or deeper knowledge about the constraints the git backends gitpython and pygit2 may impose. I figured two easy options to get the new branches to work immediately: Variant 1: Change config, flush the gitfs caches and restart systemctl stop salt-master && rm -rf /var/cache/salt/master/gitfs/* && rm -rf /var/cache/salt/master/file_lists/* && systemctl start salt-master Variant 2: Change config, restart, commit & push to the new branch, salt-run filesystem.update (or wait for the git update interval) systemctl restart salt-master # Alibi edit something # git commit -m \"Test\" # git push salt-run fileserver.update # Or wait for the git update interval If you run any salt-syndic, apply the same measures there, too.",
+      "date": "2026-10-30",
+      "topics": [
+        "security-vulnerabilities"
+      ]
+    }
+  ]
+}

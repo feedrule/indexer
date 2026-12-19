@@ -1,0 +1,36 @@
+{
+  "url": "https://devquasar.com/feed/",
+  "posts": [
+    {
+      "link": "https://devquasar.com/ai/inference/one-ring-to-rule-them-all/",
+      "title": "One ring to rule them all",
+      "description": "In I got DeepSeek-V4.1-Flash-1214, a frontier-level open model with a 1-million-token context, running on four NVIDIA DGX Sparks. It was usable at ~18 tokens per second for one user. I also found what held it back, and it wasn’t the GPUs or the network’s bandwidth. It was latency: the four Sparks ran tensor-parallel over plain 10 GbE, and every one of the ~550 tiny network messages per token took a detour through the CPU and the kernel. The fix is RDMA between all four Sparks. The textbook way to get it is a 200G switch, and I don’t have one (not yet). What I do have is two 200G ports on every Spark, with only one of them in use. So I closed the loop: four cables, one ring, no switch. Same model, same engine, same settings. Only the network changed: One user, mean 65.9 tok/s was 18.4 on 10 GbE 3.6× One user, code 83 tok/s was 24.5 on 10 GbE 3.4× 16 streams, sustained ~216 tok/s was ~110 on 10 GbE 2× All-reduce, 64 KB 58.7 µs was 1,549 µs on 10 GbE 26× DeepSeek-V4.1-Flash-1214, TP=4 on",
+      "date": "2026-12-17",
+      "topics": [
+        "llm-tokens",
+        "open-source-ai"
+      ]
+    },
+    {
+      "link": "https://devquasar.com/ai/inference/usable-frontier-level-intelligence-at-home/",
+      "title": "[usable] frontier level intelligence at home",
+      "description": "A year ago, “frontier-level model” and “at home” didn’t belong in the same sentence. This week I have one answering questions on my desk: DeepSeek-V4.1-Flash-1214, with its full 1-million-token context, served on four NVIDIA DGX Sparks. The only running cost is the electricity. And it’s usable: about 18 tokens per second for one user, 27 on code, and 81 tokens per second in total across 16 parallel requests. That’s enough for a coding agent or a chat assistant. This post covers how I got there and the three setups that failed first. It also explains the one bottleneck holding it back: the four Sparks run tensor-parallel (TP=4) over plain Ethernet, not RDMA. The network was only 12% busy, and it was still the limit. Moving the same setup onto RDMA ring topology (tomorrow – some more qsfp56 cables needed). Is it really “frontier-level”? That’s DeepSeek’s claim, so here it is in their words and their numbers. From the : DeepSeek-V4.1-Flash-1214 achieves overall performance on par with ope",
+      "date": "2026-12-16",
+      "topics": [
+        "open-source-ai",
+        "llm-tokens"
+      ]
+    },
+    {
+      "link": "https://devquasar.com/uncategorized/inference-mini-monster-rk1828/",
+      "title": "Inference Mini Monster – RK1828",
+      "description": "We all know the traditional GPUs in their PCIe or server grade form factors; CPU inference is also a common way to use LLMs but maybe this lesser knows form-factor is new to some. In this mini series I’d like to share some first hand experience and opinion on some of the m.2 low power AI accelerators. Let’s kick tis off with a beast the Rockchip RK1828. RK1828 Not a GPU: a co-processor with its own computer inside The easiest mistake is to think of it as a “GPU on M.2”. It isn’t. The RK1828 is a complete little SoC that happens to talk to its host over PCIe: Three 64-bit RISC-V cores , each with an FPU and 32 KB + 32 KB L1 and 128 KB L2 cache: SRV (RV64GCB): the system core that runs the card’s firmware OS. VRV0 / VRV1 (RV64GCBV): two cores with 128-bit vector units . An NPU rated at 20 TOPS INT8 , clocked at 1 GHz, supporting INT4 / INT8 / INT16 / FP8 / FP16 / BF16 . 5 GB of built-in 3D stacked DRAM in the package, with 1 TB/s bandwidth (DFRobot’s figure) 512 KB SRAM, a boot ROM, thre",
+      "date": "2026-11-14",
+      "topics": [
+        "gpu",
+        "pc-hardware",
+        "ai"
+      ]
+    }
+  ]
+}

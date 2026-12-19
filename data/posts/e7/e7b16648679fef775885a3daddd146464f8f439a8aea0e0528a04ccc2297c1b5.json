@@ -1,0 +1,23 @@
+{
+  "url": "https://xahteiwi.eu/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://xahteiwi.eu/blog/2026/10/10/frustration/",
+      "title": "Nobody wants to hear \"I understand your frustration\"",
+      "description": "Suppose one of your reports approaches you with a perfectly legitimate gripe or complaint: they’re not getting the help or money or support they need to get a project off the ground. They’re denied benefits to which they are entitled by law. They are faced with discrimination, bullying, or even just sheer incompetence from a coworker. Then it’s your job to listen to those concerns, note them down, ask for clarification so you understand the situation sufficiently well, and potentially cross-check the facts with other sources so you have a full picture. And then it’s your job to act, and to keep the person informed of your actions. That’s not necessarily an immediate success report — “sorted! Your concerns no longer exist” — but definitely some kind of progress sharing. Something like “Hey, quick update. I talked to A first but they were unhelpful. Took it up with B; they had some good input but we haven’t reached a conclusion yet. I have a meeting with A, B, and C next week to hopefull",
+      "date": "2026-10-10"
+    },
+    {
+      "link": "https://xahteiwi.eu/resources/hints-and-kinks/podman-compose-rootless-userns-mode/",
+      "title": "Podman Compose and Rootless Mode, an Update",
+      "description": "I have previously discussed my approach to running OpenCode in rootless Podman containers, based on an earlier article on the general subject. Having recently upgraded my system to Ubuntu Resolute (which ships with Podman 5.7), I came across this curveball: In release 5.6, Podman started disallowing the use of --pod and --userns in the same container, which tripped up plenty of users. At some point (I don’t know when, exactly), podman-compose apparently started chucking all services defined in one compose file, into one Pod. At that point, then, it became impossible to use the userns_mode: keep-id option in a compose definition. What you must now do, if you want to keep passing through your user id into a rootless container, is add this snippet to your podman-compose.yaml file: x-podman : in_pod : false So, far, so good, but this only saves you if you previously put userns_mode: keep-id in your compose file. But as you’ll recall from my previous article , there used to be another way o",
+      "date": "2026-10-05"
+    },
+    {
+      "link": "https://xahteiwi.eu/resources/hints-and-kinks/opencode-podman/",
+      "title": "Containing OpenCode with Podman",
+      "description": "OpenCode is an MIT-licensed agentic coding assistant. It’s not completely trivial to run it in rootless Podman , but it can be done. Here’s how. The OpenCode container image Although the OpenCode documentation makes it a bit hard to find, an official Docker image for OpenCode does exist, and is available from the GitHub Container Registry (GHCR). It runs in TUI mode , out of the box, with podman run , like so: podman run -it ghcr.io/anomalyco/opencode Images are released along with new OpenCode versions, so if you don’t want the latest, you might instead want to run something like: podman run -it ghcr.io/anomalyco/opencode:1.4.5 Rootless Podman I’ve written about how I manage services with systemd and podman in rootless mode before; see this article for details. The remainder of this article assumes the same setup. The objective What I want to do is this: Run OpenCode in a rootless Podman container that I can manage as a user-mode systemd service . Selectively give OpenCode access to a",
+      "date": "2026-04-18"
+    }
+  ]
+}

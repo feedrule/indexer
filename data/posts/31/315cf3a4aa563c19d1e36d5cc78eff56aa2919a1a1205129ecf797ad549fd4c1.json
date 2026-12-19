@@ -1,0 +1,23 @@
+{
+  "url": "https://paul-samuels.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://paul-samuels.com/blog/2026/02/02/hacking-with-ktor/",
+      "title": "Hacking with Ktor",
+      "description": "Every now and then when I’m out walking my dog I nerd snipe myself and start thinking of interesting little programming challenges to toy around with. This post explores using Ktor to build a tiny reverse proxy that forwards Snowplow events and pushes notifications over WebSockets so a debug UI can react in real time. Background The app I work on uses Snowplow for event tracking. When you send events, the payload has to adhere to strict JSON schemas. When you send an event with the right structure then everything is good, but if you get the structure wrong then the validation kicks in and events are lost to a bad queue. Snowplow provides a debug collector that you can run locally and it will give you good information about whether the events you are sending are valid or not. The issue I was toying with is that the app I want to use to observe the debug collector doesn’t know when new data is available in order to update its UI. The service structure looks something like this: +-----+ s",
+      "date": "2026-02-02"
+    },
+    {
+      "link": "http://paul-samuels.com/blog/2026/01/30/call-once/",
+      "title": "Call Once",
+      "description": "In this post I explore Swift’s @propertyWrapper s and parameter packs to implement a common behaviour. I ran into some code that captured work in a closure and ensured it was only invoked once. The pattern for this one-shot closure looked like this: class Example { private var delayedWork : (() -> Void )? func functionThatQueuesWork () { delayedWork = { print ( \"some work\" ) } } func functionThatInvokesTheWork () { if let delayedWork { self . delayedWork = nil delayedWork () } } } Upon seeing this I wondered a) if we had a helper for this pattern b) if not what could the API look like. Basically I was nerd sniped into exploring what a reusable API could look like. A Basic Property Wrapper As always I find it best to start with concrete types then try and make things generic later on. The closure above is pretty simple - it takes no arguments and returns nothing so it’s a good place to start. A rough scaffold to get some types lined up would look like this: @propertyWrapper class CallOn",
+      "date": "2026-01-30"
+    },
+    {
+      "link": "http://paul-samuels.com/blog/2026/01/15/make-nice-tools/",
+      "title": "Make nice tools",
+      "description": "I spend a lot of time thinking about developer experience at all levels, from what makes a helpful error message deep in a framework to how we make people’s dev environments easy to spin up. In this post I’ll walk through how a local development tool I wrote evolved over 4.5 years and what that taught me about designing developer facing tools. This isn’t a post about Docker, SwiftUI or Compose. It’s about what I learned building a developer tool that people actually used and what I got wrong along the way. The Problem For my day job I work in the native apps team at Autotrader on the iOS/platform side of things. As a team we don’t only own the Android/iOS code bases, we also own a few backend services that power the apps, the number of backend services has grown over time. This means that if you want to make changes to a backend service and test it locally in a simulator you need to spin up all the related services locally. As a simplified example imagine this setup +-----+ +----------",
+      "date": "2026-01-15"
+    }
+  ]
+}

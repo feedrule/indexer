@@ -1,0 +1,23 @@
+{
+  "url": "https://rioterm.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://rioterm.com/blog/2026/08/10/riotermjs-rio-terminal-for-the-web",
+      "title": "riotermjs: Rio's terminal engine, now on the web",
+      "description": "Hey folks! Two weeks ago I wrote about splitting Rio's engine into rio-vt and librio . The whole point of that split was that the engine, the part that took years to get right, should be embeddable anywhere. Today \"anywhere\" includes your browser. riotermjs is Rio's terminal for the web: the same Rust VT core the desktop app ships, compiled to WebAssembly, wrapped in an xterm.js-shaped API, published on npm as rioterm (0.1.4). npm i rioterm --save Not a reimplementation Every terminal on the web today reimplements the terminal in JavaScript. riotermjs does not. The parser, the grid, scrollback, selection, kitty keyboard protocol, bracketed paste, OSC 8 hyperlinks, all of it is librio , the exact code paths Rio runs on macOS and Linux, executing as wasm. There is no PTY in a browser, so the engine hands you the transport instead. The whole integration surface is two directions of bytes: import { open } from 'rioterm' ; const { terminal } = await open ( document . getElementById ( 'term'",
+      "date": "2026-08-10"
+    },
+    {
+      "link": "https://rioterm.com/blog/2026/07/27/rio-vt-and-librio",
+      "title": "rio-vt and librio: Rio's terminal engine, now embeddable",
+      "description": "Hey folks! For a while now Rio's terminal core has been tangled up with its renderer, its config, and the app around it. That made it hard for anyone (including me) to reuse the parts that took years to get right: the VT state machine, the grid, scrollback, selection, search, and the image protocols. With Rio 0.5 that changes. The engine is now split into clean, embeddable layers, and I want to walk you through them: rio-vt and librio . Two layers The idea is simple. Most projects that want a terminal don't want a whole terminal app, they want the engine . So the engine now ships as two layers you can pick from: rio-vt is a safe Rust crate. The VT state machine, ANSI/escape parser, grid with scrollback, selection, search, PTY driver, and the sixel / Kitty / iTerm2 image protocols. No rendering, no GPU, no font shaping. If you write Rust, you depend on this directly. Think of it as a modern alternative to alacritty_terminal . librio is the same core behind a C ABI, in the spirit of libg",
+      "date": "2026-07-27"
+    },
+    {
+      "link": "https://rioterm.com/blog/2026/03/11/whats-coming-next",
+      "title": "What's coming next?",
+      "description": "Hey folks! It's been a while since the last proper update on where Rio is headed. I've been on parental leave, and as some of you may know, I've also been working on a programming language called Jam. Between those two things, Rio updates have been quieter than usual, but development never stopped. So let's talk about what's been cooking. The next version of Rio is a significant step forward. A lot of the work has gone into the rendering pipeline, the UI layer, and laying the groundwork for something bigger. Let me walk you through it. The renderer has been substantially reworked. Here's a rundown: Metal support : Rio now runs natively on Metal, Apple's GPU API. This means lower overhead and better integration on macOS. Rect system rewrite :The rect pipeline has been fixed and images have been merged into the same rect system, removing a whole class of rendering inconsistencies. Shape-level deduplication :Previously , only rich text elements had IDs and could skip recomputation. Now an",
+      "date": "2026-03-11"
+    }
+  ]
+}

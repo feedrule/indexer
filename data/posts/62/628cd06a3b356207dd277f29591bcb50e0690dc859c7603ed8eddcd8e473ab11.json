@@ -1,0 +1,33 @@
+{
+  "url": "https://www.paulsprogrammingnotes.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.paulsprogrammingnotes.com/2026/11/designing-3d-printed-part-openscad-llm.html",
+      "title": "Designing a 3D-printed part in OpenSCAD with ChatGPT and Claude Code",
+      "description": "A few years ago, a 6 in (150 mm) hole several feet deep appeared in a sidewalk near me. A civil engineer friend thinks a utility crew took a soil sample there, maybe for fiber-optic cable that had just been laid nearby. Digging into a sidewalk legally needs a permit that takes a few weeks to get, and the city makes you fix the sidewalk afterward. This crew doesn’t seem to have done either. I didn’t have much hope of the city fixing it quickly, so I printed a temporary plug. I designed the first version with ChatGPT and the second with Claude Code. Both wrote the model in OpenSCAD (a CAD program where the model is code), and having an LLM write it worked better than I expected. ChatGPT in 2024 ChatGPT (GPT-4o) got close to the shape I wanted in a few replies, but it couldn’t see what it had made. I pasted each version into OpenSCAD and described what was wrong. It turned the taper upside down four times and kept closing the bottom of the ring I’d asked to leave open. Getting a prototype",
+      "date": "2026-12-11",
+      "topics": [
+        "cad",
+        "building-permits"
+      ]
+    },
+    {
+      "link": "https://www.paulsprogrammingnotes.com/2026/11/local-llm-redaction-before-cloud.html",
+      "title": "Using a local LLM to redact text before it goes to a cloud model",
+      "description": "Where it’s practical, I’d rather not give a cloud LLM personal details the task doesn’t need. OWASP’s Top 10 for LLM applications recommends the same. So I have a local model redact the text before it goes to the cloud. Redaction doesn’t need a model as smart as a hosted one. Qwen3.8 27B runs on my 16 GB GPU with llama.cpp and caught 38 of 40 fake secrets I planted in my logs. Some values still slip through, so this is only for text that wouldn’t be a big deal to leak. Patterns first, then the model Regexes catch fixed formats like email addresses, phone numbers, account numbers and API keys, and they’re cheap enough to run over everything. Rather than writing my own, I’d start from gitleaks’ rules for API keys and tokens and the pattern recognizers in Microsoft’s Presidio (an open-source detector for personal data). Presidio’s recognizers check card numbers against their checksum and parse phone numbers with Google’s libphonenumber. They can’t catch values with no fixed shape, like a",
+      "date": "2026-12-11",
+      "topics": [
+        "llms"
+      ]
+    },
+    {
+      "link": "https://www.paulsprogrammingnotes.com/2026/11/llm-wiki-in-a-git-repo.html",
+      "title": "Keeping an LLM wiki in a git repo",
+      "description": "Note-taking apps like Joplin and Obsidian never stuck for me. Writing notes is easy, but keeping them updated and linked is a chore. Now a coding agent (Claude Code) writes my research notes as markdown docs in a git repo and keeps them current, and that has stuck. I wrote a bit about this recently before I knew Andrej Karpathy had named the pattern an LLM wiki . His gist says that upkeep is why people abandon their wikis, and in an LLM wiki the agent does it. It condenses your source material into linked pages of facts, and you change the pages by asking it rather than editing them yourself. Each new session reads them for context instead of starting from scratch. The sources themselves stay untouched. The condensed pages matter because a session can’t reread hundreds of pages of source material every time, and models get worse as their input grows ( Chroma’s context rot study ). A note app only stores notes, while the agent can answer questions from them, act on what they say, and as",
+      "date": "2026-12-11",
+      "topics": [
+        "git"
+      ]
+    }
+  ]
+}

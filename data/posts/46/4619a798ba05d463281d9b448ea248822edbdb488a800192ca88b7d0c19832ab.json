@@ -1,0 +1,28 @@
+{
+  "url": "https://www.arnorehn.de/blog/feed/",
+  "posts": [
+    {
+      "link": "https://www.arnorehn.de/blog/2026/12/12/cosmoqt-compile-a-gui-app-once-run-it-everywhere/",
+      "title": "CosmoQt: Compile a GUI app once, run it everywhere",
+      "description": "tl;dr Made a Cosmopolitan build of Qt with SDL as a backend for actually portable GUI apps on Linux and Windows. Source: https://gitlab.com/pumphaus/cosmoqt Slate example (APE binary here ): Long version Today on HN I saw that Cosmopolitan v5.0.0 was released . I’ve always been intrigued by cosmopolitan and APEs. At QtCS 2025 I saw Cristian Adam present his work for getting Qt to run on Cosmopolitan . That was already pretty cool, but it was still restricted to the VNC QPA only. The demo bundled a VNC viewer in the APE. Any proper native platform QPA is difficult. Cosmopolitan apps cannot just dlopen() native libraries and call into them. It does have a cosmo_dlopen() , but it’s severely restricted. On the other hand, Cosmopolitan supports TCP/IP on every platform and thus the VNC QPA works pretty much out of the box. But that was over a year ago. So I’ve sat down and hacked told my clanker to make it work. After some patches to qtbase the XCB QPA was working. Not much of a surprise –",
+      "date": "2026-12-12",
+      "topics": [
+        "gui"
+      ]
+    },
+    {
+      "link": "https://www.arnorehn.de/blog/2026/02/09/qfuture-c-coroutines/",
+      "title": "QFuture ❤️ C++ coroutines",
+      "description": "Ever since C++20 introduced coroutine support, I was wondering how this could integrate with Qt. Apparently I wasn’t the only one: before long, QCoro popped up. A really cool library! But it doesn’t use the existing future and promise types in Qt; instead it introduces its own types and mechanisms to support coroutines. I kept wondering why no-one just made QFuture and QPromise compatible – it would certainly be a more lightweight wrapper then. With a recent project at work being a gargantuan mess of QFuture::then() continuations (ever tried async looping constructs with continuations only? ) I had enough of a reason to finally sit down and implement this myself. The result: https://gitlab.com/pumphaus/qawaitablefuture . Example #include <qawaitablefuture/qawaitablefuture.h> QFuture<QByteArray> fetchUrl(const QUrl &url) { QNetworkAccessManager nam; QNetworkRequest request(url); QNetworkReply *reply = nam.get(request); co_await QtFuture::connect(reply, &QNetworkReply::finished); reply->",
+      "date": "2026-02-09",
+      "topics": []
+    },
+    {
+      "link": "https://www.arnorehn.de/blog/2023/10/31/qtgamepad-ported-to-qt-6/",
+      "title": "QtGamepad ported to Qt 6",
+      "description": "For a project of mine I need gamepad support. In the past, I’ve happily used QtGamepad, but that has not been ported to Qt 6. It’s not dead, but Andy (QtGamepad’s maintainer) wants to do some re-architecting for a Qt 6 release. I need QtGamepad now , however, so I’ve ported it myself. It’s not a whole lot of code and Qt’s pro2cmake.py made it a breeze. I’ve renamed the whole thing to QtGamepadLegacy and pushed it to GitHub . So whenever the official QtGamepad is released there should be no naming conflicts. I’ve tested with Qt 6.6.0 and the evdev plugin. I don’t plan on adding any new features to the port. I’ll try to keep it compatible with upcoming Qt releases, though.",
+      "date": "2023-10-31",
+      "topics": []
+    }
+  ]
+}

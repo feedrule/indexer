@@ -1,0 +1,23 @@
+{
+  "url": "https://ossature.dev/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://ossature.dev/blog/bring-your-own-tests/",
+      "title": "Bring your own tests",
+      "description": "Ossature 0.2 is out. The main addition is VMD, a third spec file where you write test cases yourself, and the model that generates the code never sees them. Some context for why. Ossature generates code from specs: you write what the software should do, review the plan it produces, and an LLM generates the code with a verify command after each step. Until now, when a task needed tests, the same model that generated the code generated the tests. If it misread a requirement, it misread it in both places, and the suite passed. The 0.1 reviewer helps, but a reviewer is still a model checking a model. A VMD holds concrete cases with the outcome you expect. For a pure function it's a table, one row per case: parse_duration(text) -> int compact | \"2h30m\" | 9000 colon | \"1:30:00\" | 5400 empty | \"\" | !ValueError: empty Commands get scenarios. This one is from yep , the small Rust clone of yes from the last post: @covers \"Output Repeated String\" scenario rejects bytes that are never valid utf-8:",
+      "date": "2026-07-21"
+    },
+    {
+      "link": "https://ossature.dev/blog/code-compiles-but-is-wrong/",
+      "title": "Ossature can now catch code that compiles but is wrong",
+      "description": "Ossature generates code from specs. You write what a piece of software should do, it turns that into a plan you can review, then it generates the code with an LLM and runs a verify command after each step. Until 0.1, that verify command often just compiled the code, which tells you the code builds, not that it does what you asked. 0.1 adds a way to write down how the code should behave, and a step that checks the generated code against it. A real example: I was testing it on a small Rust clone of yes , the command that prints a line to stdout over and over until the pipe closes. The architecture defines the entry point rules like this: ** Contracts: ** - main returns ExitCode::SUCCESS (0) on normal termination or broken pipe - main returns ExitCode::FAILURE (1) on non-broken-pipe IO errors Those are contracts , new in 0.1. An AMD component can list short rules like these next to its function signatures and they define what the code has to do, which a signature alone can't. In my test,",
+      "date": "2026-06-18"
+    },
+    {
+      "link": "https://ossature.dev/blog/what-makes-a-good-llm-spec/",
+      "title": "What Makes a Good LLM Spec",
+      "description": "Vibe coding stops working as soon as you want to keep what you generated. After a few hundred lines, the agent contradicts decisions you thought were settled, the chat history is no longer the source of truth, and any non-trivial change risks rewriting things you already agreed on. The responses to this tend to split in two directions. One piles more rules into AGENTS.md , more skill files, longer instruction preambles, and hopes the model will read and follow them on every turn, which is essentially asking the model to be both the worker and its own inspector. The other treats the spec as the real artifact, the agent as a generator that runs against it, and the surrounding system as deterministic software rather than another prompt. I am not going to get into it here, but a fair amount of friction in this area comes from continuing to model the agent as a colleague to be instructed and reasoned with, rather than as a generator with fairly predictable failure modes that needs a system",
+      "date": "2026-05-13"
+    }
+  ]
+}

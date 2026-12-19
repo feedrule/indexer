@@ -1,0 +1,23 @@
+{
+  "url": "https://disconnect3d.pl/feed",
+  "posts": [
+    {
+      "link": "https://disconnect3d.pl//2026/10/02/dont-put-tilde-in-your-path/",
+      "title": "The tilde in your PATH may not be your HOME",
+      "description": "I was playing with the nono agent sandboxing tool and it greeted me with a warning: PATH entries the sandbox can write to: ~/.local/bin/ which looked suspicious. In other words, doing this in your ~/.bashrc or ~/.zshrc : export PATH = \" $PATH :~/.local/bin/\" will not expand the ~ (tilde) into the home path (or $HOME ) as the tilde to home expansion happens only in unquoted inputs, as also the bash documentation says : If a word begins with an unquoted tilde character (‘~’), all of the characters up to the first unquoted slash (…) are considered a tilde-prefix. (…) Bash checks each variable assignment for unquoted tilde-prefixes immediately following a ‘:’ or the first ‘=’, and performs tilde expansion in these cases. (…) So instead of having /home/<user>/.local/bin/ added to PATH we end up with ./~/.local/bin/ added to PATH . And to fix this, we can do this: export PATH = \" $PATH : $HOME /.local/bin/\" Note that the unquoted version export PATH=$PATH:~/.local/bin actually works in Bash",
+      "date": "2026-10-02"
+    },
+    {
+      "link": "https://disconnect3d.pl//2025/03/16/Insomnihack-CTF-2025-uploadserver-writeup/",
+      "title": "Hijacking a Python upload server: writeup from Insomni’hack CTF 2025",
+      "description": "This blog post is a write up of an “Upload Server” challenge where we had to hack a simple server written in Python and steal a secret file (flag) from it. The task is from the Insomni’hack CTF 2025 competition that I played with my team, justCatTheFish in Lausanne, Switzerland. We scored 4th place (or 5th overall, though academic teams had separate ranking). Below you can see how it looked like :). Venue (photo from Insomni’hack twitter): Final CTF competition scoreboard: The “Upload Server” challenge The organizers provided us the sources: a Dockerfile and a server.py file, so we could run and hack on the task locally . In addition to that each team could spawn their own instance of the task in order to steal the actual secret flag to obtain points in the competition. If you want to replay the challenge, you can download its files here and you can build and run it locally with the following commands: docker build -t serv . docker run --rm -it -p 9000:9000 serv The Dockerfile of the c",
+      "date": "2025-03-16"
+    },
+    {
+      "link": "https://disconnect3d.pl//2025/03/03/when-null-isnt-null-on-linux/",
+      "title": "When NULL isn’t null: mapping memory at 0x0 on Linux",
+      "description": "When we think of a null pointer, NULL in C or nullptr in C++, we typically assume it is “invalid” or “not pointing to a valid memory location”. But what if I tell you that a null pointer can actually point to valid memory under certain conditions? In this post, we will see this on Linux. An interview question Note: For the sake of discussion, let’s assume that null pointer is represented as zero (or an address with a value of zero). When conducting technical interviews, I have been assessing candidates’ depth of knowledge through a particular question: What happens when the following C or C++ code executes: *(int*)(rand_int()) = 0x41424344; Assume that rand_int returns any valid integer. I don’t specify a CPU architecture, operating system, privilege level (user vs kernel space) or compiler version but if asked, I clarify that we are considering x86-64, user-space Linux, and either GCC or Clang. From the point of C or C++ standards, this code results in an undefined behavior. However,",
+      "date": "2025-03-03"
+    }
+  ]
+}

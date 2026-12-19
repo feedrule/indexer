@@ -1,0 +1,33 @@
+{
+  "url": "https://www.conradakunga.com/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://conradakunga.com/blog/running-dotnet-on-alpine-linux/",
+      "title": "Running dotnet On Alpine Linux With dotnetup",
+      "description": "This post, Running dotnet On Alpine Linux With dotnetup , was originally posted on the blog Conrad Akunga - Building Software In .NET on Friday, Dec 11, 2026 In our previous post, “ Installing, Configuring and Using dotnetup Toolchain Manager ”, we looked how to setup dotnetup , the . NET toolchain manager. There, we used Ubuntu . In this post we will look at the same for Alpine Linux , a much smaller footprint distribution. The Ubuntu image, as of the time of writing this is follows: Whereas Alpine is as follows: That is quite a size difference; 121 MB vs 87 MB. For this, we will use Docker . First, start a container with Alpine . docker run -d --name alpine alpine sleep infinity Next, we connect to it: docker exec -it alpine /bin/ash This allows you to connect to the container using the Alpine ash shell. The first order of business is to update the existing packages : apk update apk upgrade Next, the setup for dotnetup . First, we need to install curl . apk add curl Next, the bash sh",
+      "date": "2026-12-11",
+      "topics": [
+        "linux",
+        "dotnet"
+      ]
+    },
+    {
+      "link": "https://conradakunga.com/blog/installing-configuring-and-using-dotnetup-toolchain-manager/",
+      "title": "Installing, Configuring and Using dotnetup Toolchain Manager",
+      "description": "This post, Installing, Configuring and Using dotnetup Toolchain Manager , was originally posted on the blog Conrad Akunga - Building Software In .NET on Thursday, Dec 10, 2026 One pain point when developing in most programming languages is dealing with different toolchain versions . Take the .NET ecosystem . Generally, you need to deal with two components: The SDK The runtime You can view the SDKs available as follows: dotnet --list-sdks Similarly, for the runtimes: dotnet --list-runtimes Challenges arise when you have multiple versions installed. Which one will be used in a particular project? You can control this using the global.json file in the root of your project. Whichever version is specified within will be used. But this is not without its challenges: Installing , patching and updating versions is cumbersome The tools to do this vary by operating system Even knowing when updates are available is a challenge Newer versions tend to override older ones The solution to this is usu",
+      "date": "2026-12-10",
+      "topics": [
+        "dotnet"
+      ]
+    },
+    {
+      "link": "https://conradakunga.com/blog/defining-multi-response-unions-for-endpoints-that-return-multiple-types-in-aspnet/",
+      "title": "Defining Multi-Response Unions For Endpoints That Return Multiple Types In ASP.NET",
+      "description": "This post, Defining Multi-Response Unions For Endpoints That Return Multiple Types In ASP.NET , was originally posted on the blog Conrad Akunga - Building Software In .NET on Wednesday, Dec 9, 2026 In our previous post, “ What Is The Difference Between Result.OK and TypedResult.OK In ASP.NET ”, we looked at how to used TypedResults to enrich OpenAPI discovery. In that post, however, the endpoint was returning a fixed type , the Person . public class Person { public string FirstName { get ; set ; } public string LastName { get ; set ; } } What if the same endpoint returned different types of object ? We shall address that in this post. Our use case is simple. Whenever the endpoint is hit, we generate a random number If it is even, we return a Person If it is odd, we return a HTTP NotFound response. The code looks like this: using Bogus ; using Microsoft.AspNetCore.Http.HttpResults ; using Scalar.AspNetCore ; using Serilog ; Log . Logger = new LoggerConfiguration (). WriteTo . Console ()",
+      "date": "2026-12-09",
+      "topics": [
+        "apis"
+      ]
+    }
+  ]
+}

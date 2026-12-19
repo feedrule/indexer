@@ -1,0 +1,23 @@
+{
+  "url": "https://www.adityathebe.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.adityathebe.com/kubernetes-tidbits",
+      "title": "Kubernetes Tidbits",
+      "description": "Fewa Lake, Pokhara I learn new things about Kubernetes everyday. This is where I'll note them down and keep it updated. Labels Vs Annotations Labels and annotations can appear very similar as they are both key-value metadata attached to a Kubernetes object. However, they differ in convention in how they are used. Labels are constrained key-value pairs used for identifying , grouping , and selecting objects. They are commonly used by Kubernetes selectors. Annotations on the other hand are key-value pairs meant to store non-identifying metadata for other tools, controllers, or external systems. Examples: ReplicaSets use labels on the pods to select which pods they manage. Services use labels on the pods to determine which pods should receive traffic. The NGINX Ingress Controller uses annotations for configuration such as timeouts and maximum body size. Tools like config reloaders may also watch objects with specific annotations. Logs of the Previous Container Container logs are stored on",
+      "date": "2026-05-30"
+    },
+    {
+      "link": "https://www.adityathebe.com/implicit-permissions-of-a-service-account-in-kubernetes",
+      "title": "The implicit permissions of a service account in Kubernetes",
+      "description": "Service accounts in Kubernetes are the identity of the workload. For every namespace, Kubernetes creates a service account by default and any pod that does not have an explicit service account assigned to it will run as the default service account for that namespace. In this blog post we will see what permissions a default service account gets by default. Let's start by creating a fresh namespace so we can clean up everything at the end. kubectl create ns ktm namespace/ktm created Then list all the service accounts in that namespace. kubectl get serviceaccounts -n ktm NAME SECRETS AGE default 0 6s As you can see, the service account is automatically created. We have not created any namespaced Roles or RoleBindings in this namespace yet. kubectl get roles -n ktm No resources found in ktm namespace. kubectl get rolebindings -n ktm No resources found in ktm namespace. You would think that without a role bound to the service account, it would have literally no permission at all. But that i",
+      "date": "2026-05-25"
+    },
+    {
+      "link": "https://www.adityathebe.com/aws-workload-identity-federation-on-k3s-cluster",
+      "title": "How to Set Up Workload Identity Federation between K3s and AWS IAM",
+      "description": "Federation is establishing trust between two separate identity systems. It's the explicit act of one side saying, \"I'll trust identities signed by that issuer over there\". Example: AWS IAM accepting identities signed by your Kubernetes cluster's OIDC issuer. This establishment of trust is usually done by exchanging public verification keys and agreeing on which claims to accept. Without it, the traditional (and still common) approach is to hand credentials directly to the workload. Example: passing AWS_ACCESS_KEY_ID to the pod. The problem is that these are long-lived credentials - a secret sitting in your cluster, waiting to be leaked or forgotten during a rotation. Also, you now have the responbility to manage the lifecycle of those tokens. Creating a non-expiring token is a terrible idea, so you create one that expires in a few months. You have to issue a replacement before the old one expires and distribute it everywhere it's needed, every few months, forever. What if the workload",
+      "date": "2026-05-23"
+    }
+  ]
+}

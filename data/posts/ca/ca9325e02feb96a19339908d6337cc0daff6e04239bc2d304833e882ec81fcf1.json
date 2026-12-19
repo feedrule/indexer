@@ -1,0 +1,33 @@
+{
+  "url": "https://insight.jatinjainsaraf.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://insight.jatinjainsaraf.com/post-quantum-jwt-ml-dsa-cookie-header-limits",
+      "title": "Post-Quantum JWT Signatures Are 38x Bigger, and Your Cookies Will Notice",
+      "description": "Your tokens expire in 15 minutes. Your signing key doesn't. Part 1 of this series argued that most signatures can wait for post-quantum migration, because a forged signature only helps an attacker during a live connection. A JWT looks like the perfect example. An access token that expires in 15 minutes isn't worth forging in 2035. But the token isn't the long-lived part. The signing key is. Your identity provider publishes its public signing keys at a JWKS endpoint, usually /.well-known/jwks.json , and each key can stay trusted for months or years, depending on its rotation policy. A large enough quantum computer would let an attacker derive the private key from that public key and mint fresh tokens, with any expiry they like, that your services would accept for as long as they trust the key. A 15-minute lifetime limits one token. It doesn't limit whoever holds the key. Rotating faster shrinks that window, but it doesn't close it, because the replacement key is public too. That's the \"",
+      "date": "2026-12-17",
+      "topics": [
+        "jwt",
+        "auth-tokens"
+      ]
+    },
+    {
+      "link": "https://insight.jatinjainsaraf.com/post-quantum-signatures-blockchain-indexer-toast",
+      "title": "Post-Quantum Signatures Will Push Your Indexer's Transaction Rows Past Postgres's TOAST Threshold",
+      "description": "Built for 64-byte signatures Your indexer was designed around 64-byte signatures. Now imagine it ingesting transactions that carry 7,856-byte signatures: 122.75 times the size. Count the public key too and the cryptographic payload per transaction grows about 82x for SLH-DSA (7,888 bytes against 96) and about 55x for ML-DSA-65 (5,261 bytes), before any database overhead or replication. That isn't hypothetical anymore. On December 9, 2026, Sui made ML-DSA-65 signatures live on mainnet . Aptos specified SLH-DSA-SHA2-128s accounts in AIP-137 , and Aptos Labs announced on December 10, 2026 that it is running on testnet; mainnet activation goes to an on-chain governance vote. Both are optional account-signature upgrades, not network-wide migrations. Existing classical accounts keep working, so your indexer will see several signature schemes side by side, for a long time. This is part 3 of a series. Part 1 argued that key exchange is urgent and most signatures can wait, with one big exceptio",
+      "date": "2026-12-16",
+      "topics": [
+        "postgresql"
+      ]
+    },
+    {
+      "link": "https://insight.jatinjainsaraf.com/postgres-18-ssl-groups-post-quantum-tls",
+      "title": "Your Postgres Connection Isn't Post-Quantum, Even on PostgreSQL 18",
+      "description": "The hop nobody checked In the first post of this series , I checked which key exchange my own stack negotiated. The browser-to-Vercel hop used X25519MLKEM768, the hybrid post-quantum group. So did the hop from Node to my MongoDB Atlas cluster. Both were protected against harvest now, decrypt later, without me changing a single setting. Then I pointed the same Node 24 client at a stock PostgreSQL 18 server, through node-postgres: 3.5.10 { type: 'ECDH', name: 'X25519', size: 253 } Classical X25519. The client offered the hybrid. The server, running the newest major version of Postgres on OpenSSL 3.6, turned it down. Think of your system as a building. The front door, where browsers come in, got a new post-quantum lock sometime in the last few years, and your CDN fitted it for you. The database connection is the loading dock. Every row your application reads or writes goes through it, plus your replication streams and your backups. And on a default PostgreSQL install, the loading dock sti",
+      "date": "2026-12-13",
+      "topics": [
+        "postgresql"
+      ]
+    }
+  ]
+}

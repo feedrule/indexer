@@ -1,0 +1,23 @@
+{
+  "url": "https://yeldirium.de/atom.xml",
+  "posts": [
+    {
+      "link": "https://yeldirium.de/2026/09/20/traefik-block-llm-crawlers/",
+      "title": "Do you hate LLM crawlers? Here's how to block them using traefik",
+      "description": "Earlier today I noticed that three days ago the OpenAI GPTBot crawler started spamming my hosted websites with about 120 requests per minute. Firstly, this is an inacceptable waste of my resources, my electricity and cpu capacity. Secondly I hate the LLM industry with a passion and I absolutely do not want companies like OpenAI to train their products on my work and have them profit off of it. So I decided to block them 🖕 A while ago I did some research into this, but back then the need wasn’t great enough yet, so I didn’t implement anything. That came in handy now, since I knew already that the best way to go about this would probably be to block requests based on the useragent. This of course depends on the requester being honest - which they probably won’t always be. But for now, a quick exploratory analysis of my logs yielded the result that they indeed seem to be setting a real useragent, at least on all of the problematic requests. An alternative would be to block based on public",
+      "date": "2026-09-20"
+    },
+    {
+      "link": "https://yeldirium.de/2025/10/10/golang-functional-options-pattern/",
+      "title": "GoLang Functional Options Pattern",
+      "description": "Thi Functional Options Pattern allows for the complex configuration of some type. There are several layers of how involved this pattern can get and they are well described in a blog post by Rob Pike . Basic form Use case: Configuring a type with optional options. Let’s say we want to create a server object that requires some options - databaseConnection - and may take some more options - host, port. Since GoLang does not support optional function parameters, but does support variadic arguments, this can be solved in a way that is at first gance overdone, but makes for very nice client side code: type server struct { databaseConnection * DatabaseConnectionhost string port int } type option func ( * Server ) func NewServer ( databaseConnection * DatabaseConnection , opts ... option ) * server { server := server { databaseConnection : databaseConnection , host : \"0.0.0.0\" , port : \"42069\" , } for _ , opt := range opts { opt ( server ) } return & server } func WithHost ( host string ) opti",
+      "date": "2025-10-10"
+    },
+    {
+      "link": "https://yeldirium.de/2025/10/09/pre-commit-hooks/",
+      "title": "Discussion of the Benefits and Drawbacks of the Git Pre-Commit Hook",
+      "description": "The Git pre-commit hook is a commonly used tool for automated quality assurance in the contribution process to software projects. It is run by default when a user creates a commit and prevents the commit from being created if it fails, i.e. exits with a non-zero exit code. Setting up a pre-commit hook is as simple as putting a script named pre-commit into the .git/hooks folder. The pre-commit hook can be a powerful tool, since it is the last chance to prevent sensitive information from being tracked by version control, which can be difficult to clean up if it is noticed too late. This text does not concern itself with the pre-receive hook or other Git hooks, for which different benefits and drawbacks might be true. It is only focused on the pre-commit hook, since it is the most widely used hook and the one I was recently confronted with. Using the Pre-Commit Hook Since the hooks folder is not part of Git’s version control, setting up the pre-commit hook is not trivial to do for new con",
+      "date": "2025-10-09"
+    }
+  ]
+}

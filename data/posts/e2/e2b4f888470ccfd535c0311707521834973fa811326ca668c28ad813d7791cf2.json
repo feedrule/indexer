@@ -1,0 +1,23 @@
+{
+  "url": "https://heypinchy.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://heypinchy.com/blog/day-167-pinchy-0-9-1/",
+      "title": "Day 167: Pinchy 0.9.1",
+      "description": "Four days after 0.9.0, a bugfix release that exists because of one finding: on an instance that had locked its domain — the hardening we tell people to do — Pinchy's own plugins were being turned away by Pinchy's own security check. The knowledge base returned nothing on every question, Telegram conversations were never written to Pinchy's store, and an integration with expired credentials could not report it. None of it left a trace, because the rejected requests came from inside the container and were refused before anything was logged. Also in: the internal credentials endpoint now checks which agent is asking rather than trusting a shared token, chat survives a backgrounded tab, a failed migration says what failed, and the security banner stops nagging local installs about a domain they don't have.",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://heypinchy.com/blog/day-166-clicking-through-is-not-testing/",
+      "title": "Day 166: Clicking Through Is Not Testing",
+      "description": "Our release checklist used to say the candidate had been clicked through on staging. Clicking through confirms the app boots. So instead I stood up a real knowledge-base agent on the real staging instance: a separate Ollama, an embedding model, a folder of documents, an index run, and then actual questions. Three findings, and none of them could have come from a test suite. The setup guide described a configuration the app refuses. A knowledge-base agent's own operating instructions were pulling against its job, and existing agents keep them because instructions are written once at creation. And then, with all of that corrected, the agent still could not answer — which turned out to be neither of those problems.",
+      "date": "2026-08-02"
+    },
+    {
+      "link": "https://heypinchy.com/blog/day-165-the-notes-described-a-version-nobody-had/",
+      "title": "Day 165: The Notes Described a Version Nobody Had",
+      "description": "A patch release is cut from the release branch, not from main, and on the day I started assembling 0.9.1 main was already 424 commits past the 0.9.0 tag. Thirty of them belonged in a patch — the rule being that a fix belongs only if the bug actually reaches someone running 0.9.0, which is much narrower than 'it is a fix commit'. What I want to remember from the day is not the backport but the two errors it exposed in the upgrade notes: 0.9.0's notes had been filed under the 0.8.0 heading, and a fix's operational note sat in a release that did not carry that fix. Same mistake twice, from writing about main while readers install a tag. Also found on the way: the internal endpoint that hands plugins their third-party credentials authorized on a shared token and nothing else.",
+      "date": "2026-08-01"
+    }
+  ]
+}

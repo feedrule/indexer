@@ -1,0 +1,34 @@
+{
+  "url": "https://tapoueh.org/index.xml",
+  "posts": [
+    {
+      "link": "https://tapoueh.org/blog/2026/12/what-changes-for-sql-in-postgresql-19/",
+      "title": "What Changes for SQL in PostgreSQL 19",
+      "description": "Postgres 19.0 was released on November 19. Two articles covered the beta here in September, Getting Ready for PostgreSQL 19 and Plan Advice in PostgreSQL 19 . Before updating The Art of PostgreSQL for 19, we ran the queries it teaches on 19.0 and on 18.6, and read the final release notes against them. This article is what we found, limited to what Postgres 19 changes: 7 headline features withdrawn before the release, 11 changes that reach SQL you already wrote, about 20 new features, and an 8-step checklist for the upgrade. The release-day posts mostly lead with REPACK , plan advice and ON CONFLICT DO SELECT . For SQL that already exists, the change with the most consequences is quieter: the planner now reads your NOT NULL constraints and rewrites queries with them. ▸ Every query below ran on Postgres 19.0 with the Lab’s f1db data, and on 18.6 wherever we compare the two.",
+      "date": "2026-12-01",
+      "topics": [
+        "postgresql",
+        "software-releases"
+      ]
+    },
+    {
+      "link": "https://tapoueh.org/blog/2026/11/distributed-primary-keys/",
+      "title": "Distributed primary keys",
+      "description": "On a single Postgres server, primary keys stay unique because only one sequence hands out the numbers: a bigint identity column asks it for the next one, and no two rows ever get the same. Now put writers in several regions, each of them accepting inserts while the links between them are slow or down. Two regions that each ask their own sequence for “the next number” will hand out the same one, and the first time those two rows meet on a subscriber, one of them is rejected. So which primary key should we give a table that several regions write at the same time? That’s the question of this article. It continues the logical replication series: Part 1 listed the ways to make ids that can’t collide, and Part 4 built the system that uses them, with a group of nodes in each region and every region subscribed to the others. Here we measure what each choice costs on the same workload: in size, in WAL, in joins, during failovers, and when clocks disagree. We take the basics for granted. A prima",
+      "date": "2026-11-17",
+      "topics": [
+        "database-replication"
+      ]
+    },
+    {
+      "link": "https://tapoueh.org/blog/2026/11/postgres-logical-replication-beyond-one-writer/",
+      "title": "Postgres logical replication beyond one writer",
+      "description": "In 2014, if you wanted Postgres servers on several continents, each of them accepting writes and all of them sharing their rows, there was one serious open source answer: BDR, from 2ndQuadrant. It needed a patched PostgreSQL 9.4 and a plugin, which means it needed a server that was not Postgres. Ten years of work on logical replication have since moved most of what BDR needed into the stock server, and in this article we build the same kind of system with Postgres 19 release candidate 1 and pg_auto_failover, to see how far that incremental progress has taken us, and what is still left to build. This is the last article of a series on logical replication, and it should read fine on its own. In Part 1 we built a hub-and-workers system for write scalability, in Part 2 we consolidated several databases into one warehouse, and in Part 3 we did a zero-downtime major upgrade. TL;DR We built five regions out of pg_auto_failover groups and core logical replication, and tested them by killing pr",
+      "date": "2026-11-03",
+      "topics": [
+        "database-replication",
+        "postgresql"
+      ]
+    }
+  ]
+}

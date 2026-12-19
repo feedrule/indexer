@@ -1,0 +1,28 @@
+{
+  "url": "http://redplait.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://redplait.blogspot.com/2026/12/yields-in-sass-instructions.html",
+      "title": "yields in SASS instructions",
+      "description": "As I claimed here it seems that Yield flags has elusive pattern, but on other hand they inserted strictly deterministically - you can recompile the same cubin and check that Yields always take place for the same instructions So I added to my dg2.pl option -Y to produce CSV files with 9 params like instruction name, yield flag, stall count, read/write/wait barriers and so on. If you are AI addicted - before further reading you can play with couple of samples to check if your favorite AI for mega$$/month can extract simple pattern I just done some data analysis with R First thing is just to check PCA - most strong correlation was between Yield & stall counts ~70%. Well, not enough for reliable conclusion, but also too significant to be ignored Then since instructions are, in essence, categorical entities, I done FAMD/MCA - nothing useful was found At this point I had 2 hypotheses: Yields inserted before/after some instruction(s) in block to switch scheduler to another group in warp, for",
+      "date": "2026-12-02",
+      "topics": []
+    },
+    {
+      "link": "http://redplait.blogspot.com/2026/11/why-its-so-hard-to-make-sass-assembler.html",
+      "title": "why it's so hard to make SASS assembler?",
+      "description": "Short answer: bcs paranoid nvidia don't disclose its ABI (and punishes you silently when you get them wrong) Indeed, their ISA is known but I know only couple of nominally functional assemblers for modern SM (given that their nvasm_internal used for many RT kernels remains private and not available) CuAssembler last update was 3 years ago new SM90+ are not supported many of listed below problems just not solved (although you can mitigate some) Unnamed asm from nvidia-sass-document Chinese comrade invented its own syntax looking like LDC.64 {R0,R1}, #param(data);[7:7:{{}}:5:1] It try to solve couple of problems with nvdisasm output: ambiguity for wide operands part after semicolon describes explicit scheduler settings like usched_info, req_bit_set etc (like in good old maxas ) I think that having own syntax is bad idea generally. Currently the only trusted source of SASS asm is official nvdisasm and so we should at least has capability to parse it and then automatically compare to assur",
+      "date": "2026-11-21",
+      "topics": []
+    },
+    {
+      "link": "http://redplait.blogspot.com/2026/11/notes-on-ptx-verification.html",
+      "title": "notes on PTX verification",
+      "description": "I recently read article called \"Formalizing PTX in Lean to Prove GPU Kernel Correctness\". All you need for hype - gpu, ptx, lean for the Navier-Stokes equations As is customary in such cases, there is no code, however paper contains remarkable phrase: The interpreter implements 81 instruction forms Just some numbers: ptxas from sdk 13.1 has has 270 unique instructions in 1420 forms, from sdk 13.4 - 291 instructions in 1669 forms. How do I know this? Well So they covered in best case 81 / 270 = 30% of all PTX instructions, and now they’ll be shouting loudly all over the internet \"software solved\", \"all your code belongs to us\", \"your entire career is now a $20/month subscription\" and the rest of the obligatory misanthropic repertoire Ok, let's examine some real projects in this field - I mean you even can check their source code SentyWard Parser is just blood from eyes and it is absolutely impossible to figure out which instructions and attributes it can recognize. Executor doesn't look",
+      "date": "2026-11-06",
+      "topics": [
+        "compilers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "url": "https://mh0pe.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://mh0pe.github.io/blog/nix-on-windows/",
+      "title": "Nix on Windows: WSL2 and the native builder",
+      "description": "WSL2 is the supported way to run Nix on Windows. A native builder is upstream, and its source lists what it does not do yet. If you need Nix on a Windows machine today, run it inside WSL2. A native nix.exe also exists on Nix's master branch, and since August it can build a derivation on Windows. I wrote that first builder, so I can be specific about what it does and what it refuses to do. WSL2 is the supported path. The Nix download page lists Windows under WSL2 and gives two installers. The multi-user install needs systemd inside WSL, which WSL 0.67.6 and later support. The single-user install has no systemd requirement. The two WSL2 installers Source excerpt # Multi-user, needs systemd in WSL curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon # Single-user curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --no-daemon Commands from the Windows (WSL2) section of nixos.org/download. The comments are mine. nixos.org download pag",
+      "date": "2026-12-14",
+      "topics": [
+        "wsl",
+        "nix"
+      ]
+    },
+    {
+      "link": "https://mh0pe.github.io/blog/ash-github-actions/",
+      "title": "Running ASH in GitHub Actions",
+      "description": "The workflow is about twenty lines. Permissions, pinning, the gate and the upload condition decide whether its result means anything. ASH v3.8.0 ships two reusable GitHub Actions workflows, so scanning every pull request takes about twenty lines of YAML. I contribute to ASH. The YAML is the easy part. Four details decide whether the check holds up: the permissions you grant, what you pin, who can edit the gate, and when the SARIF upload runs. The workflow Save this as .github/workflows/ash.yml. A pinned scan job and a SARIF upload job Source summary name: ASH on: pull_request: push: branches: [main] permissions: contents: read jobs: ash: uses: awslabs/automated-security-helper/.github/workflows/run-ash-security-scan.yml@f356ca77388a4c58bcf25d904a21121ab8872a66 # v3.8.0 permissions: contents: read checks: write pull-requests: write with: ash-version: f356ca77388a4c58bcf25d904a21121ab8872a66 ash-args: --fail-on-incomplete-scanners --no-allow-stale-content-db collect-sarif-report: false s",
+      "date": "2026-12-14",
+      "topics": [
+        "github-actions",
+        "pull-requests"
+      ]
+    },
+    {
+      "link": "https://mh0pe.github.io/blog/where-the-proof-stops/",
+      "title": "TurboLean compiler proof coverage",
+      "description": "A compiler can translate a function without having a proof that the translation preserves its behavior. I wanted to know which functions the proof actually covered. In my TurboLean fork, two modeled executions both returned zero. One freed an object and the other left it live. A check of only the return value would have missed the difference. That case is why I want a compiler-correctness claim to say which behaviors it compares, under which conditions. That distinction shaped my work in the TurboLean fork. The project translates Lean programs through several representations before they run. I worked on one crossing in that chain: from Lean's LCNF representation to TurboLean's lower-level LNIR. The question was not how much of the compiler I could call verified. It was whether I could point to the exact translation, say what the theorem promises, and show where a particular function falls. Make the theorem follow the code that runs. The first problem was an implementation problem. It's",
+      "date": "2026-11-28",
+      "topics": [
+        "compilers",
+        "formal-verification"
+      ]
+    }
+  ]
+}

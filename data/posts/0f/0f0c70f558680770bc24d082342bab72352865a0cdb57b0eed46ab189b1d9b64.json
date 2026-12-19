@@ -1,0 +1,34 @@
+{
+  "url": "https://explainanalyze.com/index.xml",
+  "posts": [
+    {
+      "link": "https://explainanalyze.com/p/mysql-replication-part-4-the-steps-of-a-failover-planned-and-unplanned/",
+      "title": "MySQL Replication, Part 4: The Steps of a Failover, Planned and Unplanned",
+      "description": "TL;DR A planned MySQL switchover run as seven steps, with a check before starting and a way back from each step, cost 1.0 to 1.1 seconds of writes on MySQL 8.4.13 when the replica was caught up, and 10 to 14 seconds when it was not. When the source died instead, writes were down 8 to 65 seconds, spent deciding that the source was gone or waiting for the replica to apply what it had received. Part 4 of a four-part series. A switchover plan usually reads as three lines: stop writes on the old source, promote a replica, point the application at it. Each is a statement or two, and in my runs the three took about a second together. But with eight sessions writing, those same three lines left the application 10.0 to 14.5 seconds without a successful write, every time. What decided the outcome was everything the three-line plan leaves out: a check before starting, a test that has to pass before the promotion, the moment the old connections are ended, and a way back from each step. The steps,",
+      "date": "2026-12-13",
+      "topics": [
+        "database-replication"
+      ]
+    },
+    {
+      "link": "https://explainanalyze.com/p/mysql-replication-part-3-what-stops-a-replica-and-the-fixes-that-hold/",
+      "title": "MySQL Replication, Part 3: What Stops a Replica, and the Fixes That Hold",
+      "description": "TL;DR A MySQL replica stops for a short list of reasons: a write that reached it directly, a row that differs from the source, history the source has already deleted, or a transaction Group Replication refuses. The errors are easy to clear, and the common way of clearing them leaves an errant transaction or silent drift that surfaces later, usually during a failover. Part 3 of a four-part series; every error below was reproduced on MySQL 8.4.13. Replication that has run for months tends to be trusted: both threads say Yes , the lag is a few milliseconds, and nobody looks further. But the most common way a replica breaks starts as one statement that succeeds. On a replica with read_only = ON , I inserted a row as root, which read_only allows ( Part 1 shows why), and then inserted a row with the same key on the source. The replica stopped. Clearing that took one statement. Then I promoted that replica and pointed another replica at it, the way any failover does, and the second replica st",
+      "date": "2026-12-02",
+      "topics": [
+        "database-replication",
+        "data-duplication"
+      ]
+    },
+    {
+      "link": "https://explainanalyze.com/p/mysql-replication-part-2-what-actually-puts-a-replica-behind/",
+      "title": "MySQL Replication, Part 2: What Actually Puts a Replica Behind",
+      "description": "TL;DR Most MySQL replica lag comes from the shape of the writes and from what else the replica is doing, not from the network or the replica’s hardware: commit-per-row writes, transactions too large to start applying until they end, tables without a primary key, secondary indexes nothing reads, schema changes, and reads competing with the applier. Semi-sync does not reduce it, and Group Replication can only cap it by slowing the primary. Part 2 of a four-part series; every number comes from runs on MySQL 8.4.13. A replica does the same work the source did. It receives the changed rows, applies them with four parallel workers by default, and runs on the same kind of server. So when it falls behind, the reflex is to look at the link between them or at the replica’s disks. In my test runs, that reflex would have been wrong every time. With the source and replica on the same laptop, 0.1 ms apart, 64,000 single-row inserts from 16 sessions finished on the source in 26 seconds and on the rep",
+      "date": "2026-11-29",
+      "topics": [
+        "database-replication",
+        "mysql"
+      ]
+    }
+  ]
+}

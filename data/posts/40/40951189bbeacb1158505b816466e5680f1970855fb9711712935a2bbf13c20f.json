@@ -1,0 +1,36 @@
+{
+  "url": "https://khalidabuhakmeh.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://khalidabuhakmeh.com/posts/fix-netsdk1045-current-dotnet-sdk-does-not-support-targeting/",
+      "title": "Fix NETSDK1045: The Current .NET SDK Does Not Support Targeting",
+      "description": "NETSDK1045 means the .NET SDK running your build is older than the target framework in your project. You asked for net11.0 , but an SDK from 10.x or earlier answered the call. The fastest fix is to run dotnet --version to see which SDK your build resolves to, then install the matching SDK or update the global.json that’s pinning the old one. Now that .NET 8 and 9 are out of support (as of November 10, 2026) and .NET 11 is out, plenty of us are bumping TargetFramework and getting this error on the next build. What does NETSDK1045 look like? It’s straightforward to reproduce. For example, a console app targeting net11.0 with a global.json pinned to SDK 10.0.404 fails with: error NETSDK1045: The current .NET SDK does not support targeting .NET 11.0. Either target .NET 10.0 or lower, or use a .NET SDK version that supports .NET 11.0. Download the .NET SDK from https://aka.ms/dotnet/download The message may seem scary at first, but it’s literal. “Current” is whichever SDK the dotnet command",
+      "date": "2026-12-18",
+      "topics": [
+        "dotnet",
+        "network-configuration"
+      ]
+    },
+    {
+      "link": "https://khalidabuhakmeh.com/posts/play-sounds-from-a-single-file-csharp-app/",
+      "title": "Play Sounds From a Single-File C# App (dotnet run ding.cs)",
+      "description": "You can play a sound from a single .cs file on .NET 10 and .NET 11: put a #:package SoundFlow@1.4.2 line at the top, run dotnet run ding.cs , and you have a cross-platform audio script with no project file. Add a #!/usr/bin/env dotnet shebang and chmod +x , and it runs like any other shell script on macOS and Linux. I wanted one specific thing: a sound when my tests finish, so I can stop staring at the terminal. That’s a perfect fit for file-based apps , and a good excuse to finally hear a sad trombone every time I break the build. What is a file-based app in .NET 10? A file-based app is a single C# file you run directly with dotnet run file.cs , no .csproj required. Directives at the top of the file stand in for the project file. #:package adds a NuGet package, and a shebang line lets Unix shells run the file directly. Directive What it does #!/usr/bin/env dotnet Lets macOS and Linux run the file as a script #:package Name@1.2.3 References a NuGet package #:property Key=Value Sets an",
+      "date": "2026-12-15",
+      "topics": [
+        "audio",
+        "sound"
+      ]
+    },
+    {
+      "link": "https://khalidabuhakmeh.com/posts/ship-agent-skills-in-a-nuget-package/",
+      "title": "Ship Agent Skills and a Spectre.Console Card in a NuGet Package",
+      "description": "I’ve written about how to go from an idea to a published NuGet package , but I’ve never put myself in one. When NuGet started shipping agent skills inside packages , I had my excuse: a package that prints a calling card in your terminal and gives your AI agent a “local Khalid” who knows my blog. In this post, we’ll build Khalid.Abuhakmeh : a Spectre.Console calling card, an agent skill bundled in the same package, and a weekly release that versions itself with dates. I’m also showing every experiment that didn’t work, because there were a lot of them, and they’re the fun part. Here’s the finished card. You can try it from nuget.org right now: Terminal window dotnet add package Khalid.Abuhakmeh using Abuhakmeh ; Khalid. Hello (); Or, with .NET 10’s file-based apps, skip the project entirely: #: package Khalid . Abuhakmeh @ * using Abuhakmeh ; Khalid. Hello (); Terminal window dotnet run hello.cs What are agent skills in NuGet packages? An agent skill is a folder with a SKILL.md file tha",
+      "date": "2026-12-11",
+      "topics": [
+        "packaging",
+        "ai-agents",
+        "package-managers"
+      ]
+    }
+  ]
+}

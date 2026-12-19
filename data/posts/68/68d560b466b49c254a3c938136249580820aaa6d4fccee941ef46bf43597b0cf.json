@@ -1,0 +1,34 @@
+{
+  "url": "https://arthurbrugiere.fr/rss.xml",
+  "posts": [
+    {
+      "link": "https://arthurbrugiere.fr/blog/2026/11/forgejo-against-ai-crawlers-with-caddy/",
+      "title": "Keeping my self-hosted Forgejo public against AI crawlers, with only Caddy",
+      "description": "My personal Forgejo instance was being crawled to death (like every other public forge ). Thousands of home IPs, each asking for some file at some old commit and then disappearing, at 5 to 10 requests per second, on an old Intel Atom N2800 (2 cores / 4 threads, 1.86 GHz) with a spinning hard drive. This had the side effect of making my server really unresponsive at best, and fully broken at worst. Spoiler: I didn’t make the forge private and I didn’t want to put Anubis or Cloudflare in front of it. All I did was add a couple of lines of Caddy config, which now block anonymous requests for the expensive pages before Forgejo even hears about them, and Forgejo went from 118 % CPU to its normal 0.3 % . Caddy is a web server and reverse proxy (similar to Nginx or Apache HTTPd ) written in Go: it sits in front of your services, receives every request from the internet and forwards each one to the right container. Its big selling point is its automatic HTTPS (it fetches and renews the TLS cer",
+      "date": "2026-11-30",
+      "topics": [
+        "forgejo"
+      ]
+    },
+    {
+      "link": "https://arthurbrugiere.fr/blog/2026/11/small-coding-model-arc-igpu/",
+      "title": "Tuning small LLMs on my ThinkPad's Arc iGPU: from backend, to fast(-ish) long context",
+      "description": "I wanted a small local model to drive a coding agent on my laptop. No server, no cloud, just the integrated GPU (iGPU) of my ThinkPad. On a short prompt, with proper tuning, a small model decodes at about 20 tokens per second , which is perfectly fine. The trouble starts when the context fills up, and a coding agent fills it up fast. This post is for anyone running llama.cpp on an Intel iGPU who wonders which knobs actually matter once the context grows. Three things came out of a few weeks of poking at it: the kernel driver matters (nearly doubles the speed), the model that wins on a short prompt (MoE) is not the one that wins at 13k tokens (dense), and speculative decoding goes from 1.7x faster on an empty context to 2x slower at 28k tokens. A few terms I use everywhere below: Prefill ( pp in llama-bench): reading the prompt. Measured in tokens per second ( t/s ). The time to wait before the model starts to write text (thinking or speaking ). Decode ( tg , for “text generation”): wri",
+      "date": "2026-11-09",
+      "topics": [
+        "llms",
+        "ai-coding"
+      ]
+    },
+    {
+      "link": "https://arthurbrugiere.fr/blog/2026/11/trying-openvino-arc-igpu/",
+      "title": "Trying OpenVINO on my ThinkPad's Arc iGPU",
+      "description": "Intel makes the chip in my laptop, and Intel makes OpenVINO , a toolkit to run AI models on Intel hardware: CPU, GPU and NPU from one runtime. On paper, it’s the obvious way to run a small LLM on my ThinkPad. In practice, I struggled. A lot. Several times over the full month of October 2026: crashes, one silent fallback to the CPU, some requantization shenanigans before I got anything useful. No suspense: on an empty context, OpenVINO reads prompts nearly three times faster than my llama.cpp SYCL setup . But that number needs an asterisk, and past 8k tokens the advantage is gone. Here’s my journey, every wall I hit, and why I stayed on SYCL. (goofy looking) OpenVINO logo DISCLAIMER I’m not a professional, I probably did a lot of things wrong and I just want to share my experience with the world. Feel free to correct me if I’m wrong anywhere, if I could test things differently, etc. The goal is for us all to learn and avoid each other’s mistakes :) The setup This is a side story to my p",
+      "date": "2026-11-09",
+      "topics": [
+        "ai",
+        "llms"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ryjones.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.ryjones.org/2026/12/10/claude-memory-in-forgejo",
+      "title": "Keeping Claude Code’s memory in a Forgejo repository",
+      "description": "Claude Code can keep notes between sessions: what a project is, how I like things done, the trap we fell into last month. Out of the box those notes sit in a directory on one machine, per project. Mine are a Git repository on my own Forgejo server instead, shared by every project and every machine I use. Here is how to set that up. The short version: One setting, autoMemoryDirectory , points Claude Code at a directory of your choosing. Make that directory a clone of a private repository. A SessionStart hook pulls the repository when a session starts. A few lines in ~/.claude/CLAUDE.md tell Claude to commit and push when it changes a memory. The index file Claude reads every session has to stay small, so mine is generated and lists topics, not memories. Things Claude is unsure of go in as Forgejo issues, not memories. Why a repository, and why Forgejo A memory is a Markdown file with a few lines of frontmatter. That is already the shape of a thing that belongs in Git: History. When Clau",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://blog.ryjones.org/2026/12/10/github-as-files",
+      "title": "GitHub teams and rulesets as files, and a read-only Forgejo mirror",
+      "description": "I look after the GitHub enterprise for Linux Foundation Decentralized Trust (LFDT): 69 organizations and a bit under a thousand people. I had a meeting with another org and had promised a cookbook, so here it is. The short version: Teams and repository access live in one YAML file per organization, applied by CLOWarden . Nobody clicks; a change is a pull request. Rulesets live as one JSON file per ruleset, with a 190-line script that compares the files with GitHub and can write in either direction. It only reads unless told otherwise. A second copy of everything lives on a Forgejo instance that holds nothing but read-only pull mirrors of our organizations. It is a backup, and it is the thing I point scripts and AI tools at, because nothing done to it can reach GitHub. Teams and access: one YAML file per organization CLOWarden is a Cloud Native Computing Foundation (CNCF) project. It is a GitHub App that reads a file in a repository you choose, usually governance/config.yaml , and makes",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://blog.ryjones.org/2026/12/02/landsat",
+      "title": "Looking for Landsat in Playboy",
+      "description": "There is a story that Playboy once ran an ad telling readers how to buy Landsat imagery; Kodak is known to have run one in Scientific American. The Story of the Longest (still) Running Land Imaging Program: Landsat is what made me go looking. The short version: I found one mention, in the March 1973 issue, printed page 178. It is not an ad. It is an item in the “Playboy Potpourri” column headed PEEKABOO, IT SEES YOU . It names the Earth Resources Technology Satellite and tells readers to write to the EROS Data Center, Sioux Falls, South Dakota 57198. The scans I have scans of every issue from 1972 to 1980 as PDFs, about 4.5 GB for every two years. They are page images with no text layer, so there is nothing to search. Every page has to go through optical character recognition (OCR) first. OCR I had Claude write a small Python script; it renders each page with PyMuPDF, pipes the image to tesseract, and writes one text file per page: ocr/<issue>/p001.txt ocr/<issue>/p002.txt … It runs un",
+      "date": "2026-12-02"
+    }
+  ]
+}

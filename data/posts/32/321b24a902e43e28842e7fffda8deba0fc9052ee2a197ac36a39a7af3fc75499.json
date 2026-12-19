@@ -1,0 +1,30 @@
+{
+  "url": "https://feeds.feedburner.com/mrhaki",
+  "posts": [
+    {
+      "link": "http://blog.mrhaki.com/2026/12/nushell-niceties-create-clickable.html",
+      "title": "Nushell Niceties: Create Clickable Hyperlinks In The Terminal",
+      "description": "Nushell has the ansi link command that can turn an hyperlink into a link you can click on in a terminal to open the URL. Terminals recognize a specific ANSI sequence of characters to turn it into a text that can be clicked. The ANSI sequence is defined as OCS 8 . The ANSI sequence has the following structure: \\e]8;;url\\e\\\\link-text\\e]8;;\\e\\\\ . If you pass a link into the ansi link command the result is a clickable link and the link text is the actual link. To use another link text you need to specify it using the option --text (or short -t ). In the following examples the ansi link command is used with several options. In order to show the underlying OCS 8 formatted string value a custom command show_ansi is used. Without it the output of ansi link is simply the string value, but clickable from the terminal to open the URL. use std/assert # Helper command to show hidden ANSI characters. def show_ansi [] { $in | ansi opt --show --compat } # OCS 8 defines a format used for hyperlinks in",
+      "date": "2026-12-17",
+      "topics": [
+        "links"
+      ]
+    },
+    {
+      "link": "http://blog.mrhaki.com/2026/12/nushell-niceties-padding-strings-using.html",
+      "title": "Nushell Niceties: Padding Strings Using fill Command",
+      "description": "In Nushell we can apply padding to values using the fill command. You need to specify a width of the resulting string value. If the original value length is less than the given width the then the remaining space is padded with a space (default) or any other given character. It is possible to specify the alignment of the original value in the resulting string value using the --alignment (or short -a ) option. You can align left (default), right , center or center right ( centerright ). Center alignments can also be defined using middle and middleright . For each of these value a shorthand is also available. The following examples use different options of the fill command: use std/assert let s = \"Nushell\" # Default character to fill up the width is a space. # Default alignment is left. # Option --width is used to define the width of # the resulting string. assert equal ($s | fill --width 12) \"Nushell \" # Short option -w (--width) is used to define the width # of the resulting string. ass",
+      "date": "2026-12-13",
+      "topics": [
+        "strings"
+      ]
+    },
+    {
+      "link": "http://blog.mrhaki.com/2026/12/nushell-niceties-generating-values.html",
+      "title": "Nushell Niceties: Generating Values Continuously",
+      "description": "Nushell has the generate command to generate a list of values where the values are created by invoking a closure continuously. The generate command has two arguments. The first argument is a single argument closure that is executed. The closure returns a record with the keys out and next . The value of the out key has the value that should be returned. The key next defines what the value is of the closure’s argument on the next iteration. If the next key is missing then the creation of values is stopped. The second argument of the generate command is the initial value that is passed as argument to the closure. In the following example several examples of using the generate command are shown: use std/assert # Single argument closure to return a record # with key out containing the current value and # next with the calculation of adding 2 to the # current value. let add2 = {|i| {out: $i next: ($i + 2)}} (assert equal # Use generate with the add2 closure and # initial value of 1, so an in",
+      "date": "2026-12-11",
+      "topics": []
+    }
+  ]
+}

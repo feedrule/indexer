@@ -1,0 +1,23 @@
+{
+  "url": "https://edgl.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://edgl.dev/blog/creating-a-kernel-p4/",
+      "title": "Creating an x86_64 kernel in Rust: Part 4",
+      "description": "The frame allocator from Part 3 hands out physical frames, but the kernel can't touch one until something maps it to a virtual address. That mapping is the last piece missing before alloc works, so by the end of this part Vec , Box and String all do something useful. Writing an OS in Rust covers this ground too, in Paging Implementation and Heap Allocation , and it's the thing to read if you want an allocator written from scratch. This part is on limine and its higher half mapping instead of the bootloader crate, and I grab a heap allocator from crates.io instead of writing one, which is a whole other post. Pinned to limine 0.6.5, x86_64 0.15.5 and buddy_system_allocator 0.13 on nightly. The x86_64 version matters: anything older than 0.15.5 doesn't build on a current nightly. Finding the level 4 table Page tables live at physical addresses. The kernel can only dereference virtual ones. The higher half offset from Part 3 gets us around that: limine already mapped every usable physical",
+      "date": "2026-08-10"
+    },
+    {
+      "link": "https://edgl.dev/blog/creating-a-kernel-p3/",
+      "title": "Creating an x86_64 kernel in Rust: Part 3",
+      "description": "Next we will add a frame allocator, needed to do proper memory mapping which will result in us having the ability to add a heap allocator for our kernel. Allowing us to use Rust's alloc crate, giving us access to Vec and more. To implement a frame allocator, we need to get a memory map, this map gives us the information of what regions of memory are usable by the kernel. Some regions of memory may be reserved by the bootloader, ACPI, or simply bad memory due to hardware damage. What the frame allocator does with each limine memory map entry A physical memory map on the left, sorted low to high, with limine entry types. On the right, the bitmap after init: every bit starts at 1 and only the USABLE runs are cleared to 0, including the frames holding the bitmap itself, which stay at 1. The bitmap spans only the first to the last USABLE region, so the low page, the ACPI regions above it and the framebuffer fall outside it entirely. limine memory map bitmap after init 0xFF everywhere, then",
+      "date": "2026-08-10"
+    },
+    {
+      "link": "https://edgl.dev/blog/bal-in-ethrex/",
+      "title": "How Block Access Lists are implemented in ethrex",
+      "description": "A Block Access List is a structured, per-block record of every account and storage slot touched during execution, with the post-execution values. The top-level shape is List[AccountChanges] , one entry per touched address. It lives in two places: a new block_access_list_hash field in the block header ( keccak256(rlp.encode(bal)) ), and the BAL itself transmitted alongside the block via the Engine API. A BAL exists because of what it lets a validator do: prefetch state without speculating, execute transactions in parallel with disjoint per-tx views, and merkleize the post-state root concurrently with the EVM. All three are possible because the BAL declares up front what the block will touch and what each touch will produce. This post is the anatomy of how ethrex implements both sides: producing a BAL while executing a block, and consuming a BAL to validate one in parallel. Most of the code referenced below is in crates/common/types/block_access_list.rs and crates/common/validation.rs ,",
+      "date": "2026-05-23"
+    }
+  ]
+}

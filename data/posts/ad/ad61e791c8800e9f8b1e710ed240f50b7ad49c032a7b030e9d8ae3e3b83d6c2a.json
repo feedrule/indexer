@@ -1,0 +1,23 @@
+{
+  "url": "https://shiny.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://shiny.bearblog.dev/substance-painter-same-fill-per-uv-island/",
+      "title": "Substance Painter: Same-fill per UV Island",
+      "description": "I often want to fill every UV island('s bounding rectangle) with the same fill, repeated on each island independently, and stretched from square to island-shape as much as needed. An example would be applying a linear gradient to hair cards: white at the top and black at the bottom of every island. So far as I know Substance painter lacks the means to do this itself, but the combination of Substance + Blender can do it. Create an additional UV layout in Blender where every hair card fills the entire UV island If you use UniV, select all the islands, hold Shift, then click 'Fill'. Create the fill layer/mask, add a linear gradient. Set the gradient fill projection to 'UV set to UV set projection' Pick 'UV set 1' (the second, new UV layout created) Substance will then fill the UV layout in UV1 then project (transfer) the result into the island in UV 0.",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://shiny.bearblog.dev/mesh-border-distance/",
+      "title": "Mesh Border Distance Masking",
+      "description": "Sometimes I want to mask faces along the boundary of a mesh: faces around openings, for example. The mask could be used for generating UV islands, exported as a texture or something else. As always, open the images in a new tab to view full size. Finding Edges The boundary of the mesh is anywhere there's an edge that only has a face on one side of it, so let's start there. We'll find the edges, edge vertices, and then the distance from any vertex to the nearest edge vertex (distance measured in unit hops, not physical distance). Edge Neighbors node's Face Count -> Equal 1 identifies edges at the boundary. Evaluate on Domain Edge followed by Point will give us True for vertices along any boundary edge. (Without the Edge evaluation we appear to get True only for vertices where all edges are adjacent only to one face.) This gives us a boolean field for selecting edges or vertices along the boundary depending which domain we take the output from: Note that we are working with fields here,",
+      "date": "2026-08-01"
+    },
+    {
+      "link": "https://shiny.bearblog.dev/cats-apply-rest-pose-behavior/",
+      "title": "CATS Apply Rest Pose Behavior",
+      "description": "TL;DR CATS' Apply Rest Pose only applies to meshes parented to the armature, rather than any mesh with an Armature Deform modifier. If you Apply Rest Pose and your meshes all jump back to their old position, this could be why. CATS does not apply the changes to any mesh using the armature via Armature Deform modifiers. The meshes need to be children of the armature.",
+      "date": "2025-07-23"
+    }
+  ]
+}

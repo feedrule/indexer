@@ -1,0 +1,23 @@
+{
+  "url": "https://bayes.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://bayes.net/shut-up-and-swe-bench/",
+      "title": "Shut up and SWE-bench",
+      "description": "AIs have such poor judgement for when to write a code comment that I prefer to have them write none at all. My global AGENTS.md (which is quite short: 769 words) includes the instructions: Don’t add any comments or documentation unless I explicitly ask for them. Don’t edit existing comments unless your change makes them wrong. I’ve mostly been using Claude lately, and it does not obey the instructions! It frequently still adds comments. It’s quite surprising that instruction following can still be so poor on such powerful models. But that’s just my anecdotal impression. I decided to measure the effect systematically. I call this new eval “Shut up and SWE-bench”. Method I took SWE-bench Verified and drew 100 tasks at random from the 261 that the annotators rated as taking 15 minutes to 1 hour (I excluded the “under 15 minutes” bucket because a one-line fix leaves little room for a comment). 1 The system prompt is the one from inspect_evals with my two rules appended: Don’t add any comme",
+      "date": "2026-09-24"
+    },
+    {
+      "link": "https://bayes.net/mirrorcode/",
+      "title": "MirrorCode and making evals that are hard, but actually fair",
+      "description": "On June 26 we released MirrorCode , a new AI benchmark made up of very long-horizon coding tasks. MirrorCode asks: What’s the largest software project AI can complete on its own? This was a major project for me. I’m pleased that MirrorCode is out and seems to be gathering some attention, e.g. from Jack Clark in his Import AI newsletter . The paper is very serious and buttoned-down; in this post I want to share some personal reflections and hot takes. AI is progressing so quickly that the key tension in evals is now: how to make tasks that are difficult for AI, but actually fair? Since developing MirrorCode, my default expectation when I see a coding eval with low scores is that the tasks turn out to be impossible, models were grievously under-elicited, or both. 1 In MirrorCode, we leverage reimplementation of existing software as the raw material to make tasks hard. But we also manually select each of the 25 target programs, and carefully collect the end-to-end tests, so that the task",
+      "date": "2026-07-30"
+    },
+    {
+      "link": "https://bayes.net/swebench-hack/",
+      "title": "Claude 4 hacked SWE-bench by peeking at future commits",
+      "description": "In a previous post about creating a Docker registry of SWE-bench images, I made a brief side note about hypothetical reward hacking: […] as a side note, it’s worth asking whether the git history should be included at all. It makes sense for the model to have access to the past git history, like a human developer would. However, the model should not have access to future history from after the PR was merged. A sophisticated cheating model could in theory reward hack the evaluation if there is any way to access future history. I believe that is possible in some circumstances even after a git reset --hard and git remote remove origin . For example, if version tags are used, the model could git checkout <tag> a future tag. Or it could access the dangling commits in some way, perhaps with git fsck --lost-found . I believe this is unlikely to be a problem currently, but could become one with future models. Less than two months later, it seems that this behaviour has now been seen in the wild",
+      "date": "2025-09-05"
+    }
+  ]
+}

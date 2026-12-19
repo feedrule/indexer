@@ -1,0 +1,36 @@
+{
+  "url": "https://tbeachill.uk/rss.xml",
+  "posts": [
+    {
+      "link": "https://tbeachill.uk/posts/2026/moving-from-crowdsec-to-defensia",
+      "title": "Moving from CrowdSec to Defensia",
+      "description": "Introduction I have been using CrowdSec as a means of preventing attacks on my publicly exposed infrastructure for a while. I really like CrowdSec, though the cost was a little too high for my simple homelab setup. CrowdSec CrowdSec uses crowd-sourced information to build its community blocklist, so many malicious IP addresses are already banned the first time they reach your web service. It also offers many blocklists for specific purposes that can be added to your security engine. The security engine monitors for suspicious requests and bans those IP addresses. It integrates well with Traefik through an official plugin that reads logs, bans and unbans IP addresses. While watching the bans and web server logs, I created Cloudflare security rules that prevent most attacks from reaching my server. This leaves CrowdSec with little to do apart from mopping up the malicious actors that get through those rules. Defensia Defensia protects against web attacks by reading logs, but it also scan",
+      "date": "2026-12-14",
+      "topics": [
+        "ddos",
+        "security",
+        "ad-blocking"
+      ]
+    },
+    {
+      "link": "https://tbeachill.uk/posts/2026/report-defensia-detections-to-abuseipdb",
+      "title": "How to Report Defensia Detections to AbuseIPDB",
+      "description": "Introduction With some configuration, Defensia can automatically report detected malicious IP addresses to AbuseIPDB , a community-driven database of abusive IP addresses. This article will show you how to set it up. A Python script listens for webhooks from Defensia, parses each payload, then submits a report to AbuseIPDB using its API. Create an AbuseIPDB Account To report IP addresses to AbuseIPDB, you need a free account. Visit the AbuseIPDB registration page and sign up. A free account can report up to 1,000 IP addresses a day; you can increase this to 3,000 a day by confirming ownership of your domain. Generate an API Key After registering, navigate to the API section in your account settings and generate a new API key. Create a Webhook in Defensia Go to Account > Alerts . Select the Webhook type. Give it a name such as 'AbuseIPDB'. Enter the public URL you will expose through your proxy, including the required /webhook path, such as https://defensia.example.com/webhook . Create",
+      "date": "2026-12-14",
+      "topics": [
+        "ddos"
+      ]
+    },
+    {
+      "link": "https://tbeachill.uk/posts/2026/fix-cloudflared-duplicate-ips-in-x-forwarded-for-header",
+      "title": "How to Fix Cloudflared Duplicate IPs in X-Forwarded-For Header",
+      "description": "Issue with Duplicate IPs in Headers Today I came across an issue in my access logs where every request had a ClientHost of a duplicated IP address, like 192.168.1.1,192.168.1.1 . Requests to my services are proxied through Cloudflare then through a Cloudflare tunnel using Cloudflared. Looking into the issue, the field seems to be populated from the X-Forwarded-For header, which is added by Cloudflare to indicate the original client IP address. However, it appears that Cloudflared then added the same IP again, resulting in the duplicate entries. This caused some issues temporarily as other services use the ClientHost field to work correctly. It seems that the issue started after one of the many security scanners that are constantly probing the website sent a couple of requests with a forged X-Forwarded-For header containing 127.0.0.1 . This was the first IP address that was duplicated in the logs, with the real client IP address appearing after the forged localhost IP. I'm not 100% sure",
+      "date": "2026-04-28",
+      "topics": [
+        "cloudflare",
+        "ip-addresses",
+        "ddos"
+      ]
+    }
+  ]
+}

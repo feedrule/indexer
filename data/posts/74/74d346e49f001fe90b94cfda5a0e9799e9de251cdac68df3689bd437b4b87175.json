@@ -1,0 +1,23 @@
+{
+  "url": "https://finbarr.ca/feed",
+  "posts": [
+    {
+      "link": "https://finbarr.ca/numbers-you-should-know/",
+      "title": "Latency numbers everyone should know",
+      "description": "There's a Google PDF with a bunch of useful latency numbers that software engineers should know. I asked ChatGPT to make it into a markdown file for me. Latency Table Operation Time (ns) Time (ms) L1 cache reference 1 Branch misprediction 3 L2 cache reference 4 Mutex lock/unlock 17 Main memory reference 100 Compress 1 kB with Zippy 2,000 0.002 Read 1 MB sequentially from memory 10,000 0.010 Send 2 kB over 10 Gbps network 1,600 0.0016 SSD 4kB Random Read 20,000 0.020 Read 1 MB sequentially from SSD 1,000,000 1 Round trip within same datacenter 500,000 0.5 Read 1 MB sequentially from disk 5,000,000 5 Read 1 MB sequentially from 1 Gbps network 10,000,000 10 Disk seek 10,000,000 10 TCP packet round trip between continents 150,000,000 150 Derived Throughput Estimates Sequential read from HDD: ~200 MB/s Sequential read from SSD: ~1 GB/s Sequential read from main memory: ~100 GB/s (burst) Sequential read from 10 Gbps Ethernet: ~1000 MB/s Additional observations: ~6–7 round trips per second be",
+      "date": "2026-04-15"
+    },
+    {
+      "link": "https://finbarr.ca/what-is-the-gil/",
+      "title": "What, exactly, is the GIL?",
+      "description": "Most ML code is Python. This is surprising to many performance oriented engineers coming from non-ML communities. Python is, notably slow and has the GIL, which forces it to only execute a single thread at a time. The GIL primarily exists to make CPython’s memory management thread-safe. It has also become a load-bearing part of Python's API, as, in a classic example of Hyrum's Law , much Python code relies on the thread safety that it has created. It is also both critically important and a constant source of confusion for many Python developers, including myself! To refresh my understanding, I wrote this article. In short, the Global Interpreter Lock (GIL) is a lock that exists within the CPython interpreter, guaranteeing that only one thread is executing Python bytecode at any given time. This prevents multiple threads from running Python bytecode in parallel. Note the language: \"Python bytecode in parallel.\" Pure Python is interpreted into bytecode and executed. That cannot run concu",
+      "date": "2026-04-10"
+    },
+    {
+      "link": "https://finbarr.ca/making-rl-fast/",
+      "title": "Making RL Fast",
+      "description": "For Olmo 3, I was put in charge of our post-training infrastucture. We made the decision to move from a synchronous RL setup to an asynchronous one to enable us to scale. In doing that work, I was fortunate enough to find a series of optimizations which made our RL setup 4x faster. As we used roughly 250k H100 hours running RL on Olmo 3, these optimizations saved us approximately 750k H100 hours (~$1.5M) at current market prices. These changes were detailed in the paper , but I wanted to write more about them here. There were three primary optimizations: Continuous batching. Inflight updates. Better thread synchronization. Continuous batching (+11% throughput) For Olmo 2, our post-training code used a synchronous RL approach, in which the actors and learner all operate in lockstep. For every training step, we load a batch of prompts that we want to send to the actors to complete, and we split the batch into N chunks (where N is the number of actors), sending each to a different actor.",
+      "date": "2026-04-03"
+    }
+  ]
+}

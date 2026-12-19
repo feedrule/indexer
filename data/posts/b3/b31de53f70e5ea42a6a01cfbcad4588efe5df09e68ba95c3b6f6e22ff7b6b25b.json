@@ -1,0 +1,35 @@
+{
+  "url": "https://benmandrew.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://benmandrew.com/articles/finite-proofs-of-infinite-theorems",
+      "title": "Finite Proofs of Infinite Theorems",
+      "description": "I’ve always found it strange that, with an argument of finite size, we are allowed to prove properties of infinitely large sets. How is this possibly justified, when nothing infinite physically exists in the universe? I wanted to find out what allows it, going all the way down to the rules of the logic that proofs are checked in. Let’s say I want to claim that, for every natural number , . This is infinitely many claims, one per natural number. I might try to prove this by proving each case: “it works for , it works for ”, and so on. However, this proof will clearly never finish. To approach this, as well as a variety of other problems, we will be exploring three different proof techniques, for three ways that a claim can be infinite. To decide which technique we use, we ask two questions. Is the claim about many objects, or about one object of infinite size? If it is about many, is the argument for the same for every , or does it get longer as grows? Many claims with one argument, pro",
+      "date": "2026-12-15",
+      "topics": [
+        "infinity",
+        "math-proofs"
+      ]
+    },
+    {
+      "link": "https://benmandrew.com/articles/trusting-ai-written-proofs",
+      "title": "Trusting AI-Written Proofs",
+      "description": "Formal methods are a way of increasing confidence in the systems we design. These include many tools spread along the cost-benefit curve, from simple type systems to full formal proofs of mathematical properties. Full proofs have historically been out of reach for all but the most critical systems, requiring both rare skills and exorbitant time. However, AI seems to be doing pretty well. Can we use it to write Lean proofs while still trusting the results? We have to be very careful about what exactly we are trusting. In security, trust is a bad thing . Something you trust is something that you can’t verify is right. If it’s wrong, you have no idea. It is an uncomfortable truth of mathematics that all theorems are built from axioms , a fancy word for statements that mathematicians accept without proof. Mathematicians generally want to make this set of axioms as small and intuitive as possible. Similarly, Lean is built around the minimal core of a trusted kernel . The surrounding languag",
+      "date": "2026-12-01",
+      "topics": [
+        "math-proofs",
+        "trust",
+        "lean-prover"
+      ]
+    },
+    {
+      "link": "https://benmandrew.com/articles/what-is-malloc-doing-anyway",
+      "title": "What is malloc doing, anyway?",
+      "description": "malloc has a very nice and simple interface: you ask for a certain amount of memory, and you’re given a void pointer to your block of contiguous bytes that’s been magicked into existence. Once you’re done with it, you call free with the same pointer and the memory disappears into the ether. But what’s actually happening here? Obviously, as we’re running as a userspace program, malloc must be asking the kernel for the memory through syscalls . However, we may be allocating many small blocks, and syscalls are expensive (575 ns for an empty one, as measured below), so some bookkeeping is done in the background. We’ll demonstrate this on GNU libc ( glibc ) with the program snippet below, which calls malloc(16) a thousand times. static void *ptrs[1000]; int main(void) { for (int i = 0; i < 1000; i++) ptrs[i] = malloc(16); } Using strace , we can see that the whole loop makes only two brk syscalls: the first asks where the program break is (the address where the process’s heap ends), and the",
+      "date": "2026-11-08",
+      "topics": [
+        "memory-management"
+      ]
+    }
+  ]
+}

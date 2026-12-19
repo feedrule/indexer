@@ -1,0 +1,34 @@
+{
+  "url": "https://adincebic.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://adincebic.com/2026/12/13/trimming-unused-starlark-flags-in.html",
+      "title": "Trimming unused Starlark flags in Bazel",
+      "description": "It always pains me to see the all-too-familiar Bazel warning about discarding the analysis cache, especially when you know that nothing that actually affects the given target has changed. WARNING: Build option --//flags:feature has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed). It seems that this Bazel 11 commit finally addresses this problem by introducing --trim_configured_targets . –trim_configured_targets This basically detects which Starlark flags a target and its dependencies use. If an unrelated flag changes, Bazel can reuse the existing analysis results. Imagine building the app twice: bazel build //apps/ios \\ --//flags:flavor=store \\ --//flags:feature=true bazel build //apps/ios \\ --//flags:flavor=store \\ --//flags:feature=false Normally, this causes Bazel to discard the analysis cache and configure the target in two different configurations, effectively analyzing it twice. With trimming enabled, Bazel",
+      "date": "2026-12-13",
+      "topics": [
+        "bazel"
+      ]
+    },
+    {
+      "link": "https://adincebic.com/2026/12/06/better-bazel-error-messages-with.html",
+      "title": "Better Bazel Error Messages with the Label Object",
+      "description": "Developers unfamiliar with Bazel who are forced to use it often complain that its error messages are difficult to understand. This might be less of an issue now that AI agents can interpret errors on our behalf, but I still believe in the importance of understanding the underlying problem. As rule authors, we can also do a better job of guiding users toward a solution rather than simply telling them that something went wrong. Using the Label object In Starlark, a Label object can be constructed from a label string: Label(\"//path/to/package:target\") The Label object exposes several useful properties, such as the target name, package, and canonical repository name. However, one particularly useful and perhaps lesser-known feature is its human-readable representation when passed directly to fail() or print() . This allows us to provide context-aware labels in our error messages, taking the user’s repository mapping into account. The problem with hardcoded repository names Suppose we are w",
+      "date": "2026-12-06",
+      "topics": [
+        "bazel",
+        "error-handling"
+      ]
+    },
+    {
+      "link": "https://adincebic.com/2026/11/29/custom-mnemonics-for-bazel-file.html",
+      "title": "Custom Mnemonics for Bazel File Write Actions",
+      "description": "I firmly believe that we developers should always strive to make our software behave as a good citizen of the platform on which it runs. This principle is usually associated with user-facing software, such as iOS or Android apps. Well, this is no less true when writing Bazel rules. A good rule, in my opinion, in addition to being as hermetic as possible, should also give its actions meaningful mnemonics and, where supported, progress messages. Mnemonic on ctx.actions.write(…) While ctx.actions.run(...) and ctx.actions.run_shell(...) have long accepted a mnemonic parameter, which makes their actions easily identifiable when inspecting the action graph with bazel aquery , the same wasn’t possible with ctx.actions.write(...) . File write actions were instead assigned the generic FileWrite mnemonic, regardless of their purpose. Well, starting with Bazel 9, actions created with the native ctx.actions.write(...) API can also be assigned a custom mnemonic, making them easily distinguishable f",
+      "date": "2026-11-29",
+      "topics": [
+        "bazel",
+        "storage-writes"
+      ]
+    }
+  ]
+}

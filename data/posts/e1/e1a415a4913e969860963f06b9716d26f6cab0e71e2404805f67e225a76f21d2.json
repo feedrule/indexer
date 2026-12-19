@@ -1,0 +1,33 @@
+{
+  "url": "https://within-parens.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://within-parens.blogspot.com/2026/12/cffi-is-not-rusty-at-all.html",
+      "title": "CFFI is not rusty at all!",
+      "description": "That is, it just links in Rust libraries without breaking a sweat. I just followed a couple of tutorials about how to create a Rust library with functions callable from C . The FFI page in the manual is more than sufficient. The Rust Code To get a workable (shared) library, you need the following Rust code, along side the Cargo.toml file. File hello_string.rs it the following: // -*- Mode: Rust -*- // hello_string.rs #[unsafe(no_mangle)] pub extern \"system\" fn get_string() -> *const u8 { b\"Hello FFI World!\\0\".as_ptr() } // hello_string.rs ends here. The Cargo.toml file is below: ### Cargo.toml [package] name = \"hello_string\" version = \"0.1.0\" edition = \"2024\" [lib] crate-type = [\"cdylib\"] path = \"hello_string.rs\" ### Cargo.toml ends here. This is what is needed to generate a library file that can then be called by C (I only tested it on Mac OS), and it works as advertised. $ cargo build --release --lib Compiling hello_string v0.1.0 (/Users/marcoxa/Projects/Lang/Rust/calling/Code) Finis",
+      "date": "2026-12-01",
+      "topics": [
+        "rust"
+      ]
+    },
+    {
+      "link": "https://within-parens.blogspot.com/2026/10/exercising-on-threadmi-multitasking.html",
+      "title": "Exercising on a Threadmiλ, multitasking",
+      "description": "As I get older, I need to exercise. I decided to use a Threadmiλ . Of course, this is another rabbit's hole I fell into many years ago and I am getting out of it right now. The reason I fell into this specific rabbit's hole is the lack of portable timeout facilities in the testing frameworks out there, including my favorite one, FiveAM . More on this later. My solution, NIH-syndrome-inspired of course, was to write a portability layer for timeout facilities. Which begged the question: why not Bordeaux Threads ? The answer is, again, NIH and the fact that Bordeaux Threads has undergone some bit rot over the years and that it is not fully complete with respect to many of the implementations out there, especially when it comes to the facilities that the implementations provide. The result is Threadmiλ (or threadmiλ , or ThreadMIL , or threadmilambda ...), i.e., a Bordeaux Threads like library, re-done in MILan ; the λ is de rigueur. Threadmiλ As I said, Threadmiλ ( Threadmil ) is a fork a",
+      "date": "2026-10-25",
+      "topics": [
+        "multi-threading"
+      ]
+    },
+    {
+      "link": "https://within-parens.blogspot.com/2026/05/getting-he-finally.html",
+      "title": "Getting HEΛP, Finally!",
+      "description": "As I wrote in my last blog entry , I went back hacking on HEΛP . HEΛP is the Common Lisp code documentation tool I started writing many years ago. Apart from a little necessary Javascript and CSS , HEΛP is a full Common Lisp program, geared towards producing static documentation sites for CL code. I finally got around to modernize it and it is now ready for testing. Evolution from (X)HTML to HTML5 The original HEΛP release was producing only (X)HTML output, moreover based on FRAMESET s. Alas, when the first HEΛP release was made, FRAMESET s were falling out of fashion, and they were eventually deprecated with the advent of HTML5 . An \"upgrade\" to HTML5 became then a necessity. After a very long process, I finally finished the HTML5 port, plus some bells and whistles. All in all, the implementation uses <div ... > sections plus CSS to lay out the display, as I understand it is the proper coding fashion nowadays. The port uses the W3.CSS styles, which facilitated a number of choices. The",
+      "date": "2026-05-24",
+      "topics": [
+        "lisp",
+        "html"
+      ]
+    }
+  ]
+}

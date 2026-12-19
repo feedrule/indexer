@@ -1,0 +1,23 @@
+{
+  "url": "https://boxcat.site/atom.xml",
+  "posts": [
+    {
+      "link": "https://boxcat.site/blog/2026-11-14-emulation-is-dead/",
+      "title": "Emulators is dead, current recompilers suck",
+      "description": "Recently a vulnerability in the Nintendo Switch 2 has been found which allows dumping userspace applications, which promptly sparked a lot work on emulators to get console exclusives to work on other platforms. The wide knowledge obtained on the original Switch by homebrew and emulator developers gave everyone a head start. While the built in chip is newer, it’s still an ARM64 CPU with an NVidia GPU. The architectural differences in the operating system are mostly invisible to games. Two ways of running obtained games on a PC got very popular. Emulators, who dynamically convert the games code into native code segments, and recompilers, who take the original executable once and emit another that can be run from that point onwards. While being unfamiliar with both topics previously, I do know a bit about the original Switch from my homebrew days. Looking into these projects, I found that these are all modeled in a very ineffective way. I don’t believe that any incremental update to them",
+      "date": "2026-11-14"
+    },
+    {
+      "link": "https://boxcat.site/blog/2026-07-18-spawning-threads-isnt-free/",
+      "title": "Spawning threads isn't free",
+      "description": "Lately I’ve been writing on a media gallery and it turned out to be a large lerning opportunity. In desktop applications, nothing can ever block the UI thread, or a user will notice. Loading textures, even if it’s gigabytes per second, should never wait on the UI thread for completion. Neither should unloding those. So I’ve quickly started moving everything CPU or IO intensive onto background threads. Interesting observations I made: 🔗 Spawning threads is expensive The speed of that operation mostly depend on your programming language and OS but starting up a single thread can vary between 100-250us, which sums up to mulitple milliseconds on bigger CPUs. Meanwhile waking up an entire prepared work pool takes up less than 50us. This is not a huge issue when each task takes a long time but if you have a lot of small work pieces, avoid spawning threads over and over. 🔗 Avoid contention on start and completion Prepare resources ahead of time. Your workpool should probably persist the scrat",
+      "date": "2026-07-18"
+    },
+    {
+      "link": "https://boxcat.site/blog/2026-07-02-gnome-sucks/",
+      "title": "Gnome sucks",
+      "description": "Today I saw that Superluminal was released on linux and I wanted to try it, so I threw my latest toy project in there. I was immediately overwhelmed with a great amount of threads. I thought I was careful with my thread creation, using pools for background workers. After tagging all my own threads I was still left with 434 threads that I couldn’t identify. most of them were very short lived. They show up at startup and the entire process takes about 100ms. There are always a bunch spawned sequentially, then they all start together. Seems hugely inefficient. A quick glance shows the following: Something on the main thread spawns 5 long running threads (gly-global-exec, async-io, blocking-1, blocking-2, gly-hdl-loader). Those take some 26 milliseconds. Then they spawn the 16 threads, each waiting until all are alive (~2ms), they all start crunching (~500us), they terminate, main spins up, does some work, for two seconds, synchronizes with one of the threads, they spawn 16 more threads. T",
+      "date": "2026-07-02"
+    }
+  ]
+}

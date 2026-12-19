@@ -1,0 +1,36 @@
+{
+  "url": "https://zhukovskyi.space/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://zhukovskyi.space/blog/jvm-oomkilled-kubernetes/",
+      "title": "Why a Java pod gets OOMKilled in Kubernetes with a half-empty heap",
+      "description": "In short A container memory limit covers everything the JVM uses, and the heap is only part of it. Metaspace, thread stacks, the code cache and direct buffers live outside the heap, so a pod with -Xmx close to its limit is killed while the heap still has room. Size the limit as heap plus non-heap, check which GC and how many CPUs the JVM really sees, and add a startup probe. jvm-fit does that arithmetic from the manifest before you deploy. The pod restarts with exit code 137. The dashboard shows the heap at 50 or 60 percent. Nothing in the application log, because the kernel killed the process and the JVM never got to write an OutOfMemoryError . This is one of the most common ways Java breaks on Kubernetes, and the cause is almost always visible in the manifest. Why is the pod killed when the heap isn't full? Because the limit is on the container, and the heap is one of several things in it. The JVM also needs memory for: Metaspace : class metadata. Grows with the number of loaded clas",
+      "date": "2026-12-16",
+      "topics": [
+        "containers",
+        "memory-management"
+      ]
+    },
+    {
+      "link": "https://zhukovskyi.space/blog/games-for-my-mum/",
+      "title": "I'm making four puzzle games for my mum, because the ones on her phone are mostly ads",
+      "description": "In short My mum plays four puzzle games on her phone: a water sort, a bubble shooter, a marble chain shooter, and a match-3 with a house to decorate. All four run on ads, lives and timers. After reading about 11,000 of their store reviews I'm making her four of my own: Tidy Tubes , Bubble Meadow , Marble Brook and Lavender Lane . No ads, no lives, no timers. A computer checks every level. The full game is one purchase. Marble Brook has been on the App Store since 4 December. The other three are not in the stores yet. My mum plays the same four games on her phone every day. I watched a session. A level ends and a video starts. She loses, and it's a wait or a payment. There's a countdown in the corner. One more move if she watches another ad. She likes the puzzles. Everything around them is there to wear her down. So I'm making the same four kinds, without that, and I want them good enough that I'd play them myself. What 11,000 reviews say about these games Before any code I collected th",
+      "date": "2026-12-10",
+      "topics": [
+        "gaming",
+        "board-games"
+      ]
+    },
+    {
+      "link": "https://zhukovskyi.space/blog/ai-agent-kubectl-what-would-break/",
+      "title": "What would your AI agent's kubectl command break?",
+      "description": "In short kube-belay is a local proxy between an AI agent and your cluster. It replays each write with dryRun=All , tells you what would follow, and waits for your keypress. It does not stop an agent that wants to get around it. Claude Code, Cursor and the Kubernetes MCP servers are good at reading a cluster. Then you want them to change something. A fix in staging, a namespace cleanup. A read-only kubeconfig stops that. Reading every command and approving it yourself doesn't really work either. Here's why. The command doesn't tell you much A write an agent might send while \"fixing the rollout\": kubectl patch service web -n shop -p '{\"spec\":{\"selector\":{\"app\":\"web-v2\"}}}' Looks fine. If no pods are labelled app=web-v2 yet, traffic to web stops as soon as the patch lands. Nothing in the command says whether those pods exist. A few more. The damage depends on something the command line doesn't show: The command What it depends on kubectl delete pvc data-0 The volume's reclaim policy: with",
+      "date": "2026-12-10",
+      "topics": [
+        "kubernetes",
+        "containers",
+        "compute-clusters"
+      ]
+    }
+  ]
+}

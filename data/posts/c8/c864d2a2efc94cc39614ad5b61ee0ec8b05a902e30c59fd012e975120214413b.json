@@ -1,0 +1,31 @@
+{
+  "url": "https://elatov.github.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://elatov.github.io/2026/12/autonomous-sre-email-triage-with-langgraph/",
+      "title": "Autonomous SRE & Email Triage with LangGraph",
+      "description": "In two previous posts, I built an automated Gmail triage and human-in-the-loop learning pipeline using n8n and later re-implemented it natively in Dify . Both worked, but running a full visual workflow platform for a homelab SRE use case came with real friction: heavy multi-pod stacks, opaque JSON/YAML DSL exports, and limited control over when to skip the LLM versus when to run multi-step diagnostics. To solve that, I replaced the orchestration layer with a lightweight, code-first LangGraph service ( lang-graph-agent ) deployed declaratively on Kubernetes via ArgoCD + Kustomize , paired with an MCP Server ( mcp-server ), Ollama ( qwen3:30b-a3b ), Qdrant , PostgreSQL , and a custom React + Tailwind dashboard. Goal and Architecture The goal is a fast, verifiable, human-in-the-loop SRE and inbox triage pipeline that handles both routine homelab notifications and novel infrastructure alerts without burning GPU cycles unnecessarily: Hourly & on-demand inbox polling : Poll Gmail for unread",
+      "date": "2026-12-10",
+      "topics": [
+        "programming-languages"
+      ]
+    },
+    {
+      "link": "https://elatov.github.io/2026/12/ai-workflow-with-dify-and-mcp/",
+      "title": "AI friendly workflows with Dify, Ollama, Qdrant, and MCP on Kubernetes",
+      "description": "In a previous post , I built an automated Gmail triage and human-in-the-loop learning pipeline using n8n , Ollama , Qdrant , and Open WebUI . That setup worked well for deterministic orchestration, but I wanted to evaluate Dify as a unified alternative—one where the workflow engine, multi-step AI agents, MCP tool integration, and human-in-the-loop chat UI ( Dify Explore ) all live under a single platform. Everything below is deployed 100% declaratively via ArgoCD + Kustomize + Helm on a home Kubernetes cluster, with an idempotent Python bootstrap job that configures Ollama models, installs Dify plugins, registers the MCP server, and imports/publishes all workflows on startup. Goal and Architecture The goal is the same human-in-the-loop email triage cycle, re-implemented natively in Dify: Scheduled & manual inbox polling ( Workflow D ) : Poll Gmail for unread messages every 4 hours (or on demand via webhook), deduplicate against PostgreSQL so unread emails are never re-triaged twice, an",
+      "date": "2026-12-06",
+      "topics": []
+    },
+    {
+      "link": "https://elatov.github.io/2026/11/managing-email-with-n8n-workflows/",
+      "title": "Managing Emails with n8n, Ollama, Open WebUI, and Qdrant",
+      "description": "After experimenting with autonomous MCP agents (like kagent with a Gmail MCP server) running against local LLMs in Ollama , I kept running into the same reliability wall: small-to-medium local models (8B–14B) struggle when asked to handle inbox polling, tool selection, JSON argument schemas, draft creation, and memory management all inside one open-ended agent loop. I decided to split deterministic plumbing from probabilistic text generation using four services I already run (or can deploy cleanly) on my home Kubernetes cluster via ArgoCD : n8n (+ its bundled PostgreSQL) for deterministic Gmail polling, state tracking, and workflow orchestration Ollama (on an AMD GPU node) for local embeddings ( nomic-embed-text:v1.5 ) and drafting/triage ( gemma4:12b ) Qdrant for long-term vector memory storing deduplicated drafting style and triage rules Open WebUI as the single human-in-the-loop chat interface (no Telegram, Slack, Mem0, or gmail-mcp servers required) Everything below is deployed 100",
+      "date": "2026-11-27",
+      "topics": [
+        "email",
+        "mcp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "url": "https://notes.labordata.bunkum.us/feed.xml",
+  "posts": [
+    {
+      "link": "https://notes.labordata.bunkum.us/2026/12/11/cps-union-underreporting",
+      "title": "The CPS is very likely wrong about both the level and trend of unionization",
+      "description": "The Current Population Survey is the main source for data about union density. The data ultimately comes from a two-part question asked as part of the monthly survey. “On this job, are you a member of a labor union or of an employee association similar to a union?” “On this job, are you covered by a union or employee association contract?” The second question is only asked if the respondent says no to the membership question. The first question goes into CPS’s measure of union membership. The first and second go into CPS’s measure of coverage by a collective bargaining agreement. There is likely substantial and growing under-reporting for both questions. Under-Reporting of Known Rates # For certain industries and occupations, we know the true rate to within a few percentage points: postal workers; railroad engineers and conductors; or workers excluded from the NLRA without state-level bargaining rights. For these groups, the consistent pattern is under-reporting of unionization, and al",
+      "date": "2026-12-11",
+      "topics": [
+        "labor-unions",
+        "census-data",
+        "surveys"
+      ]
+    },
+    {
+      "link": "https://notes.labordata.bunkum.us/2026/07/16/duckdb-backend",
+      "title": "DuckDB backend for labordata",
+      "description": "Last month, I switched the backend database for labordata from SQLite to DuckDB for clearer and faster queries. Labordata should be easier to use and much snappier. Unfortunately, some older saved queries may not work because of changes between the SQL dialect. Please get in touch if you need help or have run into any other problems. Dialect Improvements SQLite’s minimalist SQL dialect and loose typing can lead to complicated queries. Here are two queries that both get the upper and lower bound on count of LM20 contracts filed per year. The first is in the SQLite dialect: with most_recent_amendment as ( select * from ( select * from filing order by srNum , beginDate , endDate , formFiled , yrCovered , amendment desc ) group by srNum , beginDate , endDate , formFiled , yrCovered ), new_contracts_lower as ( select yrCovered as year , sum ( repOrgsCnt ) as \"new contracts minimum\" from most_recent_amendment where formFiled = 'LM-20' group by yrCovered ), new_contracts_upper as ( select yrC",
+      "date": "2026-07-16",
+      "topics": [
+        "duckdb",
+        "sqlite"
+      ]
+    },
+    {
+      "link": "https://notes.labordata.bunkum.us/2026/06/15/lm30",
+      "title": "LM 30 (and recovered LM 10, 20, & 21)",
+      "description": "Labordata now has LM 30 data . These are forms that union officers and employees are supposed to submit to the Department of Labor if they have a financial interest or dealing that could pose a conflict of interest. I’ve not priortized this data previously, but I had to do some major refactors of the scrapers of the LM 10 , 20, and 21 data (which are now working again), and after those changes it was easy to add the LM 30 data, so I have. Speaking of the LM 20 and 21 data, I was thrilled to see that data used by the Economic Policy Institute and LaborLab in their report estimating that union avoidance is a $1.5 billiion dollar industry . If you have used any data from the Labordata project for external publications or internal analyses, I would be very grateful if you could share that with me!",
+      "date": "2026-06-15",
+      "topics": [
+        "employment"
+      ]
+    }
+  ]
+}

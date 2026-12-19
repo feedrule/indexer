@@ -1,0 +1,26 @@
+{
+  "url": "https://steefhegeman.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://steefhegeman.com/blog/python-server-charset/",
+      "title": "Python http.server with charset=utf-8",
+      "description": "When I quickly need a local web server, I use python -m http.server : it comes with Python 3 (usually already installed), renders directory indices or index.html when available, and logs requests to the terminal. It’s pretty customizable as well (see python -m http.server --help ). Perfect in a pinch, except that it does not set a charset encoding in its HTML Content-Type header, turning touchés into touchÃ©s. The reason is that HTML5 still falls back to the windows-1252 encoding . I could set the charset in the HTML with <meta charset=utf-8> , but that’s not nice when typing out a quick experiment, and redundant in production since every “real” server uses Content-Type: text/html; charset=utf-8 instead of the Content-Type: text/html header http.server uses. I still like http.server for its ubiquity though. So I looked into modifying the headers. Luckily, the module’s CLI is wrapped in a _main() function which we can call into externally. It uses SimpleHTTPRequestHandler to handle the",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://steefhegeman.com/blog/site-by-html-rewriting/",
+      "title": "Static site by HTML rewriting",
+      "description": "Setting up static site generators is fun; making changes later is not. Having tried several, and always ending up hacking around other people’s code, I decided to write my own based on HTML rewriting. Elevator pitch: Write blog post content in HTML (no Markdown or whatever) Do all preprocessing with a simple, single-pass HTML rewriter Concretely: Posts are stored in ./blog/slug/index.html, at their desired path A post starts with a <meta> tag with metadata like title, date The rest is the post body, in HTML For example, the source of this post (full source below) reads: < meta type = post title = \"Static site by HTML rewriting\" date = 2025-12-27 > < p > Setting up static site generators... SSG s always end up processing HTML in one way or another, I just cut out the middleman. Writing in HTML directly does not exclude fancy features: for example, I have a rule that replaces <img type=code src=in.c> with syntax-highlighted code snippets. There is also good support for an HTML-oriented a",
+      "date": "2025-12-27",
+      "topics": [
+        "html"
+      ]
+    },
+    {
+      "link": "https://steefhegeman.com/blog/cuda-tricks/",
+      "title": "CUDA tricks",
+      "description": "Getting into CUDA, I found that the general architecture is well explained, but did not find much in the form of best practices for CUDA C++. Below are some tips and tricks that I use. Feedback most welcome! 0. Check for kernel errors You might expect errors during kernel execution to crash your program. They don't. Use some error checking wrapper as described here . 1. Use --expt-relaxed-constexpr (and secretly use some STL) The --expt-relaxed-constexpr flag for nvcc allows the usage of unannotated constexpr functions in device code. Many functions in the standard library are constexpr, and can thus be used relatively safely from device code. You don't have to write your own std::tuple or std::bit_width . The STL is officially unsupported in device code, so formally you have no guarantee that this works. But it does. 2. Use Thrust (for tests) Thrust comes with the CUDA toolkit and can be very useful for writing some quick tests. 3. Use --extended-lambda The extended lambdas extension",
+      "date": "2024-03-29"
+    }
+  ]
+}

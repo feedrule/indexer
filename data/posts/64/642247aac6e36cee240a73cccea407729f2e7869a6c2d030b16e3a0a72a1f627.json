@@ -1,0 +1,23 @@
+{
+  "url": "https://grohan.co/atom.xml",
+  "posts": [
+    {
+      "link": "https://grohan.co/2026/02/10/ctoc/",
+      "title": "Reverse Engineering Claude's Token Counter",
+      "description": "Claude 3+ doesn’t ship with an open tokenizer. If you’re building coding agents, that’s a practical problem. You either call Anthropic’s count_tokens for everything (slow, online, awkward) or use a proxy estimator ( tiktoken , wc -c // {3,4} ) and accept large systematic error - up to 20–50% for Claude models. As agents increasingly self-manage context, they need a fast, local way to see token usage across a directory — cloc (count lines of code), but for tokens. So I reverse-engineered a large chunk of Claude’s vocabulary from the count_tokens API and built ctoc : ➜ ctoc git:(main) bazel-bin/ctoc --by-file . -------------------------------------------------------------------------------- File Ext tokens -------------------------------------------------------------------------------- ./MODULE.bazel.lock .lock 22,906 ./ctoc.cc .cc 4,870 ./REPORT.md .md 4,290 ./gen_vocab.py .py 962 ./README.md .md 473 ./BUILD.bazel .bazel 246 ./MODULE.bazel .bazel 153 ./020020-huh-isk .dat 22 -----------",
+      "date": "2026-02-10"
+    },
+    {
+      "link": "https://grohan.co/2025/11/25/llmfuse/",
+      "title": "Compressed Filesystems á la Language Models",
+      "description": "Every systems engineer at some point in their journey yearns to write a filesystem. This sounds daunting at first - and writing a battle-tested filesystem is hard - but the minimal surface area for a “working” FS is surprisingly small, simple, and in-distribution for coding agents. In fact, one of my smoke tests for new coding models is seeing how good of a filesystem they can one-shot! At some point, I had quite a few filesystems lying around - and coding models were getting pretty good - which made me wonder if the models were intelligent enough to actually model the filesystem engine itself? A filesystem is the perfect black-box API to model with wacky backends (see “Harder drives” ), and besides the joy of training an LLM for fun - there were a few deeper truths about language models that I wanted to explore. Training a filesystem # So I set upon training a filesystem. Building on top of one of my throwaway FUSEs, a few rounds with Claude repurposed it to loopback against the host",
+      "date": "2025-11-25"
+    },
+    {
+      "link": "https://grohan.co/2024/12/27/entropy/",
+      "title": "Technical Debt is Entropy In Software",
+      "description": "Entropy # Entropy is the ultimate boss battle [1]. As the reason why ice melts, why tires burst, and why ink diffuses – thermodynamic entropy is a fact of the physical world, sharply following the arrow of time [2]. The Second Law of Thermodynamics states For an isolated system, entropy will either increase or remain the same over time; decreases require exporting entropy to the environment. There’s something about inevitability that I think is fascinating, especially when you can see it unfold in front of you – my favourite visualisation is below (thanks Gemini). This picture displays the three stages of entropy: Infancy : when the ink enters the water Expansion : when the ink diffuses through water Maturity : when the ink and water have fully merged So, how does entropy grow? Academics and practitioners alike believe that entropy follows an S-curve [4], with its three stages likened to those of ink diffusing in water. This is strikingly similar to the business lifecycle curve above!",
+      "date": "2024-12-27"
+    }
+  ]
+}

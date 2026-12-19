@@ -1,0 +1,33 @@
+{
+  "url": "https://ciuculescu.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ciuculescu.com/posts/2026-12-15-claude-code-983-commits-0-paying-users/",
+      "title": "983 Commits With Claude Code and 0 Paying Users",
+      "description": "In eight weeks of evenings, Claude Code and I shipped 983 commits and 307 merged pull requests to Job Radar, a Next.js and Claude app that ranks remote developer jobs for each person. On December 9 I froze it with 0 paying users . Not because people said no: nobody was asked . The plan was to invite five developers a workday from November 13; the invitations never started, and 265 more commits did. This series is what I’d keep and what went wrong, starting with the most expensive lesson. What did eight weeks with Claude Code produce? A working product, more complete than anything I’d have built alone in that time. From the repository, October 8 to December 2, 2026: Count Commits on the development branch 983 (677 without merges) Pull requests merged 307 Database migrations 47 Unit test files 107, plus integration tests against a local Postgres TypeScript in src , app and components about 34,000 lines It does real things: it reads ten public job feeds twice a day, scores every job again",
+      "date": "2026-12-14",
+      "topics": [
+        "commit-stats",
+        "claude-code"
+      ]
+    },
+    {
+      "link": "https://ciuculescu.com/posts/2026-12-06-graceful-degradation-tiers-nextjs/",
+      "title": "Graceful Degradation in Tiers for a Next.js App",
+      "description": "Graceful degradation means deciding, layer by layer, what the app does when the layer below it is slow, missing or out of budget, so a visitor gets a smaller app instead of an error page. My job dashboard, Job Radar , runs on Vercel Hobby, Neon’s free tier and GitHub Actions, and it degrades in five tiers: the CDN, a shared data cache, parts that fail alone, a demo mode without a database, and a guard that slows background work before a quota runs out . Here is each tier as it runs today, what it cost, and what I’d build next. This is the fourth post about the app’s CPU budget. The first was a Sentry monitor, the second the 30-day pause it caused, the third the AI crawlers. This one steps back to the design that came out of them. Where does the CPU of a quiet Next.js site go? Mostly into starting instances, not into rendering. On a local production build I measured a warm render of a job page or the home page at 50 to 100 ms of CPU , and a new instance with its first request at 2.5 to",
+      "date": "2026-12-05",
+      "topics": [
+        "nextjs"
+      ]
+    },
+    {
+      "link": "https://ciuculescu.com/posts/2026-11-28-ai-crawlers-vercel-hobby-cpu/",
+      "title": "AI Crawlers Were Eating My Vercel Hobby CPU",
+      "description": "A crawler walking every job page of a server-rendered Next.js site costs real function CPU on Vercel Hobby, and Hobby gives you 4 hours a month. I stopped the one that ignored the rules with a Vercel Firewall rule on its JA4 TLS fingerprint , which refused 6,900 of its requests in a day before any function ran. The polite AI and scraper bots got their own Disallow: / group in robots.txt , so Google and Bing still see the job pages. Here is how I found them with Hobby’s one hour of logs, and the counts from the night after. This is the third post about the CPU budget of my side project, Job Radar . The first was a Sentry monitor loading the dashboard every minute, the second the 30-day pause that followed. Why do crawlers cost CPU on Vercel Hobby? Because every page they fetch is rendered on the server. Job Radar has about 13,000 public job pages at /jobs/<id> . Each one runs the Clerk middleware and a server render that reads the database, and signed-out pages are sent private, no-stor",
+      "date": "2026-11-27",
+      "topics": [
+        "web-crawlers"
+      ]
+    }
+  ]
+}

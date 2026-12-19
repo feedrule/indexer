@@ -1,0 +1,32 @@
+{
+  "url": "https://nietras.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://nietras.com/2026/12/13/whenup/",
+      "title": "whenup (Windows Hotkey Event-to-Notification UI Profiler) - Tiny ~12 KB No-CRT Windows Shell UI Profiler",
+      "description": "In my post about wassup , I measured how long Windows applications take to show a visible window after launch. whenup looks at a related but different question: how long does Windows take to open its own shell surfaces after a keyboard shortcut? whenup is a tiny, no-CRT command-line profiler for timing the Run dialog, Start, Quick Settings, Search, and Notification Center. It sends the shortcut, watches for the matching shell window, and reports the time. It does not launch, profile, or terminate the processes hosting those surfaces. The x64 whenup.exe is about 12 KB . It uses WinEvents to notice matching window activity, checks the surface’s visibility and identity, and has a periodic window check as a fallback. For a second timing, it asks the Desktop Window Manager (DWM) for the next composition frame. What Does “Ready” Mean? ReadyUs measures from just before shortcut injection until whenup observes the expected visible shell window. The five presets match a shortcut, window class,",
+      "date": "2026-12-13",
+      "topics": []
+    },
+    {
+      "link": "https://nietras.com/2026/12/07/sep-0-19-0/",
+      "title": "Sep 0.19.0 - 1.6x faster CSV float parsing (2.2 GB/s) via SepFastFloat and 27.5 GB/s CSV parsing on 9950X3D2",
+      "description": "Sep 0.19.0 was released December 7th, 2026 with a major change that I have long wanted to do and now (inspired by CsvHelper) have finally done; replacing csFastFloat with a modern internal SepFastFloat parser. It’s still entirely based on the same fast_float approach (Clinger’s fast path followed by the Eisel-Lemire algorithm), just using modern C#. This means CSV float parsing is now ~1.6x faster than before on 9950X3D2 as can be seen below (now ~2.2 GB/s). This also shows how low level parsing of the CSV with floats has improved and now hits a staggering ~28.7 GB/s CSV parsing for the very low level CSV parsing only. This is based on improving the low level parsing by using a different VBMI2.Compress approach to convert found column separators to indices for AVX-512, which improves performance by ~10% for the very low level CSV parsing from ~25.5 GB/s to ~27.5 GB/s on 9950X3D2 as shown below in the progression chart (which is for the package assets csv content). That’s all! 😁",
+      "date": "2026-12-07",
+      "topics": [
+        "csv",
+        "performance"
+      ]
+    },
+    {
+      "link": "https://nietras.com/2026/11/30/wassup/",
+      "title": "wassup (Windows Application Startup System Usage Profiler) - Tiny ~15 KB CLI Tool with ~3 KB Baseline GUI App",
+      "description": "wassup is a tiny command-line tool for profiling how quickly a Windows GUI application launches a visible top-level window, together with a snapshot of basic resource usage. Microsoft’s post The new Run dialog: faster, cleaner, and more capable reported a 94 ms median time-to-show for the modern Run dialog, versus 103 ms for the existing one. The controversial part for me was not the numbers themselves. There was not enough methodology to reproduce or independently interpret them. What is the exact start and end point? Under which conditions? For which population? And where is the raw distribution? That is pretty much why I made wassup.exe . First, the measurement is explicit: from launching the process to a visible top-level window associated with it. Second, minwin.exe establishes a deliberately tiny baseline. We can then compare an application with the cost of creating a process and showing the simplest possible window on the exact same machine. The x64 wassup.exe is about 15 KB , w",
+      "date": "2026-11-30",
+      "topics": [
+        "windows-apps",
+        "profiling"
+      ]
+    }
+  ]
+}

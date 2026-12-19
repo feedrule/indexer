@@ -1,0 +1,23 @@
+{
+  "url": "https://www.zombiezen.com/blog/index.xml",
+  "posts": [
+    {
+      "link": "https://www.zombiezen.com/blog/2026/07/wrapping-errors-with-defer/",
+      "title": "Wrapping Errors with Defer",
+      "description": "I wanted to document a small pattern I use to avoid repetition in error handling in Go while still providing context as an error climbs up the call stack. I first became aware of this pattern back in 2018 while the Go team was discussing error handling proposals . I’m not exactly sure who first had this idea; the earliest example of it I can find is in a comment on a gist , but I’m fairly certain that’s not where I first saw it. (If anyone knows, please send me an email!) In short, if you have code like this: func foo ( x string ) ( * MyStruct , error ) { if err := doSomething (); err != nil { return nil , fmt . Errorf ( \"foo %s: %v\" , x , err ) } if err := doSomethingElse (); err != nil { return nil , fmt . Errorf ( \"foo %s: operation 2: %v\" , x , err ) } return new ( MyStruct ), nil } You can rewrite it like this: func foo ( x string ) ( _ * MyStruct , err error ) { defer func () { if err != nil { err = fmt . Errorf ( \"foo %s: %v\" , x , err ) } }() if err := doSomething (); err != ni",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://www.zombiezen.com/blog/2025/08/gophercon-2025-lightning-talk/",
+      "title": "My GopherCon 2025 Lightning Talk",
+      "description": "I’m attending GopherCon in New York City this week. I will be giving a lightning talk on Wednesday August 27 based on my blog post about writing a Lua interpreter in Go . If you’re going to be there, come and say hi! For accessibility, I’m publishing the slides ahead of time and including a full transcript of the talk.",
+      "date": "2025-08-25"
+    },
+    {
+      "link": "https://www.zombiezen.com/blog/2025/06/why-go-rocks-for-building-lua-interpreter/",
+      "title": "Why Go Rocks for Building a Lua Interpreter",
+      "description": "I recently needed to build a custom Lua interpreter in Go . The exact reasons aren’t important for this blog post, but neither the reference implementation — which I will be referring to as “PUC‑Rio Lua” — nor the other open source Go Lua intepreters I could find were a good fit for my needs. Building a Lua interpreter ended up being a rather enjoyable months-long side quest. I’ve had a number of folks ask me to write about the experience since these sorts of projects usually highlight interesting aspects of both the implementation language and the interpreted language. So here we are!",
+      "date": "2025-06-23"
+    }
+  ]
+}

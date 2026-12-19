@@ -1,0 +1,35 @@
+{
+  "url": "https://blog.zanidrak.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://zanidrak.com/terraform/infrastructure/2026/12/11/terraform-platforms-compared.html",
+      "title": "Terraform platforms compared, December 2026",
+      "description": "As we’re all aware, On 9 December 2026 HashiCorp suspended HCP Terraform after “unauthorized access within the HCP Terraform environment” [1] . The lack of communication from HCP has made me question whether to stick with them so this a table showing HCP Cloud alternatives. If you see anything wrong, please email me. ✅ yes! 🟡 partial, or only on a paid tier. ❌ no, or not in the public docs that I can see. ➖ doesn’t apply (the tool runs inside your own CI). HCP Terraform [3] Atlantis [4] ControlMonkey [5] Spacelift [6] env zero [7] Scalr [8] Harness IaCM [9] Firefly [10] OTF [11] Terrakube [12] Terrapod [13] Digger / OpenTaco [14] Stategraph [15] Terramate [16] cloud block and terraform login ✅ ❌ ❌ ❌ ✅ ✅ ❌ HTTP state backend ❌ ✅ ✅ ✅ ✅ ❌ ❌ hashicorp/tfe provider ✅ ❌ ❌ ❌ ❌ ❌ ❌ ❌ 🟡 ❌ ❌ ❌ ❌ ❌ Self-hosted control plane 🟡 TFE, by quote ✅ 🟡 claimed 🟡 on request ❌ ❌ 🟡 ❌ ✅ ✅ ✅ ✅ ✅ 🟡 CLI only State stays in storage you control ❌ ✅ ✅ ✅ 🟡 S3, through support ✅ ✅ 🟡 ✅ ✅ ✅ ✅ ✅ ✅ OpenTofu ❌ ✅ ✅ ✅ ✅ ✅ ✅",
+      "date": "2026-12-11",
+      "topics": [
+        "terraform",
+        "cloud"
+      ]
+    },
+    {
+      "link": "https://zanidrak.com/llm/performance/2026/12/04/llama-cpp-m6-mac-mini.html",
+      "title": "Doubling llama.cpp generation speed on an M6 Mac mini",
+      "description": "There’s an ongoing trend with optimising llama.cpp binaries for the hardware you’re running it on. Here’s my attempt for my mac mini using Claude Opus 5.5. My takeaway from this is to ensure the full extent of the model is used (in this case Qwen’s MTP, multi-token-prediction) before considering code changes. Using stock llama.cpp ( 115deee8e ), it ran Qwen3.8-27B (IQ4_XS [1] ) at about 8.7 tokens/s on my 24 GB M6 Mac mini. This is quite close to the ~10 tokens/s ceiling set by reading 14.4 GiB of weights per token at ~154 GB/s. The big win for me was the model’s built-in MTP layer used via llama.cpp’s speculative draft feature ( --spec-type draft-mtp --spec-draft-n-max 4 ). It guesses a few tokens ahead, taking the average to 17.8 tokens/s. I also registered the M6 in llama.cpp’s Metal backend and tuned its flash-attention kernel using the tuning scripts, which made attention over a q8_0 KV cache 1.6-1.7x faster with no measurable quality loss that I could see (KL divergence [2] 0.000",
+      "date": "2026-12-04",
+      "topics": [
+        "llms",
+        "mac"
+      ]
+    },
+    {
+      "link": "https://zanidrak.com/cpp/games/2026/11/22/openblack-sky-debanding.html",
+      "title": "Openblack sky debanding",
+      "description": "The original game’s skybox only has 5 bits per colour channel. This causes some nasty banding to show up in-game. I wanted to fix this in Openblack as an option to toggle for players. There’s a sky pack that smooths the banding without any colours more than half a step away. Debanding is done in two steps, one offline with the assets and one in-game via the sky renderer. In-game skies are made up of multiple assets, a top half and bottom half. They’re joined together in-game, and there’s no visible seam (important!). Four smoothing passes over the original sky assets with averaging and clamping. Each pass is clamped so colours stay within half a step from their previous pass. Averaging is done with the 6 nearest pixels but only if levels are similar, otherwise there are some tiny details such as stars that could break the averaging produce odd results. I then upscale these smoothed assets. There’s some masking done to preserve the old clouds which are baked into the skybox too. New blu",
+      "date": "2026-11-22",
+      "topics": [
+        "digital-color",
+        "colors"
+      ]
+    }
+  ]
+}

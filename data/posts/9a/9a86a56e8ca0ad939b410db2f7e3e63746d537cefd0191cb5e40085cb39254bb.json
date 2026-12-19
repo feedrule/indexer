@@ -1,0 +1,35 @@
+{
+  "url": "https://airlied.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://airlied.blogspot.com/2026/12/not-waking-up-gpu-nouveau.html",
+      "title": "not waking up the GPU - nouveau",
+      "description": "One problem that has been reported a bit has been since moving to Vulkan backends on multi-GPU laptops a lot of toolkits have seen delays with enumerating vulkan drivers even if they don't intend to use them. This comes from the vulkan loader probing all installed ICDs to see who has physical devices, then letting the app choose what to use. This leads to the question, what wakes up the GPU? and the answer is a bunch of stuff does, and you have to fix them all. Problem 1 : Currently nouveau on initial device open, wakes up the GPU, creates a nouveau client structure that is used in lots of places. Fix 1: Lazy instantiate the nouveau client struct, create the structure container, and init the higher level contents of it, but don't instantiate the backend hw structure for it (nvkm client). Any accessess to that structure later will use an API which will instantiate it (after checking the power is on), or just use the placeholder. Problem 2: After the device opens, a number of ioctls are",
+      "date": "2026-12-15",
+      "topics": [
+        "gpu",
+        "vulkan",
+        "nvidia"
+      ]
+    },
+    {
+      "link": "https://airlied.blogspot.com/2026/10/jetlag-diversions-llvmpipe-512-wide.html",
+      "title": "jetlag diversions - llvmpipe 512-wide vector support",
+      "description": "I was travelling last week, and got back to Mike rebasing the zink-video branch and using LLM powerups to fix the final bits of it. We had been locked in a death stare for a few years, and he flinched first. But it got me thinking about another stalled branch I started working on ages ago. Adding support for avx512 to llvmpipe. The basics have been there, but running LP_NATIVE_VECTOR_WIDTH=512 piglit exploded in a bunch of fragment shading paths, mostly blending and depth handling. This should work even without actual avx512, we just make LLVM generate worse code. I'd gotten it most of the way and then fell over some 1d texture and RGB32 type failures and let it slide when more urgent work came up. Well this week I had tiredness, and inspired by Mike I decided to dust off my old branch and let Opencode + GPT Terra Pro 5.6 have a go at closing the final gaps. It started finding a bunch of problem, and I chewed through a lot of my monthly quota, and it was generating a lot of good work,",
+      "date": "2026-10-16",
+      "topics": [
+        "low-level-programming"
+      ]
+    },
+    {
+      "link": "https://airlied.blogspot.com/2026/09/nouveau-on-nvidia-spark-gb10-its-alive.html",
+      "title": "nouveau on nvidia spark GB10 - it's alive!",
+      "description": "After much back and forth and hoops jumping, I can finally reveal nouveau/nvk running on a NVIDIA Spark box. This is running on a version of nouveau[1] that has a) ported to the 610 NVIDIA firmware b) a bunch of display rework from Moham c) a bunch of 0 VRAM and L2 cache handling fixes d) spark boot support e) spark display support and NVK[2] with patches to handle gb10 depth/stencil differences and 0 VRAM support. I'm not sure how best to upstream it all, it's 100 patches and a new firmware which might mean it's a wait for nova type situation, but I just wanted to see it work. [1] https://gitlab.freedesktop.org/nouvelles/kernel/-/commits/nouveau-610-wip-spark [2] https://gitlab.freedesktop.org/airlied/mesa/-/commits/nvk-spark-wip",
+      "date": "2026-09-09",
+      "topics": [
+        "nvidia",
+        "apache-spark"
+      ]
+    }
+  ]
+}

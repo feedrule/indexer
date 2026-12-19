@@ -1,0 +1,34 @@
+{
+  "url": "https://maskray.me/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://maskray.me/blog/cheap-patches-expensive-review",
+      "title": "Cheap patches, expensive review",
+      "description": "Agents made patches cheap; review is as expensive as ever. In lld/ELF, one component I maintain within llvm-project, between the LLVM 22 and 23 branch points, 147 pull requests carried the lld:ELF label (excluding mine and the backport bot's), up from 99 in the previous cycle; 82 people opened one, up from 49, and 49 of them had not sent an lld/ELF patch before. Many of the new contributors are unfamiliar with lld and use coding agents, and a large fraction of these patches were of poor quality. Review norms were built on the effort a patch used to take, and they now misfire: the cost shifts from the contributor to the maintainer, and under squash merges the credit shifts the other way. This post organizes thoughts from many of my earlier Mastodon posts and LLVM Discourse comments. When effort stops being a signal I use coding agents regularly; the problem is not the tools. The effort it took to write a patch used to be a commitment signal: even a rough patch meant someone had read the",
+      "date": "2026-12-12",
+      "topics": [
+        "software-patches",
+        "ai-coding"
+      ]
+    },
+    {
+      "link": "https://maskray.me/blog/llvm-direct-o0-code-generator",
+      "title": "A direct -O0 code generator for LLVM",
+      "description": "This post describes an experimental -O0 code generator for x86-64 and AArch64 that compiles LLVM IR directly to machine code, bypassing the SelectionDAG and MachineIR pipeline. A function that it cannot handle falls back to the regular pipeline, into the same object file. On the compile-time tracker, clang -O0 -g builds take 14% fewer instructions on x86-64 and 21% fewer on AArch64, while .text grows by 5% on x86-64 and shrinks by 3% on AArch64. On sqlite3, tramp3d and a Rust benchmark, the x86-64 code executes as many instructions as the regular pipeline's -O0 code; in cycles it is 5% slower on sqlite3, equal on tramp3d and 3% faster on the Rust benchmark. clang -S output assembles to the same code that clang -c emits. PGO and sanitizer instrumentation is inserted into the IR, so it keeps working, though some instrumented functions currently fall back. Whatever the bypassed passes implement, including codegen instrumentation and hardening, has to be reimplemented. Stack protectors, IB",
+      "date": "2026-11-26",
+      "topics": [
+        "ai-coding",
+        "clang-llvm"
+      ]
+    },
+    {
+      "link": "https://maskray.me/blog/moving-llvm-cl-options-to-tablegen",
+      "title": "Moving llvm::cl options to TableGen",
+      "description": "Since September, the number of llvm::cl:: option definitions in llvm/lib dropped from about 2860 on release/23.x to about 970 on main. Most of the difference moved from global llvm::cl::{opt,list,alias} objects into per-library structs declared in TableGen and stored per LibraryOptionsContext . Option values are no longer process-wide, so two compilations in one process can use different options. The ported options also no longer occupy .bss or run one dynamic initializer each before main . This post covers the design, what it cost, what embedders need to change, and what is left before the LLVM 24 branch. What is wrong with llvm::cl::opt A developer knob in an LLVM library is a namespace-scope global: static cl ::opt <bool> EnableCmovConverter ( \"x86-cmov-converter\" , cl :: desc ( \"Enable the X86 cmov-to-branch optimization.\" ), cl :: init ( true ), cl ::Hidden); Each one is a dynamic initializer that registers the option into a StringMap and registers an exit-time destructor. The obj",
+      "date": "2026-11-22",
+      "topics": [
+        "structs"
+      ]
+    }
+  ]
+}

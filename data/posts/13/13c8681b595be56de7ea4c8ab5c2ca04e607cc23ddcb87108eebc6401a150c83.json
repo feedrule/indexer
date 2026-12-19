@@ -1,0 +1,23 @@
+{
+  "url": "https://www.adyxax.org/blog/index.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Encrypted root on ZFS FreeBSD with an SSH unlock rescue system",
+      "description": "Introduction This article explains how I setup FreeBSD systems nowadays. My use case is mostly to have a FreeBSD rescue handy at cheap VPS providers that do not natively support FreeBSD, and protect my data against providers that might not properly erase disks when I stop using a VPS. Remote unlock over SSH is for convenience. This is achieved by creating a small unencrypted ZFS pool that holds /boot and a minimal FreeBSD system that will be called the outerbase in this article. On boot, I SSH into it and unlock the GELI partition of the main system and then perform a soft reboot into it. Bootstrap the FreeBSD installer on a local virtual machine Create the RAW hard drive image for your virtual machine. Using the minimal necessary size will speed up later image transfer if it needs uploading to some VPS or cloud provider. At the time of this writing, a minimal system seems to fit in about 4GB, but feel free to use a bigger image if you do not intend to transfer it later. qemu-img creat",
+      "date": "2026-11-19"
+    },
+    {
+      "link": null,
+      "title": "Start OpenSSH from the FreeBSD installer",
+      "description": "Introduction This article explains how to start an OpenSSH server from the FreeBSD installer. It is usually quite easy to do on Linux, but on FreeBSD it requires a few commands that I want to document here. My use case is a web KVM or virtual machine VNC or SPICE interface that restrict copy/paste operations during rescue or install operations. Procedure First, boot the installation media normally then select “Shell” on the first menu screen. Then set up the network however is appropriate in your situation, for example: dhclient vtnet0 Set up OpenSSH: mkdir -p /tmp/sshd/etc/ssh ssh-keygen -A -f /tmp/sshd fetch -o /tmp/sshd/authorized_keys https://git.adyxax.org/adyxax.keys cat > /tmp/sshd/sshd_config <<'EOF' Port 22 HostKey /tmp/sshd/etc/ssh/ssh_host_ed25519_key HostKey /tmp/sshd/etc/ssh/ssh_host_rsa_key PermitRootLogin without-password PasswordAuthentication no AuthorizedKeysFile /tmp/sshd/authorized_keys PidFile /tmp/sshd/sshd.pid StrictModes no EOF /usr/sbin/sshd -f /tmp/sshd/sshd_c",
+      "date": "2026-11-02"
+    },
+    {
+      "link": null,
+      "title": "Fixing two bugs in Forgejo",
+      "description": "Introduction Last month while working on my OpenTofu/Terraform provider for Forgejo, I encountered a bug in the Forgejo API. I had some time to investigate so I wrote a fix, and was pleasantly surprised at how welcoming the project was to a new contributor. The problem The problematic endpoint is PATCH /orgs/{org} . This endpoint returned 200 OK when I tried to set an organization’s visibility to public , but the setting remained unchanged. Before creating a new issue, I searched through the list of open issues and found issue #13956 . That’s when I learned that a second bug was also affecting this API endpoint: Every omitted fields from the PATCH /orgs/{org} request would be reset to its default value, which is not what you would expect from a PATCH endpoints. The fixes The first issue was caused by a logic error in the code: public is the zero value of VisibleType , which was interpreted as if the visibility field was not set in the request. Here is my fix with the associated integra",
+      "date": "2026-10-18"
+    }
+  ]
+}

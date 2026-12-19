@@ -1,0 +1,23 @@
+{
+  "url": "https://samhuri.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://samhuri.net/posts/2026/07/migrating-to-swift-6-by-keeping-code-on-swift-5-forever",
+      "title": "Migrating to Swift 6 by keeping code on Swift 5 forever",
+      "description": "22nd July, 2026 This week I’m at the inaugural Swift Rockies conference in Calgary and it’s been great so far. At Matt Massicotte’s lab yesterday there was a whole lot of discussion about Swift concurrency which was enlightening and fun (seriously). Those discussions made me realize that I should share a trick that I haven’t seen mentioned anywhere yet. Recently while migrating to Swift 6, I came across some code that was seemingly never gonna compile, no matter how many non-isolated unsafe declarations I plastered around. It’s a class called AsyncFuture that, shockingly, bridges Combine futures to async/await. So it’s not entirely unexpected that there are a lot of concurrency issues since Combine is notorious here. My solution to this was to create a new target in that SPM package containing only AsyncFuture , and setting it to language mode 5 with a comment stating that it’ll stay there until it goes away and we migrate code off of it. Swift still supports language mode 4 so it does",
+      "date": "2026-07-23"
+    },
+    {
+      "link": "https://samhuri.net/posts/2026/06/swift-concurrency-lab-next-month",
+      "title": "→ Swift Concurrency Lab at Swift Rockies",
+      "description": "22nd June, 2026 Join Matt Massicotte for an open Swift Concurrency Lab at Swift Rockies 2026. Bring your questions and code. July 21st, 2026. Can’t wait to see what I learn here next month! And I really need to prep a few questions by trying to convert some of my trickier Swift 5 code to find out what’s lurking. ∞",
+      "date": "2026-06-22"
+    },
+    {
+      "link": "https://samhuri.net/posts/2025/06/type-safe-notifications-and-async-stream-monitoring-with-swift-6",
+      "title": "Type-safe notifications and async stream monitoring with Swift 6",
+      "description": "6th June, 2025 Swift 6 concurrency checking made handling notifications without warnings kinda tedious. The old Combine approach doesn’t work with @Sendable closures and manually managing tasks gets repetitive. I made a couple of tiny Swift packages to help out with the situation: AsyncMonitor which wraps task management, and NotificationSmuggler which adds a type-safe interface on top of Notification and NotificationCenter . The manual approach Here’s what I was writing over and over: // Causes Sendable warnings in Swift 6 let task = Task { [weak self] in for await notification in NotificationCenter.default.notifications(named: .NSCalendarDayChanged) { guard let self else { return } await self.handleDayChange() } } // Store it somewhere, hope you remember to cancel it... And when you have a bunch of these then you wind up with lots of properties to track them and other boilerplate. AsyncMonitor AsyncMonitor wraps the task lifecycle. Instead of managing tasks manually you use streams l",
+      "date": "2025-06-06"
+    }
+  ]
+}

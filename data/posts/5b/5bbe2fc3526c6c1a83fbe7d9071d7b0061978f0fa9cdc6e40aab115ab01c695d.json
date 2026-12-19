@@ -1,0 +1,23 @@
+{
+  "url": "https://f5n.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://f5n.org/blog/2026/d11-part-three/",
+      "title": "Cycling on the D11, part 3",
+      "description": "In 2023 I started cycling along the D11 ( Ostsee-Oberbayern-Radweg ) across Germany, doing 500km on that trip, then 300km in 2024 . This is part 3, four days and 430km. Planning The route was clear (duh), but not the stops. This time I wanted to push myself a bit, but I also had to take into account the availability of hotels and the price, otherwise I might have cut down the route a little bit. What I decided on: Hof to Kaulsbach (close to Saalfeld): 113km Kaulsbach to Freyburg: 123km Freyburg to Alsleben: 115km Alsleben to Dessau: 80km (with an optional detour of 30km) Preparations I didn't need a lot of new gear, but I wanted new rain pants, as my 10 (or more likely 12 or 13) year old pair was already disintegrating, so I grabbed a pair for 60 EUR at Lucky Bike and happened to find a black jersey on the discount pile for 40 EUR (matching my black MTB shorts, also Endura), so I bought that as well. My trusty Garmin eTrex that I'd bought in 2016 for 170 EUR had lost its power button o",
+      "date": "2026-02-23"
+    },
+    {
+      "link": "https://f5n.org/til/openbsd/ripping-audio-cds/",
+      "title": "Ripping Audio CDs",
+      "description": "For some reason or other I currently don't have a tower PC with a CD-ROM drive connected, or even an available slot. But I have this 2004 nx7010 laptop which has a hopefully functional CD Writer. # dmesg | grep ^cd Yep, it shows up. For some reason I have not yet found out you need to use cd0c though and not cd0 . This just works, as cdio is preinstalled: # sudo cdio -f cd0c cdrip And then you have a couple of track0x.wav . Unfortunately the cddbinfo instead of cdrip does not work anymore. Shame. And while I have not tested it, writing them should work like this: cdio -f cd0c tao -a -s auto *.wav Bonus: cdio -vv info Source: https://daemonforums.org/showthread.php?t=6560 Addendum: Because that machine is slow I did the actual conversion on Linux: for i in $(ls /data/mp3/wav/ALBUM/*wav); do echo $i; o=$(basename $i | sed 's,wav,flac,'); ffmpeg -i $i $o; done parallel -j 4 ffmpeg -i {} -qscale:a 0 {.}.mp3 ::: ./*.flac Could've parallelized the first one if they were in the same dir, what",
+      "date": "2026-02-18"
+    },
+    {
+      "link": "https://f5n.org/blog/2026/cd-db/",
+      "title": "CD-DB",
+      "description": "I've bought, collected, and ripped my own CDs for a very long time. Some of those old rips were done in a terrible quality and need to be redone, and I might as well rip them to FLAC for archival purposes. So I wanted a list of CDs I own, at least the important ones that I have on my shelves, from my favourite bands. Now I know there must be a ton of systems that have all the fancy features, but I didn't know their names and after a brief web search I could not find anything that matched my needs, or they didn't advertise those: scan barcode with mobile phone look up and fetch the metadata export all the data have a non-shitty phone app without ALL permissions So in the end I built something for myself. I found barcode-scanner which is web-based, can be self-hosted and mostly did what I wanted. screenshot of the barcode-scanner web app I made an ugly 7 line patch that added a simple link that opens in a new tab with the scanned barcode as a GET parameter. Then I wrote a small PHP scrip",
+      "date": "2026-02-17"
+    }
+  ]
+}

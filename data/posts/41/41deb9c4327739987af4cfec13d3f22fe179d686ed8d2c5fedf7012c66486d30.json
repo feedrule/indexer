@@ -1,0 +1,31 @@
+{
+  "url": "https://michael-prokop.at/blog/feed/atom/",
+  "posts": [
+    {
+      "link": "https://michael-prokop.at/blog/2026/12/11/grml-2026-12-with-cloud-init-support/",
+      "title": "Grml 2026.12 with cloud-init support",
+      "description": "We shipped a new Grml stable release 2026.12 , which provides cloud-init support. In discoverable Cloud environments, cloud-init will run and apply the Cloud-provided configuration on boot. This allows one to boot a Grml ISO for example in a Proxmox VE or libvirt VM with custom user setup and network configuration. For example, for the libvirt usage case we can set up `meta-data`, `network-config` + `user-data` configuration like this: % cat meta-data #cloud-config instance-id: grmlvm42 local-hostname: grmlvm42 % cat network-config #cloud-config network: version: 2 ethernets: enp1s0: dhcp4: true dhcp6: false # not supported by ifupdown/dhcpcd accept-ra: false % cat user-data #cloud-config users: - name: mika groups: grml, admin sudo: ALL=(ALL) NOPASSWD:ALL shell: /bin/zsh ssh_authorized_keys: - ecdsa-sha2-nistp384 AAAAE2V[...]zA== mika@corazon runcmd: - systemctl enable --now ssh Then generate a Cloud-Init ISO for usage within the libvirt VM: % mkisofs -output cidata.iso -volid cidata",
+      "date": "2026-12-12",
+      "topics": [
+        "cloud",
+        "virtualization"
+      ]
+    },
+    {
+      "link": "https://michael-prokop.at/blog/2026/12/11/htu-bigband-konzert-am-15-01-2027/",
+      "title": "HTU Bigband: Konzert am 15.01.2027",
+      "description": "Die HTU Bigband Graz lädt wieder zu einem Konzertabend voller Swing, Latin Jazz, Funk, Soul + Popmusik. Es gibt tolle Musik auf die Ohren, und ich darf mich an am Schlagzeug austoben. 😎 🎵 Was: feine Bigband-Musik ⏰ Wann: Freitag, 15.01.2027, ab 19:30 Uhr 📍 Wo: mo.xx, Moserhofgasse 34 , Graz 💸 Eintritt: gegen freiwillige Spende Schaut vorbei, am Besten mit Familie und Freund*innen – ich würd mich freuen!",
+      "date": "2026-12-11",
+      "topics": []
+    },
+    {
+      "link": "https://michael-prokop.at/blog/2026/05/20/the-mysterious-xf86audioplay-issue/",
+      "title": "The mysterious XF86AudioPlay issue",
+      "description": "I was getting “<XF86AudioPlay> is undefined” in the status bar of Emacs displayed every 2-3 seconds. Nowhere else I noticed any misbehavior or problems, and also couldn’t find any related log entries. It didn’t stop, though didn’t want to reboot my system to see whether that would fix the problem, but it was driving me nuts. Now, as a starting point I adjusted my sway configuration, to react to the XF86AudioPlay key press event: bindsym XF86AudioPlay exec playerctl play-pause After reloading sway, my music player started to play for 2-3 seconds, stopped playing, started again, etc. It wasn’t a Emacs bug, but something indeed seemed to send the XF86AudioPlay key event every 2-3 seconds. It wasn’t my USB keyboard or any stuck key on it, as verified also by unplugging it. So which device was causing this? libinput from libinput-tools to the rescue: % sudo libinput debug-events [...] -event12 KEYBOARD_KEY +0.000s KEY_PLAYPAUSE (164) pressed event12 KEYBOARD_KEY +0.000s KEY_PLAYPAUSE (164)",
+      "date": "2026-05-22",
+      "topics": [
+        "audio-problems"
+      ]
+    }
+  ]
+}

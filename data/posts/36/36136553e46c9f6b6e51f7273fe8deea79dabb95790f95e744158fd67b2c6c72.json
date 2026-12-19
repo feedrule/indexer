@@ -1,0 +1,33 @@
+{
+  "url": "https://railsdesigner.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://railsdesigner.com/a-reusable-confirm-password-dialog-for-rails/?ref=rss",
+      "title": "A reusable confirm-password dialog for Rails",
+      "description": "A common user update form (for email and password) often looks like this: <%= form_with model : @ user do | form | %> <%= form.email_field :email_address % > <%= form . password_field : password_confirmation %> <%= form.password_field :password % > <%= form . submit %> <% end % > For this to work, Rails has: password_challenge . With has_secure_password , give it the current password and Rails checks it only when you ask. But rendering a second password field and hoping the user understands, is poor UX in my book. 🙅 ♀️ I want the opposite: keep the current password out of the form, and only ask for it when it matters (when the user hits Save). For example: open a dialog with a “Confirm your password”. And with Attractive.js (the JS library that is perfect for this) this is super simple to make. The markup What the user sees: <%= form_with model: @user, url: account_path, method: :post, id: \"user-credentials-form\" do |form| %> <%= form.email_field :email_address, autocomplete: \"email\" %",
+      "date": "2026-12-17",
+      "topics": [
+        "passwords",
+        "ruby-on-rails"
+      ]
+    },
+    {
+      "link": "https://railsdesigner.com/month-calendar-with-html-and-css/?ref=rss",
+      "title": "Month calendar with HTML and CSS",
+      "description": "Need a calendar in your app? You (or your LLM friend) will likely reach for a gem . But all a calendar is, is a list of days and some date math with some CSS on top of it. This calendar runs in production on Spinal CMS . The version here is the simplified month view. I removed the extra features, such as event types (notice the holidays?), a configurable start of the week and drag and drop. As always, the code can be found on GitHub . The markup is a list Start with a <ol> of days (I try to use semantic HTML as much as possible), seven per row. The month partial renders the weekday header and then one day per cell: < ol class =\" calendar \"> < li class =\" header \" role =\" presentation \"> <% range.header_days.each do |day| %> < span class =\" header-day \"> <%= day.strftime(\"%a\") %> </ span > <% end %> </ li > <% range.days.each do |day| %> <%= render \"pages/day\", day: day, month: range.month, events: events_by_day.fetch(day, []) %> <% end %> </ ol > The weekday labels come from range.head",
+      "date": "2026-12-10",
+      "topics": [
+        "calendars"
+      ]
+    },
+    {
+      "link": "https://railsdesigner.com/a-form-builder-to-style-every-rails-form/?ref=rss",
+      "title": "A form builder to style every Rails form",
+      "description": "Every Rails app I have started the last few years, includes the same custom form builder. I have copied this one file from app to app, it is not pretty but it keeps every input style in one place and it turns four lines of markup into one (think of it as simpler simple_form —if you know, you know—except you own the code, which I like in this case). Add is as the default First, look at what the form looks like when I write it. Here is a part of the settings page in the demo app . <%= form_with model : @ workspace do | form | %> <%= form.input :name % > <%= form . input : website , label_suffix : \" Optional \" %> <%= form.input :description, as: :text % > <%= form . submit %> <% end % > No need to add classes or wrapper divs. The builder adds it. To make form_with use it everywhere, set the default once. class ApplicationController < ActionController :: Base + default_form_builder FormBuilder end Put FormBuilder in lib/ (it is where I put all files that are reusable verbatim in any Rails",
+      "date": "2026-12-03",
+      "topics": [
+        "ruby-on-rails"
+      ]
+    }
+  ]
+}

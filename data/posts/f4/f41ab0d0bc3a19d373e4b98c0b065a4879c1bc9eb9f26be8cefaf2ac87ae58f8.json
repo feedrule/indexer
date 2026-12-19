@@ -1,0 +1,23 @@
+{
+  "url": "https://walac.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://walac.github.io/jumplabels/",
+      "title": "What every kernel programmer should know about Jump Labels",
+      "description": "1 Introduction 2 The problem jump labels solve 3 The mental model, in one diagram 4 How to use static keys (the cookbook) 4.1 Minimal example 4.2 Choosing TRUE vs FALSE and likely vs unlikely 4.3 Boolean enable vs refcounted enable 4.4 Reading the state without taking the branch 4.5 Keys must be global / static storage 4.6 Read-only-after-init keys 4.7 Rate-limited disable (userspace-facing knobs) 5 Hardware background (why this is hard) 5.1 What a CPU actually does with instructions 5.2 x86 instruction encoding: JMP and NOP 5.3 Why you cannot just memcpy over live code on SMP 5.4 Writing read-only kernel text: text_poke() 6 What the compiler emits (x86_64) 6.1 TRUE/FALSE keys and likely/unlikely sites 6.2 How the macros pick the asm 6.3 The two asm helpers 6.4 The jump table entry (sidecar metadata) 6.5 HAVE_JUMP_LABEL_HACK : why sites are 2 or 5 bytes 6.6 Assembly-level picture 7 Core data structures 7.1 struct static_key 7.2 struct jump_entry (relative form) 7.3 Relationship 7.4 Lin",
+      "date": "2026-08-20"
+    },
+    {
+      "link": "https://walac.github.io/stalld/",
+      "title": "Modernizing stalld with eBPF",
+      "description": "Last year I started working on stalld , a daemon that prevents thread starvation in real-time Linux systems. On systems with isolated CPUs running high-priority RT tasks, essential kernel threads can starve indefinitely. stalld monitors CPU run queues and temporarily boosts starving threads using SCHED_DEADLINE (or SCHED_FIFO as fallback). The main goal was switching from the old sched_debug backend to a new queue_track backend. The old approach reads /sys/kernel/debug/sched/debug to get task information — file I/O, parsing, relatively high overhead. The new approach uses BPF programs to track tasks in real-time. Lower overhead, better precision, but a complete rewrite of the core monitoring logic. This post covers what I learned along the way: eBPF verifier fights, kernel portability headaches, race conditions, and production bugs. eBPF and the verifier Building the queue_track backend meant diving deep into eBPF . The old sched_debug backend had to read and parse text files on every",
+      "date": "2025-11-07"
+    },
+    {
+      "link": "https://walac.github.io/kernel-tracing/",
+      "title": "Debugging the Linux Kernel through tracing",
+      "description": "Disclaimer: this is a mental note in the form of a blog post for future reference. Most of it is a summary of a debug session to solve this issue . The kernel is one of the hardest pieces of software to debug. Although it has some limited support for a classical debug session , it is often impractical. Not surprisingly, over the years, kernel hackers developed a lot of tools to aid the art of debugging the Linux kernel. Tracing tools are among the most useful techniques. Tracing is a technique used to monitor the live kernel in real-time, involving a logging mechanism to record kernel activity. In this post, we will provide an overview of two kernel features that enable tracing: tracepoints and kprobes . We’ll interface with these through the trace-cmd command, though alternatives like bpftrace can also be used. Tracepoints A tracepoint is a predefined static hook to call a function (probe) that allow tracing tools to log system activity. Tracepoints are listed inside the category even",
+      "date": "2024-06-24"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.kimiblock.top/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.kimiblock.top/2026/11/22/i18n-in-portable/",
+      "title": "Translating Portable | A Kraftland Short",
+      "description": "Portable has largely been English (Great Britain) only. While this worked fine when it was a niche project and did not have any “User Interface”, things have changed when we introduced “Dynamic Permissions”: We are introducing GNU gettext for localising Portable. This article will walk through basic principles of GNU gettext and how to translate Portable. Text Domain A text domain is several dedicated translation files stored on disk for each language. There are several file types that are worth noting by their extension: .pot : GNU gettext message catalogue template, ASCII text .po : GNU gettext message catalogue, Unicode text, UTF-8 text .mo : GNU message catalog (little endian), revision 0.0, 14 messages Every program has it’s own Text Domain, for Portable the ID is org.kraftland.portable . It may seem a bit confusing for 3 different types hanging around here, but it’s actually straightforward when you understand how a translation of supported program forms. Preparing the program To",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://blog.kimiblock.top/2026/10/30/incident-oct-23/",
+      "title": "Incident Report. 23 October, 2026",
+      "description": "Incident Overview On 23th October, 2026, the Kraftland core server experienced boot issues after a kernel upgrade. This blog covers the timeline and aftermath analysis about this incident. Timeline Due to recent security concerns, we decided to upgrade the Linux kernel. At 2026-10-23 22:15, we updated the whole server OS via pacman -Syu and called reboot afterwards. At 22:20, after waiting for several minutes and not getting an SSH shell, we noticed that something was wrong. The server has been accessed directly and there are multiple errors about disk mounting. Due to the complex nature of our disk setup, it was not clear at the time which cluster caused the failure. At 22:30, we verified locally that all disk clusters are operating normally on another machine. At 22:32, a live Arch Linux ISO secure boot compliant drive was set up and our server booted into recovery mode. All drives were then mounted manually in the live environment. We confirmed that the Unified Kernel Image is not f",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://blog.kimiblock.top/2026/10/19/next-generation-logging/",
+      "title": "Next generation asynchronous logging",
+      "description": "From the very beginning of Portable, logging is always a four-tiered simple idea: We assemble a formatted String with a designated log level to dictate the importance of this message, call a specific function to send this data over standard output or error. It’s quite simple in the old bash days , both in terms of caller and worker: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 function pecho () { if [[ \" $1 \" = \"debug\" ]] && [[ \" ${PORTABLE_LOGGING} \" = \"debug\" ]]; then echo \"[Debug] $2 \" & elif [[ \" $1 \" = \"info\" ]] && [[ \" ${PORTABLE_LOGGING} \" = \"info\" || \" ${PORTABLE_LOGGING} \" = \"debug\" ]]; then echo \"[Info] $2 \" & elif [[ \" $1 \" = \"warn\" ]]; then echo \"[Warn] $2 \" & elif [[ \" $1 \" = \"crit\" ]]; then echo \"[Critical] $2 \" fi } if [[ \" ${_portalConfig} \" ]]; then export _portableConfig= \" ${_portalConfig} \" pecho warn \"Using legacy configuration variable!\" fi Caller just call pecho and it spawns a worker in thread, simple as that. This idea of tiered logging became a lineage of Portabl",
+      "date": "2026-10-19"
+    }
+  ]
+}

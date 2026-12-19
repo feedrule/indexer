@@ -1,0 +1,34 @@
+{
+  "url": "https://gnugat.github.io/feed/atom.xml",
+  "posts": [
+    {
+      "link": "https://gnugat.github.io/2026/12/16/symfony-php-faster-than-laravel-rust.html",
+      "title": "Symfony PHP faster than Laravel Rust",
+      "description": "On the 1st of December Laravel announced Laravel Rust , and on the 2nd of December Laravel Go . Taylor Otwell, Laravel's creator, explained why on Twitter: \"Even if PHP (and I still love PHP!) were as fast as Rust, it's broadly not taken seriously as a tech stack choice by the industry and that will not change .\" see tweet on twitter \"Laravel Rust and Go are not only about speed they are about languages that have a bright future .\" see tweet on twitter The PHP community is aware of the language's reputation and is working on improving it: Brent Roose: PHP's biggest problem PHP Foundation plan: Repositioning PHP From a business point of view I understand diversifying the risk, but it seems Laravel isn't interested in investing in redeeming PHP's street cred, and instead decided to go with the latest trends. And so Laravel did what Laravel does best, a marketing stunt: Laravel Rust: 18x the throughput of Laravel PHP . Such wow. Much speed! But is Laravel Rust really faster than Symfony P",
+      "date": "2026-12-16",
+      "topics": [
+        "laravel",
+        "php"
+      ]
+    },
+    {
+      "link": "https://gnugat.github.io/2026/12/09/blazingly-phpast-symfony-82.html",
+      "title": "Blazingly PHPast Symfony 8.2",
+      "description": "In Blazingly PHPast Symfony 8.1 , we submited an idiomatic Symfony app to a challenge where we try to handle as many users as possible, on a \"cheap\" $12 server (1 VCPU, 2 GB RAM, SQLite database). Our app uses Symfony 8.1, Doctrine DBAL (the ORM wasn't necessary, and slowed us down), and FrankenPHP (with both worker mode, and classic mode which is equivalent to PHP-FPM). We've profiled the app so thoroughly that the OPcodes started doing curtseys just in case we were peeking. Turns out ~50% of the CPU is spent in: Linux (27%: network, system calls) Go (15%: Caddy's HTTP server, Go's runtime) SQLite (12%: our SQL queries) The remaining ~50% is PHP which In Classic Mode, apart from the fact that we rebuild the Kernel for each request, is mostly taken by the framwework: 13.5% in creating the DBAL Connection service 7.1% being DoctrineBundle registering the DBAL types 9.9% in booting the kernel 6.9% in resolving %env()% 1.3% in creating the EventDispatcher Same story in Worker Mode, but in",
+      "date": "2026-12-09",
+      "topics": [
+        "php"
+      ]
+    },
+    {
+      "link": "https://gnugat.github.io/2026/11/06/blazingly-phpast-symfony-81.html",
+      "title": "Blazingly PHPast Symfony 8.1",
+      "description": "Arjay McCandless , an ex Amazon Backend Engineer, published an interesting challenge: How Many Users Can a $12 Server Handle? Which Programming Language Can Handle the Most Users on a $12 Server? I Asked Expert Programmers to Max Out a $12 Server I really like his down to earth and realistic approach, but I don't find the final scores representative: Arjay : plz submit some real world app Go dev : batches 250 INSERT per commit in a single goroutine (53k users) Fortran dev : validates JWTs in the database (70k) PHP dev : writes a 120 loc single file app with Swoole C extension (71k) C++ dev : handrolls HTTP / JSON parsers (71k) C dev : starts optimising their own SQLite (172k) Rust dev : gets the kernel to manage socket references (264k) Today, we're going to show what an idiomatic Symfony 8.1 app with Doctrine and FrankenPHP (classic, which is equivalent to PHP-FPM) can do. And then show what FrankenPHP Worker Mode can do even better. And before anyone comments with \"Swoole / FrankenPH",
+      "date": "2026-11-06",
+      "topics": [
+        "php",
+        "scalability"
+      ]
+    }
+  ]
+}

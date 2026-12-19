@@ -1,0 +1,23 @@
+{
+  "url": "https://notestoself.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://notestoself.dev/posts/yulin-ssm-securestring-withdecryption/",
+      "title": "Testing AWS SSM SecureString parameter reads locally with Yulin",
+      "description": "Application configuration in AWS Systems Manager Parameter Store often mixes plain values with SecureString ones. A SecureString read comes back encrypted unless the request specifically asks for decryption. Nothing fails at that point, so you just get the base64 encoded ciphertext. Simulated SSM in Yulin encrypts a SecureString value through simulated KMS when it is written, so a local test reads back what real Parameter Store would return rather than the raw value it was given.",
+      "date": "2026-07-29"
+    },
+    {
+      "link": "https://notestoself.dev/posts/yulin-s3-presigned-url-localhost/",
+      "title": "Testing AWS S3 presigned URLs on localhost with Yulin",
+      "description": "Applications which use presigned S3 URLs can be awkward to test. The URL is just a string, so a test might only check that it looks about right. It would be better if tests could verify the signature, and confirm that the signing principal is allowed to perform the action enabled by the presigned URL. Checking that often means deploying a real S3 Bucket, IAM credentials and so on to confirm that it works as expected.",
+      "date": "2026-07-28"
+    },
+    {
+      "link": "https://notestoself.dev/posts/yulin-simulated-clock-lambda-handler/",
+      "title": "Controlling time inside a simulated AWS Lambda handler with Yulin",
+      "description": "A lot of bugs in real systems are related to time. Time logic is difficult to test, so it often ends up covered by narrow unit tests around single functions, rather than wider system behaviours. Those kinds of tests are better than nothing, but they tend not to expose problems that occur across multiple parts of the system. The simulated clock in Yulin helps with testing time logic across more meaningful parts of a system. A clock belongs to a SimAws instance rather than to the process running it, so moving it moves time for everything in that simulation without affecting anything outside it. It’s safe to have multiple SimAws instances in one process, for example in concurrent test cases.",
+      "date": "2026-07-28"
+    }
+  ]
+}

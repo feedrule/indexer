@@ -1,0 +1,23 @@
+{
+  "url": "https://www.damirscorner.com/blog/posts/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.damirscorner.com/blog/posts/20261120-ExtensionMembersTriggerBogusCa1515Errors.html",
+      "title": "Extension members trigger bogus CA1515 errors",
+      "description": "If you have the \"CA1515: Consider making public types internal\" code quality rule enabled in your .NET 10 project , it will generate a bogus warning (or error, depending on your configuration) when your project includes at least one extension member . For example, the following code internal static class Extensions { extension( string s) { public string Hello () { return $ \"Hello, {s}!\" ; } } } could cause the following build error (notice that it doesn't even mention the exact location of offending code): CSC : error CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal Usually, you can selectively disable a rule with a #pragma directive above the offending code # pragma warning disable CA1515 or an .editorconfig file in the folder with the offending code. [*.cs] dotnet_diagnostic.CS1515.severity = none Neither approach will work. Your only option is to convert the extension member to the old extension method syntax (as l",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://www.damirscorner.com/blog/posts/20261113-UsingAspireAndYarpWithSsrWebApps.html",
+      "title": "Using Aspire and YARP with SSR web apps",
+      "description": "I find it increasingly common that JavaScript based SPAs (single page applications) or even SSR (server-side rendered) applications are used as frontends for .NET backends written in ASP.NET Core Web API. In large teams, the two applications are usually developed independently by separate teams, but in smaller teams and solo projects it's not unusual to have both applications running locally at the same time during development. Up until .NET 7, the NET SDK included templates for ASP.NET Core with a SPA frontend which took care of starting both projects and proxying requests to the SPA project so that both applications were available on the same port. I even blogged about developing such a project inside a dev container . Since .NET 8, that's not the case anymore. If you're using Visual Studio, it ships with its own templates for a similar setup . But you're on your own if you're not on Windows or just using a different IDE. Of course, you could always start both projects manually and h",
+      "date": "2026-11-13"
+    },
+    {
+      "link": "https://www.damirscorner.com/blog/posts/20261106-DotnetupAsAlternativeToPackageManagers.html",
+      "title": "Dotnetup as alternative to package managers",
+      "description": "The recently released dotnetup works great for managing the installed versions of .NET SDK on Linux and macOS. I have now fully switched to using it instead of the OS package managers: yay on CachyOS and Homebrew on macOS. The whole process would have been even simpler if I hadn't already had several .NET SDKs installed by other means which I wanted to uninstall first. On Linux, I installed all of them, including the preview version of .NET 11, via AUR packages , so I could also uninstall them using yay: yay -Rsn dotnet-sdk-bin dotnet-runtime-bin yay -Rsn aspnet-runtime- 9.0 -bin dotnet-sdk- 9.0 -bin dotnet-runtime- 9.0 -bin yay -Rsn aspnet-runtime- 8.0 -bin dotnet-sdk- 8.0 -bin dotnet-runtime- 8.0 -bin yay -Rsn dotnet-sdk-preview-bin dotnet-runtime-preview-bin dotnet-host-preview-bin Doing it on macOS required more work because the Homebrew package for the preview version conflicts with release versions. So, I had to install .NET 11 SDK manually using the installer from the .NET downl",
+      "date": "2026-11-06"
+    }
+  ]
+}

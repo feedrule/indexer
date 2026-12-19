@@ -1,0 +1,23 @@
+{
+  "url": "https://subdavis.com/index.xml",
+  "posts": [
+    {
+      "link": "https://subdavis.com/posts/2026-07-27-stage-manager/",
+      "title": "Stage Manager may yet rescue my sanity",
+      "description": "Something about the last two years has eroded my ability to focus. I find myself doing less deep work and more context switching. I’ll give you three guesses why. It is what it is though. I used to be an i3wm zealot, and I remember it fondly, but I don’t have the time or energy to sink into maintaining a functional linux desktop. In the last few weeks, I’ve started using Stage Manager - not for my DJ sets, but for my regular developer work. Stage manager is a window management mode with 3 simple features: One window at a time (I don’t use the grouping feature) A permanaent dock of open windows A single key combo (cmd+tab) to switch between them For me it has two small annoyances. Stages swap places when you switch them, they don’t maintain a consistent order. It makes the animation less noisy, but it also means that windows are always moving around. I’d like to be able to hotkey between stages by their index in the dock. If you’re feeling a tad harried and you have a Mac, give Stage Ma",
+      "date": "2026-07-27"
+    },
+    {
+      "link": "https://subdavis.com/posts/2026-07-22-paperless-ai/",
+      "title": "Using Paperless-ngx via MCP with Claude or ChatGPT",
+      "description": "I recently got my documents in order with Paperless-NGX . It’s been on my todo list for years, but I mistakenly believed I would need a document scanner to make effective use of Paperless. Not so! Mobile camera scanning is pretty good, and so far I prefer the QuickScan app. Almost immediately, I wanted an MCP connector. There are over 50 of them on github , so I thought I could stand up a server, protect it with token auth, and plug it into the claude app. Not so fast, bub. You need Oauth 2.0 Custom MCP with Claude.ai or ChatGPT For the sake of this post, I’m going to refer to Claude, but everything here applies to ChatGPT as well. We’re talking about Claude.ai (or the mobile app) but not Claude code. Note I do not use selfhosted AI tools like openclaw or hermes. If you do, any of the 50 existing options will work for you. I want to use my paperless data with Claude. It requires that MCP servers, called “Connectors” in Claude, or “Plugins” in ChatGPT, run behind Oauth 2.0. Crucially, y",
+      "date": "2026-07-20"
+    },
+    {
+      "link": "https://subdavis.com/posts/2026-04-cache-busting-hono/",
+      "title": "Cache busting Hono CSS for Cloudflare Workers",
+      "description": "Hono JS is a barebones framework I’ve used on projects recently to write server side JSX. You can bundle any static assets you like and ship them to be served alongside your worker app, but these are not esbuild artifacts and are never touched by a build tool. There is no cache busting , so I made my own simple pre-build step to add file hashes. My only point in jotting this down is that you don’t necessarily need to adopt Vite or Webpack for small capabilities like this, or understand the depths of Clouflare cache controls. scripts/build-css.sh #!/bin/bash yarn build:css newname = main. $( md5sum public/styles/main.css | cut -c 1-8 ) .css cp public/styles/main.css public/styles/ $newname echo \"main.css -> $newname \" # Now replace all references to main.css in the built files with the new name if [[ \" $OSTYPE \" == \"darwin\" * ]] ; then grep -l -r \"/styles/main.css\" src | xargs sed -i '' \"s/main\\.css/ $newname /g\" else grep -l -r \"/styles/main.css\" src | xargs sed -i \"s/main\\.css/ $newna",
+      "date": "2026-04-25"
+    }
+  ]
+}

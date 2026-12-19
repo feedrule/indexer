@@ -1,0 +1,34 @@
+{
+  "url": "http://mangelmaxime.fr/feed.xml",
+  "posts": [
+    {
+      "link": "https://mangelmaxime.fr/blog/2026/dotnet-tool-startup/",
+      "title": "From 170 ms to 11 ms: chasing the startup time of a .NET tool",
+      "description": "Lately, I have been taking the time to work on a new library to build CLIs with great UX (User Experience). More on it in a future post. To try it, I decided to port ShipIt , my release tool for .NET projects ( the introduction post ), to it. I needed to make it as fast as possible, so completion for commands and options feels instantaneous. While doing that, I discovered that even compiled with Native AOT, ShipIt might not start fast enough when run the standard way, as a local tool with dotnet shipit . Please, follow me as we walk through the path of optimizing startup time for .NET tools. The starting point ShipIt has shell completion for its commands and options in bash, zsh, fish and PowerShell. The completion script asks ShipIt for the candidates, so each press of Tab starts the tool once. A local tool is a tool listed in the repository's .config/dotnet-tools.json , at a version pinned for that repository. You run it through the dotnet command, which finds the tool and starts it.",
+      "date": "2026-12-10",
+      "topics": [
+        "dotnet",
+        "command-line"
+      ]
+    },
+    {
+      "link": "https://mangelmaxime.fr/blog/2026/releasing-with-easybuild-shipit/",
+      "title": "EasyBuild.ShipIt: versions and changelogs from your commits",
+      "description": "EasyBuild.ShipIt turns your commit history into versions, changelogs and release pull requests. It is a .NET tool. For each project, it computes the next version from your commits, writes the changelog entry and opens a pull request for the release. When you merge that pull request, your workflow publishes the packages. Try it Terminal dotnet tool install EasyBuild.ShipIt dotnet shipit init changelog dotnet shipit --dry-run init changelog creates a minimal CHANGELOG.md . --dry-run shows what ShipIt would do without changing a file or opening a pull request. How a release works Step 01 You write Conventional Commits ShipIt reads commits that follow Conventional Commits , in the form <type>[optional scope][optional !]: <description> . An invalid commit stops the run, unless you pass --skip-invalid-commit . Step 02 ShipIt finds the projects Each CHANGELOG.md in the repository is a project, except under node_modules/ , fable_modules/ or a path ignored by Git. For each project, ShipIt reads",
+      "date": "2026-12-10",
+      "topics": [
+        "git",
+        "version-control"
+      ]
+    },
+    {
+      "link": "https://mangelmaxime.fr/blog/2026/fable-repl-5/",
+      "title": "Fable REPL 5, a full rewrite",
+      "description": "Fable compiles F# to JavaScript and other languages, and the Fable REPL lets you try it in your browser, with nothing to install. I had wanted to rework the REPL for a long time. The previous version used an outdated build system, and it could no longer load external libraries, which limited the examples we could show. Monaco , the editor from Visual Studio Code that it used, was also a pain to deal with. This was also a good opportunity to use Fable.Ripple , my reactive UI library for Fable ( the introduction post ), on a medium-sized project, and to compare it with my experience building the previous REPL with Elmish , together with Alfonso García-Caro, eight years ago. A new editor, checked by the F# compiler The editor is now CodeMirror 6 , a code editor for web pages, in place of Monaco. CodeMirror took more setup than Monaco. It knows nothing about F#, so I wrote a tokenizer to colour the code, and built completion, tooltips and diagnostics from its extensions. Once in place, eve",
+      "date": "2026-12-04",
+      "topics": [
+        "llms"
+      ]
+    }
+  ]
+}

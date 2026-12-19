@@ -1,0 +1,36 @@
+{
+  "url": "https://technicallyshane.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://technicallyshane.com/2026/12/15/managing-dns-records-with-version-control.html",
+      "title": "Managing DNS records with version control",
+      "description": "I’ve started using a combination of dnscontrol and good, old-fashioned git repos to manage my DNS. That means all the DNS records (including nameserver and txt ones) are version controlled (so I can figure out what change broke it), easily accessible by other systems (reading and writing is just a git clone away for those with access), and can be tested under CI, which can kick off deploy processes (common to all my apps). Aside: dnscontrol is from Stack Overflow and lets you define your DNS records in one place and then it transforms them wherever you want to send them. It knows how to talk to dozens of providers. *-configuration repos I really enjoy this idea: project code has its own repo, like tollport , then all the production config lives in a *-configuration repo, like tollport-configuration . That *-configuration repo is the exact configuration that will be run on production . It includes .env files ( with secrets hidden ), an nginx config that you’ll symlink to the sites-enabl",
+      "date": "2026-12-15",
+      "topics": [
+        "dns",
+        "git"
+      ]
+    },
+    {
+      "link": "https://technicallyshane.com/2026/09/26/using-1password-to-store-secret-environment-variables.html",
+      "title": "Using 1Password to store secret environment variables",
+      "description": "Huge breakthrough: I’ve finally discovered how to get my database passwords out of plaintext .env files and into an actual password manager. The industry way of doing this is to use a key management system (KMS), and then have an orchestration system inject sensitive values into a machine’s environment variables. This is handy as the sensitive data never has to hit the disk. You can do this same thing with 1Password , with fewer moving parts, which is ideal for someone like me who runs a few hobby services. The steps for getting these values into a Docker container are: Create a new 1Password Vault. I called mine ‘Basement Credentials’, as it’ll hold the passwords that my ‘Basement’ machine will need to hold onto. Create a new 1Password Service Account and give it read access to only our new vault. Install 1Password CLI . Set OP_SERVICE_ACCOUNT_TOKEN on the user who is going to be running the docker container. Usually you’d do this with a ~/.bashrc change. (See: ‘Robbing Peter to pay P",
+      "date": "2026-09-26",
+      "topics": [
+        "password-managers",
+        "passwords",
+        "environment-variables"
+      ]
+    },
+    {
+      "link": "https://technicallyshane.com/2026/09/15/fancy-fonts.html",
+      "title": "Fancy fonts",
+      "description": "I’ve been migrating repos from Github to my privately hosted Foregjo server. One of the recent moves was this very blog. It also meant I could rip out github-pages which pinned me to some gems. Now I feel fully in control of this blog. I wanted to make it look less Jekyll-default-theme, but I think web sites generally look terrible. So I’ve stuck with the theme but changed the fonts. This was exciting! However, the fonts took ages to load. 322 KB of them. Pages look very odd when the font is jumping around so I used font-display: optional , which says “use this fancy font if it’s available immediately”. After “immediately”, the font will not swap to the requested one (even if it’s downloaded now). The next time you load the page, the font will be in memory, and will display fine. This lead to a mish-mash of fonts though. I discovered that a library, Subfont , can work well with Jekyll. It looks at the built, static website and checks which characters you need. Then, it resets your font",
+      "date": "2026-09-15",
+      "topics": [
+        "fonts",
+        "jekyll"
+      ]
+    }
+  ]
+}

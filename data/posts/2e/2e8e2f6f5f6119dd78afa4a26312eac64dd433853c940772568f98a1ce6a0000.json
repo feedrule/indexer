@@ -1,0 +1,23 @@
+{
+  "url": "https://saveriomiroddi.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://saveriomiroddi.github.io/install_vmware_workstation_17_6_0_modules_with_fixes/",
+      "title": "Install patched VMware Workstation Pro kernel modules on Linux",
+      "description": "VMware Workstation Pro on Linux uses two host kernel modules, vmmon and vmnet . I maintain a fork with Linux kernel compatibility patches for the latest Workstation release. Module repository · Upstream patches The master branch currently supports VMware Workstation Pro 26H1u1 ( 26.0.1 , build 25688693 ). The vmmon and vmnet source files in 26H1u1 are identical to the 26H1 ( 26.0.0 ) sources used as the base for the fork. The fork also debounces brief network link-down events injected from userspace. To install the patched modules, first install Workstation Pro and make sure you have Git, make , a C compiler, and the headers for your running kernel. Then run the install script, which replaces VMware’s module source tarballs and rebuilds the modules. git clone https://github.com/64kramsystem/vmware-host-modules-updated.git cd vmware-host-modules-updated ./pack_and_install.sh",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://saveriomiroddi.github.io/Installing-Ubuntu-22.04-on-a-mirrored-RAID-1-and-encrypted-BTRFS-root-filesystem/",
+      "title": "Installing Ubuntu (22.04) on a mirrored (RAID-1) and encrypted btrfs root filesystem",
+      "description": "Ubuntu (and derivatives) have been providing for some time a built-in way to setup last-generation systems (btrfs, ZFS), however, the installer provides very limited (essentially, none) configuration. In this article I’ll explain how to setup a mirrored and encrypted btrfs root filesystem. Content: Current outcome Cloned EFI partition Comparison with ZFS Overview of the possible approaches 1. Setup the disks pre-installation 2. Setup the disks mid-installation 3. Setup the disks post-installation, via in-place filesystem conversion 4. Setup the disks post-installation, via filesystem copy Procedure 1. Let Ubiquity setup the disk 2. Convert to the btrfs filesystem 3. Complete the installation 4. Setup the bootloader and password caching 5. Completed! Conclusion Current outcome The resulting setup is: Disk A: EFI, boot (btrfs), encrypted swap, encrypted btrfs root and home subvolumes Disk B: Clone of EFI, mirrors of the two btrfs volumes Note that for simplicity, the btrfs encrypted volu",
+      "date": "2024-08-18"
+    },
+    {
+      "link": "https://saveriomiroddi.github.io/Upgrading-the-Bluetooth-Bluez-stack-on-Ubuntu/",
+      "title": "Upgrading the Bluetooth (Bluez) stack on Ubuntu",
+      "description": "In some cases, it’s desirable to upgrade the Bluez (Bluetooth stack) version on Ubuntu; for example, on the stock Ubuntu 22.04 Jammy, some headphones may not work. In this article, I’ll describe the procedure to perform the upgrade, using the source code. Content: Procedure Procedure First, install the required libraries: apt install -y libical3-dev python3-docutils Find the latest release on the official repository: latest_release = $( git ls-remote https://github.com/bluez/bluez.git | perl -lne 'print $1 if /refs\\/tags\\/([\\d.]+)$/' | sort -V | tail -n 1 ) Perform a shallow clone: git clone --depth 1 https://github.com/bluez/bluez.git -b \" $latest_release \" cd bluez Bootstrap and configure the compilation: ./bootstrap # The `--libexecdir` is required to match the Ubuntu paths configuration, otherwise, `/usr/libexec # is used by default. # ./configure \\ --prefix = /usr --mandir = /usr/share/man --sysconfdir = /etc --localstatedir = /var \\ --libexecdir = /usr/lib Compile and install: ma",
+      "date": "2024-03-13"
+    }
+  ]
+}

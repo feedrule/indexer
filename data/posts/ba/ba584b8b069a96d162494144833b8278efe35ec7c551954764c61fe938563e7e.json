@@ -1,0 +1,36 @@
+{
+  "url": "https://guydavis.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://guydavis.github.io/2026/12/11/tdarr_transcoding/",
+      "title": "Tdarr Transcoding",
+      "description": "After offloading Immich’s machine learning jobs to my Windows 11 gaming PC ( galadriel ), the NVIDIA RTX 3070 Ti still had plenty of idle headroom—especially its dedicated 7th-gen NVENC video encode/decode engines. Meanwhile, my Unraid media server ( aragorn ) had accumulated several terabytes of older H.264 movies and TV episodes that were taking up far more array space than necessary. Rather than running slow software transcodes on Unraid’s CPU, I set up Tdarr in a distributed Server + Node configuration. The Tdarr Server runs in Docker on Unraid to scan the library and manage the queue, while a native Windows Tdarr Node on galadriel pulls files over SMB, re-encodes non-HEVC video to H.265/HEVC using NVENC, and writes the smaller files back to Unraid. 1. Deploying Tdarr Server on Unraid On aragorn , I installed the official ghcr.io/haveagitgat/tdarr container via Community Applications with the internal node disabled ( internalNode=false ) since Unraid has no discrete GPU. The key co",
+      "date": "2026-12-11",
+      "topics": [
+        "encoding-decoding",
+        "performance"
+      ]
+    },
+    {
+      "link": "https://guydavis.github.io/2026/11/27/immich_smart_search/",
+      "title": "Immich Smart Search",
+      "description": "Like many self-hosters, I have a Windows 11 gaming PC sitting on my home network with an NVIDIA RTX 3070 Ti (8GB VRAM) that spends most of its week idling. Meanwhile, my main Unraid server ( aragorn ) handles storage and media duties well enough, though it lacks a modern discrete GPU. Rather than letting the 3070 Ti gather dust between gaming sessions—or paying the power and hardware cost of adding another GPU to my Unraid box—I decided to put it to work as a dedicated remote machine learning worker for Immich . Immich makes this straightforward by decoupling its immich-machine-learning service from the main server stack. Whenever new photos are uploaded from phones on the LAN, the main server sends thumbnails over HTTP to the remote worker for CLIP Smart Search embeddings, facial recognition, and OCR, keeping the storage server cool while processing batches in milliseconds. Here is how I set up the remote worker on Windows 11 while keeping the entire Docker footprint off my smaller C:",
+      "date": "2026-11-27",
+      "topics": [
+        "gpu",
+        "nvidia"
+      ]
+    },
+    {
+      "link": "https://guydavis.github.io/2026/10/12/unsloth_desktop/",
+      "title": "Unsloth Desktop",
+      "description": "The latest hotness seems to be a slickly bundled Local LLM offering from Unsloth that offers coding, chat, and image generation all from open-weight models downloaded for free. I gave it a try on both my son’s gaming PCs with their slightly outdated GPUs. Windows 11 with an Nvidia RTX 3070ti I tried installing Unsloth Desktop on another Windows 11 PC, this one with an Nvidia RTX 3070 Ti. The C: drive was already tight on space, and I couldn’t spare the many gigabytes the full Unsloth installation would require. The installer didn’t offer a way to put Unsloth itself, its utilities, or its caches on another drive such as D:. Since I couldn’t redirect those files, I couldn’t proceed with the installation. That makes the app unusable for my setup, and a significant limitation for developers who keep applications and large data on separate drives. Workarounds to install on D drive I used a link from C: over to D: drive in order to fool the Unsloth installer into putting all its files on D:",
+      "date": "2026-10-12",
+      "topics": [
+        "desktops",
+        "gpu",
+        "nvidia"
+      ]
+    }
+  ]
+}

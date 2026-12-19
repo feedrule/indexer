@@ -1,0 +1,23 @@
+{
+  "url": "https://thomascountz.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://thomascountz.com/2026/02/22/one-off-scheduling-with-at",
+      "title": "Job Scheduling with at(1)",
+      "description": "I recently hacked together an ESP-01 and a cheap solar garden lantern 1 so that I can have warm flickering candlelight whenever the mood strikes. For example, by using at(1) , I can make teatime 2 just a little more magical: $ echo \"curl 'http://ember.local/on'\" | at teatime job 42 at Sun Feb 22 16:00:00 2026 at(1) is a Unix utility for scheduling one-off commands. In the example above, a request to turn on the lantern will be sent at 16:00 local time. You can verify it’s queued with atq , and view the job details with at -c [job] : $ atq 42 Sun Feb 22 16:00:00 2026 $ at -c 42 #!/bin/sh # atrun uid=502 gid=20 # ... curl 'http://ember.local/on' Whereas cron(8) is used for scheduling recurring jobs, at is used for scheduling one-off tasks. For example, here are some ways I’ve found it useful: Reminding myself to take a break $ at now + 1 minute << ' EOF ' osascript -e \"display dialog \\\" Stop what you're doing! \\\" with title \\\" Take a break \\\" \" EOF Posting fresh data before a team sync $",
+      "date": "2026-02-22"
+    },
+    {
+      "link": "https://thomascountz.com/2026/01/26/good-citizen-syndrome",
+      "title": "Good Citizen Syndrome",
+      "description": "Good Citizen Syndrome is what happens when engineering leaders—often unwittingly—confuse good reliable engineers with good reliability engineering. Skilled engineers who care about reliability constantly step in to fill gaps in process and standards. They’re Good Citizens . While this can be a sign of a mature organization, latent conditions persist when leadership mistakes this vigilance for sustainable systemic health. In his book about organizational culture, Karl Weick calls reliability a “dynamic non-event;” a phrase which underscores the false sense of safety good reliability can cause. Reliability is dynamic in the sense that it is an ongoing condition in which problems are momentarily under control due to compensating changes in components… Operators see nothing and seeing nothing, presume that nothing is happening. 1 When reliability engineering 2 is done well, nothing bad happens. When nothing bad happens, it looks like nothing is being done at all. But it takes a lot of work",
+      "date": "2026-01-26"
+    },
+    {
+      "link": "https://thomascountz.com/2025/07/21/streaming-vs-background-jobs",
+      "title": "Event Streaming vs Background Jobs",
+      "description": "I was recently asked the question: “Can we just use ActiveJob instead of Kafka?” I think there may have been a misunderstanding of the differences between event streaming platforms (like Apache Kafka) and background job systems (like ActiveJob). At their core, they both solve problems related to scaling and asynchronous processing. But, we can think of one as managing a log of events , and the other as managing a to-do list . Log of Events Streaming platforms like Kafka are designed for decoupling components which all need to be informed about specific events and when they happened, using a publish-subscribe model. To do this, message brokers capture events from various sources called producers (or publishers ), and broadcast them as a continuous stream (or log ). These events can then be read by one or more consumers (or subscribers ), each using the data for its own purpose. This is useful for scenarios where different consumers need to react differently to the same event. For exampl",
+      "date": "2025-07-21"
+    }
+  ]
+}

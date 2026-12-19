@@ -1,0 +1,30 @@
+{
+  "url": "https://patrick.sirref.org/weeklies/atom.xml",
+  "posts": [
+    {
+      "link": "https://patrick.sirref.org/weekly-2026-w50/",
+      "title": "New stuff!",
+      "description": "A new round of outreachyThis week marked the beginning of the new Outreachy round. After a somewhat chaotic contribution period, in which the amount of engagement and quality of work skyrocketed (in part due to coding agents I reckon) I am pleased to say I will be working with Jyoti Bhogal on the ocaml-tiff project for the next three months.I'm excited to see if we can get ocaml-tiff into shape for a first cut. With some renewed interest from Michael, I'm hoping things will come together quite nicely in Spring of next year.If you haven't already, do check out Jyoti's blog (which also has an RSS feed!). Spoiler: it contains some fun crocheting!A new hilite releaseIn preparation for a new release of graft, and thanks to some helpful reviewing from Anil and Jan, I published a new release of hilite.Hilite (0.6.0)This release contains the following:Add an optional argument for supplying a class for elements.Make Hilite_markdown.transform support ocaml-mdx syntax.Add python and go syntaxes t",
+      "date": "2026-12-14",
+      "topics": [
+        "ocaml"
+      ]
+    },
+    {
+      "link": "https://patrick.sirref.org/weekly-2026-w49/",
+      "title": "Slow HTTP",
+      "description": "Graft linksLinks in graft were always a bit... ad-hoc. To be honest, I hadn't spent the time with Cmarkit's link resolving to fully understand it.Now, they are much better and references at the bottom of your markdown files will be read and used to link anything that doesn't have an inline target.Look at [container-image] to understand [void]. [container-image]: https://github.com/quantifyearth/container-imageThe example above will now render a link to container-image and then, because there is no local definition for void, it will link that to a tree in your forest.It might make sense in the future to add aliases and a markdown file of references that is preloaded so definitions can be used across trees.Over the next week, I hope to make a series of releases that will allow for a new version of Graft to hit an opam-repository near you!Slow HTTPWhilst working on adding a means for creating void configurations from OCI images, I ended up working on container-image again. Thomas wrote co",
+      "date": "2026-12-08",
+      "topics": []
+    },
+    {
+      "link": "https://patrick.sirref.org/weekly-2026-w47/",
+      "title": "User and network namespaces",
+      "description": "The main goal of the week was to get Merry into shape to run some benchmarks and test it qualitatively against existing tools like Docker.User namespacesIn order to bring Merry closer to existing container runtimes, I added proper support for configuring user namespaces. This, in effect, means setting up UID maps (and GID maps). User namespaces are nested (to a maximum depth of 32) and users in child namespaces inherent their meaning from maps that translate UIDs from a child to their parent.A freshly created child process in a new user namespace defaults to no map. This, in effect, results in any UID mapping to the overlow UID and you get nobody.$ unshare --user /bin/sh -c \"whoami; id\" nobody uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup) This is how you get the \"fake root\" set up.$ unshare --user --map-root-user /bin/sh -c \"whoami; cat /proc/self/uid_map\" root 0 1000 1 Lines in /proc/self/uid_map are of the form . In the example, this says \"map the next users in the user",
+      "date": "2026-11-30",
+      "topics": [
+        "docker"
+      ]
+    }
+  ]
+}

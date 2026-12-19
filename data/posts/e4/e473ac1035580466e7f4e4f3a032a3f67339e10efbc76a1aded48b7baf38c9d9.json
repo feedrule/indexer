@@ -1,0 +1,15 @@
+{
+  "url": "https://prince776.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://prince776.dev/blog/proving-mercurial-cores-offline/",
+      "title": "Proving Mercurial CPU Cores Offline",
+      "description": "Background A few months ago I wrote about a CPU instruction that lied on the Rubrik engineering blog. For over a year, AES-GCM encryption in our storage engine occasionally produced a wrong auth tag. The culprit was a single cloud VM whose PCLMULQDQ instruction (the carry-less multiply behind GHASH ) sometimes returned one extra bit. A carry-less multiplication producing a ghost carry like: Operand A : 0xc57ded290fecde69b4c724259c54dcf0 Operand B : 0xf7db6ff66057b68c9b60371f02762cc4 Expected : 0x556f27e77e03aa93a418d6d4672077c0 Actual : 0x556f27e77e03ab93a418d6d4672077c0 Because the fault was inside GHASH , only the auth tag came out wrong. The ciphertext itself was fine (see the original blog for more details on data recovery). AES-CTR -> ciphertext --> Plaintext AES-CTR Ciphertext ✓ GHASH (×H chain) -> tag --> GHASH ×H ×H ×H Tag ✗ one bit flipped The fault hit one multiply inside GHASH. Every later multiply carried the error into the tag. Encryption never goes through GHASH, so the c",
+      "date": "2026-11-18",
+      "topics": [
+        "cpu-cores",
+        "cpus"
+      ]
+    }
+  ]
+}

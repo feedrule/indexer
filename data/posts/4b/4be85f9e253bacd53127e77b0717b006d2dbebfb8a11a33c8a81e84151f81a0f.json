@@ -1,0 +1,33 @@
+{
+  "url": "https://code.dblock.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://code.dblock.org/2026/12/13/sharing-a-database-between-github-actions-job-runs.html",
+      "title": "Sharing a Database (or Two) Between GitHub Actions Job Runs",
+      "description": "The usual answer for service sharing in GitHub Actions is a full blown VPN. For example, the Tailscale GitHub Action connects a runner to your tailnet, which takes a Tailscale account and credentials that usually live in the repository’s secrets, where pull requests from forks can’t get them. That’s a lot of setup for three jobs that want to share a database for a minute. Last week I wrote about work stealing on GitHub Actions without a database shipped in bored-ci , which keeps a queue of tests in Valkey, and the workers steal batches from it. GitHub Actions jobs accept no inbound connections, so the hard part was letting the workers reach a Valkey that another job of the same run had started, and keeping everybody else out of it. I wanted to generalize the approach and make it secure. So, if you don’t want Tailscale, you can now use actions-tunnel , which securely shares TCP services between the jobs of one workflow run, with no secrets and no account. What It Does One job, the host,",
+      "date": "2026-12-13",
+      "topics": [
+        "github-actions"
+      ]
+    },
+    {
+      "link": "https://code.dblock.org/2026/12/12/eating-the-backlog-of-a-15-year-old-jenkins-plugin.html",
+      "title": "Eating the Backlog of a 15-Year-Old Jenkins Plugin",
+      "description": "In September 2011 I installed Jenkins for the very first time, and a couple of days later published my first plugin , AnsiColor , which colorizes ANSI output. The first commit is called “Initial layout inspired from TimeStamper” . Fifteen years later it has 555 commits from 35 contributors, 46,733 reported installations as of February 2026, and a backlog of bugs, mostly around interactions with the said TimeStamper. This is what it does. Inside an ansiColor block, the Jenkins console shows the colors that the build wrote, instead of raw escape codes. On the morning of December 11, jenkins-infra-bot imported 37 issues into the repository. They came from JIRA, where the Jenkins project used to track plugin issues, and they kept their original dates. The oldest, JENKINS-11518, “Color output” , was filed on October 27, 2011, about eight weeks after the repository was created. The newest, JENKINS-76248 , is from this fall. Twenty-three of the 37 had already been resolved in JIRA. The other",
+      "date": "2026-12-12",
+      "topics": [
+        "git",
+        "commit-stats"
+      ]
+    },
+    {
+      "link": "https://code.dblock.org/2026/12/06/run-the-tests-most-likely-to-fail.html",
+      "title": "Run the Tests Most Likely to Fail",
+      "description": "Most test suites run in random order, and waste a lot of time running tests that are never going to fail. Ruby and JavaScript have several easy strategies and a set of libraries to improve this. Stop at the first failure, with --fail-fast in RSpec, minitest-fail-fast for Minitest, or --bail in Vitest, Jest, and Mocha. Rerun the last failures, with --only-failures and --next-failure in RSpec, or --onlyFailures in Jest. Run only the tests a change affects, with a map of files to tests from Crystalball , RSpec Tracer , rails_tia , spectracer , Kaisoku , or riptide for Minitest, or with path rules from test_file_finder . In JavaScript, vitest --changed and jest --onlyChanged follow imports from the files you changed. Run the tests that match the files you edit, with Guard or retest in a local watch loop, or with Vitest and Jest in watch mode. However, each of these only gets you part of the way. Failing fast pays off only when the failing test runs early, which isn’t the case in random ord",
+      "date": "2026-12-06",
+      "topics": [
+        "testing"
+      ]
+    }
+  ]
+}

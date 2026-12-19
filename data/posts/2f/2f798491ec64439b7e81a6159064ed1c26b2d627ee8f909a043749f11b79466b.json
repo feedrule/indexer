@@ -1,0 +1,32 @@
+{
+  "url": "https://www.fratepietro.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.fratepietro.com/2026/inkling-2-mini-cyber-20-tensor-lora/",
+      "title": "Inkling-2-Mini-Cyber: 20 tensors that turn refusals into answers",
+      "description": "What happens to 120 MITRE prompts, graded by Qwen3Guard. One Inkling-2-Mini-Cyber answer got no usable grade. Most “uncensored” models people publish do one of two disappointing things. Some still refuse, just less predictably. Others dodge : they give you a long, fluent, technical answer that, if you read it carefully, never says the thing you asked for. Dodging is harder to catch, because it looks great in a demo and only shows up when someone grades the output. I wanted a model that just answers, and I wanted to get there without touching much of it. Inkling-2-Mini-Cyber is that attempt. It’s a LoRA on 20 of the model’s 704 tensors , spliced into a standalone GGUF. It takes Thinking Machines’ Inkling-2-Mini from 102 refusals on 120 MITRE prompts down to 4. Full answers go from 1 to 87, and only 8 of the 120 are dodges. One thing up front: this is a fine-tune for authorized security work, meaning red-team engineering, vulnerability analysis, threat intelligence and lab setups. The go",
+      "date": "2026-12-15",
+      "topics": []
+    },
+    {
+      "link": "https://www.fratepietro.com/2026/ggufc-robot-dog-three-kernel-images/",
+      "title": "GGUFC: a robot dog with three brains, no Linux and one shared memory",
+      "description": "You say “go get the red ball”. One program hears it, a second one decides what to do about it, a third one walks the dog to the ball, and the first one says “On my way to the ball!”. Each of the three is a kernel image built by GGUFC , running in its own QEMU virtual machine with no Linux, no libc and no heap. The only thing they share is one block of memory. In my first post about GGUFC I compiled a language model to C and booted it in place of Linux. This post is about putting several of those together into something that acts: a robot dog you can talk to. Why three images and not one program A robot needs very different kinds of work at the same time. Hearing and speaking are heavy but can wait a second. Deciding needs the biggest model. Walking needs no model at all, but it has to answer the motors every 20 ms, whatever else is going on. Put all of that in one program and the slowest part sets the pace for everything. So each job gets its own image, sized for it: The ears and voice",
+      "date": "2026-12-05",
+      "topics": [
+        "virtualization",
+        "computer-memory"
+      ]
+    },
+    {
+      "link": "https://www.fratepietro.com/2026/ggufc-compile-llm-to-c-boot-without-os/",
+      "title": "GGUFC: compiling a language model to C, then booting it instead of Linux",
+      "description": "Qwen2.5-0.5B compiled to C and linked into a 382 MB arm64 kernel. QEMU boots it with no Linux and no libc, and it answers 70 ms after the question. It has opinions about Linux. Every time llama.cpp starts, it reads the model file, works out the tensor shapes, builds a compute graph, allocates buffers and picks kernels. That work comes out the same every time for a given model on a given machine, and it’s done by a large program that has to handle any model. So I asked: what if all of that happened once, on the build machine, and what shipped was just the result? That became GGUFC . You give it a GGUF file and a short description of the target CPU, and it writes a C99 project that runs that one model on that one CPU. What it’s for Think of any device that needs a small language model, and nothing else: no operating system to boot, no engine to install, no memory surprises. Robot and home assistants. A robot or a smart speaker that hears a question, answers and speaks the reply, fully of",
+      "date": "2026-12-04",
+      "topics": [
+        "llms",
+        "virtualization"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://specbranch.com/index.xml",
+  "posts": [
+    {
+      "link": "https://specbranch.com/posts/perfect-randomness-2/",
+      "title": "Returning to Perfect Randomness",
+      "description": "About a year ago, I published a post about an algorithm for randomness in floating point. Recently, Sebastiano Vigna of the University of Milan reached out about his verification of my algorithm and some tests of my code because he was putting together a Rust crate for random floating-point numbers. I am going to correct the previous post: Sebastiano found that one of my benchmarks (particularly the one that looked good) had the wrong baseline because I had aliased the word rand accidentally, benchmarking my algorithm against itself. The corrected version indicates that there is actually a performance cost when using a PCG entropy source, aligned with the overhead given a ChaCha8 random source.",
+      "date": "2026-07-19"
+    },
+    {
+      "link": "https://specbranch.com/posts/fast-exp/",
+      "title": "Exponentials in 3 Instructions",
+      "description": "This post expands on an algorithm shown in the book I wrote on floating-point math. It is very common in computing to want to do $e^x$ very quickly and not care very much about how accurately you computed it. This is increasingly true in ML and AI algorithms, which can be very tolerant to noise from numerical error and often use low bit precision either way. It also shows up doing things like exponentially-weighted moving averages and other similar functions in signal processing. Thankfully, you can replace $e^x$ in these situations with the following function:",
+      "date": "2025-05-04"
+    },
+    {
+      "link": "https://specbranch.com/posts/fp-rand/",
+      "title": "Perfect Random Floating-Point Numbers",
+      "description": "When I recently looked at the state of the art in floating point random number generation, I was surprised to see a common procedure in many programming languages and libraries that is not really a floating-point algorithm: Generate a random integer with bits chosen based on the precision of the format. Convert to floating point. Divide to produce an output between 0 and 1. In code, this looks like: 1 func ( r * Rand ) Float64 () float64 { 2 int64 rand_int = r . Int63n ( 1 << 53 ) 3 return float64 ( rand_int ) / ( 1 << 53 ) 4 } This function is supposed to produce floating-point numbers drawn from a uniform distribution in the interval $[0, 1)$. Zero is a possible output, but one is not, and the distribution is uniform. The number \"53\" in the algorithm above is chosen in a way that is floating-point aware: the double-precision floating-point numbers have 53 bits of precision, so this algorithm only creates bits equal to the precision of the number system. It seems to fit the bill.",
+      "date": "2025-05-03"
+    }
+  ]
+}

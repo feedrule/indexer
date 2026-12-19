@@ -1,0 +1,35 @@
+{
+  "url": "https://tanin.nanakorn.com/rss/",
+  "posts": [
+    {
+      "link": "https://tanin.nanakorn.com/a-slightly-crazy-way-to-report-errors-from-a-desktop-app-while-keeping-privacy-high/",
+      "title": "A slightly crazy way to report desktop app errors without compromising privacy",
+      "description": "A desktop app differs from a regular hosted app where an error would happen on the user's machine, and we would not be aware of it at all. Therefore, we need to report an error. But reporting an error is a privacy nightmare. An error message likely contains PII. It's problematic privacy-wise. So, I've invented a good way to reporting an error while maintaining high privacy by masking an error message as shown below: An ASCII character is replaced with either A or a . A number is replaced with 0 . A unicode character is replaced with either U or u . A symbol is not replaced. A stack trace is also masked and only show the paths of the files packaged in the app. With the above masking mechanism, I see reported errors as shown in GlitchTip : Now you might think the error messages aren't useful. They are unreadable. That is true. But we can guess it. Or, to be more precise, our overlord AI can guess it. Here's a real bug I encountered today: Aa aaaaaa aaaaa aaa aa aaaaaa. Here's another: He",
+      "date": "2026-12-15",
+      "topics": [
+        "apps",
+        "errors",
+        "error-handling"
+      ]
+    },
+    {
+      "link": "https://tanin.nanakorn.com/2-tips-on-self-hosting-glitchtip/",
+      "title": "2 tips on self-hosting GlitchTip",
+      "description": "I just deployed GlitchTip on my own VPS. While it's relatively painless, there are 2 important additions: Health-checking: without a health check, GlitchTip would be offline for a few seconds during a deployment. This is because Dokploy (or whatever platform you are using) wouldn't be able to do a blue-green/rolling deployment. The downtime is not acceptable. Using SMTP SSL: We should simply use SSL everywhere. Health-checking Since GlitchTip is using Docker Compose, the health-checking mechanism should be set in the compose.yaml file. GlitchTip has the health check endpoint at /_health . Its Docker image doesn't support curl . Therefore, we have to use Python instead. The addition to your compose.yaml is the healthcheck session: ... other parts ... web: image: glitchtip/glitchtip:6 depends_on: *default-depends_on ports: - \"8000:8000\" environment: <<: *default-environment SERVER_ROLE: all_in_one restart: unless-stopped volumes: - uploads:/code/uploads healthcheck: test: [ \"CMD\", \"pytho",
+      "date": "2026-12-04",
+      "topics": [
+        "self-hosting",
+        "docker"
+      ]
+    },
+    {
+      "link": "https://tanin.nanakorn.com/setting-the-health-check-command-on-dokploy/",
+      "title": "Setting the health check command on Dokploy",
+      "description": "The doc is a bit light on how to set the health check command. I've tried many combinations and found that each component has to be its own line like below: Also, your Docker image must have curl installed. Some JDK images e.g. eclipse-temurin:25-jdk-jammy don't have curl . You can test the health check endpoint by opening the terminal (on Dokploy) and running curl http://localhost:9000/health-check .",
+      "date": "2026-11-11",
+      "topics": [
+        "docker"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "url": "https://peterbhabra.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://peterbhabra.com/inside-gigatoken/",
+      "title": "Gigatoken: making tokenisation care about the hardware",
+      "description": "The AI industry pours engineering effort into GPU kernels and treats CPU preprocessing as an afterthought. Gigatoken shows how much performance that neglect can leave on the table. In my first Gigatoken post , I tested its 1,000x claim against my tokeniser workload. On that workload, the tokeniser core ran 30x to 40x faster, including 37.6x on a million-token request split into 1,024 segments. The result was well below 1,000x. I wanted to understand where the gain came from. I followed the path Gigatoken optimises most aggressively: tokenisers that apply BPE (byte pair encoding) to UTF-8 bytes, including GPT-2 and the tiktoken family. This is the path behind its headline throughput and the one exercised by my benchmark. The project has no technical paper yet, so what follows is my interpretation of Marcel Rød’s source comments, optimisation diary, profiling reports and commit history. 1 Gigatoken describes SentencePiece as less optimised and does not support WordPiece. 2 How BPE turns",
+      "date": "2026-07-30",
+      "topics": [
+        "performance",
+        "llm-tokens"
+      ]
+    },
+    {
+      "link": "https://peterbhabra.com/gigatoken-thousand-times-faster/",
+      "title": "Gigatoken: A Thousand Times Faster?",
+      "description": "Gigatoken claims to be roughly 1,000 times faster than Hugging Face Tokenizers. The implementation is impressive, but 1,000x does not describe the speedup I measured. Gigatoken’s figure measures its fastest path over an 11.9 GB OpenWebText file. My use case is an online tokenizer: mixed text, requests ranging up to a one-million-token context window, sometimes split into 1,024 segments, with an HTTP boundary around the work. I measured between 30x and 40x in the tokenizer core. That is a large improvement, but the gap from 1,000x is too wide to dismiss as benchmark noise. Where the thousand comes from A tokenizer splits text into pieces, repeatedly merges byte pairs and emits token IDs. The normal implementation is already fast Rust, but parts of its hot path still behave like general software. A regex engine performs pretokenization. Bounds checks and unpredictable branches sit inside tight loops. Threads exchange work. Language bindings move data between Python and Rust. Its pretoken",
+      "date": "2026-07-24",
+      "topics": [
+        "llm-tokens",
+        "performance",
+        "benchmarks"
+      ]
+    },
+    {
+      "link": "https://peterbhabra.com/the-swarm-that-designs-itself/",
+      "title": "The swarm that designs itself",
+      "description": "Faced with a hard task, the instinct is to reach for more: a smarter model, a longer context window, one capable agent that can hold the whole problem in its head at once. The entire frontier is racing along that axis, chasing more intelligence and more context, and it has handed me a great tool. For deep, sequential problems, a single long-context agent is a superb one: the best hammer I’ve ever had. So I reach for it on everything. When it can’t crack a task, I rarely stop to ask whether a hammer was the right tool. I just wait for a bigger one, the next model with a longer window and a higher benchmark. But hand someone a hammer and everything starts to look like a nail. Some tasks were never nails. For one shape of work, there is another way. A lot of real work isn’t deep and sequential. It’s wide and shardable : audit every file in this repo, review every dependency, document every subsystem, check every source. Point a single long-context agent at that and it’ll get there, but yo",
+      "date": "2026-06-16",
+      "topics": [
+        "ai-agents",
+        "swarms"
+      ]
+    }
+  ]
+}

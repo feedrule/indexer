@@ -1,0 +1,36 @@
+{
+  "url": "https://dancroak.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://dancroak.com/changelog#2026-12-11",
+      "title": "My local dev processes get only dev secrets",
+      "description": "I used to keep development secrets in a .env file. Now I start local dev processes with op run , which reads their secrets from a 1Password Environment. Each worktree keeps its local database URL and port in .env.local . Those values stay readable in logs because op run masks values it gets from 1Password. The deploy command reads my own deploy key from 1Password when I run it. Touch ID confirms the read. I keep that key out of the development environment so a local web server can't use it to deploy. I use the same separation for production database copies . The download command reads my personal read-only connection URI when I ask for a fresh dump. I can restore an existing dump without asking 1Password for the URI again.",
+      "date": "2026-12-11",
+      "topics": [
+        "secrets-management",
+        "environment-variables",
+        "security-keys"
+      ]
+    },
+    {
+      "link": "https://dancroak.com/changelog#2026-12-04",
+      "title": "SSH private keys belong in 1Password, not on disk",
+      "description": "My SSH private key now lives in 1Password, and I deleted the key file from my laptop. The 1Password SSH agent asks for Touch ID each time a program requests a signature, so no program can read the key. I skip the Secure Enclave. On macOS 26 it makes P-256 and ML-DSA keys, and OpenSSH accepts only the P-256 type. Post-quantum SSH has two parts. Key exchange protects recorded traffic from later decryption, so I install Homebrew OpenSSH . Apple's ssh prefers a NIST curve over mlkem768x25519-sha256 . GitHub and Ubuntu LTS don't accept post-quantum authentication keys yet, so I keep Ed25519. Each repo now keeps its threat model in a top-level SECURITY.md (see security ). I also reject scanner advice to replace :javascript responses with an attribute language, because the CSP nonce already covers them (see ajax ).",
+      "date": "2026-12-04",
+      "topics": [
+        "ssh"
+      ]
+    },
+    {
+      "link": "https://dancroak.com/changelog#2026-11-27",
+      "title": "Work Postgres now runs on Ubicloud AWS",
+      "description": "My work database now runs on Ubicloud on AWS . Git hosting and CI already run on Ubicloud, so the move removed Crunchy Bridge as a vendor. Our IT team cleared the choice. The cutover moved the database to Postgres 18 with a dump and restore. Rebuilding the indexes applied the new server's collation rules. I also recreated the Render services in Virginia so they sit next to the database. For production downloads , I use a personal read-only role. My database command refuses a connection without certificate verification and channel binding, then keeps the password out of process arguments.",
+      "date": "2026-11-27",
+      "topics": [
+        "postgresql",
+        "aws",
+        "databases"
+      ]
+    }
+  ]
+}

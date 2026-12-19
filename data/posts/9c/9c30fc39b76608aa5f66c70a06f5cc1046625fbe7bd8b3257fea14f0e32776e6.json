@@ -1,0 +1,23 @@
+{
+  "url": "https://rockbox-desktop.leaflet.pub/atom",
+  "posts": [
+    {
+      "link": "https://rockbox-desktop.leaflet.pub/3mkjx5kshds2s",
+      "title": "Rockbox -> Snapcast : FIFO & TCP PCM Sinks",
+      "description": "This document traces every hop an audio frame takes from the Rockbox C firmware through the Snapcast PCM sinks to a Snapcast server. Two complementary sinks are available: FIFO / pipe | audio_output = \"fifo\" | Named FIFO or stdout | pipe:// TCP (direct) | audio_output = \"snapcast_tcp\" | TCP socket | tcp:// | The FIFO sink is the traditional approach: rockboxd writes to a named pipe that snapserver reads. The TCP sink connects directly to snapserver's TCP source port — no FIFO, no filesystem dependency, auto-discoverable via mDNS. Table of contents Overview Choosing FIFO vs TCP FIFO sink Layer map PCM sink vtable The DMA thread FIFO pre-open strategy stdout mode Track transitions and EOF prevention Startup order Snapserver configuration TCP sink Layer map PCM sink vtable Connection lifecycle Reconnect on error Startup order Snapserver configuration Auto-discovery via mDNS FFI boundary ( crates/sys ) Settings and startup ( crates/settings ) Other pipe consumers Gotchas and known limits O",
+      "date": "2026-04-28"
+    },
+    {
+      "link": "https://rockbox-desktop.leaflet.pub/3mjtzyyvsik2w",
+      "title": "Migrating Rockbox Search to Typesense",
+      "description": "Rockbox Zig 's search just got a significant overhaul. I replaced the embedded Tantivy full-text search engine with Typesense , an open-source, self-hosted search server. This post covers what changed, why we made the switch, and how the new system works end-to-end. The Old Approach: Tantivy The previous search was powered by Tantivy , a Rust full-text search library that runs embedded inside the Rockbox process. The implementation lived in a dedicated /crates/search/ crate and maintained separate on-disk indexes for each entity type: Tracks Albums Artists Liked tracks / liked albums Files Indexes were stored on the filesystem under ~/.config/rockbox.org/indexes/ using Tantivy's MmapDirectory . Each entity type had its own schema definition, and search queries ran against these local indexes synchronously inside the Rockbox server process. The problems: Searches took long enough that the macOS client needed a loading spinner and an isLoading state variable just to indicate work was hap",
+      "date": "2026-04-19"
+    },
+    {
+      "link": "https://rockbox-desktop.leaflet.pub/3mjmq7yiqd22z",
+      "title": "Hacking Rockbox to Stream Audio Over HTTP",
+      "description": "Rockbox is a legendary open-source audio firmware originally written for portable hardware players like the iPod. It is a deeply embedded system: written in C, designed for flash storage and tiny CPUs, with no operating system underneath it. Every track it has ever played in its two-decade history lived on a local filesystem. This post documents how I extended Rockbox — running as a hosted desktop application for Linux/MacOS — to transparently stream audio over HTTP, while keeping the codec layer completely unaware that anything changed. The Problem Rockbox's audio pipeline is built around POSIX file descriptors. Every codec, every metadata reader, every buffering thread operates on open() / read() / lseek() / close() . That's the contract. No network, no streaming, no async I/O — just files. We needed to break that contract at the thinnest possible seam: the point where a file path becomes an open file descriptor. The Architecture at a Glance Five layers. The codec has no idea which p",
+      "date": "2026-04-16"
+    }
+  ]
+}

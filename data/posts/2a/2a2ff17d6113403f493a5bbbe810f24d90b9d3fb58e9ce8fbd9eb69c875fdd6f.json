@@ -1,0 +1,23 @@
+{
+  "url": "https://www.mauriciopoppe.com/index.xml",
+  "posts": [
+    {
+      "link": "https://www.mauriciopoppe.com/notes/optimizing-the-inference-stack/",
+      "title": "Optimizing the LLM Inference Stack",
+      "description": "Mapping the Stack Performance work on LLM inference is challenging because every layer offers reasonable optimizations, but not every optimization is worth pursuing. The serving path spans hardware, kernels, host execution, runtimes, and orchestration. The central question is whether a proposed change addresses the system’s real bottleneck and produces enough end-to-end return to justify its cost. This article builds a model for reasoning about the stack as a set of subsystems, each contributing service demand. Modern LLM serving spans five layers in this article: hardware silicon, compute kernels, host execution (operating system scheduling and container virtualization), the inference runtime, and cluster orchestration. These boundaries organize the analysis while the implementation remains connected across components. A single optimization can cross layers, such as quantization changing model capacity, kernel choice, runtime scheduling, and routing capacity at the same time. Each lay",
+      "date": "2026-09-06"
+    },
+    {
+      "link": "https://www.mauriciopoppe.com/notes/pareto-frontier-in-inference-serving/",
+      "title": "The Pareto Frontier in LLM Inference Serving",
+      "description": "There is no single best configuration for an LLM inference server. A single scalar is a lossy projection: collapsing competing objectives into one number hides the underlying trade-offs across different workloads. (For foundational queuing theory, latency breakdowns, and classical service metrics, see Performance Fundamentals . For benchmark design, see Benchmarking for Systems Engineers .) The Limits of a Single Number Serving an LLM is an inherently multi-objective problem with conflicting physical constraints: Maximizing throughput requires saturating the GPU with large batches, which increases queueing delay. Minimizing Time to First Token ($\\text{TTFT}$) requires small batches and idling compute during decode. Minimizing Inter-Token Latency ($\\text{ITL}$) requires protecting active decode streams, which steals cycles from prompt prefill. In practice, benchmarks and leaderboards reduce performance to a single number in two common ways: Reporting an isolated headline metric : Rankin",
+      "date": "2026-09-01"
+    },
+    {
+      "link": "https://www.mauriciopoppe.com/notes/benchmarking-for-systems-engineers/",
+      "title": "Benchmarking for Systems Engineers",
+      "description": "Benchmark results are evidence about a system under a particular workload and measurement procedure. A report claiming “p99 latency of 12ms at 5,000 req/s” is useful only if it helps answer a decision such as whether to launch, scale, or change the system. The same applies to an LLM benchmark that reports 30ms p99 TTFT for fixed 128-token prompts while production sends 4,000-token conversations. An SRE starts with the service level that users need, then chooses indicators and experiments that measure it. Google’s SRE guidance treats latency, traffic, errors, and saturation as complementary signals. It recommends percentile latency indicators over averages when the tail matters, and its SLO guidance treats targets as service- and workload-specific rather than universal constants. The practical output is a short benchmark brief before the run and a result report after it. The brief records the objective, workload, measurement boundary, environment, and expected failure behavior. The repo",
+      "date": "2026-08-28"
+    }
+  ]
+}

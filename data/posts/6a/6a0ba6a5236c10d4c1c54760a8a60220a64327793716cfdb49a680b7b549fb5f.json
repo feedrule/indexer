@@ -1,0 +1,23 @@
+{
+  "url": "https://barthalion.blog/feed/",
+  "posts": [
+    {
+      "link": "https://barthalion.blog/flathub-internals-cdn-and-deltas/",
+      "title": "Why are Flathub downloads so slow sometimes?",
+      "description": "It's probably not your fault. On a cache miss, there are two things a reverse proxy (which Fastly is to us) can do. It can make the client wait until the proxy itself fetches the requested content and then serve it, with subsequent requests being served from the cache. From a user's perspective, it means staring at \"hung\" process, and people tend not to be understanding when a program is stuck seemingly doing nothing. Instead, the proxy can stream the response from the origin, caching it at the end. This makes the client receive the data right away, although it's not without drawbacks. In a streaming setup like Flathub's, an all-MISS path adds some upstream latency before the first byte, but also limits the download speed to what the slowest link can deliver. As we don't run servers in the same datacenter or on a single backbone network, the hop from Fastly through the caching proxy to the master server incurs a penalty that may affect how quickly the data gets back. In order to cache",
+      "date": "2026-05-21"
+    },
+    {
+      "link": "https://barthalion.blog/flathub-internals-cdn/",
+      "title": "How does Flathub even work? The CDN and caching layer",
+      "description": "There is one specific way in which the non-corporate open source projects typically document how their infrastructure work: not at all, and Flathub is no different. The full picture likely lives only in my brain, and while it could be sorted out by anyone (especially in this LLM age, yay or nay), why should it only be me thinking at night about all the single points of failure? Like any system that evolved naturally, it's all over the place. It's tempting to tell its history chronologically, but even then, it's difficult to find a good entry point. Instead, this post focuses on what happens when users call flatpak install ; later entries will cover the website and, finally, the build infrastructure. Buckle up! CDN, caching proxies, the master server The secret of making computers work well is to have them not do anything at all, and that's the story behind serving Flathub's OSTree repository. Content-addressed objects are extremely cacheable as they are immutable, offloading the effort",
+      "date": "2026-05-16"
+    },
+    {
+      "link": "https://barthalion.blog/turbocharging-gnome-nightly-and-gnome-os-infrastructure/",
+      "title": "Turbocharging GNOME Nightly and GNOME OS infrastructure",
+      "description": "Mistakes were made¹, and after recent maintenance , Jordan asked Infrastructure Team if there is a chance GNOME Nightly (and its younger sibling GNOME OS) could be moved somewhere with faster network and more storage. After short discussion, we decided to move it to AWS (thanks to promotional credits for open source projects ). The new server has three times more space, uses SSD instead of HDD, and should offer up to 10 Gbps of network bandwidth. It quickly became apparent we underestimated GNOME Nightly popularity by a large margin. On the second day, the new server transmitted almost 500 GB of data. As we wanted to limit potential egress costs, we reached out to CDN77 , and they quickly agreed to help us. CDN77 team aren't stranger to the open source world, helping other projects like KDE, Gentoo and Manjaro. With the new server fully dedicated to GNOME Nightly, and turbo fast CDN in front, I can easily saturate my 1Gbit connection at home while downloading the infamous org.gnome.Sdk",
+      "date": "2025-05-05"
+    }
+  ]
+}

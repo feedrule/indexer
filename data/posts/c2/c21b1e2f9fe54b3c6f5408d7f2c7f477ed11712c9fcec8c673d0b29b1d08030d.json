@@ -1,0 +1,23 @@
+{
+  "url": "https://nathom.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://www.nathom.dev/continual-learning/",
+      "title": "Continual Learning is not Continual Midtraining",
+      "description": "Many have caught onto the truth that AGI-through-pure-LLM-scaling is probably not going to happen. And many have identified continual learning as the key difference between LLMs and a generally intelligent agent. If you’ve ever used Claude Code, you will be acutely aware of how effective context length limits LLMs’ general utility, and if only we had something that wouldn’t run out of context , we could all finally be unemployed. A tempting (and sensible) attempt to solve this is continual midtraining. For example, this would be Anthropic collecting successful Claude Code traces and folding it back into the SFT stage for its next model, which they would release on a monthly basis. This might make them very powerful coding agents, but will not give them the ability to fully automate jobs. Why? Because all this procedure does is continually improve the LLM’s world model , which is distinct from its world state . Its world state only exists within its position embedded KV cache.",
+      "date": "2026-01-07"
+    },
+    {
+      "link": "https://www.nathom.dev/notes/aoc2025/",
+      "title": "Advent of Code 2025 in Haskell",
+      "description": "It’s that time of year again. You can try out the solutions here . Day 1 module Main where import Common ( parseFile ) import Control.Applicative (( <|> )) import Data.List ( foldl' , scanl ) import Data.Text qualified as T import Data.Void ( Void ) import Text.Megaparsec import Text.Megaparsec.Char import Text.Megaparsec.Char.Lexer qualified as Lex import Text.Printf data Dir = L | R deriving ( Show , Eq ) data Rot = Rot Dir Int deriving ( Show , Eq ) type Parser = Parsec Void T . Text dirSign :: Dir -> Int dirSign L = - 1 dirSign R = 1 parseRot :: Parser Rot parseRot = Rot <$> ( L <$ char 'L' <|> R <$ char 'R' ) <*> Lex . decimal solve1 :: [ Rot ] -> Int solve1 rots = length $ filter ( == 0 ) $ scanl update 50 rots where update pos ( Rot d x ) = ( pos + ( dirSign d ) * x ) ` mod ` 100 solve2 :: [ Rot ] -> Int solve2 rots = snd $ foldl' expand ( 50 , 0 ) rots where expand ( pos , count ) ( Rot d x ) = let steps = [ pos + dirSign d * n | n <- [ 1 .. x ]] in (( pos + dirSign d * x ) ` m",
+      "date": "2025-12-01"
+    },
+    {
+      "link": "https://www.nathom.dev/llm-data-formats/",
+      "title": "Comparing Structured Data Formats for LLMs",
+      "description": "As we start training LLMs as Agents, we must think about how to best pass information to and from the real-world environment. If it calls an external function, how should arguments be passed? How should data from the environment be fed to the model? The simplest (and most general) solution uses structured data formats , such as JSON. These formats can encode arbitrarily nested, heterogeneously typed data structures. But is JSON the right choice? We have many options, such as TOML, YAML, XML, et al. In this post, we consider and measure metrics that will help us make the right choice.",
+      "date": "2025-10-12"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "url": "https://valarmorghulis.io/index.xml",
+  "posts": [
+    {
+      "link": "https://valarmorghulis.io/tech/202612-ssh-mldsa44-ed25519-keys/",
+      "title": "Use ML-DSA 44/Ed25519 keys with OpenSSH",
+      "description": "mldsa44-ed25519 combines ML-DSA 44 and Ed25519 signatures. Here is how to generate a key pair and configure both sides for public key login. Check OpenSSH support On the client: 1 ssh -V 2 ssh -Q key | grep mldsa44 3 ssh -Q sig | grep mldsa44 On the server: 1 /usr/sbin/sshd -V OpenSSH version Algorithm name in configuration Default Before 10.4 Not supported upstream Unavailable 10.4 / 10.5 ssh-mldsa44-ed25519@openssh.com Disabled 10.6 ssh-mldsa44-ed25519 Allowed OpenSSH 10.4 introduced experimental support. The 10.6 source includes the new name in the default signature lists. The examples below use 10.6 on both sides .",
+      "date": "2026-12-03",
+      "topics": [
+        "ssh"
+      ]
+    },
+    {
+      "link": "https://valarmorghulis.io/tech/202604-run-stdio-mcp-with-python-in-claude-desktop/",
+      "title": "Run stdio MCP server with Python in Claude Desktop",
+      "description": "Mostly, the stdio MCP servers are configurated in claude_desktop_config.json using mcp-remote via node.js . Here are a few notes if you want to run stdio MCP server with Python in Claude Desktop. run with uv Use uv run xxx or uv tool run xxx to run a stdio server, the config like 1 { 2 \"mcpServers\" : { 3 \"your-mcp\" : { 4 \"command\" : \"uv\" , 5 \"args\" : [ \"run\" , \"your-mcp-exeutable\" ] 6 } 7 } 8 } You may change the args to [\"tool\", \"run\", \"your-mcp-exeutable\"] if you are your mcp servers should be run with uv tool . If the mcp server is one of the executables in a package, change args to [\"tool\", \"run\", \"--from\", \"your-package\", \"your-mcp-exeutable\"]",
+      "date": "2026-04-07",
+      "topics": [
+        "mcp",
+        "python"
+      ]
+    },
+    {
+      "link": "https://valarmorghulis.io/tech/202603-openclaw-matrix-plugin-setup-in-docker/",
+      "title": "OpenClaw matrix plugin setup in docker",
+      "description": "The OpenClaw matrix plugin has a npm dependency issue, it will cause error like 1 [plugins] matrix: crypto runtime bootstrap failed: Cannot find module '@vector-im/matrix-bot-sdk' 2 Require stack: 3 - /app/extensions/matrix/src/matrix/deps.ts Use openclaw plugins install @openclaw/matrix as mentioned if OpenClaw official document always result the docker container failed to start. I managed to use matrix in docker with the methods below: Method 1 Just directly do npm install in matrix extension dir: 1 cd /app/extensions/matrix && npm install You need to ensure \"/app/extensions/matrix\" for plugins.load.paths in openclaw.json .",
+      "date": "2026-03-17",
+      "topics": []
+    }
+  ]
+}

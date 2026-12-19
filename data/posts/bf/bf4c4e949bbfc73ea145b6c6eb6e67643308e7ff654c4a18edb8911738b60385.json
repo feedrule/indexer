@@ -1,0 +1,32 @@
+{
+  "url": "https://jorianwoltjer.com/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://jorianwoltjer.com/blog/p/ctf/x3-ctf-2026/the-x3-daily",
+      "title": "The x3 Daily",
+      "description": "This was a \"leet\" challenge getting only 1 single solve near the end of the CTF by 🧙 ♂️ Alemmi . It was part of the yearly x3 CTF 2026 which was a ton of fun to help with and see players attempt and flag your challenges! The following one involves a few fun tricks that have been laying in my \"CTF Challenges TODO\" list for a while, that took a lot of iteration to get right. But in the end I managed to get all the intended tricks into a simple piece of code. The Challenge The entirety of this challenge is essentially in the index.html file served through nginx: HTML < script src = \" https://cdn.jsdelivr.net/npm/query-string-parser@1.0.0/index.js \" > </ script > ... < script > /* Configure the ad server */ const AD_SERVER = location . origin ; /* Find where to place user content */ const div = document . querySelector ( \" #reader-content \" ) ; /* Parse query fields from the hash */ const html = fromQuery ( location . hash . slice ( 1 ) ) ? . html ?? \" \" ; /* Insert sanitized HTML using Sa",
+      "date": "2026-12-13",
+      "topics": [
+        "ctf"
+      ]
+    },
+    {
+      "link": "https://jorianwoltjer.com/blog/p/ctf/x3-ctf-2026/tier-list",
+      "title": "Tier List",
+      "description": "I had the idea of this challenge from a pentest 2 years ago. It's about an n/0day in the GridJS library. But before we get to that, let's start with the challenge. The Challenge The source code looks quite simple. It imports version gridjs@6.2.0 (latest) and reads a ?data= query parameter as JSON to fill the rows with. JavaScript const data = JSON . parse ( new URLSearchParams ( location . search ) . get ( \" data \" ) ) ; ... const rows = data . rows . map ( ( { rank , items } ) => [ rank , items . map ( ( item ) => gridjs . h ( \" span \" , { className : \" tier-item \" } , item ) ) ] ) ; const grid = new gridjs . Grid ( { columns : [ { name : \" Rank \" , width : \" 110px \" } , \" Items \" ] , data : rows , } ) ; grid . render ( document . getElementById ( \" table \" ) ) ; JSON user input flows straight into Grid.js's row data. We can try to edit the sample data to attempt HTML injection, either in the rank or one of the items values: JSON { \" title \" : \" test \" , \" rows \" : [ { \" rank \" : \" <u",
+      "date": "2026-12-13",
+      "topics": [
+        "json"
+      ]
+    },
+    {
+      "link": "https://jorianwoltjer.com/blog/p/ctf/lakectf-quals-2026/archive",
+      "title": "archive",
+      "description": "The application archives a submitted URL by passing it to wget : Python url = request . form [ ' url ' ] directory = session [ ' directory ' ] result = subprocess . run ( [ ' wget ' , url ] , cwd = directory ) There is no shell injection because subprocess.run() receives an argument list. However, our input is still the first argument after wget , so a value starting with - is interpreted as an option. We should look at the wget --help page to find all useful options. Shell $ wget -- help GNU Wget 1.25.0, a non-interactive network retriever. Usage: wget [OPTION]... [URL]... ... Logging and input file: -o, -- output-file = FILE log messages to FILE One interesting pattern to notice is that options with values can be expressed as a single argument with an = sign, like --output-file=FILE . So we can inject such options, but for wget to do anything, we still need a URL argument after them. We only control a single argument, though; how can we ever inject something extra? config The --confi",
+      "date": "2026-12-11",
+      "topics": [
+        "python"
+      ]
+    }
+  ]
+}

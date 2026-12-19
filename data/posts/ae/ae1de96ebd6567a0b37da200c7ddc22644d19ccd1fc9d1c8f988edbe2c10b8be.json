@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.can.ac/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.can.ac/2026/08/03/the-minutiae-of-tool-calling/",
+      "title": "The Minutiae of Tool-calling",
+      "description": "Two years ago I was hosting my own SMTP server and had a simple goal: receiving one-time codes + the occasional human email. But I kept running into two issues: It was a PITA to extract the number/link in a generic way It kept receiving spam, being a wild-card inbox This was around the time GPT 3 came out, but we didn’t have structured output yet, let alone tool-calls, so I came up with this beautiful strategy: 1 // Mail classifier. 2 // 3 const classifyMail = createPipeline ( 4 'mail corpus' , 5 z . object ({ 6 chance : z 7 . number () 8 . min ( 0 ) 9 . max ( 1 ) 10 . describe ( 'Chances of the email being important (password reset, verification etc.) and not filtered by the smart email filter.' + 11 'Promotional, scam-like, spammy, and advertising content should receive a 0 score.' ), 12 linkOrCode : z.string (). optional (). describe ( 'Any important link or code' ), 13 summary : z.string (). describe ( 'Summary of the body' ) 14 }), 15 { 16 lang : 'English' 17 } 18 ); 1 export func",
+      "date": "2026-08-03"
+    },
+    {
+      "link": "https://blog.can.ac/2026/06/10/snapcompact/",
+      "title": "Snapcompact: SoTA Compaction — Instant, Local, Free. Pick 3",
+      "description": "A 1568×1568 PNG fits about 40,000 characters of text in a 6×10 pixel font. That’s ~10,000 tokens worth of text, billed by Anthropic’s pixel formula as 3,279 image tokens. Do you see where I’m going with this? Snapcompact : when the context window fills up, render it into dense pixel-font bitmaps and hand those back as images. “A picture is worth a thousand words” turns out to be quite literally true — the model reads it back near-verbatim, at a third of the input price. Obligatory benchmark: This started as a joke (“free token glitch lol”). Then I benchmarked it, identified where it went wrong, cracked open Qwen’s attention layer, fixed the issues, benchmarked it again — and here I am writing it up, because it generalized remarkably well to frontier models. 0x0: The Case Against Compaction I am not a big fan of compaction. In every single harness, including my own, I’ve always felt like it “crippled” the model to the point where you would have been better off with a completely new sess",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://blog.can.ac/2026/02/12/the-harness-problem/",
+      "title": "I Improved 15 LLMs at Coding in One Afternoon. Only the Harness Changed.",
+      "description": "Cross-posted from X / @can1357 In fact only the edit tool changed. That’s it. 0x0: The Wrong Question The conversation right now is almost entirely about which model is best at coding, GPT-5.3 or Opus. Gemini vs whatever dropped this week. This framing is increasingly misleading because it treats the model as the only variable that matters, when in reality one of the bottlenecks is something much more mundane: the harness. Not only is it where you capture the first impression of the user (is it uncontrollably scrolling, or smooth as butter?), it is also the source of every input token, and the interface between their output and every change made to your workspace. I maintain a little “hobby harness”, oh-my-pi , a fork of Pi , a wonderful open-source coding agent by Mario Zechner. I’ve so far authored ~1,300 commits, mostly playing around and making incremental improvements here and there when I see a pain point, ( or autism strikes and I see an opportunity to embed more Rust via N-API",
+      "date": "2026-02-12"
+    }
+  ]
+}

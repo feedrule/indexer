@@ -1,0 +1,23 @@
+{
+  "url": "https://davidwinter.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://davidwinter.dev/2026/08/09/updating-raspberry-pi-hostname/",
+      "title": "Updating a Raspberry Pi hostname",
+      "description": "I set up a Raspberry Pi running Ubuntu Server using the Raspberry Pi Imager app, which lets you preconfigure the hostname, user account, and SSH keys before you even boot the thing. Later on I wanted to rename it, so I did it the normal way with hostnamectl , rebooted to make sure it had taken, and found the old hostname was back. A bit of digging turned up why: Raspberry Pi Imager does its configuration through cloud-init , and cloud-init reapplies its own settings, including the hostname, on every boot. Editing /etc/hostname directly, or running hostnamectl , doesn’t touch the configuration cloud-init is reading from, so the change never survives a reboot. Raspberry Pi Imager writes its configuration into /boot/firmware/user-data , and that’s the file cloud-init reads on boot, so it’s the one to check first: cat /boot/firmware/user-data If it has a hostname line, that’s the value winning out over anything set manually. Open the file and change it to the hostname you actually want, si",
+      "date": "2026-08-08"
+    },
+    {
+      "link": "https://davidwinter.dev/2026/07/08/1password-claude-code-mcp-credentials/",
+      "title": "Keeping Claude Code MCP credentials out of git with 1Password",
+      "description": "I commit parts of my Claude Code setup to git so it follows me between machines and stays version controlled. The trouble is that MCP servers often need credentials, an API token here, a bearer token there, and those absolutely cannot go into a file that’s tracked in a repo. I already keep everything in 1Password and use its CLI daily, so the answer was to have Claude Code pull the tokens from there at the moment it needs them, rather than store them anywhere on disk. The result is a .mcp.json I’m happy to commit. It describes every server, but holds no secrets. Each one that needs a credential resolves it at launch through a helper command that reads from 1Password, so the token only ever exists in memory while the server is running. How the credential gets injected Claude Code supports a headersHelper field on an HTTP MCP server. Instead of a static header value, you give it a command, and Claude Code runs that command when it starts the server and merges the output into the request",
+      "date": "2026-07-07"
+    },
+    {
+      "link": "https://davidwinter.dev/2026/06/22/firefox-new-tab-position/",
+      "title": "Making Firefox open new tabs where I expect",
+      "description": "I keep a lot of tabs open. Probably too many. I also lean on pinned tabs for the handful of things I always have running, like email and my calendar. The trouble is what happens when I open a new tab: instead of landing at the far right where I go looking for it, it would often appear at the far left, wedged in right after my pinned tabs. With a busy tab strip that’s just enough friction to be annoying every single time. After some digging in about:config , I’ve settled on three settings that get the behaviour I want: browser.tabs.insertAfterCurrent false browser.tabs.insertAfterCurrentExceptPinned true browser.tabs.insertRelatedAfterCurrent true To change them, open about:config , search for each name in turn, and set the value. Two of these are actually Firefox’s defaults; the third is the one that fixes my real gripe. It’s worth walking through what each one does, because they only make sense together. Opening a blank tab When I open a fresh, empty tab with Cmd+T or the + button, I",
+      "date": "2026-06-21"
+    }
+  ]
+}

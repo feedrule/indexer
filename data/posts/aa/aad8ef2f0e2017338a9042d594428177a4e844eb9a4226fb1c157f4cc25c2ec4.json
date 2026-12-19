@@ -1,0 +1,35 @@
+{
+  "url": "https://www.anup.io/rss/",
+  "posts": [
+    {
+      "link": "https://www.anup.io/fast-and-efficient-llm-inference-part-ii/",
+      "title": "Fast and efficient LLM inference - Part II",
+      "description": "Part one was about model optimisation (making the model itself smaller via quantisation). A smaller model still has to be served to a large number of people at once, and that’s where things usually break down. Either the GPU is sitting half idle or it runs out of memory. This part covers inference optimisation. You just leave the model alone and alter how the server runs it. There are three techniques you should be aware of: Continuous batching keeps the GPU busy. PagedAttention stops the KV cache memory going to waste. Prefix caching avoids doing the same work twice when requests start the same way. All three are built into vLLM (the open-source inference engine) and you’ll find variants of them in most production serving stacks. Why one request at a time wastes the GPU An LLM generates text one token at a time and every token requires a full pass through the model. As we saw in part one, a full pass means moving all of the model’s weights from the GPU’s HBM (high bandwidth memory) to",
+      "date": "2026-12-11",
+      "topics": [
+        "llms",
+        "gpu"
+      ]
+    },
+    {
+      "link": "https://www.anup.io/til-the-seven-virtues-of-informing/",
+      "title": "TIL: The seven virtues of informing",
+      "description": "In The Seven Virtues of Informing , Ben Pace describes each of us as a node in a graph. The question is whether information leaves you cleaner than it arrived. I like that test. It makes passing something on a piece of engineering work, with a quality bar. He breaks it into seven virtues: Explaining. Package something valuable so people understand it and enjoy it. Hygiene. Check a claim before you pass it on. Say what you observed, not only what you concluded. Investigating. Go to the ground truth. Often nobody else has. Targeting. Get the information to the specific person who needs it. Integrity. Know who gains when you repeat a claim, and where you are easy to fool. Amplifying. Put true, important things where a stranger can find them later. Redundancy. Say it even if they probably know. It costs little. Here's how I'd apply that to this blog. A TIL is mostly explaining. I take someone's idea, shrink it, and try it on a real problem. The longer essays lean on hygiene and investigati",
+      "date": "2026-12-09",
+      "topics": [
+        "information"
+      ]
+    },
+    {
+      "link": "https://www.anup.io/fast-and-efficient-llm-inference-part-i/",
+      "title": "Fast and efficient LLM inference - Part I",
+      "description": "Models have grown far faster than the GPUs that run them. The original Transformer in 2017 had around 50 million parameters. The biggest models today have hundreds of billions. GPU memory has increased over the same period, but nowhere near as much. You pay for that gap in a number of ways. A larger model requires more GPUs (often across several machines). Responses are slower. There's less memory available for long prompts. And of course each extra GPU consumes more power. There are two ways to close the gap. The first is model optimisation: you change the model itself so that it needs less memory and less compute. The second is inference optimisation: you leave the model alone and change how it is served, e.g. how requests are batched and cached. This post is about the first, and in particular quantisation, which is the model optimisation technique you'll come across most often. It covers what quantisation is, where in the model it is applied, why it makes inference faster as well as",
+      "date": "2026-12-08",
+      "topics": [
+        "gpu",
+        "llms",
+        "transformers"
+      ]
+    }
+  ]
+}

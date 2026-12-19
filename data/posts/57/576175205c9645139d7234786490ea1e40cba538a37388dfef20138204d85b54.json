@@ -1,0 +1,32 @@
+{
+  "url": "https://strayvoltage.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://strayvoltage.bearblog.dev/using-xss-to-steal-tokens-from-ios-via-the-javascript-native-bridge/",
+      "title": "Using XSS to steal tokens from iOS via the JavaScript Native Bridge",
+      "description": "This lab comes from MobileHackingLab and is called FreshCart. The challenge instructs us to: Escape the Webview: Your task is to craft a payload that exploits the vulnerability in the Freshcart app to steal the user's token via the JavaScript-native bridge. Lab Setup I'm using the same setup as in the previous post, I don't think I used anything fancy here but it was helpful being able to proxy the traffic through burp so I didn't have to type longer payloads using the phone keyboard. Exploring the App The app has a login and registration screen. I created a user and logged in. We can see the app is for a shop with different items. Clicking on an item shows we can leave a review and view the reviews of others. XSS I tried some basic XSS payloads in the input. <script>alert(1)</script> did not work, <img src=x onerror=alert(1)> sort of worked, there's no alert box but the image tag did render in the content field. I'm fairly confident this will be where we exploit this so for now I'll m",
+      "date": "2026-12-16",
+      "topics": [
+        "ios"
+      ]
+    },
+    {
+      "link": "https://strayvoltage.bearblog.dev/ios-xss-payloads/",
+      "title": "iOS XSS Payloads",
+      "description": "I was going through the Damn Vulnerable iOS App (DVIAv2) the other night for the Webview Issues section, and because I haven't exploited iOS XSS vulnerabilities before I went looking for some walkthroughs. I was irked by many of the solutions which basically involved people putting <script>alert(1)</script> in the input and saying they'd solved the lab. I couldn't find any solutions in the end so worked through it myself which I'll document here. Lab Setup I'm using an iPhone 7 rooted with Palera1n then I installed the app using Sideloadly but no jailbreak is required for this so any way the IPA can be installed on any iOS should work. Lab Description The lab is a text input and below that is the UIWebview area where the text will be rendered. Below that we've got 4 instructions. From instruction 1 we can see that our payload above is likely to work so it's not surprising that it does. If the walkthrough ended here that would be incredibly unhelpful, since the instructions told us that",
+      "date": "2026-12-10",
+      "topics": [
+        "ios"
+      ]
+    },
+    {
+      "link": "https://strayvoltage.bearblog.dev/pinned-htb/",
+      "title": "Pinned (HTB)",
+      "description": "Write-ups exist for this lab in abundance but I had some specific problems with this one and wanted to document the work-arounds. The lab is called Pinned and is available in HTB's mobile exploitation track. Lab Setup I initially set up an android 10, API 29 emulator like the readme recommended. When I did this I encountered this issue , and since no resolution exists there I set my lab up using API 30 instead. I then followed these steps to install the burp certificate on the emulator. APK Installation The move from API 29 -> 30 meant the APK was no longer compatible. I found this repo , I needed to fix the zipaling and apksigner paths as the android sdk tools aren't in my PATH but having run the script and fixed the errors I was able to install the application. Vulnerability When running the app, credentials are saved in the username and password field. Clicking login shows that the log in was successful however nothing happens and no traffic is logged in Burp Suite. As the lab is ca",
+      "date": "2026-04-14",
+      "topics": [
+        "apps"
+      ]
+    }
+  ]
+}

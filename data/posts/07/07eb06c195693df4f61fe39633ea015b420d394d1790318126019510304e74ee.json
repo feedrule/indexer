@@ -1,0 +1,31 @@
+{
+  "url": "http://feeds.feedburner.com/PaulosYibelo-OfficalBlog",
+  "posts": [
+    {
+      "link": "http://www.evil.blog/2015/01/facebooks-oculus-exploiting.html",
+      "title": "Facebook’s Oculus – Cross-Site Content Hijacking (XSCH) to Bypass SOP",
+      "description": "Flash's Same Origin Policy can be relaxed through a crossdomain.xml file. For example, this policy allows Flash content from any origin to read cross-domain responses: <cross-domain-policy> <allow-access-from domain=\"*\" /> </cross-domain-policy> I was hunting on Facebook and I gave the Oculus subdomains a shot. Everything looked fine except developer.oculus.com : <allow-access-from domain=\"*.oculus.com\" secure=\"true\"/> Interestingly, support.oculus.com ran Zendesk, which allowed image attachments when submitting a ticket. You see where this is going? The beautiful thing about Flash was that the file extension didn't necessarily dictate how the browser interpreted the content. A SWF served as flash.jpg could still be interpreted as Flash when embedded accordingly: <object type=\"application/x-shockwave-flash\" data=\"https://example.invalid/attachments/flash.jpg\"> <param name=\"movie\" value=\"https://example.invalid/attachments/flash.jpg\" /> </object> The uploaded SWF inherited the hosting o",
+      "date": "2026-12-13",
+      "topics": [
+        "website-security",
+        "domain-names"
+      ]
+    },
+    {
+      "link": "http://www.evil.blog/2015/03/facebook-another-linkshim-bypass.html",
+      "title": "Facebook: Another Linkshim Bypass",
+      "description": "This is the third bug I've found in Facebook's continue parameter in six months. The previous two were a Linkshim bypass and an XSS. I was playing with challenge 4 of prompt.ml . The interesting part was that the regex validated decodeURIComponent(input) , while script.src consumed the original input. Two different interpretations of the same URL. Consider how browsers interpret URL credentials: new URL(\"https://example.com@other.example/\").hostname // \"other.example\" I wondered whether Facebook's URL validation had a similar problem. https://m.facebook.com/feed_menu/?story_fbid=808015282566492&id=100000740832129&confirm=h&continue=http://example.com Absolute URLs went through Linkshim. I tested alternative URL separators, but Facebook caught both forward-slash and backslash variants. This smelled like a blacklist. While discussing this with @FransRosen , he pointed out an interesting browser behavior: ASCII tabs and newlines are discarded during URL parsing. Backslashes are also norma",
+      "date": "2026-12-13",
+      "topics": [
+        "urls"
+      ]
+    },
+    {
+      "link": "http://www.evil.blog/2024/12/doubleclickjacking-what.html",
+      "title": "DoubleClickjacking: A New Era of UI Redressing",
+      "description": "Classic clickjacking has become increasingly impractical. Between X-Frame-Options , CSP's frame-ancestors , and browsers defaulting cookies to SameSite=Lax , even if an attacker site can frame a site, the framed site would be unauthenticated. This significantly reduces the risk of successful clickjacking attacks, as most interesting functionality on websites typically require authentication. But what if we didn't need an iframe at all? DoubleClickjacking is a variation on this classic theme: instead of hijacking a single click, it takes advantage of a double-click sequence. While seemingly a small change, it introduces an entirely different UI redressing surface that traditional clickjacking protections were not designed to address. In my testing, this led to account takeovers across numerous major platforms, including all websites that had already implemented all conventional clickjacking and CSRF protections. Root Cause DoubleClickjacking exploits a timing and event-order quirk in br",
+      "date": "2026-12-13",
+      "topics": []
+    }
+  ]
+}

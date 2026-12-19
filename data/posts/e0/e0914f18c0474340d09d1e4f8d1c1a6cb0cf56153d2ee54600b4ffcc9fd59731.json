@@ -1,0 +1,23 @@
+{
+  "url": "https://nubskr.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://nubskr.com/2026/11/29/nubSQL/",
+      "title": "CoW B+ Trees are Fun",
+      "description": "Lately I’ve been working on NubSQL, an transactional database whose goal is to be as minimal as possible, for that I’ve been playing around with the concept of Copy On Write B+ trees, they’re just like regular B+ Trees but their nodes are immutable once written, I came across this a while ago when exploring LMDB’s architecture . 1 And the best thing about them is the core implementation is not so different than vanilla B+ trees and we can offload the whole “snapshot isolation” job to Pager(read buffer manager). B+ Trees A small refresher on B+ trees, there are branches and leafs, the actual data is stored in the leafs and branches help us search and route to keys, each leaf node contains a pointer to the next leaf which is useful for range scanning keys. Coming back to NubSQL, some context: each Node in the tree has a unsigned 32bit id, and instead of pointers, the nodes uses NodeID for referencing each other in the tree, and we use the Pager to convert that NodeID to Node data, which",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://nubskr.com/2025/10/20/walrus_v0.2.0/",
+      "title": "walrus v0.2.0: beating kafka at their own game",
+      "description": "this post is in continuation to my v0.1.0 release post . tldr. walrus v0.2.0 introduces new features like new FD based storage backend, new atomic batch write endpoints powered by io_uring, namespace isolation via key constructors and new fsync policies( FsyncSchedule::SyncEach , FsyncSchedule::NoFsync ) among other improvements, I have also added competitive benchmarks with the likes of apache kafka, rocksdb WAL and much more. find it here: github this blog post is more of a higher level architecture intuitions and my thoughts on it. Storage Backends I received a lot of feedback regarding the brittleness of mmap after the initial release and realized that there would be scalability and stability challenges in the feature if I were to continue using it as the base for my storage engine. so I added new file descriptor based storage backend, walrus uses that by default we two new endpoints are added: batch_append_for_topic and batch_read_for_topic On Linux with the FD backend enabled, Wa",
+      "date": "2025-10-20"
+    },
+    {
+      "link": "https://nubskr.com/2025/10/06/walrus/",
+      "title": "walrus: ingesting data at memory speeds",
+      "description": "tldr; a fast Write Ahead Log in Rust built from first principles which achieves 1M ops/sec and 1 GB/s write bandwidth on consumer laptop, find it here: github most low level stuff is self explanatory from the relatively lean(~1000 LOC) core engine file , this is more of a higher level architecture intuitions and my thoughts on it. architecture design is oversimplified 1 walrus is a single-node, lock-free WAL that gives every topic its own chain of memory-mapped 10 MB blocks inside sparse 1 GB files. writers atomically reserve space, checksum and memcpy entries in, readers zero-copy stream the chain as one continuous infinite log, and once the last byte of a file is consumed by all readers four atomic counters trigger automatic file deletion, no consensus, no global locks, just bytes flowing through self-cleaning blocks. the throughput scales linearly with number of threads you throw at it(until the disk bandwidth saturates), designed entirely first principles with just rkyv (for metada",
+      "date": "2025-10-06"
+    }
+  ]
+}

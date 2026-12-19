@@ -1,0 +1,23 @@
+{
+  "url": "https://typegraph.dev/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://typegraph.dev/blog/the-update-that-needed-analyze/",
+      "title": "The Bulk Update That Was Fast Until Nobody Ran ANALYZE",
+      "description": "An application built on TypeGraph reported an import that was linear up to 5,000 rows and then fell off a cliff: 131 seconds at 10,000 rows and 482 at 20,000. One statement accounted for 107 of the 123 seconds of database time at 10,000. Running ANALYZE first brought the whole import back to 22 seconds. That last detail is the interesting one. Nothing about the data or the query had changed. The only difference was what PostgreSQL believed about the table. This post is about that statement, the three ways I failed to fix it, the one that worked, and the case the fix made slower. I am including the last part because a performance post that only shows the winning column is not much use to anyone deciding whether the trade is right for them. Why the statistics were stale TypeGraph stores every node in one table, typegraph_nodes , keyed by graph, kind and id. An application with many tenants ends up with a large shared table and many small populations inside it. PostgreSQL’s autovacuum re-",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://typegraph.dev/blog/an-ontology-that-holds/",
+      "title": "An Ontology That Holds",
+      "description": "I have a confession about TypeGraph’s ontology. For a long time, a fair amount of it was decoration. You could declare that a Section is part of a Document , and it read beautifully in a code review. Then you deleted the document, and its sections stayed right where they were, loyal parts of a whole that no longer existed. A subclass only showed up in a supertype query if you remembered to ask. A custom meta-edge was metadata that no read or write ever looked at. The ontology described your domain the way a poster describes a company’s values. Why would you want an ontology? Fair question, and the word doesn’t help. It sounds like something you’d need a philosophy degree and a committee for, or pay Palantir to build for you. Here’s the plain version. Your domain already has rules. A runbook is a kind of document. A section belongs to one document. Dependencies don’t loop. Everyone on your team knows them, and they’re written down nowhere the database can see. So they get enforced in ap",
+      "date": "2026-11-16"
+    },
+    {
+      "link": "https://typegraph.dev/blog/store-analysis-and-guarded-writes/",
+      "title": "Look Before You Write",
+      "description": "Suppose you tighten the schema on an account directory so that email has to be a real address, plan has to be one of three values, and seats has to be positive. TypeGraph validates on write, so everything written from then on is checked, but rows stored before the change are never looked at again, and you have no idea how many of them fail the new rules. You’d like a background agent (or yourself, in a REPL) to find and fix them while sales reps carry on editing the same accounts. To do that safely the agent needs a cheap overview of what’s in the graph, a way to find the rows that don’t validate without reading everything back into memory, and a write that won’t clobber a change a person made after the agent read the row. 0.54 added store.describe() , store.validateStore() , and compareAndSet() for those three jobs, plus planCandidateWriteSet() for reviewing a whole batch before it lands, and 0.64 lets the first two run inside a transaction. It’s the same loop runtime schema evolution",
+      "date": "2026-09-22"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://dogac.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://dogac.dev/blog/2026/modal-vscode-development/",
+      "title": "Setting up Ephemeral GPU workspaces in Modal for SGLang Development",
+      "description": "Introduction I’ve recently started doing development on SGLang, which is an LLM inference engine. However I need GPU access to actively test my changes. I have access to GPUs using SLURM, however it requires some queue time (sometimes waiting for days) and moreover most of the time GPU sits idle while doing development which I don’t like. Also the selection of GPUs is limited in that cluster. Therefore I wanted to have some ephemeral environment where I can quickly test on different GPUs without keeping them idling while I do the development. I’ve originally met with Modal on a GPU Kernel programming contest, using flash-infer to deploy and test kernel performance. I really liked the ephemeral GPU containers, because they are so easy and fast to deploy, you only pay for the time they were running. The code is available at: github.com/Dogacel/model-workspaces-vscode-sglang Modal Architecture Modal is a serverless runtime platform for AI inference that has low startup times. You can defi",
+      "date": "2026-04-03"
+    },
+    {
+      "link": "https://dogac.dev/blog/2026/migrating-to-tpu/",
+      "title": "Training language models on TPUs shouldn’t be scary",
+      "description": "Background Recently, I’ve been working on training speculative decoding models to speed up LLM inference. These models are small LLMs, distilled from a target model. The variant I train, EAGLE , , operates on the hidden states of the target model rather than relying solely on input tokens to predict next tokens. As drafter models are smaller, they can predict multiple tokens much faster than the bigger model (verifier), and the verifier model can verify multiple tokens in a single forward pass. The training process for drafter models is pretty similar to training LLMs, but they train faster as their input is hidden features coming from the verifier. However, the pipeline is much more complicated as we have to run both the verifier LLM and the model that’s being trained together* to generate hidden states on the go. *Generating hidden states offline and using them during training is hard, as it’s tens of terabytes and trying to load that during training also poses significant challenges",
+      "date": "2026-02-03"
+    },
+    {
+      "link": "https://dogac.dev/blog/2025/the-case-against-dependency-injection/",
+      "title": "The Case Against Dependency Injection",
+      "description": "I first met with Dependency Injection when I on-boarded myself on a large backend project that used Scala and Play framework. Over time, I have convinced myself that dependency injection is a good way of managing dependencies, but recently, I have come to the conclusion most of the time, it hurts more than it helps. 1 - Interfaces, Objects and Classes {#1interfaces-objects-and-classes} One argument Dependency Injection frameworks give is how your implementation is decoupled from the interface. I would like to ask you, how many times your interfaces had multiple implementations? Moreover, which one of those you wanted to abstract out the implementation being passed? I have seen many occasions where developers created interfaces pre-emptively that didn't provide any value because the standard way of doing things is \"Dependency Injection\" and they create interfaces to decouple the implementation. Hand on heart, did that interface achieve anything real, or is it just a pattern we have been",
+      "date": "2025-06-11"
+    }
+  ]
+}

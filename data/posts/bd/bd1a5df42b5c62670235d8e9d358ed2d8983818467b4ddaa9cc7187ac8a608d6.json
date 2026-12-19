@@ -1,0 +1,23 @@
+{
+  "url": "https://geekoverdose.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://geekoverdose.wordpress.com/2026/02/01/switching-a-mainboards-firmware-between-uefi-and-legacy-bios-might-discard-the-uefi-boot-menu-entries-in-the-mainboards-nvram/",
+      "title": "Switching a mainboard’s firmware between UEFI and legacy BIOS might discard the UEFI boot menu entries in the mainboard’s NVRAM",
+      "description": "Here’s how to recreate a missing UEFI boot menu entry (in the mainboard’s NVRAM) via efibootmgr – as well as how one could end up with such an entry being missing, and what error you might see when that entry is missing. The problem Recently I ran into the following problem: There was an PC with an SSD, on which a Linux had been installed in the past while the mainboard firmware was in UEFI mode (CSM off). That PC was booting and running that Linux from that SSD without issues. Then, while the PC was off, the SSD was disconnected, and another HDD with an old Windows 10 installation was connected (same SATA cable and port, etc). That Windows 10 had been installed on that HDD while the mainboard firmware was in legacy BIOS mode (CSM on), hence the PC mainboard firmeware was reconfigured to boot in legacy BIOS mode (CSM on). However, the PC didn’t boot the Windows 10 from that HDD, and showed only a blinking cursor top left. Then, while the PC was off, the HDD was disconnected, the previo",
+      "date": "2026-02-01"
+    },
+    {
+      "link": "https://geekoverdose.wordpress.com/2023/05/10/arch-linux-update-mirrorlist/",
+      "title": "Arch Linux: update mirrorlist",
+      "description": "It’s a good idea to update the Arch Linux mirrorlist file ( /etc/pacman.d/mirrorlist ) from time to time. Mirrors change over time, and an outdated list can negatively impact the speed with which pacman can update the system. There’s a nice tool that helps to do this job: reflector . Reflector is available in the Arch repos. It can sort mirrors by their speed as measured on the client, and can remove mirrors that are outdated. What you still need to do manually is to review the generated mirrorlist and remove any mirrors that you don’t trust. In a nutshell: Install reflector: sudo pacman -Syu reflector Backup the old mirrorlist: sudo cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.old Generate a new mirrorlist file based on your preferences. For examples see the reflector example section . One concrete example: select all mirrors that support https and synced in the last 12 hours, sort them by their speed as measured on the client, and write them to the mirrorlist file: sudo refle",
+      "date": "2023-05-10"
+    },
+    {
+      "link": "https://geekoverdose.wordpress.com/2023/01/15/dmcrypt-cheat-sheet/",
+      "title": "dmcrypt cheat sheet",
+      "description": "Cheat sheet of some dm-crypt commands and configs that I seem to use somewhat frequently. Encrypted data partition Create new encrypted partition This assumes the partition /dev/sdaX already exists and is empty (no file system). If the partition will be decrypted by GRUB (should not be the case with data partitions): use luks1 as long as GRUB luks2 support is limited: cryptsetup -y -v luksFormat --type luks1 /dev/sdaX cryptsetup open /dev/sdaX cryptdata mkfs.ext4 /dev/mapper/cryptdata Add a decryption key to a partition Generate a random key file: dd bs=512 count=4 if=/dev/random of=/path/to/keyfile iflag=fullblock Add a key file to an encrypted partition: cryptsetup luksAddKey /dev/sdaX /path/to/keyfile Or, add a password: cryptsetup luksAddKey /dev/sdaX Automatically decrypt and mount a encrypted partition Add an entry to /etc/crypttab to automatically decrypt a non-root partition: cryptdata /dev/sdaX /path/to/keyfile Add an entry to /etc/fstab to automatically mount a decrypted part",
+      "date": "2023-01-15"
+    }
+  ]
+}

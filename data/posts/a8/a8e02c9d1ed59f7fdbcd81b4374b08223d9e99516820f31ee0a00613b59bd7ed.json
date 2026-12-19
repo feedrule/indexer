@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.peng.ly/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.peng.ly/restic-cant-find-nas-local/",
+      "title": "Why restic can't find nas.local when ping can",
+      "description": "Same machine, same NAS, a few seconds apart: $ ping -c1 nas.local PING nas.local (10.89.0.1) 56(84) bytes of data. 64 bytes from 10.89.0.1: icmp_seq=1 ttl=64 time=0.122 ms $ restic -r rest:http://nas.local:8000/repo/ --insecure-no-password snapshots Stat(<config/>) returned error, retrying after 693.771372ms: Head \"http://:***@nas.local:8000/repo/config\": dial tcp: lookup nas.local on 127.0.0.53:53: server misbehaving The “machine” is a Debian 13 container with Avahi and systemd-resolved set up like Ubuntu’s, and the NAS is another container announcing itself as nas.local , both on my one box. The restic that failed is 0.20.0 from its GitHub releases page. Debian’s own restic, on the same machine, lists the snapshot on the NAS like nothing’s wrong. The NAS is fine, and so is restic, sort of. The difference is how each copy was built, and nearly every Go tool you’d download from a releases page is built the way that can’t see .local names. Two ways to look up a name When ping wants an a",
+      "date": "2026-12-17",
+      "topics": [
+        "nas"
+      ]
+    },
+    {
+      "link": "https://blog.peng.ly/ai-fake-customers-are-real-people/",
+      "title": "AI's favourite fake customers are twelve real people",
+      "description": "Yesterday, between twenty past nine and twenty to five, the same man turned up on the home pages of twenty banks and money firms. One of them had registered its web address less than two hours before. He doesn’t work at any of them. He’s a portrait on Unsplash, the free stock photo site, and this morning Claude Opus made him “James Okafor”, a happy client of an estate agent who sold his house in nine days. I’ll call him the banker. He’s one of twelve faces that AI models reach for nearly every time you ask for testimonials with Unsplash photos, and those twelve people are now fake customers and fake staff all over the web. Four faces do most of the work This morning I asked Claude Haiku, Sonnet and Opus 5.5, and GPT-5.6 through Codex, for the same four things: reviews for a dental clinic, testimonials for a software company, a team page for an accountancy firm and reviews for an estate agent, each with photos from Unsplash. Claude had no tools and Codex was told not to search the web,",
+      "date": "2026-12-16",
+      "topics": [
+        "ai-business"
+      ]
+    },
+    {
+      "link": "https://blog.peng.ly/clear-on-close-keeps-the-cache/",
+      "title": "Chrome clears cookies on close, and the cache puts them back",
+      "description": "My own privacy guide tells Chrome users to dig into Site settings and pick “Delete data sites have saved to your device when you close all windows”. Google’s help page says sites are then “less likely to remember you from one visit to the next”, and as far as cookies go, that’s true. Close every window and they’re gone. The HTTP cache stays, though, and that’s enough for a site to put the cookie back. I turned the setting on in Chromium 156 (the open-source base of Chrome, with the same code for this), went to Alibaba’s wholesale site 1688.com , quit the browser, opened it again and went back. With no cookie left to send, the browser asked Alibaba’s stats server for this: GET https://log.mmstat.com/eg.js If-None-Match : \"36unI21sWWICAcb0lvBdYz+Z\" And got this: HTTP/2 200 etag : \"36unI21sWWICAcb0lvBdYz+Z\" stag : 0 set-cookie : cna=36unI21sWWICAcb0lvBdYz+Z; expires=Fri, 12-Dec-36 04:11:37 GMT; ... That string is an ID Alibaba gave me on my first visit, before I closed anything. Now it’s",
+      "date": "2026-12-15",
+      "topics": [
+        "cookies",
+        "chrome"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "url": "https://outl.app/rss.xml",
+  "posts": [
+    {
+      "link": "https://outl.app/blog/no-network-permission-and-outl-made-the-request",
+      "title": "no network permission, and outl made the request",
+      "description": "Plugin API 1.1 added a read-later hook and plugin-drawn page views to outl. The plugin still gets no network permission, and the host now makes an outbound request on its behalf, to a URL the user pasted and nobody approved per domain. That inverted which gate is stricter: ctx.net's allowlist is about host strings and has a documented DNS rebinding hole, while the read-later fetch resolves every hop itself, refuses any non-public address and pins the client to the address it vetted. The page view is the other half: a sandboxed srcdoc frame behind an injected Content-Security-Policy that has no directive any shipping engine honours for RTCPeerConnection, so the sandbox ships with a hole written into RFC 0723 instead of closed.",
+      "date": "2026-12-16",
+      "topics": []
+    },
+    {
+      "link": "https://outl.app/blog/drag-a-page-around-the-graph",
+      "title": "drag a page around the graph and see what comes with it",
+      "description": "The outl desktop app has a graph view: every page and every journal day a dot, every link a line, over the whole window. Open it from the button with three linked dots in the top bar, from the Local graph button on a page header, or from Cmd/Ctrl+P. Arrow down from the filter box to walk the side list and centre a page, scroll to zoom at the pointer, and drag a dot to see which pages are tied to it. A [[link]] draws a solid line, a #tag a dashed one. It only shows, there is no keyboard chord for it yet, and the terminal and the phone have no graph.",
+      "date": "2026-12-15",
+      "topics": [
+        "graphs"
+      ]
+    },
+    {
+      "link": "https://outl.app/blog/one-of-the-writers-is-vim",
+      "title": "one of the writers is vim, so the index asks the disk on every read",
+      "description": "Opening one page on the outl desktop could rebuild the whole workspace index up to four times: every .md and every sidecar read and parsed, 805 ms on a real 3,474-page graph, to resolve a handful of ((blk-...)) refs. The obvious fix is a cache that writers drop, and it was not available. Fourteen non-test files in the crates the desktop links write a page, the filesystem watcher is scoped to ops/ on purpose because watching pages/ was a reload loop, and a text editor or a file sync client writes with no hook at all. So the cache is revalidated instead of invalidated: two stats per page on every read, 25 to 29 ms when nothing changed. The bill is a slot lock that turns parallel builds into one build and a queue, a read that now waits for the projection of the keystroke before it, a reverse-ref gap written down rather than closed, and one index with two lifetimes depending on which binary you launched.",
+      "date": "2026-12-15",
+      "topics": [
+        "bugs",
+        "files"
+      ]
+    }
+  ]
+}

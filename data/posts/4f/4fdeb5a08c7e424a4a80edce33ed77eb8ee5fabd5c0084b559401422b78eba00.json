@@ -1,0 +1,37 @@
+{
+  "url": "https://puzpuzpuz.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://puzpuzpuz.dev/is-xsync-map-still-worth-it-after-go-s-sync-map-rewrite",
+      "title": "Is xsync.Map Still Worth It After Go's sync.Map Rewrite?",
+      "description": "Ever since Go 1.24 quietly replaced the internals of sync.Map with internal/sync.HashTrieMap , a fair question has come up: is xsync.Map still faster, or has the standard library caught up? The short answer is that the new sync.Map is a massive improvement over the old one, and it is genuinely good now. At the same time, xsync.Map is still noticeably faster across integer keys, string keys, and map sizes from 16 to 100,000 entries, uses 2.2x–3.2x less memory once populated, and offers an API that sync.Map still cannot match. I expanded xsync 's comparison benchmarks on Go 1.27.5 - covering xsync.Map , sync.Map , and a sync.RWMutex -guarded built-in map - and documented the full results here . Here is the short version. What Changed in sync.Map Before Go 1.24, sync.Map used a two-map layout: an atomic read-only snapshot paired with a mutex-guarded dirty map. That worked well for read-mostly caches once warmed up, but fell apart under concurrent writes. In our old Go 1.19 benchmarks, syn",
+      "date": "2026-12-13",
+      "topics": [
+        "syncing",
+        "benchmarks",
+        "performance"
+      ]
+    },
+    {
+      "link": "https://puzpuzpuz.dev/multithreaded-execution-model-for-queries-with-order-by-and-limit-clauses",
+      "title": "Multithreaded Execution Model for Queries With ORDER BY and LIMIT Clauses",
+      "description": "This small post continues the previous post dedicated to multithreaded query execution in databases with column-oriented storage format. This time we'll consider queries like the following: SELECT SearchPhrase FROM hits WHERE SearchPhrase IS NOT NULL ORDER BY SearchPhrase LIMIT 10 ; It returns the top 10 rows sorted by non-NULL SearchPhrase column values in ascending order. The query is taken from the ClickBench benchmark. In the case of large datasets, such queries can be efficiently executed on multiple threads. This requires several stages: The \"query owner\" thread divides the dataset into small enough frames. The maximum size for each frame varies in the range of 10K-1M rows in popular analytical databases. Say, DuckDB uses 10K frames while in QuestDB they're up to 1M rows in size. Then it publishes tasks containing the frames in an SPMC queue. The tasks should also contain data required to execute the filter ( WHERE SearchPhrase IS NOT NULL in our case). Worker threads pick up the",
+      "date": "2024-06-09",
+      "topics": [
+        "concurrency",
+        "database-performance",
+        "multi-threading"
+      ]
+    },
+    {
+      "link": "https://puzpuzpuz.dev/an-mmap-based-hash-table-optimization",
+      "title": "An mmap-based hash table optimization",
+      "description": "mmap is a controversial topic among the database community. The common belief is that it's no good for a database, but in my experience, it does a decent job for an analytical database, when you want to scan columns stored in a column-oriented format. Moreover, it unlocks some optimizations, unavailable with other file I/O APIs. This brief note describes one such optimization recently added to QuestDB by Jaromir Hamala . As you may already know, hash tables play a crucial role not only in hash joins, but in parallel GROUP BY execution. There is no \"silver bullet\" design for a hash table, so having data structures specialized for a given scenario is the key to efficient query execution. QuestDB's SQL engine currently uses 6 hash tables written in Java and one written in C++. The numbers are very likely to grow in the future. The hash table of our interest is aimed for GROUP BY queries over a single varchar key, like the following one: SELECT URL , COUNT (*) AS c FROM hits ORDER BY c DES",
+      "date": "2024-06-01",
+      "topics": [
+        "hashing",
+        "databases"
+      ]
+    }
+  ]
+}

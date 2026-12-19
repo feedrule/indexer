@@ -1,0 +1,35 @@
+{
+  "url": "https://kyrieblunders.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://kyrieblunders.bearblog.dev/glint-mopd/",
+      "title": "Glint: on-policy distillation, small enough to rerun",
+      "description": "A glint is a small beam. Reflection's Beam report has a section on how they merged specialist models into one student with multi-teacher on-policy distillation . It describes the algorithm but ships no code. So I rebuilt it at roughly 1/1000 scale: one GPU, a few dollars per run, everything in one repo . Student: Qwen2.5-1.5B-Instruct Teachers: Qwen2.5-7B-Instruct for general stuff, Qwen2.5-Coder-7B-Instruct for code I came in knowing inference and a bit of kernel work, and close to nothing about RL. This turned out to be a good way in. You get every moving part of an RL system (a policy that samples, weights pushed to an inference engine, numerical mismatch) without having to design a reward. The idea In RL you get one reward for a whole answer, and it gets smeared across hundreds of tokens. One bad line and every token in the answer gets pushed down, including all the ones that were fine. Distillation grades every token instead. The student writes an answer, the teacher reads it, and",
+      "date": "2026-12-10",
+      "topics": [
+        "machine-learning"
+      ]
+    },
+    {
+      "link": "https://kyrieblunders.bearblog.dev/hand-writing-blackwell-gemm/",
+      "title": "Hand-writing a Blackwell GEMM: 164 to 1400 TFLOP/",
+      "description": "I wanted to know what a fast matrix multiply on Blackwell is made of. Not the API calls, the reasons behind them. So I wrote one from scratch on a single B200, in CUTLASS's Python DSL (CuTeDSL), using the raw primitives (tcgen05, TMA, mbarriers, TMEM) and none of the helper abstractions that ship in the CUTLASS repo. The helpers are good. They also hide the exact things I was trying to learn. The first version that computed a correct GEMM ran at 164 TFLOP/s, 11% of cuBLAS. The last one runs at 1401 TFLOP/s on a 4096 cubed problem, 97% of cuBLAS. Eight changes got it there. The list of changes is the boring part. The interesting part is that three of them did nothing, one of them did almost all the work, and which change matters depends on whether you are running prefill or decode. ps: The experiments in this are fully done by Claude, not me. Two workloads, not one Most GEMM write-ups benchmark square matrices, which says little about what an inference server runs. When N and K are larg",
+      "date": "2026-10-02",
+      "topics": [
+        "matrices",
+        "software",
+        "performance"
+      ]
+    },
+    {
+      "link": "https://kyrieblunders.bearblog.dev/the-kernels-that-were-there/",
+      "title": "The kernels that were there: where a hand kernel beats the library, and where it can't",
+      "description": "Sequel to \"The kernel that wasn't there\" . Last time I profiled my way out of writing a kernel and shipped streaming instead. This time I wrote them: a skinny bf16 GEMV that beats cuBLAS by up to 1.36x, and a four-stage SSD scan that loses to Triton by about 2x. The two outcomes together are the point. Last post ended on a promise. Profiling a Mamba2 decode step told me the scan everyone points at is 7% of the layer and already at the memory roofline, so I did not write the fused decode kernel I set out to write. The 85% that actually costs is the two projection matmuls, memory-bound at batch 1 to 2 on reading the weight bytes, where cuBLAS runs a GEMM kernel that pads the tiny M dimension out to a tensor-core tile and wastes most of the multiply. And I flagged prefill as the other place kernels might matter: the tensor-core-bound chunked scan, a genuinely different regime. So this post is two kernels in those two regimes. The decode projections, where a hand-written GEMV wins because",
+      "date": "2026-07-30",
+      "topics": [
+        "linux-kernel",
+        "performance"
+      ]
+    }
+  ]
+}

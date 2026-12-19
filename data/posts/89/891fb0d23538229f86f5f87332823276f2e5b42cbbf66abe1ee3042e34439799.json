@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.amilie.dev/feed/",
+  "posts": [
+    {
+      "link": "https://blog.amilie.dev/ublue-update-nvidia/",
+      "title": "Fedora NVIDIA Ublue Update Script",
+      "description": "Save this script, and then run it with SUDO. # Updates Fedora and NVIDIA together using the signed Universal Blue drivers. # Run with sudo. Reboot manually once the update has finished. set -euo pipefail shopt -s nullglob export LC_ALL=C user_home=$(getent passwd \"$SUDO_USER\" | cut -d: -f6) error() { echo \"Error: $*\" >&2 exit 1 } if [ \"$EUID\" -ne 0 ]; then error \"Please run this script with sudo.\" fi if [ \"$(uname -m)\" != \"x86_64\" ]; then error \"This script is only for x86_64 Fedora, it is not intended for ARM. Running on Apple Silicon? Try Aurora Linux.\" fi # Prevent two updates running at the same time. exec 9>/run/lock/ublue-nvidia-update.lock flock -n 9 || error \"An update is already running.\" key=/etc/pki/ublue/public_key.der old_kernel=$(uname -r) old_driver=$(modinfo -F version nvidia) fedora=$(rpm -E %fedora) # Check that the current setup is working before changing anything. mokutil --sb-state | grep -q '^SecureBoot enabled' || error \"Secure Boot is disabled.\" # Check that the",
+      "date": "2026-12-02",
+      "topics": [
+        "nvidia"
+      ]
+    },
+    {
+      "link": "https://blog.amilie.dev/linux-fedora-keys/",
+      "title": "LINUX Fedora Keys",
+      "description": "mkdir -p ~/ublue-nvidia cd ~/ublue-nvidia IMAGE=\"ghcr.io/ublue-os/akmods-nvidia-open:main-$(rpm -E %fedora)\" podman pull \"$IMAGE\" && CID=$(podman create \"$IMAGE\" /bin/true) && podman cp \"$CID\":/rpms ./ && podman rm \"$CID\" cd ~/ublue-nvidia curl -fL \\ https://raw.githubusercontent.com/ublue-os/akmods/main/certs/public_key.der \\ -o ublue-public-key.der openssl x509 -inform DER -in ublue-public-key.der \\ -noout -subject -fingerprint -sha256 sudo mokutil --import ublue-public-key.der sudo dnf config-manager addrepo \\ --from-repofile=https://negativo17.org/repos/fedora-nvidia.repo sudo dnf makecache --refresh rpm -qa | grep -E '^(akmod-nvidia|kmod-nvidia-)' sudo dnf remove akmod-nvidia 'kmod-nvidia-*' --no-autoremove cd ~/ublue-nvidia sudo dnf install \\ ./rpms/kmods/*.rpm \\ ./rpms/nvidia/*.rpm \\ ./rpms/ublue-os/*.rpm \\ nvidia-driver-selinux \\ --disable-repo='rpmfusion-nonfree*' \\ --allowerasing KVER=$(rpm -q kernel-core --qf '%{VERSION}-%{RELEASE}.%{ARCH}\\n' | sort -V | tail -1) sudo depmod",
+      "date": "2026-12-02",
+      "topics": [
+        "fedora"
+      ]
+    },
+    {
+      "link": "https://blog.amilie.dev/markdown-discord/",
+      "title": "Discord Markdown for Idiots",
+      "description": "What is Markdown? Markdown is a way of formatting your messages to add emphasis , or to make your point come across clearer. Think of intonations in a language, such as ê or ł. The Basics Bold text can be created by using ** on both sides of your word. Italic can be made by using * on both sides of your word. Strikethrough can be made by using ~~ on both sides of your word. Using a singular * and then an item - you can create a generic list. [Amilie Website](http://www.amilie.dev/) can be used to hide a website link in plaintext - like a hyperlink. :tm: , :r: , :c: - Can all be used for TM, Registered and Copyright. > Can be used to create a quote statement. Displaying Code You can use a singular to display code in blocks like java .<br> You can use 3 's to make multiline codeblocks like. println ( \"Hello, World!\" );",
+      "date": "2026-07-08",
+      "topics": [
+        "markdown",
+        "discord"
+      ]
+    }
+  ]
+}

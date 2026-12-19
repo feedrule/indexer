@@ -1,0 +1,23 @@
+{
+  "url": "https://shambu.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://shambu.bearblog.dev/extract-samsung-health-data/",
+      "title": "Building a Personal Health Dashboard from Samsung Health",
+      "description": "I've had my reliable Samsung Galaxy Watch 4 now for almost 5 years and have been wearing it daily, even when I am asleep. As a result, it has collected a lot of health data. My parents (who live 10 time zones away) keep asking about my vitals, as tracked by the watch, almost every time I call them. Mostly because I don't reveal much about myself or how I am doing. They ask how many steps I've taken that day to see if I have been on the couch all day, how much sleep I got to see if something kept me up, and what my heart rate has been like to check on my stress. I wanted a live dashboard I could send them a link to, but getting data from Samsung Health turned out to be way harder than it should have been. Samsung Health doesn't have a public REST API. There's a Samsung Developer SDK , but you need a partner account and have to jump through enterprise hoops. Even if I got in, I'd be building against a vendor SDK with no guarantee it sticks around. Google Fit had a REST API. It's being ki",
+      "date": "2026-07-02"
+    },
+    {
+      "link": "https://shambu.bearblog.dev/no-inbound-ssm-bastion-rds/",
+      "title": "I built a database bastion with no inbound ports. Is that actually secure?",
+      "description": "A bastion with no open ports I needed to reach a private Postgres database from my laptop, so I built a little bastion to tunnel through. The interesting thing about it is that it has no open ports at all. Nothing listens for inbound connections. You can't ssh to it. You can't reach it from the internet in any way. And when I'd finished, I felt safe. That feeling turned out to be mostly an illusion. Not entirely. The thing is better than the alternative. But the part of it I was proud of was not the part keeping anyone out, and the way that happened seems worth writing down. I suspect a lot of people have built the same thing and feel the same misplaced pride. Here's how it works. A tiny instance sits in the same network as the database. Its security group, which is the firewall more or less, has no inbound rules. The agent on the box dials out to AWS's Systems Manager, and Session Manager uses that outbound connection to open a tunnel from my laptop, through the bastion, to the databa",
+      "date": "2026-06-11"
+    },
+    {
+      "link": "https://shambu.bearblog.dev/share-gpus-with-genv-and-docker/",
+      "title": "How to share Nvidia GPUs that don’t support MIG and when vGPU isn’t an option",
+      "description": "I recently had to build a system to share two Nvidia L40S GPUs (each with 48 GB of memory) among a group of users. The L40S does not support MIG (Multi-instance GPU) as it was designed as a PCIe-only GPU. Therefore, hardware slicing an individual GPU was not an option. Nvidia's vGPU was another option, but it would require separate per-GPU or per-user licensing, which did not make sense for a small academic setup. How can I share a couple of GPUs with a small group of users without MIG, using vGPU, and at the same time without giving everyone root access on the host? The TLDR answer is: Genv for soft GPU partitioning and enforcement Docker for per-user environments Some XFS tricks for disk quotas A lot of glue scripts This post walks you through what I built, what worked, and what still needs improvement. What is genv and why did I use it? Genv is an open source GPU environment and cluster manager. You can think of it as \"virtual environments for GPUs\" It allows you to define environme",
+      "date": "2025-11-16"
+    }
+  ]
+}

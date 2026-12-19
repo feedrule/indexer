@@ -1,0 +1,33 @@
+{
+  "url": "http://funcall.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "http://funcall.blogspot.com/2026/12/djos-single-level-store.html",
+      "title": "DJOS: single-level store",
+      "description": "Modern processors have a ridiculously large address space. In theory, a 64-bit address space can address 16 exabytes of memory, but in practice, today's 64-bit processors only support 48-bit virtual addresses (256 terabytes, which is still a lot of memory). Back in the day, several operating systems were designed around a single-level store. You'd map the entire virtual address space of the machine to the entire physical disk. You wouldn't need files or other off-line storage, it was just mapped. Multics, IBM OS/400, KeyKOS, and EROS/CapROS, and others were designed around this concept. One advantage of a single-level store is that booting is fast - on the order of a second or two. With a single-level store, you don't boot the machine by loading the OS files into memory, you instead persist the page map to disk and when you boot, the OS just reads the old page map and continues where it left off. I instructed the AI to create a single-level store for DJOS and to extend the user heap in",
+      "date": "2026-12-17",
+      "topics": [
+        "data-storage",
+        "memory-management"
+      ]
+    },
+    {
+      "link": "http://funcall.blogspot.com/2026/12/will-it-doom.html",
+      "title": "Will it DOOM?",
+      "description": "Arthur Gleckler of course asked if DJOS runs Doom. I downloaded generic Doom and a musl toolchain. I compiled Doom as a statically linked musl ELF executable. I added the executable and a WAD file to the virtual disk and booted DJOS with that disk. From there you can type (run-program \"/data/doomgeneric/doom_djos\" :arguments '(\"/data/doomgeneric/doom_djos\" \"-iwad\" \"/data/doomgeneric/DOOM1.WAD\")) This launches the Doom executable as a ring 3 process. Doom comes up and makes syscalls to get a hold of the frame buffer. The syscall transitions to ring 0 and Lisp takes over. The Lisp code mmaps the hypervisor frame buffer to the process memory and returns control to Doom. Doom can thereafter write to the hypervison frame buffer by writing to its own mapped memory segment. The upshot of all this is, yes, it will Doom.",
+      "date": "2026-12-16",
+      "topics": [
+        "executables"
+      ]
+    },
+    {
+      "link": "http://funcall.blogspot.com/2026/12/updates-to-lap.html",
+      "title": "Updates to LAP",
+      "description": "People seemed to like my LAP program, so I decided to add a couple of features it sorely needed. Aliases You can define an alias for a register, so you can write :RAX or :ACCUMULATOR and they will both refer to the same register. Macros You can define a macro that expands into a sequence of LAP instructions. Extended integer expressions Expressions that evaluate to integers at compile time can be used in more places. Symbol-value and lisp-value Read values or eval forms in the Lisp environment at compile time. These convenience features should make it much more pleasant to write LAP code by hand. The grammar and README have been updated to reflect these changes.",
+      "date": "2026-12-15",
+      "topics": [
+        "macros"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://dev.cxo2.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://dev.cxo2.me/o2jam-rsa/",
+      "title": "O2Jam Encrypted Arguments",
+      "description": "Follow-up to O2JamO2 Launch Arguments . Credit to Kishi for taking a look at this back in 2012 and Arrowgene.O2Jam for publicly sharing the encryption logic far before I did all of this. There is a nasty quirk with this encryption however that has been solved in publicly available code, keep reading! Starting from O2JamO2 Final and O2Jam Classic, the launcher stopped passing arguments as plain text and switched to passing an encrypted blob that appears to be a long hexadecimal string. They look something like this: OTwo.exe 00C70200E85000DF8E00E85000CA9300F1A60096B800043E00811000717E0096B80099FC0013FD00CB8300A40C006E4200B96E00B705003F1600BF7500ADFE001B2000C4C100C5F30099F4005BBD00384F002C4700EEB500B9AF00C19100D50B00EEB50086CF00D83B00EBCF00639B00E83600DF6F005FB300192000583200637E001ABB00512000717E001A6800774100A50700A40C0000D800ED6E00C534006F880078BF006C3300ED0200AF02008D8C006EF6003C0900191000ED6E002C47005DC200192000FB5800A40C00CB8300DD38002C4700316A00F70800774100B11800A876006F8800280E00",
+      "date": "2026-04-22"
+    },
+    {
+      "link": "https://dev.cxo2.me/o2jamo2-ftp/",
+      "title": "Setting Up FTP and Music Preview for O2JamO2",
+      "description": "A word of caution: FTP is an unencrypted protocol and is vulnerable to man-in-the-middle (MITM) attacks. It is strongly recommended to use this feature only on trusted networks. Why FTP Matters Now? In previous O2Jam clients, FTP was strictly a Music Shop thing. You’d buy a song, the client downloads it from the FTP server, done. The game has flags for whether a song is installed locally (set during OJNList parsing), and everything worked as its own thing separate from the game server. O2JamO2 changes this. Now the room host can download songs directly from the music selection dialog, and when the host starts a game, any room member who doesn’t have the music files installed will download them on demand. The download happens inside the room, and the game shows each member’s download progress. Opcodes like 4038 (download progress notification) and 4039 (broadcast to other members) tie the FTP download state directly into the game’s TCP session. This is the first time the FTP functionali",
+      "date": "2026-04-12"
+    },
+    {
+      "link": "https://dev.cxo2.me/o2jamo2-arguments/",
+      "title": "O2JamO2 Launch Arguments",
+      "description": "Overview O2JamO2 Client ( v5.89 — Client/Distribution ID: 726PNA-B1YW-28ZG9M-I5SC-Q0OPM6 ) is one of two O2Jam Classic clients released by NOWCOM after X2 was terminated. In addition to reworked interfaces, 3K Mode was introduced late into the update iteration, right before the major UI revamp. Figure 1. Planet selection of O2JamO2 client. It is important to note that 3K Mode introduction is considered major version update within this client sub-version. This is also affect launch arguments: Old: Plain text New: Encrypted with RSA (using exact same keys with O2Jam Classic) The client is unfortunately keep using the same Client/Distribution ID throughout its O2JamO2 lifetime. This document focuses on the plain text arguments (the older client version). Command-Line Parsing The sub_541580 is the primary command-line parser. It is called by sub_542540 , which itself is a thin wrapper function that validate against empty args before calling the actual parser logic and invoked by WinMain wh",
+      "date": "2026-03-21"
+    }
+  ]
+}

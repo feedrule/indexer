@@ -1,0 +1,32 @@
+{
+  "url": "https://trynova.dev/blog/feed.atom",
+  "posts": [
+    {
+      "link": "https://trynova.dev/blog/nova-1.0",
+      "title": "Nova 1.0",
+      "description": "Today, Nova JavaScript engine has published its first major version 1.0.0! This marks the beginning of a new era for the engine where experimental status is shed and a relative stability and polishing takes over. This does not mean that the engine promises to stay unchanged or even that it is a perfect and fully-formed product, however. Shortcomings First it is important to acknowledge some big shortcomings of the engine: if you're shopping around for a JavaScript engine for a big product or project, we'd be happy if you take a look at Nova as a prospective engine but it is very possible it is not the engine for you. First, the engine's performance is acceptable or even fairly good on small datasets and quick scripts, but it is not a fast engine. Performance optimisations are unfortunately being shipped on a later ship, and you'll be sorely disappointed if you are looking for a V8 killer. The engine also still has some bigger gaps in its ECMAScript support: the RegExp object and engine",
+      "date": "2026-03-15",
+      "topics": [
+        "software-releases",
+        "javascript"
+      ]
+    },
+    {
+      "link": "https://trynova.dev/blog/contrarian-thinking-part-2",
+      "title": "Contrarian thinking part 2 - The Reckoning",
+      "description": "A few months ago I stumbled upon a realisation that garbage collected handles hold their lifetimes as contravariant. This was, I still want to think, an important discovery that I thought would bring balance to the force the joys of borrow checking into areas where it has thus far not been available. I might've been a overly optimistic, but perhaps also not fully wrong. Handles are covariant Here's the first scoop: a handle's lifetime is not contravariant but covariant. ... Well, kind of. Let's take a few examples: let handle: Handle<'gc> = heap.create_object(); heap.perform_gc(); Here we allocate some object structure on a garbage collected (\"managed\") heap, take an unrooted handle to it, and then immediately perform GC. After the GC the object has been removed as we only just created object and didn't root its handle: no one refers to the object, hence it is collected. (Note: I am assuming that the GC algorithm is precise, ie. the fact that we hold handle on the stack or in a registe",
+      "date": "2026-03-04",
+      "topics": []
+    },
+    {
+      "link": "https://trynova.dev/blog/garbage-collection-is-contrarian",
+      "title": "Garbage collection is contrarian",
+      "description": "Previously on this blog I've written about how Nova JavaScript engine models garbage collection using the Rust borrow checker and how to work with it, I've rambled about how I came up with the model , and I've written about the philosophical underpinnings of garbage collection in general . Most importantly I have, together with a lot of contributors, written a JavaScript engine encompassing more than 100,000 lines of Rust using this model which is equal parts excellent and awful. It is excellent in that it manages to explain garbage collected handles in such a way that the borrow checker can check that unrooted handles are not kept on stack past garbage collection safepoints, but it is awful in how it achieves this, turning code into a soup of let handle = handle.bind(nogc) and handle.unbind() calls. A Norwegian university employee said of the system just last month: \"That's worse than C++.\" This entire time, I've been working with this model with the assumption that it is the correct",
+      "date": "2026-01-09",
+      "topics": [
+        "waste",
+        "rust"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://theroks.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://theroks.com/git-index-checksum-libgit2sharp/",
+      "title": "When Git’s Index Checksum Breaks LibGit2Sharp",
+      "description": "LibGit2Sharp.LibGit2SharpException: invalid data in index - calculated checksum does not match expected Git could still read the index. The clue was at the end of the file, where every byte in the checksum field was zero. The repository had feature.manyFiles enabled, so Git was skipping the checksum when it wrote the index. The version of libgit2 reading it still expected a checksum it could verify. Restore the checksum without restaging files Use this fix if checksum skipping was enabled when Git last wrote the index, either through index.skipHash or through feature.manyFiles . The config example below shows how to check both settings. Run these commands from the repository root. git config --local index.skipHash false git update-index --force-write-index The config change takes effect the next time Git writes the index. --force-write-index makes that happen immediately, even when there are no pending index changes. The rewrite preserves your staged changes and keeps the current index",
+      "date": "2026-12-17",
+      "topics": [
+        "git"
+      ]
+    },
+    {
+      "link": "https://theroks.com/auto-switch-node-version-nvmrc/",
+      "title": "Auto-switching Node.js Versions with .nvmrc",
+      "description": "Switching between Node.js projects that target different runtimes is a persistent source of friction. The canonical solution is to commit a .nvmrc file to the repository — a single-line file containing the required Node.js version — and then let the shell enforce it automatically on every directory change. Without a hook, developers must remember to run nvm use manually, and version drift is inevitable. Prerequisites nvm installed on macOS (version 0.39 or later) At least one project directory containing a .nvmrc file (e.g., 20.11.0 or lts/iron ) For Windows: nvm-windows or fnm installed Why .nvmrc alone is not enough The .nvmrc file is passive. Running node --version in a directory that contains .nvmrc: 20.11.0 will still report whatever version was last activated globally with nvm use . The file has no effect until something reads it and calls nvm use on your behalf. That “something” is a shell hook that fires whenever the current working directory changes. On macOS, the mechanism di",
+      "date": "2026-04-05",
+      "topics": [
+        "npm",
+        "neovim"
+      ]
+    },
+    {
+      "link": "https://theroks.com/automating-dependabot-minor-patch-updates/",
+      "title": "Automating Dependabot Minor and Patch Updates",
+      "description": "Dependabot is good at finding updates, but it is noisy at scale. When you manage dozens of repositories, the constant stream of pull requests for minor version bumps creates alert fatigue. Engineers either ignore them and drift behind on security patches, or they merge blindly and take on real risk. This guide shows you how to automate minor and patch updates using GitHub Actions while keeping major changes under manual review. Requirements GitHub repository with Dependabot enabled A CI pipeline that blocks merges on failing checks GitHub CLI available in Actions (bundled on ubuntu-latest ) The catch: “safe” updates are only safe with good checks Minor and patch updates are usually non-breaking, but upstream SemVer discipline varies. If your tests are weak or your branch protection is lax, auto-merge just accelerates the wrong failure mode. The fix is to keep the scope narrow and let required checks be the gate. Options for auto-merging dependency updates There are two main approaches",
+      "date": "2026-01-17",
+      "topics": [
+        "github-actions",
+        "software-patches"
+      ]
+    }
+  ]
+}

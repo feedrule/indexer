@@ -1,0 +1,34 @@
+{
+  "url": "https://intrigus.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://intrigus.org/research/2026/12/17/lake-ctf-quals-2026-polygl0tvm/",
+      "title": "Lake CTF Quals 2026 – polygl0tVM – Writeup",
+      "description": "Lake CTF Quals 2026 – polygl0tVM – Writeup TLDR: Using the big hammer (Binary Ninja) to understand four rounds of XORs, scrambles, and transformations implemented in a small VM. Flag: EPFL{polygl0ts_vm_h4h4_g37_i7??} . For this challenge, we are just given a single chall.jar file 1 . A Java application. So we can decompile it, find the flag check, and reverse it. Well, almost. The Java application implements a VM, some of its instructions are implemented in a native library, and some of those are implemented in Python. The name is not lying. Analyzing the Application Armed with Vineflower 1.12.0 , we can decompile the JAR: $ java -jar vineflower-1.12.0.jar chall.jar out-chall The interesting files are: polygl0tVM.java : the VM interpreter. polygl0tVM.so : the native methods used for some instructions. prog.bin : the actual flag checker. polygl0tVM.java The interpreter itself is fairly small. It has eight 32-bit registers, 1024 bytes of memory, a program counter, a comparison flag, and",
+      "date": "2026-12-17",
+      "topics": [
+        "java",
+        "software"
+      ]
+    },
+    {
+      "link": "https://intrigus.org/research/2025/11/28/what-to-do-when-codeql-database-creation-fails/",
+      "title": "What to Do When Creating Your CodeQL Database Fails – and How to Report the Perfect Reproducer Using cvise",
+      "description": "What to Do When Creating Your CodeQL Database Fails – and How to Report the Perfect Reproducer Using cvise Recently, a colleague was trying to create a CodeQL database for a specific version of the monad project to perform some security analysis. Everything seemed to work fine during the database creation process. The build succeeded, CodeQL didn’t report any errors, and the database was created successfully. However, when trying to query the database, something was clearly wrong. The Problem My colleague wanted to find a specific class in the database. Even a simple query to select everything that has a location in a specific folder failed to return any results: import cpp from Element e where e.getLocation().getFile().getAbsolutePath().matches(\"%transaction%\") select e This should have returned a few results, but instead returned nothing . Something was clearly broken with the database. Looking at the Build Tracer Log When CodeQL database creation fails silently like this, the first",
+      "date": "2025-11-28",
+      "topics": [
+        "databases"
+      ]
+    },
+    {
+      "link": "https://intrigus.org/research/2025/05/07/realworld-ctf-2024-using-codeql-to-find-bugs-in-codeql/",
+      "title": "RealworldCTF 2024 – Protected-by-Java-SE – Writeup",
+      "description": "RealworldCTF 2024 – Protected-by-Java-SE – Writeup TLDR: Nearly up-to-date (at the time) version of CodeQL and we have to extract the contents of a world-readable /flag file using XXE. 400 points and 8 solves. Flag: rwctf{6ebfdb11-8e7f-493a-8bb2-d8623fd993bf} . Note: The unintended solution and vulnerability have been found without CodeQL, but it was just too intriguing to not say \"using CodeQL to find bugs in CodeQL\" in the title, and so I also show how to find the vulnerability using CodeQL. For this challenge, we are given an executable codeql_agent and a Dockerfile that downloads the CodeQL bundle version 2.15.5. Our only means of interaction with the remote system is through this agent, written in Rust. Using this binary, a git repository containing a CodeQL database can be cloned and then we are allowed to execute (multiple) arbitrary CodeQL queries against it. To obtain the flag file, we therefore have to find a (probably arbitrary) file read in CodeQL, which either emits the fi",
+      "date": "2025-05-07",
+      "topics": [
+        "feature-flags",
+        "java"
+      ]
+    }
+  ]
+}

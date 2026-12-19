@@ -1,0 +1,23 @@
+{
+  "url": "https://johncodes.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://johncodes.com/archive/2026/02-11-cross-compiling-cgo/",
+      "title": "Cross compiling CGO with Dagger and Zig",
+      "description": "Anyone who's built a substantial Go project that incorporates C code (like sqlite ) knows that cross compiling with CGO can be very painful. One of Go's best native features is that you can use your system's cross compiler (like XCode's bundled gcc) to easily build binaries for whatever system is supported by go tool dist list (like linux/amd64 or darwin/arm64 ). Typically all you need to do is set the GOOS and GOARCH env vars during go build . For the purposes of this experiment, let's build a simple Go program that utilizes net/http . This is effective since native builds of net/http use Go's internal DNS resolver while cross-compiled builds utilize the system's library resolver (like resolv on macOS): package main import ( \"fmt\" \"net/http\" ) func main() { resp, err := http.Get(\"https://example.com\") if err != nil { fmt.Println(\"Error:\", err) return } defer resp.Body.Close() fmt.Println(\"Status:\", resp.Status) } # Compile for aarch64 Darwin (i.e., modern M series Macs) $ GOOS=darwin",
+      "date": "2026-02-11"
+    },
+    {
+      "link": "https://johncodes.com/archive/2026/02-09-introducing-tapes/",
+      "title": "Introducing tapes: transparent AI agent telemetry",
+      "description": "Last week, we released tapes , a new open source agentic telemetry tool for understanding the \"what\" , \"why\" , and \"how\" of your AI agents. One of the biggest problems I've noticed with the current age of AI agent tools is that they're all \"opaque\" and once you're done with a session, typically all of that context is lost: all of the learned lessons, all of the decisions, all of the errors, and all of the successes. This is a wealth of information that you (the operator) and the agent (the executor) could utilize or leverage in the future but is instead lost to the ether of context. This only gets worse when you take a step back and witness the security landscape of AI agents: it's all \"spray and pray\" hoping for the best: OpenClaw can have unfettered access to your computer, and you're encouraged to let it utilize arbitrary skills off the internet with zero audit trail. We need a better way to audit, understand, and monitor our agents. This is why we built tapes : a durable, auditable",
+      "date": "2026-02-09"
+    },
+    {
+      "link": "https://johncodes.com/archive/2026/01-28-there-is-no-secure-ai-enclave/",
+      "title": "there is no secure ai enclave",
+      "description": "\"There is no secure AI enclave, Neo.\" Another week, another AI app everyone's talking about. This week, it seems to be Clawdbot , the \"connect with anything and do everything\" AI agent. Practically speaking, Clawdbot is interesting since the maintainers took the time and energy to go and integrate it with a vast number of services on its \"gateway\": iMessage, WhatsApp, Discord, Gmail, GitHub, Spotify, and much much more. In theory, you can text it from your phone and it'll make a playlist for you, clear your inbox, prune your calendar, and respond to those pesky users on GitHub, all from the comfort of your preferred communication interface! But, from a security perspective, it's an absolute nightmare and I don't recommend anyone actually integrate it. Personal privacy and security aside, prompt injection attacks alone should give anyone pause integrating an agentic system with broader access to the world: time and time again, red teams have found novel ways to break LLM based systems,",
+      "date": "2026-01-28"
+    }
+  ]
+}

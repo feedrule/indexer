@@ -1,0 +1,36 @@
+{
+  "url": "https://genbox.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-18.html",
+      "title": "Optimizing .NET: Day 18",
+      "description": "From December 1 through Christmas Eve, I'll cover one .NET runtime-library optimization a day. BigInteger.CompareTo() # This method tells us whether an integer is smaller than, equal to or larger than another integer. C# using System.Numerics; BigInteger high = BigInteger.One << 1023 ; BigInteger a = high + 256 ; BigInteger b = high + 255 ; int order = a.CompareTo(b); // 1, even though b has more low bits set. When you compare two long decimal numbers, you can often decide which one is larger from the first digit alone. Here the difference lies in the least significant limb. In .NET, CompareTo() first deals with different signs and values stored directly in the _sign field. For two large integers of the same sign it compares their magnitudes. Each array stores the least significant native word, or limb, at index zero. C# public int CompareTo(BigInteger other) { // After checking the signs and handling inline integers. int bitsResult = BigIntegerCalculator.Compare(_bits, other._bits); r",
+      "date": "2026-12-17",
+      "topics": [
+        "binary-bits",
+        "floating-point"
+      ]
+    },
+    {
+      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-17.html",
+      "title": "Optimizing .NET: Day 17",
+      "description": "From December 1 through Christmas Eve, I'll cover one .NET runtime-library optimization a day. BigInteger bitwise operators # Bitwise XOR sets a bit wherever two integers differ. C# using System.Numerics; BigInteger common = BigInteger.One << 1023 ; BigInteger before = common + 5 ; BigInteger after = common + 3 ; BigInteger changed = before ^ after; // 0101 XOR 0011 is 0110, so changed is 6. The answer fits in an int . Each input has a 128-byte magnitude. How much space should we set aside for the result? A large BigInteger stores its sign separately from its magnitude. The magnitude is an array of native unsigned integers called limbs, with the least significant limb first. On a 64-bit system the two numbers above have 16 limbs each. In .NET, BitwiseXor() asks for one more limb than the longer operand. The extra limb keeps the result's sign unambiguous in two's complement. C# private static BigInteger BitwiseXor( ref readonly BigInteger left, ref readonly BigInteger right) { int xLen",
+      "date": "2026-12-16",
+      "topics": [
+        "binary-bits",
+        "dotnet",
+        "bytes"
+      ]
+    },
+    {
+      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-16.html",
+      "title": "Optimizing .NET: Day 16",
+      "description": "From December 1 through Christmas Eve, I'll cover one .NET runtime-library optimization a day. SortedSet<T>.GetViewBetween() and Count # GetViewBetween() returns a live view of a sorted set. Its Count property tells you how many items fall between two bounds, including the bounds themselves. C# var days = new SortedSet< int > { 2 , 4 , 6 , 8 , 10 }; var middle = days.GetViewBetween( 4 , 8 ); int before = middle.Count; // 3 days.Add( 5 ); int after = middle.Count; // 4 Day 1 covered copying an ordinary set. A view has a different problem. It shares the parent set's tree, so changing the parent can make the view's cached count stale. In .NET, Count calls VersionCheck(updateCount: true) before returning the count. The view's implementation tracks two versions. One tells it whether the root still points at the right part of the tree. The other tells it whether someone has counted the items since the last change. C# private void VersionCheckImpl( bool updateCount) { // Refresh the starting",
+      "date": "2026-12-15",
+      "topics": [
+        "dotnet",
+        "sorting"
+      ]
+    }
+  ]
+}

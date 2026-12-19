@@ -1,0 +1,23 @@
+{
+  "url": "https://adrian.md/feed.xml",
+  "posts": [
+    {
+      "link": "https://adrian.md/2026/11/22/sdd-ai/",
+      "title": "Building a Ledger with Spec-Driven Development and Maintaining Living Documentation",
+      "description": "One of the challenges I’m facing as a tech lead while building and maintaining any service with AI is keeping living documentation up to date. It is mostly for humans, because more often than not, AI relies on code and points out the drift. Another challenge is the amount and kind of document artifacts. Generating lots of prose based on code is a maintenance hell and downright dangerous, as outdated docs will mislead. Ideally, we should try to have the following: Behaviour specs, e.g. a requirement from the transaction-posting spec : ### Requirement: Posting balances per currency A posting SHALL contain at least two entries and at most 100. For each currency in the posting, the sum of `DEBIT` amounts SHALL equal the sum of `CREDIT` amounts. #### Scenario: Unbalanced posting rejected - **WHEN** a posting debits 5730 EUR and credits 5719 EUR - **THEN** the response is `422` with code `UNBALANCED` naming the currency and both sums - **AND** nothing is recorded #### Scenario: Multi-currenc",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://adrian.md/2026/09/03/first-request-latency/",
+      "title": "Improving First Request Latency in Java Spring Application",
+      "description": "I was recently facing a problem with first requests into a double entry financial ledger service taking more than double of subsequent requests. This got me digging into Java’s Ahead-Of-Time Cache (AOT) and Spring. I was under the wrong impression that AOT is only about startup speedup, but looking a bit through recent AOT JEP additions found out each one will bring something to the first request. JEP 483: Ahead-of-Time Class Loading & Linking (JDK 24) JEP 515: Ahead-of-Time Method Profiling (JDK 25) JEP 516: Ahead-of-Time Object Caching with Any GC (JDK 26) So here’s the setup: Java 26 - because of AOT with any GC. Spring Pet Clinic REST repo, to test a usual Java REST stack. Latest Spring Boot version at the moment. k6 - to ’train’ the JVM and show performance under different configuration. And here the scenarios: baseline-g1 - no AOT cache, default G1 garbage collector. aot-g1 - testing with AOT cache and G1. baseline-zgc - no AOT, using ZGC - concurrent garbage collection as oppose",
+      "date": "2026-09-03"
+    },
+    {
+      "link": "https://adrian.md/2026/03/25/claude-resolve-pr-comments/",
+      "title": "Pull Request Review Resolution with Claude Code",
+      "description": "Are you tired of Copilot comments on your PR? Then let AI deal with it. In the following article, find a useful command for Claude Code. Prerequisites Claude Code gh cli brew install gh gh auth login Create Claude Code command Create file ~/.claude/commands/resolve-pr-comments.md with content: Fetch all open/unresolved review comments on a PR and help me resolve them. ## Step 1: Determine the PR If a PR number is provided as $ARGUMENTS, use that. Otherwise, run this command first and capture the output: ` `bash gh pr view --json number -q .number `` Store the result as the PR number. If the command fails or returns empty, tell me there's no open PR on this branch and stop. ## Step 2: Get Repo Info Run this command and store the owner and repo name: ``bash gh repo view --json owner,name -q '.owner.login + \"/\" + .name' `` This gives you OWNER/REPO. Use these values in all subsequent commands. ## Step 3: Fetch Unresolved Comments Use the PR number and OWNER/REPO from previous steps. Repla",
+      "date": "2026-03-25"
+    }
+  ]
+}

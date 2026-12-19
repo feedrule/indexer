@@ -1,0 +1,33 @@
+{
+  "url": "https://techinsights.manisuec.com/index.xml",
+  "posts": [
+    {
+      "link": "https://techinsights.manisuec.com/general/indirect-prompt-injection/",
+      "title": "Indirect Prompt Injection: A Backend Defense Guide",
+      "description": "Ask most security teams about prompt injection and you get a version of the same answer: they have a guardrail, they red-team the model, they trained it to refuse. Every one of those defenses points at the prompt. The attacks have moved to the backend. Language models could be tricked in 2024 too. What has changed since is where the tricking happens. Attackers relocated to the data plane, the layer behind the prompt where the model ingests documents, calls tools, browses the web, executes code, and writes back to your systems. They built a working attack discipline there while most defenders were still arguing about system-prompt wording. On 8 December 2025 the UK’s National Cyber Security Centre described LLM systems as “inherently confusable” and warned that prompt injection “may never be totally mitigated in the way that SQL injection attacks can be” [2][3]. Two weeks later OpenAI wrote that it is “unlikely to ever be fully ‘solved’” [1]. A national cyber agency and a major lab conc",
+      "date": "2026-12-16",
+      "topics": [
+        "ai-security",
+        "security"
+      ]
+    },
+    {
+      "link": "https://techinsights.manisuec.com/mongodb/mongoose-cursor-lean-streaming/",
+      "title": "Mongoose cursor() with lean(): Stream Large Collections",
+      "description": "The classic way this goes wrong is a nightly export or backfill. It runs fine for months, then one night it dies with JavaScript heap out of memory . Nobody changed the code. The collection just grew past what await Order.find({}) can hold in one array. The fix is two method calls and a loop. Chain .lean().cursor() on the query and iterate it with for await...of , and the job reads the same collection in a few hundred megabytes instead of a gigabyte. Everything below was run on Mongoose 9.13.4 (driver 7.9.1), Node.js 24.18.0 and a local MongoDB 8.2.4, against 500,000 order documents of about 254 bytes each. The numbers are from my laptop, so read them as ratios, not targets. This is the follow-up to Optimize Mongoose Queries for Speed & Efficiency: The Lean Way , which covers lean() on ordinary queries. Quick answer javascript Copy const cursor = Order . find ({ status : 'paid' }) . select ( 'customer total createdAt' ) . lean () . cursor ({ batchSize : 1000 }); for await ( const order",
+      "date": "2026-12-14",
+      "topics": [
+        "mongodb"
+      ]
+    },
+    {
+      "link": "https://techinsights.manisuec.com/mongodb/mongoose-subdocument-id-false/",
+      "title": "Mongoose Subdocument _id: false: Defaults and Gotchas",
+      "description": "Save a Place with a geo: { lat, lng } field and a list of tags, then look at the stored document. The coordinates have their own _id . So does every tag. Nobody asked for those ObjectIds, and on a document that is really just a name and a few points they can outweigh the data. The fix is one line, and it is easy to put in the wrong place. Pass { _id: false } as the options argument of the child schema: javascript Copy const geoSchema = new Schema ({ lat : Number , lng : Number }, { _id : false }); Everything below was run on Mongoose 9.13.4 against a local mongod , so the outputs are real. Where an older post of mine says something different, I say so. Quick answer Any path that Mongoose turns into a subdocument schema gets an _id . That means new Schema() children, arrays of objects like [{ k: String }] and a field written as { type: { ... } } . A plain nested object ( geo: { lat: Number } ) is not a subdocument and never gets an _id . Turn it off in the child schema options: new Sche",
+      "date": "2026-12-09",
+      "topics": [
+        "ruby-on-rails"
+      ]
+    }
+  ]
+}

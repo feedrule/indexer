@@ -1,0 +1,34 @@
+{
+  "url": "https://kmcd.dev/posts/index.xml",
+  "posts": [
+    {
+      "link": "https://kmcd.dev/posts/protobuf-maps-can-be-bigger-than-json/",
+      "title": "Protobuf maps can be bigger than JSON",
+      "description": "You may not know this, but the Protobuf binary encoding doesn’t actually support maps. Well, it does, kind of, through some sugaring and de-sugaring magic one layer up from the encoding. Maps were added a long time after Protobuf was established, with the release of proto3. To avoid changing the wire format, Protobuf libraries convert map<K, V> into a repeated message with a key field and a value field. So a map that looks like this: message LatencyTable { map < string , uint32 > rtt_ms = 1 ; } Actually looks more like this on the wire: message LatencyTable { message RttMsEntry { string key = 1 ; uint32 value = 2 ; } repeated RttMsEntry rtt_ms = 1 ; } Google went this route so proto2 libraries wouldn’t immediately explode when seeing maps for the first time, because on the wire maps just looked like a list of entry messages. This was seen as a very real problem because Protobuf decoders have to decode every part of the message, introducing a new type to the wire encoding would always b",
+      "date": "2026-12-15",
+      "topics": [
+        "json"
+      ]
+    },
+    {
+      "link": "https://kmcd.dev/posts/color-me-something/",
+      "title": "Color Me Something",
+      "description": "I’m a parent of a 7 year old (soon to be 8) and I’ve become extremely frustrated with the quality of drawing and coloring apps for kids. Almost all of them are full of ads. The ones that aren’t push constant upsells or insane weekly subscriptions. Half the time the tools behave unintuitively anyway. They’re packed with third-party tracking. And somehow almost none of them let you import or make your own coloring pages. Today, I’m announcing an app my daughter has been using for a while (she’s worked out most of the bugs for me). It’s called Color Me Something . You can use it in the browser right now at colormesomething.com . The iOS and iPadOS app is currently in App Store review (with a TestFlight beta open now), and the Android app is going through Google Play’s closed testing process (have an Android device? Jump down to help test it ). Open Web App · App Store (Beta) · Google Play (Beta) · All install options (colormesomething.com/install) Color Me Something runs in the browser to",
+      "date": "2026-12-11",
+      "topics": [
+        "apps",
+        "app-stores"
+      ]
+    },
+    {
+      "link": "https://kmcd.dev/posts/omnibuf-case-study-internet-infrastructure-map/",
+      "title": "OmniBuf Case Study: Internet Infrastructure Map",
+      "description": "If you’ve been following along, I’ve been improving the Internet infrastructure map quite a lot lately. I’ve added significantly more data to it and the loading times increased significantly. I was eager to improve these times because it was impacting search indexing and I knew that there was some portion of users that would immediately close a tab if it takes too long to load. Also, the required memory also shot up to over 11MB. That’s a lot to ask for a single browser tab. So I set out to fix the problem, reaching for a technology that I knew well, Protobuf. But Protobuf wasn’t the hero in this story. Protobuf Wasn’t Faster My first thought was just to use Protobuf. The binary .pb files came out significantly smaller than JSON, which significantly improved download speeds… but it actually didn’t fix anything else. In fact, load times got worse . V8’s JSON.parse is C++ and really fast, and trying to decode huge nested coordinate arrays in JavaScript with Protobuf just couldn’t beat it",
+      "date": "2026-12-08",
+      "topics": [
+        "web-performance",
+        "browser-tabs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://duan.ca/feed.xml",
+  "posts": [
+    {
+      "link": "https://duan.ca/2026/11/21/ubuntu-on-hp-omnibook-ultra-16/",
+      "title": "Ubuntu on the HP OmniBook Ultra 16 (RTX Spark N1X)",
+      "description": "Tested in November 2026 on the HP OmniBook Ultra Laptop 16-bk0xxx (board 8E6A), BIOS F.06 Ubuntu 26.04 runs well on the HP OmniBook Ultra 16, but out of the box the GPU, speakers and battery don't work. You can fix all three in an afternoon with packages and two community workarounds. This post covers what I hit, how I fixed each problem, and what still doesn't work. The laptop uses NVIDIA's RTX Spark N1X : an Arm chip (10 Cortex-X925 and 10 Cortex-A725 cores) with a Blackwell GPU, plus MediaTek Wi-Fi and audio. Support for this hardware is very new, and most of the fixes below aren't in Ubuntu yet. At a glance Area Out of the box After the fixes Wi-Fi, Bluetooth, SSD, card reader Works Works Webcam (5MP + IR), touchpad, touchscreen, keyboard Works Works NVIDIA GPU, brightness, external displays Basic framebuffer only Works (driver 595) Speakers, headphone jack, internal mic \"Dummy Output\" Works (speakers sound thinner than on Windows) Battery, charger, lid, thermals, USB-C ports Not d",
+      "date": "2026-11-21"
+    },
+    {
+      "link": "https://duan.ca/2026/01/24/idle-coding/",
+      "title": "Idle coding",
+      "description": "I've discovered a new hobby. It involves creating non-trivial libraries from scratch. (Not UI slop!) Except I don't write any code in editors. An agent does all of it. It goes like this: Set up an infinite loop so the coding agent that... has a clear guard for correctness (unit tests) has an objectively measurable, pass/fail outcome (performance benchmarks) has tools for styling (dead-code tool, formatter) leaves artifacts for future instances (commit changes on a branch, writes failure_analysis_SHA.md) ... and watch number go up. You'll need a robust prompt, then just feed it to a single agent, over and over. No need to convince the agent instance it needs to repeat (doesn't hurt to try, but they usually give up after a while). It's more fun if you ask for a success artifact (benchmark_success_SHA.tsv) and have a script that monitors for new ones. I run this script with @steipete's VibeTunnel so I can watch the number go up on my phone. It may take some setup to get going. For example",
+      "date": "2026-01-24"
+    },
+    {
+      "link": "https://duan.ca/2026/01/01/TOMLDecoder-Is-Faster-Than-C/",
+      "title": "TOMLDecoder Is Now Faster Than C (Thanks to AI)",
+      "description": "Recently, I gave my TOML library written in Swift an 800% speed boost . The natural question after that is: how much faster can I push it? I'm happy to report that TOMLDecoder now parses the Twitter payload example 1.8x faster than the C library tomlc99 , and 5x faster than TOML++ . I tried to be as charitable as possible for the non-Swift libraries while keeping the call sites in Swift. For example, it takes time to create or copy the UTF-8 bytes of a Swift.String into a contiguous region. And that's not counted towards the other libraries' parsing time. TOML++ runs faster with exceptions enabled. So that's the path I chose to benchmark. When bridging the C++ code, I made sure there's no allocation, no checking for input/output, etc, so that the bridging overhead is trivial. Here's the benchmark code run repeatedly to collect an average, with warmups ahead of time: func benchmarkTOMLDecoder(source: String) throws -> Double { let start = CFAbsoluteTimeGetCurrent() let table = try TOMLT",
+      "date": "2026-01-01"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://blog.canoozie.net/rss/",
+  "posts": [
+    {
+      "link": "https://blog.canoozie.net/your-context-window-should-fight-itself/",
+      "title": "Your context window should fight itself",
+      "description": "Most agent harnesses treat the context window as a dumping ground for whatever seems relevant. The model forms a hypothesis, the retriever pulls more items that resemble that hypothesis, and the loop tightens around those relevant results, ever narrower, and narrower with each turn. Confidence rises, correctness often doesn't. The common failure mode is one-sided evidence drift. The model says \"this looks like a race condition.\" The retriever then serves more race-shaped material because that is what is similar to the current prompt. Nothing in a pure relevance loop can push back. Relevant is computed against the thing being confirmed, so counter-evidence is systematically starved of tokens. If anything contradictory does appear, it's treated like noise. A better design Make the context window adversarial to itself. Supporting and contradicting evidence share the window. The contradictions are not mess to clean up...they are what builds up, and you reward the build. Make the window req",
+      "date": "2026-12-06",
+      "topics": [
+        "context-windows",
+        "feedback-loops"
+      ]
+    },
+    {
+      "link": "https://blog.canoozie.net/absense/",
+      "title": "Absense...",
+      "description": "I only recently regained the ability to write long form. I had an accident and fractured the metacarpal bone of my left index finger, needing screws to help repair it. I promise some new content is coming, more on databases... in a couple more weeks.",
+      "date": "2026-09-15",
+      "topics": [
+        "writing"
+      ]
+    },
+    {
+      "link": "https://blog.canoozie.net/deep-dive-predicate-pushdown/",
+      "title": "Deep Dive: Predicate Pushdown",
+      "description": "What if the database had no idea what your WHERE clause clause actually meant until it had already dragged every single row off disk into memory? That used to be the default, ages ago. The storage layer was just a dumb block server handing your scan operator the pages to read each and every one of them. The executor would evaluate the predicates, and everything downstream operated on whatever survived. Simple, correct...but also beyond slow as tables grew, and queries got selective. Take this query: SELECT product_id SUM(quantity) FROM sales WHERE sale_date BETWEEN '2025-01-01' AND '2025-12-31' AND amount > 500 AND region = 'EU'; Under the old way, the engine would open the sales table (hundreds of GB potentially), read every row group, every column chunk, decompress everything, decode everything, and then throw away 90-99% of it. The predicate only existed at the very top of the plan, all the expensive work happened first. When you think that the storage layer has nothing useful to sa",
+      "date": "2026-07-18",
+      "topics": [
+        "sql",
+        "database-performance"
+      ]
+    }
+  ]
+}

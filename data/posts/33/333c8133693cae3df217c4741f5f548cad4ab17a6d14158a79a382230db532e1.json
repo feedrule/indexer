@@ -1,0 +1,31 @@
+{
+  "url": "https://thierrymoudiki.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://thierrymoudiki.github.io/blog/2026/12/14/python/mlarch",
+      "title": "mlarch: a (nnetsauce) flexible hybrid approach to probabilistic stock forecasting that combines machine learning with ARCH effects",
+      "description": "nnetsauce ’s MLARCH is benchmarked against an AR(1)-GARCH(1,1)-t benchmark from the arch package in the code below, which runs the full experiment from start to finish. It downloads three years of daily log returns for eight assets (stocks with ticker symbols AAPL, MSFT, GOOGL, AMZN, JPM, XOM, SPY and PLTR) and aligns them on common trading dates. For each asset and forecast horizon (5 and 20 days), it tunes MLARCH on the first 70% of the data. The search covers the mean, volatility and residual models, drawn from about 45 scikit-learn regressors each, along with their lag orders and the residual-simulation scheme. It’s driven by GPopt ’s BOstopping , which minimizes cross-validated CRPS relative to a naive forecast with early stopping to avoid overfitting . The tuned model then faces the GARCH benchmark in a walk-forward backtest on the remaining 30%. Both models produce simulated paths, scored with CRPS, Winkler interval scores and coverage at 80% and 95%. They’re compared with Diebo",
+      "date": "2026-12-14",
+      "topics": [
+        "forecasting"
+      ]
+    },
+    {
+      "link": "https://thierrymoudiki.github.io/blog/2026/12/13/r/python/survival-stacking-caretS3-vs-cox",
+      "title": "Survival stacking (turns right-censored data into a binary classification problem) with caretS3 classifiers vs Cox",
+      "description": "Survival stacking (Craig, Zhong & Tibshirani, 2021, arXiv:2107.13480 ) turns right-censored data into a binary classification problem: For each event time \\(t_j\\), the risk set holds every subject still under observation. Each subject in the risk set gives one row: covariates, time features, and label 1 if its event is at \\(t_j\\). Any probabilistic classifier fitted to the stacked rows gives a discrete hazard \\(\\hat h(t_j\\mid x)\\), and \\(\\hat S(t\\mid x)=\\prod_{t_j\\le t}(1-\\hat h(t_j\\mid x))\\). This notebook loops over untuned caretS3 classifiers on five datasets from survival , and compares their test-set C-index with Cox PH on the same splits. Set the Colab runtime to R . Install takes a few minutes; the loop takes about 5–8 minutes. os_codename <- tryCatch ( sub ( \"VERSION_CODENAME=\" , \"\" , grep ( \"^VERSION_CODENAME=\" , readLines ( \"/etc/os-release\" ), value = TRUE )), error = function ( e ) \"jammy\" ) options ( repos = c ( CRAN = sprintf ( \"https://packagemanager.posit.co/cran/__linu",
+      "date": "2026-12-13",
+      "topics": []
+    },
+    {
+      "link": "https://thierrymoudiki.github.io/blog/2026/12/05/r/python/statsinference",
+      "title": "statsinference: fitdistrplus-style univariate distribution fitting and selection",
+      "description": "A recurring task in applied statistics: you have a sample \\(x_1, \\ldots, x_n\\) (independent claim sizes, waiting times, durations, counts, etc.) and you want to know its distribution (summarize how it’s spread); i.e obtain a parametric model \\(F_\\theta\\) for it. You may need it to compute a tail probability or a high quantile (a 99.5% loss level, say) effortlessly, to feed a Monte Carlo simulation, to price a contract, or simply to summarize three hundred numbers with two or three parameters. statsinference is a small Techtonique Python package that does this in a few lines. If you come from R, think of it as MASS::fitdistr plus fitdistrplus in a single Python object. It fits candidate distributions by maximum likelihood, ranks them by AIC or BIC, reports goodness-of-fit statistics, draws fitdistrplus -style diagnostic plots, and simulates from the fitted model. ! pip install statsinference import numpy as np from statsinference import StatsInference x = np . random . default_rng ( 1 )",
+      "date": "2026-12-05",
+      "topics": [
+        "statistics",
+        "probability-distributions"
+      ]
+    }
+  ]
+}

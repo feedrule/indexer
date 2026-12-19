@@ -1,0 +1,23 @@
+{
+  "url": "https://jaketrent.com/post/feed.xml",
+  "posts": [
+    {
+      "link": "https://jaketrent.com/post/makefile-help-target",
+      "title": "Makefile Help Target",
+      "description": "Makefiles are great but start opaque. Here's how to implement a help function that exposes the contents. When you want to know what targets make can run on a Makefile, you have to open the Makefile and read it. Wouldn't it be nicer to stay in the terminal and get an output there of what targets exist? This would work like running task or npm run . Here's a sample Makefile: .PHONY: run build help run: ## Start dev server clj -M:server build: ## Build static site clj -X:build help: ## Show this help @grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf \"%-24s %s\\n\", $$1, $$2}' There are two targets of independent usefulness, run and build . Finally, there's help . The help implementation is nice because it doesn't redefine all of the targets in a big printed string. Instead, it reads the Makefile itself and prints each rule listed, along with the comment on that target. Here's the breakdown of this help recipe: @grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{",
+      "date": "2026-11-12"
+    },
+    {
+      "link": "https://jaketrent.com/post/abort-fetch-react-unmount",
+      "title": "Abort a Fetch Request in React on Unmount",
+      "description": "Here's a nice pattern to abort a fetch request in React when the component unmounts. To see the basics of how to deal with the the API, see this article on fetch API's abort controller . The thing we're trying to do here is show a good pattern for the React case. I'll show it from the standpoint of calling fetch from within React.useEffect. For instance, you'll often load data when a component mounts. This might be in a React.useEffect hook. But if the React component unmounts, you might as well throw that request/response away. The component won't be able to use the response once it comes back. Here's the basic code layout: function MyComponent() { React.useEffect(() => { const controller = new AbortController() fetchMyData({ signal: controller.signal }).then((result) => { if (controller.signal.aborted) return // save data, whatever }) // this is the unmount callback return () => controller.abort() }, []) } async function fetchMyData(options) { try { const timeout = AbortSignal.timeou",
+      "date": "2026-09-10"
+    },
+    {
+      "link": "https://jaketrent.com/post/losing-our-grip-ai",
+      "title": "Losing Our Grip with AI",
+      "description": "In the age of AI, we're all losing our grip. Ok, ok, let's scope this a little bit. This isn't out there, on the existential level of things -- of humanity, civilization and politics. I'm just talking about lil old product teams. Just a SaaS company making a thing for the Internet. It's there we're losing our grip. You sense it too, I'm sure. Things that used to be slow, carefully stewarded, maybe even recalcitrant, now are moving like a slip n' slide on wheels on a side hill. And by moving, I'm not referring to speed (almost at all), but the solidity and reliability of things. These observations are of things mostly negative. But not all loosened grips are bad. And we're using AI in ways and at times that strengthens us as well. But if any of the following sounds familiar, as it does to me, maybe it'll be a warning to you, as it is to me, and we'll be able to do something better about it. Source Code So much code is being generated. So much less is being written. Code even as a concep",
+      "date": "2026-09-04"
+    }
+  ]
+}

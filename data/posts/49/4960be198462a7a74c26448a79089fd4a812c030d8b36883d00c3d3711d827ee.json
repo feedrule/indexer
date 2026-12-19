@@ -1,0 +1,31 @@
+{
+  "url": "https://timereshared.com/index.xml",
+  "posts": [
+    {
+      "link": "https://timereshared.com/tss-360-editors/",
+      "title": "TSS/360: Editors",
+      "description": "This week we'll look at text editing on TSS/360 , mostly concentrating on the EDIT command for indexed line data sets, but with a brief look at the DATA editor for sequential data sets. The line editor EDIT Invoke the editor with EDIT data-set-name . If the data set already exists then you can immediately enter edit commands (note that prompt does not change). If it's a new data set, it will prompt you with a line number and you can start entering text. To break out of insert mode you enter the break character _ as the first character of a line followed by an editing command. The below shows a simple session using the editor commands EXCISE to delete lines, LIST to show the text being edited, REVISE to retype a line and INSERT to add new lines. END is used to exit out of the editor, and after that we use LINE? to display the complete data set to the terminal. edit foo 0000100 hello this is the first line 0000200 the second 0000300 and the third 0000400 _excise 200 list 0000100 HELLO TH",
+      "date": "2026-12-13",
+      "topics": [
+        "command-line",
+        "text-editing"
+      ]
+    },
+    {
+      "link": "https://timereshared.com/tss-360-command-creation-user-profiles/",
+      "title": "TSS/360: Command creation and user profiles",
+      "description": "This week we'll look at some of the more advanced features of TSS/360: creating scripts that represent new user commands and customising your profile. Command creation Just to recap, when you compile a source code data set SOURCE.HWORLD the system will create a binary object file that you can execute using RUN HWORLD . But this is different from system commands that you can start directly without the RUN , eg LINE? or CDS . What if you want to just type HWORLD and it will run the program directly? There is a command called BUILTIN that allows this - but this only works for programs written in assembly language which call a specific routine that processes command line parameters. Fortran programs, like our hello world example, don't have this option. But there is a way using the procedure definition facility. If you type PROCDEF HWORLD it will start an editing session. Type RUN HWORLD on the first line and _END on the second line to exit the editor. You can now type HWORLD to invoke thi",
+      "date": "2026-12-05",
+      "topics": [
+        "command-line"
+      ]
+    },
+    {
+      "link": "https://timereshared.com/tss-360-getting-data-in-and-out/",
+      "title": "TSS/360: Getting data out",
+      "description": "On a real IBM TSS/360 system, you'd be able to get data in and out of the system using punched cards, the printer or magnetic tapes. On an emulated system you can use these facilities to exchange files with your host operating system. I've got this working for printer and punched card output but have not been able to do so for input from cards or tape. Bulk I/O In order to do this, you will need to enable bulk I/O, which provides facilities in TSS/360 to manage output to I/O devices. Follow the procedure given in the quick tour until you are asked the question BULKIO REQUIRED? and this time answer Y . Startup will continue, and you will soon be prompted with: MOUNT CARRIAGE TAPE SAME MOUNT CHAIN/TRAIN 'PN' SET DENSITY 6 THEN NR/R This is a request to the operator to set up the printer with the correct carriage control tape (to control how special print codes are interpreted), chain (the metal chain containing the character set), density (vertical line spacing) and then press the Normal",
+      "date": "2026-11-29",
+      "topics": []
+    }
+  ]
+}

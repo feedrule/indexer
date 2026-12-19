@@ -1,0 +1,23 @@
+{
+  "url": "https://snikt.net/index.xml",
+  "posts": [
+    {
+      "link": "https://snikt.net/blog/2026/12/02/video-conversion-with-ffmpeg/",
+      "title": "Video Conversion with FFmpeg",
+      "description": "Recently I came across VidCom for video conversion. After using it for a couple of days, I found out that it is “just” a small wrapper over FFmpeg and in the end I was just able to directly call ffmpeg to convert all videos in a directory and store all in a new subdirectory converted/ : mkdir -p converted; for i in *; do ffmpeg -nostdin -v 16 -y -progress pipe:1 -stats_period 1.0 -i \" $i \" -map 0:v:0 -map 0:a? -map 0:s? -c:v libsvtav1 -preset 3 -crf 35 -svtav1-params tune = 0:enable-qm = 1:scm = 2:tile-columns = 1:fast-decode = 2 -pix_fmt yuv420p10le -c:a aac -q:a 1 -c:s mov_text \"converted/ ${ i%.* } .mp4\" ; done This way is more handy if you want to do this remotely over SSH. It also allows to tinker and fix parameters if needed.",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://snikt.net/blog/2025/10/15/llms-as-hackers-autonomous-linux-privilege-escalation-attacks/",
+      "title": "LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks",
+      "description": "Published in EMSE , arxiv version : Penetration-testing is crucial for identifying system vulnerabilities, with privilege-escalation being a critical subtask to gain elevated access to protected resources. Language Models (LLMs) presents new avenues for automating these security practices by emulating human behavior. However, a comprehensive understanding of LLMs’ efficacy and limitations in performing autonomous Linux privilege-escalation attacks remains under-explored. To address this gap, we introduce hackingBuddyGPT, a fully automated LLM-driven prototype designed for autonomous Linux privilege-escalation. We curated a novel, publicly available Linux privilege-escalation benchmark, enabling controlled and reproducible evaluation. Our empirical analysis assesses the quantitative success rates and qualitative operational behaviors of various LLMs – GPT-3.5-Turbo, GPT-4-Turbo, and Llama3 – against baselines of human professional pen-testers and traditional automated tools. We investig",
+      "date": "2025-10-15"
+    },
+    {
+      "link": "https://snikt.net/blog/2025/10/13/installing-lineageos-on-xiaomi-mi-mix-3/",
+      "title": "Installing LineageOS on Xiaomi Mi Mix 3",
+      "description": "I am using an (now 5 years old) Xiaomi Mi Mix 3 as a backup phone for travelling. Given its age, the phone is no longer receiving official updates from Xiaomi, which poses security risks and limits access to new features. To address this, I installed LineageOS, a popular custom ROM that provides regular updates and enhanced privacy features a couple of years back. Recently, I’ve updated the phone to the latest support version (LineageOS 22.2) and ran into some problems, whose solutions I want to share here.",
+      "date": "2025-10-13"
+    }
+  ]
+}

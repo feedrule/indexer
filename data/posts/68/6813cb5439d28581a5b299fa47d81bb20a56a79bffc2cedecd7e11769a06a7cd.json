@@ -1,0 +1,23 @@
+{
+  "url": "https://michiel.buddingh.eu/updates.en.atom",
+  "posts": [
+    {
+      "link": "https://michiel.buddingh.eu/enclosure-feedback-loop",
+      "title": "The enclosure feedback loop, or how LLMs sabotage existing programming practices by privatizing a public good",
+      "description": "In his latest blog post, Salvatore Sanfilippo argues that coding assistants are a great democratizing technology, provided that they are not solely in the hands of a few big companies. I can't claim anything resembling his credentials in software development, but I think I do see the outline of why this will be controlled by a few players who will have a majority of the market share. And part of the reason lies in the nearly complete collapse of Stack Overflow. Yes, the atmosphere wasn't great. But people didn't suddenly stop running into programming problems. There are other sources of help (irc, Discord, mailing lists) that can be more welcoming and knowledgeable, but Stack Overflow is still the most visible source of aid on the public internet. People have simply started directing their questions towards LLMs and coding assistants. And those questions are beautiful training data for those same models. Everything that used to be asked in a public forum, visible to everyone, is now a",
+      "date": "2026-01-25"
+    },
+    {
+      "link": "https://michiel.buddingh.eu/force-gmail-to-ipv4",
+      "title": "Restricting Postfix to IPV4 for gmail",
+      "description": "If you use Postfix as a mail server, you may have recently noticed that gmail has stopped receiving your mails. That's because postfix has, over the years, gradually started shifting its defaults from ipv4 to ipv6 as the latter became more accepted. Unfortunately, gmail's email reputation system for ipv6 is still as mysterious as it was in 2013. You may find that your ipv6 address doesn't have anywhere near the reputation of your old ipv4 address, and your mails being put into the spam bin without notice. It would be nice if gmail were to produce a statement about sending mail from ipv6; Is reputation linked to entire addresses, or entire /64s? What can I do to mark myself as someone whose mail, absent other indicators of spam, can be trusted somewhat? I stumbled upon Tanguy Ortolo's advice to add the following configuration to postfix's master.cf file: smtp4 unix - - - - - smtp -o inet_protocols=ipv4 This installs an outgoing SMTP handler that only speaks ipv4. And then use a transpor",
+      "date": "2022-06-13"
+    },
+    {
+      "link": "https://michiel.buddingh.eu/sshvs-vs-tramp",
+      "title": "Switching from sshfs to TRAMP",
+      "description": "Never able to get emacs TRAMP mode working reliably, I'd dismissed it as yet another hacky elisp mode that might be fun as a proof of concept, but wasn't worth the hassle. I had used its predecessor AngeFtp, which was usable, but slow. Besides, wasn't network transparency the proper, abstract way to solve remote file access? NFS, Samba or sshfs were obviously the right solution for this problem. if [ $TERM = dumb ]; then unsetopt zle fi The solution turned out to be simple. As it turns out, Zsh's line editor confuses TRAMP-mode, which needs an interactive shell, but prefers a very dumb one. And it is surprisingly comfortable. Network transparency is, of course, a leaky abstraction. Using one of Emacs' git interaction modes (either vc mode or magit) on sshfs causes everything to slow to a crawl. Why? Because Emacs, which doesn't know the files are on a server with a high latency, will start a git process that doesn't know the files are on a server with a high latency, which will proceed",
+      "date": "2020-11-04"
+    }
+  ]
+}

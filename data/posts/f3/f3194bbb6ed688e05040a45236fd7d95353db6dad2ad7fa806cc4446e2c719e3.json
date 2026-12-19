@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.bogpeople.com//rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.bogpeople.com/2026/11/quick-and-dirty-tftp-server.html",
+      "title": "Quick-and-Dirty TFTP Server",
+      "description": "It is easy and frequently handy to spin up an impromptu webserver using Python's http.server module:- $ python -m http.server Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ... But what if you want a similarly-impromptu TFTP server? It is almost as easy. It requires the tftpy module (installable with pip ) a few lines of code:- #!/usr/bin/env python3 import os import sys import tftpy # Serves/saves files in the directory where the script is executed root_dir = os.getcwd() print(f\"[*] Starting temporary TFTP server in {root_dir}\") print(\"[*] Listening on 0.0.0.0:69 (UDP)... Press Ctrl+C to stop.\") server = tftpy.TftpServer(root_dir) try: # Set to '0.0.0.0' to listen on all interfaces server.listen('0.0.0.0', 69) except PermissionError: print(\"\\n[!] Error: Binding to UDP port 69 requires root privileges.\") print(\" Please run again using: sudo python3 tftpd.py\") sys.exit(1) except KeyboardInterrupt: print(\"\\n[*] Stopping TFTP server.\") Then... $ sudo python server.py [*] Startin",
+      "date": "2026-11-11"
+    },
+    {
+      "link": "https://blog.bogpeople.com/2026/06/abs-sensor-testing.html",
+      "title": "ABS Sensor Testing",
+      "description": "My son's car (2016 Peugeot 208) quite suddenly threw up some alarming-looking warnings recently about ABS, ESP and tyre-pressure monitoring not working. Reading the error-codes from the ECU memory threw up DTC C1331, indicating a fault with the right-hand side ABS sensor:- For reasons that needn't detain us here, I wound out swapping out both front sensors - presumtively one good and one bad. What is someone with an oscilloscope and some time on their hands supposed to do? I had already determined that the sensor was a hall-effect sensor that couldn't be tested with a multimeter. It was an \"active\" sensor that required power to operate. The sensor part number (for the benefit of future generations searching for this information) is PA66-GF26. It has a two-pin connector on it. I struggled to find any good information about how this sensor should be connected up and what the output of it should look like (and indeed how the output of this active sensor would be communicated to the ABS Co",
+      "date": "2026-06-01"
+    },
+    {
+      "link": "https://blog.bogpeople.com/2025/08/getting-utf-8-from-php-and-mysql.html",
+      "title": "Getting UTF-8 from PHP and MySQL",
+      "description": "This turned out to be more annoying problem than I expected. Consider this MySQL table:- MariaDB [demo]> show create table users\\G *************************** 1. row *************************** Table: users Create Table: CREATE TABLE `users` ( `name` varchar(64) DEFAULT NULL ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci 1 row in set (0.000 sec) MariaDB [demo]> select * from users; +------------------------+ | name | +------------------------+ | Éámónn McGóníglé | +------------------------+ 1 row in set (0.000 sec) Note all of the accented characters (called \"síneadh fada\" or just \"fadas\" in Irish), which are about to cause us some headaches. Now consider this bit of PHP code which retrieves names from that database:- <?php $dsn = \"mysql:host=localhost;dbname=demo\"; $dbh = new PDO($dsn, \"root\"); $stmt = $dbh->query(\"SELECT name FROM users\"); $res = $stmt->fetch(PDO::FETCH_ASSOC); print($res['name'].\"\\n\"); The result is not what you might expect:- $ php demo.php nn McGlamo",
+      "date": "2026-01-30"
+    }
+  ]
+}

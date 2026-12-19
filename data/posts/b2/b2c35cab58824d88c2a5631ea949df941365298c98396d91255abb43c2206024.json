@@ -1,0 +1,34 @@
+{
+  "url": "https://belaban.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://belaban.blogspot.com/2026/06/virtual-threads-blocking-sockets-and.html",
+      "title": "Virtual threads, blocking sockets and latency",
+      "description": "This post describes the behavior of virtual threads with respect to writes to and reads from a blocking socket. Since virtual threads were introduced in Java 21, prior JDKs don't have this behavior. Blocking sockets are java.net.Socket java.nio.channels.SocketChannel in blocking mode: channel.configureBlocking(true) Non-blocking sockets are SocketChannel in non-blocking mode: channel.configureBlocking(false) I observed that round trip times (measured with RoundTrip) were slightly higher on blocking sockets with virtual threads compared to platform (regular) threads. E.g. 518us with platform threads compared to 687us with virtual threads, tested with 100'000 messages exchanged between two different hosts (not on GCP though, this will be tested soon). RoundTrip has each sender send a request to the receiver, wait for the response and add the timing to an average. Switching to non-blocking sockets made this difference much smaller: 513us with platform threads and 528us with virtual thread",
+      "date": "2026-06-04",
+      "topics": [
+        "multi-threading",
+        "network-protocols"
+      ]
+    },
+    {
+      "link": "https://belaban.blogspot.com/2025/10/jgroups-550-released.html",
+      "title": "JGroups 5.5.0 released",
+      "description": "I'm happy to announce the release of JGroups 5.5.0! The most important changes / features are listed below. For a detailed list of all issues see [1]. Required Java version The baseline for JGroups 5.5.0 is now Java 17. https://issues.redhat.com/browse/JGRP-2911 Virtual threads are enabled by default Where available (JDKs 21 and higher), virtual threads will be used instead of platform threads. This can be disabled by setting use_vthreads=false in the transport. https://issues.redhat.com/browse/JGRP-2909 New default bundler: PerDestinationBundler Bundlers queue smaller messages to a given destination, until a (configurable) number of bytes have been accumulated, or no more messages are sent, and then pack them into a single message batch that is sent. On the receiver side, the batch is passed up and protocols remove messages from it when required. TransferQueueBundler has been the bundler of choice for a long time (15+ years). One problem with TransferQueueBundler is that it sends queu",
+      "date": "2025-10-06",
+      "topics": [
+        "java",
+        "multi-threading"
+      ]
+    },
+    {
+      "link": "https://belaban.blogspot.com/2024/12/jgroups-54-released.html",
+      "title": "JGroups 5.4 released",
+      "description": "I'm happy to announce the release of 5.4! It has roughly 60 bug fixes, performance improvements and new features. Details can be found here: [1]. The most important new features / enhancements are described below. Enjoy! NAKACK4 NAKACK2 used to have unbounded message buffers (for retransmission and delivery). This required STABLE to purge messages seen by all members from retransmission buffers and MFC (= multicast flow control) to prevent fast senders from making receiver message buffers grow too large. NAKACK4 uses fixed sized buffers with a maximum capacity. When senders attempt to add messages to a full send-buffer, they block until there is space. Receivers also drop a message when there is no space. Receivers remove messages that have been delivered, and also send ACKs back to the sender. When a sender receives ACKs, it computes the minimum and then purges all messages lower than that from its send-buffer. Because stability is implemented by ACKing, STABLE can be removed from a c",
+      "date": "2024-12-03",
+      "topics": [
+        "messaging"
+      ]
+    }
+  ]
+}

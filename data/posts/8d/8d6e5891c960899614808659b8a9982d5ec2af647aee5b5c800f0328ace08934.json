@@ -1,0 +1,34 @@
+{
+  "url": "https://fanpu.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://fanpu.io/blog/2026/a-tale-of-two-regimes-adams-epsilon/",
+      "title": "A Tale of Two Regimes: Adam’s ε",
+      "description": "The canonical perception towards \\(\\varepsilon\\) in Adam/AdamW is a machine epsilon value to avoid numerical divide-by-zero errors. However, when gradients become small enough (i.e during late-stage training), this choice can actually influence the optimizer dynamics of what Adam is actually doing. In this post, we see how Adam can behave differently as either sign descent with step size $\\eta$ when gradients are much larger than $\\varepsilon$, or as SGD with momentum with learning rate $\\eta / \\varepsilon$ when gradients are much smaller than $\\varepsilon$. Background Let \\(\\hat{m}\\) and \\(\\hat{v}\\) be the bias-corrected momentum and second moment of one coordinate, and \\(\\eta\\) the learning rate. Adam’s step for that coordinate is \\[\\Delta \\theta = -\\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\varepsilon}.\\] The two regimes in Adam We can rewrite the step as \\[-\\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}} + \\varepsilon} = -\\eta \\frac{\\hat{m}}{\\sqrt{\\hat{v}}} \\cdot \\frac{1}{1 + \\frac{\\varepsilon}{\\sqr",
+      "date": "2026-12-16",
+      "topics": [
+        "machine-learning"
+      ]
+    },
+    {
+      "link": "https://fanpu.io/blog/2026/notes-on-hyperparameter-tuning/",
+      "title": "Hyperparameter Tuning on Small Transformer Models",
+      "description": "Hyperparameter Tuning with Educated Priors At the scale of today’s expensive training runs, one can no longer rely on classical hyperparamter tuning techniques like grid search or bayesian optimization to choose optimal hyperparamters. This post explores the importance of various hyperparameters and how they interact with each other. In this post, we will explore how: Learning rate is by far the most important knob to tune Weight decay is not very sensitive Too little warmup steps hurts a lot. The amount of warmup steps required depends on the peak LR, as steep LR ramp-up hurts Large batches degrade fixed-token runs (due to fewer optimizer steps) Learning rate decay helps significantly. The specific shape of decay (lienar, cosine) does not matter as much as having any decay at all Hold peak LR x weight decay x optimizer steps constant after tuning, as this influences the total amount of decay Setup The context and architecture is largely driven from Stanford CS 312: Deep Learning Alche",
+      "date": "2026-12-15",
+      "topics": [
+        "machine-learning",
+        "transformers"
+      ]
+    },
+    {
+      "link": "https://fanpu.io/blog/2026/adamw-weights-are-an-ema-of-optimizer-updates/",
+      "title": "AdamW Weights Are an EMA of Optimizer Updates",
+      "description": "This is perhaps not surprising given the EMA-style updates for the momentum and second-moment buffers, but here we analyze it formally. Let \\(\\hat{m}_t, \\hat{v}_t\\) be the bias-corrected momentum and second raw moment estimates at timestep \\(t\\). We have Adam’s normalized step: \\[u_t = \\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t} + \\varepsilon}\\] The normalization by second moment statistics means that each coordinate in \\(u_t\\) has size around 1. Our weight update with decoupled weight decay is: \\[w_t = (1 - \\eta \\lambda) w_{t-1} - \\eta u_t\\] We can compare this update to the general form of the EMA of some sequence \\(q_t\\) over timescale \\(\\tau\\): \\[\\text{ema}_t = \\left(1 - \\frac{1}{\\tau}\\right) \\text{ema}_{t-1} + \\frac{1}{\\tau} q_t\\] We can recover the original by setting \\[\\frac{1}{\\tau} = \\eta \\lambda, \\qquad q_t = -\\frac{1}{\\lambda} u_t\\] Let’s try to unroll the recursion: \\[\\begin{align*} w_t &= \\left(1 - \\frac{1}{\\tau}\\right) w_{t-1} + \\frac{1}{\\tau} q_t \\\\ &= \\left(1 - \\frac{1}{\\tau}\\rig",
+      "date": "2026-11-23",
+      "topics": [
+        "llms",
+        "statistics"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "url": "https://notso.boringsql.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://boringsql.com/posts/auth-uid-cargo-cult/",
+      "title": "The (SELECT ...) in your RLS policy",
+      "description": "Row-Level Security isn't a feature most PostgreSQL users reach for every day. Personally I know only a handful of cases where it's used successfully. Because it's interesting and relatively niche, it attracts a fair bit of cargo-culting. One piece of advice shows up in both Supabase's RLS guide and Neon's RLS guide : wrap auth.uid() or current_setting() in (SELECT ...) so the planner turns it into an InitPlan and runs it once per statement instead of once per row. The advice comes from real query plans, though it's usually repeated without the conditions attached. Once an index covers tenant_id , the wrapper stops saving calls and starts hiding tenant skew from the planner. Continue reading on boringsql.com (7 min)",
+      "date": "2026-12-13",
+      "topics": [
+        "postgresql"
+      ]
+    },
+    {
+      "link": "https://boringsql.com/posts/how-postgresql-branching/",
+      "title": "One Postgres branch after another",
+      "description": "PostgreSQL 18 clones a 6 GB database in 212 milliseconds with file_copy_method = clone , but CREATE DATABASE refuses to run while even one idle session is connected to the source. So I patched the check out. Every clone came out fine, which proved less than it looked like. The check is really about writes: commit status lives in the cluster-wide pg_xact , so a transaction that commits after the copy shows up in the clone too. Copying a database that keeps writing takes the whole cluster, and a second Postgres that comes up through crash recovery. Running one per pull request is mostly about everything around the copy: 351 lines of scripts around a single zfs clone . Continue reading on boringsql.com (15 min)",
+      "date": "2026-12-06",
+      "topics": [
+        "postgresql"
+      ]
+    },
+    {
+      "link": "https://boringsql.com/posts/analyze-mostly-null-column/",
+      "title": "ANALYZE on a mostly-NULL column",
+      "description": "One production table is 172 GB and autovacuum analyzes it three times a day. Its n_distinct estimate for a column that is NULL in 99.8% of rows moves with every ANALYZE, and about four runs in ten call the column unique. Continue reading on boringsql.com (10 min)",
+      "date": "2026-11-26",
+      "topics": [
+        "database-tables"
+      ]
+    }
+  ]
+}

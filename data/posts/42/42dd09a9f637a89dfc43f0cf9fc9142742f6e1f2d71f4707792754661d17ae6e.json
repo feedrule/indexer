@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.synopse.info/?feed/atom",
+  "posts": [
+    {
+      "link": "https://blog.synopse.info?post/2026/12/17/When-Faster-JSON-Is-Not-About-JSON",
+      "title": "When Faster JSON Is Not About JSON",
+      "description": "When optimizing JSON serialization, the bottleneck may not be JSON serialization itself, but memory allocation. A recent discussion on our mORMot 2 GitHub repository led to some interesting refactoring of our low-level stream, text writer and HTTP server classes. As a result, we can now serve huge JSON responses more than twice as fast in the reported benchmark, with no change to our actual JSON serialization code. Where Is the Bottleneck? Our mORMot 2 JSON serialization is already pretty optimized, using RTTI, buffered writes and dedicated low-level routines. But when generating several MB of JSON, the resulting RawUtf8 string has to grow during serialization. Depending on the memory manager and the operating system, reallocating such a huge contiguous memory block may become expensive. In particular, under Linux, growing large memory blocks may involve a lot of mremap() system calls, with their associated virtual memory management overhead. This is what zen010101 identified when benc",
+      "date": "2026-12-17",
+      "topics": [
+        "json",
+        "serialization"
+      ]
+    },
+    {
+      "link": "https://blog.synopse.info?post/2026/12/01/JOP-in-Practice-Smart-Configuration-Files-and-EKON-30-Demos",
+      "title": "JOP in Practice: Smart Configuration Files and the EKON 30 Demos",
+      "description": "In the previous articles of this EKON 30 series, we introduced the JSON data model, its various representations, the native mORMot parser, and the motivation for our new jop tool. Let's now have a look at some actual source files, in particular the DHCP-shaped configuration example from the presentation. We have also put the ten little terminal demos into the mORMot 2 trunk, so anyone can reproduce the conversions and look at the resulting files. Sharing Definitions between DHCP Scopes In our sixth demo, a small definition file is shared by two DHCP scopes. Here is the actual common.def file: $$ # Local shared definitions for two scopes lease = 3600 dns = 192.168.50.1 gateway = 192.168.50.1 $$ And here is a shortened version of dhcp.hjson , retaining both scopes and the main pools: $$ include common.def $$ { \"file-name\": \"dhcp.leases\", \"scope\": [{ \"subnet-mask\": \"192.168.50.1/24\", \"default-gateway\": $(gateway), \"dns-servers\": $(dns), \"lease-time-seconds\": $(lease), \"main\": {\"min\":\"192.",
+      "date": "2026-12-02",
+      "topics": [
+        "json"
+      ]
+    },
+    {
+      "link": "https://blog.synopse.info?post/2026/12/01/JOP-Generating-Better-JSON-Configuration",
+      "title": "JOP: Generating Better JSON Configuration",
+      "description": "Configuration files usually start simple. Then we add several services, a few deployment environments, some nested arrays of settings... and end up maintaining almost identical files, with very little indication of what actually differs between them. This was the main motivation for the new jop tool introduced at EKON 30. Its job is not to define yet another configuration format, but to generate ordinary configuration files from more maintainable sources. JSON is a good target. It need not be the only input. Entering JOP In the land of IT there lived a tool whose name was jop. It feared complexity, shunned evil, and brought forth order from the chaos of JSON. (The Book of JOP - 1:1) Making JSON more readable, as we discussed in our first article , is one thing. Avoiding repetition in configuration files is another. For instance, several services may share the same default timeout, or several DHCP scopes the same DNS address and lease duration. We want those settings to be defined in on",
+      "date": "2026-12-02",
+      "topics": [
+        "json"
+      ]
+    }
+  ]
+}

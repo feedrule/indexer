@@ -1,0 +1,35 @@
+{
+  "url": "https://snehankekre.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://snehankekre.com/posts/biznet-dns-interception/",
+      "title": "Biznet forges DNS replies from Google, Cloudflare and the root servers",
+      "description": "On the evening of 17 December 2026 the internet at my house in Bali stopped working. The Wi-Fi was up and the fibre was up, but nothing would load. Mullvad worked, and so did a WireGuard tunnel to a VPS I rent, which told me the line was fine and something about DNS was broken. Fixing it took an hour. Working out why took the rest of the night, and the answer is bigger than my router. Biznet ( AS17451 ), my ISP and a major home broadband provider in Indonesia, answers plain DNS queries on UDP port 53 itself, whichever outside server they are addressed to. From my line I sent them to 20 different destinations: Google’s 8.8.8.8, Cloudflare’s 1.1.1.1, AdGuard, a root server, a Fastly web server, and an address reserved for documentation that exists nowhere on the internet. The same Biznet system answered every one, with the source address forged to look like the server I asked. Public RIPE Atlas data shows the same thing on every Biznet probe since the morning of 21 January 2025. The prac",
+      "date": "2026-12-18",
+      "topics": [
+        "dns",
+        "networking"
+      ]
+    },
+    {
+      "link": "https://snehankekre.com/posts/usb-stick-rescue-mac/",
+      "title": "Copying a USB stick that froze after 450 MB",
+      "description": "I had to get video off an 8 GB USB stick that a CCTV recorder had exported to. I plugged it into my MacBook through an adapter, and macOS said the disk was not readable. Once I got past that, every copy froze after a few hundred megabytes. This post covers what failed, the shell script that worked, and how I got the files out of the disk image afterwards. Tools: GNU ddrescue 1.30 and ffmpeg 9.1 from Homebrew, on macOS 15.7. Why macOS said the stick was not readable A disk starts with a partition table, a small list of the partitions on it. Each entry has a type code that says which file system to expect. This stick’s table said FAT32. $ diskutil list external /dev/disk4 (external, physical): #: TYPE NAME SIZE IDENTIFIER 0: FDisk_partition_scheme *8.1 GB disk4 1: DOS_FAT_32 8.1 GB disk4s1 macOS believed the label. A read-only mount failed. The read-only check ran the FAT checker, fsck_msdos , and it gave up. $ diskutil mount readOnly disk4s1 Volume on disk4s1 failed to mount $ diskutil",
+      "date": "2026-12-17",
+      "topics": [
+        "hard-drives",
+        "file-sizes",
+        "videos"
+      ]
+    },
+    {
+      "link": "https://snehankekre.com/posts/what-the-repair-shop-did-to-my-mac/",
+      "title": "The repair shop asked for an admin account on my Mac, so I checked what they did with it",
+      "description": "On the night of 9 December the screen on my MacBook Pro cracked. It is a 16-inch M3 Max, model A2991, and it is the laptop I work on, so I needed it back within a day or two. I messaged a repair shop near me in Kerobokan, Yoda Service, at 23:41. In the morning they replied that they had an original panel in stock. The bill came to IDR 13,950,000 for the display alone. They are not an Apple-authorised shop. At the counter they asked me to create a second account on the Mac, with administrator rights, “for diagnostics and display calibration”. I made one called test and handed the laptop over at about 10:30. I found that request suspicious. An admin account can install software that starts at boot, read every other account’s files with sudo , and turn on remote access. Display calibration on a replacement panel needs Apple’s tools, which third-party shops do not have, so “calibration” was the part of the explanation I believed least. I wanted to know what the account had been used for be",
+      "date": "2026-12-11",
+      "topics": [
+        "repair"
+      ]
+    }
+  ]
+}

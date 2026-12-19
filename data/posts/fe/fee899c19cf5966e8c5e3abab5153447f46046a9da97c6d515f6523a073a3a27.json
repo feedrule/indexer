@@ -1,0 +1,23 @@
+{
+  "url": "https://uplab.pro/feed/",
+  "posts": [
+    {
+      "link": "https://uplab.pro/2026/04/uniedc-painless-direct-connection-to-any-linux-edge-device/?utm_source=rss&utm_medium=rss&utm_campaign=uniedc-painless-direct-connection-to-any-linux-edge-device",
+      "title": "UniEDC: Painless direct connection to any Linux edge device",
+      "description": "Tired of carrying a router just to SSH into your device? Me too. If you work with edge devices like Nvidia Jetson, Raspberry Pi, or the new Nvidia Spark, you know the struggle. You want a fast, reliable connection to your laptop for development and debugging. Wi-Fi isn’t always convenient. Carrying a dedicated switch or router is bulky. My suggestion is quite simple: Laptop <-> USB-C Cable <-> USB-C to Ethernet Adapter <-> Ethernet to USB-C Adapter <-> Device . But then the software nightmare begins. Static IPs, DHCP servers, conflicting subnets, dnsmasq fighting with systemd-resolved … It’s a mess. I solved it once and for all. Meet UniEDC (Universal Ethernet Direct Connect) The obvious question: Why use a separate USB-C to Ethernet adapter on the Spark side? To avoid disrupting the current Ethernet connection and to be able to connect the Spark to a standard network at any time Use case This solution was actively used in several JetBrains demos. In particular, you can read my colleag",
+      "date": "2026-04-01"
+    },
+    {
+      "link": "https://uplab.pro/2025/02/raid-on-raspberry-pi-with-compute-blade/?utm_source=rss&utm_medium=rss&utm_campaign=raid-on-raspberry-pi-with-compute-blade",
+      "title": "Raid on Raspberry Pi with Compute Blade",
+      "description": "Goal: Use two NVMe drives in RAID 1 for the root filesystem \"/\" to increase reliability SD card (or eMMC) is used only for booting “ /boot/firmware “ 1. Install OS and Required Utilities • Install the OS on the SD card or eMMC • Start the system and wait for a full boot, shutdown • Install 2 NVMe disks via the Twins adapter on the Compute Blade, boot • Connect via SSH and execute: Bash Copy sudo apt update && sudo apt install -y mdadm initramfs-tools • ( Raspberry Pi CM5 optional) enable PCIe 3.0 in Advanced Options : Bash Copy sudo raspi-config 2. Create RAID 1 Make sure that both disks are available on the system: Bash Copy sudo fdisk -l | grep \" nvme \" There should be two lines like: Disk /dev/nvme0n1: xxx Disk /dev/nvme1n1: xxx or use command: Bash Copy lsblk -do NAME,TYPE,SIZE,MODEL Prepare NVMe Drives. Wipe drives if they were previously used: Bash Copy sudo wipefs -a /dev/nvme0n1 sudo wipefs -a /dev/nvme1n1 Create RAID 1. Note: if the disks are different sizes, the raid will mat",
+      "date": "2025-02-11"
+    },
+    {
+      "link": "https://uplab.pro/2024/12/compute-blade-auto-reboot-in-case-of-problems/?utm_source=rss&utm_medium=rss&utm_campaign=compute-blade-auto-reboot-in-case-of-problems",
+      "title": "Compute Blade Auto-Reboot in case of problems",
+      "description": "Not everyone knows that the Raspberry Pi CPU has a built-in Watchdog . It’s basically a time bomb that will reboot the CPU if its timer is not reset. And the operating system, in case of normal operation, sends a reset command every preset time interval. It’s just a great solution and surprisingly easy and flexible to customize. How to set up 0. Not a required step, can be fact-checked after. Check that the watchdog is available, this can be done with the command ls -la /dev/watchdog* crw------- 1 root root 10, 130 Dec 23 21:38 /dev/watchdog crw------- 1 root root 248, 0 Dec 23 21:38 /dev/watchdog0 If for some reason it’s not there, perhaps add this line to the end of /boot/firmware/config.txt : dtparamw=watchdog=on But in general, this was only relevant until the Raspberry Pi 2 1. Updating the system and installing watchdog daemon Execute in the terminal: sudo apt update sudo apt upgrade sudo apt install watchdog 2. Quick start Edit watchdog timer with command: sudo nano /etc/watchdog",
+      "date": "2024-12-24"
+    }
+  ]
+}

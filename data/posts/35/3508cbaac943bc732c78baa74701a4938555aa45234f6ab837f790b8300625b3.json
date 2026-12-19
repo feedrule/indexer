@@ -1,0 +1,34 @@
+{
+  "url": "https://www.jvt.me/kind/articles/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.jvt.me/posts/2026/12/17/sshd-host-keys/?utm_medium=rss&utm_source=rss",
+      "title": "Upgrading/regenerating your OpenSSH host keys",
+      "description": "If you're currently one of the folks who are currently working through the steps to find any P-256, ED25519 and Curve25519 GPG or SSH keys , you may be wanting to upgrade your OpenSSH servers' host keys, which may also be using older algorithms. What am I currently using? # List the keys available on the server: $ ls /etc/ssh/ssh_host_* -rw------- 1 root root 1381 Mar 11 2022 /etc/ssh/ssh_host_dsa_key -rw-r--r-- 1 root root 607 Mar 11 2022 /etc/ssh/ssh_host_dsa_key.pub -rw------- 1 root root 513 Mar 11 2022 /etc/ssh/ssh_host_ecdsa_key -rw-r--r-- 1 root root 179 Mar 11 2022 /etc/ssh/ssh_host_ecdsa_key.pub -rw------- 1 root root 411 Mar 11 2022 /etc/ssh/ssh_host_ed25519_key -rw-r--r-- 1 root root 99 Mar 11 2022 /etc/ssh/ssh_host_ed25519_key.pub -rw------- 1 root root 2602 Mar 11 2022 /etc/ssh/ssh_host_rsa_key -rw-r--r-- 1 root root 571 Mar 11 2022 /etc/ssh/ssh_host_rsa_key.pub Then: $ for f in /etc/ssh/*.pub; do ssh-keygen -l -f $f; done 1024 SHA256:3bEf8KAfk0BxdJhwxKlqZmL+ovfWUuGgFG8K4l",
+      "date": "2026-12-17",
+      "topics": [
+        "ssh"
+      ]
+    },
+    {
+      "link": "https://www.jvt.me/posts/2026/12/15/json-string-ruby/?utm_medium=rss&utm_source=rss",
+      "title": "Encoding/decoding text for a JSON string on the command-line (with Ruby)",
+      "description": "Every so often, I need to take a string like the following: > [!NOTE] > This is a notice, about something we're doing here. > > \"This is something quoted, which shouldn't be broken. > > Oh, and this is an `inline code snippet` . and convert it to a format that can be represented in a JSON string. Today, this was prompted while trying to add an announcement to folks' Mend-hosted Renovate PRs by amending the prHeader configuration for our users. After trying to get an incantation of jq working, I fell back to trusty Ruby. Encoding # Using the above example, of a multi-line string that contains 3 types of quotes: file.md > [!NOTE] > This is a notice, about something we're doing here. > > \"This is something quoted, which shouldn't be broken. > > Oh, and this is an `inline code snippet` . To convert this to a JSON string, we can use Ruby's String#inspect : $ cat file.md | ruby -e 'puts ARGF.read.inspect' # ^ print the printable string version of this input, with double quotes wrapped around",
+      "date": "2026-12-15",
+      "topics": [
+        "syntax",
+        "json",
+        "ruby"
+      ]
+    },
+    {
+      "link": "https://www.jvt.me/posts/2026/12/15/renovate-linkedin-version/?utm_medium=rss&utm_source=rss",
+      "title": "Using Renovate to update `LinkedIn-Version` headers",
+      "description": "🤖 This post includes some LLM-derived content 🤖 If you're working on integrating with LinkedIn's Marketing APIs - as I you may be if you're cross-posting your content to LinkedIn - you may find that you want to keep on top of updating the LinkedIn-Version header . While the API versions are generally supported for a full 12 months, if you're working on an API that's a little more \"build it once and leave it running for a while\", it might end up biting you when that API version is sunset and you hit an HTTP 426 with NONEXISTENT_VERSION . This should only really affect you if you're hand-rolling your HTTP calls, as using a first-party SDK should handle that for you. When you have a tool like Renovate to update versions, a lot of problems look like something it can manage for you. Let's say that we have a Go file like so: internal/linkedin/client.go package linkedin const apiVersion = \"202601\" How would we get Renovate to propose updates for it? Firstly, we need a Custom Regex Manager : r",
+      "date": "2026-12-15",
+      "topics": [
+        "linkedin"
+      ]
+    }
+  ]
+}

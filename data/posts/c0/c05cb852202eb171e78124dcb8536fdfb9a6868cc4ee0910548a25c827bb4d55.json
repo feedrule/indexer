@@ -1,0 +1,33 @@
+{
+  "url": "https://www.unix.dog/~yosh/blog/feed.atom",
+  "posts": [
+    {
+      "link": null,
+      "title": "mini observation: manual buffering is faster than getc_unlocked",
+      "description": "all the interfaces in ISO stdio.h are required to be thread-safe, including getc() . this means that every call to getc() locks the file, reads a character, then unlocks the file. this is quite slow, naturally. POSIX added the extension getc_unlocked() to address this. you manually lock and unlock the file before/after calling this function however many times. this function is in glibc, musl, bsd libc, etc. in theory, this means that getc_unlocked() is “as fast as you can get” while staying with mostly-portable C interfaces. it’s pulling directly from the buffer inside libc! alas, this is not the case. take this implementation of a “buffered reader” a la rust’s BufReader : bufreader.h #ifndef cutil_bufreader_h_INCLUDED #define cutil_bufreader_h_INCLUDED #include <stdio.h> #include <errno.h> typedef struct { FILE *_f; unsigned char *_buf; size_t _bufsiz; unsigned char *_bufend; unsigned char *_cur; int err; } BufReader; BufReader BufReader_create(char *path); void BufReader_destroy(BufR",
+      "date": "2026-12-17",
+      "topics": [
+        "buffers",
+        "c-programming"
+      ]
+    },
+    {
+      "link": null,
+      "title": "writing about pratt parsing so I remember it",
+      "description": "update 2026-10-29: this post seemed to have been posted on a few link aggregator sites, spawned some discussion, and got bookmarked by people. that’s scary! that’s more attention than I anticipated for this post, especially since I wrote it mainly for myself to come back to as a reference without too much expectation on making it in a “teaching” style. as such, I put on my Due Diligence Hat and overhauled this post to make it more pleasant to read. the high-level outline of it is still the same, and it’s not some complete university-level polished writing, but the details are a bit smoother to follow now & I relate it more to pratt’s original paper. if you’re interested in the more unfiltered brain dump post, it’s available on the wayback machine or my website repository . also, check out vinipsmaker’s site for more pratt parsing stuff :) I got bored and decided to start making a C compiler. of course, one of the requirements of this is parsing C expressions 1 . my only experiences wit",
+      "date": "2026-11-03",
+      "topics": [
+        "teaching"
+      ]
+    },
+    {
+      "link": null,
+      "title": "another fox friend yay",
+      "description": "this is a post about (mostly) ambient music. compared to the rest of my music library, I don’t have much ambient music. there’s not any real reason as to why; I just don’t seek it out often. I tend to prefer rolling bassdrums , shattered breaks , or crushed snares most of the time. they’re what provide the high-energy buzz I usually need to get through the day. that’s not to say I have zero ambient tracks, nor that I dislike ambient music—far from it. phwoa , for one, has been a part of my library since I have seriously gotten in to listening to music; its variance throughout the 50 minutes it takes up manifests as a careful journey through an alien garden. I’m saddened that I haven’t heard music for airports in an actual airport , for it makes such a place feel much more magical than it really is. growing up in suburbia made the industrial sound of the sprawling city is alive hit a bit too close to home for me, looking out the window to the motorway on rainy nights. and for good measu",
+      "date": "2026-11-01",
+      "topics": [
+        "music"
+      ]
+    }
+  ]
+}

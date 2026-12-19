@@ -1,0 +1,36 @@
+{
+  "url": "https://colinpaice.blog/feed/",
+  "posts": [
+    {
+      "link": "https://colinpaice.blog/2026/12/16/why-cant-i-see-a-private-key-in-a-keyring-and-whoops-ive-exposed-a-private-key/",
+      "title": "Why can’t I see a private key in a keyring? and whoops I’ve exposed a private key",
+      "description": "I wasted half a day trying to use a certificate (and its private key) to decrypt an IBM MQ AMS message. It kept saying there was no private certificate – but there was a private certificate! The one line answer Security developers have the dilemma of wanting to put out helpful messages, but not too helpful, in that the messages should not help someone trying to break into the system. The message saying there is no private certificate has two meanings. The certificate really does not have a private key. For example you extracted the public certificate, sent it to the back end, and imported it. There is a private key – for example you created the certificate on the same system you are running on, but you do not have access to it. My problem was I did not have access to it. What access do you need to see a private certificate? From the IBM documentation Applications can call the R_datalib callable service (IRRSDL00) to extract the private keys from certain certificates after they have acc",
+      "date": "2026-12-16",
+      "topics": [
+        "tls",
+        "security-keys"
+      ]
+    },
+    {
+      "link": "https://colinpaice.blog/2026/12/16/what-is-a-gskit-data-source-and-how-do-i-use-it/",
+      "title": "What is a GSKit data source, and how do I use it?",
+      "description": "I’ve been trying to use System SSL (GSKit) to validate some Systems SSL certificates. There is a API gsk_validate_certificate_mode() which you can use to verify a certificate against some certificate authority certificates. The documentation says data_sources : Specifies the data sources for CA certificates and revocation lists. The data sources are searched in the order they occur in the data source array, so trusted sources should be included before untrusted sources and local sources should be included before remote sources. but the documentation does not describe what a data source is. After some digging around in /usr/include/gskcms.h , I’ve found out. What is a data source? A data source is a source of certificates to be used for validation. There are many source types The handle of an open keyring A location in an LDAP data base A collection of trusted certificates A collection of untrusted certificates OCSP … The C structure for a data source is Type of source Location of sourc",
+      "date": "2026-12-16",
+      "topics": [
+        "tls",
+        "data"
+      ]
+    },
+    {
+      "link": "https://colinpaice.blog/2026/12/15/moving-to-a-quantum-safe-cryptography/",
+      "title": "Moving to a quantum safe cryptography",
+      "description": "In the news recently there were articles about how AI has solved the problem of how you easily determine the factors of a large (1000 + digits) number. Also there has been a steady drip of news about how quantum computers will soon be able to factorise large numbers. (It has been soon for a few years now). The one-liner solution is we should be moving to other cryptographic techniques which do not rely on factorising large numbers. I think this is wrong – we should have moved off these techniques years ago! The reason for this is the bad guys are making a copy of all TLS traffic, so soon, when the quantum computers can factorise large numbers, they will be able to read all this historical encrypted data. The cost of doing nothing is opening up your systems and data to bad guys, which is always bad news. It is usually more expensive than fixing it in the first place. It is hard to factorise a large number That is a true statement, but the wrong statement. The right question is how do I",
+      "date": "2026-12-15",
+      "topics": [
+        "post-quantum",
+        "ai-and-math",
+        "quantum"
+      ]
+    }
+  ]
+}

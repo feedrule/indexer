@@ -1,0 +1,34 @@
+{
+  "url": "https://cocomelonc.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://cocomelonc.github.io/malware/2026/12/16/malware-cryptography-50.html",
+      "title": "Malware and cryptography 50 - encrypt/decrypt payload with PRINCE. Simple C example.",
+      "description": "﷽ Hello, cybersecurity enthusiasts and white hackers! In part 49 , I used Paillier encryption and showed its homomorphic addition property. This time I use PRINCE, a lightweight 64-bit block cipher designed for low-latency hardware. I encrypt the usual x64 Meow-meow! MessageBox payload, decrypt it, compare every byte, and run the recovered payload through EnumDesktopsA , as in my earlier examples. PRINCE block cipher PRINCE encrypts a 64-bit block with a 128-bit key. I split the key into two 64-bit parts, k0 and k1 , and derive a third whitening key: \\[k_0' = ((k_0 \\gg 1) \\lor (k_0 \\ll 63)) \\oplus (k_0 \\gg 63).\\] The outer construction is: \\[E_{k_0,k_1}(P) = k_0' \\oplus \\operatorname{PRINCEcore}_{k_1}(P \\oplus k_0).\\] PRINCEcore has five forward rounds, a middle transformation, and five inverse rounds. Each forward round applies the 4-bit S-box to the sixteen nibbles, the linear layer M , and the round key and constant. The middle transformation uses S , M' , and S^{-1} . The last five",
+      "date": "2026-12-16",
+      "topics": [
+        "cryptography",
+        "binary-encoding"
+      ]
+    },
+    {
+      "link": "https://cocomelonc.github.io/malware/2026/12/06/malware-cryptography-49.html",
+      "title": "Malware and cryptography 49 - encrypt/decrypt payload with Paillier. Simple C example.",
+      "description": "﷽ Hello, cybersecurity enthusiasts and white hackers! In part 48 , I used the Number Theoretic Transform to transform and restore the payload. This time I use Paillier, a public-key encryption scheme with an interesting property: two ciphertexts can be multiplied to produce an encryption of the sum of their plaintexts. I encrypt the usual x64 Meow-meow! MessageBox payload byte by byte, decrypt it, and run the recovered payload in the Windows “malware”. Paillier cryptosystem Paillier’s public key is n and g ; the private key contains lambda and mu . The original scheme is described in Public-Key Cryptosystems Based on Composite Degree Residuosity Classes . For this small example, I use the simple primes p = 17 and q = 19 : \\[n = pq = 323, \\qquad n^2 = 104329.\\] The private exponent is: \\[\\lambda = \\operatorname{lcm}(p-1,q-1) = \\operatorname{lcm}(16,18) = 144.\\] I choose g = n + 1 = 324 . Define: \\[L(u) = \\frac{u-1}{n}.\\] For these parameters: \\[L(g^\\lambda \\bmod n^2) = 144, \\qquad \\mu =",
+      "date": "2026-12-06",
+      "topics": [
+        "cryptography"
+      ]
+    },
+    {
+      "link": "https://cocomelonc.github.io/malware/2026/11/30/malware-cryptography-48.html",
+      "title": "Malware and cryptography 48 - transform and recover payload via Number Theoretic Transform. Simple C example.",
+      "description": "﷽ Hello, cybersecurity enthusiasts and white hackers! In the previous part 47 , I encrypted and decrypted payload with Trivium. As usual, exploring various crypto algorithms and transformations, I decided to check what would happen if we apply another trick to encrypt/decrypt the payload. I apply the Number Theoretic Transform (NTT) to the same 313 bytes. Number Theoretic Transform The NTT is a discrete Fourier transform over a finite field. It replaces complex arithmetic with integer arithmetic modulo a prime number. That makes the forward and inverse calculations exact: there are no floating-point coefficients to round. For a block of N values and a primitive N th root of unity \\(\\omega\\) modulo \\(p\\), the forward transform is: \\[X_k = \\sum_{j=0}^{N-1} x_j \\omega^{jk} \\pmod p.\\] The inverse transform is: \\[x_j = N^{-1} \\sum_{k=0}^{N-1} X_k \\omega^{-jk} \\pmod p.\\] I use \\(N=256\\), \\(p=257\\) and \\(\\omega=3\\). The value 3 has order 256 modulo 257 : \\(3^{256} \\equiv 1 \\pmod{257}\\) and \\(",
+      "date": "2026-11-30",
+      "topics": [
+        "cryptography",
+        "fourier-transforms"
+      ]
+    }
+  ]
+}

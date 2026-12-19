@@ -1,0 +1,23 @@
+{
+  "url": "https://subalpine-blog.fly.dev/rss/",
+  "posts": [
+    {
+      "link": "https://subalpinecircuits.com/feature-complete-firmware/",
+      "title": "Feature complete firmware!",
+      "description": "Happy holidays and happy almost 2026! It's been a while since my last update, but things are progressing. The firmware is now essentially feature complete - not complete complete, there are still bugs to be fixed and rough edges to sand down - but all of the major pieces are there. I've been adding a lot the past few months and think I've got a pretty solid feature set for launch, with plenty of room for improvement and further feature development via firmware updates. Some recent additions: MIDI clock sync for the LFO. This one was quite a lot of work, and isn't perfect yet - I actually plan to do a post just on this topic, as it's pretty interesting. What I've got working will be sufficient for release, but there's a lot more to be done in the future to really nail it down. I take back all of the bad words I've said about other gear I have that has MIDI clock sync issues. Every onboard oscillator is now available for use as an LFO, including the 8-step wavetable! This, combined with",
+      "date": "2025-12-31"
+    },
+    {
+      "link": "https://subalpinecircuits.com/waveform-display-aka-oscilloscope/",
+      "title": "Live waveform display (aka oscilloscope)",
+      "description": "One of the nice things about building a digital synthesizer is that everything is just code. My code is responsible for generating a series of integers that my DAC turns into audio, but I can do a lot of other things along the way as long as I can deliver those integers to the DAC in time (or a buffer underrun will occur, something that used to be a common occurrence making computer music). For example, I wanted to generate a realtime oscilloscope view of the waveform being generated. The final result looks pretty good: 0:00 / 0:03 1× Resonant filter makes for neat shapes Building a single cycle oscilloscope on its own would be a challenge - a general purpose scope has to be able to determine the frequency of an incoming signal in realtime, and if it contains many frequencies, which does it pick? If you've ever had to fiddle with the tracking on a bench scope you'll know what I mean. In my case however, I'm the one generating all of those samples. I know exactly when a cycle starts and",
+      "date": "2025-06-03"
+    },
+    {
+      "link": "https://subalpinecircuits.com/ssd1306-and-font-rendering/",
+      "title": "SSD1306 display drivers and font rendering",
+      "description": "When I first started implementing the SSD1306 OLED on my prototype, I grabbed the quickest and easiest to implement driver I could find - a driver Espressif shipped as part of ESP-BSP that has since been removed. It worked great, updated the screen at about 40 hz, and was very light on resources. However, it only supports a single font, and isn't set up easily to support adding others without doing a fair amount of work to get each glyph into a specific format of C array. I wanted to add a different font, so I started looking around at other options. That driver is no longer supported, and Espressif has replaced it with a lower level driver that doesn't actually support any fonts, just direct bitmap drawing. The recommendation is now to use LVGL , a fully featured graphics stack that has widgets, buttons, all sorts of things. So I went about implementing LVGL, which - sure enough - has good support for adding your own fonts, but can't hit more than about 18 - 20 hz on the ESP32 (runnin",
+      "date": "2025-04-14"
+    }
+  ]
+}

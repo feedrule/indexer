@@ -1,0 +1,23 @@
+{
+  "url": "https://research.swtch.com/feed.atom",
+  "posts": [
+    {
+      "link": "https://research.swtch.com/fp-proof",
+      "title": "Fast Unrounded Scaling: Proof by Ivy",
+      "description": "My post “ Floating-Point Printing and Parsing Can Be Simple And Fast ” depends on fast unrounded scaling, defined as: ⟨ x ⟩ = ⌊ 2 x ⌋ || ( 2 x ≠ ⌊ 2 x ⌋ ) uscale ( x , e , p ) = ⟨ x · 2 e · 10 p ⟩ The unrounded form of x ∈ ℝ , ⟨ x ⟩ , is the integer value of ⌊ x ⌋ concatenated with two more bits: first, the “½ bit” from the binary representation of x (the bit representing 2 − 1 ; 1 if x − ⌊ x ⌋ ≥ ½ ; or equivalently, ⌊ 2 x ⌋ mod 2 ); and second, a “sticky bit” that is 1 if any bits beyond the ½ bit were 1. These are all equivalent definitions, using the convention that a boolean condition is 1 for true, 0 for false: ⟨ x ⟩ = ⌊ x ⌋ || ( x − ⌊ x ⌋ ≥ ½ ) || ( x − ⌊ x ⌋ ∉ 0 , ½ ) (‘ || ’ is bit concatenation) = ⌊ x ⌋ || ( x − ⌊ x ⌋ ≥ ½ ) || ( 2 x ≠ ⌊ 2 x ⌋ ) = ⌊ 2 x ⌋ || ( 2 x ≠ ⌊ 2 x ⌋ ) = ⌊ 4 x ⌋ | ( 2 x ≠ ⌊ 2 x ⌋ ) (‘ | ’ is bitwise OR) = ⌊ 4 x ⌋ | ( 4 x ≠ ⌊ 4 x ⌋ ) The uscale operation computes the unrounded form of x · 2 e · 10 p , so it needs to compute the integer ⌊ 2 · x · 2 e · 10",
+      "date": "2026-01-19"
+    },
+    {
+      "link": "https://research.swtch.com/fp",
+      "title": "Floating-Point Printing and Parsing Can Be Simple And Fast",
+      "description": "Introduction A floating point number f has the form f = m · 2 e where m is called the mantissa and e is a signed integer exponent . We like to read numbers scaled by powers of ten, not two, so computers need algorithms to convert binary floating-point to and from decimal text. My 2011 post “ Floating Point to Decimal Conversion is Easy ” argued that these conversions can be simple as long as you don’t care about them being fast. But I was wrong: fast converters can be simple too, and this post shows how. The main idea of this post is to implement fast unrounded scaling , which computes an approximation to x · 2 e · 10 p , often in a single 64-bit multiplication. On that foundation we can build nearly trivial printing and parsing algorithms that run very fast. In fact, the printing algorithms run faster than all other known algorithms, including Dragon4 [ 43 ], Grisu3 [ 33 ], Errol3 [ 4 ], Ryū [ 2 ], Ryū Printf [ 3 ], Schubfach [ 13 ], and Dragonbox [ 19 ], and the parsing algorithm run",
+      "date": "2026-01-19"
+    },
+    {
+      "link": "https://research.swtch.com/fp-knuth",
+      "title": "Pulling a New Proof from Knuth’s Fixed-Point Printer",
+      "description": "Introduction Donald Knuth wrote his 1989 paper “A Simple Program Whose Proof Isn’t” as part of a tribute to Edsger Dijkstra on the occasion of Dijkstra’s 60th birthday. Today’s post is a reply to Knuth’s paper on the occasion of Knuth’s 88th birthday. In his paper, Knuth posed the problem of converting 16-bit fixed-point binary fractions to decimal fractions, aiming for the shortest decimal that converts back to the original 16-bit binary fraction. Knuth gives a program named P2 that leaves digits in the array d and a digit count in k : P2 : j := 0; s := 10 * n + 5; t := 10; repeat if t > 65536 then s := s + 32768 − ( t div 2); j := j + 1; d [ j ] = s div 65536; s := 10 * ( s mod 65536); t := 10 * t ; until s ≤ t ; k := j . Knuth’s goal was to prove P2 correct without exhaustive testing, and he did, but he didn’t consider the proof ‘simple’. (Since there are only a small finite number of inputs, Knuth notes that this problem is a counterexample to Djikstra’s remark that “testing can re",
+      "date": "2026-01-10"
+    }
+  ]
+}

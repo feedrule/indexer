@@ -1,0 +1,24 @@
+{
+  "url": "https://swdunlop.dev/notes/atom.xml",
+  "posts": [
+    {
+      "link": "https://swdunlop.dev/notes/xreal-aura-and-android-xr/",
+      "title": "A Barely Accurate Review of Xreal Aura and Android XR",
+      "description": "First, context -- I have three modalities of work, in order of priority: Working at the desk -- I'm doing something heavy in production, or I need to turn my camera on. Working in the lounger -- I'm doing something that needs the thinking, and I want a comfy sunny spot. Working in public -- I made the mistake of leaving my house and I am paying a price. The nature of my work is almost always bouncing between four windows: My journal -- That's Metis , which is just another note taking system, except this one is mine. ( applicable xkcd ) A terminal -- Usually Ghostty at the desk, but anywhere else, that's Skytty . A browser -- Cat GIFs magically appear. Slack -- Where my coworkers exist to torment me with odd questions, like \"is a delta query just event sourcing\" or \"is there pre-quantum cryptography?\" At my desk, I'm a screen queen, with a massive ultrawide that annoys me because it wants to be a Smart TV. But everywhere else, I use some sort of VR, AR or XR, because a laptop just doesn",
+      "date": "2026-12-13",
+      "topics": []
+    },
+    {
+      "link": "https://swdunlop.dev/notes/how-i-sqlite-sometimes/",
+      "title": "How I SQLite Sometimes",
+      "description": "WAL mode and Litestream backups are the easy part of running SQLite in a single-binary Go web service. Most of the real work is in the glue around them: cross-process checkpoint locks, pool deadlocks, nested transactions, schema evolution, and keeping live SSE clients in sync with commits. These patterns use zombiezen.com/go/sqlite . It runs pure-Go modernc.org/sqlite underneath, so CGO_ENABLED=0 cross-compiles cleanly for single-binary deploys , while avoiding database/sql 's pooling quirks and sql.Null* boilerplate. Split the Writer and the Readers In WAL mode, readers do not block the writer and the writer does not block readers. Splitting them explicitly keeps reads from queuing behind writes and keeps concurrent writes from contending on locks: One mutex-guarded read-write *sqlite.Conn for all mutations. One bounded read-only *sqlitex.Pool ( OpenReadOnly | OpenWAL ) for concurrent reads. Even with an in-process sync.Mutex serializing every write, you can still hit SQLITE_BUSY when",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://swdunlop.dev/notes/static-git-sites-s3-cloudfront/",
+      "title": "Publishing Private Git Repos as Zero-JS, Bot-Safe Static Sites on S3 + CloudFront",
+      "description": "Running a live git forge (Gitea, Forgejo, cgit) on the public internet has become a bot-absorption problem: AI crawlers walk every commit, diff, blame, and archive URL until the server melts. If your repos are mostly read-only publications, exporting each repo's HEAD into a zero-JS static tree on S3 + CloudFront gives you an immutable, pennies-a-month host with a strictly bounded crawl surface. This is the architecture behind githead and this site. 1. Bound the Crawl Surface at Build Time Export one ref ( HEAD ) per project—no commit history pages, no diff views, no dynamic archive endpoints: 1× file count instead of commits × files : Every page is static HTML pre-rendered with syntax highlighting at build time. Deterministic archives for cheap S3 syncs : Generate the downloadable .tar.gz and .zip bundles in lexicographical file order with every entry's mtime pinned to the commit timestamp (and zero gzip header mtime). Rebuilding an unchanged repo produces byte-identical archives so aw",
+      "date": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "url": "https://www.better-simple.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.better-simple.com/django/2026/12/16/race-conditions-concurrent-edits/",
+      "title": "Django Race Conditions: Handling concurrent edits",
+      "description": "This is the third post in a series on handling race conditions in Django . This edition centers on concurrent edits to the same instance. It’s similar to Haki Benita’s post “How to Manage Concurrency in Django Models” , but from a slightly different perspective. As with the previous posts, this assumes we’re using PostgreSQL for our database. The common data model is the same, with a few fields added for this post: from django.db import models class Organization ( models . Model ): name = models . CharField ( max_length = 200 ) slug = models . SlugField ( unique = True ) class Project ( models . Model ): organization = models . ForeignKey ( Organization , related_name = \" projects \" , on_delete = models . CASCADE ) name = models . CharField ( max_length = 200 ) slug = models . SlugField () # New fields below seats = models . PositiveIntegerField ( default = 3 ) visibility = models . CharField ( max_length = 10 , choices = [( \" private \" , \" Private \" ), ( \" public \" , \" Public \" )], de",
+      "date": "2026-12-16",
+      "topics": [
+        "django",
+        "data-duplication",
+        "concurrency"
+      ]
+    },
+    {
+      "link": "https://www.better-simple.com/django/2026/12/03/run-for-the-board/",
+      "title": "Run for the DSF Board!",
+      "description": "A couple of months ago I wrote an article encouraging people to start thinking about running for the Steering Council . This one is about running for the DSF board. The deadline to apply has been moved out four days to December 7th, 2026, Anywhere on Earth . If you’re on the fence, I’d rather see you run than not. You can apply here and read more about the announcement here . How to prepare your nomination statement You want your nomination statement to do a few things: Present your credentials Share your vision for the future Provide a plan to achieve those goals Credentials There are no prerequisites to nominate yourself for the board. If you’re interested, please do apply ! That said, there are several facets to the DSF Board. It’s a US nonprofit. There are certain legal and bureaucratic aspects to that which don’t always overlap with software engineering. If you have skills that mean you can help operate a nonprofit, please state that. For example, a person who has experience doing",
+      "date": "2026-12-03",
+      "topics": [
+        "applications",
+        "elections"
+      ]
+    },
+    {
+      "link": "https://www.better-simple.com/django/2026/12/02/race-conditions-business-constraints/",
+      "title": "Django Race Conditions: Enforcing business constraints",
+      "description": "This is the second post in a series on handling race conditions in Django . This edition centers on race conditions around your business logic. As with the first post, this assumes we’re using PostgreSQL for our database, and the common data model we’ll be using is: class Organization ( models . Model ): name = models . CharField ( max_length = 200 ) slug = models . SlugField ( unique = True ) class Project ( models . Model ): organization = models . ForeignKey ( Organization , related_name = \" projects \" , on_delete = models . CASCADE ) name = models . CharField ( max_length = 200 ) slug = models . SlugField () class Meta : constraints = [ models . UniqueConstraint ( fields = [ \" organization \" , \" slug \" ], name = \" unique_project_slug_per_org \" , ), ] Enforcing business constraints At some point your web application is going to need to enforce some business constraints. A simple one could be that an organization can’t have more than three projects (or maybe they need to pay $ to hav",
+      "date": "2026-12-02",
+      "topics": [
+        "django",
+        "ruby-on-rails"
+      ]
+    }
+  ]
+}

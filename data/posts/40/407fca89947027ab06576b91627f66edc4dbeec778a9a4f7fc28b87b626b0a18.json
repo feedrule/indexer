@@ -1,0 +1,23 @@
+{
+  "url": "https://ae1020.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://ae1020.github.io/ai-writing-when-to-stop/",
+      "title": "AI-Assisted Technical Writing: When To Stop",
+      "description": "I had a comment in a C++ codebase explaining why a particular cast was written the way it was. The comment kept growing… and eventually it was longer than the code it was documenting. So I did what seems like the obvious modern move: I asked Claude.ai to turn it into a blog post I could link to instead, and pulled the explanation out of the code entirely. I’d have thought that would have been the end of it. It wasn’t. I showed the draft to Google Gemini for review. It found a real problem: not a style nitpick, an actual technical error. And Gemini proposed a fix. But when I tried the fix, it didn’t compile. Which meant my original comment, the one I’d been confidently maintaining across code reviews for who knows how long, had been wrong the whole time. Nobody had caught it because nobody had actually tried to compile the counterexample. So the article went back to the drawing board. Then I showed that version to more AIs: Perplexity.ai, ChatGPT, Microsoft CoPilot… and the article star",
+      "date": "2026-07-18"
+    },
+    {
+      "link": "https://ae1020.github.io/implicit-cast-vs-waypoint-cast/",
+      "title": "Implicit Casts vs the (maybe `(void*)`) Waypoint Cast",
+      "description": "This is my first piece of AI-assisted technical writing. Rather than talk here about giving credit to which-LLM-did-what (and date the C++ content itself to the AI boom of 202X) I put some thoughts in another article: https://ae1020.github.io/ai-writing-when-to-stop/ I found myself having to explain why I kept writing (T*)(void*)ptr in a C++ library. I was convinced the (void*) hop was a deliberate trick — a way to force a conversion through the “correct” path instead of an accidental wrong one. I wrote up why I thought it worked. Then, while getting the writeup reviewed, it became clear the trick doesn’t work in general: it can silently reproduce the exact pointer-corruption bug it was supposed to avoid. So I replaced it with a cleaner-looking implicit_cast<T>() helper that sidesteps the problem by construction, and thought I could move on. Then I tried rebuilding the actual library the idiom came from, and it didn’t compile — not “silently wrong,” a hard compiler error. My codebase’s",
+      "date": "2026-07-17"
+    },
+    {
+      "link": "https://ae1020.github.io/code-completion-with-caps-lock/",
+      "title": "Code Completion With CAPS-LOCK (not Tab!)",
+      "description": "The overloading of the Tab key to mean “indent” and “complete code” has always been pretty horrible. Now it’s intolerable: suggestions from AI come out of the blue at any moment, and can hijack what would have been an indent nanoseconds before. The Tab key becomes completely unreliable in function. This infuriated me enough to do something about it. I decided to turn Caps Lock into an actually useful key. It isn’t too hard to do… if you know what to do. Here’s a handy guide for how to do it in a way that is consistent across Windows, macOS, and Linux! (If using VSCode, see extra notes at the bottom regarding the keymapping.) WINDOWS: PowerToys Keyboard Manager VSCode is actually able to map the Caps Lock key to completion without any special tools… BUT… it won’t stop the key from toggling the capitalization state. If your Caps Lock has a light it will go on and off, and each time you do a completion it will toggle the casing. So use Microsoft PowerToys (it’s open source!), specifically",
+      "date": "2025-07-07"
+    }
+  ]
+}

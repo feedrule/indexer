@@ -1,0 +1,33 @@
+{
+  "url": "https://alinush.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://alinush.github.io//sbx-mount",
+      "title": "Mounting a directory in a running Docker sandbox",
+      "description": "tl;dr: Use sbx mount to bind-mount a host directory into an already-running Docker sandbox, without recreating it. sbx mount does not show up in the top-level sbx --help , which makes it easy to miss, but it does mount a host directory into a running sandbox, given its name 1 : sbx mount my-sandbox /path/on/host:/path/in/sandbox The mount is read-write by default, but you can append :ro for read-only access: sbx mount my-sandbox /path/on/host:/path/in/sandbox:ro You can omit :/path/in/sandbox to mount the directory at the same path inside the sandbox as on the host. Mounts persist across sbx stop and restarts. To find your sandbox’s name, run sbx ls on the host, or echo $SANDBOX_NAME inside the sandbox. ↩",
+      "date": "2026-12-10",
+      "topics": [
+        "docker"
+      ]
+    },
+    {
+      "link": "https://alinush.github.io//bip-32",
+      "title": "BIP-32: everything you wanted to know, but were afraid to ask",
+      "description": "tl;dr: BIP-32 1 proposes a mechanism to derive a tree of key pairs from a secret seed. Key pairs are derived deterministically from their parent in the tree. Every key pair is identified by its unique (derivation) path in the tree. The nicest feature: a so-called “extended” public key at any node in this tree can be given to a semi-trusted party, who cannot spend any funds, but can use it to derive the public keys of its (so-called non-hardened ) children. This is very useful for deriving “pay me” addresses without the need to manage a private key. Unfortunately, whenever I read BIP-32, I want to put a bullet through my head. I am writing this post so I never have to. $ \\def\\hmac{\\mathsf{HMAC\\text{-}SHA512}} \\def\\k{\\myyellow{k}} \\def\\K{\\myblue{K}} \\def\\ckdPrivNonHard{\\myyellow{\\mathsf{ckdPriv}}_\\mathsf{bip\\text{-}32}^{\\myorange{\\mathsf{nonHard}}}} \\def\\ckdPubNonHard{\\myblue{\\mathsf{ckdPub}}_\\mathsf{bip\\text{-}32}^{\\myorange{\\mathsf{nonHard}}}} \\def\\ckdPrivHard{\\myyellow{\\mathsf{ckdPriv",
+      "date": "2026-12-04",
+      "topics": [
+        "public-key-crypto",
+        "security"
+      ]
+    },
+    {
+      "link": "https://alinush.github.io//tee",
+      "title": "It’s time to talk about TEEs",
+      "description": "$ $ This post surveys some concerning attacks on TEEs. The goal is to persuade you to re-consider how you deploy TEE-based applications, if you should deploy them at all. Trusted hardware companies (Intel, AMD, etc.) mainly compete on performance, functionality and (one hopes) developer-friendliness. They may try to compete on security, but this is hard, in my opinion: there’s always someone else who can (mis)claim more security and such claims are hard to adjudicate by the market. Furthermore, the complexity of modern CPU architectures, the pervasiveness of side-channels and the centralization of attestation services all make TEE security claims tenuous. In any case, (some of) the TEE attacks follow below. Bugs in the enclave code Enclaves are meant to protect secrets and integrity of computation from the environment (e.g., host OS, or even the physical environment). But even if the enclave platform is secure, bugs in the code running in the enclave can lead to disaster. Signal’s cont",
+      "date": "2026-10-11",
+      "topics": [
+        "security"
+      ]
+    }
+  ]
+}

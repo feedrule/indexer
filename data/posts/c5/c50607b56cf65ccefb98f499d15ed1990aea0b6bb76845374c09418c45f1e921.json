@@ -1,0 +1,32 @@
+{
+  "url": "https://vivianvoss.net/feed",
+  "posts": [
+    {
+      "link": "https://vivianvoss.net/blog/firewall-way-in",
+      "title": "The Firewall Is the Way In",
+      "description": "Own count in the CISA Known Exploited Vulnerabilities catalogue, version 2026.12.16 with 1,850 entries, read on 17 December 2026: of 366 entries added in 2026, 61 concern edge security devices such as firewalls, VPN and mail-security gateways, application delivery controllers, SD-WAN and their management consoles; Cisco 19, Fortinet 9, Citrix 6, Check Point and SonicWall 5 each, F5, Palo Alto Networks and Ivanti 4 each; 35 of the 61 describe the attacker as unauthenticated, and the flaws sit in login portals, SSL VPNs, SAML modules, consoles and sandboxes rather than in the packet filter. On 10 December 2026 the city of Halle took public services offline after a BSI warning on F5 BIG-IP APM. Citrix NetScaler 13.1 built on 23 November 2022 reports FreeBSD 11.4, whose support ended on 30 September 2021. FreeBSD has shipped pf in the base system since 5.2 in 2004 and WireGuard as wg since 13.2; WireGuard does not respond to unauthorised clients. FreeBSD base, pf and WireGuard have no entr",
+      "date": "2026-12-17",
+      "topics": [
+        "firewalls",
+        "security-vulnerabilities"
+      ]
+    },
+    {
+      "link": "https://vivianvoss.net/blog/zfs-btrfs",
+      "title": "ZFS Does What Btrfs Still Cannot",
+      "description": "Btrfs was begun at Oracle in 2007 and merged in Linux 2.6.29 in March 2009 because ZFS, under the CDDL, is held incompatible with the GPLv2 kernel. Its own documentation lists RAID56 as unstable, btrfs(5) says it should not be used in production and that metadata must not use raid5 or raid6; Linux 7.4 has no native Btrfs encryption, the fscrypt series reached v7 in May 2026 without RAID5/6 and without send, so encrypted Btrfs sits on LUKS. The mount option nodatacow implies nodatasum, and in the kernel source btrfs_inherit_iflags() in inode.c and the NOCOW path in ioctl.c set NODATASUM on files in a no-copy-on-write directory, which libvirt since 6.6.0 sets on image directories on Btrfs. On FreeBSD, where ZFS has been in the base system since 2008, an own probe on 16 December 2026 on FreeBSD 15.1-RELEASE-p3 with OpenZFS 2.4.2 used a throwaway pool of two 1 GB files: zfs send -w wrote an encrypted dataset with its key unloaded as 33,656,772 bytes in which a marker string occurred 0 time",
+      "date": "2026-12-16",
+      "topics": [
+        "btrfs",
+        "zfs"
+      ]
+    },
+    {
+      "link": "https://vivianvoss.net/blog/login-conf",
+      "title": "login.conf Reaches Every Daemon",
+      "description": "On Linux, /etc/security/limits.conf is read by pam_limits, which sets limits for user sessions only: console, SSH and su. Services started by systemd open no session and take DefaultLimitNOFILE from system.conf, 1024 soft and 524288 hard since systemd 240 (December 2018), or LimitNOFILE= from their unit; MariaDB ships LimitNOFILE=32768, and systemd.exec(5) now advises against the setting and asks programs to raise their soft limit themselves, as Go since 1.19 and nginx with worker_rlimit_nofile do. The soft 1024 protects programs that use select(), whose bitmap holds 1024 descriptors. FreeBSD keeps limits in /etc/login.conf, a database of login classes read through setusercontext(3) by login, su, sshd and cron, and by rc.subr, which wraps every daemon start in limits -C with the class daemon or the class named in _login_class. The shipped class default sets openfiles to unlimited, which means kern.maxfilesperproc. An own probe on 15 December 2026 on FreeBSD 15.1-RELEASE-p3 with 64 GiB:",
+      "date": "2026-12-15",
+      "topics": []
+    }
+  ]
+}

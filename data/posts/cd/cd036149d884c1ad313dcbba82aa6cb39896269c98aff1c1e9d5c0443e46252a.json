@@ -1,0 +1,33 @@
+{
+  "url": "https://matthewbrown.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://matthewbrown.io/2026/12/13/http3-over-tailcat",
+      "title": "Building an agent harness with Tailcat, QUIC and HTTP/3",
+      "description": "I'm building an agent harness called Yak to experiment with selective compaction/retrieval, human handoff, event-driven execution and durability. I've borrowed ideas from Pi , Hermes , Paseo and Superlogical's Rex . I want to run the agent at home, talk to it from my phone and have it run commands on my laptop, without exposing an API to the internet. What connects to what? As far as the HTTP API is concerned, a computer the agent can run tools on is also a client. Say I have 2 TUIs open on my laptop and I'm also running tools on it. Rather than establish 3 separate connections, the TUIs and the runner all connect to yak link via a Unix socket. yak link maintains a single HTTP/3 connection to the server for that pairing. A desktop client could use the same socket. A mobile client would establish its own connection. The setup would look something like this: Laptop TUI 1 ──┐ TUI 2 ──┤ Desktop ──┼── yak link ── HTTP/3 ──┐ Runner ──┘ │ │ Another computer │ Runner ────── yak link ── HTTP/3",
+      "date": "2026-12-13",
+      "topics": [
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://matthewbrown.io/2026/08/31/focaccia",
+      "title": "Focaccia notes",
+      "description": "Base recipe is Emma Fontanella's no-knead focaccia . Timings and materials subject to iterations: The dough 560g bread flour (good high protein stuff. I use caputo) 470g lukewarm water (84%) 11g salt (2%) 7g dried yeast, active or instant (1.25%) 1 tbsp olive oil, plus a lot more for the tray A very high hydration dough. Method Whisk the water, salt, oil and yeast together. Add the flour, mix with a spatula until there's no dry flour left. Cover, 30 min. Stretch and fold: pull one side up and over to the opposite side, turn the bowl a quarter, repeat four times. Cover, 30 min. Do this three more times. Cover and into the fridge overnight, up to 48 hours. Oil the tray, greased well up the sides. One last stretch and fold, lower the dough in, drizzle with oil. Proof until fluffy and bubbly. More oil (yay). Oiled hands, push your fingers all the way to the bottom of the tray, jiggling as you go so the dough spreads to the corners. Toppings on, more oil. 200C fan, 20-25 min, until the top",
+      "date": "2026-08-31",
+      "topics": [
+        "baking",
+        "recipes"
+      ]
+    },
+    {
+      "link": "https://matthewbrown.io/2026/02/03/fastapi-session-dependency-injection",
+      "title": "FastAPI database session dependency injection considered harmful",
+      "description": "The common FastAPI pattern of injecting a database session via Depends() creates a long-lived session that spans the entire request lifecycle. This causes subtle bugs. The pattern def get_db(): db = SessionLocal() try: yield db finally: db.close() @app.get(\"/users/{user_id}\") def get_user(user_id: int, db: Session = Depends(get_db)): return db.query(User).filter(User.id == user_id).first() The problems Stale reads. SQLAlchemy's identity map caches objects. If you read a user early in the request, then call an external service that modifies that user, subsequent reads return stale cached data. @app.post(\"/process\") def process(db: Session = Depends(get_db)): user = db.query(User).get(1) # cached external_service.update_user(1) # modifies user in another transaction user = db.query(User).get(1) # still returns cached version Memory accumulation. Every object loaded stays in the session's identity map. Long-running requests that process many records accumulate memory. Background tasks inh",
+      "date": "2026-02-03",
+      "topics": [
+        "dependency-injection"
+      ]
+    }
+  ]
+}

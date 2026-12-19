@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.dhsdevelopments.com/feed/",
+  "posts": [
+    {
+      "link": "https://blog.dhsdevelopments.com/variable-scope?pk_campaign=rss-feed",
+      "title": "Variable scope",
+      "description": "Here's an interesting language design problem. When compiling Kap code, whenever you reference a variable that does not exist that variable ends up being locally declared in the scope where it was seen. Foo ⇐ { a ← 1 ⍝ a is declared as local in the function Foo a+2 } Foo 0 3 a Error at: 8:5: Variable not assigned: default:a Now, let's do the following: a ← 10 Foo ⇐ { a ← 1 ⍝ a now refers to the root level instance a+2 } Foo 0 3 a 1 This is all fine for statically compiled code, but Kap is an interactive environment. As such, the code gets recompiled all the time, interleaved with variable declarations as part of the REPL session. If you accidentally declare a variable in root scope (which could be as simple as just typing the name of a variable) a function may accidentally become global rather than local, just because you had used that name in the REPL. Some of this can be mitigated by declaring your functions in a different namespace, but real-life experience has recently shown that t",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://blog.dhsdevelopments.com/new-feature-in-kap-subscript-index?pk_campaign=rss-feed",
+      "title": "New feature in Kap: Subscript index",
+      "description": "I was listening to the latest episode of Array Cast which featured Kai Schmidt, the creator of Uiua . I was listening to the audio version of the episode, so I couldn't follow all the things that were shown on the screen, but I still found the discussion very interesting. The discussion was about the new release of Uiua, and one of the features that was mentioned was the use of subscript characters. They way it's used in Uiua is very neat. It's used to indicate the arity of a function if the compiler can't deduce it itself. Anyway, as I was travelling to work, I was thinking about how the subscript characters can be used in Kap , and I realised that they could be used to make function axis indicators much nicer. So, as I got home I implemented support for this. The idea is simple: Subscripted numbers can be used as an alternative to function axis as well as array indexing. An example will make it more clear: foo[15] can be expressed as foo₁₅ . Enclose over axis 1: ⍝ Instead of: ⊂[1] 3",
+      "date": "2026-10-07"
+    },
+    {
+      "link": "https://blog.dhsdevelopments.com/a-little-comparison-between-r-and-kap?pk_campaign=rss-feed",
+      "title": "A little comparison between R and Kap",
+      "description": "Some time ago, I read this article: Why pandas feels clunky when coming from R . In it, the author explains why they feel that R is a much smoother tool than Pandas. I'm not a familiar with Pandas, but I do know a bit of R, so when I recently implemented some new features in Kap, I decided that reimplementing the examples in the blog post in Kap may be a good way to demonstrate the differences between the languages. Spoiler: the Kap solutions are shorter, but R has some nice defaults that has to be specified explicitly in Kap. At the end of the day, it all comes down to individual preference. Loading the dataset In R, the function read_csv is used to load CSV data. This function automatically parses things that look like numeric values as numbers, while the corresponding function in Kap returns strings. It also does not make an attempt to process the column headers. purchases ← io:readCsv \"purchases.csv\" ┌→──────────────────────────────┐ ↓ \"country\" \"amount\" \"discount\"│ │ \"USA\" \"2000\"",
+      "date": "2026-05-02"
+    }
+  ]
+}

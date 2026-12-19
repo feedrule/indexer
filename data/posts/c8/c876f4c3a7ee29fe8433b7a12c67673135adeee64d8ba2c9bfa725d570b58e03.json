@@ -1,0 +1,23 @@
+{
+  "url": "https://vimvq1987.com/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "FindPagesWithCriteria is bad for you",
+      "description": "Let’s get straight to the point FindPagesWithCriteria is bad for you. It basically looks up the database to find the content that match your criteria. Because the search is not exact match but basically LIKE %abc% , which means every time you call FindPagesWithCriteria a full scan will be performed on your tblContentProperty table. IF your property is stored in a LongString column, things get much worse - as this column is a NVARCHAR(max) so key lookups will always be used. This is how expensive the stored procedure is: it’s slow, it’s extremely IO heavy. You can do better than that. Ditch it and use the like of indexed search. If you’re running on DXP you already have Search & Navigation at your disposal. Even if you don’t want to rewrite much of your code to use Find, this is how you can mitigate the problem - an immediate layer that allows you to keep the code but use Find internally. Yes, the irony is that my previous post is about how Find is not the answer for everything - this i",
+      "date": "2026-05-29"
+    },
+    {
+      "link": null,
+      "title": "The job that trims version",
+      "description": "You probably know that a lot of versions is not really a good thing - you won’t look back as far as last year, or the year before that. And while it’s not really useful, it’s costly. If you have many content in many languages, and each content has many version, the number of versions will add up quickly. And any features that rely on versions will be affected - like when some user look up the versions they’ve changed. To help deal with that, CMS has the Trim Content Version job to remove older versions that are probably not helpful to anyone. It works well and is recommended to run periodically to keep the version number in check. But there is a catch - it only trims previously published versions. So no CheckedIn, no Rejected. A colleague of mine has asked to make the change, because he saw the need of that, which I agree. But making such a change in feature requires Product Manager’s signing off, and that takes time. What you can do, is to just write a scheduled job yourself to take c",
+      "date": "2026-05-29"
+    },
+    {
+      "link": null,
+      "title": "Find is not an answer for everything",
+      "description": "You’re often told that Find (Officially Search & Navigation, but most of us just call it Find because it’s shorter to speak and to write ;)) is great and you should be using Find as much as possible, off load database access because database access is slower. That is true to some extend, but not always correct. Find is great when you need to search for content, especially in a free text search manner. It’s much more efficient when you have a keyword and need to find matching content for it, using Find will be magnitude faster than loading the content from database and do a check on every content, and still even much faster and more efficient than query directly from database. You can leverage it when you are looking for the content. For loading the content, however, it’s a different story. Yesterday I started my day with a support case when a customer website went down. A memory dump is provided by my colleagues, so what would I do except making a latte while waiting for the memory dum",
+      "date": "2026-05-20"
+    }
+  ]
+}

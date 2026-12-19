@@ -1,0 +1,36 @@
+{
+  "url": "https://david.gardiner.net.au/feed.xml",
+  "posts": [
+    {
+      "link": "https://david.gardiner.net.au/2026/12/aspire-sql-restore-bacpac",
+      "title": "Aspire custom command - import SQL bacpac",
+      "description": "A few times now I found myself wanting to import a SQL Server bacpac file into a database when I'm using Aspire to run a local development environment. Rather than keep reinventing the wheel, I decided to create a reusable implementation as NuGet packages: flcdrg.Aspire.Hosting.SqlServer.Commands.Bacpac for SQL Server flcdrg.Aspire.Hosting.Azure.Sql.Commands.Bacpac for Azure SQL. These packages provide a WithRestoreBacpacCommand() extension method that you can use with either IResourceBuilder<SqlServerDatabaseResource> or IResourceBuilder<Aspire.Hosting.Azure.AzureSqlDatabaseResource> resources respectively. You can optionally provide a path to a suggested bacpac file. e.g. var azdb = azsql.AddDatabase(\"azureproductsdb\") .WithRestoreBacpacCommand(\"bacpacs/sample.bacpac\"); Note that the restore will replace the existing database. This is a destructive operation, but the assumption is that given it's a local development environment that should not be a problem. Now when you run Aspire an",
+      "date": "2026-12-15",
+      "topics": [
+        "azure"
+      ]
+    },
+    {
+      "link": "https://david.gardiner.net.au/2026/12/varchar-max",
+      "title": "varchar vs varchar(max)",
+      "description": "Part 3 in a series on SQL Server basics. This time I'm diving deeper into variable-length text columns. When you're using a relational database like SQL Server or Azure SQL, you're almost always going to need to have columns that have text in them, and more often than not, you want columns that can store text of variable lengths. Enter varchar and nvarchar . I was under the impression that varchar was for regular ASCII characters and nvarchar for Unicode. But reviewing the docs it turns out that's not really accurate. varchar can store single or multibyte encoded characters the chosen collation determines the code page the code page defines what characters can be stored since SQL Server 2019 you can store UTF-8 (when the corresponding UTF-8 enabled collation is chosen) nvarchar depending on the collation, can store either UTF-16 or UCS-2 How big can they be? varchar(8000) nvarchar(4000) varchar(max) - 2^31-1 bytes (2 GB) nvarchar(max) - 2^31-1 characters (2 GB) For varchar(n) , the n i",
+      "date": "2026-12-08",
+      "topics": [
+        "sql",
+        "database-tables",
+        "unicode"
+      ]
+    },
+    {
+      "link": "https://david.gardiner.net.au/2026/12/hp-laserjet-err-75",
+      "title": "HP LaserJet MFP M234sdw Err 75",
+      "description": "A few years ago I bought an HP LaserJet MFP M234sdw printer for home use. To be honest I regretted it almost as soon as I unpacked it. HP's toner cartridge lock-in is not cool, as I discovered too late. Anyway, we were stuck with the thing and I figured we'd use it until it died, then I'd choose a different brand next time. Recently it started displaying \"Err 75\" on the display and was non-responsive on the control panel. Power-cycling didn't help. Some searching online revealed a few other folks had similar issues, but it wasn't clear how (or if) they'd resolved the problem. It's also an error code that isn't documented in the printer manual for that model. Not a great experience at all. I was ready to throw it out, but we had a half-used toner, and a second brand new one that we'd opened to swap in to see if that resolved the error (it didn't). They're not cheap, so if there was any way to resurrect it I'd be interested just to not waste it. Tonight I figured I'd give it one last try",
+      "date": "2026-12-07",
+      "topics": [
+        "printers",
+        "cartridges",
+        "hardware-repair"
+      ]
+    }
+  ]
+}

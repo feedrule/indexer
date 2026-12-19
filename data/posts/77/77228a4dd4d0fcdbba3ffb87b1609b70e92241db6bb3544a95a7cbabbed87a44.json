@@ -1,0 +1,35 @@
+{
+  "url": "https://simoncozens.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "http://simoncozens.github.io/font-style/",
+      "title": "A meditation on font style",
+      "description": "How do we define the “style” of a font? I’m working on a machine learning model which adds missing glyphs to an existing font, and one of the acceptance criteria for that is that the new glyphs match the style of the existing glyphs. To measure that, we have to define it, and that’s where things come unstuck. Naively “reading style” Let me first tell you how not to measure it. The first thing I tried was to throw a set of glyphs from a font at a CNN (convolutional neural network, the standard tool for image processing with machine learning), and then give it the generated glyph and say “does it fit?” You can train the model by giving it target glyphs which match and the same glyph from a different font, so lots of positive and negative data is available. Easy. But it doesn’t work, and although the approach is very neural-network specific, it’s still instructive, in terms of helping us to think about what style means, to work out why it doesn’t work. There are two main, linked problems:",
+      "date": "2026-12-11",
+      "topics": [
+        "fonts"
+      ]
+    },
+    {
+      "link": "http://simoncozens.github.io/wasm-performance/",
+      "title": "WASM Shaper Performance",
+      "description": "In my last post, I got all excited about the possibilities of using WASM-based shaping programs inside a font to enable things we haven’t been able to do before, including really good Nastaliq support. Now it’s time to get realistic about how much that’s going to cost. Harfbuzz and Harfrust are really, really fast. Their OpenType shapers are avoid memory copying, parse layout tables extremely efficiently, and have been optimized to within an inch of their lives. The WASM shaper is… new. And WASM modules are isolated from the “host” shaping engine, so memory needs to be copied in and out of them. So for a first estimate of the cost of moving to WASM shaping, I built a simple do-nothing font. It literally does nothing. It receives a buffer from Harfrust and hands it back to Harfrust untouched. This therefore is purely a measurement of the overhead of going into and out of the WASM module. And that overhead is big . Here’s a graph of milliseconds taken to shape various length buffers one",
+      "date": "2026-12-08",
+      "topics": [
+        "fonts",
+        "benchmarks",
+        "performance"
+      ]
+    },
+    {
+      "link": "http://simoncozens.github.io/wasm-shaping/",
+      "title": "WASM Shaping",
+      "description": "Many of my fonts have bumped up against the limits of font technology. Nastaliq Urdu is the classic example: There are two extra actions that a Nastaliq font needs to do in addition to the standard shaping of character forms and basic diacritic/nuqta attachment. The first is collision avoidance. Due to the sloping of the syllable, the horizontal space for a character is compressed and this greatly increases the likelihood that nuqtas will collide either with other nuqtas or with other base characters. The second action is word kerning. This moves words (or more strictly, clusters) closer together so that one word may finish underneath the start of another word. Comparison of OpenType and Graphite shaping speeds in a Nastaliq context But other scripts with very complex layout requirements include SignWriting and Egyptian (and now Mayan) hieroglyphs. These are practically impossible to implement in OpenType; OpenType layout rules require enumerating all the possible combinations, and the",
+      "date": "2026-11-02",
+      "topics": [
+        "fonts",
+        "symbols"
+      ]
+    }
+  ]
+}

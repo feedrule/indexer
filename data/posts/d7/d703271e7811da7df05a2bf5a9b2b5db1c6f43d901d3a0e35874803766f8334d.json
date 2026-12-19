@@ -1,0 +1,23 @@
+{
+  "url": "https://hello-fri-end.github.io/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://hello-fri-end.github.io/2026/11/part-5-adaptive-rounding-blockwise-reconstruction-quantization-brecq/",
+      "title": "Part 5: Adaptive Rounding: Blockwise Reconstruction Quantization (BRECQ)",
+      "description": "So far we have looked at adaptive rounding techniques that find the optimal grid point assignment for each weight by minimizing the layer-wise output difference between the floating-point model and the quantized model. One drawback of this approach is that it’s biased: it assumes that interactions between layers don’t matter and we only need to reconstruct the output of each layer correctly. On the other end of the spectrum, we could reconstruct the output of the final layer, i.e., do a full network-wise reconstruction. But this suffers from high variance (overfitting), since we would be tuning a huge number of parameters against only about a few hundred calibration samples. The authors of BRECQ argue, and show empirically, that there is a middle ground with a better bias-variance tradeoff: reconstructing at the block level. A block is a building block of the architecture, e.g., a ResNet residual block. The paper reports BRECQ as the first PTQ method to retain usable accuracy with 2-bi",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://hello-fri-end.github.io/2026/11/part-4-adaptive-rounding-ldlq/",
+      "title": "Part 4: Adaptive Rounding: LDLQ",
+      "description": "In my last post , I covered GPTQ. GPTQ quantizes the columns of a layer in a simple left-to-right order and, after rounding each one, adjusts the remaining columns to absorb the rounding error incurred as much as possible. Lazy batch updates and the Cholesky reformulation then made this fast enough for models with billions of parameters. In this post, we look at LDLQ, introduced in the QuIP paper. LDLQ asks the same question the other way around and ends up making the exact same rounding decisions as GPTQ . So why bother? Because the new framing is cheaper to compute, comes with a proof of optimality that GPTQ inherits, and shows exactly where the approach breaks down. That last part motivates “incoherence processing”, which QuIP introduced: rotating the weights and the Hessian with random orthogonal matrices before quantizing. Many quantization methods today build on the same idea, using rotations such as Hadamard transforms to reduce outliers. LDLQ: Pull Instead of Push ¶ Insight 1:",
+      "date": "2026-11-19"
+    },
+    {
+      "link": "https://hello-fri-end.github.io/2026/10/part-3-adaptive-rounding-gptq/",
+      "title": "Part 3: Adaptive Rounding: GPTQ",
+      "description": "In my last post , I covered Optimal Brain Quantizer (OBQ). OBQ breaks quantization into per-layer, row-wise subproblems: at each step it quantizes the weight that adds the least error, then compensates the remaining unquantized weights using a proxy Hessian. The catch is scalibility - the greedy search runs in \\(O(d^2)\\) per row (at each step you evaluate all remaining weights), and since different rows quantize in different column orders, they require separate Hessian copies to parallelize, making the algorithm memory-bound at scale. In this post, we look at GPTQ, one of the most widely used methods for weight only quantization of LLMs, and the first to demonstrate 3-bit quantization of LLMs is also viable. GPTQ came from the same lab as OBQ and is built directly on it. The authors did a deep dive analysis of the bottlenecks in OBQ and introduced a set of algorithmic optimizations that made it significantly faster. Together, these optimizations reduced the computational overhead of OB",
+      "date": "2026-10-06"
+    }
+  ]
+}

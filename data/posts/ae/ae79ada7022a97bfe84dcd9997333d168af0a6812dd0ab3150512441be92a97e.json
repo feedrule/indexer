@@ -1,0 +1,23 @@
+{
+  "url": "https://mamonas.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://mamonas.dev/posts/agentic-code-review-smaller-scale/",
+      "title": "Agentic Code Review at a Smaller Scale",
+      "description": "The Claude Code team recently wrote about how they review code now that Claude writes most of it. Every change gets a risk tier, and changes in the lowest tier don’t need a person to approve them at all: “None required once automated review and security checks are green.” I wanted to see how this works on a small project, so I tried it on this blog, which is just me, one repo and no tests for the site itself. My goal, in the words I gave Claude, was to “streamline development of the blog so we can make small quick changes and the review process would be agentic”. Most of their setup works at this size. Claude Code team At a small scale Tests, build and linter One script checks the build Claude verifies its own work A Stop hook runs the script Mistakes go into CLAUDE.md Same, a section in CLAUDE.md Claude review with REVIEW.md A reviewer subagent Low tier: no human approval Same, a workflow merges it Security review on every PR Only on the risky files Merge queue, feature flags Not need",
+      "date": "2026-10-22"
+    },
+    {
+      "link": "https://mamonas.dev/posts/agent-harness-to-see-whats-inside/",
+      "title": "I Built an Agent Harness to See What's Inside",
+      "description": "Every coding agent I use is opaque in the same way. I see my prompt and I see the answer, and in between the harness reads files, runs commands, rewrites my context, and spends my tokens, mostly without showing me any of it. I’ve wondered for a while how much work actually lives in that layer, and why it’s shaped the way it is. It matters to me to understand the tools I rely on, even as agents do more of the work and I mostly direct it. And the only way anything like this ever sticks for me is building the thing myself. So I built one. It’s called buntline , a small Go harness for self-hosted and API LLMs. What I Built The screenshot shows most of it. Buntline is a single Go binary that serves a browser UI on localhost and runs an agent loop against any OpenAI-compatible endpoint, Ollama on my laptop or a paid API like DeepSeek. The chat in the screenshot is me asking it where its own sessions live on disk; it grepped its own source, read a file, and answered. Since the point was learn",
+      "date": "2026-08-31"
+    },
+    {
+      "link": "https://mamonas.dev/posts/local-llms-on-the-laptop-i-already-have/",
+      "title": "I Benchmarked Local LLMs on the Laptop I Already Have",
+      "description": "My last post was about companies discovering their AI bills and installing caps. A reasonable reaction to that post is the one the local-LLM crowd has been giving all year: stop renting tokens, the open models are good now, just run them on your own machine. The benchmarks backing that advice have a hardware problem. The writeups that measure anything run on Mac Studios or 128GB M5 Max laptops, and the headline stories are worse. DeepSeek V4 Flash “runs on a MacBook” if the MacBook is a 128GB build that costs about $5,000. Kimi K3 has open weights that need eight H100s just to load. One guide this summer was literally titled “Open Weights You Can’t Run.” My laptop is a 2021 M1 Pro with 16GB of RAM. It’s almost five years old, and I suspect it’s a lot closer to the median developer machine than anything in those benchmarks. So I benchmarked what it can actually do. The Setup I tested five models, all pulled through Ollama, all picked to fit in 16GB: qwen3.5:4b and qwen3.5:9b , Alibaba’s",
+      "date": "2026-08-09"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.subnetspider.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.subnetspider.com/2026/08/16/freebsd-home-server-part1.html",
+      "title": "FreeBSD Home Server - Part 1: OS Install",
+      "description": "FreeBSD Home Server - Part 1: OS Install This is part 1 of my FreeBSD Home Server how-to guide, and it will cover the installation of FreeBSD. It will show how to install FreeBSD 15.1-RELEASE, configure it, and how to set up Jails, Samba and NFS for network file sharing, as well as Bhyve virual machines. Follow the instructions at your own risk. I am still learning, so mistakes will be made. If you have suggestions for improvements or want to give feedback, you can find my information here: www.subnetspider.com/about Download the FreeBSD Installer Go to the FreeBSD website and download the Installer: https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.1/ You can also download the .iso via torrent, if you want to. I chose the file FreeBSD-15.1-RELEASE-amd64-bootonly.iso.xz because it contains all the stuff I need. All FreeBSD .iso files are usually compatible with booting from USB. To save a bit of bandwidth, I always download the compressed .xz archives. Before you extract",
+      "date": "2026-08-16"
+    },
+    {
+      "link": "https://www.subnetspider.com/2026/07/04/fix-homebox-0-26-2-not-starting-on-freebsd.html",
+      "title": "How to fix Homebox 0.26.2 not starting on FreeBSD",
+      "description": "How to fix Homebox 0.26.2 not starting on FreeBSD Problem After upgrading my Homebox jail yesterday from 0.25.2 to 0.26.2, the homebox service would not start anymore. Taking a look into /var/log/homebox.log , I got presented with the following error message: panic: auth.api_key_pepper must be set to at least 32 bytes; generate with `openssl rand -base64 48` and provide via HBOX_AUTH_API_KEY_PEPPER. Rotating it invalidates all issued API keys goroutine 1 [running]: main.main() github.com/sysadminsmedia/homebox/backend/app/api/main.go:106 +0x99 Fix To make homebox work again, it want’s a secret key. Let’s create it: openssl rand -base64 48 Now, create a file to store the secret key inside of and restrict it’s permissions: touch /etc/rc.conf.d/homebox chmod 600 /etc/rc.conf.d/homebox Next, imput the following into the file, replacing “YOUR_SECRET_KEY” with the output of the openssl command.: ee /etc/rc.conf.d/homebox homebox_env = \"HBOX_AUTH_API_KEY_PEPPER=YOUR_SECRET_KEY\" Example: homeb",
+      "date": "2026-07-04"
+    },
+    {
+      "link": "https://www.subnetspider.com/2026/05/25/manually-upgrade-plex-on-freebsd.html",
+      "title": "Manually upgrade Plex on FreeBSD",
+      "description": "Manually upgrade Plex Media Server on FreeBSD Context Sometimes I want or have to upgrade my Plex Media Server Jail, but the latest release isn’t yet available via pkg. In such cases, it is entirely possible to manually upgrade Plex via the .tar.bz2 archive. Steps First, visit the Plex Media Server Download page: https://www.plex.tv/media-server-downloads/?cat=computer&plat=freebsd Next, copy the URL from the download button. Now you can login to your FreeBSD host or jail via SSH and download the latest .bz2 archive. Replace the example URL with the one you copied. fetch https://downloads.plex.tv/plex-media-server-new/1.43.0.10492-121068a07/freebsd/PlexMediaServer-1.43.0.10492-121068a07-FreeBSD-amd64.tar.bz2 Stop the plexmediaserver service: doas service plexmediaserver_plexpass stop Extract the .bz2 archive: doas bzip2 -d PlexMediaServer-1.43.0.10492-121068a07-FreeBSD-amd64.tar.bz2 Extract the .tar archive over the existing files in /usr/local/share/: doas tar --strip-components = 1 -",
+      "date": "2026-05-25"
+    }
+  ]
+}

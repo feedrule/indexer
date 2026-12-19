@@ -1,0 +1,31 @@
+{
+  "url": "https://siddharthsabron.in/atom.xml",
+  "posts": [
+    {
+      "link": "https://blogs.siddharthsabron.in/zero-cost-subdomain-architecture-cloudflare-zola/",
+      "title": "Zero-Cost Subdomain Architecture on Cloudflare Pages and Zola",
+      "description": "Photo by Siddharth Sabron Most engineers assume that splitting a personal site into dedicated subdomains ( blogs. , projects. , resume. ) means maintaining separate repositories, separate CI pipelines, or paying for edge middleware. You do not need any of that. My entire site compiles from a single Zola repository in under two seconds and runs at $0/month with unlimited static bandwidth—while presenting four distinct origins to browsers and search engines. The Architecture # The core invariant is simple: leave the directory structure untouched inside the static site generator and let the edge rewrite paths. [ Cloudflare Edge ] │ ┌─────────────────────────┼──────────────────────────┐ │ │ │ ▼ ▼ ▼ blogs.domain.in projects.domain.in domain.in/blog/* (URL Rewrite) (URL Rewrite) (301 Redirect) HTTP 200 OK HTTP 200 OK │ │ │ ▼ ▼ ▼ blogs.domain.in/* public/blog/* public/projects/* Cloudflare splits this cleanly across two free primitives: URL Rewrite Rules (3 rules, invisible HTTP 200): When a",
+      "date": "2026-12-18",
+      "topics": []
+    },
+    {
+      "link": "https://blogs.siddharthsabron.in/removing-ego-from-the-feedback-loop/",
+      "title": "Removing Ego from the Feedback Loop",
+      "description": "Photo by Siddharth Sabron Watch a good backend engineer debug a production outage. A node shows p99 latency spikes, a ring buffer drops frames, or a query deadlocks. They do not sit in their chair questioning their worth as a human being. They pull the logs, form a hypothesis, adjust one input, and re-measure. Now watch that exact same engineer sit down to learn a hard new domain, write code without autocomplete, or ship a project from scratch. One syntax error or stuck afternoon turns into a verdict: “I don’t really know this language end-to-end. I should restart a course from zero.” Same brain. Completely different control loop. The Bug: Keeping Identity in the Hot Path # Most people run personal growth and skill acquisition through an identity-coupled loop : [Target Identity] │ ▼ (pushed by bursts of motivation) [Daily Execution] │ ▼ [Ego Gate: \"Did this prove I'm capable, or did I fail?\"] ├──► Pass: brief dopamine spike └──► Fail: ego bruise ──► doubt ──► retreat to safe tutorials",
+      "date": "2026-12-17",
+      "topics": [
+        "feedback",
+        "feedback-loops"
+      ]
+    },
+    {
+      "link": "https://projects.siddharthsabron.in/click-url-shortner/",
+      "title": "Clik - A Self-Deployable URL Shortener",
+      "description": "Random Click Image Link Building a URL shortener is a classic system design interview question. I built one to find out how many of those whiteboard answers actually survive contact with real code. The Stack # No abstractions over abstractions. Here is what it runs on: Java 21 Spring Boot 3.4.2 handles HTTP so I can focus on what matters underneath MySQL 8.0 (the database choice is load-bearing, explained below) Spring Data JPA + Hibernate with Envers for write auditing Spring Security with JWT-based auth for URL ownership Maven for builds, nothing clever Two tables. That is the entire data model. short_urls - > internal_id ( BIGINT PK), long_url, short_code, user_id ( FK nullable), click_count, created_at users - > id (PK), email, password_hash, first_name, last_name, ... The redirect path is a single indexed lookup on short_code . That query runs on every click, so that is the one that matters. The ID Problem # I did not use AUTO_INCREMENT . I did not use UUID . Here is why neither w",
+      "date": "2026-03-28",
+      "topics": [
+        "urls"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "url": "https://blogops.mixinet.net/index.xml",
+  "posts": [
+    {
+      "link": "https://blogops.mixinet.net/posts/developing_a_git_worktree_helper_with_copilot/",
+      "title": "Developing a Git Worktree Helper with Copilot",
+      "description": "Over the past few weeks I’ve been developing and using a personal command-line tool called gwt ( Git Worktree ) to manage Git repositories using worktrees. This article explains what the tool does, how it evolved, and how I used GitHub Copilot CLI to develop it (in fact the idea of building the script was also to test the tool). The Problem: Managing Multiple Branches I was working on a project with multiple active branches, including orphans; the regular branches are for fixes or features, while the orphans are used to keep copies of remote documents or store processed versions of those documents. The project also uses a special orphan branch that contains the scripts and the CI/CD configuration to store and process the external documents (it is on a separate branch to avoid mixing its operation with the main project code). The plan is trigger a pipeline against the special branch from remote projects to create or update the doc branch for it in our git repository, retrieving artifact",
+      "date": "2026-04-23",
+      "topics": [
+        "git"
+      ]
+    },
+    {
+      "link": "https://blogops.mixinet.net/posts/forgejo/running_dind_with_sysbox/",
+      "title": "Running dind with sysbox",
+      "description": "When I configured forgejo-actions I used a docker-compose.yaml file to execute the runner and a dind container configured to run using privileged mode to be able to build images with it; as mentioned on my post about my setup , the use of the privileged mode is not a big issue for my use case, but reduces the overall security of the installation. On a work chat the other day someone mentioned that the GitLab documentation about using kaniko says it is no longer maintained (see the kaniko issue #3348 ) so we should look into alternatives for kubernetes clusters. I never liked kaniko too much, but it works without privileged mode and does not need a daemon, which is a good reason to use it, but if it is deprecated it makes sense to look into alternatives, and today I looked into some of them to use with my forgejo-actions setup. I was going to try buildah and podman but it seems that they need to adjust things on the systems running them: When I tried to use buildah inside a docker conta",
+      "date": "2025-05-13",
+      "topics": [
+        "forgejo",
+        "gitlab",
+        "docker"
+      ]
+    },
+    {
+      "link": "https://blogops.mixinet.net/posts/k8s/playing_with_vcluster/",
+      "title": "Playing with vCluster",
+      "description": "After my previous posts related to Argo CD (one about argocd-autopilot and another with some usage examples ) I started to look into Kluctl (I also plan to review Flux , but I’m more interested on the kluctl approach right now). While reading an entry on the project blog about Cluster API somehow I ended up on the vCluster site and decided to give it a try, as it can be a valid way of providing developers with on demand clusters for debugging or run CI/CD tests before deploying things on common clusters or even to have multiple debugging virtual clusters on a local machine with only one of them running at any given time. On this post I will deploy a vcluster using the k3d_argocd kubernetes cluster (the one we created on the posts about argocd ) as the host and will show how to: use its ingress (in our case traefik ) to access the API of the virtual one (removes the need of having to use the vcluster connect command to access it with kubectl ), publish the ingress objects deployed on th",
+      "date": "2025-05-12",
+      "topics": [
+        "compute-clusters",
+        "kubernetes"
+      ]
+    }
+  ]
+}

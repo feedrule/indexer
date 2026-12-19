@@ -1,0 +1,27 @@
+{
+  "url": "https://le.qun.ch/en/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://le.qun.ch/en/blog/2026/12/10/lotus-2611-agentsys/",
+      "title": "[Talk] Engineering a Minimalist LLM Trainer with Coding Agents",
+      "description": "Speaker: Lequn Chen (Perplexity AI) Event: AgentSys · November 17, 2026 Video: Watch on YouTube Host Introduction: Our next speaker is Lequn Chen from Perplexity AI. He holds a PhD from the University of Washington under Arvind Krishnamurthy, and is well known for co-authoring FlashInfer, for which he received an MLSys Best Paper Award. 1. Why Build a New Training Framework? Slide 01: Engineering a Minimalist LLM Trainer with Coding Agents Thanks for the introduction, and thanks to Arvind for the great talk. I graduated from the University of Washington two and a half years ago, with Arvind as my advisor, and since then I joined Perplexity to work on inference. My colleague and I started writing our own inference engine, and earlier this year the inference side more or less settled down, so I moved over to training and we began building our own training framework. Today’s talk is about training frameworks: how we engineered a minimalist training framework while taking the existence of",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://le.qun.ch/en/blog/2026/09/08/minimalism-parallelism/",
+      "title": "How Not to Build Another Megatron (Part 2): A Minimalist Parallelism Scheme",
+      "description": "In the previous post I complained at length about pipeline parallelism. This post pays off that debt: without PP, where do the parameters go, how do we split long contexts, and what about cross-node communication? Before getting into it, let’s make some assumptions and set some constraints to shrink the design space. Otherwise, if we keep bolting on every feature, we end up with another Megatron, and at that point we might as well just use Megatron. Constraints Support trillion-scale parameter counts (1T+ params) Support one-million-token context length NVL72 cluster No reliance on CPU offload for model state or activations. Deriving the Scheme Let’s start with a rough count of how many GPUs we need just to have enough memory. First, the resident memory per parameter: FP32 master weights: 4 B FP32 AdamW optimizer state: 4+4 B FP32 gradients: 4 B BF16 weights: 2 B Note: Muon would shrink the optimizer state, but to be conservative we take 8 B for optimizer state here. Note: BF16 weights",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "https://le.qun.ch/en/blog/2026/09/07/no-pp/",
+      "title": "How Not to Build Another Megatron (Part 1): How Pipeline Parallelism Contaminates the Entire Training Framework",
+      "description": "Recently, the center of my work shifted from building inference systems to building post-training systems. Watching code that was clean and crisp in the inference engine turn into twists and turns inside the training framework, the furrow between my brows grew deeper. It runs slowly, it is inflexible to use, it is riddled with traps, and it is hard to maintain. This training framework was meant to be a lean system, yet it was drifting toward Megatron-level complexity. My colleagues and I attempted refactors several times, but there was always some grime in the way of making the code elegant. Gradually, more and more clues pointed in the same direction: pipeline parallelism (PP). Problems Brought by Pipeline Parallelism Bubbles and Tuning As everyone knows, the very structure of pipeline parallelism introduces bubbles. The entire field of machine learning systems is filled with stories of countless researchers wrestling with bubbles. GPipe : the pioneering work, which splits the batch i",
+      "date": "2026-09-07",
+      "topics": [
+        "pipelines",
+        "machine-learning"
+      ]
+    }
+  ]
+}

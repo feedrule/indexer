@@ -1,0 +1,23 @@
+{
+  "url": "https://musing.permutationlock.com/index.xml",
+  "posts": [
+    {
+      "link": "https://musing.permutationlock.com/type_sanitizer/",
+      "title": "Aliasing, Arenas, Sanitizers",
+      "description": "In this article I discuss how memory arenas interact with strict type aliasing in C, and how to use the clang type sanitizer to check compliance. Table of contents Requirements Strict aliasing Memory arenas Arenas and aliasing Type sanitizer Requirements We will need GNU libc based Linux system with the clang C compiler. If you are running a non-GNU system, e.g. one using musl libc, then you can simply install clang within a GNU chroot . Strict aliasing in C According to the C standard, it is never valid to read memory through a pointer of type T *ptr if the type of the object in memory is not compatible with T (unless T is a character type, e.g. char ). Here an object refers to either a variable (e.g. for int x; the object at &x in memory has type int ), or a location in untyped memory (e.g. memory returned by malloc ) where a value has been written (e.g. int *x = malloc(sizeof(int)); *x=1; gives the object at x type int ). Common practices forbidden by the strict aliasing rule includ",
+      "date": "2026-06-01"
+    },
+    {
+      "link": "https://musing.permutationlock.com/chroots/",
+      "title": "Running Software in a chroot",
+      "description": "The chroot utility runs a process with the given directory set as the root / directory of its filesystem. There are many use cases for such a tool, e.g. to mess around in a Linux system without booting it, to run glibc software on a musl -based host, or to test examples in a fresh sandbox. This article will not dwell on security concerns: we’ll assume the software we run is not adversiarial. If secure sandboxing is your primary interest, then further measures beyond chroot are necessary to set up a true container , e.g. namespaces and cgroups (see this blog ). Containerization software such as Docker automatically manages all these aspects for you. Warning: A lot of this article assumes that we are working in a fresh sysroot built for the purpose of serving as a chroot jail on the current system. If you instead use the root file system of another Linux install, then it is potentially dangerous to perform operations within the chroot that modify the system. Table of contents Setting up",
+      "date": "2026-05-19"
+    },
+    {
+      "link": "https://musing.permutationlock.com/portable_c/",
+      "title": "Writing Portable C",
+      "description": "I like to write C that is portable to build as well as run. To that end, all of my projects should build with any C compiler cc that supports the C99, C11 or C23 standard. They have no other development dependencies: no need for pkgconfig , or the presence of headers or libraries beyond those that come included with a minimal version of the target operating system (e.g. libc on Unix). I test all projects with gcc , clang , tcc , cproc , and cl.exe —and most will even build with chibicc . Table of contents Code Project structure Compiler specific builtins Graphics and other libraries Compilers tcc cproc chibicc Conclusion Easy targets The Code There are two main rules I follow to ensure portability: statically linked dependencies should be built from source and vendored with the project, using as few translation units ( *.o files) as possible; dynamic dependencies should be avoided at all costs, and when required they must be dynamically loaded into vtables via dlopen and dlsym . The fi",
+      "date": "2026-04-09"
+    }
+  ]
+}

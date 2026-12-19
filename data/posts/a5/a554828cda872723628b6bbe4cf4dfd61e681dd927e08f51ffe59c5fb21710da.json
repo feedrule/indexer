@@ -1,0 +1,30 @@
+{
+  "url": "https://kimmo.suominen.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://kimmo.suominen.com/blog/2026/12/line-drawing-and-tmux-previews/",
+      "title": "Line drawing and tmux previews",
+      "description": "I switch between tmux(1) windows with a small script that lists them in fzf and shows a preview of the selected one. The thread tree of Mutt did not look right in the preview: 1 Re: vendored libraries 2 mq> 3 tq> 4 mq> In the window itself it was fine: 1 Re: vendored libraries 2 └─> 3 ├─> 4 └─> I have worked with VT52, VT100 and VT220 terminals since before xterm existed, and maintained termcap and terminfo entries for various DEC and DEC-compatible terminals (and for HP terminals, which are a different kind of fun). An m and a q where a corner and a horizontal line should be is an old friend: it is the line drawing character set of the VT100, without the part that selects the character set. The question was which program had lost it. There are quite a few of them between Mutt and my eyes. Asking for help I described the problem to Claude Code and pasted in both versions of the screen. I did this in the source tree of sesh , as that is what I use for switching sessions, and I assumed i",
+      "date": "2026-12-17",
+      "topics": [
+        "tmux"
+      ]
+    },
+    {
+      "link": "https://kimmo.suominen.com/blog/2026/12/hostnames-from-a-rainbow-barn/",
+      "title": "Hostnames from a rainbow barn",
+      "description": "I want to spend no time coming up with memorable hostnames, and I do not want myhost , myhost2 , myhost3 either: eventually I would have no idea what is where. So I wrote rainbow-barn . It generates hostnames like red-rabbit : a colour and an animal, drawn at random from curated word lists. A name that already exists in DNS is never offered. $ rainbow-barn ✘ teal-yak.lab.example.net ✘ red-rabbit.example.net ✔ amber-llama amber-llama Each name considered is reported on standard error, and only the selected name is printed on standard output, so name=$(rainbow-barn) works in scripts. If you would rather not see the progress, run rainbow-barn -q instead. My first release on PyPI This is the first thing I have published on PyPI , so I looked into how publishing works, and I liked the tokenless solution: Trusted Publishing . The upload happens in a GitHub Actions workflow when I publish a GitHub release . There is no token stored anywhere: PyPI is told which repository, workflow file, and e",
+      "date": "2026-12-14",
+      "topics": []
+    },
+    {
+      "link": "https://kimmo.suominen.com/blog/2026/12/checking-when-terraform-and-its-providers-were-installed/",
+      "title": "Checking when Terraform and its providers were installed",
+      "description": "HashiCorp is investigating unauthorized activity in their CI systems ( HCSEC-2026-64 ; there is also an article in The Hacker News). So far they have found no evidence of compromised releases, but the investigation is not finished . For now HashiCorp recommends avoiding automated upgrades of Terraform and its providers. The advisory does not give an exact window. The activity was identified on December 5, and the review of release signing covers December 4 through 8. I wanted to know whether I had installed anything during those days. The terraform package On Debian I install terraform from HashiCorp’s apt repository, so the apt history has the answer for the program itself: $ grep -B3 terraform: /var/log/apt/history.log Start-Date: 2026-12-03 09:37:26 Commandline: apt dist-upgrade Requested-By: me (1111) Upgrade: ..., terraform:amd64 (1.17.2-1, 1.17.3-1), ... That is the day before the period under review. (Older entries are in the rotated history.log.*.gz files.) How providers get in",
+      "date": "2026-12-09",
+      "topics": [
+        "terraform"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.atimin.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.atimin.dev/building-reliable-data-replication/",
+      "title": "Building Reliable Data Replication at the Edge",
+      "description": "We originally built ReductStore to store data on edge devices and read it back by time interval. But a device only has so much disk space. With cameras and sensors writing all the time, we used a FIFO quota to remove the oldest records and make room for new ones. That left us with another problem: how to get the data off the device before it was deleted. At first, transferring data from an edge device to central storage was a manual job. We used the CLI client or scripts and copied data when somebody remembered to do it. It was always problematic because data collection never stopped. Sometimes we had only two or three days to copy it before it was gone, and a temporary network problem or a missed run could make that window disappear completely. Automatic replication was the next logical step. The edge is producing a stream of new data, while the central store has more capacity and can have different criteria for what it keeps. We needed to forward new records and configure source-side",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://blog.atimin.dev/handling-file-descriptors/",
+      "title": "Managing File Descriptors for Durability and Performance",
+      "description": "In the previous article we described the block-based layout behind ReductStore's storage engine : append-only blocks, descriptors, and a WAL for crash recovery. In this article, we move to a lower level and examine how ReductStore manages file descriptors to balance durability, write performance, and remote-storage costs. The cost of durability The textbook lifecycle of a file is the same across operating systems and languages: open → write → close This works for the vast majority of applications, but not for databases. When close() returns, the kernel has accepted the data into its page cache, but nothing guarantees the data has reached persistent storage. A power failure at this point can lose everything written since the last flush. The standard fix is to call fsync (or fdatasync ) before closing: open → write → fsync → close fsync asks the kernel to write modified file data and the required metadata to the storage device, then waits for the operation to complete. Subject to the gua",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "https://blog.atimin.dev/efficient-data-logger-design/",
+      "title": "Efficient Data Logger Design",
+      "description": "This article describes the data logger design used in ReductStore , a multimodal time-series storage engine. The design is not theoretical: it is battle-tested in a real project and shaped by practical constraints around durability, write throughput, indexing, and recovery. The main idea is to keep writes simple while still making reads efficient. The same layout should work when data is stored on a local disk, on network filesystems such as NFS, or in remote object storage such as S3. That constraint affects many design choices: metadata should be small and fetchable on its own, data blocks should become immutable, and recovery should not require scanning large objects unless absolutely necessary. Append-only logger Let's start with the simplest design: an append-only log. Every time we store a new record, we write it to the end of the file. Existing records are never modified in place, which makes writes simple and predictable. Notice The timestamp does not have to be stored as an IS",
+      "date": "2026-06-20"
+    }
+  ]
+}

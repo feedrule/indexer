@@ -1,0 +1,33 @@
+{
+  "url": "https://thespblog.net/atom/",
+  "posts": [
+    {
+      "link": "https://thespblog.net/002-running-gsm8k-bench-for-cents/",
+      "title": "002: Running GSM8K Bench for cents",
+      "description": "I recently got some time to try out Modal , which is a serverless platform that offers GPUs. I was searching for an easy way to run inference and fine-tune models in an easy and cost-effective manner (since I am GPU poor). There were a couple of options during my research, such as Replicate and friends, Huggingface Inference Endpoints , etc. but I was drawn to Modal for a couple of reasons. Actually Serverless Modal is a completely serverless Python platform. This is different from a scale to zero model like Replicate's, which you create and upload a container, select a GPU, and call out to it through an API endpoint which can be rate-limited (If you are calling an endpoint for LLM inference, I encourage you to explore using Go !). In Modal, native Python function calls becomes a remote container call with just an annotation, no serialization/deserialization logic or platform specific SDK needed. This makes it really easy to adopt Modal, as you can do anything you want as long as the p",
+      "date": "2026-12-04",
+      "topics": [
+        "gpu"
+      ]
+    },
+    {
+      "link": "https://thespblog.net/007-virtual-tool-calling-a-token-efficient-alternative/",
+      "title": "007: Virtual Tool Calling: A Token-Efficient Alternative",
+      "description": "When building AI agents, tool calling is the standard way to give models access to external functionality. Most providers offer native tool calling APIs where you define schemas, and the model outputs structured JSON. But there's another approach: virtual tool calling. Instead of using the provider's tool calling mechanism, you describe tools in plain text and have the model output tool invocations as delimited text (often XML). What's the difference? Traditional tool calling: Tools defined as JSON schemas in the API request Model outputs a structured tool_use block with JSON parameters Code containing newlines, quotes, and special characters must be JSON-escaped Virtual tool calling: Tools described in the system prompt as plain text Model outputs tool invocations as text wrapped in tags like <tool_call> Code can be written as-is without escaping Try it yourself Here's the same tool call in both formats. You can run these through a token counter to see the difference. Traditional tool",
+      "date": "2026-01-23",
+      "topics": [
+        "json",
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://thespblog.net/006-strange-quirks-with-sonnet-37/",
+      "title": "006: Strange quirks with Sonnet 3.7",
+      "description": "I've discovered two interesting quirks when working with Claude 3.7 Sonnet compared to earlier versions. Quirk 1: JSON Array Parsing Issues When working with my agentic coding CLI , Sonnet 3.7 consistently struggles with the get_related_files tool, which expects an array of file paths as input. Despite the schema clearly specifying that input_files should be an array: \"input_files\" : { \"description\" : \"An array of input files...\" , \"items\" : { \"type\" : \"string\" }, \"type\" : \"array\" } Sonnet 3.7 consistently outputs a string instead of an array: \"input\" : { \"input_files\" : \"internal/agent/agent_instructions.txt\" // WRONG } While Sonnet 3.5 has no problem: \"input\" : { \"input_files\" : [ \"internal/agent/agent_instructions.txt\" // CORRECT ] } Quirk 2: Excessive Proactiveness Sonnet 3.7 is noticeably more pushy and proactive than Sonnet 3.5. It frequently: Modifies code without explicit requests to do so Executes tools that might be outside the scope of your request Takes initiative in ways t",
+      "date": "2025-12-05",
+      "topics": [
+        "json"
+      ]
+    }
+  ]
+}

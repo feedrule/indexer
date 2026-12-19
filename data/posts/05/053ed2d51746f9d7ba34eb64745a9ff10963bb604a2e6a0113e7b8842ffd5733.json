@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.victorsilva.com.uy/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.victorsilva.com.uy/openbao-oci-free-tier/",
+      "title": "OpenBao on OCI Always Free: KMS Auto-Unseal and Private TLS",
+      "description": "I wanted to see OpenBao on OCI fail the way it’s supposed to. The node auto-unseals with an OCI KMS key, so if I removed the use keys statement from the VM’s policy and restarted the service, I expected OpenBao to come back sealed and wait for me. It didn’t. OpenBao 2.7 refused to start at all, systemd retried three times in fifteen seconds, printed Start request repeated too quickly , and stopped trying. When I restored the policy a couple of minutes later nothing happened, because nothing was running anymore. That’s the kind of detail you only find by running it. So this post is a full OpenBao deployment on OCI, built only from Always Free resources, and everything below comes from a lab I ran in my tenancy today and then tore down. It covers a private A1 VM with no public IP, auto-unseal through the OCI KMS plugin, TLS from a private CA in OCI Certificates, daily Raft snapshots to Object Storage, and a restore onto a brand-new VM to simulate Oracle reclaiming an idle free instance.",
+      "date": "2026-12-16",
+      "topics": []
+    },
+    {
+      "link": "https://blog.victorsilva.com.uy/azure-mcp-server-agent-identity-security/",
+      "title": "Azure MCP Server Security: Your AI Agent Is You",
+      "description": "The permissions section of the Azure MCP Server README has a sentence that deserves bold type and doesn’t get it: “MCP clients can invoke operations based on the user’s Azure RBAC permissions”. The user’s permissions, meaning yours. If you have an AI ops agent connected to the Azure MCP Server from VS Code or Claude Code today, it most likely holds exactly your roles, across all your subscriptions, and you never decided that. This post is about AI agent security on Azure, starting with the most boring and most important question: which identity does the agent authenticate as? It’s a lab. I plant an indirect prompt injection inside a configuration value, show what happens with the default setup, and then harden the environment one layer at a time, replaying the same injection after each one. Partial spoiler: the injection never stops reaching the model. What changes is what the agent can do with it. How the Azure MCP Server authenticates by default When you run the Azure MCP Server loca",
+      "date": "2026-12-10",
+      "topics": [
+        "ai-security",
+        "ai-agents",
+        "azure"
+      ]
+    },
+    {
+      "link": "https://blog.victorsilva.com.uy/aws-credential-daemon-ai-agents/",
+      "title": "AWS Credential Daemon: Scoped AWS Credentials for AI Agents",
+      "description": "Before installing anything, I asked the AI agent I work with to list what it could read in my ~/.aws folder. It didn’t need any special trick. The agent runs as my user, so it found ~/.aws/credentials with an access key, a secret and a session token, and a cache file from aws login holding accessKeyId , secretAccessKey , sessionToken and a refreshToken . That last one is the problem: a refresh token keeps minting new sessions, so a copy of that file is worth a lot more than one hour of access. That’s the problem the AWS Credential Daemon ( credsd ) is built for. AWS released it in preview on December 1, 2026. It’s an open source local daemon (Apache 2.0, aws/credential-daemon ) that keeps long-lived AWS credentials sealed away from your user’s processes, hands out short-lived sessions over a local socket, and, since v0.3.0, lets you give an AI coding agent its own credential with a permission ceiling that AWS enforces. I first read about it in this Builder Center post , then spent an a",
+      "date": "2026-12-05",
+      "topics": [
+        "aws",
+        "auth-tokens"
+      ]
+    }
+  ]
+}

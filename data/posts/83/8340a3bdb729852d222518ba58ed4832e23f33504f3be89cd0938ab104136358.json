@@ -1,0 +1,33 @@
+{
+  "url": "https://island94.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://island94.org/2026/12/the-best-worst-minutes-to-schedule-your-github-actions-to-avoid-delays",
+      "title": "The best and worst minutes to schedule your GitHub Actions to avoid delays",
+      "description": "GitHub Actions allow you to schedule when an action will be repeatedly triggered. For example she’ll see how, every morning GitHub Actions automatically scans my Docker images for CVEs using Trivvy, with a configuration block like this: on : schedule : - cron : \" 55 6 * * *\" timezone : \" America/Los_Angeles\" Because GitHub’s platform is running zillions of scheduled jobs all the time, they sometimes get a little… backed up and delayed. Sometimes for hours, usually tens of minutes. I did some empirical research to figure out the best times to schedule GitHub Actions to minimize delays. Takeaways: The best minute to minimize delay is :55 . Runs at :55 started about 2 minutes late. 90% of them started within 4 minutes. The longest delay was 28 minutes. :41 has a slightly lower median delay, but 10% of its runs started more than 10 minutes late. The worst minutes for schedule delay are :59 through :13 . They typically start 9 to 14 minutes late; sometimes more than 40 minutes late. The UTC",
+      "date": "2026-12-14",
+      "topics": [
+        "github-actions"
+      ]
+    },
+    {
+      "link": "https://island94.org/2026/12/one-weird-trick-to-start-services-like-postgres-faster-on-github-actions",
+      "title": "One weird trick to start services like Postgres faster on GitHub Actions",
+      "description": "The TLDR: If you’re using a service with a ready-check on GitHub Actions, you might be able to speed up startup by ~10 seconds by choosing a shorter readiness interval. …because the GitHub Actions platform has a separate and unconfigurable readiness-check with an aggressive incremental backoff formula that will almost certainly overshoot your service’s actual readiness. The change, using Postgres as an example, looks like this, changing the health interval from 10 seconds to 1 second: services: postgres: image: postgres:18 options: >- --health-cmd pg_isready - --health-interval 10s + --health-interval 1s --health-timeout 5s --health-retries 5 You likely have code that looks like this because the 10s value is straight out of the GitHub Actions documentation and I have suggested to change it . Getting into the details As explained in this actions/runner comment and this one , there’s two different healthchecks happening in a GitHub Action: Docker’s built in health check system [which you",
+      "date": "2026-12-08",
+      "topics": [
+        "github-actions"
+      ]
+    },
+    {
+      "link": "https://island94.org/2026/10/bad-requests-and-the-dream-of-a-quiet-rails-app",
+      "title": "Bad requests and the dream of a quiet Rails app",
+      "description": "I’ve kept a notebook page since, oh, 2013, of common exceptions I’ve encountered ever since I started building production Rails applications. It’s a big one. When you put a web application on the internet, it’s going to get hit with a firehose of garbage requests: scanners and bots that are trying to discover malicious vulnerabilities, and scanners and bots trying to do something useful, like put your website in a search engine, but are built oddly. And when you’re using an exception monitoring product like Sentry or AppSignal or whatever, as you should, you’re going to start being alerted to exceptions from this natural background noise of the firehose of garbage. A non-exhaustive list of garbage you might see when you put your application on the internet: Fetching of paths like /.env and /wp-admin/login.php . Trying different HTTP methods/verbs (GET, POST, etc.) or making up verbs. Weird mimetypes. Weird headers. Fun fact: HTTP headers can contain binary bytes, like the User-Agent st",
+      "date": "2026-10-28",
+      "topics": [
+        "ruby-on-rails",
+        "security"
+      ]
+    }
+  ]
+}

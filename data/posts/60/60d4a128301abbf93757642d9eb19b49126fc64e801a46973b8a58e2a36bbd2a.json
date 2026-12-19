@@ -1,0 +1,23 @@
+{
+  "url": "https://irvin.quest/rss.xml",
+  "posts": [
+    {
+      "link": "https://irvin.quest/distilling-zero-shot-control/",
+      "title": "Claude as a Robot Teacher",
+      "description": "My goal last time was to use the world model for the control task of centering an object in the view of the robot arm. Here’s the result. There were two stages to get this to work. The first was making a Claude based controller, which worked by using the world model to predict the outcome of each candidate move (pan left, pan right, or hold) then having Claude review and decide which action was better. This was really slow so the second stage was to use this Claude controller to generate data that was then used to train a faster controller that you see in the video. Along the way I ended up experimenting with letting AI control more of the robot training process, although that was somewhat less successful. My original workflow consisted of two separate processes of data collection and model training . I decided to experiment with combining these processes and having Claude make decisions on when to move back and forth between them. At a high level the unified process, which I’ll call t",
+      "date": "2026-05-30"
+    },
+    {
+      "link": "https://irvin.quest/ai-take-the-wheel/",
+      "title": "AI, Take The Wheel",
+      "description": "In my last post I had some success with a world model in a synthetic toy domain and my next step was applying what I learned to simple real world robot data. Here are some results that demonstrate action-conditioned predictions on data from a SO-101 arm using a GPT inspired model as well as a diffusion transformer (DiT) based model. I initially tried the model from the toroidal environment adapted to the SO-101 arm data, but didn’t see much success. There were several different experiments and changes made to the training procedure that included sampling higher error data more often, to different learning rate schedulers like reducing learning rate on plateau, changing stopping criteria from fixed budgets to validation/training loss divergence, incremental training on larger and larger subsets of data, and adding learning rate sweep throughout the training process. You can look at the commit history of developmental-robot-movement from January 7, 2026 to March 8, 2026 to see more detai",
+      "date": "2026-03-25"
+    },
+    {
+      "link": "https://irvin.quest/toroidal-world/",
+      "title": "Learning a Toy-roidal World Model",
+      "description": "I decided to try out a transformer based architecture after my initial explorations into world modelling with a U-Net based diffusion approach. The new architecture combined a vision transformer-based masked autoencoder (MAE) with a transformer-based predictor. The predictor interleaved encoded frames with encoded actions to predict the next frame in latent space, which the MAE decoder then reconstructed. You can see an initial version of this here . I spent a few months trying to get something working on the data from my JetBot, but didn’t see much progress. Despite receiving a sequence of frames and actions, the model ignored the action data; it simply used the last frame as its prediction for the next. My log up to Day 43 covers what I tried (more recently I found some evidence the JetBot data quality might not be very good, but that’s a different story). I decided to simplify the problem and ended up with a dot on a screen that would either move to the right or not based on a binar",
+      "date": "2026-01-27"
+    }
+  ]
+}

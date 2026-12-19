@@ -1,0 +1,23 @@
+{
+  "url": "https://huonw.github.io/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://huonw.github.io/blog/2026/04/gell-mann-aimnesia/",
+      "title": "Gell-Mann AImnesia",
+      "description": "Any time I use an AI tool for something I’m deeply familiar with, I find a continual stream of mistakes and inconsistencies. When I use it on a topic I don’t know… everything sounds plausible and I don’t find mistakes. The difference worries me, and sounds a lot like the Gell-Mann Amnesia effect . AI can write confidently on any topic, with good presentation, just like newspaper articles. I find this easy to see through for areas in which I am the one who is competent, but notice myself nodding along in areas where I have less expertise. This contrast is stark: do I really think AI is barely-competent at software engineering, but somehow a travel/finance/Cantonese/… genius? Not when I actually think about it, but it’s easy to get distracted and forget to transfer the experience across domains. I have to remind myself to distrust the slick writing, using all the ‘slow’ type thinking I can: “I’d expect to have found many errors if this was some software engineering question”, “what sound",
+      "date": "2026-04-21"
+    },
+    {
+      "link": "https://huonw.github.io/blog/2026/04/broken-commits/",
+      "title": "Write broken commits for better review",
+      "description": "I spend a lot of time reviewing code, and I think it’d be easier if I saw more tastefully broken commits. Commits construct a story about a change: “first this happened, then that, that another thing” is a good narrative; “first everything happened, the end”… not so much. Sometimes, telling that story is impossible without having a commit that breaks tests or doesn’t compile! The principle that usually drives me to commit broken code is making mechanical changes obviously mechanical and mechanically obvious : reformatting, renaming a function or file, re-indenting, … are not “real” changes like adding new code or optimising a loop, and intermixing mechanical & real changes all at once makes verifying either of them hard. If mechanical changes are separate, it’s easy to be sure of huge changes: “yes, this commit is solely running a code formatter on 3k files”. I can literally check out the parent commit, and run the same formatting command, and get the same result. Mechanically obvious!",
+      "date": "2026-04-17"
+    },
+    {
+      "link": "https://huonw.github.io/blog/2026/03/multi-column-index/",
+      "title": "Why don't multi-column indices help queries on the second column?",
+      "description": "SQL databases support multi-column indices, where a single index can incorporate data from multiple columns. These are powerful, but the order of the columns matters, with differences observable in practice: there can be orders of magnitude between two similar & simple queries, depending on which uses a prefix of the index columns. Why does this limitation exist? Can we have a mental model for the indices that explains the behaviour? Yes, we can: thinking about indices as a sorted table with multiple columns provides that intuition: For a query involving the first columns , successive lookups on the relevant subsets of the index always see ordered data, making an efficient binary search possible, For a query involving only a later column , that column’s data is arranged haphazardly in the index, meaning there’s no hope of a binary search. It’s the sorted nature of a database’s typical B-tree index that drives this trade-off. Context Imagine we’re building an app for silverware enthusia",
+      "date": "2026-03-23"
+    }
+  ]
+}

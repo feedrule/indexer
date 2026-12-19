@@ -1,0 +1,35 @@
+{
+  "url": "https://timkellogg.me/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://timkellogg.me/blog/2026/12/10/zap",
+      "title": "ZAP! Maintaining stable context size through forgetting",
+      "description": "I hacked inkling-2-mini and added a zap function that deletes memory. Then I trained a LoRA to learn how to work with it. Now I have a Dots/Muse/GrokBot that uses any normal coding agent UI. Each session can live for months or years. It’s pretty simple. Give the model a tool to manage it’s own memory. Read a file, pull the good stuff out, forget the rest. I’m not the first person to come up with this idea. Context Language Models (CLMs) manage their own context by treating it as an editable file. Lots of people pointed out that CLMs would be quite slow because they’re constantly invalidating their prefix cache — the first \\(N\\) unchanged tokens are priced at ~10% the normal input price. So deleting in the beginning or middle of a context would have disastrous cost implications. Mine isn’t slow, it doesn’t invalidate the cache. There’s nothing special here, I just delete the tokens out of the KV cache directly and force it to not re-compute them. Zap! Gone. The wild thing is it’s not ex",
+      "date": "2026-12-10",
+      "topics": [
+        "context-windows",
+        "memory-management"
+      ]
+    },
+    {
+      "link": "https://timkellogg.me/blog/2026/12/04/qwen4-ngram-memory",
+      "title": "Qwen4’s 35B is really about 55B",
+      "description": "Qwen’s new 35B has another 20.5 billion parameters in a lookup table. The table can live in main memory outside the GPU, or even on an SSD . The model fetches a handful of rows at a time and feeds what it finds into attention. Qwen’s lookup follows the same idea that DeepSeek demonstrated with Engram . Short token sequences tell the model where to find learned information in a separate table. This is Karpathy’s vision of the cognitive core . It separates arcane knowledge from core reasoning. If we ever want a 2B Opus, this is how it’s done. The bar shows stored weights. Only a few billion of the reasoning backbone’s parameters are active per token. Qwen also lists a separate 2B module for drafting multiple tokens. A short token sequence becomes a dictionary lookup Say the model is reading New York City . At City , the last two tokens give it York City , a bigram. The last three give it New York City , a trigram. Both groups end at the current token. Qwen hashes each group eight ways to",
+      "date": "2026-12-04",
+      "topics": [
+        "llms"
+      ]
+    },
+    {
+      "link": "https://timkellogg.me/blog/2026/11/11/knowlege-graphs",
+      "title": "Knowledge Graphs",
+      "description": "Not gonna lie, I hate knowledge graphs . Not long ago, this post would have been about why they’re terrible (and they are, there’s truth in this). But I’ve come to realize that there’s some very good reasons to use knowledge graphs in AI. I’ll walk you through my arc, maybe you can appreciate them too. What’s a KG? A knowledge graph (KG) is a special type of graph database where the nodes are entities (nouns) and the edges are relationships . Typically both the entities & relationships also can have properties . Narrator: Yo, it’s not necessary to legit use a graph DB engine, SQL works fine for almost anyone. The promise of KGs was that they can express logic that you can do proofs on, or infer results that might not have been obvious at first. It’s a rich , flexible data model around potentially gnarly domains. Also, you can use them to ground LLMs. Why don’t I like them? They’re not bitter lesson pilled. The Bitter Lesson was an essay to AI researchers stating that the methods that w",
+      "date": "2026-11-11",
+      "topics": [
+        "graphs",
+        "knowledge",
+        "graphql"
+      ]
+    }
+  ]
+}

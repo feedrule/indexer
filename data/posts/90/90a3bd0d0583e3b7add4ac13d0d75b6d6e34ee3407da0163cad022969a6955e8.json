@@ -1,0 +1,33 @@
+{
+  "url": "https://guysrd.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://guysrd.github.io/vr-llm-observations-2026-dec",
+      "title": "Vulnerability Research LLM Observations for December 2026",
+      "description": "A couple of days ago I published my LLM observations with a specific emphasis on Vulnerability Research on Twitter . The post got a bit of traffic, which was nice but not why I posted it. I wanted to hear where people disagree with me. LLM and especially LLM with Cyber is moving fast nowadays. Last March I did not believe a local open weight model or a frontier model can reliably exploit the epoll uaf I wrote about . Nine months have passed and I now believe, though I have not tried it on that bug, that GLM 5.4, Opus 5.5 and GPT 6 Astra can solve this problem almost autonomously. In July I handed a sibling bug in the same file to an agent and it got to a root shell. There is a question of cost here, how much it would take to discover, exploit, maintain and deliver this item, but that is a question I do not know how to assess and do not want to. LLMs are smarter than me . They don’t have my exact knowledge or my experience, and I’m not a skilled researcher to begin with, but a decent op",
+      "date": "2026-12-14",
+      "topics": [
+        "llms",
+        "security-vulnerabilities"
+      ]
+    },
+    {
+      "link": "https://guysrd.github.io/epoll-uaf-agent",
+      "title": "I handed the epoll UAF to an agent",
+      "description": "In the last post I burned a few weeks on Nicholas’s epoll graph-walker UAF, got a constrained write but I never turned it into anything. That bug was a blind write into a freed eventpoll and I did not try to turn it into an infoleak, so the only strategy I had was PTE corruption and the timing never lined up. So I did something a little different. I took a sibling bug in the same file, pointed Claude at my Pixel 10 over adb, and let it drive. Everything below the entire port to Frankel, every offset, the whole exploit chain up to a root shell in the vold SELinux domain was done by the agent, not by me. I set the goal, kept it honest, and steered twice. This post is what it did, where it went differently than I did, and the parts where I had to yank the leash. I gave Claude the bad epoll x86 repo and let it steer away, there was no Android implementation because the methods, objects, leaks and statistics were not targeted to a hardened environment like Android, so several modifications",
+      "date": "2026-07-13",
+      "topics": [
+        "bugs"
+      ]
+    },
+    {
+      "link": "https://guysrd.github.io/rtmutex",
+      "title": "futex: remove_waiter stack uaf",
+      "description": "This post describes a stack uaf in the Linux futex subsystem, sitting in the code since 2011 and patched in April 2026. It allowed any adversary with an untrusted SELinux context to elevate privileges with the right magic. I did not reach code execution with it, I only managed to trigger it and shared my thoughts on the journey, I hope you’d like it. LLM Technical summary A stack use after free in `remove_waiter()` in `kernel/locking/rtmutex.c`. The function clears `current->pi_blocked_on` but on the proxy lock path (via `FUTEX_CMP_REQUEUE_PI`), `current` is the requeuer, not the waiter. The waiter's `pi_blocked_on` is left dangling into a popped stack frame. Any subsequent PI chain walk through the waiter dereferences the stale pointer. Introduced in v2.6.38 (commit `8161239a8bcc`, January 2011). Fixed in commit `3bfdc63936dd` (April 2026), authored by Keenan Dong, committed by Thomas Gleixner. Backported to stable 6.1.175, 6.6.140, 6.12.86, 6.18.27. Not backported to 5.15 or 5.10. An",
+      "date": "2026-06-13",
+      "topics": [
+        "linux-kernel"
+      ]
+    }
+  ]
+}

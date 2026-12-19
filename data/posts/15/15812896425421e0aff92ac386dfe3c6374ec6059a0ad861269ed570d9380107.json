@@ -1,0 +1,34 @@
+{
+  "url": "https://patch.no/index.xml",
+  "posts": [
+    {
+      "link": "https://patch.no/blog/2026-12-14-measuring-mcdc-on-pseudo-real-examples/",
+      "title": "Measuring MC/DC on pseudo-real examples",
+      "description": "I was just in Tokyo to give a lecture on MC/DC at Woven by Toyota, where I among another things wanted to give some rather realistic examples that show the benefits of doing code coverage, and doing it properly. Properly isn’t just a fashion choice. Rather, we are unlikely to reap the fruit of our labour if we don’t apply coverage carefully. The lack of quality examples inspired by real programs has been frustrating me a long time. a && b || c are fine for understanding the behaviour of Boolean expressions, but woefully inadequate to understand why we should bother or even care about the implications of measuring coverage. Chilenski 1 writes that we can get good results by testing that our programs against the specification without looking at the code (black-box testing) and then measure how well the tests exercise the structure of the code (approximately white-box testing). This combines the strengths of both and avoids tests that just verifies what the program does, not what it is su",
+      "date": "2026-12-14",
+      "topics": [
+        "testing",
+        "equality"
+      ]
+    },
+    {
+      "link": "https://patch.no/blog/2026-12-03-tokyo-trip-and-bugfixes/",
+      "title": "Tokyo trip and bugfixes",
+      "description": "I have had a busy few months. A few bugfixes on coverage suppression (#pragma GCC suppress_coverage) were merged into GCC, and I found a problem with always_inline functions and MC/DC which I have patched and proposed upstream. I am not too surprised this has not been reported already, even though the problem has been there since GCC 14, as the circumstances that makes the problem happen (always_inline’d function with conditions called twice in the same function, or something to that effect) are uncommon in the systems that we tend to measure MC/DC on. zcov has seen a lot of development with a smashing new feature which I hope to cover in another post soon. The University of Bergen invited me to talk about coverage and compiler development, and now I am on the way to Tokyo to give a lecture on MC/DC. While in Tokyo I am looking for business and have a day or so to spare, so if you would like to have a demonstration of zcov or discuss contracting, please reach out and we will schedule a",
+      "date": "2026-12-03",
+      "topics": [
+        "bugs"
+      ]
+    },
+    {
+      "link": "https://patch.no/blog/2026-10-19-reworking-prime-path-cache/",
+      "title": "Reworking the prime path cache",
+      "description": "I just reworked how the caching of prime paths works in zcov. Computing the prime paths can be quite expensive in both time and memory, so GCC limits to 250 000 paths by default. This limit was chosen because at around 250k the later passes slow down significantly (verifying the newly emitted instructions seem to be the worst offender, but I don’t have hard data here), but there are functions out there where just finding the prime paths is infeasible on my workstation. The prime paths are given by the structure of the function (specifically, the control flow graph), which makes it a prime candidate for caching. This is especially useful for zcov as it is an interactive application where every microsecond matters. Even more so since code tends to change very little between coverage runs (and most of those changes are in the test suite and not the code being tested), and so the same functions will be analyzed again and again. Since the same project will be tested over a long time with re",
+      "date": "2026-10-19",
+      "topics": [
+        "performance",
+        "zig"
+      ]
+    }
+  ]
+}

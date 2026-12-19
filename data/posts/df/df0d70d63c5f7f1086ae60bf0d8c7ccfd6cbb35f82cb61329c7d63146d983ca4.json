@@ -1,0 +1,23 @@
+{
+  "url": "https://sandfox.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://sandfox.me/misc/toml-yaml.html",
+      "title": "TOML vs YAML",
+      "description": "So... Let's compare. Read more… (3 min remaining to read)",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://sandfox.me/php/pie-in-docker.html",
+      "title": "Using PIE in Docker",
+      "description": "As you may know, PECL is now soft-deprecated and PIE is the recommended way to install exenetsions . The current PHP docker images do not package PIE executable. Luckily there is an instruction in the doc that says this: COPY --from = ghcr.io/php/pie:bin /pie /usr/bin/pie RUN pie install asgrim/example-pie-extension It works but this solution is bad. It will import a 6MB PIE executable as a dead weight. Trying to find a solution to this solution, I stumbled on this blog post: rabbithole.wwwdotorg.org . Luckily RUN --mount can work with external images instead of stages and files instead of directories. This allows us to collapse the installation into a single layer: RUN --mount = type = bind,from = ghcr.io/php/pie:bin,source = /pie,target = /usr/local/bin/pie \\ pie install asgrim/example-pie-extension This will make your final image 6MB ligher.",
+      "date": "2026-01-05"
+    },
+    {
+      "link": "https://sandfox.me/php/do-not-use-exception.html",
+      "title": "Do Not Use Exception Class Directly",
+      "description": "Note This post is slightly outdated and needs to be revised to align with PHP's internal policies. https://github.com/php/policies/blob/main/coding-standards-and-naming.rst#throwables While they are aimed at extensions, userspace libraries should benefit from them too. It is a bad practice to use the Exception class directly in PHP. That means 2 points: Do not throw Exception directly Do not catch Exception directly Subclassing Exception is not a direct use in this context. Do not throw Exception There are a lot of specific Exception descendants in PHP. See documentation for the full list. It's not necessary to use and remember all of them, many have unclear use cases, but at very least you should separate your exceptions into RuntimeException and LogicException . As the doc says, LogicException means code misuse. Throw LogicException in cases when the upstream must be fixed because it uses your code incorrectly. Throw RuntimeException in cases that are not predictable by the upstream,",
+      "date": "2025-10-09"
+    }
+  ]
+}

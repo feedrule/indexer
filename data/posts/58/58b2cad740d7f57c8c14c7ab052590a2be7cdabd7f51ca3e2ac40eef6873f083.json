@@ -1,0 +1,36 @@
+{
+  "url": "https://codelearn.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.bekenev.net/2026/12/12/pax-mprotect.html",
+      "title": "PaX mprotect on NetBSD",
+      "description": "In the About mprotect post I talked about the mprotect syscall that helps manage permissions for memory pages. In that post we looked at some benefits it gives us as developers to manage memory. PaX mprotect is a security feature built on top of it. A bit of history In 2000 the PaX project/team introduced a Linux kernel patch to the mprotect and mmap syscalls, and enforced the policy on memory to prevent it from being marked as executable if it once was marked as writable. It wasn’t merged into the kernel and users who wanted a more secure system could merge the patch themselves. The reason was, the patch maintainers and the Linux kernel maintainers couldn’t seemingly work together in a productive way . It was, however, ported to NetBSD in 2006 and then enabled by default in 2016 . What does PaX mprotect do? It’s a kernel feature that monitors that memory pages a program has write access to don’t ever get executable permissions. This prevents malware from writing to memory and then dir",
+      "date": "2026-12-12",
+      "topics": [
+        "linux-kernel",
+        "computer-memory"
+      ]
+    },
+    {
+      "link": "https://blog.bekenev.net/2026/12/05/about-mprotect.html",
+      "title": "About mprotect",
+      "description": "mprotect is a system call that assigns a particular permission to memory pages. The permissions can be READ , WRITE , or EXEC . It’s often used in conjunction with mmap , which can allocate memory for you similarly to malloc . The reason mprotect exists is, as described above, to manipulate the memory permissions. But why would we want to manipulate those permissions in the first place? Here are a couple of use cases: Protect from buffer overflows We can allocate memory for, let’s say, user input and then append a PROT_NONE memory page at the end of it. PROT_NONE means no permissions, as you might have guessed, so any access to this memory (even for reading purposes) will trigger an error. In this case, if too much data gets into the buffer, the program is just killed (by default). #include <stdio.h> #include <sys/mman.h> #include <unistd.h> int main ( void ) { int page = getpagesize (); // Allocate 2 pages: [ writable page ][ guard page ] char * mem = mmap (NULL, page * 2 , PROT_READ",
+      "date": "2026-12-05",
+      "topics": [
+        "memory-management",
+        "permissions",
+        "computer-memory"
+      ]
+    },
+    {
+      "link": "https://blog.bekenev.net/2026/10/26/engineer-value.html",
+      "title": "Keep reducing friction for each other, engineers",
+      "description": "There is a particular way software engineers create value for the company and simplify the life of other engineers around them. When working on a task, one can go and read the code, find high friction bits of it, optimise them so the next engineer who is going to look at it is not feeling the burden of complexity. This behaviour is, of course, often driven by egoism and the changes are made for future self rather than the group, but the value for the group is still there. Value for the company is there too. One engineer essentially saves other engineers from struggling more on a task, reduces the time to complete that task, which in turn, on a big scale, keeps companies moving forward faster without being overwhelmed by complexity. This fundamental, sort of ecosystem, has been threatened recently by generative AI . There is no incentive to optimise or remove the code because engineers don’t struggle reading it anymore, until something is significantly broken or when the fix doesn’t mak",
+      "date": "2026-10-26",
+      "topics": [
+        "software-engineering",
+        "engineering-teams"
+      ]
+    }
+  ]
+}

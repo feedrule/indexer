@@ -1,0 +1,23 @@
+{
+  "url": "https://lifecs.likai.org/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://lifecs.likai.org/2026/12/ecdlp-super-galactic-algorithm.html",
+      "title": "ECDLP the Super-Galactic Algorithm",
+      "description": "There is some renewed interest recently about disproving the Exponential Time Hypothesis (ETH) by showing a subexponential algorithm to solve 3-SAT. The algorithm runs in \\( 2^{ n / (\\log{n})^{1/2+o(1)} } \\) which is better than \\( O(2^n) \\) but is still not \\( \\mathbf{PTIME} \\), so it does not settle the \\( \\mathbf{P} = \\mathbf{NP} \\) question. However, this subexponential result (still being reviewed) is used to show that ECDLP can be solved using k-SAT . The original title of the latter paper \"A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm\" is misleading, as it is a paper about the algorithm reduction and depends on the earlier result to be verified. Nonetheless, it caused a scare in the crypto community that ECC is broken . The alleged ECDLP algorithm runs in \\( 2^{ O( b / ( \\log{b} )^{1/4} ) } \\) time which is better than Pollard's rho-algorithm running in \\( O(\\sqrt{p}) \\) for prime p, or \\( 2^{b / 2} \\) for a prime of bit size \\( b \\). At face value, this",
+      "date": "2026-12-11"
+    },
+    {
+      "link": "https://lifecs.likai.org/2026/12/p-256-curve-prime-factored.html",
+      "title": "P-256 Curve Prime Factored? (turns out: no)",
+      "description": "No authoritative detail has been shared yet, but Bruce Schneier believes that it's the NIST P-256 EC curve that's been weakened, and the news does not implicate RSA. Judging from the industry responses ( Google , Let's Encrypt ), NIST P-384 and P-521 remain as acceptable stopgaps before PQC transition. The chief difficulty is that the PQC recommendation ML-DSA has key sizes so large that TLS handshakes might become too slow or infeasible, so the idea is to shift to Merkle Tree Certificates similar to blockchain. The news about moving off NIST P-256 reminds me of DJB's concern in 2013 about the dangers of the NIST curves. ECC security depends on: Choice of curve shape: NIST: \\( y^2 = x^3 - 3x + b \\), Montgomery: \\( y^2 = x^3 + ax^2 + x \\), Edwards: \\( x^2 + y^2 = 1 + dx^2y^2 \\). NIST curve is susceptible to timing attack for naive implementations (DJB slide 24). NIST curve is susceptible to attack by testing a point not on the curve (DJB slide 28). Montgomery curve is limited to single-",
+      "date": "2026-12-11"
+    },
+    {
+      "link": "https://lifecs.likai.org/2026/12/ssh-host-key-rotation-from-p-256-to-p.html",
+      "title": "SSH host key rotation from P-256 to P-384",
+      "description": "OpenSSH server introduced host key rotation over active connection since version 6.8 . It is possible to have multiple HostKey in /etc/ssh/sshd_config and have clients automatically update the known_hosts file (provided that ~/.ssh/config specifies UpdateHostKeys yes ). Since sshd_config does not merge config statements, the first one takes precedence. On MacOS, /etc/ssh/sshd_config.d/100-macos.conf also includes /etc/ssh/crypto.conf which might finalize HostKeyAlgorithms and KexAlgorithms. A common mistake is to append crypto related settings too late. Another common mistake when adding new HostKey is that the default sshd_config has all HostKey commented out, relying on the default list of host keys. When you add a new HostKey, the HostKey becomes the only one the server will use, despite the default having other keys. This causes clients to not see any previously trusted host keys and issue this warning: @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ @ WARNING: REMOTE H",
+      "date": "2026-12-09"
+    }
+  ]
+}

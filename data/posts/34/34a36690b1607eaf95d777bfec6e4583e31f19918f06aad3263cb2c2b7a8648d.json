@@ -1,0 +1,36 @@
+{
+  "url": "https://ericniebler.com/feed/",
+  "posts": [
+    {
+      "link": "https://ericniebler.com/2026/12/11/scheduling-is-just-another-async-operation/?utm_source=rss&utm_medium=rss&utm_campaign=scheduling-is-just-another-async-operation",
+      "title": "Scheduling Is Just Another Async Operation",
+      "description": "When I was first learning about the Sender model of asynchrony, I experienced an “a-ha!” moment that forever changed how I thought about asynchronous execution and made the whole the design fall into place: getting work onto an execution context is itself an asynchronous operation. It has a result, it can fail, it can be cancelled, and it can be composed. It is a sender like any other. That sounds like a small observation. It isn’t. Let me show you why. The verb every framework has Almost every concurrency library gives you a way to launch work on some execution context: pool.execute(f); // many thread pools asio::post(ctx, f); // Asio tbb::task_group{}.run(f); // oneTBB dispatch_async(queue, ^{ f(); }); // libdispatch The details differ, but the shape is the same: a verb that takes a callable and returns, more or less, nothing. “Go run this.” Fire and forget. Now try to use that for real work. You’ll find that “run this over there” sounds like a complete idea, but the interface leaves",
+      "date": "2026-12-12",
+      "topics": [
+        "scheduling",
+        "async-programming"
+      ]
+    },
+    {
+      "link": "https://ericniebler.com/2024/02/04/what-are-senders-good-for-anyway/?utm_source=rss&utm_medium=rss&utm_campaign=what-are-senders-good-for-anyway",
+      "title": "What are Senders Good For, Anyway?",
+      "description": "Some colleagues of mine and I have been working for the past few years to give C++ a standard async programming model. That effort has resulted in a proposal, P2300 , that has been design-approved for C++26. If you know me or if you follow me on social media, you know I’m embarrassingly excited about this work and its potential impact. I am aware, however, that not everybody shares my enthusiasm. I hear these things a lot these days: Why would I want to use it? Why do we need senders when C++ has coroutines? It’s all just too complicated! The P2300 crew have collectively done a terrible job of making this work accessible. At the heart of P2300 is a simple, elegant (IMHO) core that brings many benefits, but it’s hard to see that forest for all the trees. So let’s make this concrete. In this post, I’ll show how to bring a crusty old C-style async API into the world of senders, and why you might want to do that. C(lassic) async APIs In a past life I did a lot of Win32 programming. Win32 h",
+      "date": "2024-02-05",
+      "topics": [
+        "c++",
+        "email"
+      ]
+    },
+    {
+      "link": "https://ericniebler.com/2021/08/29/asynchronous-stacks-and-scopes/?utm_source=rss&utm_medium=rss&utm_campaign=asynchronous-stacks-and-scopes",
+      "title": "Asynchronous Stacks and Scopes",
+      "description": "In Structured Concurrency , I talk about what structured concurrency is and why it’s a big deal for C++ especially. In this post I discuss some more interesting properties of asynchronous code that is structured: async stacks and async scopes. Structured concurrency Concurrency is structured when “callee” async functions complete before their “caller” functions resume. This can be done without blocking a thread: the caller (parent) launches the callee (child) task and passes it a handle to itself, effectively telling the child, “When you have your result, call me back. Until then, I’m going to sleep.” Immediately after the parent launches the child, the parent function does an ordinary return, often to something like an event loop that is churning through async tasks. Async stacks When we talk about parent/child async tasks, we are talking about a notional caller/callee relationship: there is a sequence of async operations that has caused the current one to be executing. This chain of",
+      "date": "2021-08-29",
+      "topics": [
+        "concurrency",
+        "async-programming",
+        "callbacks"
+      ]
+    }
+  ]
+}

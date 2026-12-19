@@ -1,0 +1,29 @@
+{
+  "url": "https://danheidinga.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "http://danheidinga.github.io/Unsafe-value-chainsaws/",
+      "title": "Juggling chainsaws: Unsafe handling of Value objects",
+      "description": "If you’ve been writing Unsafe code before Java 28, it’s probably time to stop. And to migrate to something easier to use correctly, like Varhandles or FFM. JEP 401 introduced value objects as a preview feature into Java. Value objects are a great example of a “give something up, get something better” tradeoff. You give up identity (which also means giving up mutability), and get better memory density on the stack through scalarization and in the heap for fields and arrays through flattening. This is a great win in general for Java. The JVM does all the complex work of figuring out better layouts for fields to support flattening. And is continuing to develop more places to flatten based on “seeing through” sealed hierarchies, or using the strict initialization and lack of mutability of “strict final” instance fields to flatten layouts that are larger than the atomic access requirements would otherwise support. As the JVM wields its freedom to optimize layouts in more ways, those who hav",
+      "date": "2026-08-26",
+      "topics": [
+        "java"
+      ]
+    },
+    {
+      "link": "http://danheidinga.github.io/values-and-reachabilityFence/",
+      "title": "Reference.reachabilityFence and JEP 401 value types",
+      "description": "Reference.reachabilityFence(Object ref) came up in discussion when reviewing the pull request to merge JEP 401: Value Classes and Objects (Preview) into the mainline JDK. The key question: what should a reachabilityFence do for an identity-less value type? To answer that question, we need to understand both what value objects are and what reachabilityFence does. And for the impatient, the TLDR is: a value object has no GC lifecycle to observe, but any identity objects reachable from its fields must still be kept alive. Value objects JEP 401 defines value objects as class instances that have only final fields and lack object identity. This lack of identity means that two values with the same contents are indistinguishable from each other (“substitutable”). This is great for optimization - the JVM is free to take a value apart into its fields, flow those fields through the method, and reconstitute the instance when needed. It can do that once, twice, or dozens of times. The results are a",
+      "date": "2026-08-18",
+      "topics": [
+        "java"
+      ]
+    },
+    {
+      "link": "http://danheidinga.github.io/devoxx-be/",
+      "title": "The fast startup landscape is expanding",
+      "description": "This week I gave a talk at Devoxx Belgium titled “The fast startup landscape is expanding!” which shows the set of options for faster startup and how that set is growing. The talk touches on everything from CDS/AppCDS/DynamicCDS & SharedClasses to GraalVM Native Image to CRIU solutions (like Project CRaC and OpenJ9 CRIU Support) and finally to what we need from OpenJDK’s Project Leyden. One of the key points is that any fast startup solution needs to provide 3 key things: Class metadata Heap archives AOT compiled code though they may provide them in very different ways. All solutions require changes to our existing code. There’s no magic dust to make existing code fast without doing anything (short of upgrading to the latest release). Talk recording and slides are available.",
+      "date": "2022-10-13"
+    }
+  ]
+}

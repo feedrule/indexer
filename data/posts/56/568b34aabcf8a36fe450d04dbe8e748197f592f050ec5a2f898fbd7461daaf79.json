@@ -1,0 +1,23 @@
+{
+  "url": "https://rowjee.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://rowjee.com/blog/linux_io_subsystem_walkthrough.html",
+      "title": "Linux IO Subsystem Walkthrough",
+      "description": "This post hopes to walk through some basics of how IO works in Linux. For now, we'll only be considering the interaction of applications with block-based Filesystems, and how they interact with the rest of the subsystems beneath them, more specifically the Block Layer, the Block IO Scheduler, and the request-based device drivers. The goal here is for both me, and you, dear reader, to understand how the IO subsystem works. To write this post, I will be using two primary sources of information on how this works: Other blog posts and articles about how the IO subsystem works, including, but not limited to, kernel documentation A debugging session that'll trace through what actually goes on when we open , read , and write a file. Roughly, this is what we're looking at for this blog post. flowchart TD A[Application] -- read(2), write(2), open(2), chmod(2)--> B[VFS Layer] B --> C[Block-based FS ext4] C --> D[Block Layer with IO Scheduler] D --> E[Request-Based Disk Driver] Design constraints",
+      "date": "2026-04-09"
+    },
+    {
+      "link": "https://rowjee.com/blog/leveldb_readwrite_path.html",
+      "title": "LevelDB Read and Write Path Outlines",
+      "description": "Write Path in DBImpl::Write create a Writer object that holds the write batch lock the mutex (RAII Scoped Lock) and wait for the current write to be at the front of the writer queue how do multiple writers lock the same lock at the same time? or do they all contend on the MutexLock l(&mutex_) ? if we need to throttle, then we wait - DBImpl::MakeRoomForWrite get the last sequence number the Writer now holds responsibility for locking the memtable and WAL, so the main writer thread can release the lock WAL commit: https://github.com/google/leveldb/blob/4a0c572440c7df2f56a6f5fb5aec9e366d522edb/db/db_impl.cc#L1236 if WAL write was successful, write to memtable https://github.com/google/leveldb/blob/4a0c572440c7df2f56a6f5fb5aec9e366d522edb/db/db_impl.cc#L1245 Lock the mutex again, and update the high sequence number remove the writers from the queue (why does this happen?) signal the waiting head of the write queue Read Path in DBImpl::Get Create a scoped RAII Lock for the mutex Get the sna",
+      "date": "2026-04-02"
+    },
+    {
+      "link": "https://rowjee.com/blog/leveldb_overview.html",
+      "title": "LevelDB Braindump",
+      "description": "This is a brain dump of My thoughts and things I thought were interesting about the levelDB codebase. levelDB doesn't have any external synchronization primitives - it's interesting to note this as a design primitive, where the write path handles queueing/waiting for access to the internal store. I found it fascinating that your current write is just in queue waiting to get access, and this happens without the user being aware of any queueing. fsync is optional - the write options have a way to let you skip fsyncing the write, leaving it potentially stuck in the pagecache. I don't think this is a good thing, and I'm struggling to see a usecase for when I might want to skip fsync. there are two memtables - this is common and back when it was designed i'm sure IO slowness would have warranted it, because you usually have two memtables when flushing a memtable to disk takes a lot of time. In the grand scheme of things it still does - one in-memory IO vs one disk IO. the WAL is represented",
+      "date": "2026-03-23"
+    }
+  ]
+}

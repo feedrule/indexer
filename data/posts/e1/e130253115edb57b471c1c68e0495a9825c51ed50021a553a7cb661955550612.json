@@ -1,0 +1,32 @@
+{
+  "url": "https://www.vmunix.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.vmunix.com/posts/post-quantum-signatures-in-thruput",
+      "title": "Post-quantum signatures in Thruput: first numbers",
+      "description": "We shipped support for “post-quantum” signatures (PQC) on day 1 in Stellar Project Thruput , but with the recent news about timelines possibly moving forward on the death of elliptic curve cryptography, we’ve been debating if we should just make the fancy PQC sigs the default. Like, now. The question, of course, is will system performance go down catastrophically, which would be a real bummer, or will Project Thruput’s distributed validator architecture just “shrug it off”? TL;DR: bit of both! The 7M payments/sec benchmark we published on launch used Ed25519 sigs, and while we’ve microbenchmarked ML-DSA speed in order to set gas metering, we’d never done a full-scale benchmark run with them. So I swapped Ed25519 for ML-DSA-65 in Thruput’s executor benchmark and ran the same core-scaling curve on EC2 so you can reproduce it if you’re so inclined. On one 64-core executor, ML-DSA-65 does 848k tx/s. Ed25519 does 1.45M tx/s. Which isn’t great! Don’t worry, though. It’s not the end of the wo",
+      "date": "2026-12-04",
+      "topics": [
+        "post-quantum"
+      ]
+    },
+    {
+      "link": "https://www.vmunix.com/posts/ed25519-woah",
+      "title": "ed25519, woah",
+      "description": "Was doing some work in a Rust project and realized I’d somehow ended up with both ed25519-compact and ed25519-dalek in the mix. Which.. didn’t feel ideal, and then Geoff sent me Henry de Valence’s It’s 255:19AM. Do you know what your validation criteria are? . Umm. Woah. I don’t really have a smart conclusion here beyond that. Just one of those posts where you get a few paragraphs in and your confidence in the shape of a thing starts evaporating. “Ed25519” was feeling to me like a much more stable and obvious bucket than maybe it deserves to be in practice. Anyways, ed25519-zebra it is.",
+      "date": "2026-04-08",
+      "topics": [
+        "vehicle-maintenance"
+      ]
+    },
+    {
+      "link": "https://www.vmunix.com/posts/slugr",
+      "title": "slugr - a tiny file renaming tool",
+      "description": "I released slugr tonight. It’s a small Rust CLI with almost no deps that renames files and directories into clean, URL-safe slugs. My Résumé (Final).pdf becomes my-resume-final.pdf . That’s basically it. I built it because I kept running into the same annoyance. Downloads folder full of Screen Shot 2024-01-15 at 3.42.17 PM.png and Invoice (2) FINAL final.pdf and whatever other garbage macOS and the web conspire to produce. I sometimes want to work with these files in the shell and it’s a PITA to escape them, or if I wanted to cleanup a bunch with a sequence of shell one-liners it’s also a PITA since I can never quite remember the incantations and I’m terrified I’ll make a mistake or heaven forbid there’s a shell escape in a filename.. Seemed like a thing that should just exist as a tool. The core of it is a library crate called fileslug that understands filenames. Most slug libraries are built for URLs and will happily turn archive.tar.gz into archive-tar-gz , which is obviously not wh",
+      "date": "2026-02-26",
+      "topics": [
+        "files"
+      ]
+    }
+  ]
+}

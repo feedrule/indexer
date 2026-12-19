@@ -1,0 +1,26 @@
+{
+  "url": "https://blog.ryuslash.org/feed/atom?with=emacs",
+  "posts": [
+    {
+      "link": "http://blog.ryuslash.org/archives/2026/12/16/diminish-delight",
+      "title": "Diminish & Delight",
+      "description": "I've been using the diminish Emacs package for years, and I have this little snippet in my config: (with-eval-after-load 'isearch (diminish 'isearch-mode (propertize \" \" 'display `(image :type svg :file ,(expand-file-name \"search.svg\" oni-gui-icons-dir) :ascent center :margin (5 . 0) :height 16)))) (with-eval-after-load 'autorevert (diminish 'auto-revert-mode (propertize \" \" 'display `(image :type svg :file ,(expand-file-name \"recycle.svg\" oni-gui-icons-dir) :ascent center :margin (5 . 0) :height 16)))) I could clean it up a little, but since it only occurs 3 times in my config so far, I haven't bothered. oni-gui-icons-dir is the directory where my icons live, just a file path. Anyway… Of course use-package has a :diminish keyword. Unfortunately it only takes either a symbol, a cons, or a string. What I have is not any of those. Thankfully use-package also supports the :delight keyword from the delight package. I hadn't encountered it before, but it supports arbitrary lisp code by usin",
+      "date": "2026-12-16",
+      "topics": []
+    },
+    {
+      "link": "http://blog.ryuslash.org/archives/2025/03/13/emacs-hack-showing-a-random-note-from-my-org-roam-database",
+      "title": "Emacs Hack: Showing a Random Note From My Org Roam Database",
+      "description": "I use org-roam for my note taking (at the moment, but it's quite volatile) and to make sure I don't just write something and forget about it I thought it would be nice to add an item to my emacs-dashboard that adds a link to a random note every time I load it (which is usually once per day). I wrote about my hack to show a random EmacsWiki page just the other day and this one is basically the same, but simpler because no asynchronous fetching of a URL is going on. This is all local: 1: (defun oni-dashboard-insert-random-note (_) 2: \"Insert a link to a random note from my Roam database.\" 3: (dashboard-insert-heading \"Today's Note:\" \"n\") 4: (insert \"\\n \") 5: (dashboard-insert-shortcut 'random-note \"n\" \"Today's Note:\") 6: (let ((element (seq-random-elt (org-roam-node-read--completions)))) 7: (widget-create 'link 8: :notify (lambda (&rest _) 9: (find-file (org-roam-node-file (cdr element))) 10: (goto-char (org-roam-node-point (cdr element)))) 11: :button-prefix \"\" 12: :button-suffix \"\" 13:",
+      "date": "2025-03-13",
+      "topics": []
+    },
+    {
+      "link": "http://blog.ryuslash.org/archives/2025/03/11/emacs-hack-showing-a-random-emacswiki-page-in-my-dashboard",
+      "title": "Emacs Hack: Showing a Random EmacsWiki Page in My Dashboard",
+      "description": "I really enjoy reading the EmacsWiki. It helped me a lot when I first started using Emacs. It's a great resource with so much information. Since it's been so important to me I figured I should look at some pages and if there was anything I could update, contribute. To help with this I wanted to show a random page on my Emacs Dashboard. Thankfully the EmacsWiki has a nice function for this: Random Page. I've incorporated this into a widget for my dashboard: (defun oni-dashboard-insert-random-wiki-page (_) \"Insert a link to a random Emacs Wiki page.\" (dashboard-insert-heading \"Today's Wiki page:\" \"w\") (insert \"\\n \") (dashboard-insert-shortcut 'random-wiki-page \"w\" \"Today's Wiki page:\") (let ((text-beginning-marker (point-marker))) (insert \"Loading...\") (url-retrieve \"https://www.emacswiki.org/emacs?action=random\" (lambda (&rest _args) (let ((info (prog1 (cons (url-recreate-url url-current-object) (progn (search-forward \" \") (let ((beginning (point))) (search-forward \" \") (forward-char -8",
+      "date": "2025-03-11",
+      "topics": []
+    }
+  ]
+}

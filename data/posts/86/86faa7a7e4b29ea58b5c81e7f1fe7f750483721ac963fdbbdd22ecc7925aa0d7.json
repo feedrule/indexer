@@ -1,0 +1,35 @@
+{
+  "url": "https://skudra.net/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://skudra.net/blog/global-filters-guard-writes",
+      "title": "The global filter that only guarded reads",
+      "description": "A global filter is a condition you write once on a model, and ant puts it on every query of that model. Joins, Include , Has , subqueries, all of it. Soft deletes are one ( deleted_at IS NULL everywhere) and you can add your own with b.Filter . If you've used EF Core, it's their global query filters , same idea. The one people actually write is multi-tenancy. One database, a tenant_id on every table, and every query needs WHERE tenant_id = ? . Miss it once and a customer is looking at someone else's invoices. So you put it in a filter and stop thinking about it. The docs said the filter covers reads and writes. Reads, yes. A bunch of the writes, no. (yeah... the bad kind of bug) This is how that happened, what it let a forged ID do, and what changed in v0.8.0 . Tenancy is the example the whole way through, because that's where it hurts, but the fix is for every filter. The filter This is the one from the multi-tenancy recipe . It reads the tenant from the request's context, and when th",
+      "date": "2026-12-12",
+      "topics": [
+        "deletion",
+        "entity-framework"
+      ]
+    },
+    {
+      "link": "https://skudra.net/blog/typed-joins-in-go",
+      "title": "Joins were a nightmare: typed joins in Go without codegen",
+      "description": "In the field pointers post I said joins were an absolute nightmare and they'd get their own post. So here it is. A query on one model is easy to type. db.Users is a Table[User] , every method gives you back a Query[User] , and All returns []*User . A join breaks all of that at once. The row is a user and a post now, the conditions can be on either one, and the result is whatever shape you want to build out of the pair. The same join in four libraries Every published post with its author's name, sorted by title: ant GORM 1.31 Bun 1.3 ent 0.14 rows , err := db . Posts . Join ( & Posts . User ) . Where ( ant . Eq ( & Posts . Published , true ) ) . OrderBy ( & Posts . Title ) . Select ( func ( p * Post , u * User ) string { return u . Name + \": \" + p . Title } ) . All ( ctx ) // SELECT ... FROM \"posts\" // JOIN \"users\" ON \"posts\".\"user_id\" = \"users\".\"id\" // WHERE \"posts\".\"published\" = $1 // ORDER BY \"posts\".\"title\" type Row struct { Name string Title string } var rows [ ] Row err := db . Wi",
+      "date": "2026-12-09",
+      "topics": [
+        "sql-joins",
+        "queries"
+      ]
+    },
+    {
+      "link": "https://skudra.net/blog/benchmarking-go-orms",
+      "title": "Benchmarking a Go ORM against GORM, Bun and ent: what nearly made the numbers wrong",
+      "description": "Benchmarks published by an ORM's own author deserve some suspicion. I'd rather show the work than ask you to trust me, so this post isn't really about who won. It's about the four things that made my first numbers wrong while benchmarking ant against GORM 1.31, Bun 1.3, ent 0.14 and plain database/sql on PostgreSQL. Two of them made other libraries look slow for reasons that had nothing to do with their code. Which is exactly the kind of thing that ends up in a README and gets quoted for years... The numbers are at the end, including the rows where ant comes last. Everything is in tools/compare , so you can rerun it and tell me where I'm still wrong. The setup Seven benchmarks over a table of 1000 users with 5 posts each: Benchmark What it does Read1000 every user, 1000 rows FindOne one user by key FilteredQuery age > 30 AND name LIKE 'user 1%' , by name, 10 rows Include100 100 users and their 500 posts, in two queries Insert one user UpdateOneColumn UPDATE ... SET age by key, without",
+      "date": "2026-12-03",
+      "topics": [
+        "benchmarks",
+        "database-performance"
+      ]
+    }
+  ]
+}

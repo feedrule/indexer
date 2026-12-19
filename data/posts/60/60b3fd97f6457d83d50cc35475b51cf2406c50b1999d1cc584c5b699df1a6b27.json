@@ -1,0 +1,23 @@
+{
+  "url": "https://adrianlshaw.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://adrianlshaw.com/LLM",
+      "title": "Local LLM benchmark results",
+      "description": "Setup and models M1 Max: 21 GPU cores, 8 performance CPU cores, 2 efficiency CPU cores. The chip has a theoretical memory bandwidth of 400 GB/s. LM Studio is used for everything. OMLX on occasion just to see if did better on the MTP variant of Qwen. Which models do I test? Qwen 3.6 is the gold standard for coding, which produces good results but is also slow because it’s a dense model. Gemma 4 26B A4B QAT is interesting because it’s one of the first out there using Quantization-Aware Training. Ornith is allegedly a “benchmaxed” refinement of Qwen, which has some positive reviews on Reddit. Bounded read-only benchmark Each model is run with this same prompt: pi --provider lmstudio --model $MODELNAME \\ --thinking low --tools read ,grep,find,ls \\ --name \"benchmark- $MODELNAME -bounded\" \\ \"Inspect this repository for one real bug or fragile area. \\ Make at most 8 tool calls total. Never call the same tool \\ with the same arguments twice. Never read the same file twice. \\ After finding one",
+      "date": "2026-07-26"
+    },
+    {
+      "link": "https://adrianlshaw.com/windows-containers",
+      "title": "Windows containers pitfalls",
+      "description": "I’ve had enough of the hassle of manually tuning Windows development environments and dealing with their brittle nature. Lately, I’ve had no choice but to use Windows to build some software, and the environment can make or break a piece of software. So, I decided to automate the pain. Docker supports “Windows Containers.” Unlike Linux containers which use OS-level namespaces and cgroups, Windows containers come in two flavours: process isolation (similar to Linux containers, but only available on Windows Server) and Hyper-V isolation (which spins up a lightweight VM). On Windows 10/11, you’re typically stuck with Hyper-V isolation. Even with a basic Windows container, you can’t escape some confusing quirks. In this post, I’ll share the challenges I’ve faced, some hard-won advice, and a complete Dockerfile example at the end. Base images A good base image I use is mcr.microsoft.com/windows/servercore:ltsc2019 . I believe it’s a cut-down version of Windows Server. Be aware that other ima",
+      "date": "2025-12-08"
+    },
+    {
+      "link": "https://adrianlshaw.com/Making-Windows-Bearable",
+      "title": "Making windows bearable",
+      "description": "Sometimes you have no choice but to use Windows. Whether it’s for work, gaming, or that one piece of software that only runs on Microsoft’s platform, we’ve all been there. After years of macOS, going back to Windows feels like I keep bumping my head against something, where everything is almost familiar, but slightly off. Here’s my survival guide for making Windows feel less hostile. CPU Performance: ThrottleStop Before anything else, make sure your hardware is actually performing. Many laptops aggressively throttle the CPU, leaving you with a sluggish experience for no good reason. ThrottleStop can help you take back control of your CPU’s performance. Without decent CPU performance, nothing else on this list will feel right. Scoop: A Proper Package Manager If you miss brew install , you’ll love Scoop . It’s a command-line package manager that doesn’t require admin privileges and works exactly how you’d expect: scoop install git scoop install vim Simple! Coreutils Once you have Scoop,",
+      "date": "2025-12-07"
+    }
+  ]
+}

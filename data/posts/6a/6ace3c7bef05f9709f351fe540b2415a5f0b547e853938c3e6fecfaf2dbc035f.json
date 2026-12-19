@@ -1,0 +1,23 @@
+{
+  "url": "https://reinforcedknowledge.com/index.xml",
+  "posts": [
+    {
+      "link": "https://reinforcedknowledge.com/posts/translation-context-specialists-and-json/",
+      "title": "What context, translation specialists, and JSON schemas changed",
+      "description": "After publishing my first translation article and discussing it on Reddit , two suggestions appeared repeatedly in the replies: use a model trained specifically for translation; constrain the response through structured decoding and a JSON Schema. Publication note. While preparing the public experiment artifacts, I found two evidence-retention limits in the historical chunk curve from the first article. In 360 source–model–language–chunk conditions, 7,056 table-cell translations were generated and inserted into the final documents, but the historical runner did not retain them as separate request outputs. It stored only the prose pairs intended for COMET-QE. These are repeated experimental conditions over the 340 unique source texts, not 360 additional sources. This is an instrumentation limitation, not model failure: the assembled translations used in the analysis were retained, but those 360 condition rows cannot be reconstructed solely from the published unit rows.",
+      "date": "2026-09-04"
+    },
+    {
+      "link": "https://reinforcedknowledge.com/posts/open-instruct-qwen35-checkpoint-resume/",
+      "title": "The missing runtime state: why training can diverge after resuming",
+      "description": "I was qualifying exact checkpoint resumption for a Qwen3.5-0.8B Base training path in Open-Instruct. This was not a single-GPU save-and-load test. The model ran on one node with four A100-SXM-64GB GPUs under PyTorch DistributedDataParallel. Each optimizer update consumed eight packed sequences of 32,768 tokens: one sequence per rank for two gradient-accumulation microbatches, or 262,144 tokens globally. Forward and backward used BF16 autocast while parameters, gradients, and AdamW moments remained FP32.",
+      "date": "2026-08-27"
+    },
+    {
+      "link": "https://reinforcedknowledge.com/posts/when-translation-starts-solving/",
+      "title": "When the translator starts solving the problem",
+      "description": "The project stopped being a throughput project when I opened one of the fast outputs and found an answer. I was translating a large reasoning dataset into several European languages. The serving stack looked healthy. Requests completed. The inference server returned finish_reason = stop . Output files had the expected number of rows. The translated text had plausible length. Everything looked fine from the outside. Then I read the samples. Inside some of the rows, the model had silently changed jobs. A source example asked for a proof, a program, or a mathematical derivation. The translation prompt asked the model to translate that example. The model sometimes followed the instruction embedded in the source and solved the problem instead. In other cases it restated the prompt, wrote a concise answer, or replaced a long reasoning trace with a much shorter piece of helpful prose.",
+      "date": "2026-07-20"
+    }
+  ]
+}

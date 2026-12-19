@@ -1,0 +1,35 @@
+{
+  "url": "https://www.nite07.com/en/index.xml",
+  "posts": [
+    {
+      "link": "https://www.nite07.com/en/posts/tailscale-direct-connection/",
+      "title": "Troubleshooting Tailscale IPv6 direct connections",
+      "description": "Two machines keep landing on peer-relay or DERP no matter how often you ping them. Latency starts at 289ms. The link itself is fine and nothing dropped offline, the connection just never goes direct. Before touching NAT or hole-punch settings, check what the far side actually reported. Most of the time its tailscaled never sent a public address to the coordination server, so this machine has nothing to aim at. 1. See which path the ping takes tailscale ping 100.64.0.5 The output is one of these: via [2001:db8::1]:41641 in 27ms v6 direct via 203.0.113.10:56614 in 45ms v4, hole punched via peer-relay(203.0.113.20:40000) in 289ms relayed via DERP(region) in 950ms relayed The first two carry a concrete address, so the connection is already direct and there is nothing left to fix. The other two are forwarded, and the latency is an order of magnitude worse. 2. See what endpoints the peer reports tailscale debug netmap | jq -r '.Peers[] | \"\\(.ComputedName):\", (.Endpoints // [] | .[] | \" \" + .",
+      "date": "2026-12-11",
+      "topics": [
+        "network-troubleshooting",
+        "tailscale"
+      ]
+    },
+    {
+      "link": "https://www.nite07.com/en/posts/kaspersky-trial-code/",
+      "title": "Recycling Kaspersky Standard with the trial code inside the installer",
+      "description": "Kaspersky home products store trial activation codes as plaintext in cbi.dll , inside the install directory. The first activation requires clearing ProductStatus during installation so that setup runs in trial mode. A regular install leaves the value at release , and entering the built-in code there fails with “The activation code does not apply to this application.” If the ordinary 30-day trial was activated, uninstall without keeping the license and start again. A test code grants up to 90 days, capped by the code’s own expiry. Delete the current license before it expires and re-enter the same code to renew. Validity is decided by Kaspersky’s activation service: the string still being present in cbi.dll does not mean the service accepts it. 1. Scripts File Job kaspersky-setup.bat Drag-and-drop entry point that starts the main script kaspersky-setup.ps1 Verifies the installer, extracts the code, clears ProductStatus , and starts setup with the trial code kav-common.ps1 Shared code-sca",
+      "date": "2026-12-11",
+      "topics": [
+        "malware",
+        "licensing"
+      ]
+    },
+    {
+      "link": "https://www.nite07.com/en/posts/gitea-runner-rootless-podman/",
+      "title": "Run a Gitea DinD Runner with rootless Podman",
+      "description": "Gitea Runner can use the host’s rootless Podman to create job containers. Sharing that same Podman socket with jobs also lets workflows manage the user’s other containers, and a job can create a container with a bind mount to read host files that user can access. This socket is a poor fit to share when Gitea and its database run under the same account. gitea/runner:latest-dind runs its own Docker daemon inside the runner container. Rootless Podman manages the outer container; the internal Docker daemon creates job containers and BuildKit builders. No host-installed dockerd is needed. Host rootless Podman ├── Gitea and other production containers └── Gitea DinD Runner └── Internal Docker ├── Job containers └── BuildKit containers created by Buildx The Gitea documentation says these images are designed for Docker and makes no Podman support claim. The configuration below works on x86_64 Arch Linux: setup-qemu , setup-buildx and build-push all run normally. 1. Prerequisites Install Podman",
+      "date": "2026-11-19",
+      "topics": [
+        "containers",
+        "docker"
+      ]
+    }
+  ]
+}

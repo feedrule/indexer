@@ -1,0 +1,23 @@
+{
+  "url": "https://pomax.github.io/gh-weblog/rss.xml",
+  "posts": [
+    {
+      "link": "https://pomax.github.io?postid=1792253628093",
+      "title": "Auto-checkpoints for Hyper-V virtual machines",
+      "description": "Auto-checkpoints for Hyper-V virtual machines You know how Hyper-V has an automatic checkpoint option, and how it's completely useless because what it actually does is \"make sure there is at least one checkpoint\", so the moment you have one, it'll do nothing? Why can't it just take an actual snapshot automatically every time you start up the VM, so that if you do something stupid that session, you just reset to the latest snapshot? So let's just set that up shall we? This is a repost of the answer I posted for this over on SupeUser: Step one: we write a powershell script that tells Hyper-V to takes a snapshot for your VM. $VM = \"YOUR_VM_NAME\" # Get the event properties $Event = Get-WinEvent -LogName \"Microsoft-Windows-Hyper-V-Worker-Admin\" -MaxEvents 1 $EventVM = $Event.Properties[0].Value # Is this about the correct VM? if ($EventVM -ne $VM) { exit 1 } # Start event for the correct VM: take a snapshot. $now = Get-Date -Format \"M/d/yyyy - h:mm:ss tt\" $snapshot = \"Automatic Checkpoint -",
+      "date": "2026-10-17"
+    },
+    {
+      "link": "https://pomax.github.io?postid=1750349382985",
+      "title": "Wrting an HTML to and from Markdown converter",
+      "description": "I'm writing a new \"book\", this time about implementing a multiplayer mahjong game using JavaScript. I'm writing it in markdown, because that's the lowest effort format to write in, but there aren't a lot of good WYSIWYG, cross-platform standalone markdown editors out there. There's really only kind of one, Typora, and given their business practice of hiding the fact that they were bought by a Chinese company and then kept that under wraps until I pointed out their terms of service are void unless they identify who the owning party is. Within 24 hours the EULA got updated and the issue closed. So yeah, I'd like to not have an auto-updating application that's installed on my computer with access to everything from networking to file systems, owned by a mystery Chinese company, on my computers. Which leaves me with two options: buy into some \"system wide document authoring system\" like Obsidian, which is kind of ridiculous if what you want is a standalone markdown editor, or use something",
+      "date": "2025-06-19"
+    },
+    {
+      "link": "https://pomax.github.io?postid=1742510558362",
+      "title": "How to make MacOS remount your external drive properly",
+      "description": "Ever had MacOS not correctly unmount your external drive and then it remounts it and now even though the icon on your desktop says \"SomeVolume\" the actual location in the /Volumes list is SomeVolume 1 and there's an orphaned \"SomeVolume\" that doesn't actually work or point to anything? Maddening. Eject your external drive from the desktop, then open a terminal and cd /Volumes , followed by an ls -l to confirm there is no entry for it on its \"... 1\" name anymore. Then disconnect the drive from your machine. Run a sudo rm -rf SomeVolume to clean up the orphaned volume mount that's pointing to literally nothing, and wait for that finish (this is rather important. Wait for it to finish. Under no circumstances should you proceed with the next step until then). Plug your external drive back in. Congrats, it now has its proper volume binding again.",
+      "date": "2025-03-20"
+    }
+  ]
+}

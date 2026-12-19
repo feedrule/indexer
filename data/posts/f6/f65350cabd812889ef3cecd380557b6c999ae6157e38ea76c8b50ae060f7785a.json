@@ -1,0 +1,37 @@
+{
+  "url": "https://javaagile.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://javaagile.blogspot.com/2026/12/whats-in-oidc-token.html",
+      "title": "What's in a OIDC token?",
+      "description": "There are three parts to an OIDC token. The first is the header: $ echo $OIDC_TOKEN | cut -d. -f1 | tr '_-' '/+' | base64 -d | jq { \"alg\": \"RS256\", \"typ\": \"JWT\", \"kid\": \"Mc-k19vG2y3QOpmLNahUq_wMqtDeHWIIwLJF12rervE\" } alg - identifies which algorithm is used to calculate the signature for the header and payload so it can be compared with the JWT's own signature. kid - the Key ID. It can allow clients to cache and the server to rotate keys. The second, the payload: $ echo $OIDC_TOKEN | cut -d. -f2 | tr '_-' '/+' | base64 -d | jq { \"exp\": 1796431795, \"iat\": 1796395795, \"auth_time\": 1796395792, ... \"iss\": \"https://MY_KEYCLOAK_HOST/realms/polaris\", \"aud\": \"account\", \"sub\": \"3b2bf974-...\", \"typ\": \"Bearer\", \"azp\": \"emrys\", \"acr\": \"0\", ... azp - note this is the client that logs the user in. acr - what level of authentication the user has used. If they use MFA, it will show in this claim . sub - the subject identifying a user or client typ - is not a standard claim but it does have its own RFC",
+      "date": "2026-12-16",
+      "topics": [
+        "llm-tokens",
+        "jwt"
+      ]
+    },
+    {
+      "link": "https://javaagile.blogspot.com/2026/12/blazing-pixels.html",
+      "title": "Blazing Pixels",
+      "description": "In our K8s architecture, oauth2-proxy fronts all traffic to Apache Guacamole which streams pixels of a Jupyter notebook to a user's browser. These are some notes I made to grok what's going on: oauth2-proxy Note that it is oauth2-proxy that is the gateway to the outside world. $ kubectl get ingress NAME CLASS HOSTS ADDRESS PORTS AGE jupyter-ingress alb OUR_WEBSITE .click k8s-default-jupyteri-... ... $ kubectl describe ingress jupyter-ingress ... Rules: Host Path Backends ---- ---- -------- OUR_WEBSITE.click / oauth2-proxy :4180 (10.0.12.15:4180) ... $ kubectl describe svc oauth2-proxy ... Selector: app= oauth2-proxy Guacamole With SSO (single sign on) and multiple sessions, we need Guacamole to talk to a database. In our architecture, users do not sign in through Guacamole but KeyCloak. Therefore, Guacamole must trust what oauth2-proxy sends to it. Note that oauth2-proxy is the only thing that talks directly to Guacamole (see the section above this). You cannot talk to it from the grea",
+      "date": "2026-12-02",
+      "topics": [
+        "kubernetes",
+        "oauth",
+        "proxies"
+      ]
+    },
+    {
+      "link": "https://javaagile.blogspot.com/2026/11/small-agentic-glossary.html",
+      "title": "Small Agentic Glossary",
+      "description": "Techniques RAGAS RAG Assessment where RAG is Retrieval-Augmented Generation Chunking Breaking down documents into lexical or semantically coherent sections so we don't waste the context window. Bad chunking strategies can seriously degrade RAG performance. Distilled models Where a large model 'teaches' a much smaller one so it can learn as much of its teachers weight distribution as it can. The smaller model may start with random weights or a large model with (say) half its layers removed. Abliteration This technique can remove censorship. By comparing activations for acceptable versus unacceptable input, the part of the LLM that is responsible for censorship can be neutralized. Classification Zero-shot Classification A type of classification that classifies on the fly and does not require training examples. Brier Score Simple equation for measuring how confidently right or wrong an answer is. GLiClass G eneralist and Li ghtweight Model for Text Class ification. Zero-shot, ultra lightw",
+      "date": "2026-11-29",
+      "topics": [
+        "natural-language-processing",
+        "dictionaries",
+        "llms"
+      ]
+    }
+  ]
+}

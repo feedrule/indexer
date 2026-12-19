@@ -1,0 +1,23 @@
+{
+  "url": "https://sumit-ghosh.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://sumit-ghosh.com/posts/when-an-ai-request-outlives-the-browser-tab/",
+      "title": "When an AI Request Outlives the Browser Tab",
+      "description": "A user asks an assistant to work through a set of documents. It starts searching, reading, and generating an answer. Then the user refreshes the page. What should happen? The work should keep going. When the user returns, the application should find the existing run and show its progress or result. It should not quietly submit the same question again. That behavior sounds straightforward, but it requires separating several things that often start out inside one HTTP handler: executing the work, delivering live updates, and recording what happened. At Jurisphere, I’ve worked on assistant execution and streaming using Temporal, Redis, and Server-Sent Events. The useful architectural decision is to give the run a lifetime independent of the browser connection. Starting work and watching work are separate operations In this design, submitting a question starts a backend workflow. The browser then connects to a separate endpoint to receive events for that chat. Browser ── submit question ──",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://sumit-ghosh.com/posts/two-conversation-histories-for-ai-agents/",
+      "title": "Why an AI Agent Needs Two Conversation Histories",
+      "description": "An assistant’s conversation history starts out looking like one thing: messages go in, messages come out, and you save them. As the assistant starts using tools and conversations get longer, that history takes on two different jobs. The application needs a record of what happened. The model needs enough context to decide what to do next. Those requirements diverge once you start compacting context. At Jurisphere, I worked on separating these into a full conversation transcript and a model-facing history. That separation makes some otherwise awkward problems easier to reason about. The transcript and the working context The full transcript supports the interface and the application’s resume behavior. If a user scrolls back, they should still see their original question and the answer they received. Compaction should not rewrite that record. The model-facing history is a working representation. It can discard older tool output or summarize earlier exchanges to fit within a context budget",
+      "date": "2026-10-14"
+    },
+    {
+      "link": "https://sumit-ghosh.com/posts/hybrid-search-for-document-heavy-products/",
+      "title": "Hybrid Search for Document-Heavy Products",
+      "description": "Document search has to handle several kinds of questions. Sometimes a user knows an exact phrase, a clause number, or a filename. Sometimes they describe an idea in words that do not appear in the source. At Jurisphere, I’ve worked on retrieval that combines keyword and vector search. The interesting part is how those retrieval methods fit into the rest of a document workflow: scope, metadata, indexing state, and source references. Two ways to find a passage Keyword search is useful when the query contains distinctive words or identifiers. BM25 ranks matches using lexical signals. Vector search can find passages that are semantically related to a query even when they use different wording. For an illustrative example, imagine a user searching for “ending the agreement early.” A passage headed “Termination” may be relevant without containing that phrase. The same user may later search for the exact reference “clause 12.3,” where lexical matching is useful. Combining the two gives the re",
+      "date": "2026-10-14"
+    }
+  ]
+}

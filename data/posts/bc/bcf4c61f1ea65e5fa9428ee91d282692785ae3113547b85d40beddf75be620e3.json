@@ -1,0 +1,32 @@
+{
+  "url": "https://prod.codes/rss.xml",
+  "posts": [
+    {
+      "link": "https://prod.codes/blog/kyb-0-4-1-qwen-code-upgrade-checks/",
+      "title": "KYB 0.4.1 adds Qwen Code. Two upgrade checks from 0.4.0 still apply",
+      "description": "KYB gives coding agents a shared knowledge base kept in Git. Version 0.4.0 shipped on December 9, Pacific time. The December 11 patch, 0.4.1, adds Qwen Code support and keeps the same server. If you're upgrading from 0.3.x, check two things first. Server address. If other machines can reach the address and KYB_AUTH is unset, the server now refuses to start. Set KYB_AUTH=required and give each client a token, or set KYB_AUTH=off to keep it open on purpose. Loopback is unaffected, and so are the Docker image and compose file. Entry language. Entries are English only. A word in a non-Latin script outside inline or fenced code gets HTTP 400, and the message names the field and the word. Existing entries in other languages still read and search; translate one before you edit it. Owner lessons now live in the knowledge base. Save one with kyb confident learn , and every agent that runs kyb brief sees the lessons in its scope. The --enforced-by option names the entries that describe the check",
+      "date": "2026-12-12",
+      "topics": [
+        "llms"
+      ]
+    },
+    {
+      "link": "https://prod.codes/blog/mitts-0-5-19-target-debug-683-to-283-mb/",
+      "title": "Mitts 0.5.19 cuts ripgrep's target/debug from 683 MB to 283 MB",
+      "description": "How many copies of the same Rust dependency can pile up in one checkout? On one build host, a single crate turned up 26 times in the same directory. Mitts is a Rust build system that shares compiled artifacts across projects and worktrees. Each checkout also has its own target/ directory. Issue #275 started with a question about what stayed there after a rebuild. Make one dependency show up three times Take a disposable Rust project with one ordinary library dependency from the registry and an empty target directory. With Mitts 0.5.18, change one compiler flag between builds: mitts --version for flag in a b c do RUSTFLAGS=\"--cfg $flag\" mitts build || break du -sh target/debug find target/debug/deps -name 'lib*.rlib' -print | sort done The same library name shows up with three different suffixes. The suffix comes from the build key. A new flag means a new key, so each build wrote its output next to the previous one. Updating the toolchain or changing a feature has the same effect. Evict",
+      "date": "2026-12-12",
+      "topics": [
+        "rust"
+      ]
+    },
+    {
+      "link": "https://prod.codes/blog/mitts-link-on-linux-and-windows/",
+      "title": "Mitts Link now runs on Linux and Windows as an opt-in linker",
+      "description": "Mitts is a Rust build system that shares compiled artifacts across projects and worktrees. Its own linker, Mitts Link, shipped in 0.5.17 as an experimental option on Apple Silicon. In 0.5.20 through 0.5.22 it came to Linux and Windows. It stays opt in everywhere: mitts build --release --linker=mitts Builds keep their usual linker unless you pass that flag. Release Platform What ships 0.5.20 Linux x86-64 mitts-link in the release archive 0.5.21 Linux ARM64 and RISC-V 64, GNU toolchains mitts-link in both archives 0.5.22 Windows x64 MSVC mitts-link in the archive and the installer Linux On Linux, Mitts invokes Mitts Link through the system C compiler driver (GCC on ARM64 and RISC-V). On ARM64 and RISC-V 64 the linker handles ELF executables and shared libraries, including startup code, thread-local storage and unwind tables. 0.5.22 fixes initial-exec TLS linking on both. Saved ELF layouts remain a Linux x86-64 feature. Windows The Windows backend writes PE executables and DLLs and can pr",
+      "date": "2026-12-12",
+      "topics": [
+        "rust"
+      ]
+    }
+  ]
+}

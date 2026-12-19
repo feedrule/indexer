@@ -1,0 +1,36 @@
+{
+  "url": "https://thomas-witt.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.thomas-witt.com/blog/aws-sdk-http-async/",
+      "title": "From a Stalled Map to an Async AWS SDK: Why I Built aws-sdk-http-async, and Why You Probably Don’t Need It",
+      "description": "Update, December 2026: the explanation I gave in the first version of this post (January 2026) was wrong. The AWS SDK’s Net::HTTP transport does not serialize fibers. What I can reproduce is a bug in Ruby, and it has a one-line fix. I have rewritten the post to tell the whole story. If you are in a hurry: try Socket.tcp_fast_fallback = false before you install my gem. I maintain a side project called Airfield Directory , a Rails app backed by DynamoDB for general aviation pilots. Because DynamoDB access is essentially all network I/O over HTTPS, it is a good playground to tinker with Ruby fibers before bringing the same approach into other production systems. Airfield Directory runs on Falcon because I want fiber-based concurrency without the memory overhead of thread-per-request. It should feel fast and smooth under load. Then the dynamic map happened. The problem The map view fans out a lot of DynamoDB queries across H3 hexagonal grid cells (a system invented by Uber). Under Falcon,",
+      "date": "2026-12-01",
+      "topics": [
+        "aws",
+        "fibers"
+      ]
+    },
+    {
+      "link": "https://www.thomas-witt.com/blog/blog-subagent-model-pin/",
+      "title": "How I stopped my Claude Code subagents from secretly running on Fable instead of Sonnet",
+      "description": "I run Claude Code with a big session model, Fable or Opus 5, plus a small zoo of subagents doing the boring parts. Gateway agents, formatters, checkers. The kind of mechanical stuff you pin to a small model once, in the agent’s frontmatter, and then never think about again. At some point the token consumption stopped matching my gut feeling of what I’d actually been doing that week. Nothing was broken. Nothing errored. Everything worked. It just cost more than it should have. So I decided to take a deeper look at how Claude Code actually picks the model for a subagent. It turned out the pin I’d been trusting sits in the one layer you shouldn’t trust. Disclaimer: This is what I run on my own machine, on my own projects. Hooks can block your own dispatches, that’s the whole point of this one, so if you wire it up wrong you’ll be staring at a blocked Task call and wondering why. Also, precedence behaviour in Claude Code changes between releases. Verify against the version you’re on. Why y",
+      "date": "2026-08-15",
+      "topics": [
+        "claude-code",
+        "llms",
+        "ai-coding"
+      ]
+    },
+    {
+      "link": "https://www.thomas-witt.com/blog/help-my-dentist-started-coding/",
+      "title": "Help, my dentist started coding!",
+      "description": "There is a recurring pattern in enterprise software history: technologies that initially promised dramatic productivity gains by hiding complexity eventually created large applications that became difficult or impossible to maintain. So when my dentist celebrates on LinkedIn that Fable 5 got re-enabled and can’t wait to burn tokens again, I have to ask myself: is this a warning of how much broken software we will have to debug over the next decade? History is repeating itself here. There is an old saying: if you give a fool a faster tool, all you get is a faster fool. I see this pattern all the time. It’s not just the dentist who wants to get rid of his old patient management software. It’s CEOs of well-funded late-stage startups and private equity fund managers who suddenly decide that building a CRM is their core business. Marketing agencies start building iOS apps. The main problem here is IMHO the false advertising by the frontier model providers. The perceived message is: “Everyon",
+      "date": "2026-08-15",
+      "topics": [
+        "llms",
+        "software"
+      ]
+    }
+  ]
+}

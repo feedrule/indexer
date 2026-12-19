@@ -1,0 +1,32 @@
+{
+  "url": "https://databaserookies.wordpress.com/feed/atom/",
+  "posts": [
+    {
+      "link": "https://databaserookies.wordpress.com/2026/12/09/exploring-postgresql-19-part-6-small-functions-big-wins/",
+      "title": "Exploring PostgreSQL 19: A Developer’s Guide to New Features – Part 6: Small Functions, Big Wins",
+      "description": "Read time: ~5 minutes Every code base has a utils schema full of helpers PostgreSQL never shipped. PostgreSQL 19 retires a few of them. This is Part 6 of my series on what’s new in PostgreSQL 19 for application developers. [ part 1 – insert-on-conflict-do-select/ , part 2 – select-expression-into-plpgsql , part 3 – gnore-nulls-window-functions , part 4 – JSON for App Developers , part 5 – COPY for Developers ] None of these will make a keynote slide. Each one deletes a helper function, a string trick or a two-step workaround from somebody’s code: Function Replaces error_on_null(x) A PL/pgSQL “must not be null” helper. Ideal for ATOMIC Functions. random(min, max) for date , timestamp , timestamptz date + floor(random() * n)::int arithmetic range_minus_multi(a, b) Casting to multiranges and unnest() uuid::bytea and bytea::uuid decode(replace(u::text, '-', ''), 'hex') encode(…, 'base64url') / 'base32hex' translate() + rtrim() on base64 1. error_on_null(): Fail Loudly, in Plain SQL A SQL-s",
+      "date": "2026-12-09",
+      "topics": [
+        "postgresql"
+      ]
+    },
+    {
+      "link": "https://databaserookies.wordpress.com/2026/12/01/exploring-postgresql-19-part-1-insert-on-conflict-do-select/",
+      "title": "Exploring PostgreSQL 19: A Developer’s Guide to New Features – Part 1: INSERT ON CONFLICT DO SELECT",
+      "description": "Read time: ~8 minutes PostgreSQL 19 finally lets INSERT hand back the row that already exists, no dummy update, no exception block, no second round trip. PostgreSQL 19 was released on November 19, 2026 . With it, I’m starting a new series: what’s new in PostgreSQL 19 primarily for application developers , the people writing SQL and PL/pgSQL every day, or supporting migrations to PostgreSQL. Part 1 starts with the feature that removes a workaround almost every code base carries: INSERT … ON CONFLICT DO SELECT . The Pattern Every Application Writes Every application has a get-or-create: Register a user by email Find or create a tag Resolve a customer reference arriving from an upstream feed The ask is always the same. Give me the row — whether it was already there or not. Until PostgreSQL 19, INSERT … ON CONFLICT couldn’t say that. DO NOTHING skips the row and returns nothing. DO UPDATE returns the row, but only by writing it again. Before PostgreSQL 19: Three Workarounds, Three Compromi",
+      "date": "2026-12-08",
+      "topics": [
+        "postgresql"
+      ]
+    },
+    {
+      "link": "https://databaserookies.wordpress.com/2026/12/08/exploring-postgresql-19-part-5-copy-for-developers/",
+      "title": "Exploring PostgreSQL 19: A Developer’s Guide to New Features – Part 5: COPY for Developers",
+      "description": "Read time: ~5 minutes COPY keeps getting friendlier. PostgreSQL 19 lets it speak JSON, read partitioned tables directly, and load a messy file without throwing whole rows away. This is Part 5 of my series on what’s new in PostgreSQL 19 for application developers. [ part 1 – insert-on-conflict-do-select/ , part 2 – select-expression-into-plpgsql , part 3 – gnore-nulls-window-functions , part 4 – JSON for App Developers ] COPY has been a regular in my “what’s new” posts. In PostgreSQL 17 it learned ON_ERROR ignore . In PostgreSQL 18 it got REJECT_LIMIT . PostgreSQL 19 adds four things an application developer will actually use: Change Direction FORMAT json , with FORCE_ARRAY COPY TO Partitioned tables as a source COPY TO ON_ERROR set_null COPY FROM HEADER n – skip several header lines COPY FROM Let’s create a partitioned orders table to work with: CREATE TABLE orders ( order_id int, order_date date, customer text, amount numeric(10,2) ) PARTITION BY RANGE (order_date); CREATE TABLE order",
+      "date": "2026-12-08",
+      "topics": [
+        "postgresql"
+      ]
+    }
+  ]
+}

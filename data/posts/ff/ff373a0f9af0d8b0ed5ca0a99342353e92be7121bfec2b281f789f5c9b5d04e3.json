@@ -1,0 +1,33 @@
+{
+  "url": "https://benigninteroperability.com/feed/",
+  "posts": [
+    {
+      "link": "https://darrendevitt.com/55-unable-to-answer-who-accessed-the-patient-record/",
+      "title": "#55. Unable to answer “Who accessed the patient record?”",
+      "description": "Many FHIR teams can’t say who accessed a patient’s record, or when, without hours of manual effort. Some teams can’t answer the question at all. Most assume the FHIR server’s audit log covers it, but never test whether it does and to what extent. This is a different question to who updated the record. A GET request leaves no trace in the resource itself. The only record of it is whatever the server, the platform and the applications around it chose to log. The list of who might have accessed a record is also longer than many teams expect. It could be a doctor or a nurse, an application or a background process, someone in IT or on the support desk. If the server is managed, it could even be a technical person from the server vendor. The logs that do exist often don’t help much. Applications commonly connect to the FHIR server with a single system account, so the server’s audit shows that the app accessed the record, not which clinician was using it at the time. That detail is in the app",
+      "date": "2026-12-16",
+      "topics": [
+        "logging"
+      ]
+    },
+    {
+      "link": "https://darrendevitt.com/54-no-provenance-for-resource-origin-or-changes/",
+      "title": "#54. No provenance for resource origin or changes",
+      "description": "I’m not referring specifically to the Provenance resource type here – this is provenance with a small p. Who created or updated a resource. Many FHIR teams have no way of telling who or what created a resource in their server, or who changed it afterwards. The question isn’t asked often, which is one reason why the answer is so hard to find. But when it is asked, it’s because it’s important right now. A Provenance resource is one option, but not the only one. A populated meta.source element that identifies the source system, a contained Provenance inside a resource, or elements in the resource that identify the Practitioner or Organization responsible can all do the same job. What matters is that the answer exists and that consuming applications can get to it when they need to – without a developer having to dig through log files. A simple way to check is to pick a recently created Observation or Condition from your server and try to work out who created it, or who was responsible for",
+      "date": "2026-12-16",
+      "topics": [
+        "provenance"
+      ]
+    },
+    {
+      "link": "https://darrendevitt.com/46-patient-practitioner-and-relatedperson-records-never-linked/",
+      "title": "#46. Patient, Practitioner and RelatedPerson records never linked",
+      "description": "The same individual can exist in a FHIR server as a Patient, a Practitioner and a RelatedPerson. Most teams design for patients, staff and contacts as separate groups of people, and never link the records. Nothing in the data says they’re the same person. Take a nurse who works at a hospital. She’s a Practitioner when she records Observations on the ward. She’s a Patient when she’s treated there herself. And she’s a RelatedPerson when her father is admitted and she’s listed as his next of kin. FHIR has a solution for this. The Person resource links Patient, Practitioner and RelatedPerson resources that belong to the same individual. It can also link duplicate Patient resources. But it’s rarely used. Without that link, rules that depend on knowing who someone is can’t be enforced. Many organizations don’t allow clinicians to access their own records, or to place orders for themselves or family members. If the nurse’s Practitioner and Patient records aren’t connected, nothing tells the s",
+      "date": "2026-12-16",
+      "topics": [
+        "healthcare",
+        "nursing"
+      ]
+    }
+  ]
+}

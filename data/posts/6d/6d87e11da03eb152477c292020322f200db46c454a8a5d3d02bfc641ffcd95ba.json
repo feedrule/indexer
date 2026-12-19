@@ -1,0 +1,23 @@
+{
+  "url": "https://tils.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://tils.bearblog.dev/full-clean-python-mono-repo/",
+      "title": "full clean python mono repo",
+      "description": "Clean Your Python Repo in One Line If your Python project starts feeling cluttered with cache files and build artifacts, here’s a simple one-liner to clean it up fast: find . -type d -name __pycache__ -exec rm -rf {} + \\ && find . -type f -name '*.pyc' -delete \\ && find . -type f -name '*.pyo' -delete \\ && find . -type d -name '.pytest_cache' -exec rm -rf {} + \\ && find . -type d -name '.mypy_cache' -exec rm -rf {} + \\ && find . -type d -name '.ruff_cache' -exec rm -rf {} + \\ && find . -type d -name '*.egg-info' -exec rm -rf {} + \\ && find . -type d -name '.eggs' -exec rm -rf {} + \\ && find . -type d -empty -delete What it removes Pattern Description __pycache__/ Python bytecode cache directories *.pyc , *.pyo Compiled Python files .pytest_cache/ Pytest cache .mypy_cache/ Mypy type-check cache .ruff_cache/ Ruff linter cache *.egg-info/ , .eggs/ Packaging/build artifacts empty dirs Any leftover empty directories Optional: Remove build outputs If you also want to delete packaging output",
+      "date": "2026-03-18"
+    },
+    {
+      "link": "https://tils.bearblog.dev/pytest-xdist-wsl-slower/",
+      "title": "Why pytest -n auto can be slower in WSL",
+      "description": "TIL: Why pytest -n auto Can Be Slower in WSL While trying to speed up tests with pytest-xdist , I noticed something unexpected: running pytest -n auto inside WSL actually made the tests slower . The issue turned out to be where the repository was stored. If the project lives on a Windows-mounted path like: /mnt/c/Users/... filesystem operations have to cross the Windows - Linux boundary . This adds noticeable overhead for things Python tools do frequently, such as: module imports directory scanning plugin discovery test collection Since pytest performs a lot of this work during startup, the slowdown becomes very visible. Why xdist can make it worse Running: pytest -n auto starts multiple worker processes. Each worker independently performs: test discovery module imports plugin loading directory scanning If filesystem access is already slow, parallel workers end up multiplying the overhead , which can make the run slower instead of faster. What usually fixes it Move the repository into",
+      "date": "2026-03-10"
+    },
+    {
+      "link": "https://tils.bearblog.dev/force-stopping-wsl-with-taskkill/",
+      "title": "Force-stopping WSL when it gets stuck (with taskkill)",
+      "description": "Sometimes WSL or Docker Desktop on Windows gets stuck. CPU usage spikes, RAM usage keeps growing, and commands like wsl --shutdown don’t seem to help. In those situations I use a simple Windows command that force-kills the WSL service. taskkill /f /im wslservice.exe What it does taskkill - Windows command used to terminate processes. /f - Forces the process to terminate. /im wslservice.exe - Targets the WSL service process that manages the WSL virtual machine. When this process is killed, Windows stops the underlying WSL VM and all running distributions. When this is useful This can help when: WSL becomes unresponsive Docker containers hang and won’t stop RAM or CPU usage keeps growing wsl --shutdown does nothing the WSL VM refuses to terminate After running the command, the next time you open WSL it will start a fresh VM instance . Use with caution This is a hard stop , not a graceful shutdown. It will immediately terminate: all running WSL distributions any processes inside them runn",
+      "date": "2026-03-09"
+    }
+  ]
+}

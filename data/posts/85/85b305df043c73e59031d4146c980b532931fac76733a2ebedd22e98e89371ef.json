@@ -1,0 +1,23 @@
+{
+  "url": "https://nand2mario.github.io/feed",
+  "posts": [
+    {
+      "link": "https://nand2mario.github.io/posts/2026/z86/",
+      "title": "Building z86: Lessons from Implementing an Out-of-Order x86 CPU on FPGA",
+      "description": "My previous x86 cores, z386 and z486 , were built primarily for retro gaming on FPGA. z86 and its companion PC platform z86_pc are a bit different. They certainly serve 1990s PC preservation (running DOOM at 85 FPS , Quake at 35 FPS , and booting Windows 95, 98 SE, and NT 4.0 on live hardware), but they also aim to fill a gap: there has never been an open-source superscalar out-of-order x86 CPU core , even though out-of-order x86 processors became mainstream more than 30 years ago and still dominate modern PCs. Universities teach Tomasulo's algorithm , register renaming, and reorder buffers out of textbooks without real x86 RTL to inspect or modify, and open-source FPGA/ASIC CPU work has focused almost entirely on RISC-V. My hope is that an Apache-2.0, Linux-booting out-of-order IA-32 implementation can serve both as a teaching artifact and as a practical foundation for future open-source FPGA or chip projects. The project started in June 2026, when I began collecting Intel P6 material",
+      "date": "2026-12-02"
+    },
+    {
+      "link": "https://nand2mario.github.io/posts/2026/p6_basics/",
+      "title": "P6 Micro-Ops: Decode, Flags, Control Flow, and Macro Aliasing",
+      "description": "In the earlier z386 and z486 posts, we watched Intel's 32-bit x86 designs evolve from a microcoded state machine with early-start overlap (386) into a tightly coupled 5-stage pipeline (486). Even on the dual-pipe Pentium (1993), what flowed down the pipeline was still recognizably an x86 instruction : decode logic resolved prefixes and addressing modes, walked the instruction through an in-order datapath, and retired results in lockstep. With the P6 microarchitecture , introduced in the Pentium Pro (1995) and carried forward through Pentium II, Pentium III, and Pentium M, Intel changed things dramatically. Externally, a P6 chip still runs raw 16- and 32-bit IA-32 binaries. Internally, x86 instructions cease to exist after the decoder. Every instruction is translated into P6's private RISC-like instruction set: micro-operations ( µop s) . Booting MS-DOS, entering DOS/4GW 32-bit protected mode, and playing DOOM ( doom1.wad , shown at 10× speed) on p6.c —a sequential C simulator of P6 mic",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://nand2mario.github.io/posts/2026/zsst-voodoo/",
+      "title": "Recreating Voodoo Graphics and a Late-1990s Gaming PC on an FPGA",
+      "description": "I've spent the last month adding features and improving performance in z486_MiSTer , mostly working through games from the first half of the 1990s. Looking a few years ahead brought me to another change I wanted to explore: the arrival of 3D graphics cards. The first one that left a strong impression on me was the Voodoo. The game was Need for Speed II SE . Smooth textures, fog, and the speed of the whole thing made it feel like a new generation of PC gaming. Could I recreate that on an FPGA now that the z486 CPU exists? The result of this detour is zSST , a SystemVerilog implementation of the 3dfx Voodoo Graphics, or SST-1. Combined with my z486 CPU and the surrounding PC hardware, it forms z486 XL : a DOS PC with Voodoo graphics running in the programmable logic of a Xilinx KV260 board. Tomb Raider now runs with its original 3dfx renderer.",
+      "date": "2026-09-07"
+    }
+  ]
+}

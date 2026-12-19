@@ -1,0 +1,35 @@
+{
+  "url": "https://bogdan.nimblex.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://bogdan.nimblex.net/programming/2026/12/14/making-local-llm-fast-part-2.html",
+      "title": "Making local LLM fast, part 2: the GPU",
+      "description": "In part 1 I made Fono ’s local model answer faster by not reading the same prompt again for every request. That one was about prefill. This time let’s see what we can do about the other half, generating the answer one token at a time, on the GPU that pretty much every laptop comes with. The model is Qwen4-35B-A3B, quantized to about 2 bits per weight so it fits in 16 GB of RAM next to everything else. The laptop has an i7-1255U with Intel Iris Xe graphics, so nothing fancy, there are millions of these out there. Upstream llama.cpp generates 7.6 tokens per second on it and I was hoping for at least 10. We’ll end up at 11.1 , with the same model and the same output quality. It took two changes. The first one is a set of GPU kernels tuned for this chip. The second one is an 11-line patch that keeps a CPU core busy while the GPU works. I found it by accident and it took me a few days to understand it, because the speed kept changing between runs when I hadn’t touched anything. I also got q",
+      "date": "2026-12-14",
+      "topics": [
+        "llms",
+        "gpu"
+      ]
+    },
+    {
+      "link": "https://bogdan.nimblex.net/programming/2026/06/10/making-local-llm-fast.html",
+      "title": "Making local LLM fast",
+      "description": "I built a tool called Fono . It’s a voice front-end for your computer that can run entirely on your own machine. No cloud, no account, no audio leaving the laptop. It has three jobs, on two hotkeys: Hold F7 to dictate and cleaned-up text lands in whatever window you were typing in. Hold F8 to talk to an assistant and it answers various things. It can also call tools (look at what’s on your screen, and more to come) to actually do things, not just reply. Give your computer a voice. Coding agents or other tools can speak to you through it. The first two jobs can lean on a local language model. The problem is that a local model has to think before it speaks, and that feels slow in a way a cloud API running on a rack of GPUs does not. On my laptop, the very first assistant turn was taking almost three seconds before a single word came back. By the sixth turn of a conversation it was closer to seven. It makes the whole thing feel broken even when it’s working perfectly. This post is the sto",
+      "date": "2026-06-10",
+      "topics": [
+        "llms",
+        "voice-interfaces",
+        "ai-coding"
+      ]
+    },
+    {
+      "link": "https://bogdan.nimblex.net/hobby/2023/02/20/Learning-How-To-Learn.html",
+      "title": "Learning How To Learn",
+      "description": "If you’re a little bit like me, some subjects could seem too complicated. Other times you’d find it very hard to get started with something and keep procrastinating it. Or you might find yourself very tired to learn something new. And frankly, if we overcome all these we might find it was all in vain and we forgot most of it. Let’s fix this! It’s mostly a thing of having a well-rested brain, a proper mindset and a proper technique to improve your learning a lot. As part of my “Learning How to Learn: Powerful mental tools to help you master tough subjects” Coursera class I am writing this post. It’s supposed to be a gift that keeps on giving. It helps me master what I learned by repeating the concepts and it will teach someone else concepts that are supposed to be life-changing. The big picture Many of us enjoy exploring new interests and learning new things. I think I always did, except maybe for half my life when I was in school 🙂. The school system in my country favored going for the",
+      "date": "2023-02-20",
+      "topics": [
+        "learning"
+      ]
+    }
+  ]
+}

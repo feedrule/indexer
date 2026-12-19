@@ -1,0 +1,23 @@
+{
+  "url": "https://nayak.im/rss.xml",
+  "posts": [
+    {
+      "link": "https://nayak.im/posts/optimizing-reference-deletion/",
+      "title": "Optimizing reference deletions in Git",
+      "description": "References, along with objects, form the backbone of Git's storage mechanism. Simply put, a reference is a named pointer to a particular object within the repository. So how does Git store references? The files backend was the only backend for storing references until Git 2.45. The release saw the introduction of the newer and better reftable backend . The files backend is still the default reference backend as of Git 2.56. Read about the newer reftable backend here , which will be the default in Git 3.0. Files backend Loose refs The files backend creates a file for each new reference. So when you create a new branch, you have: ❯ git init - -quiet - -ref-format=files repo ; cd repo ❯ git commit - -allow-empty - m \" new commit \" [ main ( root - commit ) 66b401c ] new commit ❯ git branch shiny-new-branch ❯ eza - -tree .git/refs/ .git/refs ├── heads │ ├── main │ └── shiny-new-branch └── tags ❯ cat .git/refs/heads/shiny-new-branch 66b401c8c91c975f9f126bc85d9b2eba54828d86 We call these loos",
+      "date": "2026-11-07"
+    },
+    {
+      "link": "https://nayak.im/posts/gopls-contribute/",
+      "title": "Contributing to gopls",
+      "description": "With a long weekend ahead of me, I wanted to get back to doing open source contributions. I generally prefer contributing to tools that I use on a daily basis. In the past, this has included git , docker , linux . Recently I've been mostly working on go , this means one of the tools I used the most has been gopls . Before we talk about gopls , it's a good idea to talk about LSP! Language Server Protocol (LSP) Modern IDEs provide developers with sophisticated features like code completion , refactoring , navigating to a symbol's definition, syntax highlighting , and error and warning markers. The general problem is that IDEs and text editors have to provide these functionalities. So, each IDE implements its own solution to solve this. Given that every programming language has its own complexities, the solutions are generally language-specific. This means that more often than not, IDEs have to spend resources tackling the same problem. The solution lies in abstraction. If we could have c",
+      "date": "2021-05-23"
+    },
+    {
+      "link": "https://nayak.im/posts/hamming-distance/",
+      "title": "What's so special about the Hamming Distance?",
+      "description": "The hamming distance is the number of bits different between two bit strings. Let's say you have two bit strings: 1 0 0 1 1 0 1 1 1 1 0 0 1 1 0 1 We can see the difference in these two strings, the number of changes required to change one bit string to another is the hamming distance. In our example the hamming distance is 4 . It's cool and all but how is it useful? Repeated XOR Before we jump the gun, let's talk about a simple cryptographic encryption, repeated XOR . Repeated XOR encryption is when you take a key x and XOR your string y using x in a rotated manner. Let's say y = \"foobargoo\" and x = 0xf2, 0x9c, 0x31 . The encrypted XOR would be: 1 f o o b a r g o o 2 ^ 0x f2 0x 9c 0x 31 0x f2 0x 9c 0x 31 0x f2 0x 9c 0x 31 The result is 0x94 0xf3 0x5e 0x90 0xfd 0x43 0x90 0xf3 0x5e ( r ). Now the question is how do we decrypt r to get back y when we don't know what x is. This is easily solvable when we know the length of x (KEYSIZE). We just split y into buckets of length x . We now solv",
+      "date": "2020-03-19"
+    }
+  ]
+}

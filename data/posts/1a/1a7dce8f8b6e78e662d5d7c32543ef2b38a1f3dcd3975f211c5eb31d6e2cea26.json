@@ -1,0 +1,32 @@
+{
+  "url": "https://kgptalkie.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://kgptalkie.com/tutorials/llm-benchmarking/amazon-ergo-architecture-teardown",
+      "title": "Amazon Ergo Architecture Teardown: 1.1T Parameters, 55B Active",
+      "description": "Amazon Ergo is a new open-weights model from Amazon Frontier Model Research, released on December 1, 2026. It is built for coding and agent work. In simple words, it is a very large model that stores 1.1 trillion parameters but uses only 55 billion of them for each token. Ergo is far too big for our RTX 5090, so we did not run it. Instead, we read its config file, the header of every weight file, and the Hugging Face Transformers code that runs it. We also downloaded a few small tensors to look at real trained values. In this blog, we will learn how Ergo is built, block by block. We will see which ideas it borrows from earlier models and which two parts we had not seen before. Then we will look at what its design saves in memory, and what Amazon's benchmark chart does and does not show. What Did Amazon Release? Amazon released Ergo in three precisions, plus a small helper model for faster output. Let me tabulate the basics for your better understanding. The parameter counts and sizes a",
+      "date": "2026-12-03",
+      "topics": [
+        "open-source-ai"
+      ]
+    },
+    {
+      "link": "https://kgptalkie.com/tutorials/transformers/day-30-scaling-laws",
+      "title": "Scaling Laws From Kaplan to Chinchilla: How Big Should Your Model Be?",
+      "description": "We have spent this series inside a Transformer: tokens become vectors, attention connects positions, caches support generation, and GPU kernels carry out the work. This final lesson steps back. Before training a model, we must choose its size and decide how many data tokens it should see. A scaling law is an observed mathematical pattern that helps make that choice. A training plan is a three-way balance, not a single choice of parameter count. What Do We Measure? Researchers often measure held-out loss , a number that tells us how surprised the model is by correct next tokens in text withheld from weight updates. Lower loss means the model assigns more probability to the text it should predict. Loss is not every aspect of model usefulness, but it is a clear training signal we can compare across planned runs. Loss gives a common ruler for comparing different training budgets. As we add parameters, train on more tokens, or spend more compute, loss often falls in a smooth trend over a us",
+      "date": "2026-11-14",
+      "topics": [
+        "scalability"
+      ]
+    },
+    {
+      "link": "https://kgptalkie.com/tutorials/transformers/day-29-rope",
+      "title": "RoPE: Rotary Position Embeddings and Long Context",
+      "description": "Day 17 introduced positional encoding: attention alone does not know whether dog bites man has the same order as man bites dog . Rotary Position Embeddings , usually called RoPE , add position information in a different way. Instead of adding a position vector to a token vector, RoPE rotates pairs of query and key values by an angle that depends on token position. The token content stays in Q and K while its position changes their orientation. Begin With a Two-Dimensional Rotation Take a pair of numbers (x, y) as a point on a flat plane. Rotating it by an angle theta gives a new pair. The point may point in a new direction, but its distance from the center stays the same. $$ \\begin{bmatrix}x'\\y'\\end{bmatrix}= \\begin{bmatrix}\\cos\\theta & -\\sin\\theta\\ \\sin\\theta & \\cos\\theta\\end{bmatrix} \\begin{bmatrix}x\\y\\end{bmatrix} $$ The horizontal and vertical coordinates are feature values, not locations of words on a page. Rotating a pair changes two learned feature entries through a specific num",
+      "date": "2026-11-11",
+      "topics": [
+        "rotation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://zwclose.github.io/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Vulnerabilities of Realtek SD card reader driver, part2",
+      "description": "This is the second part of my write-up on vulnerabilities in the Realtek SD card reader driver. In this part, I will show how exposing device registers to non-privileged users can lead to access to physical memory. The post focuses solely on the DMA vulnerability because its PoC is quite complex. The first part of the write-up, which describes other flaws of the driver, can be found here . In January 2022, I discovered several vulnerabilities in the Realtek SD card reader driver, including one that allows access to the device’s registers. Once Realtek released a fix, I started writing the blog post and realized that potential access to the DMA controller was still present. I had missed it when Realtek asked me to verify the fix – and so had they. The reason for this oversight was that the original PoC for the vulnerability wasn’t very indicative; it interacted with only a few device registers without producing any noticeable effects. So, I decided to create a full-fledged PoC that clea",
+      "date": "2026-07-08"
+    },
+    {
+      "link": null,
+      "title": "Vulnerabilities of Realtek SD card reader driver, part 1",
+      "description": "I discovered multiple vulnerabilities in RtsPer.sys, an SD card reader driver developed by Realtek. These vulnerabilities enable non-privileged users to leak the contents of kernel pool and kernel stack, write to arbitrary kernel memory, and, the most interesting, read and write physical memory from user mode via the DMA capability of the device. The vulnerabilities have remained undisclosed for years, affecting many OEMs, including Dell, Lenovo, and others. If your laptop is equipped with an SD card reader, it is highly likely to be manufactured by Realtek, making it susceptible to these vulnerabilities as well. The first time I spotted vulnerabilities was in January 2022 while browsing objects in the \\Device directory of the Windows Object Manager. One of the device objects with a very permissive ACL drew my attention. A quick investigation revealed a few flaws in the driver that created the object: RtsPer.sys. “Easy”, I thought when submitting the report to Realtek. Realtek released",
+      "date": "2024-10-14"
+    },
+    {
+      "link": null,
+      "title": "Diving into Intel Killer bloatware, part 2",
+      "description": "Killer exposes a set of COM interfaces that allow a non-privileged caller to block network access to a specific domain, block network access for a specific process, and to control services registered in the OS. In other words, it provides a firewall-like functionality to any user, allowing them to block network for privileged software and to start, stop or even disable any service in the OS. Intel Killer Performance Suite is network optimization software intended to improve gaming experience. It comes preinstalled on some laptops equipped with Intel Killer NICs, including Dell and a few other OEMs. Intel did not acknowledge the vulnerability, but released a quiet patch after I submitted it to Mitre. In this post I will demonstrate how to use Killer’s COM server to disrupt Windows updates, stop Volume Shadow Service and block access to intel.com. After submitting the CVE-2021-26258 report, I took a general view of the architecture of Killer Performance Suite. The software has a pretty s",
+      "date": "2023-04-18"
+    }
+  ]
+}

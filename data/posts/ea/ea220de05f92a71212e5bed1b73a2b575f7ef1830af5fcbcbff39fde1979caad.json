@@ -1,0 +1,23 @@
+{
+  "url": "https://developers.soundcloud.com/blog/blog.rss",
+  "posts": [
+    {
+      "link": "https://developers.soundcloud.com/blog//one-line-of-python-and-a-3x-drop-in-p99",
+      "title": "One line of Python, and a 3× drop in p99",
+      "description": "We removed one log statement from a service’s hot path this week. Its 99th-percentile response latency fell from a steady ~48ms to ~18ms , and CPU usage dropped by about the same factor. The cleanest way to see it: before the change, p99 never went below 40ms at any hour of any day. After it, p99 never went above 40ms . The two distributions barely touch. In the first hour after the deploy - the daily traffic trough - p99 touched 5ms . That number is real, and it is not the one to quote. The difference between those two readings is most of what this post is about. The interesting part isn’t the number. It’s that we spent a while looking for the cost in the wrong place, and the thing that eventually found it was measurement rather than code reading. Some context If you listen to SoundCloud for free, you hear ads. How many and how often isn’t a fixed schedule; the backend decides it per listening session. Part of that decisioning now runs through an internal service: a request comes in d",
+      "date": "2026-08-11"
+    },
+    {
+      "link": "https://developers.soundcloud.com/blog//less-is-more-why-soundcloud-low-passes-its-aac-transcodings",
+      "title": "Less Is More: Why Audio on SoundCloud Looks Different",
+      "description": "Last year, SoundCloud upgraded its AAC encoder for the first time in over a decade. The new one (Fraunhofer’s libfdk_aac) delivers higher perceptual audio quality across every metric we track. But if you look at a spectrogram, you may notice something unexpected. Here’s the scenario: you upload a lossless master. You download your track from SoundCloud and open it in a spectrum analyser. There’s a hard shelf at 17 kHz where there used to be energy all the way to 20 kHz. The old encoder kept those frequencies. The new one removes them. It looks like a downgrade. It’s actually the opposite. Here’s why. Lossless vs lossy A lossless file (WAV, FLAC) keeps every sample intact. What goes in comes out, bit for bit. No decisions, no compromises. Lossy compression (AAC, MP3, Ogg) is a different game. The encoder has to throw something away to hit a target file size. The question isn’t whether it loses information. It will. The question is what it chooses to lose. Make Every Bit Count When Sound",
+      "date": "2026-06-18"
+    },
+    {
+      "link": "https://developers.soundcloud.com/blog//api-credentials-cli-openapi-github",
+      "title": "API Credentials from Your Terminal, and OpenAPI on GitHub",
+      "description": "In May we opened self-service app registration for Artist Pro subscribers. That fixed the browser flow. Two requests kept coming up anyway: can I do this from the terminal? and where is the OpenAPI file? Here is what we shipped. Register from the terminal Not everyone wants to fill in a web form. If you live in a shell , or you are wiring up an agent that expects shell steps, we added sc-api-auth.mjs to soundcloud/api . It opens a browser for OAuth (think aws sso login ), registers your app, and prints your Client ID and the credential JSON to stdout . One file, Node.js 18+, no npm install . curl -fsSL https://raw.githubusercontent.com/soundcloud/api/master/scripts/sc-api-auth.mjs -o sc-api-auth.mjs node sc-api-auth.mjs \\ --name \"My API App\" \\ --description \"What my integration does\" \\ --website \"https://example.com\" Same rules as the website: Artist Pro, app metadata, API Terms of Use . Already have an app? It returns what you have instead of creating a second one. Docs: Get an API ke",
+      "date": "2026-06-16"
+    }
+  ]
+}

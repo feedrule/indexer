@@ -1,0 +1,23 @@
+{
+  "url": "https://offby1.website/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://offby1.website/posts/making-git-hooks-visible-in-fish-shell.html",
+      "title": "Making git hooks visible in fish shell",
+      "description": "I saw Ned Batchelder's post about a zsh function to show git hooks in the current repository , which was in turn inspired by a post by Frank Wiles, detailing a hack that nearly got him, reliant on sketchy git hooks in a shared folder. I use fish shell , though, not zsh, so here's my version of the same script. I put this in ~/.config/fish/functions/_show_git_hooks.fish : function _show_git_hooks --on-variable PWD set -l git_dir ( git rev-parse --git-dir 2>/dev/null ) if ! test -d \" $git_dir /hooks\" # clear the shown hooks dir, since we have left a repo set -e _git_shown_hooks_dir return end set -l hooks_dir_rel \" $git_dir /hooks\" set -l hooks_dir ( realpath -- \" $hooks_dir_rel \" ) # only announce once per repo, since this function is called on every prompt if set -q _git_shown_hooks_dir if test \" $_git_shown_hooks_dir \" = \" $hooks_dir \" return end end set -g _git_shown_hooks_dir \" $hooks_dir \" set -l hooks for hook in ( find \" $hooks_dir \" -type f | sort ) if test -x \" $hook \" ; and no",
+      "date": "2026-10-11"
+    },
+    {
+      "link": "https://offby1.website/posts/how-i-jujutsu-bookmark-advance.html",
+      "title": "How I Jujutsu Bookmark Advance",
+      "description": "jj bookmark advance is a relatively new feature 1 of Jujutsu that replaced the nearly ubiquitous jj tug alias that moved bookmarks to the \"tip\" of their respective commit DAGs. The way it works is by moving the matched bookmarks to the revset specified in revsets.bookmark-advance-to , which by default is @ -- ie, the current active commit. I find that to be unhelpful because I've often got unpushable commits in my history, so mine is a bit more involved: [revsets] bookmark-advance-to = \"closest_pushable(@)\" [revset-aliases] 'closest_pushable(to)' = 'heads(::to & mutable() & ~denylist() & ~description(exact:\"\") & (~empty() | merges()))' 'denylist()' = 'wip() | private()' 'wip()' = 'description(glob:\"wip:*\") | description(glob:\"WIP:*\")' 'private()' = \"description(glob:'private:*')\" Collectively, this gives me a configuration where bookmarks advance to where it is \"safe\" to do so, rather than to the current commit. It means that jj git push doesn't try to push a commit that is otherwise d",
+      "date": "2026-08-06"
+    },
+    {
+      "link": "https://offby1.website/posts/traefik-and-local-serving-with-tls.html",
+      "title": "Traefik and local serving with TLS",
+      "description": "I have developed a patten for local web development that I really like that gives me a few features that you can probably get with some full stack toolchain, but I’ve cobbled together out of a collection of open source components instead. It gives me TLS termination, nice domain names, and 100% local networking. I alluded to it indirectly in my last post about RFC 6761 domain names but I thought it worth expanding here. First, there are two software components that are relevant: traefik and mkcert . It takes a bit of setup for each of them, but when you’re done you’ll be able to navigate in your browser to https://<your-project>.dev.localhost and access whatever you’re working on, with no certificate warnings or anything else. install and enable traefik ¶ Traefik is a modern web server that is particularly popular in the container ecosystem, but it also acts as an excellent reverse proxy. I installed it from homebrew, and am running it with brew services : $ brew install traefik $ brew",
+      "date": "2026-05-19"
+    }
+  ]
+}

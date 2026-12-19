@@ -1,0 +1,34 @@
+{
+  "url": "https://matt-rickard.com/rss/",
+  "posts": [
+    {
+      "link": "https://mattrickard.com/pushing-47m-commits-an-hour",
+      "title": "Pushing 4.7M Commits an Hour",
+      "description": "The winning software teams will throw away orders of magnitude more code than they merge. I ran a benchmark against the custom git server I’m building, 4.79 million pushes per hour to a single repository across 1,408 branches (p50, 322ms). 27.8 million clones per hour of a repository containing the NextJS starter template (p50, 220ms). 4.79M commits won’t make it to master, but the frontier labs are running that many experiments at scale, and the rest of us will be soon. Anthropic wrote a working C compiler with a swarm of 2,000 Claude Code sessions coordinating over git Bun’s Rust rewrite did 695 commits/hr for two weeks DeepMind’s AlphaCode 2 generated 77 million program candidates for 770 submissions in competitive programming. Cognition is running Agentic MapReduce over their codebase to scan for security vulnerabilities. Modal can spin up a million sandboxes in seconds , but what’s the point if those sandboxes have nowhere to read or write? GitHub won’t be the place that the work",
+      "date": "2026-07-21",
+      "topics": [
+        "commit-stats",
+        "git"
+      ]
+    },
+    {
+      "link": "https://mattrickard.com/rebuilding-cognitions-agentic-mapreduce",
+      "title": "Rebuilding Cognition's Agentic MapReduce",
+      "description": "How do you run large-scale agent tasks across a codebase? Today there's three approaches. One thread . Compaction removes detail. Bad explorations poison future context. Simple and cache-efficient but slow. Manager thread, subagents . Increases available context and can be faster. Subagents share the same view of the codebase, so can't try things in parallel. Worktrees give each subagent its own sandbox, but you run into single-machine resource contention (ports, disk, RAM). Subagents across machines . Largely unsolved. How do you shard agents? How do they communicate? How do you aggregate output? Cognition is trying to solve it for security with their Security Swarm. It finds vulnerabilities in large codebases using a technique they call Agentic MapReduce . In their eval, they found more vulnerabilities and ~30% lower cost than other agentic solutions. An agent builds a security profile and threat model for the codebase and uses this to shard the workers. A swarm of agents works in pa",
+      "date": "2026-07-03",
+      "topics": [
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://mattrickard.com/corigin-local-mapreduce",
+      "title": "Corigin Local MapReduce",
+      "description": "--- name: corigin-mapreduce description: \"Coordinate iterative repo work across fresh parallel workers using Git refs: worker proposal branches reduced into candidate branches. Use when the user asks to fan out repo work, run agentic mapreduce, inspect or resume worker refs, or reduce worker branches.\" --- # Corigin MapReduce Run parallel repo work as isolated worker proposals, then reduce accepted commits into candidate branches. ## Protocol `<run>` names the task/run namespace. All refs for that task live under `refs/heads/corigin/<run>/`: - `candidate/<iter>` is the coordinator-owned reduced result. `candidate/0` is the starting base. - `worker/<iter>/<unit>` is one worker-owned proposal branch. Only the coordinator writes `candidate/*`. Each worker writes its own `worker/<iter>/<unit>` ref. Workflow: 1. Create `candidate/0` at the base SHA. 2. For iteration `n`, plan worker units as either folder/package shards from `candidate/<n-1>` or continuations from `worker/<n-1>/*`. 3. For e",
+      "date": "2026-07-03",
+      "topics": [
+        "git",
+        "job-queues"
+      ]
+    }
+  ]
+}

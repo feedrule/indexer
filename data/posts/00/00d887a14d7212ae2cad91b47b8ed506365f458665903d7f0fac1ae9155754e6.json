@@ -1,0 +1,23 @@
+{
+  "url": "https://mcejp.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://mcejp.github.io/2026/12/06/vsx-6153-v2.html",
+      "title": "VSX-6153-V2 unpacking and first boot",
+      "description": "I got my hands on this beautiful VSX-6153-V2 single-board computer (SBC) in original packaging: This SBC is based on Vortex86SX , the first entry in a series of 32-bit x86 SoCs made by DM&P. This chip implements a 486SX-compatible instruction set (no FPU!), runs at 300 MHz and was unveiled in 2007. They can be found from a variety of sellers, but rarely with a price under 200 €, especially in such a mint condition and with shipping + potential duty fees included. The top side of the board is densely populated, with colorful keyed headers giving access to the numerous built-in peripherals. The middle is dominated by the SoC itself, with BIOS built-in, the XGI Volari Z9s graphics chipset (connected over PCI) and a CMOS backup battery. On the right, PC/104 connector and power input screw terminals. The bottom side carries quite a few components, too, as well as a slot for a CompactFlash card. While waiting for the board to arrive, I read through the User Manual , which is dated August 201",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://mcejp.github.io/2026/01/25/worldcover.html",
+      "title": "Extracting regions from ESA WorldCover",
+      "description": "ESA WorldCover is a categorical dataset with 11 classes of land cover (such as water, trees, built-up etc.) at a 10-meter resolution covering most of the world. In this short post I show how to extract a specific region given its geographic coordinates. Acquiring the data The dataset is delivered in tiles covering 3x3 degrees each, bundled into macrotiles of 60x60 degrees. The macrotiles can be freely downloaded on the project’s website . Assuming you have downloaded and extracted the correct macrotile, you can use the rasterio package to load the tile corresponding to the given geographic coordinates: import rasterio def load ( lat_lon ): # dataset is provided in the form of tiles 3x3 degrees in size # compute tile coordinates tile_coords = ( int (( lat_lon [ 0 ] // 3 ) * 3 ), int (( lat_lon [ 1 ] // 3 ) * 3 )) tile_extent = ( tile_coords , ( tile_coords [ 0 ] + 3 , tile_coords [ 1 ] + 3 )) # build file name lat_str = ( f \"N { abs ( tile_coords [ 0 ]) : 02 d } \" if tile_coords [ 0 ] >",
+      "date": "2026-01-24"
+    },
+    {
+      "link": "https://mcejp.github.io/2025/10/29/stak.html",
+      "title": "STAK: My weird programming language for DOS games",
+      "description": "The inspiration for this project came from two main sources. The first is Zork, a text adventure released back in 1977. The original version ran on the PDP-10 mainframe and was coded in MDL, a Lisp derivative. When the time came for a microcomputer version, however, MDL was just too big to fit. The game was reimplemented in a custom language called ZIL – Zork Implementation Language . Incredibly, the source code has been preserved and is now available publicly. It looks like this: <ROUTINE TRAP-DOOR-EXIT () <COND (,RUG-MOVED <COND (<FSET? ,TRAP-DOOR ,OPENBIT> <RETURN ,CELLAR>) (T <TELL \"The trap door is closed.\" CR> <THIS-IS-IT ,TRAP-DOOR> <RFALSE>)>) (T <TELL \"You can't go that way.\" CR> <RFALSE>)>> You can clearly see the Lispy origins, but this language compiles to a bytecode for a quite rudimentary stack-based virtual machine (keep in mind it had to run on 8-bit machines like TRS-80 or the Apple II ). The second impulse came from reading about the Amiga game Another World. It is li",
+      "date": "2025-10-28"
+    }
+  ]
+}

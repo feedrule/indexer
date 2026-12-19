@@ -1,0 +1,32 @@
+{
+  "url": "https://wehrend.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://wehrend.github.io/pages/36_caching/",
+      "title": "Accelerate the CPU: Caches and caching",
+      "description": "Caches and caching Recap of chapter 35: Exactly 39 clock cycles are needed for the counter program, close to the ideal 37. There is a hidden assumption made in chapters 31-35: Every memory access takes ONE clock cycle (200 ps). Real main memory (DRAM) is much slower - an access costs many clock cycles (as the table below shows). Without help, the fast pipeline would stand still at every IF and every lw/sw. Back to the bookshelf example from chapter Memory : registers equal the book on the desk, while caches are the bookshelves, RAM equals to the public library. That early chapter already promised caches, now finally we redeem this promise. Side note: The same idea holds for software - Caching in software (see browser cache and Python’s lru_cache). Tip All examples of this chapter are in the folder 36_caching of our repository hdl-training : 00-direct-mapped , 01-cpu-with-cache . If you cloned it earlier, git pull fetches the latest version. Why caches work: locality A cache can only he",
+      "date": "2026-12-15",
+      "topics": [
+        "computer-memory",
+        "cpus"
+      ]
+    },
+    {
+      "link": "https://wehrend.github.io/pages/35_control_hazards/",
+      "title": "Control Hazards",
+      "description": "Control Hazards Recap of chapter 34: the data-hazard nops are gone (64 clock cycles), but every bne (branch if not equal) is still followed by 3 nops. Worse than slow: our pipeline is not even correct RISC-V. It executes the 3 instructions behind a taken branch - but RISC-V has no delay slots, so a correct program without nops would compute garbage (see hazard_tb.v , chapter 33). In this chapter, we make branches correct first (flush), then fast (decide earlier, predict). At the end of the chapter, the counter program runs as plain RISC-V without a single nop, close to the ideal 37 cycles. Tip All examples of this chapter are in the folder 35_control_hazards of our repository hdl-training : 00-flush , 01-branch-in-ex , 02-prediction . If you cloned it earlier, git pull fetches the latest version. What exactly is the problem? The pipeline must fetch a new instruction in EVERY clock cycle - but whether bne jumps is only known in MEM, three clock cycles later. Until then, IF simply keeps",
+      "date": "2026-12-12",
+      "topics": []
+    },
+    {
+      "link": "https://wehrend.github.io/pages/34_data_hazards/",
+      "title": "Data Hazards",
+      "description": "Data Hazards Recap of chapter 33: without nops, the pipeline computes wrong results (see hazard_tb.v ). With nops it works, but more than half of all executed instructions are nops (85 cycles instead of 37). In this chapter, the hardware itself takes care of data hazards - so the program no longer has to. Two techniques do the job: forwarding (most cases, no lost cycle) and stalling (the one case forwarding cannot fix). The nops behind branches stay for now - they are the topic of chapter 35. Tip All examples of this chapter are in the folder 34_data_hazards of our repository hdl-training : 00-forwarding , 01-load-use . If you cloned it earlier, git pull fetches the latest version. Three kinds of hazards Note A hazard is a situation in which the next instruction cannot execute in the next cycle as planned. There are three kinds: Structural hazard : two instructions need the same hardware in the same cycle. Example: ONE memory for instructions and data - IF and MEM would collide. That w",
+      "date": "2026-12-05",
+      "topics": [
+        "pipelines",
+        "fault-tolerance"
+      ]
+    }
+  ]
+}

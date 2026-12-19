@@ -1,0 +1,36 @@
+{
+  "url": "https://dan.langille.org/feed/",
+  "posts": [
+    {
+      "link": "https://dan.langille.org/2026/12/16/limiting-tcp-reset-response-it-wasnt-a-port-scan/",
+      "title": "Limiting tcp reset response: it wasn’t a port scan",
+      "description": "For a while now, this line has been showing up in the logs of r720-02 , a FreeBSD host which runs a number of jails: Nov 22 12:02:50 r720-02 kernel: Limiting tcp reset response from 427 to 201 packets/sec Not once. About once a minute, all day. It was never urgent, but it was constant, and I wanted to know why. I’ve been here before. In 2024 I wrote about kernel: Limiting closed port RST response from x to y packets/sec . A search online said port scanning, so I blocked a few hundred addresses. It made no difference. The real cause was my own jails trying to relay mail to the jail host on port 25, where nothing was listening. The calls were coming from inside the house. This time the wording is slightly different, and this time I didn’t block anything until the packets told me who was involved. Up front: I did this with Claude Code . I ran every command myself, on my own hosts, and pasted the output back. Claude suggested what to run next and explained what the output meant. That inclu",
+      "date": "2026-12-16",
+      "topics": [
+        "ddos",
+        "networking"
+      ]
+    },
+    {
+      "link": "https://dan.langille.org/2026/12/05/two-ssh-agents-one-for-ansible-one-for-git/",
+      "title": "Two ssh-agents: one for Ansible, one for git",
+      "description": "My usual ssh-agent holds a lot of keys. That is fine when I ssh to one host at a time. It is not fine when Ansible connects to about 90 hosts at once. Every connection offered key after key. Some of those keys need confirmation before use, so I was clicking prompts. Some hosts gave up with Too many authentication failures . Some runs timed out. It was slow. Yes, I should be running fewer keys here: [15:24 dvl@pro05:~] % ssh-add -L | wc -l 7 That is a topic for another post. The old workaround Ansible runs as root in a jail I call ansible . My workaround was to log in without agent forwarding, then start a fresh agent in the jail holding only the Ansible key: EDIT: later that day, I converted my Ansible configuration so it now runs as a non-root user. ssh -a ansible eval $(ssh-agent -s) ssh-add That fixed Ansible, but it broke git push . That ssh-key is used only for ssh to the clients, and cannot be used for pushing to git. The Ansible configuration lives in a git checkout in that jail",
+      "date": "2026-12-05",
+      "topics": [
+        "ssh",
+        "ansible",
+        "credentials"
+      ]
+    },
+    {
+      "link": "https://dan.langille.org/2026/11/20/which-of-my-hosts-need-the-nginx-security-update-asking-samdrucker/",
+      "title": "Which of my hosts need the nginx security update? Asking SamDrucker",
+      "description": "Today brought a security update for nginx: nginx-1.30.7,3 . That raises two questions every time: which of my hosts run nginx, and which of them need the update? I have a lot of hosts. Until today, answering meant logging into each one, or a loop of ssh host pkg info nginx . Now I have a better way. SamDrucker SamDrucker keeps a central list of every package on every host. Each night, each host sends its package list to a small PHP endpoint, which stores it in PostgreSQL. With 0.3.0 (in beta), it also records which repository each package came from, which matters now that pkgbase means a host uses several repositories at once. And it has a new read-only website for browsing all that, with every table downloadable as CSV, TSV or JSON. Which hosts run nginx? On the website, I type nginx into Find a package , and click nginx in the results. The package page lists every enabled host with nginx installed, which version, and which repository it came from. At the top, it counts hosts per vers",
+      "date": "2026-11-20",
+      "topics": [
+        "nginx",
+        "package-managers"
+      ]
+    }
+  ]
+}

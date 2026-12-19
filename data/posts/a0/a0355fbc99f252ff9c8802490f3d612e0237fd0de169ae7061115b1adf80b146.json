@@ -1,0 +1,23 @@
+{
+  "url": "https://betaveros.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://betaveros.bearblog.dev/javascript-is-the-user-on-an-apple-device/",
+      "title": "JavaScript: is the user on an Apple device?",
+      "description": "Often, you should just use feature detection instead of asking this question. But if your underlying question is \"does the user expect Control or Command as a modifier key?\", there's currently (November 2026) no good alternative. The short answer: const isApple = /Mac|iPod|iPhone|iPad/ . test ( navigator . platform ); const isModified = ( event ) => isApple ? event . metaKey : event . ctrlKey ; const modifierLabel = isApple ? \"⌘\" : \"Ctrl\" ; (Even then, you might just want to check either metaKey or ctrlKey , it depends. Somebody has proposed a shortcut key constant over at w3c/uievents#412 , but it doesn't appear to have gained traction.) navigator.platform seems fine to use now, but has a bit of a rocky history. MDN's browser compatibility project started tracking it in April 2018 , then marked it as deprecated in August 2020 , then marked it as un-deprecated in March 2022 , then marked it as deprecated in August 2022 , then marked it as un-deprecated in August 2025 . Libraries using",
+      "date": "2026-11-26"
+    },
+    {
+      "link": "https://betaveros.bearblog.dev/ipa-tutorial-for-literally-just-me/",
+      "title": "IPA tutorial for literally just me",
+      "description": "who speaks American English; Mandarin Chinese, with a Taiwanese accent, probably; and Spanish (one semester of middle school) Notation: I'll write IPA unadorned, example English words or \"intuitive\" fragments in quotes, and X-SAMPA as code . Example: the IPA ə is the \"a\" in \"about\" and has X-SAMPA @ . Vowels The bad news is that none of the lowercase vowels (a e i o u) are intuitive for an English speaker; the good news is that all of them are intuitive for a Spanish speaker. The \"English 101\" sounds associated with the vowels are: \"a\" (\"bat\") = æ = { \"e\" (\"bet\") = ɛ = E \"i\" (\"bit\") = ɪ = I \"o\" (\"bot\") = ɑ = A (Brits may have ɒ = Q instead) \"u\" (\"but\") = ʌ = V The \"long vowels\": \"long A\" (\"bait\") = eɪ = eI \"long E\" (\"beet\") = i = i \"long I\" (\"bite\") = aɪ = aI \"long O\" (\"boat\") = oʊ = oU \"long U\" (but without the \"y\" part) (\"boot\") = u = u Other vowels: \"bought\" = ɔ = O (merged with ɑ = A in the \"cot-caught\" merger) \"book\" = ʊ = U schwa, \"a\" in \"about\" = ə = @ \"ow\" (\"bout\") = aʊ = aU \"o",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://betaveros.bearblog.dev/how-to-make-a-systemd-service/",
+      "title": "How to make a systemd service",
+      "description": "On a modern Linux computer, systemd lets you run a program and automatically restart it when the computer reboots and/or the program crashes. (Among many, many other things.) tl;dr Save a file like the following to /etc/systemd/system/myserver.service : [Unit] Description = My Python server [Service] User = brian WorkingDirectory = /home/brian/myserver ExecStart = /home/brian/myserver/.venv/bin/python /home/brian/myserver/myserver.py Restart = always [Install] WantedBy = multi-user.target This is a unit file . It's best to specify the command executable as an absolute path, as I've done here. Then (with sudo as appropriate): Make systemd reread unit files: systemctl daemon-reload Enable the service (so future reboots will automatically start it) and also start it immediately: systemctl enable --now myserver (As separate steps, this is systemctl enable myserver and systemctl start myserver ) Check its status: systemctl status myserver Tail its logs : journalctl -u myserver -f Don't like",
+      "date": "2026-10-27"
+    }
+  ]
+}

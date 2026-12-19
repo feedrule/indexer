@@ -1,0 +1,23 @@
+{
+  "url": "https://www.danielemargutti.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.danielemargutti.com/en/2026/09/14/csv-parser-twenty-seconds/",
+      "title": "When intuition lies: lessons from a CSV parser • Part 1: The 20-Second Trap",
+      "description": "Part 1 of 3 Next → When intuition lies: lessons from a CSV parser • Part 2: Correct, Then Fast View all parts Part 1 When intuition lies: lessons from a CSV parser • Part 1: The 20-Second Trap Part 2 When intuition lies: lessons from a CSV parser • Part 2: Correct, Then Fast Part 3 When intuition lies: lessons from a CSV parser • Part 3: The 9% I’m playing with static GTFS data from my city’s public transportation : a zip file with CSV files describing routes, stops, times, and lines. They’re generally small files, just a few megabytes. All except one: stop_times.txt contains the scheduled arrival and departure times of every trip at each stop along the route. It’s a 260 MB file. 5,617,443 rows to read and split into various fields. trip_id,arrival_time,departure_time,stop_id,stop_sequence,stop_headsign,pickup_type,drop_off_type,shape_dist_traveled,timepoint 1#1-2,07:28:00,07:28:00,74761,1,,,,0,1 1#1-2,07:34:00,07:34:00,74763,2,,,,1167,0 1#1-2,07:36:44,07:36:44,74765,3,,,,1697,0 ... ..",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://www.danielemargutti.com/en/2026/09/14/csv-parser-nine-percent/",
+      "title": "When intuition lies: lessons from a CSV parser • Part 3: The 9%",
+      "description": "Part 3 of 3 ← Previous When intuition lies: lessons from a CSV parser • Part 2: Correct, Then Fast View all parts Part 1 When intuition lies: lessons from a CSV parser • Part 1: The 20-Second Trap Part 2 When intuition lies: lessons from a CSV parser • Part 2: Correct, Then Fast Part 3 When intuition lies: lessons from a CSV parser • Part 3: The 9% Where We Left Off A parser that doesn't get fooled by a quote in the middle of a field, built on top of a file mapped into memory. Indexing dropped from 0.38 to 0.065 seconds thanks to `memchr` and a check that decides on its own when it can take the shortcut. Rows don't copy a single byte, and fields materialize only if someone asks for them. All measured, all faster than before. Except I'd never timed the complete work. The 9% It was time to grab the timer again and measure the phases separately. The trick is running the loop with an empty body: reader . forEachRow { _ in } This splits every row into its fields and then throws everything a",
+      "date": "2026-09-14"
+    },
+    {
+      "link": "https://www.danielemargutti.com/en/2026/09/14/csv-parser-correct-then-fast/",
+      "title": "When intuition lies: lessons from a CSV parser • Part 2: Correct, Then Fast",
+      "description": "Part 2 of 3 ← Previous When intuition lies: lessons from a CSV parser • Part 1: The 20-Second Trap Next → When intuition lies: lessons from a CSV parser • Part 3: The 9% View all parts Part 1 When intuition lies: lessons from a CSV parser • Part 1: The 20-Second Trap Part 2 When intuition lies: lessons from a CSV parser • Part 2: Correct, Then Fast Part 3 When intuition lies: lessons from a CSV parser • Part 3: The 9% Where We Left Off A GTFS file with 260 MB, five and a half million rows, and the discovery that reading it takes 1% of the time: everything else goes into turning bytes into objects. I'd made three structural decisions (read in blocks, index only the start of rows, ask the user if there's a header instead of guessing) and written the first version. It took twenty seconds, almost double the obvious code, and it wasn't the algorithm's fault: it was the debug build. In release it was 0.38 seconds. The parser was fast. What remained to discover was that it wasn't correct. Whe",
+      "date": "2026-09-14"
+    }
+  ]
+}

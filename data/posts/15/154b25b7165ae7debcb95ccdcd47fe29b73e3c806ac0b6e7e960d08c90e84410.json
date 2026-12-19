@@ -1,0 +1,23 @@
+{
+  "url": "https://wraplet.dev/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://wraplet.dev/blog/v1.0.0-rc-2-released",
+      "title": "Wraplet 1.0.0-rc.2: Introducing the Wiring API",
+      "description": "Inheritance is one of OOP’s most powerful tools, but also one of its easiest to misuse. When applied in the wrong places, it can create internal dependency hell. Yet Wraplet does provide base classes with basic implementations of the Wraplet API that users can extend. They are thin, sure, but I never wanted to force them on people using Wraplet. That's why Wraplet API is encapsulated in a single property, and can be created manually on any class, so anyone who wants to avoid inheritance can do so completely. The Wraplet API can be created by calling a single function: createWrapletApi . You can hook into the wraplet's lifecycle by passing lifecycle callbacks to it. Hard to make it simpler than that, right? Well, when your wraplets are simple, sure. But what if you augment their capabilities with multiple objects that have their own lifecycle that should be tied to the wraplet's lifecycle? You would need to remember to wire up their initialization to the wraplet's initialization, and th",
+      "date": "2026-06-14"
+    },
+    {
+      "link": "https://wraplet.dev/blog/v1.0.0-rc-1-released",
+      "title": "1.0.0-rc.1 released; stable API is here",
+      "description": "I'm thrilled to announce the release of the 1.0.0-rc.1 version. So what does this mean for you? It's a pledge that there will be no further BC breaking API changes . The API you build on today is the API you can rely on. Why am I confident enough to commit to that? Because Wraplet is (and has been for quite some time already) 100% covered with tests, including branch coverage . It was tempting to push out a 1.0.0 release right away. For long-lived projects a certain caution is required, though, and it's best to exercise it from the start, so we'll move slowly and strictly follow the SemVer rules. One thing worth clarifying: the stability pledge doesn't mean the base classes you extend are frozen solid. Within minor versions Wraplet may still add new methods and properties to them as its capabilities grow — in particular lifecycle methods whose names start with on . To stay on the safe side, treat the on prefix as reserved and avoid using it for your own methods on classes deriving from",
+      "date": "2026-06-05"
+    },
+    {
+      "link": "https://wraplet.dev/blog/wraplet-vs-web-components",
+      "title": "Wraplet vs Web Components",
+      "description": "Introduction Wraplet takes what you like about Web Components – class per element, no virtual DOM, server-rendered HTML, and adds typed dependency management, lifecycle decoupled from the DOM, and more. Still, both share a lot of DNA, and the best way to see it is to look at the same widget written in both. Here is a simple \"color toggle\" as a Web Component: The Web Components clicker The Wraplet clicker Look at them side by side and you'll notice they aren't that different: A class per element. Behavior lives in a class, not in a hook tree, a template, or a reactivity graph. What you see in the file is what runs in the browser. No virtual DOM. Neither one diffs anything or rewrites your source (well, except the TypeScript transpiler). The class touches the real DOM, with the real DOM APIs. Lifecycle hooks. Both expose a \"this is where I start working\" hook and a \"this is where I tear down\" hook. Custom elements call them connectedCallback and disconnectedCallback ; wraplets call them",
+      "date": "2026-06-04"
+    }
+  ]
+}

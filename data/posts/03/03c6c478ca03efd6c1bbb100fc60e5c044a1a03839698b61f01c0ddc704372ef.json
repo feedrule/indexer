@@ -1,0 +1,23 @@
+{
+  "url": "https://walters.app/blog/feed.atom",
+  "posts": [
+    {
+      "link": "https://walters.app/blog/composing-apis-clis",
+      "title": "The best code is no code: composing APIs and CLIs in the era of LLMs",
+      "description": "It’s early 2026. Industry practice is divided on how to structure tool descriptions within the context window of an LLM. One strategy is to provide top-level tools that perform fine grained actions (e.g. list pull requests in a GitHub repo). Another increasingly popular strategy is to eschew new tools per se and to simply inform the model of useful shell commands it may invoke. In both cases reusable skills can be defined that give the model tips on how to perform useful work with the tools; the main difference is whether the model emits a direct tool call or instead an exec_bash call containing a reference to CLIs. To me it is clear that the latter represents an innovation on the former. The best feature of the unix shell is command composition. Enabling the model to form pipelines of tool calls without re-prompting the model after each stage should present huge savings in token cost. The resulting pipelines can also be saved to scripts or be customized and interactively executed by h",
+      "date": "2026-01-19"
+    },
+    {
+      "link": "https://walters.app/blog/bootstrapping-bun",
+      "title": "Bootstrapping Bun",
+      "description": "This article describes my journey running the build system for the Bun JavaScript toolkit without relying on any of its usual binary dependencies—namely itself . It all started when I wanted to try OpenCode for LLM-assisted coding. I found that it wasn’t easy to install—my distro packaged neither OpenCode itself, nor Bun, the JavaScript runtime used by OpenCode. The aur didn’t come to the rescue either as the latest revision of the Bun package failed to build. Note: Bun was packaged for Arch Linux on 2025-12-30 🎉! However Debian, Fedora, and Ubuntu still do not package it . I also uncovered an unfortunate dependency: there was no clearly documented process for bootstrapping Bun; its build process unabashedly invokes the Bun CLI, assuming it was previously built. The development Dockerfiles and CI scripts for the Bun repo simply download the binary from a prior revision. I’ll admit that I 99% trust binaries built by open source GitHub actions. However I completely trust packages built b",
+      "date": "2026-01-18"
+    },
+    {
+      "link": "https://walters.app/blog/detour-to-creduce",
+      "title": "Detour: to creduce",
+      "description": "creduce is a tool to automatically create a minimal reproduction case from interesting code. I thought I had a use case for exactly that when I was working to make Bun bootstrappable . While debugging a tricky SIGABRT when loading Bun’s assert.js builtin from WebKit JavaScriptCore, I assumed there must be some syntax incompatibility hidden inside the huge JS file. If this were the case then creduce would be the perfect tool for the job. creduce in its basic usage takes two command line arguments: an interestingness-test script and a file which exhibits the interesting property. (In my case, the property is “causes an error when loaded as a JSC builtin”). It then applies transformations to reduce the byte count of the input file while preserving said interesting property until a fixed point is reached. Here’s the interestingness test that I ended up with in my case: $ cat reduce - test1 . sh # ! /bin/sh ulimit - c 0 \\ && sed 's/@//g' < assert . js | node \\ && cp assert . js / work / bun",
+      "date": "2026-01-17"
+    }
+  ]
+}

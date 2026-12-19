@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.zolutal.io/feed",
+  "posts": [
+    {
+      "link": "https://zolutal.github.io/two-shot-kernel-shellcode/",
+      "title": "Revisiting Two-Shot Kernel Shellcode Execution From Control Flow Hijacking",
+      "description": "One of the inspirations for my work on the System Register Hijacking paper was this blog post by Project Zero written by Andrey Konovalov. In the blog post he describes a method of bypassing SMEP/SMAP by using the native_write_cr4 function of the kernel, which at the time effectively did mov cr4, rdi; ret; . He redirects control flow to native_write_cr4 once to disable SMEP/SMAP then triggers control flow hijacking a second time to execute userspace shellcode. Following that blog post a mitigation was introduced into the Linux that is commonly referred to as “CR Pinning”. Essentially, it is a mitigation that modifies the way the native_write_cr[0,4] functions are structured to prevent the kind of misuse shown off by the blog post. Currently the native_write_cr4 function looks like this: static const unsigned long cr4_pinned_mask = X86_CR4_SMEP | X86_CR4_SMAP | X86_CR4_UMIP | X86_CR4_FSGSBASE | X86_CR4_CET | X86_CR4_FRED ; static DEFINE_STATIC_KEY_FALSE_RO ( cr_pinning ); static unsigne",
+      "date": "2026-02-10"
+    },
+    {
+      "link": "https://zolutal.github.io/securinets-sukunahikona/",
+      "title": "Securinets Quals 2025: Sukunahikona (v8 Exploitation)",
+      "description": "I played Securinets Quals this weekend with Shellphish; we ended up placing 7th, qualifying us for finals! When I logged on to play, all of the released pwn was already solved or close to solved by @vy, except for the v8 challenge. Despite having never touched v8 pwn before, I decided to give it a go, and I managed to solve it. This is my writeup for that challenge :) Here is the challenge description: i ran out of descriptions . Just solve it ig ??!! Which… wasn’t very helpful. It came with two files, “to_give.zip” and “patch”: to_give.zip patch Getting Started Here are the contents of the “to_give.zip” file: docker-compose.yml server/d8 server/args.gn server/entrypoint.sh server/flag.txt server/REVISION server/Dockerfile server/server.py server/snapshot_blob.bin The most interesting thing here is the “d8” binary which is used to run a debug version of v8 called “d8” that lets us access a JavaScript REPL and run JS files. This d8 binary is what the patch file provided with the challen",
+      "date": "2025-10-07"
+    },
+    {
+      "link": "https://zolutal.github.io/joys-of-kernel-rop/",
+      "title": "The Joys of Linux Kernel ROP Gadget Scanning",
+      "description": "Linux Kernel ROP gadget scanning is one of those things that seems easy in theory – just run ROPgadget --binary vmlinux on it! In practice, however, anyone who has used that method has likely had to sift through a large amount of false positives and likely missed some gadgets due to false negatives. This is a result of a few quirks of Linux kernel images, some of which make solving the false positive/negative problems a bit difficult. I want to use this post to describe some of the complexity behind static ROP gadget scanning in modern Linux kernel images and discuss how I handle them in my fork of ropr called kropr . The Executable Section Problem Lets start with probably the most well known problem leading to false positives, the fact that generic ROP gadget scanners do not account for some sections of the kernel being only executable at boot time. Here are all the executable regions in a Ubuntu kernel image (output from readelf): Section Headers: [Nr] Name Type Address Offset Size E",
+      "date": "2025-09-03"
+    }
+  ]
+}

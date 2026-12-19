@@ -1,0 +1,33 @@
+{
+  "url": "https://rng0.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://rng0.io/blog/a-token-for-a-release-you-dont-make/",
+      "title": "A Token for a Release You Don't Make Is Only a Liability",
+      "description": "Redis's statement on this week's CI attack says its credential review covers the crates.io publishing token for jsonpath_rs , a crate whose last release was 0.0.3, in April 2022. That token is the part worth taking apart: a publish credential for releases you don't make can only be used by someone else. Redis describes the chain like this. On December 13 the attacker got into a service Redis uses to manage software test results and \"used a compromised access key to read stored credentials.\" On December 14 it used compromised GitHub tokens to add malicious workflows. Starting at 18:45 UTC, two Redis engineers' accounts pushed 27 commits to nine public repositories, and the last branch was gone by 19:00 ( SafeDep ). Each workflow was written to print the secrets the job could see into the public run log or commit them back to the branch. Aikido assesses that the workflows likely ran; SafeDep found a run for only one of the 27 commits, and only Redis can rule out deleted runs. Redis revok",
+      "date": "2026-12-17",
+      "topics": [
+        "auth-tokens",
+        "redis",
+        "security"
+      ]
+    },
+    {
+      "link": "https://rng0.io/blog/an-mcp-server-is-a-client-inside-your-network/",
+      "title": "An MCP Server Is a Client Inside Your Network",
+      "description": "PostHog published a detailed timeline of an attack that ran from December 6 to December 8. The first step was a bug in PostHog's MCP server that let the attacker send requests to PostHog's internal services. From there: a deprecated internal endpoint with a SQL injection bug, 32 queries against the US database, a validation bug that raised the account's access, and a data warehouse server holding 14 days of query logs and AI traces. The attacker left with 329 third-party AI provider keys found in that data, plus the names and emails of 321 customers. PostHog doesn't name the class of the MCP bug, and I won't guess at its code. The shape of the first step is what matters, and it isn't specific to PostHog: an MCP server takes its instructions from outside and runs inside. Unless you decide otherwise, it reaches what your internal services reach. Where the Server Sits A product's public API is the front door: authentication, rate limits, input validation, and years of people poking at it.",
+      "date": "2026-12-15",
+      "topics": [
+        "mcp",
+        "data-breaches"
+      ]
+    },
+    {
+      "link": "https://rng0.io/blog/the-fix-for-orjson-is-removing-it/",
+      "title": "The Fix for orjson Is Removing It",
+      "description": "Trail of Bits and OpenAI went public on December 10 with five vulnerabilities in orjson, the fast Python JSON library that gets downloaded about 8 million times a day by their estimate: three heap overflows in dumps() and two bugs in loads() , with code execution among the outcomes ( Trail of Bits ). There is no fixed version. The maintainer was first emailed in August, replied once, and two releases have shipped since -- 3.12.0 and 3.13.0 -- that \"still contain the vulnerabilities\" ( Nesbitt ). As of today 3.13.0 is still the latest on PyPI. There's no patched orjson to upgrade to. The fix is to remove it, and nobody will open that PR for you. Why This One Matters The bug that should worry web services most isn't a memory one. Per the BleepingComputer and reptile.haus write-ups, loads() caches object keys by a 64-bit non-cryptographic hash and reuses a cached key on a hash match without comparing the strings (CVE-2026-111182, back to 2.0.10). An attacker who gets one key name of their",
+      "date": "2026-12-13",
+      "topics": []
+    }
+  ]
+}

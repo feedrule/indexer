@@ -1,0 +1,22 @@
+{
+  "url": "https://sankrant.systems/index.xml",
+  "posts": [
+    {
+      "link": "https://sankrant.systems/series/hvf/02-devices-and-el2/",
+      "title": "[hvf/02] How many VM exits does it take to print Hello World on Apple silicon?",
+      "description": "27. Well, it took me 27. I could have just printed Hello World , but then how would you know I was saying hello from inside the VM? If you remember Part 1 , the syndrome we got last time was 0x000000005a000007 . Well, let’s do something with it. copy syndrome : 0x000000005a000007 EC : 0x16 (0x16 = HVC from AArch64) imm16 : 7 guest x0 : 42 guest pc : 0x1000c The 7 is the very same 7 we typed in hvc #7 . Now then, where is our answer to the universe? In x0 , of course. To print it I had to go snooping around in the guest’s registers. Now suppose I want to print a string. How do I do a printf from inside the VM? We don’t even have a C library in there. ## Let’s give our VM a serial port We are talking about serial ports, NVMe disks, displays and whatnot. There is a technique called memory-mapped I/O or MMIO for short. We assign addresses to the registers of a device. As far as the code in the guest is concerned, writing to one of these registers is a store to a memory address. In QEMU’s v",
+      "date": "2026-12-18",
+      "topics": [
+        "print-statements",
+        "virtualization"
+      ]
+    },
+    {
+      "link": "https://sankrant.systems/series/hvf/01-first-vm/",
+      "title": "[hvf/01] First VM",
+      "description": "}} and in vm.c, on their own lines: // [blog:create-vm] ... // [/blog:create-vm] {{ }} CODE TYPED HERE ```c {title=\"vm.c\" hl_lines=\"2-3\" linenos=true} ```console lines starting \"$ \" are commands; copy takes only those CALLOUTS (GitHub syntax) > [!NOTE] > [!TIP] > [!WARNING] > [!HOOD] Under the hood > [!EXERCISE]- Try it REGISTER {{ }} 34 | E2H | what it does {{ }} IMAGE next to this file: ![alt text](diagram.svg \"Caption\") OTHER PART: [part 00a](../00a-first-vm/) FOOTNOTE: claim[^why] ... [^why]: the note --> ## Beginnings It all started when one day I installed Parallels Desktop to run some Windows application that required WSL2 internally. Found out there is no support for nested virtualization. Then one day, Apple announced nested Virtualization support And rejoice I did, soon to realize that Windows was still not supported. It had first party support for Linux and macOS only. I waited some time, only to realize waiting is futile. One way was to use QEMU’s emulator TCG, but that opt",
+      "date": "2026-11-15",
+      "topics": []
+    }
+  ]
+}

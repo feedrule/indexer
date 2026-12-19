@@ -1,0 +1,23 @@
+{
+  "url": "https://macowners.club/tags/emacs/index.xml",
+  "posts": [
+    {
+      "link": "https://macowners.club/posts/imessage-in-emacs/",
+      "title": "iMessage in Emacs",
+      "description": "The why Regular readers know the pattern by now: if something can be done in Emacs, I will eventually do it in Emacs. Then why not have my iMessages living here as well?! So I made timu-imessage – a package to read and send iMessages without leaving Emacs. Well… I told Claude Code what I wanted. What does it do? A chat list with your entire message history, unread counts included. Conversation buffers that update live as messages arrive – with tapbacks, threaded replies and inline images. Full-text search across every message you ever received, in milliseconds. Sending from the minibuffer. Org integration: a single key captures the message at point with a link back to it. It reads straight from the Messages database on your Mac. Sending goes through a small companion Shortcut. Installation Clone the repository , then: ( use-package timu-imessage :load-path \"/path/to/emacs-imessage\" :commands ( timu-imessage timu-imessage-search timu-imessage-doctor ) :bind (( \"C-c i i\" . timu-imessage",
+      "date": "2026-07-22"
+    },
+    {
+      "link": "https://macowners.club/posts/preserve-email-dates-mu4e-mbsync/",
+      "title": "Preserving email dates when moving messages in Mu4e",
+      "description": "The problem My email setup is the usual text based machinery I keep writing about: Mu4e with mu, isync (mbsync) and msmtp . It works beautifully – until one day it did not. When I moved emails around in Emacs – with mu4e-headers-mark-for-move , mu4e-headers-mark-for-refile or other command – the date of the moved email changed. A mail from last March would suddenly float to the top of the mailbox as if it had just arrived. The diagnosis The Date: header inside the message is never touched – that is why Mu4e always looks correct, it shows the date parsed from that header. What changes is the arrival date : the IMAP “internal date” the server stores separately from the body. That is what Mail.app shows and sorts by (“Date Received”). The culprit is this setting, which I need to avoid duplicate-UID errors with mbsync: ( setq mu4e-change-filenames-when-moving t ) With it on, Mu4e does not just move the file on refile – it rewrites the message as a brand-new Maildir file, as if freshly deli",
+      "date": "2026-07-10"
+    },
+    {
+      "link": "https://macowners.club/posts/org-to-cal-sync-org-mode-macos-calendar/",
+      "title": "org-to-cal - Syncing Org Mode to macOS Calendar",
+      "description": "Why? I am greatly fond of Org Mode. Everything happens in Org: tasks, notes, scheduling, you name it. But here is the thing. I still want my events to show up in macOS Calendar. Why? Well, Calendar.app has nice widgets. It syncs to my iPhone. It sends me notifications that actually work. And sometimes, I just want to glance at my day without firing up Emacs. Also: Why not? So the question becomes: how do I get my Org scheduled items into Calendar.app without copy-pasting like some kind of animal? What about existing solutions? org-caldav is the full-featured option – bidirectional sync via CalDAV. But iCloud authentication is painful, and it kept breaking on me. Life is too short. org-mac-iCal syncs the wrong direction (Calendar → Org) and hasn’t been maintained since OS X 10.5. Org’s built-in ox-icalendar just exports. You still need to automate it and get the file into Calendar somehow. That’s the gap I wanted to fill. The Solution With a lot of coding assistant, a lot of (reverse) e",
+      "date": "2026-02-08"
+    }
+  ]
+}

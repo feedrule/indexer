@@ -1,0 +1,23 @@
+{
+  "url": "https://www.reidatcheson.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.reidatcheson.com/sparse%20linear%20algebra/linear%20algebra/benchmark/2026/11/24/spsolve-benchmark-challenge.html",
+      "title": "Trustless Sparse Solver Challenge with Succinct Validation",
+      "description": "As I have increased my usage of AI agents in developing new sparse linear solver algorithms, I have run into the problem of AI agents “faking” benchmark results by using different clocks, changing the “rules” of a benchmark (making them easier), and producing results that are not apples-to-apples comparable. After burning a huge amount of tokens, it is frustrating to finally control for all of these small variations and find that all apparent speedups were illusory. A simple approach to keep a large number of agents “on track” solving the same problem is to construct a judge process that manages the benchmark challenge: Participant requests problem from the judge Judge starts the clock and sends sparse matrix A and right-hand-side b Participant solves Ax=b and sends x to judge Judge calculates backward error and stops the clock; the error and elapsed time form the “score” in the challenge Optionally, judge signs a certificate This is a perfectly workable solution, and since all agents",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://www.reidatcheson.com/sparse/linear%20algebra/cholesky/pivot/2026/09/12/symmetric-indefinite-nopivot.html",
+      "title": "Deferring Numerical Pivoting with the Woodbury Matrix Identity",
+      "description": "I propose here a way to factorize a sparse symmetric and indefinite matrix \\(A\\) with what I’ll call “Woodbury deferred pivots”, which allow us to retain a static execution plan even in the presence of numerical pivoting. A lot of the sparse linear solver research I do focuses on methods where we can obtain the execution graph statically purely from the results of the symbolic phase. The Cholesky factorization for symmetric positive definite systems has this property because it requires no numerical pivoting for stability, and the QR factorization for general nonsymmetric systems also has this property, but at considerable additional cost for storing the factors. Symmetric indefinite systems however in general require pivoting. This mixes numerical computation with irregular operations like updating index sets or growing factor storage dynamically. Numerical pivoting may not seriously damage our static execution graph if it remains within a supernode’s diagonal block (this would have n",
+      "date": "2026-09-12"
+    },
+    {
+      "link": "https://www.reidatcheson.com/dense%20linear%20algebra/linear%20algebra/openmp/tbb/2026/08/24/tbb-omp-mkl.html",
+      "title": "Achieving Performance Parity Between the oneTBB and OpenMP oneMKL Backends",
+      "description": "Choosing between OpenMP and oneTBB when linking oneMKL is an architectural choice between coordinated work-sharing and dynamic work-stealing. OpenMP routinely wins on large, regular dense kernels like DGEMM due to coordinated cache and memory reuse, but it breaks application composability when nested in larger parallel frameworks. oneTBB provides composable worker pools across complex software stacks, but tends to lose out on high performance cooperative threading that requires barriers. oneTBB threaded oneMKL often wins on heterogeneous and smaller task granularity. For applications like sparse direct factorization this presents a dilemma because they routinely have a perfect blend of heterogneneous tasks (e.g. the leaves of the elimination tree) as well as large regular tasks (the root of the elimination tree). I devise a benchmark here to simulate this and see how we can try to bridge this with a single threading runtime. Unless stated otherwise, all benchmarks were run on a Google",
+      "date": "2026-08-24"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://mropert.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://mropert.github.io/2026/11/24/filesystem_traps/",
+      "title": "4 filesystem performance traps in the standard library",
+      "description": "For the past 2 years I have been toying with graphics and one of the things I keep improving is the startup time. Last year I wrote about using executors vs TBB to throw more cores at the problem. With that more or less addressed, the bottleneck has moved to the filesystem. Or more precisely, to misuses of the C++ file and filesystem APIs. Below are 4 performance traps in the standard library that you need to be aware of. I have personally had to deal with each of them, although some are older and date back from my time working with VFS on Paradox games . Trap #1: std::filesystem::exists() is almost always redundant C++20 added std::map::contains which I dislike because it solves the wrong problem. The rationale was “it looks nicer than map.find( x ) != end( map ) ” (or map.count( x ) > 0 which is equally terrible in my opinion). The problem is: you very rarely need to check if a map contains a given key without a follow-up action that will also require a lookup in the map. So essentia",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://mropert.github.io/2026/10/20/making_games_tick_part9_5/",
+      "title": "What makes a game tick? Part 9.5 - The Curse of the Scheduler Latency",
+      "description": "After part 9 we were done with the thread scheduling part of our data-driven tick system and getting ready to move on to the data storage part of the problem. But in the interval I got to do some performance audits on mobile and ran into some interesting results that I feel I should share before we go on. Scheduling tick tasks In the past articles we focused on how to turn our list of tick updates into a task graph, but we did not go into the specifics of how to schedule and execute them. This was a conscious choice from me, as the details of a task scheduler would be out of scope for this article series. Besides, there are already good parallel execution libraries out there that would do a good job 1 , and chances are your game engine also comes with a perfectly serviceable task system. Assuming your task system has a scheduler.enqueue() and a scheduler.wait_all() function, running the graph would roughly equate to: Set an atomic wait count on each task equal to its predecessor count",
+      "date": "2026-10-20"
+    },
+    {
+      "link": "https://mropert.github.io/2026/09/02/implicit_vs_explicit_api/",
+      "title": "Make APIs that fail gracefully rather that fallback silently",
+      "description": "I have been on and off toying with my own 3d renderer since last year. I started on Windows but recently I have tried to validate the cross-platform capabilities by porting it to Mac. I had to fight off the limitation of MoltenVK for a while, but the real issue came from a different source. For weeks, if not more, my lighting/colours were off. And when I thought I had finally fixed them to get something I was happy with on Mac, it turned out completely off and washed out on Windows. Back and forth and back and forth. The bug turned out to be connected to what I would qualify as bad API design. But before we get there, I need to make a small digression. The AI subplot Coming off my recent article , I felt like maybe Claude could help me find the issue. After all, colours are hard . But in asking AI to solve this I made the mistake of using it to solve something I wasn’t enough of an expert in. So it took me on a wild ride. Here’s what it suggested I fix, rewrite or implement to address",
+      "date": "2026-09-02"
+    }
+  ]
+}

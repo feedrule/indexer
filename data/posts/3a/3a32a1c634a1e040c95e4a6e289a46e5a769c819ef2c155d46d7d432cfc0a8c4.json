@@ -1,0 +1,23 @@
+{
+  "url": "https://defn.io/index.xml",
+  "posts": [
+    {
+      "link": "https://defn.io/2026/10/04/ann-franz-open-source",
+      "title": "Franz now Open Source",
+      "description": "What it says on the tin. Almost 4 years after Announcing Franz , I've decided to open source it under the 3-clause BSD license and to stop selling commercial licenses. The code is available on GitHub and free builds of the latest version are now available on its website . Why now? Sales tapered off and I wanted to have one less thing on my mind. Commercial Postmortem Over its commercial lifetime, Franz made approximately $5.5k in license sales, and I've given out on the order of 10-15 free licenses to students. Amusingly, there was some piracy, either folks that built the source-available version for themselves without having purchased a license or folks that figured out a way to reset the trial period (not that I made that hard at all). Was it worth it? Yes! I learned a lot about the inner workings of Kafka while building the client. The project fed back into some nice OSS for the Racket ecosystem 1 , and I got paid for some of my time. actor-lib , kafka-lib , Noise , and improvements",
+      "date": "2026-10-04"
+    },
+    {
+      "link": "https://defn.io/2026/03/31/ann-ruckus",
+      "title": "Announcing Ruckus",
+      "description": "I'm happy to announce the public release of Ruckus , a Racket IDE for iPhone and iPad. Check it out and let me know what you think! Ruckus is open source and based on Noise . The frontend was coded almost entirely by Claude Code, with a lot of architecture guidance and code review from me. The project was on the back of my mind for a while, but I probably would never have started it were it not for CC becoming quite good at (what I find to be) mundane tasks like this. My workflow was 1 pretty simple. I would come up with a task and tell CC to expand on it and write a plan to disk. Then I would ask it to perform the task. It would summarize what it was about to do and I'd correct it or tell it to go ahead. After it finished a first pass at a task, I'd review the changes and concurrently ask it to review them itself, either by running the /simplify command or by telling it to \"Ultrathink 2 and review the pending changes for issues and refactoring opportunities.\" While I don't have a coun",
+      "date": "2026-03-31"
+    },
+    {
+      "link": "https://defn.io/2025/07/31/so-keepalive-slow-on-macos",
+      "title": "SO_KEEPALIVE Slow (?) on macOS",
+      "description": "Update: Mystery solved! Pete Kazmier reached out over e-mail asking if I could share some packet captures of the problem. I sent them to him, and he figured out the issue. The Racket implementation was passing the wrong level to setsockopt , namely IPPROTO_TCP instead of SOL_SOCKET . The particular combination of the values of IPPROTO_TCP and SO_KEEPALIVE on macOS happens to map to a configuration where the use of TCP options is disabled altogether. See Pete's explanation on GitHub. When I made my reproduction I, of course, didn't think to double check that the original setsockopt call was correct in the first place 🤦🏻 ♂️. Original post below. [Tested on macOS 14, 15 and 26.] It turns out that enabling SO_KEEPALIVE on a socket on macOS slows operations through that socket to a crawl. I noticed this while looking into a performance issue with downloads for Podcatcher . I set up a remote server 1 to download a 1GB file, and saw it was much slower than curl or even Python's requests libra",
+      "date": "2025-07-31"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://kaleidawave.blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://kaleidawave.blog/posts/recording-and-replaying-events/",
+      "title": "Recording and replaying events",
+      "description": "One of the biggest experiments in the Ezno type checker is the tracking of events inside functions. I first started experimenting with the idea in early 2022 and gave a very brief introduction in the announcement blog post . Apart from a few brief mentions here , here and some hints elsewhere , I have not totally introduced the feature. Between 2022 and 2024 the feature expanded scope, gained new uses and improved. However, it remains unfinished with incomplete functionality. Despite that I thought I would showcase what has been learnt and achieved so far. As said this is an experimental addition ! Do not try it on your 50k LOC TypeScript codebases tomorrow. What is a type-checker and what is Ezno? While the term \"type-checker\" is quite narrow, actual exhibitors are capable of a wide range of interactions. The collection and analysis of types can be used for the following aspects 🟥 Correctness 🟨 Warnings (or linting) 🟦 Information 🟧 Optimisations Where 🟥 Correctness relates to problems",
+      "date": "2026-06-17"
+    },
+    {
+      "link": "https://kaleidawave.blog/posts/building-a-json-parser/",
+      "title": "A JSON parser in less than 250 lines-of-code",
+      "description": "Over the winter break I spent some time working on my JSON parser I wrote in late 2023. I had seen that with additions I made over the year, it had become a little bloated and had gone above an initially recorded statistic for line-of-code. With some simplification to the existing logic I managed to get it to around 250 lines-of-code of Rust counted from the fn keyword to the last } brace of the main parsing function. This is a quick post outlining some of the tricks and choices made when building this JSON parser. The library is open-source and on crates.io but the latest code is under this PR and yet to merge at the time of writing. With such a short implementation, I can paste it in its full glory and explain it later! Some definitions elided, full code here pub fn parse_with_options <' a , T >( on : & ' a str , options : & ParseOptions , mut cb : impl for <' b > FnMut ( & ' b [ JSONKey <' a >], RootJSONValue <' a >) -> Option < T >, ) -> Result <( usize , Option < T >), JSONParseEr",
+      "date": "2026-01-28"
+    },
+    {
+      "link": "https://kaleidawave.blog/posts/ideas-on-inference/",
+      "title": "Ideas on type inference",
+      "description": "In the third and final post of Ezno week, we will take a look at two kinds of type inference. One kind what I refer to as forward and the other as backward . One implemented and the other a work-in-progress . The word inference in a type-checker commonly refers to creating (or finding) a type for a parameter (or variable in some cases). Often because the annotation is elided (jargon for omitted/missing ). The inference process is a subset the general state of type synthesis , generating types from syntax. // ↓ no type annotation here const y = [ 1 , 2 , 3 ]. map ( item => item) // ↑ refences to `item` resolves to type `number` here // ↓ no type annotation here const y = [ 1 , 2 , 3 ]. map ( item => item) // ↑ refences to `item` resolves to type `number` here Forward inference: pushing a type forwards The first kind that I refer to forward is in partially annotated (or realised) source text. We have a function parameter without an annotation but we can figure a type out through looking",
+      "date": "2025-09-26"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://jsgroth.dev/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://jsgroth.dev/blog/posts/super-cd-rom-rom-required/",
+      "title": "Super CD-ROM² Required",
+      "description": "Whenever I start writing an emulator for a new system, there is always at least one game I’d really love to see running in my own emulator. If there wasn’t, I don’t think I’d be able to find the motivation to get to the point of some games kind of hopefully maybe mostly working. (Debatably.) I’ve lately been working on the CD-ROM 2 add-on for the PC Engine / TurboGrafx-16. This is not really its own console, certainly much less so than the Sega CD (which included an additional faster CPU and an image affine transformation chip among many other things), but I’m going to go ahead and count it. When I started, I had two games that I really wanted to see running: Rondo of Blood and the good version of Ys 4 (Memories of Celceta didn’t really do it for me and the Super Famicom Ys 4 is just terrible). I started out testing with Ys 1 & 2 because it’s an earlier CD game and I figured it wouldn’t do anything too weird with the hardware, which was…mostly true. It seemingly uses ADPCM sound RAM as",
+      "date": "2026-11-06"
+    },
+    {
+      "link": "https://jsgroth.dev/blog/posts/trying-to-make-a-loop-auto-vectorize/",
+      "title": "Trying to Make a Loop Auto-Vectorize",
+      "description": "This post assumes at least a vague level of familiarity with the concept of SIMD CPU instructions (x86 SSE/AVX and ARM Neon), where the CPU can perform a single operation on multiple scalar values simultaneously. There is a lot of x86 assembly here to demonstrate what’s happening but you don’t have to be able to read it. This is not a super deep dive, just a writeup on something I found sort of interesting. All assembly was generated using Compiler Explorer with the Rust 1.98.0 stable compiler (because I wrote most of this before 1.98.1 was out, you should definitely be on that instead of 1.98.0 if you’re not already). In the context of compilers, auto-vectorization is when the compiler uses vectorized SIMD CPU instructions to implement high-level code that only operates on scalar values, and in a way that provably behaves identically to a non-vectorized implementation. In many data processing contexts this can dramatically improve performance…when it happens. I’ll note up front that i",
+      "date": "2026-09-10"
+    },
+    {
+      "link": "https://jsgroth.dev/blog/posts/emulator-bugs-genesis-grab-bag/",
+      "title": "Emulator Bugs: Genesis Grab Bag",
+      "description": "This post covers a few Genesis emulation bugs that I ran into at various points, that I don’t think are substantial enough to justify their own posts (barring maybe the third one). The bugs that caused these are not particularly interesting - 2 were caused by me failing to thoroughly read existing documentation, and 1 was an accuracy shortcut that worked until it didn’t - but I think it’s an interesting way to explore some unintuitive hardware behaviors and how games depend on them. VRAM Fill Quirks The VDP’s DMA unit supports three modes: CPU memory to VRAM, VRAM fill, and VRAM-to-VRAM copy. All three are a bit quirky, but this specific issue relates to VRAM fill. VRAM fill repeatedly writes a single byte to VRAM with a configurable address increment. The most common use case is to fill a continuous region of VRAM with the same value, e.g. to zero out VRAM at boot. Games initiate VRAM fill mostly the same way as the other DMA modes, but fill doesn’t require setting the DMA source addr",
+      "date": "2026-06-18"
+    }
+  ]
+}

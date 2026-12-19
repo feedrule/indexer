@@ -1,0 +1,23 @@
+{
+  "url": "https://sporks.space/feed/",
+  "posts": [
+    {
+      "link": "https://sporks.space/2026/08/19/things-i-want-in-a-modern-relational-query-language/",
+      "title": "Things I want in a modern relational query language",
+      "description": "This was a very old draft I’ve had sitting around for years. The recent discussions of new query languages like Acadia spurred me to revisit, revise, and publish this. I think one of the biggest causes of NoSQL is that while SQL is a powerful language because of the ideas behind it, it’s often implemented in clumsy and archaic ways. A language that learns from SQL could make relational data better to manipulate for programmers. I’ll try to think of things similar to those that I have dealt with in real-world situations and how a better query language could have helped. I’d love discussion on what else could be done. For what it’s worth, my background with RDBMSes is mostly in MySQL and Db2, but I have used SQLite, SQL Server, Oracle, and Postgres in anger enough (in descending order of familiarity). Better syntax I’m not picky myself about aesthetics, but many others are. Programmers are like toddlers, they want their Kraft Dinner and not the broccoli. Basing syntax off of PL/I is a 19",
+      "date": "2026-08-19"
+    },
+    {
+      "link": "https://sporks.space/2026/05/19/chasing-down-why-installing-the-kernel-segfaulted/",
+      "title": "Chasing down why installing the kernel segfaulted",
+      "description": "I’ve been running a server for continuous integration targeting a specific architecture. If you’ve been running servers recently, you’ll know about the constant treadmill of kernel patches due to widely publicized issues like Copy Fail. Usually, these go pretty smoothly (except the previous kernel, which had a PowerPC specific build regression ). Now this time, when running make install for the kernel, I noticed a very curious message: # make install INSTALL /boot /usr/bin/dracut: line 3125: 3644490 Segmentation fault hardlink \"$initdir\" 2>&1 3644491 Done | ddebug Generating grub configuration file ... [...] That’s pretty concerning. Now I’m worried about if this will even work when I reboot into it. Let’s try to get more detail; the kernel makefile uses V=1 to show extra information. # make install V=1 make --no-print-directory -C /usr/src/linux-6.18.32-gentoo-r1 \\ -f /usr/src/linux-6.18.32-gentoo-r1/Makefile install # INSTALL /boot unset sub_make_done; ./scripts/install.sh /usr/bin/d",
+      "date": "2026-05-19"
+    },
+    {
+      "link": "https://sporks.space/2026/04/28/nonsense-template-with-c-linkage-errors-from-gcc-on-some-platforms/",
+      "title": "Nonsense “template with C linkage” errors from GCC on some platforms",
+      "description": "If you’re dealing with errors like this compiling a C++ project that uses CMake: /QOpenSys/pkgs/lib/gcc/powerpc-ibm-aix6.1.0.0/10/include/c++/bits/memoryfwd.h:63:3: error: template with C linkage 63 | template<typename> | ^~~~~~~~ …it’s because CMake is passing includes with -isystem instead of -I . On some platforms (i.e. AIX), GCC will assume any header that comes from -isystem is C only (as it may be some funny vendor C++ dialect), and will automatically implicitly wrap them in extern \"C\" , which is why you see the error in spite of not seeing extern \"C\" anywhere in the source. For CMake, the easiest way to fix thisis to remove SYSTEM from usages of target_include_directories . However, this doesn’t seem to guarantee it; I’ve had things marked with just INTERFACE end up using -isystem . In that case, then you can add this property, and anything that comes after will always use -I : set(CMAKE_NO_SYSTEM_FROM_IMPORTED TRUE) Note that it may also be possible to rebuild GCC to remove thi",
+      "date": "2026-04-28"
+    }
+  ]
+}

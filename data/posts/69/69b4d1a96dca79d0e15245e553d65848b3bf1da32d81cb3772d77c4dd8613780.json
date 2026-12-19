@@ -1,0 +1,23 @@
+{
+  "url": "https://philipm.at/atom.xml",
+  "posts": [
+    {
+      "link": "https://philipm.at/2026/buffett-thanks-tim-cook.html",
+      "title": "Buffet thanks Tim Cook",
+      "description": "Warren Buffet, speaking at the 2025 Berkshire Hathaway shareholder convention , following a 9-year, 680% increase in Berkshire’s Apple investment: I’m somewhat embarrassed to say that Tim Cook has made Berkshire a lot more money than I’ve ever made Berkshire Hathaway. Such a humble legend.",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://philipm.at/2026/enable-bash-xtrace-for-single-function.html",
+      "title": "TIL: bash command tracing at function level",
+      "description": "some-function () { { local - ; set -x ; } 2>/dev/null some-command \" $@ \" } { local -; set -x; } 2>/dev/null enables set -x (command tracing/xtrace) for just this function, without leaking that setting to the caller. As a result, some-command \"$@\" runs with full -x tracing visible (since the redirect only applies to the group, not to the rest of the function), and the moment the function returns, xtrace (and any other option) reverts to whatever the caller had. The debug tracing is scoped to just this one function, with no side effects on the rest of the script. Breaking it down: local - : local inside a function, given just - , saves the current shell option flags (everything set -o would show) into a function-local scope. When the function returns, bash restores the shell options to whatever they were before the function was called. - is treated as a special variable name by local specifically for this purpose. set -x : turns on xtrace, so every command executed afterward gets printe",
+      "date": "2026-08-19"
+    },
+    {
+      "link": "https://philipm.at/2026/linux-mint-video-hangs-hda-corb-fix.html",
+      "title": "TIL: Fixing no video playing in Firefox on Linux Mint -- broken ring buffer",
+      "description": "The problem: On Linux Mint 22.3 with a Radeon RX 5700 XT (Navi 10) connected via DisplayPort, YouTube videos (and video playback generally) in both Firefox and Chrome would hang indefinitely with a spinning loading cursor — no frame ever rendered, no audio. Interestingly, downloading the same video and playing it locally worked fine, which pointed away from a codec/decode issue and toward something browser-specific. The diagnosis: Hardware video decode (VA-API) checked out fine via vainfo — VP9, H.264, and HEVC all showed as supported. Disabling hardware decode, disabling AV1, and even forcing software WebRender rendering didn’t fix it, which ruled out the GPU compositor and decode pipeline as the direct cause. The real clue came from testing with the video muted: muting made playback work immediately . Browsers sync video playback to the audio clock, so a stalled/broken audio pipeline can leave video frozen on a single frame even though decoding is happening fine in the background (co",
+      "date": "2026-07-05"
+    }
+  ]
+}

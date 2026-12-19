@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.tomeuvizoso.net/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://blog.tomeuvizoso.net/2026/12/mainline-npu-drivers-have-taken-off.html",
+      "title": "Mainline NPU drivers have taken off: ready for production",
+      "description": "As of today several open-source drivers for NPUs are delivered as part of official Linux and Mesa releases. These cover hardware such as: Arm's Ethos-U65 and U85, in SoCs such as NXP i.MX 93 and Alif E8, VeriSilicon's VIP NPUs, in SoCs such as NXP i.MX 8M Plus or Amlogic A311D, and Rockchip's NPU in the RK3588. These accelerators can be used either through LiteRT or ExecuTorch, with support for more frameworks coming soon. The mainline driver stack for NPUs works with those frameworks out of the box. Users don't need to use a special version or a vendor fork, and can just follow the official documentation when integrating them into their products. These drivers are already packaged by Debian and Fedora and available in Yocto, so they're cost-effective to integrate and maintain, and they work with the tooling distributions already provide for the EU's Cyber Resilience Act, such as SBOM generation and vulnerability tracking. And from a couple of weeks ago, the community has a home for gu",
+      "date": "2026-12-14",
+      "topics": [
+        "device-drivers"
+      ]
+    },
+    {
+      "link": "https://blog.tomeuvizoso.net/2026/10/ethos-u-npu-update-2-executorch-support.html",
+      "title": "Ethos-U NPU update 2: Executorch support",
+      "description": "Over the last few months I have been working on Torx, an ExecuTorch backend in Mesa3D that delegates to the NPU drivers Mesa already contains. Initial Torx support has been merged already, with YOLOX support being currently under review. Torx sits next to Teflon, the existing TensorFlow Lite delegate, and both use the same Gallium ML API. Today Torx works with the ethosu driver. Torx implements the backend API that ExecuTorch provides for running portions of a model's graph on specialized hardware such as NPUs or GPUs. It then uses the Gallium ML API to compile and execute those portions on the available hardware. Unlike TensorFlow Lite, ExecuTorch compiles models in a step separate from execution. The model can therefore be compiled on a different machine from the target, where it is practical to apply more expensive optimizations than edge-class hardware could run. I worked on this alongside Rob Herring from Arm, who supported the effort on the kernel side. Below is a demo of object",
+      "date": "2026-10-01",
+      "topics": [
+        "llms"
+      ]
+    },
+    {
+      "link": "https://blog.tomeuvizoso.net/2026/08/etnaviv-npu-update-22-yolox-support.html",
+      "title": "Etnaviv NPU update 22: YOLOX support",
+      "description": "We have expanded our open-source NPU support for object detection: YOLOX is now running on the Etnaviv driver. This brings high-performance, open-source AI acceleration to the Vivante VIP line of NPUs, including those found in the NXP i.MX 8M Plus and the Amlogic A311D. Adding YOLOX gives users more options when balancing detection accuracy against available hardware resources. YOLOX is an open-source object detection model developed by Megvii (Apache 2.0). It is particularly well-suited for edge NPUs, but it is significantly more complex than SSDLite MobileDet (our previously supported model). Getting it running required implementing several new operations in the driver. As part of this work, we landed support for: FullyConnected: A new operation that runs directly on the NN (convolution) cores. Reshape, Split, and Concatenate: Handled via metadata changes; these do not execute on the hardware, saving cycles. Fused ReLU: Enables activation function hardware on the output. Absolute and",
+      "date": "2026-08-22",
+      "topics": [
+        "neovim",
+        "ai"
+      ]
+    }
+  ]
+}

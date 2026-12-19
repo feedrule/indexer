@@ -1,0 +1,23 @@
+{
+  "url": "https://softwarefordays.com/feed/feed.xml",
+  "posts": [
+    {
+      "link": "https://softwarefordays.com/post/github-actions-auto-retry/",
+      "title": "Making GitHub Actions Suck a Little Less",
+      "description": "Do you find yourself babysitting your CI environment because of transients failures like ETIMEDOUT . ECONNRESET . npm ERR! network . 502 Bad Gateway ? Yeah us too. Our problem has gotten even worse lately because of all the AI coding agents under our command. Great throughput requires great responsibility. The Solution: A Simple Auto-Retry Workflow # This retry loop: name : Auto - Retry Failed Workflows on : workflow_run : workflows : [ \"Deploy\" ] # Your main workflow name types : [ completed ] branches : [ main , dev ] permissions : actions : write jobs : check-and-retry : runs-on : ubuntu - latest if : github.event.workflow_run.conclusion == 'failure' steps : - name : Check retry count id : check env : GH_TOKEN : $ run : | ATTEMPT=$ echo \"attempt=$ATTEMPT\" >> $GITHUB_OUTPUT # Max 3 total attempts (1 original + 2 retries) if [ \"$ATTEMPT\" - ge 3 ] ; then echo \"should_retry=false\" > > $GITHUB_OUTPUT else echo \"should_retry=true\" > > $GITHUB_OUTPUT fi - name : Download and analyze logs i",
+      "date": "2026-01-14"
+    },
+    {
+      "link": "https://softwarefordays.com/post/software-is-mostly-all-you-need/",
+      "title": "Software is Mostly All You Need",
+      "description": "Over the last 6 months and the last 6 weeks in particular, AI coding agents have shown to be incredibly capable at writing software. Tasks that traditionally required weeks of human labor can now be done in days if not hours. Even more incredibly, software systems that are designed from the start to harness AI coding agents exhibit many of the characteristics of the neural nets that were integral to their creation in the first place. These AI-native software systems are learned, not designed. Code is the policy, deployment is the episode, and the bug report is the reward signal - well-architected coding agents can drive this loop with little human intervention. Unlike traditional reinforcement learning architectures, they are encoded in CPU instruction sets instead of neural network weights, but they are learned just the same. The success of coding agents and the software systems built thereon carry lessons about where to apply AI agents in general as well. Coding, like many other crea",
+      "date": "2026-01-08"
+    },
+    {
+      "link": "https://softwarefordays.com/post/fp-advantages-synopsis/",
+      "title": "Paradigmatic Advantages of Functional Programming",
+      "description": "Excerpted from Functional Programming and the Semantics of Change, State & Time because sometimes 100 words are worth a 1000. There are many advantages to functional programming. Programs that deal with mutation are “drastically more difficult” to reason about than ones that do not. Referential transparency is violated when we include set! [i.e. assignment operations] in our computer language. This makes it tricky to determine when we can simplify expressions by substituting equivalent expressions. Consequently, reasoning about programs that use assignment becomes drastically more difficult — SICP Section 3.1.3 In particular, functions avoid temporal coupling since there is no time, In general, programming with assignment forces us to carefully consider the relative orders of the assignments to make sure that each statement is using the correct version of the variables that have been changed. This issue simply does not arise in functional programs. — SICP Section 3.1.3 and dramatically",
+      "date": "2023-05-22"
+    }
+  ]
+}

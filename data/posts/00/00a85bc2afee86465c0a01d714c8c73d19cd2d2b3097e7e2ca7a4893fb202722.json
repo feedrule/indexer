@@ -1,0 +1,34 @@
+{
+  "url": "https://blog.aotoki.me/en/index.xml",
+  "posts": [
+    {
+      "link": "https://blog.aotoki.me/en/posts/2026/12/16/kobako-fine-grained-audit-with-cedar/",
+      "title": "Kobako: Fine-Grained Auditing with the Cedar Policy Language",
+      "description": "Cedar is now a CNCF project. It was originally developed by AWS as a tool for Policy as Code, and the easiest way to understand it is AWS IAM, where you attach different policies to each role to grant access to different resources. This is very useful for auditing and automated management. It happens that the Ruby binding of Cedar I maintain just received a PR from my Japanese friend otegami , and I was already planning to update the project once Kobako reached a stopping point, because the two work very well together. Controllable This is the same goal as Simulating a Filesystem with SQLite to Implement Memory . When we want AI to do more for us, we need to grant it more permissions, but that also becomes a risk, so we want everything to stay under control. On AWS, this kind of problem is solved with a mechanism like IAM, the familiar approach of describing in JSON whether access to a resource is allowed. Every major cloud has an equivalent, and the Kubernetes ecosystem has tools like",
+      "date": "2026-12-15",
+      "topics": [
+        "audits",
+        "aws"
+      ]
+    },
+    {
+      "link": "https://blog.aotoki.me/en/posts/2026/12/09/kobako-sqlite-virtual-filesystem-memory/",
+      "title": "Kobako: Simulating a Filesystem with SQLite to Implement Memory",
+      "description": "In Kobako: Why Native Filesystem Support , I mentioned that Kobako added a native filesystem. I happened to be working on an experimental project recently, and this mechanism let me implement a memory mechanism for the Agent very quickly. In short, I treat a Rails project running at home as the same concept as a Cloudflare Durable Object , relying entirely on a single SQLite database. This has also become the mainstream approach for Rails projects in recent years, and unless the project is very large, it’s usually more than enough. Architecture Design Early in the design, I thought in terms of the memory mechanisms common to OpenClaw (commonly called “the lobster” in Taiwan) and Claude Code. Usually it’s a directory like ~/.claude/projects/[project]/memory , and how it gets maintained and organized is mostly decided by the design of the Harness framework. So Claude Code quite naturally proposed using memory_entries as the table. However, after evaluating it, I decided that since this i",
+      "date": "2026-12-08",
+      "topics": [
+        "sqlite",
+        "filesystems"
+      ]
+    },
+    {
+      "link": "https://blog.aotoki.me/en/posts/2026/12/02/kobako-why-releasing-gvl-not-always-faster/",
+      "title": "Kobako: Why Releasing the GVL Doesn't Always Let You Run More",
+      "description": "In From Default Allow to Deny — Balancing Convenience and Security , the security problems that come up when applying the Sandbox were mostly dealt with, and I think it’s good enough to use. At this point, I started asking myself, “If the sandbox is fully isolated from Ruby, does it still need to be limited by the GVL?” The GVL (Global VM Lock) makes things safer to use, but it often keeps us from taking advantage of multi-core CPUs, and Kobako happens to be able to move work onto other cores. Unlock If we want to lift the restriction of the GVL, we first need to understand roughly how the GVL works, and why Kobako fits this scenario. Suppose I want to read a file in Ruby. Ruby handles it like this: Thread A schedules the “read” and then releases the GVL Thread B starts working on other tasks Thread A finishes reading and requests the GVL Thread A gets the GVL and creates the Ruby object Put in the simplest terms, modifying Ruby’s internal state at the same time can cause a Race Condit",
+      "date": "2026-12-01",
+      "topics": [
+        "sandboxing"
+      ]
+    }
+  ]
+}

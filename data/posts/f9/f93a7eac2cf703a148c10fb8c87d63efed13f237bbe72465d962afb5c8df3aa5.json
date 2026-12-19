@@ -1,0 +1,23 @@
+{
+  "url": "https://infernalcode.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://infernalcode.com/posts/the-pool-was-the-easy-part/",
+      "title": "The pool was the easy part",
+      "description": "I had two 512 GB NVMe drives doing two stubbornly separate jobs. One held /persist , the only thing that survives a reboot on a workstation whose root is a tmpfs . The other held ~/Storage : VM images, model weights, and the scratch directory I keep promising to clean up. Two fixed partitions, and naturally the one filling up was never the one with room. Neither could lend the other a gigabyte. The fix is old and dull. Put both drives in one LVM pool, carve a single encrypted volume across the pair, and let /persist and ~/Storage draw from the same ~750 GB instead of starving in separate corners. Dull, except for one detail. To pool the drive that holds /persist , you have to erase the drive that holds /persist . The only copy. On the laptop I was using to do the erasing. Here is the part nobody warns you about: the step I’d braced for went off without a hitch, and the step I hadn’t given a second thought to booted me into a desktop with no desktop. The drive that keeps hanging up on m",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://infernalcode.com/posts/every-way-ive-silenced-my-own-laptop/",
+      "title": "Every way I've silenced my own laptop",
+      "description": "Most of my debugging posts end on the same moral: silence is not evidence. A check that returns nothing hasn’t told you the thing is fine. It’s told you nothing. This post is about audio, where silence is the symptom. You’d think that would make it easier. Round one: Pro Audio June 16th. No sound. Not from the speakers, not from HDMI, not from either audio controller, regardless of which one I picked as the default. The cause was in WirePlumber’s saved state: alsa_card.pci-0000_01_00.1=pro-audio # NVIDIA HDMI alsa_card.pci-0000_66_00.1=pro-audio # Radeon HDMI alsa_card.pci-0000_66_00.6=pro-audio # Onboard Realtek ALC256 (analog) All three cards. Pro Audio. I did that. It went like this. In pavucontrol’s Configuration tab, a card with nothing plugged into it hides every profile that reports itself unavailable. This laptop has two HDMI controllers and no external display attached, so both of them showed exactly two options: Off, and Pro Audio. Pro Audio always shows, by design. And I loo",
+      "date": "2026-10-29"
+    },
+    {
+      "link": "https://infernalcode.com/posts/four-days-of-green-on-a-dead-tor-gateway/",
+      "title": "Four days of green checks on a dead Tor gateway",
+      "description": "On September 8th at 15:18, tor.service on my gateway VM died. It stayed dead until September 12th. For those four days every readiness check I had written said the anonymity path was armed and healthy. The only reason this didn’t hurt is that I barely used it that week. Which is the worst possible reason for something not to hurt. The setup, briefly Anonymous mode on this host is two MicroVMs . net-gate runs Tor. anon-box is a workstation with no route to anything except net-gate . On the host, a per-user jail decides who gets to send packets where. Workloads go in one end, Tor comes out the other, and a set of checks is supposed to tell me that the middle is working before I trust it with anything. Supposed to. Three bugs and a mood ring I found three separate reasons Tor wasn’t working. Any one of them was enough on its own. The first one killed the daemon. I’d declared the SOCKS listener by hand: settings . SOCKSPort = [ \"0.0.0.0:9050\" ]; and also set services.tor.client.enable , wh",
+      "date": "2026-10-29"
+    }
+  ]
+}

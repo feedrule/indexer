@@ -1,0 +1,29 @@
+{
+  "url": "https://duswnchl.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://duswnchl.github.io/posts/smarter-chromium-gn-in-vim-with-gn-language-server/",
+      "title": "Smarter Chromium GN in Vim with gn-language-server",
+      "description": "GN Language Server for Chromium development was announced on chromium-dev . It’s very easy to install in VSCode, NeoVim or Emacs. But how can we configure it with classic Vim + YCM ? Setup First, install the language server with Cargo. cargo install --locked gn-language-server Then, add this to your vimrc. let g:ycm_language_server = [ \\ { \\ 'name' : 'gn' , \\ 'cmdline' : [ 'gn-language-server' ] , \\ 'filetypes' : [ 'gn' ] , \\ } \\ ] That easy, right? What’s Working Hover Documentation Go To Imports Go To Dependencies Current Limitations The following features are not working yet. They may need more configuration or further work: Code Folding Classic Vim and YCM don’t support LSP-based folding, and I’m not a big fan of that feature anyway. But you can configure another plugin that supports LSP-based folding, or simply rely on indent-based folding. Go To Definition When I try to go to the definition of template , I get an error KeyError: 'uri' . I’m not sure whether this is caused by my l",
+      "date": "2026-03-10",
+      "topics": [
+        "vim"
+      ]
+    },
+    {
+      "link": "https://duswnchl.github.io/posts/your-chromium-browser-needs-approval-for-google-password-manager/",
+      "title": "Your Chromium browser needs approval for Google Password Manager",
+      "description": "A few weeks ago, I worked on a Chromium-based browser on Android. I tried signing in a website using credential managers such as Google Password Manager, MS authenticator, and 1Password. However it didn’t work, and I spent quite a bit time debugging until I found the following line in logs: 01-21 11:58:19.051 27926 27926 E cr_ChromiumWebauthn: com.google.android.gms.common.api.ApiException: 17: API: Fido.FIDO2_PRIVILEGED_API is not available on this device. Connection failed with: ConnectionResult{statusCode=RESTRICTED_PROFILE, resolution=null, message=null, clientMethodKey=null} Yes, that was it! As explained in the official documentation , For privileged apps such as web browsers that need to handle third party credentials, Google Password Manager requires approval to handle those credentials. This ensures that only trusted apps are able to access and manage user credentials for external services. So, how do we get this approval? No worries – You can find the request form in the abov",
+      "date": "2026-01-30"
+    },
+    {
+      "link": "https://duswnchl.github.io/posts/tips-for-using-vim-when-developing-chromium/",
+      "title": "Tips for using Vim when developing Chromium",
+      "description": "There are lots of powerful IDEs which are broadly used by developers. Vim is a text editor, but it can be turned into a good IDE with awesome plugins and a little bit of configuration. Many people already prefer using Vim to develop software because of its lightness and availability. I am one of them, and always use Vim to develop Chromium. However, someone would think that it’s hard to get Vim to reach the same performance as other IDEs, since Chromium is a very huge project. For those potential users, this post introduces some tips for using Vim as an IDE when developing Chromium. The context of this document is for Linux users who are used to using Vim. Code Formatting I strongly recommend using vim-codefmt for code formatting. It supports most file types in Chromium including GN (See GN docs ) and autoformatting. However, I don’t like to use autoformatting and just bind :FormatLines to ctrl-I for formatting a selected visual block. map <C-I> :FormatLines<CR> Another option is using",
+      "date": "2023-01-30",
+      "topics": [
+        "vim"
+      ]
+    }
+  ]
+}

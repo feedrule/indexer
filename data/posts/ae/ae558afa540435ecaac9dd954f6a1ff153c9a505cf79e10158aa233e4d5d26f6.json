@@ -1,0 +1,33 @@
+{
+  "url": "https://adamjohnston.blog/feed/",
+  "posts": [
+    {
+      "link": "https://adamjohnston.blog/securing-wordpress-with-docker-and-aws-lightsail/",
+      "title": "Securing WordPress with Docker and AWS Lightsail",
+      "description": "Summary In this chapter, we will improve the security of our WordPress stack by moving the database passwords out of the main docker-compose.yml file. Instead of storing passwords directly inside the Compose file, we will use Docker Secrets in conjunction with Docker Swarm. This allows the mysql , wordpress , and wpcli services to read password values from files mounted inside the running containers. Sample folder for this chapter: cd wordpressawslightsailsamples/Securing_WordPress_with_Docker_and_AWS_Lightsail This folder contains the docker-compose.yml file used throughout this chapter: Understanding WordPress Security with Docker Compose What Are Docker Secrets? We will use Docker Secrets to improve the security of our WordPress stack. Docker Secrets provide a secure and reliable way to manage sensitive information required by containers at runtime. This includes database passwords, usernames, and other credentials that should not be stored directly inside a docker-compose.yml file.",
+      "date": "2026-08-03",
+      "topics": [
+        "docker"
+      ]
+    },
+    {
+      "link": "https://adamjohnston.blog/docker-compose-and-wordpress/",
+      "title": "Docker Compose and WordPress",
+      "description": "Summary This chapter walks through building and deploying a WordPress stack with Docker. It begins with a local development environment using Docker Desktop, then moves the same stack to AWS Lightsail using Docker’s remote SSH connection support. The stack includes three main components: WordPress for the website application. MySQL for the database. WP-CLI for managing WordPress from the command line. These services are managed together using Docker Compose. WordPress Docker Compose Stack Clone the Sample Project Before starting the WordPress stack, clone the sample project from GitHub: git clone https://github.com/acj1971/wordpressawslightsailsamples Then move into the sample folder for this chapter: cd wordpressawslightsailsamples/Docker_Compose_and_Wordpress This folder contains the docker-compose.yml file used throughout this chapter: services: mysql: image: mysql:latest container_name: mysql restart: always environment: MYSQL_ROOT_PASSWORD: wordpress MYSQL_DATABASE: wordpress MYSQ",
+      "date": "2026-07-25",
+      "topics": [
+        "docker"
+      ]
+    },
+    {
+      "link": "https://adamjohnston.blog/aws-lightsail-docker-volume/",
+      "title": "AWS Lightsail Docker Volume",
+      "description": "Summary This guide shows you how to attach an AWS Lightsail block storage disk to an Ubuntu instance, format and mount it at /data , and configure Docker so its named volumes live on that disk. This keeps your WordPress and database data on the larger block storage volume and ensures it persists across reboots (and can survive instance rebuilds if you reattach the disk). 1. Confirm your Region and Availability Zone Before you create the disk, you need the instance’s Availability Zone (AZ). The AWS Lightsail create-disk command won’t work unless you provide –availability-zone. lightsail-instance-config.json : Get the Availability Zone from the lightsail-instance-config.json file created in Lightsail Instance for Docker AWS CLI (pull the AZ directly from Lightsail) : aws lightsail get-instances --query \"instances[?name=='MyUbuntuInstance'].location.availabilityZone | [0]\" --output text --profile MyUbuntuProfile Options explained aws lightsail get-instances This command tells the AWS CLI",
+      "date": "2026-07-19",
+      "topics": [
+        "aws",
+        "data-storage"
+      ]
+    }
+  ]
+}

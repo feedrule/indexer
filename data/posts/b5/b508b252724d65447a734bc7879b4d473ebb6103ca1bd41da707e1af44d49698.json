@@ -1,0 +1,33 @@
+{
+  "url": "https://willmendesneto.github.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://willmendesneto.dev/posts/model-output-is-untrusted-input-rendering-llm-answers-safely/",
+      "title": "Model output is untrusted input — rendering LLM answers safely in the browser",
+      "description": "TL;DR; Treat every model answer like a comment from an anonymous user: render it as text, never as HTML, and let the browser enforce that with lint rules, Trusted Types and a strict CSP. A valid schema tells you the shape of the answer, not its intent 🎉 This is the third post in a short series on securing AI features. The first two cover the workshop and how to test the controls . Introduction We spend a lot of energy on what goes into the model: system prompts, delimiters, input limits. Then the answer comes back and goes straight into the page, because it came from “our” backend. That answer was shaped by whatever the user, a web page or a document put into the context. If an injection works, the attacker writes part of your HTML. In this post we’ll see why schema validation is not enough on its own, and the layers I use in the browser so that model text stays text. A valid answer can still be an attack My workshop repo has a mock scenario called injection-echo . When the question tr",
+      "date": "2026-12-16",
+      "topics": [
+        "ai-security"
+      ]
+    },
+    {
+      "link": "https://willmendesneto.dev/posts/testing-ai-features-without-testing-the-model/",
+      "title": "Testing AI features without testing the model — mock providers, negative tests and CI",
+      "description": "TL;DR; Do not test what the model says. Test what your app does around it: who may call it, which data goes in, what comes out, how long it may take and what lands in the logs. A deterministic mock provider and a blocked network make those tests fast, offline and stable 🎉 All the examples come from my workshop repo, willmendesneto/workshop-secure-ai-features-in-modern-apps . If you missed it, the workshop recap explains the app. Introduction The first test most teams write for an AI feature looks like this: send a prompt to the real model, then assert that the answer “contains” a word. It passes on Monday, fails on Tuesday, costs money on every run and needs a key in CI. And the worst part is what it does not test. It says nothing about whether Carol, a viewer, can read risk reports, or whether Alice can read another company’s data by changing one field. In this post we’ll go through the setup I use in the workshop’s Exercise D, and the tests I consider release blockers. The rule: test",
+      "date": "2026-12-14",
+      "topics": [
+        "testing",
+        "ai-coding"
+      ]
+    },
+    {
+      "link": "https://willmendesneto.dev/posts/secure-ai-features-in-modern-web-apps-workshop-recap/",
+      "title": "Secure AI features in modern web apps — what my hands-on workshop teaches, from Gemini to Firebase",
+      "description": "TL;DR; An AI feature can work perfectly in the demo and still be unsafe in production. In one hour we move the Gemini call to the server, validate what goes in and out of the model, isolate tenants from the session and write the negative tests that keep it that way. Then I map every control to Google Cloud 🎉 Feel free to clone the workshop repo and follow along: willmendesneto/workshop-secure-ai-features-in-modern-apps . It runs offline with a mock provider, so you need no key to start. Introduction Most AI demos I see in code reviews have the same shape. A text box, a call to Gemini, a nice card with the answer. It works, people clap, and it ships. Then a user does not behave. They change one field in the request, paste an instruction into the question, or call the endpoint from a script a thousand times. The feature still works. That is the problem. That is the question that opens my workshop “Secure AI Features in Modern Web Apps”: the feature works, but what happens when the user d",
+      "date": "2026-12-09",
+      "topics": [
+        "ai-security"
+      ]
+    }
+  ]
+}

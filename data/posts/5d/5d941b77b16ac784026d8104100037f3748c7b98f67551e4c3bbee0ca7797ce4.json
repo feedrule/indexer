@@ -1,0 +1,23 @@
+{
+  "url": "https://lynn.github.io/feed",
+  "posts": [
+    {
+      "link": "https://lynn.github.io/blog/pico-timers/",
+      "title": "Setting timers in simple games (feat. the frame rule)",
+      "description": "Lately I’ve been reading the disassembled source code to Super Mario Bros. , and I learned that, in its code, events are scheduled for the future in much the same way I do it when making a quick game-jam game in Lua, such as o moku e mun . It’s so simple it’s barely a system! But I like how understandable-yet-flexible it is. I’ll describe it in Lua, for use in a PICO-8 or Picotron game. It’s two lines of code! Read ‘em and weep. Timers in PICO-8 First, define a table T . I’d like to add some Lua magic that makes T.foo be 0 if it hasn’t been set yet. This is a bit strange, but in a game jam it saves some precious time bouncing to the top of the file and back to add T.foo=0 and prevent nil errors. Here it is: local T = setmetatable ({}, { __index = function () return 0 end }) Then, in the _update function (once every frame), tick down all the timers: for k , v in pairs ( T ) do T [ k ] = max ( 0 , v - 1 ) end That’s it! At any time, T.foo is the amount of frames left on the foo timer. 1.",
+      "date": "2026-07-24"
+    },
+    {
+      "link": "https://lynn.github.io/blog/discord-server-folders/",
+      "title": "TOMLing my Discord servers",
+      "description": "I am in far too many Discord servers. I wanted to organize the folders they’re grouped in. This is really annoying to do in Discord itself, because it only lets you drag and drop them around one at a time in the left sidebar. So I did a little bit of messing around in Firefox’s Developer Tools to extract and reinsert my folder data. I’m not sure if I saved time doing all this. It would have been faster to move 80 little circles around, if a bit mind-numbing. On the plus side, I learned a thing or two about Discord’s internals, and I can play around with various ways to group my servers now to see which one I like best: all I have to do is re-run a script. Another thought I had is that it’s nice to show a bit of the behind-the-scenes thinking for this kind of “soft reverse-engineering” task. So I’m blogging about it! I’ll call Discord servers guilds for the rest of this post, because that’s what they are called internally. Want to play along at home? Open Discord in your browser. Open t",
+      "date": "2026-07-23"
+    },
+    {
+      "link": "https://lynn.github.io/blog/lahc/",
+      "title": "Late acceptance hill-climbing, a snake with a camera",
+      "description": "It’s a Saturday morning, and suddenly I wonder: what’s the most compressible list of eight distinct 8-letter English words? Let’s write some Python code. import random , re , zlib words = open ( \"/usr/share/dict/words\" ). read (). split () words = [ w for w in words if re . match ( \"^[a-z]{8}$\" , w )] N = 8 def compress ( w ): return zlib . compress ( \" \" . join ( w ). encode ( \"utf-8\" ), level = 9 ) w = random . sample ( words , N ) print ( len ( compress ( w ))) # How small can this get? Minimizing the “cost function” len(compress(w)) is an “optimization problem” with a large search space: there are 12,529 candidate words, which means over 6 × 10 32 lists-of-eight-words to consider. We’re going to compare some increasingly clever approaches for exploring this search space: Trying random stuff Undirected local search Hill climbing Simulated annealing Late-acceptance hill climbing Conclusion Each code blog in this post is a standalone Python script, so you can follow along at home easi",
+      "date": "2026-06-13"
+    }
+  ]
+}

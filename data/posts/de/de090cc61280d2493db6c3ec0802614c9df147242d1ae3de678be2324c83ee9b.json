@@ -1,0 +1,23 @@
+{
+  "url": "https://shlee.fedipress.au/feed/atom/",
+  "posts": [
+    {
+      "link": "https://shlee.fedipress.au/2026/mastodon-anti-spam-search-toots-for-strings-ruby-script/",
+      "title": "Mastodon: Anti-spam “search toots for strings” ruby script",
+      "description": "pattern = 'google\\.[a-z.]+/share\\.google\\?' scope = :local # :local or :remote (anything else for both). since = 90.days.ago # set to nil to search all time (slow on a big instance) statuses = Status.unscoped .joins(:account) .where(deleted_at: nil) .where('statuses.text ~* ?', pattern) statuses = statuses.where('statuses.created_at > ?', since) if since statuses = statuses.where(accounts: { domain: nil }) if scope == :local statuses = statuses.where.not(accounts: { domain: nil }) if scope == :remote counts = statuses.group('statuses.account_id').count accounts = Account.where(id: counts.keys).index_by(&:id) counts.sort_by { |_, n| -n }.each do |id, n| puts \"@#{accounts[id].acct} (#{n})\" end nil results in a nice list",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://shlee.fedipress.au/2026/proxmox-secureboot-common-mistakes/",
+      "title": "Proxmox Secureboot: Common mistakes",
+      "description": "Linux UEFI with secureboot won’t boot You have likely clicked the `pre-enrolled-keys` on the EFI disk. FIX 1. Shut the VM down. 2. Hardware → select the EFI Disk → Remove. 3. Add → EFI Disk again, storage of your choice, and untick \"Pre-Enroll keys\". 4. Start it again.",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://shlee.fedipress.au/2026/proxmox-9-making-a-template-vm-using-the-ubuntu-cloudimage/",
+      "title": "Proxmox 9: Making a template VM using the Ubuntu cloudimage.",
+      "description": "This is the standard boring part of creating the template VM. wget https://cloud-images.ubuntu.com/resolute/current/resolute-server-cloudimg-amd64.img qm create 997 \\ --name ubuntu-26-04-cloudimage \\ --machine q35 \\ --bios ovmf \\ --memory 2048 \\ --balloon 2048 \\ --cores 4 \\ --cpu x86-64-v3,flags=+aes \\ --net0 virtio,bridge=vmbr0,firewall=true,queues=4 \\ --scsihw virtio-scsi-single \\ --agent enabled=1 \\ --serial0 socket \\ --vga serial0 \\ --ostype l26 \\ --ide2 local-btrfs:cloudinit \\ --tpmstate0 local-btrfs:1,version=v2.0 \\ --boot order=scsi0 \\ --ipconfig0 ip=dhcp,ip6=dhcp \\ --sshkeys keys.txt \\ --ciuser upright \\ --efidisk0 local-btrfs:1,efitype=4m,pre-enrolled-keys=1 \\ --rng0 source=/dev/urandom qm importdisk 997 resolute-server-cloudimg-amd64.img local-btrfs --format qcow2 qm set 997 --scsi0 local-btrfs:997/vm-997-disk-2.raw,ssd=1,iothread=1,discard=on qm resize 997 scsi0 50G Unsolved DHCP Issues I’ve noticed the DHCP was acting different on Ubuntu 26.04 compared to 24.04, and I’m yet",
+      "date": "2026-09-30"
+    }
+  ]
+}

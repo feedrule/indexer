@@ -1,0 +1,23 @@
+{
+  "url": "https://dyota257.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://dyota257.bearblog.dev/publishing-a-semantic-model-without-altering-the-data/",
+      "title": "Publishing a semantic model without altering the data!",
+      "description": "Publishing a semantic model programmatically does not alter the data! More to come. Normal publishing to workspace publishes all three of these things: data model report Make a change to one, but you have to publish all of this. Selectively publishing one aspect at a time is more defensive.",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://dyota257.bearblog.dev/pbir-common-selectors/",
+      "title": "PBIR: Common Selectors",
+      "description": "These are some common selectors for the PBIR report structure. These assume that you are in the directory of the PBIP, such that paths like \"*.Report/\" are resolvable. How did I pick up these paths? I open up the PBIP directory in VS Code, I have Malo's \"Copy JSON Path\" extension installed, I right click on the JSON property and copy the whole path. Have this helper function function Read-Json ($ path ) { Get-Content $path | ConvertFrom-Json -Depth 100 } Selectors Pages The easiest way to target a page is by right clicking \"Copy Object Name\" to get the real GUID. These commands assume that the page folder names have not been altered from the defaults. The directory that represents the page is this: $pageGuid = '' $pageDir = \"*.Report\\definition\\pages\\ $pageGuid \" These are the page properties: $page = Read-Json \"*.Report\\definition\\pages\\ $pageGuid \\page.json\" To target the page directory based on the page name, loop through all of the page directories, enter the page.json , fetch the",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "https://dyota257.bearblog.dev/power-bi-report-visual-testing-script/",
+      "title": "Power BI report visual testing script",
+      "description": "I am sick of introducing regressions into my Power BI projects. This will be the last time that I push up an older version of the file into production [1] (famous last words). Today, I decided to bite the bullet and just write something so that I can start testing for regressions, however little, and I can build up this technology bit by bit. Prerequisites This method assumes that you're working in PBIP, and using the new PBIR format for reports (not the old report.json). Test spec The test spec document needs to live in .\\*.CodeFiles\\tests\\visuals.json . Here is an example of a test. In this test, on two pages, Project Budgets (A) and Project Budgets (B), I want to make sure that the \"Project Number\" table visual column is reading from the Project.ProjectNo data table column, not Timesheets.ProjectNo . Let's say that this was something that I had fixed up in a previous version of the Power BI file that I want to prevent from happening again and I want to know if I'm about to reintrodu",
+      "date": "2026-10-19"
+    }
+  ]
+}

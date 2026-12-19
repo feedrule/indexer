@@ -1,0 +1,23 @@
+{
+  "url": "https://jtobin.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://jtobin.io/runtime-analysis-fixed",
+      "title": "Runtime Analysis (ppad-fixed)",
+      "description": "As noted in my last post , I recently released ppad-fixed , a high-performance fixed-width word library meant for use in cryptographic applications. At present I use this library to drive elliptic curve arithmetic in ppad-secp256k1 , as well as stuff that depends on that, e.g. ppad-bip32 . It’s safe to say I have few users at the moment, but, as they say, “the way you do anything is the way you do everything,” so in this post I want to rigorously analyze some of its runtime and execution properties, to increase assurance both in general, and especially to myself, that it’s really fit for purpose. My goal here is to illustrate constant-resource execution of this library on aarch64 when compiled with optimizations via GHC 9.8.1’s LLVM backend, first by presentation of the code in general, then some analysis of the STG IR, and then analysis of the produced assembly. I’ll also look at overall sanity checks, i.e. Criterion benchmarks and allocation measurement via ‘weigh’. Data Representati",
+      "date": "2025-12-25"
+    },
+    {
+      "link": "https://jtobin.io/much-faster-signatures-on-secp256k1",
+      "title": "Much Faster Signatures on secp256k1",
+      "description": "I’ve just released a new version of ppad-secp256k1 that supports dramatically faster Schnorr and ECDSA signature schemes, powered by faster elliptic curve arithmetic under the hood. This follows on my previous posts in what are starting to constitute a sort of secp256k1 series. In the last post I had used the wNAF method for elliptic curve scalar multiplication to glean a large performance boost across the board. This time there have been two significant changes that have resulted in performance wins: first, the use of fixed-width, register-allocated words exclusively, in place of GHC’s heap-allocated ‘Integer’, and second, the use of Montgomery-form arithmetic to avoid performing expensive division operations when working over the secp256k1 fields. Both of these features are provided by a new library I’ve released, ppad-fixed , which provides such stuff, as well as constant-time selection and arithmetic. ppad-fixed is essentially a Haskell translation of parts of Rust’s crypto-bigint",
+      "date": "2025-12-21"
+    },
+    {
+      "link": "https://jtobin.io/reproducible-build-artifacts",
+      "title": "Reproducible Build Artifacts",
+      "description": "Taproot Assets endeavours to provide completely reproducible and verifiable build artifacts for all releases. These include binaries for a number of target architectures/platforms, along with source code and vendored dependencies, all packaged up in gzipped tarballs, or in zip(1) files. Each release comes with a manifest of these artifacts along with accompanying SHA256 digests. To attest the artifacts for a release, trusted contributors verify that they can produce the same manifest, and then they cryptographically sign it: $ gpg --verify manifest-jtobin-v0.7.0.sig manifest-v0.7.0.txt gpg: Signature made Thu 20 Nov 14:07:09 2025 +04 gpg: using EDDSA key 7363F82F43B1324E1B0761310E4647D58F8A69E4 gpg: Good signature from \"Jared Tobin (https://ppad.tech) <jared@ppad.tech>\" [ultimate] gpg: aka \"Jared Tobin (jtobin) <jared@jtobin.io>\" [ultimate] If one is operating at an appropriate paranoia level, he can thus personally verify that, first, a quorum of trusted contributors has attested to a",
+      "date": "2025-11-27"
+    }
+  ]
+}

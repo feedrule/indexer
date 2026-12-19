@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.habets.se/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.habets.se/2026/12/The-complete-AX.25-stack.html",
+      "title": "The complete AX.25 stack",
+      "description": "I have previously mentioned that I’ve been writing an AX.25 implementation in Rust (and before that, in C++ ). I also made a proof of concept KISS modem . But now everything is starting to come together. The modem is now smarter and plug and play, and the AX.25 implementation has AGW as connection oriented API . I also have a simple BBS set up. So now I have the whole stack the way I want it. I can improve the modem, or add new modes (currently supports bell103, bell202, and G3RUH), and while working on the AX.25 implementation I’m finding ways not just to improve the code, but to improve the standard itself. We have some people working on the next version of the AX.25 spec, centered around this repo . Overview diagram This is an example of how I run things, with links to all the individual parts. ( link to svg ) Example startup Note that exact config syntax and flag names may change in the future. rrmodem $ cat test.conf device { sdr { driver: \"driver=uhd\" frequency_hz: 144800000 outp",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://blog.habets.se/2026/10/Fixing-SCHED_IDLE-for-real.html",
+      "title": "Fixing SCHED_IDLE for real",
+      "description": "I’ve wondered for years why SCHED_IDLE tasks are allowed to preempt other tasks. Nobody seems to know, and I’ve not had the time to dig in and understand the Linux kernel scheduler better. But now I finally have my answer. The problem I want to be able to run a CPU-heavy task in the background, without it stealing any CPU, any at all , from other processes. If you read various documentation, you’d be forgiven if this is as simple as schedtool -D -e ./my-background-thing . SCHED_FIFO can be used only with static priorities higher than 0, which means that when a SCHED_FIFO thread becomes runnable, it will always immediately preempt any currently running SCHED_OTHER, SCHED_BATCH, or SCHED_IDLE thread. (and similar statements, e.g. from sched.7 ) But if you try that, you’ll find that it’ll actually preempt other processes, taking little but nonzero CPU. There’s a test program , if you want to try it out. I literally want it to take zero CPU. And not just against SCHED_FIFO/RR , but everyth",
+      "date": "2026-10-28"
+    },
+    {
+      "link": "https://blog.habets.se/2026/10/HTTP3-load-balancer-connection-offloading.html",
+      "title": "HTTP/3 load balancer connection offloading",
+      "description": "In a previous post I described load balancing for TCP-based HTTP with connection offloading , and mentioned that HTTP/3 can do even more. By the power of AI writing an HTTP/3 version of both the load balancer (sni-router-h3) and the webserver (tarweb-h3), I have experimented enough to have more to say about how that works. To be clear: this post is 100% human-written. In this post I will use this terminology: client: E.g. a web browser. router: A load balancer / traffic router, that inspects SNI and forwards to matching backends. Mine’s called sni-router . backend: A webserver. Mine’s called tarweb . First, the TCP story While it is possible to use TCP_REPAIR to transfer an established connection between machines (from router to backend), it requires some more infrastructure. The kernel on the chosen backend must be synced up on the connection state (sequence numbers, etc) that TCP_REPAIR provides, but that’s actually just the easy part. It must also be able to send packets to the clie",
+      "date": "2026-10-27"
+    }
+  ]
+}

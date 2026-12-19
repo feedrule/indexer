@@ -1,0 +1,32 @@
+{
+  "url": "https://philparsons.co.uk/feed/feed.xml",
+  "posts": [
+    {
+      "link": "https://philparsons.co.uk/blog/isolating-micro-frontends-with-scoped-custom-element-registries/",
+      "title": "Isolating micro-frontends with scoped custom element registries",
+      "description": "A page has one custom element registry, and an element can only be defined in it once. A design system built with web components defines its elements there, such as a <ds-button> that every part of the page uses for its buttons. That means every part of the page has to use the same version of the design system. When several teams' micro-frontends share a page, upgrading it becomes a release they all have to make together. Scoped custom element registries remove that limit. A shadow root can have a registry of its own, so two micro-frontends can each define <ds-button> from a different version of the design system. One registry for the page When a second micro-frontend defines an element that's already defined, customElements.define throws. The usual workarounds each have a cost: Checking before defining: guarding define with customElements.get stops the error, but the first micro-frontend to load decides the version everyone gets. A micro-frontend built against a newer version can end",
+      "date": "2026-12-12",
+      "topics": [
+        "frontend",
+        "software",
+        "frontend-backend"
+      ]
+    },
+    {
+      "link": "https://philparsons.co.uk/blog/asserting-on-telemetry-in-micro-frontend-tests/",
+      "title": "Asserting on telemetry in micro-frontend tests",
+      "description": "In part 3 order entry ran in Storybook, a test harness and the deployed app, with an adapter for each. Its end-to-end specs ran in two tiers: the harness against a mocked backend, and the deployed app against the real one. One thing outside order entry still isn't behind the port: telemetry. In this post we'll add it. In the deployed app, order entry's spans go to the collector with the rest of the app's: a bid's trace is linked to the trace the backend starts for its request and to the update that shows the bid, so load testing shows slow rendering in order entry next to the rest of the request. In the harness, the same spans stay in the page, and the harness checks them against performance budgets after every spec. Everything outside the micro-frontend is a port Order entry already reaches the API, notifications and the other micro-frontends through its port. Telemetry is no different. Order entry shouldn't import an OpenTelemetry SDK any more than it imports the shell's REST client.",
+      "date": "2026-12-08",
+      "topics": [
+        "telemetry"
+      ]
+    },
+    {
+      "link": "https://philparsons.co.uk/blog/developing-and-testing-micro-frontends-in-isolation/",
+      "title": "Developing and testing micro-frontends in isolation",
+      "description": "In part 2 we moved order entry's behaviour out of the shell adapter and into the micro-frontend, so an adapter only has to supply the services order entry needs. The shell adapter turns the shell's REST API into those services. Storybook and the test harness can supply their own. In this post we'll write those two adapters. Storybook gets services that never touch a network, and the test harness runs the app's services against a mocked backend. Then we'll write end-to-end specs that run against both the harness and the deployed app, with setup functions that let each tier use its own test data, and look at what that costs. Storybook without a backend In part 1 a story could only fix order entry's state. Now it can supply services instead, so order entry's own logic runs. A story renders order entry with createMicroFrontend from part 2, the same factory the shell adapter uses. A small helper supplies the shell services, which log to Storybook's actions panel, and takes the services and",
+      "date": "2026-12-06",
+      "topics": []
+    }
+  ]
+}

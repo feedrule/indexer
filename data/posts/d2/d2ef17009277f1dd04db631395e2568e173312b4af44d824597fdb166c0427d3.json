@@ -1,0 +1,34 @@
+{
+  "url": "https://cjd8.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://cjd8.github.io/kernel/2026/10/21/7.3-kernel-stats.html",
+      "title": "My dev statistics in Linux 7.3",
+      "description": "Another couple of weeks, another new kernel release. Not many interesting things from me, just some Kconfig cleanups, IIO patches and a syzbot fix in the NILFS filesystem. What is odd is that the number of Reviewed-by tags from me is higher than the number of patches… The additions Added support for the Microchip MCP47A1 Digital-to-Analog converter The cleanups Cleaned up the TI OPT3001 ambient light sensor driver (devm_*, guard(mutex)(), function refactoring) Replaced a custom macro with str_plural() in ext4, thanks to Coccinelle The fixes Fixed an infinite loop in the NILFS2 filesystem reported by syzbot. An operation would hang if a terminal error like -EROFS was encountered. Added missing configfs_remove_default_groups() calls to the MIDI2 USB device. These missing calls were causing memory leaks on driver unbind. Added several missing select REGMAP lines to Kconfig entries, preventing build failures. Reviews I managed to add my Reviewed-by tag to 43 patches, spanning the IIO and c",
+      "date": "2026-10-21",
+      "topics": [
+        "bugs",
+        "linux-kernel"
+      ]
+    },
+    {
+      "link": "https://cjd8.github.io/kernel/kbeginner/2026/08/19/7.2-kernel-stats.html",
+      "title": "My dev statistics in Linux 7.2",
+      "description": "Linus Torvalds released Linux 7.2 as expected on August 16th, which means a lot of my changes and reviews will hit a lot of machines around the world (and hopefully won’t cause any serious bugs!). The additions Added support for the Vishay VEML3328 RGBCIR light sensor. The cleanups Switched several drivers to use managed resources (devm_*). Moved several drivers to guard(mutex) usage. Worked on a series modernizing the Asahi Kasei AK8975 magnetometer with Andy Shevchenko of Intel Loads of IWYU cleanups, as that is a current focus in the IIO subsystem The fixes Fixed several missing Kconfig dependencies which originally broke builds Fixed a potential kernel stack leak …and loads more minor fixes :) Raw shortlog Joshua Crofts (36): iio: magnetometer: ak8975: remove unnecessary braces iio: frequency: ad9832: remove kernel.h proxy header iio: frequency: ad9834: clean up includes iio: magnetometer: hid-sensor-magn-3d: prefer 'u32' type iio: light: opt3001: fix missing state reset on timeout",
+      "date": "2026-08-19",
+      "topics": [
+        "linux"
+      ]
+    },
+    {
+      "link": "https://cjd8.github.io/kernel/iio/2026/08/01/veml3328-work.html",
+      "title": "New driver: Vishay VEML3328 RGBCIR Light Sensor",
+      "description": "In June, my new (and first ever) driver for the Vishay VEML3328 light sensor has been merged into mainline and will be released as part of Linux 7.2, which I’m genuinely grateful for. If you told me in January 2026 that I’ll have a driver merged in the kernel I wouldn’t believe you - I didn’t even know that kernel development happened on mailing lists! Anyhow - what is the VEML3328 and how does it work? A brief description The Vishay VEML3328 is an RGB/Clear/IR light sensor that communicates via I2C [1] (more specifically SMBus, a standard which describes lightweight communication between a host and a device, commonly found in motherboard chipsets, but many sensors implement it these days). It provides a 16-bit output for the measured colours and comes in a very tiny package - good luck soldering this by hand. The datasheet recommends using it in devices that have automatic screen brightness adjustment based on the surrounding light, so perhaps the device you’re reading this on may con",
+      "date": "2026-08-01",
+      "topics": [
+        "device-drivers",
+        "linux-kernel"
+      ]
+    }
+  ]
+}

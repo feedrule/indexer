@@ -1,0 +1,23 @@
+{
+  "url": "https://www.julioloayzam.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.julioloayzam.com/blog/kde-cannot-add-my-printer/",
+      "title": "KDE cannot add my printer",
+      "description": "It all started with a new matte photo paper. I wanted to test it using Ansel , as it is my current photo editing software. After selecting my demo image, I headed to its Printer atelier but there was no preview of the photo. After realising that the printer was off, I tried again but Ansel was still unable to detect it. My first idea was to add it to KDE. New problem: KDE printer settings were asking me for root's password, not mine. Since it's my PC, I knew the password (or at least my password manager did), but it would be better to just use mine. I remembered I probably had to add my user to the lpadmin group, as pointed out in this post . However, before finding that link I came across this answer talking about /etc/cups/cups-files.conf . A quick sudo cat showed that the administrator groups were set to sys root wheel . I simply added sysadmins , a custom FreeIPA group that my user is a member of, and voilà, no more root password. Second hurdle was the meat of the matter: even with",
+      "date": "2026-05-02"
+    },
+    {
+      "link": "https://www.julioloayzam.com/blog/podman-freeipa-and-subuids/",
+      "title": "Podman, FreeIPA, and subuids",
+      "description": "In the previous post , I was debugging a discrepancy between the local preview of this blog and the published version. To figure out what was going on, I had to use the Docker image that the CI uses to build the site, so I decided to give Podman a shot, to try using rootless containers. The problem was that I couldn't get Podman to build the image or run other containers. Considering that Docker would do fine, I built the image with Docker and solved the bug with the preview before coming back to this issue. Let's see the Dockerfile: FROM alpine:3.19 RUN apk --update add --no-cache zola ripgrep make The build command is as straightforward: podman build --tag blog-ci:dev . This command should build the image from a Dockerfile present in the current directory and tag it as blog-ci:dev so we can easily reference it. Except I got an error as it started pulling the layers (split for reading convenience, it was a single line): Error: creating build container: copying system image from manife",
+      "date": "2024-05-12"
+    },
+    {
+      "link": "https://www.julioloayzam.com/blog/published-blog-doesn-t-match-the-preview/",
+      "title": "Published blog doesn't match the preview",
+      "description": "A couple of weeks ago I noticed a minor but annoying bug on this blog: my previous post did not match the preview I saw when I was writing it. More specifically, the strike through text on footnote 2 was not struck through. I re-checked the preview in case I had changed something before publishing but the line appeared in the preview. Maybe there's a difference when actually building the site? But no, the built file contained the <del> tag for strike through. OK so we're getting to the likely culprit. The blog is not manually published by me: instead, my CI takes care of building the latest commit of main and publishing the output. Let's see the Dockerfile for the CI image I use: FROM alpine:3.18 RUN apk --update add --no-cache zola ripgrep make Pretty straightforward, an Alpine image with Zola, ripgrep for checking for drafts before publishing, and make because I like Makefiles. Anyway, notice that little number next to alpine ? It specifies the version of the image I want to use, whi",
+      "date": "2024-03-25"
+    }
+  ]
+}

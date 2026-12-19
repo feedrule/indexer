@@ -1,0 +1,32 @@
+{
+  "url": "https://modulovalue.com/feed",
+  "posts": [
+    {
+      "link": "https://modulovalue.com/blog/vectorizing-ascii-decoding/",
+      "title": "ASCII Validation from 2.5 to 114 GB/s with SIMD",
+      "description": "I wanted to learn more about SIMD. The best camera programming language is the one that's with you that you know . For me that is Dart, and its SIMD support was incomplete , so I learned by contributing many missing pieces. ~100 PRs later, Dart's SIMD story is meaningfully better, and I know enough to write about it. Everything here works on Dart 3.14 . In this post, we take one small problem, ASCII validation, and rewrite it one step at a time, from a scalar loop to a vectorized one, and see how fast it gets. Each section is a single idea you can carry to other languages, and you don't even need real SIMD for those ideas to apply to your language, but more on that later. Table of Contents What ASCII is What SIMD is The baseline Step 1: remove the branch Step 2: widen the load with SWAR Step 3: move to SIMD Step 4: the right per-vector test, anyTrue Step 5: hoist the constant Step 6: stop testing every vector Step 7: unroll the loop Step 8: remove the bounds checks Step 9: remove the i",
+      "date": "2026-12-04",
+      "topics": [
+        "low-level-programming"
+      ]
+    },
+    {
+      "link": "https://modulovalue.com/blog/touch-id-for-sudo/",
+      "title": "You can use Touch ID for sudo",
+      "description": "I got tired of typing my password every time I ran my agents ran sudo , so I switched it to Touch ID. Now a small prompt shows up. You can set this up in about a minute. Turning it on sudo asks PAM (the pluggable authentication modules macOS inherited from Unix) whether you are who you say you are. Apple ships a PAM module called pam_tid.so that asks the fingerprint sensor instead. Since macOS Sonoma there's a config file for local changes that survives system updates, and Apple even provides a template for it with the right line commented out: sudo cp /etc/pam.d/sudo_local.template /etc/pam.d/sudo_local sudo nano /etc/pam.d/sudo_local Remove the # in front of this line and save: auth sufficient pam_tid.so sufficient means a matching fingerprint is enough by itself. If you cancel the prompt, sudo falls back to asking for your password like before, so you can't lock yourself out with this. Open a new terminal and run sudo -v to try it. My version The stock module has one catch. macOS st",
+      "date": "2026-11-29",
+      "topics": [
+        "sudo"
+      ]
+    },
+    {
+      "link": "https://modulovalue.com/blog/proof-types-in-dart/",
+      "title": "Proof types in Dart: Using final classes as computational witnesses",
+      "description": "Here is a pattern that Dart 3.0 made possible: final class EmailValidated { const EmailValidated . _ (); } EmailValidated ? validateEmail ( String email ) { if ( _isValidEmail ( email )) { return const EmailValidated . _ (); } return null ; } If you have an instance of EmailValidated , the validation must have occurred. Nothing outside this library can produce an EmailValidated without going through validateEmail . The type system enforces it. I call these proof types. Others call them witness types or evidence types. Whatever the name, the idea is the same: the existence of a value proves that a computation happened. Table of Contents Why This Works A More Complete Example Carrying Data with Proofs Authorization Checks What About Other Languages? Parse, Don't Validate The Curry-Howard Correspondence When to Use Proof Types Limitations Conclusion Addendum Why This Works Four things combine to make this possible: final prevents the class from being extended, implemented, or mixed in out",
+      "date": "2026-07-16",
+      "topics": [
+        "type-systems"
+      ]
+    }
+  ]
+}

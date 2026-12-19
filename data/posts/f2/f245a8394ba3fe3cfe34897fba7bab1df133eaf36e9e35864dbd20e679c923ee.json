@@ -1,0 +1,33 @@
+{
+  "url": "https://deinde.dev/feed/",
+  "posts": [
+    {
+      "link": "https://deinde.dev/blog/a-loop-that-documents-and-tests-u-boots-commands/",
+      "title": "A loop that documents and tests U-Boot’s commands",
+      "description": "U-Boot has a few hundred shell commands. Many grew up over two decades without a documentation page, without a test, or both, and most parse their arguments by hand. Each command is a small, well-bounded job: read the code, write a page, write a test that runs on sandbox, then move the command to the getopt() command signature so that its options are parsed the same way as everyone else’s. There are hundreds of these jobs, and that makes them good work for an AI agent running in a loop. This post follows on from the earlier one , with a little more detail. It covers how the loop is set up, what it has produced since August, what went wrong along the way, and how I think it is going. The set-up The loop is very simple. A systemd user timer fires every 15 minutes and runs claude -p against a single instruction file, the routine . The routine starts with a gate: ./cmd-cov-mr-check.py The gate looks at GitLab and answers one question: what should this run do? Its exit code is the answer. E",
+      "date": "2026-12-15",
+      "topics": [
+        "command-line",
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://deinde.dev/blog/making-binman-faster/",
+      "title": "Making binman faster",
+      "description": "Binman runs near the end of almost every U-Boot build, so it needs to be quick: when buildman builds a series across many boards, a slow binman adds up quickly. A recent series speeds it up substantially for some of the slower boards. Finding the slow parts Binman’s own test suite is quick, at 770 tests in about 18 seconds on a single CPU, and no test is slow because of binman itself. So the tests do not show where binman is slow in practice. Instead, the series measures real builds. It builds 15 U-Boot boards with complex images, covering TI K3, i.MX8, Rockchip, sunxi, ZynqMP, STM32MP, x86 and sandbox. It then reruns each board’s exact binman command under the Python profiler. Most boards take 0.1-0.2 seconds, mostly in start-up, but a few stand out. What changes TI board configs : Each ti-board-config entry parses its YAML config and schema, lints the config and validates it against the schema every time its data is built. For am62x_evm_r5 that happens 42 times, for only a handful of",
+      "date": "2026-12-11",
+      "topics": [
+        "testing",
+        "build-times",
+        "performance"
+      ]
+    },
+    {
+      "link": "https://deinde.dev/blog/the-of-platdata-makover-part-2/",
+      "title": "The of-platdata makover (part 2)",
+      "description": "The last post on of-platdata trimmed the platform data which SPL carries on the RK3288 Chromebooks, and ended with two loose ends: properties which dtoc generates but no driver reads, and a build-time-devices feature which looked like a dead end. This post covers what happened next. Drivers can now read their settings with one piece of code, whether SPL has a devicetree or of-platdata. In the Deinde Concept tree, every Rockchip board which uses of-platdata has been converted, along with the x86 Chromebooks. The dead end has been removed altogether. On chromebook_jerry, SPL is down from 23,456 bytes to 22,528. The problem with two decoders With of-platdata , a tool called dtoc turns the SPL devicetree into C structures at build time, so SPL needs no runtime devicetree and no libfdt. The cost has always been in the drivers. Each one needed two copies of the code which reads its settings: one for the devicetree, usually in of_to_plat() , and one for the generated struct, usually in probe(",
+      "date": "2026-12-08",
+      "topics": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://freebsd.uw.cz/atom.xml",
+  "posts": [
+    {
+      "link": "https://freebsd.uw.cz/2026/05/disk-partitioning-and-filesystem.html",
+      "title": "Disk Partitioning and Filesystem Management on FreeBSD: gpart, newfs, and mount",
+      "description": "Disk partitioning and filesystem management are among the most fundamental sysadmin skills. Understanding how storage is organized helps administrators troubleshoot systems, prepare new disks, recover environments, and deploy infrastructure with confidence. In this post, I’ll walk through the basic workflow using gpart , newfs , and mount , which are essential tools for managing traditional UFS storage on FreeBSD. Modern FreeBSD deployments often rely on ZFS , which handles storage differently through pools and datasets. However, UFS remains useful for lightweight systems, boot partitions, embedded deployments, and compatibility scenarios. Physical disk ↓ Partition table (GPT / MBR) ↓ Partitions ↓ Filesystem (UFS) ↓ Mount point ↓ Accessible storage Step 1 – Inspect Existing Disk Layout Before modifying storage, inspect the current disk configuration: gpart show Inspect a specific disk: gpart show da0 This displays: Partition scheme, such as GPT or MBR Existing partitions Free space Par",
+      "date": "2026-05-24"
+    },
+    {
+      "link": "https://freebsd.uw.cz/2026/05/nginx-with-automatic-https-using-lets.html",
+      "title": "NGINX with Automatic HTTPS Using Let’s Encrypt and Active24 DNS Challenge",
+      "description": "This blog post is run-book how to deploy NGINX web server with Automatic TLS certificate issuance and renewal leveraging Let’s Encrypt DNS Challenge via Active24 DNS provider. This article describes how to deploy NGINX on FreeBSD with both HTTP and HTTPS support, where the TLS certificate is automatically issued and renewed using Let’s Encrypt , acme.sh , and the Active24 DNS API . The solution uses the DNS-01 challenge , so the web server does not need to expose port 80 for certificate validation. This is useful for internal services, servers behind NAT, wildcard certificates, or environments where HTTP validation is not suitable. Target Architecture Internet | v NGINX on FreeBSD | +-- HTTP on TCP/80 | +-- HTTPS on TCP/443 | v TLS certificate | v acme.sh renewal | v Active24 DNS API | v DNS-01 challenge Prerequisites You need the following: FreeBSD server Domain hosted in Active24 DNS Active24 API Key Active24 API Secret Root access to the FreeBSD server Internet access from the serve",
+      "date": "2026-05-24"
+    },
+    {
+      "link": "https://freebsd.uw.cz/2026/03/nfs-on-freebsd-with-zfs.html",
+      "title": "NFS on FreeBSD with ZFS",
+      "description": "I need NFS 4.x storage for some tests. I would like to leverage FreeBSD 14.3 with ZFS and export two ZFS Datasets via NFS. In this blog post, I will document how to setup NFS storage on FreeBSD. ZFS Datasets Here are my two ZFS datasets, I would like to export via NFS ... root@ACS-Storage:~ # zfs list NAME USED AVAIL REFER MOUNTPOINT PRIMARY-STORAGE 360K 240G 96K /PRIMARY-STORAGE SUPPLEMENT-STORAGE 360K 23.7G 96K /SUPPLEMENT-STORAGE zroot 1.38G 3.95G 96K /zroot zroot/ROOT 1.38G 3.95G 96K none zroot/ROOT/14.3-RELEASE_2026-03-03_223333 8K 3.95G 1.18G / zroot/ROOT/default 1.38G 3.95G 1.20G / zroot/home 224K 3.95G 96K /home zroot/home/dpasek 128K 3.95G 128K /home/dpasek zroot/tmp 96K 3.95G 96K /tmp zroot/usr 288K 3.95G 96K /usr zroot/usr/ports 96K 3.95G 96K /usr/ports zroot/usr/src 96K 3.95G 96K /usr/src zroot/var 624K 3.95G 96K /var zroot/var/audit 96K 3.95G 96K /var/audit zroot/var/crash 96K 3.95G 96K /var/crash zroot/var/log 144K 3.95G 144K /var/log zroot/var/mail 96K 3.95G 96K /var/mai",
+      "date": "2026-03-04"
+    }
+  ]
+}

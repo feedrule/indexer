@@ -1,0 +1,32 @@
+{
+  "url": "https://bernsteinbear.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://bernsteinbear.com/blog/looking-at-ir-is-good-actually/?utm_source=rss",
+      "title": "Looking at IR is good, actually",
+      "description": "Originally published on Rails At Scale . Pencils up! We were looking at some squirrelly code in our moribund Ruby monolith when we noticed a PR that added some code that looked like this: def do_a_thing ( x ) if true . equal? ( x ) do_something else do_something_else_idk end end Now, true.equal?(x) is not normally considered idiomatic Ruby code. People typically do if x , or if true == x if they really care that the thing is true and not some other truthy object. This kicked off a discussion on the Ruby and Rails chat about how we shouldn’t really be writing true.equal?(x) , and, furthermore, it’s obviously slower than either if x or if true == x , right? Having become acquainted with John Hawthorn ’s IPS gem, Max decided to benchmark and let the computahh figure it out across the interpreter, YJIT, and ZJIT. Interpreter: Calculating ------------------------------------- true.equal?(value) [interp, true] 34.237M (± 2.5%) i/s (29.21 ns/i) - 174.123M in 5.085763s true == value [interp, t",
+      "date": "2026-12-11",
+      "topics": [
+        "ruby"
+      ]
+    },
+    {
+      "link": "https://bernsteinbear.com/blog/lsra-datalog/?utm_source=rss",
+      "title": "Linear scan register allocation in Datalog",
+      "description": "Note: This was supposed to be published basically immediately after PLDI 2026 but I got hung up on posting it because I am not a Datalog native like Yannis is and I like understanding everything I post. But I guess that’s what expert co-authors are for, right? It’s a little rough but it’s been so long that the editing is holding up the posting. Happy reading. Last year I wrote my first register allocator : a small linear scan implementation in Ruby on SSA. Immediately after publishing the post, I had a call with Waleed Khan where he walked me through implementing the liveness fixpoint algorithm in Datalog. We talked about doing the whole register allocator in Datalog—how hard could it be?—but it never materialized. This year, though, I met Yannis Smaragdakis at PLDI. I did my usual thing, which is to nerd snipe other people into doing interesting projects: in this case, full linear scan in Datalog. Several short hours and several beers later, we have an implementation that I only mostl",
+      "date": "2026-11-21",
+      "topics": [
+        "memory-management"
+      ]
+    },
+    {
+      "link": "https://bernsteinbear.com/blog/inside-pypy-first-contact-with-rpython/?utm_source=rss",
+      "title": "Inside PyPy: first contact with RPython",
+      "description": "I get restless now and then and I want to implement a programming language. Then after mustering the resolve, I stew, for there is no good implementation language. 1 What am I to do, build my own programming language so that I can then use it to implement the first language? So I go back to modifying an existing implementation instead. There do exist established general-purpose tools for building fast programming language implementations: RPython, which has PyPy (Python) as its primary success story but also can claim Topaz (Ruby) and a couple of other smaller ones Truffle, which is the foundation of TruffleRuby, GraalPython, GraalJS, and even Sulong (LLVM) And more nascent ones such as Deegen , which was used to reimplement Lua. They each take different approaches: Deegen requires you to write your bytecode interpreter and type system in a C++ DSL. From this it generates an interpreter, a baseline JIT compiler, and, hopefully eventually, an optimizing JIT compiler. Truffle requires yo",
+      "date": "2026-11-19",
+      "topics": [
+        "python"
+      ]
+    }
+  ]
+}

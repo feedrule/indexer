@@ -1,0 +1,35 @@
+{
+  "url": "https://www.novatechflow.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://www.novatechflow.com/2026/12/hadoop-snappy-compression-today-and.html",
+      "title": "Snappy is no longer the automatic choice. zstd usually wins on size",
+      "description": "Snappy is still a good codec in 2026, but it is no longer the automatic choice. Use it where speed matters more than file size, like hot Parquet tables read many times, Hive and Spark intermediate data, and Kafka topics where producer CPU is tight. For new Iceberg tables, archives and long Kafka retention, zstd usually gives smaller files at a speed you can live with, and Iceberg has used it as the Parquet default for new tables since 1.4.0. Since Hadoop 3.3.1 the SnappyCodec runs on snappy-java, so you no longer install native libsnappy on every node. Never write raw .snappy text files you want to split. Keep Snappy inside Parquet, ORC, Avro or SequenceFile. This post covers where Snappy still fits, how it behaves in Hadoop, Hive, Spark, Iceberg and Kafka, and how to switch codecs without breaking readers. My old post on Hadoop Snappy compression with Hive still gets traffic every week. That tells me a lot of clusters still run Snappy, and a lot of people are asking if they should kee",
+      "date": "2026-12-15",
+      "topics": [
+        "databases",
+        "parquet"
+      ]
+    },
+    {
+      "link": "https://www.novatechflow.com/2026/11/real-time-data-ingestion-architecture.html",
+      "title": "Not every source needs CDC and Kafka, and forcing it only adds work",
+      "description": "A real-time data ingestion architecture has four layers. Capture gets changes out of the source, transport moves them, processing shapes them and storage keeps them for queries. In practice that is log based CDC with Debezium or application events for capture, Kafka for transport, light processing outside the broker, and open tables like Apache Iceberg on object storage. Pick the capture method per source, because not every source needs real time. Land raw changes first and build clean tables from them, so you can replay. Most production trouble comes from replication slots that grow, big initial snapshots, schema changes, duplicates and backfills, so plan for those before go-live. This post explains each layer and the checks I would do before switching off nightly batch. A question I keep seeing is whether real-time ingestion will replace nightly batch ETL. For operational data, mostly yes. If a database row changes and a fraud check, a dashboard or an AI agent needs to know within se",
+      "date": "2026-12-07",
+      "topics": [
+        "kafka",
+        "recording"
+      ]
+    },
+    {
+      "link": "https://www.novatechflow.com/2027/01/kafka-replication-is-not-backup-so-back.html",
+      "title": "Kafka replication is not a backup, so back up your topics to S3",
+      "description": "Kafka replication is not a backup. MirrorMaker 2, Cluster Linking or any mirror copies what production does, so a bad producer write, a flood of tombstones or a shortened retention can reach the standby too. A real Kafka backup lives on separate storage with separate credentials, keeps history you can go back to, includes the Schema Registry _schemas topic, and comes with a plan for consumer offsets, because offsets are local to each cluster. This post shows how to back up Kafka topics to S3 with kaf-mirror, an open source (Apache 2.0) replication tool from Scalytics, and KafScale, a Kafka-compatible broker that stores immutable segments in S3. It is updated for kaf-mirror 2.0.0 and covers the replication halt switch (a tech preview) for a compromised source, how to restore, what 2.0 changes, and the limits you should know before you rely on it. Ask a team how they back up Kafka and the answer is often \"we have a DR cluster\". MirrorMaker 2 or Cluster Linking keeps a second cluster in s",
+      "date": "2026-12-02",
+      "topics": [
+        "kafka",
+        "database-replication"
+      ]
+    }
+  ]
+}

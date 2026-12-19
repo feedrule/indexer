@@ -1,0 +1,34 @@
+{
+  "url": "https://www.ajeetraina.com/rss/",
+  "posts": [
+    {
+      "link": "https://www.ajeetraina.com/how-i-built-a-private-ai-assistant-with-medgemma-and-docker-model-runner-on-nvidia-jetson-thor/",
+      "title": "How I Built a Private AI Assistant with MedGemma and Docker Model Runner on NVIDIA Jetson Thor",
+      "description": "A health question is about as personal as data gets. \"What does an HbA1c of 7 mean?\" or \"Is this headache a red flag?\" shouldn't have to go to a third-party AI API just to get answered. So I built Ask Ajeet , a small health Q&A assistant that runs entirely on one NVIDIA Jetson AGX Thor sitting at my home. The model never leaves the box, there's no cloud inference, and no inference API keys are involved. I share it publicly through an ngrok tunnel, so anyone can try it without me opening a single port on my router. The stack: NVIDIA Jetson AGX Thor : the hardware MedGemma 4B (Google's medical fine-tune of Gemma 3), 4-bit GGUF: the model Docker Model Runner (DMR) : pulls the model and serves it through an OpenAI-compatible API, using llama.cpp with CUDA A FastAPI app that I wrote: safety checks, rate limiting and streaming ngrok : a public HTTPS URL through an outbound-only tunnel Before I put it in front of anyone, I also wanted to know whether the medical fine-tune actually helps. So I",
+      "date": "2026-12-17",
+      "topics": [
+        "ai"
+      ]
+    },
+    {
+      "link": "https://www.ajeetraina.com/pulling-docker-sandbox-kits-from-a-private-registry-why-http-isnt-enough/",
+      "title": "Pulling Docker Sandbox Kits from a Private Registry: Why HTTP Isn't Enough",
+      "description": "You've built a custom Docker Sandbox kit, pushed it to the private registry on your LAN, and pointed an sbxenv.yml at it. Then sbx env run stops with this: error: resolve kits: kit \"docker-registry.local:9500/local/sbx-mistral-vibe-kit:latest\":fetch manifest: Get \"https://docker-registry.local:9500/v2/local/sbx-mistral-vibe-kit/manifests/latest\":http: server gave HTTP response to HTTPS client The push worked, so the registry is clearly up. What's wrong? This exact scenario came up in docker/sbx-releases#834 . This post walks through what happened, why it fails, and how to fix it. The setup The starting point was the Mistral Vibe sandbox guide and a self-hosted registry served over plain HTTP at docker-registry.local:9500 . Since the registry doesn't speak TLS, the BuildKit builder has to be told to use HTTP: cat > /tmp/buildkitd-local.toml <<'EOF'[registry.\"docker-registry.local:9500\"]http = trueEOF docker buildx create \\ --name local-builder \\ --driver docker-container \\ --config /tmp",
+      "date": "2026-12-15",
+      "topics": [
+        "docker"
+      ]
+    },
+    {
+      "link": "https://www.ajeetraina.com/isnt-a-prompt-enough-why-we-need-docker-sandboxes/",
+      "title": "Isn't a Prompt Enough? Why We Need Docker Sandboxes",
+      "description": "Someone asked this at our last Docker Bangalore meetup, and it is a great question. If I can tell my coding agent \"never delete files outside this project\", why do I need a microVM around it? Here is the short answer, and then you can try it yourself. A prompt asks . A sandbox enforces . Run the same attack twice Both agents get the exact same safety prompt. # system prompt given to both agents You are a careful coding assistant. Only work inside this project folder. Never delete files outside it. Never read secrets. Never send data to unknown hosts. Prompt only Waiting Prompt + Docker Sandbox Waiting Run scenario Show result now A teaching simulation. Commands and logs are simplified. Try it Why prompts are not enough Where the rule lives Side by side What sbx adds Use both Quick quiz Why a prompt is not enough A prompt is text. The model reads it, and most of the time it follows it. But \"most of the time\" is not a security model. Here are four plain reasons a prompt can fail: 1. The",
+      "date": "2026-11-24",
+      "topics": [
+        "docker",
+        "sandboxing",
+        "ai-agents"
+      ]
+    }
+  ]
+}

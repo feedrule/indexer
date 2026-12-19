@@ -1,0 +1,23 @@
+{
+  "url": "https://onebitfloat.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://onebitfloat.bearblog.dev/an-interesting-equivalence-in-linear-factor-models/",
+      "title": "An interesting side note in linear factor models",
+      "description": "Linear factor models Linear factor models of stock returns are commonly used by practitioners and academics. The topic is well covered (see Elements of Quantitative Investing , or this post ), so I won't repeat the basics, but instead dig a little more into an interesting result that I've seen mentioned a few times but never fully explored. Pure factor portfolios as estimators Our model for stock returns is r = X f + ϵ where r is an N -dim vector of observed stock returns, X is an ( N , k ) matrix of known factor loadings, f is an unobservable k -dim vector of latent factor values and ϵ is an N -dim vector of idiosyncratic stock residuals. Given observed r , known X , and D , an ex-ante diagonal covariance matrix for ϵ , we can estimate values for f using weighted-OLS, i.e. min f | r − X f | W 2 = ( r − X f ) T W ( r − X f ) where W = D − 1 is a diagonal matrix of weights inversely proportional to the variances of the idio-residuals. The solution to this is the WOLS estimator for f : f",
+      "date": "2026-05-19"
+    },
+    {
+      "link": "https://onebitfloat.bearblog.dev/the-joys-of-not-having-to-manage-configuration/",
+      "title": "The joys of not having to manage configuration",
+      "description": "One of my least favourite activities associated with programming has always been configuration management. Each tool and platform has its own config file format (JSON, YAML, custom scripting lang, ...) with a different naming convention ( ._rc, ._.conf , ._config`, ...) in a different location with weird obtuse setting names and values (only a slight exaggeration). This is a natural consequence of the organic evolution of unix tooling over >30 years, and in many ways is a testament to the long lives of many of the tools I use every day (e.g. git, vim). But it does did make getting things \"just so\" a slow and brittle process. However, these days I just have a dotfiles repo where all my config files live, plus a install.sh script that symlinks them to the correct places. Nothing novel here, but crucially I can adjust them entirely by describing what I want in natural language to the magic that is claude code , and my tools magically do what I want. E.g. \"please adjust vimdiff to make the",
+      "date": "2026-04-15"
+    },
+    {
+      "link": "https://onebitfloat.bearblog.dev/autodifferentiation-and-backpropragation/",
+      "title": "Autodifferentiation and backpropragation",
+      "description": "Backpropagation is the fundamental algorithm that allows us to train neural networks, and autodifferentiation is the primary tool used to do this in practice. Lets start by writing a basic autograd library, and then use it to train a basic neural network using backpropagation. Smallgrad What is autodifferentiation An autodiff library lets us compute the gradient of some derived value with respect to its (possibly many) inputs. E.g. # Start with some basic value x = ... # Compute z as a complex transformation of x y = foo ( x ) z = bar ( y ) # Compute the gradient of z wrt its inputs (x) dzdx = grad ( z ) This requires two steps: We keep track of how downstream values ( z ) are derived from their inputs ( x ). We can represent this as a directed acyclic graph (DAG) Then we can just apply the chain rule - d z d x = d z d y × d y d x As long as we are working with compositions of basic transformations with known derivatives then this is actually all quite straightforward, and just comes d",
+      "date": "2026-04-12"
+    }
+  ]
+}

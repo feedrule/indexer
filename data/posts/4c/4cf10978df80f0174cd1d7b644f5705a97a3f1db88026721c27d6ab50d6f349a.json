@@ -1,0 +1,37 @@
+{
+  "url": "https://phpfashion.com/en/feed/rss",
+  "posts": [
+    {
+      "link": "https://blog.nette.org/en/nette-tester-2-7-github-actions",
+      "title": "Nette Tester 2.7: See a Failed Test Right in the Pull Request",
+      "description": "When tests fail in a pull request on GitHub, you used to click through to the GitHub Actions log, scroll to its end and look for what actually failed. Nette Tester 2.7 shows you the error right next to the line in the diff. And a test that hangs no longer blocks the whole run. Failed tests right in the pull request When Tester now runs on GitHub Actions, it recognizes that by itself and adds annotations of the failed tests to its usual output. GitHub shows them in the run summary and in the pull request right next to the line of the failed test, error message included. There is nothing to set up, your workflow stays the same: - run: vendor/bin/tester tests -s The reviewer thus sees that Assert::same() on line 42 expected 'Prague' and got 'Brno' without clicking anywhere. And so does the author of the pull request, which tends to matter even more. The console output stays as you know it. If you choose the format of standard output yourself, say -o tap, Tester respects that and adds no a",
+      "date": "2026-12-12",
+      "topics": [
+        "testing",
+        "github-actions"
+      ]
+    },
+    {
+      "link": "https://blog.nette.org/en/nette-http-3-4-1-reverse-proxy",
+      "title": "Nette Http 3.4.1: An IP Address the Client Cannot Write Itself",
+      "description": "Does your application run behind a reverse proxy? Then it learns the visitor's IP address from a header the proxy sends it. And as long as Nette Http did not know which header to trust, a client could quite easily dictate its own address. Version 3.4.1 fixes that. An application behind a reverse proxy Behind a proxy, load balancer or CDN, PHP sees the proxy's address in REMOTE_ADDR, not the visitor's. The proxy passes the client's real address, protocol and host in headers. Most proxies use the unofficial but widespread family X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host, while the standard RFC 7239 introduces a single Forwarded header. Nette listens to them only when you tell it where the proxy stands: http: proxy: 10.0.0.1 If you do not have this in your configuration, Nette trusts none of these headers and the fix does not concern you. Do read at least about the new option for command-line scripts at the end of the article, though. How the Forwarded header could spoof an",
+      "date": "2026-12-11",
+      "topics": [
+        "proxies",
+        "network-ports",
+        "ip-addresses"
+      ]
+    },
+    {
+      "link": "https://blog.nette.org/en/nette-caching-4-0-redis",
+      "title": "Nette Caching 4.0: Redis and a Cache That Stopped Keeping Quiet",
+      "description": "Nette Caching 4.0 brings the Redis storage you have been asking for. And with it a change you will not see at first glance, but one that will save you hours of searching: the cache stopped keeping quiet. What it used to let slip silently, such as a typo in the dependencies or an option the storage cannot handle, it now tells you right away. Redis storage right in Nette Until now, Nette had no Redis storage of its own and people reached for third-party add-ons. RedisStorage changes that, and one line in the application configuration is all it takes: services: cache.storage: Nette\\Caching\\Storages\\RedisStorage('10.0.0.5') The main reason to reach for it is an application running on several servers. With FileStorage every server has its own cache, and when you clean an article's items by tag after editing it, its stale copies stay on the other servers. Redis is shared by all instances. RedisStorage keeps tags and priorities by itself, so unlike Memcached it needs no SQLite journal. Keys g",
+      "date": "2026-12-10",
+      "topics": [
+        "caching",
+        "redis",
+        "data-storage"
+      ]
+    }
+  ]
+}

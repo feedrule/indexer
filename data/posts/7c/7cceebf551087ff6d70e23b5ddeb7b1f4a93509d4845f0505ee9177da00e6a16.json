@@ -1,0 +1,34 @@
+{
+  "url": "https://www.tunbury.org/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.tunbury.org/2026/12/14/week-50/",
+      "title": "Notes from week 50",
+      "description": "This week, the Macs moved to Cambridge, and day10 ’s base images now refresh daily rather than weekly. The other day10 work was mostly finishing the base-package comparison, and doris turned out to need a newer kernel than Ubuntu 26.04 includes. On the fun side, Doom now runs on a RISC-V core written in Hardcaml, which has its own post . The Macs move to Cambridge The four Mac minis have been in a temporary location since moving out of their old data centre. They now have new DNS names under caelum.ci.dev. m1-worker-01 to -04 in rack 24 Power and network for the Macs from the rear While I was in Cambridge, I checked on a few other machines. sleepy shows its BIOS splash and then sits with the disk light on, so I suspect its primary disk has failed. day10 Fresh bases every day Last week’s stale package indexes kept coming back, so it was time to decide on a strategy. My first thought was to pause the worker, update the base in place and then delete the depext layers. Changing the base re",
+      "date": "2026-12-14",
+      "topics": [
+        "mac"
+      ]
+    },
+    {
+      "link": "https://www.tunbury.org/2026/12/10/hardcaml-rv32im/",
+      "title": "Doom on an RV32IM core in Hardcaml",
+      "description": "After ZINC , the Nexys A7 was still on my desk, so I tried something frivolous. The ZINC core runs at 50 MHz, roughly a 486-class clock, and Doom was playable on a 486. Could a RISC-V core written in Hardcaml run Doom? Doom on FPGA soft cores is well-trodden ground, so the interest was in doing it in Hardcaml and reusing what ZINC had built: the caches, the DDR2 controller and bridge, and the UART loader. id released Doom’s source under the GPL, and ozkl/doomgeneric is a portable fork that only needs a port to provide a handful of functions: draw a frame, read a key, sleep and read the clock. mtelvers/hardcaml-rv32im runs shareware Doom at 33 frames per second, and the core passes all 107 of the official RISC-V architecture tests. Doom on the Nexys A7, with a USB keyboard on the board’s host port and the VGA output on a monitor A core that agrees with QEMU ZINC was checked instruction by instruction against ocamlrund , and the same approach works for RISC-V with QEMU as the reference.",
+      "date": "2026-12-10",
+      "topics": [
+        "risc-v",
+        "fpgas"
+      ]
+    },
+    {
+      "link": "https://www.tunbury.org/2026/12/07/week-49/",
+      "title": "Notes from week 49",
+      "description": "Most of this week was day10 again, checking results that differed from OBuilder’s for reasons unrelated to the package. The ocaml.org crawler fix was merged and deployed, OCaml 4.14.5 reached the macOS playbooks, and the 32-bit OCaml nightly failed because upstream tests failed. day10 Stale base images On owebview.0.2.0 , there were a wide variety of errors: 72 day10 jobs failed against OBuilder’s 27. Some were genuine problems with the package, such as Sys.mkdir needing OCaml 4.12, conf-gtk3-webkit not providing webkit2gtk-4.1 on CentOS, openSUSE and FreeBSD, and nothing installing the WebView2 SDK on Windows. The rest were day10 only, and they were all 404s from the system package manager: E: Failed to fetch http://deb.debian.org/debian/pool/main/m/mesa/mesa-libgallium_26.1.6-1_amd64.deb 404 Not Found The depext step installs using whatever package index the base was built with, and many of the bases had indexes from 21 November. Even a one-day-old index on Debian testing failed, as",
+      "date": "2026-12-07",
+      "topics": [
+        "ocaml",
+        "bugs"
+      ]
+    }
+  ]
+}

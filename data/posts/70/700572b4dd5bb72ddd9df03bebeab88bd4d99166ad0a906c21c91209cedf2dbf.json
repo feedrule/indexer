@@ -1,0 +1,35 @@
+{
+  "url": "https://richyen.com/feed",
+  "posts": [
+    {
+      "link": "http://richyen.com/postgres/2026/12/14/benchmarking_the_python_benchmark.html",
+      "title": "When Python Sets the Pace in a Postgres Benchmark",
+      "description": "Introduction By most metrics, Python is perhaps the most widely-used programming language on the planet these days. It’s versatile, it’s got lots of libraries for compatibility, and as far as I know it’s the first language most schools teach students these days. When it comes to simple scripting or building an app quickly, it’s hard to beat Python as a candidate (though I like Bash scripting, coding efficiently becomes tricky at scale). With all it’s wonderful features and capabilities, using Python without knowledge can lead to unintended consequences. This is especially true when it comes to Postgres benchmarking. When Postgres Waits Consider a simple Python harness: one thread per connection, each sending BEGIN , executing a statement, consuming the result, and sending COMMIT before starting the next transaction. In a one-hour run against a 30 GB dataset, the harness drove 128 connections to the database. Together those connections completed 1,309 transactions/sec , counting both re",
+      "date": "2026-12-14",
+      "topics": [
+        "python",
+        "postgresql"
+      ]
+    },
+    {
+      "link": "http://richyen.com/postgres/2026/12/07/postgresql_19_repack.html",
+      "title": "Postgres 19: RIP VACUUM FULL, Long Live REPACK (CONCURRENTLY)",
+      "description": "Also posted in Microsoft Blog for PostgreSQL The Highly-Anticipated Feature One of the most exciting additions to PostgreSQL 19 is REPACK . It’s a way to reclaim space from a bloated table, with a concurrent option that keeps ordinary reads and writes running during most of the operation – much less diruptive than VACUUM FULL ! One question that lingered was whether the performance was going to be similar to the old pg_repack extension, and how the CONCURRENTLY option affected performance. I had a hunch, but I figured I should try it out to be sure. First, What Are We Repacking? Postgres uses multiversion concurrency control (MVCC), which means updates and deletes don’t immediately remove old row versions from a table. Once those versions are no longer needed, regular VACUUM makes their space available for reuse. It generally doesn’t shrink the table’s files, except when it can truncate empty pages at the end. That reuse is normally exactly what we want. After a large delete or a perio",
+      "date": "2026-12-07",
+      "topics": [
+        "postgresql"
+      ]
+    },
+    {
+      "link": "http://richyen.com/postgres/2026/12/02/postgresql_gin_vacuum.html",
+      "title": "PostgreSQL 19 GIN VACUUM: When the Index Outgrows the Cache",
+      "description": "Also posted in Microsoft Blog for PostgreSQL Trying Out GIN VACUUM in PostgreSQL 19 PostgreSQL 19 improves how VACUUM reads GIN indexes during cleanup, allowing that path to use streaming reads. I was curious how much of a difference that would make in practice, so I tried it out. If an index is already in PostgreSQL’s buffer cache, there may not be much time to save by changing how pages are read. But what happens when the index is larger than the cache? I compared PostgreSQL 18.6 and PostgreSQL 19 with GIN indexes ranging from 0.50 GiB to 26.62 GiB. The servers had 16 GiB of shared_buffers , giving me a chance to test both situations. The small indexes finished cleanup in fractions of a second. The larger indexes were where the comparison became interesting: 1.27x median speedup at 21.30 GiB, and 2.20x at 26.62 GiB . The size of the benefit will depend on the workload and environment. Why GIN Can Have So Much to Read GIN indexes are useful when one row contains many searchable items:",
+      "date": "2026-12-02",
+      "topics": [
+        "postgresql",
+        "caching",
+        "buffers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "url": "https://www.malachisoord.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.malachisoord.com/2026/12/15/cert-host-scraper/",
+      "title": "Cert Host Scraper",
+      "description": "Every publicly trusted TLS certificate gets logged in certificate transparency (CT) logs, and anyone can search them. That’s great for auditing, but it also means every subdomain that ever got a certificate is out there in public, including the staging box and the admin panel someone forgot about. I wanted a quick way to pull that list for a keyword and see which hosts are still alive, so I wrote cert-host-scraper . What It Does Give it a keyword and it searches a CT log provider, either crt.sh or certkit.io , for matching hostnames. Each result gets probed and shown with its HTTP status code or a failure class. You can filter by status or error type, and output comes as a table or JSON. cert-host-scraper search your-domain.com If you only want the hostnames and don’t want to touch them, use list : cert-host-scraper list your-domain.com Under the Hood Providers query each CT log and turn the response into a list of URLs. Requests retry with exponential backoff. Scraper probes the URLs",
+      "date": "2026-12-15",
+      "topics": [
+        "web-scraping",
+        "tls"
+      ]
+    },
+    {
+      "link": "https://www.malachisoord.com/2026/09/20/reset-emqx-admin-password/",
+      "title": "Reset EMQX admin password",
+      "description": "I recently forgot the password for the admin dashboard on my EMQX instance running on Home Assistant OS and needed to reset it. Thankfully EMQX ships a built-in CLI that makes this easy without restarting anything. First, shell into the running EMQX container. Since addons use a unique ID you can look it up by filtering the running containers: docker exec -it $( docker ps --format json | jq -r -c 'select( .Names | contains(\"emqx\")).ID' ) bash Then reset the password for the default admin user: /opt/emqx/bin/emqx ctl admins passwd <new-password> If you don’t know the username to reset, you can create a new one instead: /opt/emqx/bin/emqx ctl admins add <new-username> <password> The change takes effect immediately, so verify by signing in to the dashboard with the new credentials.",
+      "date": "2026-09-19",
+      "topics": [
+        "authentication",
+        "docker"
+      ]
+    },
+    {
+      "link": "https://www.malachisoord.com/2026/07/29/using-tasker-to-automate-toggling-rethinkdns-vpn/",
+      "title": "Using Tasker to automate toggling RethinkDNS VPN",
+      "description": "For years I’ve leveraged Adguard Home on my home network to manage ad and tracker blocking. But once I leave my home network, all that improved internet experience is lost. One option I’d used previously was to use a VPN to connect to my home network, which would route my phone’s DNS through AdGuard again. While that worked, it added the additional overhead and speed limitations of going via my home internet connection. RethinkDNS is an open-source Android app that fills that gap by bringing DNS-level content blocking, a proper application firewall, and anti-censorship capabilities directly to your device. Unlike many DNS-based blockers that only handle DNS resolution, RethinkDNS runs a local VPN on your phone that intercepts all traffic, giving it the ability to both resolve DNS securely and block apps from accessing the network entirely. Automating RethinkDNS with Tasker Since I already run Adguard on my home network for ad and tracker blocking, having RethinkDNS active at home is re",
+      "date": "2026-07-29",
+      "topics": [
+        "dns",
+        "vpn"
+      ]
+    }
+  ]
+}

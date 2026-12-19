@@ -1,0 +1,17 @@
+{
+  "url": "https://paganel-dev.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://paganel-dev.github.io/blog/pag-drift/",
+      "title": "Comparing a MySQL table with its Postgres copy without moving the rows",
+      "description": "A lot of tables have a copy somewhere else that another tool keeps in sync: a replica, a CDC feed into a second database, a nightly job. None of those tools tell you whether the copy still has the same rows. Paganel's new pag drift command checks that. You describe the pair, and it names the rows that differ: pair \"payment_live\" { source { connection = connection . src table = \" payment \" } target { connection = connection . dst table = \" payment \" } } ✗ pair payment_live (payment) - MISMATCH, new since the last run (0 missing, 1 changed, 0 extra; blocks: 946 segments, 1 round, 17 rows read) payment_id=1000 - changed At first I did it the simple way: read both tables in full, hash every row and join the hashes by key. It's exact, but on a real network it's slow. I measured it on a 10M-row orders table in MySQL with a copy in Postgres, both on AWS, compared from my laptop over wifi. One check took about 270 seconds and moved about 3.4 GB of rows. Paganel's own work, hashing, sorting and",
+      "date": "2026-12-05"
+    },
+    {
+      "link": "https://paganel-dev.github.io/blog/migrations-with-a-receipt/",
+      "title": "Paganel: migrations with a receipt",
+      "description": "Paganel is a single-binary tool that moves data and schema between systems, then proves the destination still matches what it wrote, down to the row. It's open source (AGPL) and written in Rust. Where it came from # Paganel comes from an old work problem: I had a large schema migration with lots of transformations and several environments to check. One of the main requirements was to validate whether the data had moved correctly, and I was not allowed to use any SaaS tools because it was forbidden for data to leave our network. Since I couldn't find any air-gapped tool that could do both the transformation and the verification (basic row counts aren't enough for transformed data), I had to write custom scripts for the entire process. Ever since then, the idea of automating complex migrations has stuck in my head, which led me to start building Paganel a year and a half ago. One file per migration # In Paganel, a migration is just a single declarative file. You specify where the data co",
+      "date": "2026-10-21"
+    }
+  ]
+}

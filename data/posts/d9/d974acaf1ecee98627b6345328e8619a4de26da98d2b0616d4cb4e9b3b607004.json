@@ -1,0 +1,36 @@
+{
+  "url": "https://gmpy.dev/feeds/atom.all.xml",
+  "posts": [
+    {
+      "link": "https://gmpy.dev/blog/2026/play-movies-from-laptop-on-tv",
+      "title": "Playing movies from my laptop on the TV",
+      "description": "In my previous post I removed everything Google-related from my old Sony Bravia TV, Chromecast included (which I never used anyway). This made the TV much faster and more usable. One thing still bothered me, though: every time I want to watch a movie I copy it onto a USB stick, then plug it into the TV. I wanted to avoid this, and use my laptop to stream the movie directly. The idea ¶ The TV has VLC installed. It turns out you can tell VLC to read a movie from an HTTP server (click on Media → Open Network Stream ). The plan is to serve the movie over HTTP from the laptop, then tell VLC on the TV to play that URL via the adb CLI tool. The HTTP server ¶ Python's stdlib provides an HTTP server ( python3 -m http.server ), but serving the video file is not enough. Every time you seek forward or backward, VLC drops the connection and asks for the movie from the new position, while http.server always sends it from the beginning, meaning you can't seek (there's been an open issue about this si",
+      "date": "2026-12-14",
+      "topics": [
+        "smart-tvs",
+        "vlc"
+      ]
+    },
+    {
+      "link": "https://gmpy.dev/blog/2026/debloat-degoogle-sony-bravia-tv",
+      "title": "Debloating and de-Googling my old Sony Bravia TV",
+      "description": "Even though I never watch TV, I have one at home. It stays there turned off for months, and I occasionally turn it on to watch a movie with the family from a USB stick or on Prime Video. It has always been painfully slow, bloated with all sorts of features, previews, recommendations and services I neither need nor care about. This is what it looks like: As an experiment, I decided to see how much of this stuff I could get rid of and whether it would make the old TV any faster. Setup ¶ This Sony TV (model KD-49XD7005, from 2016) runs on Android TV 9. It has a \"developer mode\" which lets you talk to the TV over Wi-Fi. To enable it: go to Settings → Device Preferences → About , then press Build 7 times go back to Device Preferences → Developer options and enable Debug ADB Then, from the laptop you can install a CLI tool called adb , and talk to the TV (more here and here ): $ sudo apt install adb $ adb connect 10 .0.0.7:5555 The TV will show a prompt, asking if you want to allow access. S",
+      "date": "2026-11-26",
+      "topics": [
+        "smart-tvs",
+        "television",
+        "performance"
+      ]
+    },
+    {
+      "link": "https://gmpy.dev/blog/2026/event-driven-process-waiting",
+      "title": "From Python 3.3 to today: ending 15 years of subprocess polling",
+      "description": "One of the less fun aspects of process management on POSIX systems is waiting for a process to terminate. The standard library's subprocess module has relied on a busy-loop polling approach since the timeout parameter was added to subprocess.Popen.wait() in Python 3.3, around 15 years ago (see source ). And psutil's Process.wait() method uses exactly the same technique (see source ). The logic is straightforward: check whether the process has exited using non-blocking waitpid(WNOHANG) , sleep briefly, check again, sleep a bit longer, and so on. import os , time def wait_busy ( pid , timeout ): end = time . monotonic () + timeout interval = 0.0001 while time . monotonic () < end : pid_done , _ = os . waitpid ( pid , os . WNOHANG ) if pid_done : return time . sleep ( interval ) interval = min ( interval * 2 , 0.04 ) raise TimeoutExpired In this blog post I'll show how I finally addressed this long-standing inefficiency, first in psutil, and most excitingly, directly in CPython's standard",
+      "date": "2026-01-27",
+      "topics": [
+        "unix-processes",
+        "python"
+      ]
+    }
+  ]
+}

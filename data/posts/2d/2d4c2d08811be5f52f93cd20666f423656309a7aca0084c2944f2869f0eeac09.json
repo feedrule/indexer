@@ -1,0 +1,23 @@
+{
+  "url": "https://atlas9.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://atlas9.dev/blog/config-deploy-hardening.html",
+      "title": "Config, Metrics, Deploy, and Hardening",
+      "description": "The last couple months were quiet, then a lot landed in October. The theme was getting the demo app ready to actually run somewhere: real configuration, metrics, a deploy path, and a long list of hardening work. Config and Secrets Config is now a directory of merged TOML files. Secrets live in their own named store and are referenced from config as secret:path values, resolved at load time. An unresolved secret is a hard failure, so the app doesn't boot with a half-empty config. Key rotation is supported, and the envelope encryption package was updated to match. boot.Load builds one Config from files, flags, and env, and that is the only input the app sees. Env var names are derived from flag names, so there's no separate list to keep aligned. Metrics Metrics got their own SQLite store, an atlas9 metrics CLI next to the existing traces one, and the dev panel moved into core/panel . Queue metrics come from the worker config, so adding a worker adds its metrics. Deploy There's now a publ",
+      "date": "2026-10-23"
+    },
+    {
+      "link": "https://atlas9.dev/blog/secrets-quotas-notifications-mfa.html",
+      "title": "Secrets, Quotas, Grant Planes, Notifications, and MFA",
+      "description": "A big batch landed since the last update. Here are the highlights. Secrets at Rest Tenant secrets (SSO config, webhook signing keys, Slack URLs) are now encrypted with per-tenant envelope encryption: a per-tenant data key (DEK) sealed under a key-encryption key (KEK), with an atlas9 keygen subcommand to generate the KEK. Session secrets are hashed at rest, and the session token is split into a key and a secret so the key can be logged for request correlation without exposing anything usable. Entitlements and Quotas Tenants have per-tenant entitlements enforced by SQLite triggers on insert. It's fail-closed — a tenant with no entitlements row can't create anything — so seeding defaults and backfilling existing tenants is part of the migration. Grant Planes The IAM model got a real overhaul. Platform-operator access moved out of the tenant grant tables into a separate system_grants plane, which closes an owner → cross-tenant escalation. Grants split per principal type ( user_grants / gro",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "https://atlas9.dev/blog/todos-traces-bots-and-grants.html",
+      "title": "Todos, Traces, Bot Keys, and Grant Cleanup",
+      "description": "Here's what landed since the last update. Todos I need to start exercising the code with a dummy product feature, so I added a todo list feature to apps/demo . Lists group items. Items have a title, notes, status ( open , in_progress , done ), and an optional assignee who must be a tenant member. Lists and items each have their own capability set. Trace Logging core/tracelog collects JSON log lines and renders them as request-grouped traces: 2026-07-06 12:29:20 req-06FKH... POST /Identity_Login 500 1ms +0s INFO http request agent=curl/8.7.1 remote=[::1]:52161 +638µs ERROR invalid credentials +638µs ERROR http response error=invalid credentials written=34 cmd/dev starts the server and tails its logs as traces in the same terminal. cmd/traces reads log files and renders them the same way. Dev and production see identical output. Bot Bearer Keys Bots now use a bearer token in the format <keyID>.<secret> . Only the SHA-256 hash of the secret is stored at rest. Keys expire after 24 hours by",
+      "date": "2026-07-13"
+    }
+  ]
+}

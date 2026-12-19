@@ -1,0 +1,23 @@
+{
+  "url": "https://danielvegamyhre.github.io/feed.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "MXFP8 GEMM: Up to 99% of cuBLAS performance using CUDA + PTX",
+      "description": "I recently did a deep-dive on writing GEMM kernels with just CUDA + PTX for Ampere, Hopper, and Blackwell GPUs, culminating in a MXFP8 GEMM kernel which achieves up to 99% of cuBLAS ( torch._scaled_mm ) depending on the problem shape - see microbenchmarks below, measured with: B200 GPU, 1000W power CUDA 13.0 PyTorch version: 2.11.0+cu130 K-major input operands, with float32 output Matrix Size (M×K×N) Custom Kernel torch._scaled_mm (cuBLAS) Speedup 2048×2048×2048 986.90 TFLOPS 996.05 TFLOPS 0.99x 4096×4096×4096 2200.29 TFLOPS 2538.40 TFLOPS 0.87x 8192×8192×8192 2599.07 TFLOPS 2691.93 TFLOPS 0.97x 16384×16384×16384 2487.72 TFLOPS 2571.48 TFLOPS 0.97x It was an interesting and rewarding journey, and in this post I’ll walk through some of the optimizations I did to improve from my first attempt (35% of cuBLAS) to the final design, what I tried that didn’t work (we should report failures as well!), and remaining unsolved problems (notably, M=N=K=4096 is stubbornly farther from optimal than",
+      "date": "2026-03-29"
+    },
+    {
+      "link": null,
+      "title": "Debugging deadlocks in warp-specialized GEMM kernels with CUDA-GDB",
+      "description": "While writing warp specialized GEMMs for Blackwell with CUDA + PTX, I’ve noticed there are some great resources on efficient kernel designs for this architecture, but a lack of resources on debugging the often cryptic or even completely opaque CUDA errors that arise during the kernel development process. Classic “illegal memory access” errors are relatively straight-forward to resolve with compute-sanitizer . However, in kernels with a wide range of in-line PTX instructions, and asynchronous pipelines with complex synchronization patterns, these other CUDA errors became the bane of my existence: CUDA error: an illegal instruction was encountered - which instruction? In some cases, I have many inline PTX instructions, SMEM descriptors , instruction descriptors , etc., that could all result in illegal instruction errors. How can I quickly isolate the specific instruction that was illegal, and determine why it is illegal? Last but not least: deadlocks . There are so many things that could",
+      "date": "2026-02-02"
+    },
+    {
+      "link": null,
+      "title": "An illustrated deep-dive into how the compute and comms in TP+SP are overlapped using Async TP",
+      "description": "In a previous post we did a deep-dive into Megatron-style tensor parallelism. In this post, we’ll look at an additional optimization building on this prior work: asynchronous tensor parallelism, as described in the paper Overlap Communication with Dependent Computation via Decomposition in Large Deep Learning Models and implemented in PyTorch. Note other methods 1 have been proposed for achieving compute/comms overlap in TP, but this post will focus on the method natively supported in PyTorch, dubbed async TP . TL;DR The goal of async TP is to enable full overlapping of the communication and computation that occur in tensor parallelism with sequence parallelism 2 , to achieve higher device utilization and speed up model training. These all-gather and reduce-scatter comms are typically “exposed” (not overlapped with computation), meaning their latency directly increases training step time and reduces device utilization. Async TP achieves this overlapping in two ways: Decomposing the blo",
+      "date": "2025-05-26"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.ce9e.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.ce9e.org/posts/2026-09-07-arrow/",
+      "title": "Notes on Arrow's Impossibility Theorem",
+      "description": "Arrow's impossibility theorem has been so worn-out by pretentious youtubers that it is hard to take it seriously anymore. Sure, democracy is mathematically impossible, whatever. At the same time, it is weird that we are still using plurality systems for most elections when their limitations are so well documented. I have gotten into Arrow's theorem a couple of times, but after a while the details get fuzzy. I have never written about it though, so here are some notes hoping that they will help me (and you!) to remember the most interesting bits. What does it say? The theorem is about social choice. For example, given two options A and B, where some people prefer A over B and some others prefer B over A, how can we aggregate all those individual preferences into a single order that represents the will of the people? So basically voting. Arrow used an axiomatic approach where he defined some conditions that a fair social choice mechanism should comply with. He then showed that this speci",
+      "date": "2026-09-07"
+    },
+    {
+      "link": "https://blog.ce9e.org/posts/2026-07-13-trap/",
+      "title": "Using trap for cleanup in shell scripts",
+      "description": "It is great when programming languages offer robust ways to cleanup resources. Python has context managers , rust has the drop trait , go has defer , and shell scripts have trap : tmpdir = \" $( mktemp -d ) \" trap 'rm -rf -- \"$tmpdir\"' EXIT However, I recently realized that this fails if the process is terminated by Ctrl-C . Let's look into that. trap for signal handlers Before we look into trap … EXIT , let's first look into its other use case: registering signal handlers. As a quick refresher, signals on UNIX can interrupt a process at any time. For some signals (e.g. SIGINT), processes can register handlers that replace the default behavior. SIGKILL and SIGSTOP cannot be caught. In C, you would register a signal handler using the signal() system call. In a shell script, you use trap instead. For example, trap 'echo foo' TERM will output \"foo\" whenever the process receives a SIGTERM. Since this handler replaces the default one, the process will not terminate. There are quite a few sig",
+      "date": "2026-07-13"
+    },
+    {
+      "link": "https://blog.ce9e.org/posts/2026-04-19-more-async-loops/",
+      "title": "Three more ways to think about asyncronous loops",
+      "description": "At the core of async programming is the idea that you move all I/O to a central main loop that might look something like this: def main(): while True : events = perform_blocking_io() handle_events(events) While the general structure is always the same, there are a lot of details that can be done differently. I have written about my thoughts on async programming , specifically python's asyncio, before. Recently I sat down and did my own toy implementation . As always, this was a valuable experience and I learned a lot. In this post, I want to share three distinguishing features which I found helpful to categorize async loops. Callbacks vs. Suspended Coroutines In my previous post I concentrated on the difference between callbacks and suspended coroutines (async/await). The main benefit of suspended coroutines is that error handling and resource cleanup just works. Consider this example: async def process_file(path): with open (path) as fh: content = await read(fh, 1024 ) ... If there is",
+      "date": "2026-04-19"
+    }
+  ]
+}

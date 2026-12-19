@@ -1,0 +1,23 @@
+{
+  "url": "http://serge-sans-paille.github.io/pythran-stories/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "http://serge-sans-paille.github.io/pythran-stories/pros-and-cons-of-unified-build.html",
+      "title": "Pros and Cons of Unified Build",
+      "description": "Unified builds (also know as Jumbo Builds ) is a build techniques that aims at improving build time through the concatenation of several sources as a single unified source before compilation. The goal is obtained through implicit caching of header instantiation, although it implies a trade-off with parallelism. Let's illustrate this behavior through a simple example, two codes that implement variation of the same approach: /* algo0.cpp */ #include <iostream> #include <string> #include <vector> void translate ( std :: vector < std :: string >& w , void ( & t )( std :: string & )); void translate ( std :: vector < std :: string >& w_out , std :: vector < std :: string > const & w_in , void ( & t )( std :: string & )) { std :: cout << \"[log] through transform \\n \" ; w_out = w_in ; translate ( w_out , t ); } /* algo1.cpp */ #include <algorithm> #include <iostream> #include <string> #include <vector> void translate ( std :: vector < std :: string >& w , void ( & t )( std :: string & )) { st",
+      "date": "2026-08-26"
+    },
+    {
+      "link": "http://serge-sans-paille.github.io/pythran-stories/a-hidden-weakness.html",
+      "title": "A Hidden Weakness",
+      "description": "This is the story of a bug hunt that lasted much longer than expected, but ended with the dearest of all treasures: knowledge . Let's draw some context: the Android platform defines different API levels. Unsurprisingly, some symbols are only defined starting with a given API version. For instance, ASystemFontIterator_open is only available starting at API 29. Unconditionally trying to use ASystemFontIterator_open while targeting an API older than 29 leads to a linker error (an undefined reference), which makes sense because the symbol, well, does not exist at that API level. So a native application that wants to use this symbol can either refuse to run on older API, or use a combination of dlopen and dlsym to dynamically lookup for the symbol and provide a fallback if it does not exist. The latter approach is used on Fenix, the Android version of Firefox. Introducing __ANDROID_UNAVAILABLE_SYMBOLS_ARE_WEAK__ As an alternative to the features from <dlfcn.h> , Android build system makes i",
+      "date": "2025-05-28"
+    },
+    {
+      "link": "http://serge-sans-paille.github.io/pythran-stories/trivial-auto-var-init-experiments.html",
+      "title": "Trivial Auto Var Init Experiments",
+      "description": "-ftrivial-auto-var-init=[pattern|zero|uninitialized] is a compiler flag that controls how the stack is initialized before any value is initialized to it. The default is uninitialized : no initialisation is done, reading from an uninitialized location of the stack yields whatever value lies there at that point. This is Undefined Behavior in both C and C++. It makes stack allocation a O (1) operation, which is nice, but it also is (a) a common source of programming errors (b) a potential security issue. As a countermeasure, the modes pattern and zero have been introduced. The former sets stack slots to hard-coded patterns, depending on the type (integral, floating point, pointer…) of the associated stack-allocated variables, the latter justs sets the stack to zero. Both operation make stack allocation a O ( n ) operation. The idea between the two modes is that setting stack slots to zero is faster, but setting them to a pattern is more likely to exhibit failing behavior. Comparing the Ap",
+      "date": "2023-12-18"
+    }
+  ]
+}

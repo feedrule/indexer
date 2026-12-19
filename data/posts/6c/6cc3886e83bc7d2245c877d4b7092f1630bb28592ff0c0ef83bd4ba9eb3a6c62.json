@@ -1,0 +1,33 @@
+{
+  "url": "https://batsov.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/",
+      "title": "Why Won’t My Mac Go to Sleep?",
+      "description": "For a while now my MacBook has refused to go to sleep on its own. I’d leave it idle for an hour, come back and the display would still be on, happily burning through the battery. Closing the lid worked fine, so I kept ignoring the problem, the way one ignores most small annoyances. 1 Today I finally got annoyed enough to look into it. Actually, that’s not entirely true - I was in the middle of a Claude Code session on something completely unrelated and I just asked it in passing if it had any idea what was going on. It ran a single command and had the answer right away. The command in question was: 1 $ pmset -g assertions I’ve been using Macs on and off for ages and I had no idea this existed. Turns out that when an app wants to keep the display or the system awake (think video players, video calls, backups) it has to ask macOS for a “power assertion”. The command above lists all of the active ones and, more importantly, who owns them. Here’s the interesting part of the output on my ma",
+      "date": "2026-12-15",
+      "topics": [
+        "suspend-and-wake"
+      ]
+    },
+    {
+      "link": "https://batsov.com/articles/2026/12/07/updating-all-git-repos-in-a-folder/",
+      "title": "Updating All Git Repos in a Folder",
+      "description": "I often switch between two computers, and every time I do I’m greeted by a bunch of Git repos that are a few days (or weeks) behind. I typically keep related projects under a single parent folder (e.g. ~/projects or ~/work ), so from time to time I find it useful to just sync everything there in one go. It’s simply faster than visiting the repos one by one and discovering that you’ve forgotten to pull only after something breaks. Git doesn’t have a built-in command for this, but a simple shell loop gets the job done. Here’s how it looks in the three shells I’ve used the most over the years. Bash 1 2 3 4 5 6 for d in * /.git ; do [ -e \" $d \" ] || continue repo = ${ d %/.git } echo \"== $repo \" git -C \" $repo \" pull --rebase --autostash done Globbing for */.git means we only touch the subfolders that are actually Git repos. The -e check is there because Bash leaves a glob that matches nothing as it is, and you don’t want to run git -C '*' . git -C saves us from cd -ing in and out of each",
+      "date": "2026-12-07",
+      "topics": [
+        "git"
+      ]
+    },
+    {
+      "link": "https://batsov.com/articles/2026/11/05/neocaml-0-11-oxcaml-indentation-styles-and-odoc/",
+      "title": "Neocaml 0.11: OxCaml, Indentation Styles, and odoc",
+      "description": "I’m happy to announce that neocaml 0.11 is out! I never got around to writing about 0.10, which was mostly about neocaml-utop (a utop backend that talks to utop via its native editor protocol), but 0.11 is a different story. Its changelog is twice as long as that of any release before it, and by now I’ve stopped pretending that a grand 1.0 is just around the corner. 1 There’s a lot in there, but three things stand out for me - OxCaml support, indentation styles, and much better support for documentation. Here’s why… OxCaml OxCaml is Jane Street’s set of extensions to OCaml - modes and modalities, kinds, unboxed types, stack allocation and so on. You can use them today with an OxCaml compiler switch, and Jane Street’s libraries use them all over the place. A lot of the heavy lifting happened upstream, as tree-sitter-ocaml 0.26 learned to parse OxCaml, and Tim McGilchrist bumped neocaml’s grammars to it. Pieter Goetschalckx (the tree-sitter-ocaml maintainer) once again cut an ABI 14 buil",
+      "date": "2026-11-05",
+      "topics": [
+        "ocaml",
+        "software-releases"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://murlet.com/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://murlet.com/blog/nvr-capability-ladder/",
+      "title": "The smarter your security cameras, the more you have to lose",
+      "description": "Everyone is writing network video recorders (NVRs) these days, and they all claim some kind of \"AI detection\". For one product this means \"something moved, and there's a car nearby\", while for another it means \"a red car with plate 7ABC123 arrived at 3:02, parked, and then left at 3:40\". These are very different things, and \"AI detection\" doesn't tell you which one you're actually going to get, unless you're versed in the art! So I wrote down a very imperfect \"capability ladder\" (with apologies to the SAE levels for self-driving cars) to allow more informed comparisons. This also turns out to be a risk ladder. As we climb, we go from raw footage, to metadata about that footage, and finally to a predictive model built from the metadata. At the bottom rung, where an NVR is just recording footage, I'm not that worried about you breaking into my system. Maybe you can use the hours of soothing traffic footage from outside my home to help you fall asleep at night? At the top rung... I really",
+      "date": "2026-12-12",
+      "topics": [
+        "surveillance",
+        "cameras"
+      ]
+    },
+    {
+      "link": "https://murlet.com/blog/finding-your-cameras/",
+      "title": "Murlet now finds your cameras via ONVIF",
+      "description": "Murlet, my macOS network video recorder (NVR), used to require you to supply a cryptic RTSP string for each camera: rtsp://user:pass@192.168.0.125:554/cam/realmonitor?channel=1&subtype=0 How do you even construct one of these? Well, you need three pieces of information. Firstly, you find your camera's IP address, likely by logging into your router and browsing the list of devices, looking for something camera-shaped. Secondly, you probably Google for your camera model's RTSP URL. Finally, you try to find the post-it note where you wrote down your camera's password six months ago. Good news and bad news: I can't help you find your password, but everything else is now automated. During onboarding (and later, from camera settings) we show you a list of discovered cameras: Clicking any of the \"Add\" buttons brings up the password dialog. Once you've added a camera, you can see its status (e.g. \"Online\"). We even attempt to check whether your password is valid before adding the camera. How O",
+      "date": "2026-09-14",
+      "topics": [
+        "cameras"
+      ]
+    },
+    {
+      "link": "https://murlet.com/blog/hunting-rust-memory-leaks/",
+      "title": "Proving my Rust NVR doesn't leak memory (it did)",
+      "description": "Update, November 2026: Murlet has since been rebuilt as a native Mac app and no longer uses Electron. Its Rust heap still lives in its own malloc zone, so everything here except the Electron specifics still applies. Murlet, my macOS network video recorder (NVR), has to be utterly reliable : an NVR typically runs unattended for weeks at a time, and someone only interacts with it when they need to review an event. If in that moment they discover the NVR crashed three weeks ago... yep, that would be a deal-breaker for me too. One pernicious source of in-the-field failures is data structures that slowly grow without bound, especially those in third-party dependencies. These are invisible to tools such as the macOS leaks command and the Clang LeakSanitizer because the data is still reachable. And when this growth is sufficiently slow, it can be invisible during end-to-end testing, only causing memory pressure after weeks or even months of uptime. (To keep things simple, I'm going to call th",
+      "date": "2026-08-28",
+      "topics": [
+        "rust",
+        "memory-management"
+      ]
+    }
+  ]
+}

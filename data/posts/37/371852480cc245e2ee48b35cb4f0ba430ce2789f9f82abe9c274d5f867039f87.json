@@ -1,0 +1,23 @@
+{
+  "url": "https://felipeelias.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://felipeelias.github.io/2026/03/17/claude-statusline.html",
+      "title": "claude-statusline: a configurable status line for Claude Code",
+      "description": "Claude Code lets you customize the status line at the bottom of your terminal. The default suggestion is a bash script, which works but gets clunky fast and difficult to maintain for more complex features. There are other tools out there that solve this (more on that below), but none written in Go. I think Go is the right fit here: fast, compiles to a single binary, and cross-platform out of the box, given my setup uses Mac/Linux/Windows. I’m a big fan of Starship , and it heavily inspired the design: presets, format strings, per-module config and so on. So I built claude-statusline : What it shows The default format displays five modules: format = \"$directory | $git_branch | $model | $cost | $context\" directory : current working directory, truncated to the last 3 segments git_branch : current branch, with an indicator when you’re inside a git worktree model : which Claude model is running cost : session cost in USD, color-coded by thresholds (yellow at $1, red at $5) context : context",
+      "date": "2026-03-16"
+    },
+    {
+      "link": "https://felipeelias.github.io/2026/02/28/hook-lab.html",
+      "title": "HookLab - Watch your Claude Code hooks in real time",
+      "description": "Claude Code recently added HTTP hooks . Instead of shell scripts, you can point hook events at a URL. I built HookLab to play with that. It’s a live dashboard. Every hook event shows up in the browser as it happens: which tools are being called, what arguments they get, what comes back. You can filter by event type, tool, session, and expand any row to inspect the full payload. To run it: services : app : image : ghcr.io/felipeelias/hook-lab:latest ports : - \" 4000:4000\" volumes : - hook_lab_data:/app/data environment : SECRET_KEY_BASE : ${SECRET_KEY_BASE} DATABASE_PATH : /app/data/hook_lab.db PHX_HOST : localhost volumes : hook_lab_data : export SECRET_KEY_BASE = $( openssl rand -base64 64 ) docker compose up -d Then point your hooks at it. The README has the full settings.json config you need. Built with Phoenix LiveView and SQLite. Next version will let you block or modify hook events based on rules.",
+      "date": "2026-02-27"
+    },
+    {
+      "link": "https://felipeelias.github.io/2026/02/27/version-your-claude-files.html",
+      "title": "You Should Be Versioning Your ~/.claude Config",
+      "description": "If you’ve been using Claude Code for a while, you’ve probably accumulated a decent amount of configuration: settings, skills, custom agents, CLAUDE.md instructions. Losing all of that would be annoying. The fix: git init inside ~/.claude , with some caveats. What lives in ~/.claude Based on the official docs , here’s what’s worth versioning: CLAUDE.md settings.json skills/**/SKILL.md agents/<name>.md commands/<name>.md statusline.sh What to ignore Claude Code generates transient data that you should ignore. Add this to your .gitignore . # Credentials .credentials.json credentials.json # Internal state .claude.json .claude.json.backup.* security_warnings_*.json stats-cache.json mcp-needs-auth-cache.json # Session data history.jsonl backups cache debug file-history paste-cache session-env shell-snapshots # Agent and team state plans plugins tasks teams todos # Telemetry statsig telemetry usage-data # IDE integration ide/ Note about projects The projects/ directory contains per-project au",
+      "date": "2026-02-26"
+    }
+  ]
+}

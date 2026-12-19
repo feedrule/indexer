@@ -1,0 +1,30 @@
+{
+  "url": "https://slopfluencer.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://slopfluencer.com/notes/personal-voice-lora/",
+      "title": "Training a local LoRA to write in one person's voice",
+      "description": "Context I've been tinkering around with prompting frontier models to write like me. The results have been pretty bad. Models try to copy surface-level quirks instead of learning what actually makes a voice sound like a specific person: fake folksy tics, LinkedIn-style headlines, predictable phrasing, and em dashes all over the place. On 24 quarantined held-out prompts, base Qwen4-35B-A3B emitted 64 em dashes, picked its #1 most probable token 52.6% of the time (vs. 36.4% for my real held-out writing), and had an approximate perplexity of 6.41 (vs. 14.65 for real writing). With Qwen4-35B-A3B already running locally on a 24 GB RTX 3090 Ti ( The home GPU, after all ), I wanted to see if weight-level adaptation on strictly human-written text could shift the model's underlying token distribution rather than just banning punctuation. Hypothesis A LoRA trained on Qwen4-35B-A3B using strictly human-written text (excluding AI-generated or heavily AI-edited writing) can match real held-out stylo",
+      "date": "2026-12-16",
+      "topics": []
+    },
+    {
+      "link": "https://slopfluencer.com/notes/home-gpu-after-all/",
+      "title": "The home GPU, after all",
+      "description": "The original note was four weeks ago: A home GPU against a $10 plan . I ran local models on my 24 GB RTX 3090 Ti for bulk summarization, tagging, and translation. Local models scored significantly worse than cheap hosted models (2.3–3.3 out of 5 compared to 3.7–4.2) and cost more per token in electricity alone than a $10/month OpenCode Go plan. Hypothesis Alibaba's sparse Qwen4-35B-A3B model (35B total parameters with only 3B active per token) can fit on the same 24 GB RTX 3090 Ti while still supporting long context and fast decode. If the usage pattern shifts from one-shot summarization to iterative, automated agent loops (web UI generation and refinement), the local card can offload work from metered API limits. Multi-slot serving ( -np 3 ) can parallelize the local worker queue on a single card. Setup I set up the worker bot with these parameters: Hardware: NVIDIA RTX 3090 Ti with 24 GB of VRAM, power capped at 300 W (74 °C under load vs. 82 °C uncapped), sleeping after 10 minutes o",
+      "date": "2026-12-07",
+      "topics": [
+        "gpu"
+      ]
+    },
+    {
+      "link": "https://slopfluencer.com/notes/bufo-cards/",
+      "title": "Bufo trading cards",
+      "description": "I'm not sure where this started. I know they started as Discord emotes from some inactive mobile game (Froge) and spread around 2020. Now he's a whole character. The all-the-bufo repo collects images of him from various sources, and has a link to an extension that allows you to upload a ton of them to Slack. I was messing around with his image a few months back, making a 3D character with an agent, BufoBench to see what model can draw him, and then Bufo's Workday, a game you could play in the browser or download as a ROM for an emulator ( post ). There's also: A ranker that scores about 1,600 frog reactions against a pasted Slack message bufo-stickers for iOS sticker packs Then in November 2026 I launched bufo.cards . The homepage says \"Nobody asked for bufo trading cards, and here they are anyway.\" Hypothesis Pairing the community Bufo Slack emoji with office-job trading cards and tactile pack-opening interactions creates a compelling free daily collecting and trading loop. A live con",
+      "date": "2026-12-03",
+      "topics": [
+        "card-games"
+      ]
+    }
+  ]
+}

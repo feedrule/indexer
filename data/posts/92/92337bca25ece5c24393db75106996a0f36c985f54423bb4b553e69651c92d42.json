@@ -1,0 +1,23 @@
+{
+  "url": "https://jacobkiers.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://jacobkiers.net/post/do-not-accept-router-advertisements-on-ix-links/",
+      "title": "Don't accept router advertisements on IX links",
+      "description": "To explore global networking, I run an IPv6-only Autonomous System . Like any network operator, I need routers. One of the routers is connected to an Internet Exchange LAN network. A while ago, I noticed that router was installing an extra IPv6 default route, which caused routing errors. I didn't give it much attention at that point. Earlier this week, I decided to find out what was happening. I noticed that it only happened if the BGP LAN link was up. I also noticed that when I removed that route, it would come back after a while. So then I removed it, and it came back again. Rinse and repeat... That led me to formulate a theory: somebody is running a router on that link which sends out Router Advertisements . On an IX LAN that should not happen: it should strictly serve peer to peer BGP traffic and nothing else. So I fired up the trusty old tcpdump , let it run for a while with an RA filter, and sure enough: every fifteen minutes or so I saw an RA come in. That led me to another ques",
+      "date": "2026-06-06"
+    },
+    {
+      "link": "https://jacobkiers.net/post/alternating-current-and-relation-to-voltage/",
+      "title": "Alternating current and its relation to voltage",
+      "description": "Intro For a while now I am interested in electronics. So after some false starts, I started following a long course on it: Crash Course Electronics and PCB Design . Lecture 9 was about alternating current (AC), the kind of current that flows from a wall socket. I struggled to understand how it's voltage is determined, so I took a lot of notes. This is the result. Warning: algebra ahead. Also: everything here may be wildly inaccurate. Did I mention that I am just learning this stuff? What is alternating current Alternating current measn that the supply source voltage changes as a function of time. In general, this is a sine wave, with positive high peak voltages and negative low peak voltages. A negative voltage means that the current flows in the opposite direction, from minus (-) to plus (+). In the span of a full sine wave, the current changes direction twice. So with a standard 60Hz alternating current, the current changes direction 120 times per second. Properties of alternating cu",
+      "date": "2023-01-10"
+    },
+    {
+      "link": "https://jacobkiers.net/post/rust-cross-compilation-on-drone/",
+      "title": "Cross compiling Rust with Drone",
+      "description": "Why For a while now, I have been working on a personal project called newsletter2web , which I run on a Raspberry PI. As the title already indicates, it is written in Rust . Since compiling the project takes a while, especially on a Raspberry PI, I decided to investigate how to make it build automatically. That sounds like a job for continuous integration solution. But these tend to use quite a bit of resources, even when not in use. That is wasteful and I didn't want that. So put together, I got the following requirements: A continuous integration solution, that Would use little resources when not in use, Integrates with Gitea, and Is capable of cross-compiling Rust After a bit of digging, I found Drone CI to be a nice fit: it is fairly lightweight, and easy to get running. Making it work well enough to cross compile Rust took a while though. This post describes the cross compilation, the Drone and Gitea setup is described in the previous post. Definitions Since not everyone may be fa",
+      "date": "2022-12-30"
+    }
+  ]
+}

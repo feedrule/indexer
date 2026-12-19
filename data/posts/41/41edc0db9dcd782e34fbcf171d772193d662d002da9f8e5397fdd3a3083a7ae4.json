@@ -1,0 +1,23 @@
+{
+  "url": "https://modularmoose.org/blog/rss.xml",
+  "posts": [
+    {
+      "link": "https://modularmoose.org/blog/2026-11-20-fast-java-jls-compliance/",
+      "title": "Checking FAST-Java against the Java Language Specification",
+      "description": "FAST-Java is the Moose metamodel of Java syntax trees. An importer builds a model from source with the Java parser of SmaCC , and an exporter writes a model back as source. Analyses, rewriting rules and interpreters built on FAST-Java can only be as right as that model. This autumn we set out to answer one question: does FAST-Java handle all of Java? Unit tests and sample projects only show that it handles what they contain. This post is about how we answered the question instead, and what we fixed along the way. We did it with Claude, Anthropic’s AI model, and the last section says how. A second post presents FAST-Java v5, which grew out of this work. What we check FAST-Java is syntactic: it models what a program writes, not what its names resolve to. Compliance is therefore about the grammar and about what the model keeps of it. Every program that javac’s parser accepts makes a round trip through FAST-Java: The round trip through FAST-Java import export Source FAST-Java model Export",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://modularmoose.org/blog/2026-11-20-fast-java-v5/",
+      "title": "FAST-Java v5: a model of what Java writes",
+      "description": "FAST-Java v5.0.0 is out. It is the first release of a new major version of the Moose metamodel of Java syntax trees, and it breaks code written for v4. MIGRATION.md says what to write instead. Why a major version Checking FAST-Java against the Java Language Specification found more than missing constructs. The model could also hold programs that no Java compiler accepts, and it described the same text in different ways depending on where it stood. Fixes that kept every reader working went into v4 releases. The others change what a reader finds in the model, so they make a major version. v5 does not read more Java than v4.6.0: both import and export the same programs, as the checks below show. What changes is how the model says it. Each construct gets one entity of its own, and the model cannot hold what Java cannot write. The model holds what Java writes, and nothing else A model that can hold what Java cannot write is no help to an analysis, and lets a transformation build code that d",
+      "date": "2026-11-20"
+    },
+    {
+      "link": "https://modularmoose.org/blog/2026-10-21-building-and-sharing-models-with-moosenexus/",
+      "title": "Building and sharing Moose models with MooseNexus",
+      "description": "Building a Moose model is often only the first step of an analysis. We also need to know which source project produced it, which dependencies were used, which tools extracted it, and how another person can build or retrieve the same model. MooseNexus brings these steps into one repeatable workflow. It builds Moose models, records how they were produced, stores them as versioned artifacts, and can share them through an artifact registry. This post first uses the MooseNexus API from a Moose image, then performs the same kind of build with the command-line interface. The final section explains how an artifact registry can store and distribute the resulting models and images. What MooseNexus does MooseNexus sits between a source project and the Moose model that we want to analyze. From source project to versioned model artifact: MooseNexus records the result locally and can publish it to a shared artifact registry. A build starts with two pieces of information: the directory containing the",
+      "date": "2026-10-21"
+    }
+  ]
+}

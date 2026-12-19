@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.crossjoin.co.uk/feed/",
+  "posts": [
+    {
+      "link": "https://blog.crossjoin.co.uk/2026/12/13/the-impact-of-value-filter-behavior-on-performance-in-power-bi-directquery-semantic-models/",
+      "title": "The Impact Of Value Filter Behavior On Performance In Power BI DirectQuery Semantic Models",
+      "description": "The Value Filter Behavior property was introduced in Power BI semantic models a year ago. You can find the docs here and as you would expect, Marco and Alberto have an excellent article on it here explaining its impact on the output of DAX queries that I suggest you read. The article and the concepts its describes are quite complex but as Marco and Alberto rightly say, all you really need to understand is that the new setting of Independent for this property is the one you should use because it returns more intuitive results. Recently, though, I found it that it can also have an impact on the performance of DirectQuery semantic models too (thanks Ethan Wang for this information). Let’s see an example of this. Using a simple DirectQuery semantic model built from the Contoso sample database and using SQL Server as a source: …and the following two measures: Sales Amount = SUM ( FactOnlineSales [ SalesAmount ] ) Sales Amount Full Year = CALCULATE ( [ Sales Amount ] , REMOVEFILTERS ( ' DimD",
+      "date": "2026-12-13",
+      "topics": [
+        "sql"
+      ]
+    },
+    {
+      "link": "https://blog.crossjoin.co.uk/2026/12/06/first-thoughts-on-best-practices-for-combining-fabric-semantic-views/",
+      "title": "First Thoughts On Best Practices For Combining Fabric Semantic Views",
+      "description": "My post from two weeks ago on combining semantic views generated a lot of interest and made me start thinking about what the best practices for this are. It also raised an important question: if you want to combine two semantic views that share one or more common datasets (ie tables), how do you handle the problem that a semantic view can’t contain duplicate dataset definitions? I don’t have all the answers but I thought I would write a follow-up blog post showing a different way of organising and combining semantic views to solve the same scenario I described in that first blog post and mention some things I did differently which might turn out to be best practices. Let’s start with the SalesSemanticViewLH lakehouse which, if you remember, contains three tables: the Sales fact table and the Employee and Product dimension tables. In that first post I put these tables in the dbo schema in the lakehouse which, apart from being lazy, also led to some confusion on my part when I ran into t",
+      "date": "2026-12-06",
+      "topics": [
+        "semantic-web"
+      ]
+    },
+    {
+      "link": "https://blog.crossjoin.co.uk/2026/11/29/handling-errors-action-sequences-in-dataflows-gen2/",
+      "title": "Handling Errors Action Sequences In Dataflows Gen2",
+      "description": "Following on from my post two weeks ago about report bursting in Dataflows Gen2 , I’ve learned something new about action sequences in M (thanks to Curt Hagenlocher for this, although it is mentioned in Ben Gribaudo’s post on actions) which deserves its own post. Let’s take the first example I gave in that previous post showing how to send two emails using M in a Dataflow Gen2: let FirstEmail = AlertAction.Send( MicrosoftOutlook.Actions(), [ To = {\"chris@someemail.com\"}, Subject = \"Email 1\", Body = \"This is the first email\" ] ), SecondEmail = AlertAction.Send( MicrosoftOutlook.Actions(), [ To = {\"helen@someemail.com\"}, Subject = \"Email 2\", Body = \"This is the second email\" ] ), CreateSequence = Action.Sequence( {FirstEmail, SecondEmail} ) in CreateSequence This works, but what if the first email address in this sequence is invalid? I replaced the email on line 5 of the code snippet above with some text that is not an email address: To = {\"abcdef\"}, When I tried to refresh the Dataflow",
+      "date": "2026-11-29",
+      "topics": [
+        "email",
+        "error-handling"
+      ]
+    }
+  ]
+}

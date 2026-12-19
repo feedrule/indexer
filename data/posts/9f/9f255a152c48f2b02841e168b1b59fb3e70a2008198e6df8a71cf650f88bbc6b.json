@@ -1,0 +1,37 @@
+{
+  "url": "https://tobilg.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://tobilg.com/posts/duckdb-polyglot-input-dialects/",
+      "title": "Speaking other SQL dialects to DuckDB with the polyglot extension",
+      "description": "Load the polyglot extension, select a dialect, and DuckDB executes T-SQL, MySQL, PostgreSQL, BigQuery or Snowflake SQL as it is. No function call around the query, no rewrite in the application. In February I introduced polyglot , a Rust library that transpiles SQL between dialects. The DuckDB polyglot extension brings that library into DuckDB. Until now it worked through functions: you passed your SQL as a string to polyglot_transpile() or polyglot_query() , together with the dialect it was written in. Version 0.7.0 removes the string. A connection can now declare an input dialect , and from then on every statement it sends is translated to DuckDB SQL inside DuckDB’s parser and executed right away: INSTALL AND LOAD polyglot FROM community; SET SESSION allow_parser_override_extension = 'strict' ; SET SESSION polyglot_input_dialect = 'tsql' ; SELECT TOP 2 n FROM ( VALUES ( 3 ), ( 1 ), ( 2 )) AS t(n) ORDER BY n; ┌───┐ │ n │ ├───┤ │ 1 │ │ 2 │ └───┘ That’s T-SQL, typed into a DuckDB shell.",
+      "date": "2026-12-06",
+      "topics": [
+        "duckdb",
+        "queries"
+      ]
+    },
+    {
+      "link": "https://tobilg.com/posts/duckdb-custom-extension-hosting/",
+      "title": "Hosting your own signed DuckDB extensions on S3-compatible storage",
+      "description": "DuckDB 2.0 can trust your own signing key. Sign an extension with OpenSSL, put it in a bucket, and install it without -unsigned . Until DuckDB 2.0, hosting your own extension came with a catch. DuckDB only trusted its own keys: one set for core extensions and one for community extensions. If your extension couldn’t go through the community repository , which requires public source code, every client had to start with -unsigned . That switches off signature checks for every extension, not just yours. Version 2.0 adds a third option: custom extension repositories. A repository is a name, a URL prefix and one or more RSA public keys. You sign with your own key, put the files anywhere DuckDB can read, and each client pins your public key once: SET allow_extension_repositories = 'allowed' ; CREATE EXTENSION REPOSITORY my_repo WITH PREFIX 'https://extensions.example.com' USING PUBLIC KEYS '-----BEGIN PUBLIC KEY----- ...' , '-----BEGIN PUBLIC KEY----- ...' ; INSTALL AND LOAD my_ext FROM my_re",
+      "date": "2026-10-30",
+      "topics": [
+        "duckdb",
+        "s3-storage",
+        "tls"
+      ]
+    },
+    {
+      "link": "https://tobilg.com/posts/duckdb-differential-merge/",
+      "title": "Merges for DuckDB branches and snapshots",
+      "description": "differential 1.1 merges branches cell by cell. Conflicts are resolved with a table, schemas can change, and results go back into main , locally or through S3. Since the first post about differential , the answer to “how do I get my branch back into main ?” has been: you don’t, not really. differential_restore can adopt a branch’s entire state, but that throws away everything main did in the meantime. The 1.0 post said so plainly in its list of limits: No merge. Branches and conflicts are kept, never merged automatically. And the diff post stopped exactly where a merge would begin. You could see what a branch changed, but bringing those changes back was SQL you had to write yourself. Version 1.1 closes that gap with three-way merges: differential_merge_branch merges two branches. It finds their common base in the recorded history and writes the result to a new branch or back into the target branch, fast-forwarding where it can. differential_merge_snapshots merges three snapshots you pic",
+      "date": "2026-10-27",
+      "topics": [
+        "merging",
+        "duckdb",
+        "data-duplication"
+      ]
+    }
+  ]
+}

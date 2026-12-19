@@ -1,0 +1,34 @@
+{
+  "url": "https://igor.works/feed",
+  "posts": [
+    {
+      "link": "https://igor.works/blog/tabletist-0-9-keyboard-json-groups",
+      "title": "Tabletist 0.9: one part of a JSON value, and keys you can see",
+      "description": "Tabletist 0.9.0 is out. Tabletist is a database client for PostgreSQL, MySQL and MariaDB, SQLite and BigQuery, and for CSV, Parquet and JSON files. It is written in Rust and runs on Linux, macOS and Windows. This release is about the keyboard and the row panel: JSON values you can take apart, and keys you no longer have to remember. One part of a JSON value A JSON column rarely holds one thing. To get at plan.seats in a settings document, you used to copy the whole value and dig through it somewhere else, then write the expression that reads it by hand. Now right-click a line of the JSON tree in the row panel. Copy value copies that part alone: a string without its quotes, anything else exactly as the database stored it. Copy path copies an expression you can paste straight into a query, written the way your database reads it: Database A value An object or array PostgreSQL meta->'a'->>'b' meta->'a' MySQL, SQLite meta->>'$.a.b' meta->'$.a' MariaDB, BigQuery JSON_VALUE(meta, '$.a.b') JSO",
+      "date": "2026-12-01",
+      "topics": [
+        "json"
+      ]
+    },
+    {
+      "link": "https://igor.works/blog/tabletist-0-8-files-languages-groups",
+      "title": "Tabletist 0.8: your CSV and Parquet files, joined to your database",
+      "description": "Tabletist 0.8.0 is out. Tabletist is a database client for PostgreSQL, MySQL and MariaDB, SQLite and BigQuery. It is written in Rust and runs on Linux, macOS and Windows. This release adds a new connection type for data files, two interface languages, and connection groups. A folder of files is a database now Exports pile up: a CSV here, a Parquet file there. To read one next to the data in your database, you used to import it somewhere first. The new connection type, Files, takes a folder or a list of files, and each file becomes a table. A CSV file joined to the orders table of a PostgreSQL database It reads CSV, TSV, Parquet, JSON, NDJSON and Excel files (the first sheet only). A .duckdb file becomes a schema with its own tables. DuckDB does the reading inside Tabletist, so nothing is uploaded and there is no server to run. The grid with its filters and sorting, Structure, the SQL editor, History, Export, Copy as and agents all work on these tables as on any other connection. A File",
+      "date": "2026-11-29",
+      "topics": [
+        "parquet",
+        "sqlite",
+        "csv"
+      ]
+    },
+    {
+      "link": "https://igor.works/blog/how-tabletist-is-built-a-native-database-client-in-rust-and-egui",
+      "title": "How Tabletist is built: a native database client in Rust and egui",
+      "description": "Tabletist is a database client for PostgreSQL, MySQL, SQLite and BigQuery. It is written in Rust on egui, and it runs on Linux, macOS and Windows. This post is about how it is built: the rules the compiler holds for me, the rules tests hold by reading the source, how I test a GUI without a screen, and where the code is still only as good as review. Everything quoted here is real code from the repository, linked at the commit it came from. Why native, and what it costs When I moved to Omarchy, a Hyprland setup where everything is driven from the keyboard and follows one theme, no database client felt at home there. I wanted a client that looks like the rest of my desktop on Omarchy, and like a Mac app on my Mac. So I built one on egui, an immediate-mode GUI library for Rust, through eframe, its app framework. There is no browser inside. One codebase builds a binary for each of the three systems, and the window is drawn with OpenGL: Cargo.toml, lines 50 to 55 # The whole UI. glow keeps t",
+      "date": "2026-11-17",
+      "topics": [
+        "rust"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://bythyag.bearblog.dev/feed/",
+  "posts": [
+    {
+      "link": "https://bythyag.bearblog.dev/removing-the-balancers-part-2-fixed-routing-smart-groups-and-why-the-optimiser-decides/",
+      "title": "removing the balancers part 2 - fixed routing, smart groups and why the optimiser decides",
+      "description": "abstract in part 1 [18] we started a small moe nanogpt from a router built out of the data (k-means on hidden states) and trained it with no load balancer. in this part we go one level lower - we build the router straight from character counts in the text, before any training. this \"count routing\" needs no warm-up, no balancer and never has a dead expert. under adamw it beats every k-means start (1.834 vs 1.880, 3 seeds) but loses to plain random hash routing (1.818). under muon the order flips: count beats hash on 2 of 3 seeds (1.636 vs 1.644). against standard learned routers under muon it still trails by 0.02-0.04 (one seed). so no new sota :p - but it looks like the best routing depends on the optimiser . 1. introduction part 1's router came from the data, but it had two problems: it needs a dense warm-up , because the router is built from a trained model's hidden states. experts still die. without a balancer, 4-8 experts per run ended up below 3% of tokens. so the question for par",
+      "date": "2026-12-10",
+      "topics": [
+        "mixture-of-experts"
+      ]
+    },
+    {
+      "link": "https://bythyag.bearblog.dev/removing-the-balancers-training-nanogpt-2-in-moe/",
+      "title": "removing the balancers - training nanogpt-2 in moe",
+      "description": "Abstract Every mixture-of-experts (MoE) model ships with a load balancer. The idea of load balancer is to prevent dead experts - a condition where a few experts take most of the tokens and the rest go idle. In this blogpost we ask whether the balancer is really needed if the router simply starts in the right place? Here we tried to upcycle nanoGPT's small GPT-2 style model on character-level Tiny Shakespeare into an 8-expert MoE and start its router from the structure of the model's own hidden states - using k-means, and a split that finds groups without being told how many. With no balancer at all, the data-started router reaches a validation loss of 1.888 and it beats the standard moe training recipe - random initialisation + DeepSeek's loss-free balancer which resulted in 1.912 on all three seeds, beats our dense model benchmark 1.905 and lands close to nanoGPT's published dense result (1.88). The only drawback was a few experts still got idle. 1. Introduction An MoE layer replaces",
+      "date": "2026-10-24",
+      "topics": [
+        "mixture-of-experts",
+        "llms",
+        "open-source-ai"
+      ]
+    },
+    {
+      "link": "https://bythyag.bearblog.dev/can-llm-agents-bluff-their-way-to-a-win-at-poker/",
+      "title": "Can LLM Agents bluff their way to a win at poker?",
+      "description": "Abstract We made Claude Haiku, Sonnet and Opus play No-Limit Texas Hold'em against each other for play money and tracked every bluff. The short answer is yes, they bluff, and most of their bluffs take the pot. However, the bluffs mostly work because every player at the table folds too often, not because the models read each other well. Once card luck is removed with duplicate dealing, no Claude model is clearly better than another. The most interesting result is about disposition rather than skill: Opus almost never bluffs on its own, but when the prompt asks it to bluff in balance, it bluffs about 4.6× more often and none of those bluffs get caught. Claude models also stay almost completely silent at the table, while DeepSeek V4 Flash talks without being asked. 1. Introduction Poker is a nice test for language model agents because the game rewards a specific kind of deception. Bluffing is not lying about the rules of the world. It is betting as if you hold a strong hand when you don't",
+      "date": "2026-10-16",
+      "topics": [
+        "llms"
+      ]
+    }
+  ]
+}

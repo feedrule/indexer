@@ -1,0 +1,33 @@
+{
+  "url": "https://tomk32.de/feed.xml",
+  "posts": [
+    {
+      "link": "https://tomk32.de/2026/11/20/bitbucket-pipeline-rubocop-cache.html",
+      "title": "RuboCop caching and cache misses in a Bitbucket pipeline",
+      "description": "Don’t you love a fast, smooth-running, and reliable CI? I do too. On our Ruby on Rails backend we run RuboCop and of course we had it running with cache because no CI should waste minutes on something that only affects the few files from the last commit. We had it set up nicely, it ran fast – after a few days it didn’t – then it did again. Let’s walk through the quirks and pitfalls of using RuboCop’s cache in a Bitbucket pipeline and what can cause cache misses. First of all, caches live for just seven days in Bitbucket’s pipeline. After that, they are deleted. You’ll notice the Cache \"rubocop: rubocop_cache\": Not found message in the Build setup and the step will create new files that the pipeline will store in cache during the Build teardown . You can manually delete caches via the pipeline list view. Now the thing with RuboCop – which you can try to figure out from their docs on Cache Validity – is that the cache creates subdirectories named after RuboCop’s current config signature.",
+      "date": "2026-11-20",
+      "topics": [
+        "caching"
+      ]
+    },
+    {
+      "link": "https://tomk32.de/2024/12/08/bash-script-to-switch-pulseaudio-sinks.html",
+      "title": "Bash script to switch Pulseaudio sinks",
+      "description": "Who doesn’t love using the keyboard even for simple things like switching the output (or sink as pulseaudio calls it) for you audio? My setup is a set of external speakers, a monitor with rather bad speakers and plugged into the monitor at all time my headphones. That makes three sinks which makes my script a bit more complicated than a simple toggle to the other (i.e. IDLE sink) would be. The obvious other use-case for this script is one systems where you don’t have a display. #!/bin/env sh # get the names and give each a number sinks = ` pactl list sinks | grep Name | grep -n Name ` # echo with \" to get the newlins properly and find which we currently use current_sink_number = ` echo \" $sinks \" | grep \" \\$ (pactl get-default-sink)\" | cut -d : -f 1 ` # modulo on current sink + 1 new_sink_number = $(( ( $current_sink_number % ` echo \" $sinks \" | wc -l ` ) + 1 )) # find id of the next sink new_sink = ` echo \" $sinks \" | sed -En \"/ $new_sink_number :/ s/.*Name: (.*)/ \\1 /p;\" ` pactl set-",
+      "date": "2024-12-08",
+      "topics": [
+        "shell-scripting",
+        "speakers"
+      ]
+    },
+    {
+      "link": "https://tomk32.de/2023/09/12/bitbucket-pipeline-with-elasticsearch.html",
+      "title": "Bitbucket pipeline with an elasticsearch server",
+      "description": "This week I’m setting up a bitbucket pipeline for a Ruby on Rails app that uses a few services, among them elastic search. Now starting that service throws up an error as elasticsearch servers are social animals and really like to connect to other elasticsearch servers and you’ll see this erro in the log/tab for the elasticsearch server: the default discovery settings are unsuitable for production use; at least one of [discovery.seed_hosts, discovery.seed_providers, cluster.initial_master_nodes] must be configured The error doesn’t provide the answer or rather configuration you need as it is discovery.type=single-node what you want to use. I also use that option in the docker-compose.yml for local development on that app. Simple you think, just add this to the bitbucket-pipelines.yml ? Not quite because if you do this is the error you get from bitbucket pipelines and on top of that, bitbucket’s own validator is just fine with it. Yeah, I guess there’s two different pieces of code for t",
+      "date": "2023-09-12",
+      "topics": [
+        "aws"
+      ]
+    }
+  ]
+}

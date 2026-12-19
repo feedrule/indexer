@@ -1,0 +1,33 @@
+{
+  "url": "https://collinsmuriuki.xyz/feed.xml",
+  "posts": [
+    {
+      "link": "https://collinsmuriuki.xyz/how-the-odnelazm-ingest-pipeline-works/",
+      "title": "How the msingi-ingest pipeline works",
+      "description": "Bunge Hub is currently in preview. It exposes Kenya’s parliamentary record as structured, searchable data; every bill, debate, and member contribution from the 13th Parliament. This post walks through the pipeline that builds and maintains the database behind it. The pipeline lives in msingi-ingest (formerly known as odnelazm-ingest ), a Rust crate that handles scraping, extraction, storage, and AI enrichment. The source Kenya’s Hansard is published through mzalendo.com as structured HTML. Each sitting is a flat document of sections, subsections, and contributions with speaker names. The msingi core library parses these into typed Rust structs. msingi-ingest takes those structs and writes them to PostgreSQL. The pipeline Everything runs through IngestPipeline , which is generic over any DataStore implementation. It holds a scraper, an optional embedder, an optional summarizer, and an optional metrics sink. pub struct IngestPipeline < S : DataStore > { scraper : HansardScraper , store :",
+      "date": "2026-05-19",
+      "topics": [
+        "data-pipelines"
+      ]
+    },
+    {
+      "link": "https://collinsmuriuki.xyz/from-bunge-bits-to-bunge-hub/",
+      "title": "From Bunge Bits to Bunge Hub: building Kenya’s parliamentary data layer",
+      "description": "This is a story about a problem I kept coming back to, two failed starts, one pivot that changed everything, and a project that is finally built to last. Where it started: Bunge Bits Bunge Bits started from a simple observation. The Kenyan Parliament livestreams its sittings on YouTube. Those recordings are publicly available. And yet there was no good way to search what was said, track a specific member’s contributions, or follow a bill through its debates without sitting through hours of video. The idea was straightforward: transcribe the recordings using AI, summarize the content, and surface it in a searchable interface. I built a pipeline that pulled YouTube livestreams, ran them through a speech-to-text model, then used an LLM to generate summaries of what was discussed. It worked, technically. The transcripts were readable, the summaries were useful, and a few people in civic and policy circles found it genuinely helpful. Then the bills arrived. Cloud LLMs are expensive at scale",
+      "date": "2026-05-14",
+      "topics": [
+        "ministers"
+      ]
+    },
+    {
+      "link": "https://collinsmuriuki.xyz/building-the-library-of-babel-in-go/",
+      "title": "Building the Library of Babel in Go",
+      "description": "Most of my Go experience before this project was through IaC with Pulumi. Useful work, but it barely scratches the surface of the language. I have been writing Rust for a while, and I found Go’s concurrency model genuinely odd at first. Channels and goroutines felt strange coming from Rust’s ownership model. The syntax took getting used to too. But the more I used it, the more it grew on me. Go is not trying to be Rust. It is simpler, more opinionated, and that simplicity turns out to be a feature. This project was an excuse to go deeper. The Library of Babel The Library of Babel is a short story by Jorge Luis Borges. The premise is a library that contains every possible 410-page book. Not just the books that have been written, but every combination of characters that could exist. Your biography, before you have lived it. This documentation. Complete nonsense. Every text, in every order, somewhere on a shelf. Jonathan Basile built a working web implementation of this. A few months ago,",
+      "date": "2025-12-18",
+      "topics": [
+        "golang",
+        "rust"
+      ]
+    }
+  ]
+}

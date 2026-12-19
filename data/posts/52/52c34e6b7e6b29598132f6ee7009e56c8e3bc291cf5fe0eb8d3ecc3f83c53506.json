@@ -1,0 +1,23 @@
+{
+  "url": "https://independence.blinkenshell.org/blog/feed/",
+  "posts": [
+    {
+      "link": "https://independence.blinkenshell.org/blog/2026/02/01/webpage-migration-from-wiki-to-markdown/",
+      "title": "Webpage migration, from wiki to markdown",
+      "description": "The Blinkenshell.org main website has been running MoinMoin wiki software since the start all the way back in 2006 . MoinMoin wiki software worked out very well for the site and it was popular among open source projects around the that time, but unfortunately it has not been maintained for a while. I’ve been looking for a replacement to run for some time, and I started out looking at other wiki projects since I like the idea of user/community contributed changes. I couldn’t decide on any clear choice for easy migration and simple ongoing maintenance, even if there are a few interesting choices. For example the FreeBSD project been thinking about migrating it’s MoinMoin wiki to Dokuwiki or mediawiki it seems. After some consideration I’ve decided on a slightly different approach of using markdown formatted text files in a git repository to generate the web page instead of a classic wiki. This still lets users send in suggestions for new or updated content through forks and pull-requests",
+      "date": "2026-02-01"
+    },
+    {
+      "link": "https://independence.blinkenshell.org/blog/2023/07/28/replacing-software-raid1-boot-drives-with-uefi/",
+      "title": "Replacing software RAID1 boot drives with UEFI",
+      "description": "I replaced both of the drives in my RAID1 boot array on a Ubuntu server yesterday and had some struggles so I thought I would write down my experience both for my future self and any others who needs to do something similar. I think my main problem was following a guide that was not for UEFI setups So, my setup is two NVMe drives on nvme0n1 and nvme1n1. Both drives have the same partition table: UEFI 512M md0 / boot 1G md1 / LVM <rest of disk> Before starting, check that all disks are online: # cat /proc/mdstat Personalities : [raid1] [linear] [multipath] [raid0] [raid6] [raid5] [raid4] [raid10] md1 : active raid1 nvme1n1p3[2] nvme0n1p3[3] x blocks super 1.2 [2/2] [ UU ] bitmap: 3/7 pages [12KB], xKB chunk md0 : active raid1 nvme0n1p2[3] nvme1n1p2[2] x blocks super 1.2 [2/2] [ UU ] So it should say [UU] and not [U_] or something else. In my case I also did smartctl -ia /dev/nvme0 to write down serial numbers etc to know which physical disk to replace in the box. Next up is to save a co",
+      "date": "2023-07-28"
+    },
+    {
+      "link": "https://independence.blinkenshell.org/blog/2022/12/15/december-updates-infra-and-vouching/",
+      "title": "December updates, infra and vouching",
+      "description": "I haven’t been posting in a while so I thought it was time to write about some small little things I’ve been working in the last week or so. When I haven’t logged in to some servers for a while it can be hard to remember exactly how everything is connected, so I finally took the time and set up an instance of NetBox to keep inventory of both Blinkenshell stuff and my home network. I’ve heard about NetBox from colleagues in the business for a while but never used it, and now that I have I think it’s a pretty neat system and it seems to have a lot of support in the community regarding plugins etc. It took several hours to manually put in so far 30+ virtual machines plus some physical devices and then lots of IP addresses, prefixes, ASNs, VLANs and connections in there but I hope it will be worth it! I also set up CheckMK monitoring in addition to the nagios that already exists but is mostly used for monitoring as an external viewer from the outside. CheckMK has many detailed checks and g",
+      "date": "2022-12-15"
+    }
+  ]
+}

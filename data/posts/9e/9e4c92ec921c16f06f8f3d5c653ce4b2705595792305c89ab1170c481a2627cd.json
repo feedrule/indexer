@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.michal-atlas.cz/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.michal-atlas.cz/posts/advent-2026/",
+      "title": "Advent of Code 2026",
+      "description": "Day #01 🔗 import Data.List ( sortOn ) import Data.Map qualified as Map main :: IO ( ) main = interact ( show . product . map fst . take 3 . reverse -- comment out for Part 2 . sortOn snd . Map. toList . Map. fromListWith ( + ) . fmap ( ( , 1 ) . ( read @ Integer ) ) . lines ) ( let* ((input ( uiop :read-file-forms \" input \" )) (bag ( reduce ( serapeum :op ( fset :with _ _)) input :initial-value ( fset :empty-bag)))) ( let ((buffer ( make-array 4 :initial-element ( cons nil 0 )))) ( fset :do-bag-pairs (num cnt bag) ( setf ( aref buffer 0 ) ( cons num cnt)) ( sort buffer #' < :key #' cdr )) ( reduce #' * buffer :key #' car :start 1 ))) let inherit ( lib . lists ) filter map foldl' sort take groupBy length ; inherit ( lib . strings ) toInt splitString getName readFile ; inherit ( lib . attrsets ) attrsToList ; inherit ( lib . trivial ) mul ; in readFile ./input1.txt |> splitString \" \\n \" |> filter ( x : x != \" \" ) |> groupBy ( i : i ) |> attrsToList |> sort ( x : y : length x . value > le",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://blog.michal-atlas.cz/posts/traits-spas/",
+      "title": "Why C++ is compile-time duck-typed (Templates vs. Traits)",
+      "description": "template < typename T > bool is_eq ( T a , T b ) { return a == b ; } template < typename T > T sum ( T a , T b ) { return a + b ; } Let’s start by just writing these down in our codebase. C++: template is not instantiated so it compiles. Rust: generic is verified for correctness by itself so we get an error: error[E0369]: binary operation `==` cannot be applied to type `T` --> foo.rs:2:14 | 2 | return a == b; | - ^^ - T | | | T | help: consider restricting type parameter `T` with trait `PartialEq` | 1 | fn is_eq<T: std::cmp::PartialEq>(a: T, b: T) -> bool { | +++++++++++++++++++++ I cannot apply anything to the type T unless it is constrained to have that property. Same with the addition case: error[E0369]: cannot add `T` to `T` --> foo.rs:6:14 | 6 | return a + b; | - ^ - T | | | T | help: consider restricting type parameter `T` with trait `Add` | 5 | fn sum<T: std::ops::Add<Output = T>>(a: T, b: T) -> T { | +++++++++++++++++++++++++++ Since the body can be applied to all types that sa",
+      "date": "2026-12-01"
+    },
+    {
+      "link": "https://blog.michal-atlas.cz/programs/hackles/",
+      "title": "Hackles Viewer",
+      "description": "Hackles was an internet comic that was around from 2001-03-31 to 2004-01-15 on [hackles.org]. I am not linking to it, as sometime after 2024 the domain expired and was taken by someone else. I love the comic, many of my friends do to, and I want there to be a place to read it that doesn’t hammer archive.org. As the original authors seemed to be okay with linking ( hackles.org/promote ), even encouraging mirrors, I give you the following.",
+      "date": "2026-11-21"
+    }
+  ]
+}

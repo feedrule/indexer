@@ -1,0 +1,23 @@
+{
+  "url": "https://www.tylerromero.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://tylerromero.com/posts/2026-10-off-policy-rl/",
+      "title": "Off-Policy RL for LLMs, Explained Visually",
+      "description": "Part 1 derived the policy gradient for language models. ⊕ A cartoon of on-policy training. The sampler is the trainer, so training heads straight for high reward. It ended by describing the on-policy assumption , which says that the model generating the completions is the exact one we differentiate during training. That assumption rarely holds in practice. This post covers what happens when training goes off-policy, and the two main ways to correct for it: importance sampling and score centering . Recap Part 1 ended by looking at the policy gradient one token at a time. At a given position in the completion, each possible next token v v v has a probability p v p_v p v and a score s v = ∇ θ log p v s_v = \\nabla_\\theta \\log p_v s v = ∇ θ lo g p v . The sampled token y t y_t y t contributes R s y t R \\, s_{y_t} R s y t to the policy gradient, where R R R is the completion’s reward. The key fact from part 1 is that the score has zero mean when the token is sampled from p p p : E y t ∼ p [",
+      "date": "2026-10-25"
+    },
+    {
+      "link": "https://tylerromero.com/posts/2026-09-policy-gradient/",
+      "title": "Policy Gradient for LLMs, Explained Visually",
+      "description": "Most RL algorithms used to train language models, from PPO to GRPO, are elaborations of one idea: the policy gradient. This post derives it from scratch for an LLM solving a problem with a checkable answer. It follows one prompt, “What is 17 × 24?”, from next-token probabilities to the gradient that makes correct answers more likely. Language models as policies Given a prompt x x x , a language model generates a completion y = ( y 1 , … , y T ) y = (y_1, \\dots, y_T) y = ( y 1 , … , y T ) one token at a time. In RL terms, the model is a policy : at each step it looks at the prefix it has produced so far and outputs a distribution over the next token, from which one token is sampled. The probability of the full completion is the product of the per-token probabilities : ⊕ θ \\theta θ is the model’s parameters: its weights, which training adjusts. p θ ( y ∣ x ) = ∏ t = 1 T p θ ( y t ∣ x , y < t ) p_\\theta(y \\mid x) = \\prod_{t=1}^{T} p_\\theta(y_t \\mid x, y_{<t}) p θ ( y ∣ x ) = t = 1 ∏ T p θ",
+      "date": "2026-09-27"
+    },
+    {
+      "link": "https://tylerromero.com/posts/nanogpt-speedrun-worklog/",
+      "title": "NanoGPT Speedrun Worklog",
+      "description": "I saw some really awesome GPT-2 speedrun results from people like Keller Jordan , Fern , Braden Koszarsky , and others. I got a little inspired and decided to see how fast I could train GPT-2 on my own hardware. Technically, the NanoGPT speedrun is to train a neural network to 3.28 validation loss on FineWeb as fast as possible on an 8xH100 node. Keller Jordan maintains a leaderboard here . When I started this experiment on January 16, 2025, the record was 3.14 minutes (!). I had access to 2× RTX 4090 GPUs , so I followed the same rules on my own hardware. Over six iterations, I reduced the training time from 8.13 hours to 2.55 hours . This worklog records the changes that produced that result; the code and run logs are available in the project repository . Results # Description Record time Training Tokens Tokens/Second Date Commit Log 1 Initial baseline 8.13 hours 6.44B 221k 2025/01/16 b3c32f8 here 2.1 Architectural changes 7.51 hours 5.07B 188k 2025/01/18 b7bb93f here 2.2 Muon optimi",
+      "date": "2025-03-08"
+    }
+  ]
+}

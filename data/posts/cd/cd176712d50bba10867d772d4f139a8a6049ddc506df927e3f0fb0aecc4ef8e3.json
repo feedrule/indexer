@@ -1,0 +1,32 @@
+{
+  "url": "https://blog.marcusdenker.de/feed.rss",
+  "posts": [
+    {
+      "link": "https://blog.marcusdenker.de/constant-blocks-and-cull",
+      "title": "Constant Blocks and #cull:",
+      "description": "Back in 2023 I wrote about Constant Blocks in Pharo11 : blocks like [2] or [] are compiled as instances of ConstantBlockClosure, which implement all the #value methods to just return the literal: value ^literal There was one thing missing: #cull:. Look at this: aDictionary at: key ifPresent: [ true ] ifAbsent: [ false ] Both blocks are constant blocks. The [ false ] is evaluated with #value, so that is fast. But the [ true ] is evaluated by Dictionary>>#at:ifPresent:ifAbsent: with #cull:, as the present block can take the value as an argument (or not): self at: key ifPresent: [:v | ^ aPresentBlock cull: v]. The same is true for some other places: #ifEmpty:ifNotEmpty:, #detect:ifFound:ifNone: and exception handlers. The handler block of #onErrorDo: is evaluated with #cull: so that you can write both [ ... ] onErrorDo: [ :ex | ex return: false ] and [ ... ] onErrorDo: [ false ] And the second is a constant block. So what happens when we send #cull: to a ConstantBlockClosure? Up to now, i",
+      "date": "2026-12-17",
+      "topics": [
+        "syntax"
+      ]
+    },
+    {
+      "link": "https://blog.marcusdenker.de/ann-soil-v6-is-released-resident-eval",
+      "title": "[ANN] Soil v6 is released: Resident eval",
+      "description": "We released Soil v6! No migration from v5 is needed, the on-disk format is unchanged. Highlights: Windows support : Soil now runs on Windows, and Windows is officially supported from now on Backup, read-only mode and recovery : improved stream handling, read-only mode now works as intended New visitors and tracking : revamped traversal infrastructure, with a tracking visitor that walks the heap (consistency checks, collecting migratable objects) Residents : the biggest change. Objects that need to outlive a single transaction, plus infrastructure that lets applications extend the database directly More information: Norbert wrote a Blog Post about Residents The detailed v6 changelog on github The announcement on pharo.org Soil on github If you want to see Soil in action, the starter tier of ApptiveGrid is free. Apptivegrid uses Soil to store all the data. See https://www.apptivegrid.de .",
+      "date": "2026-11-21",
+      "topics": [
+        "soil"
+      ]
+    },
+    {
+      "link": "https://blog.marcusdenker.de/ann-soil-v5-is-released",
+      "title": "[ANN] Soil v5 is released!",
+      "description": "We released Soil v5! Norbert wrote a Blog Post with some more infos on what changed Offical Announce page on github If you want to see Soil in action, the starter tier of ApptiveGrid is now free. Apptivegrid uses Soil to store all the data. See https://www.apptivegrid.de .",
+      "date": "2026-07-30",
+      "topics": [
+        "soil"
+      ]
+    }
+  ]
+}

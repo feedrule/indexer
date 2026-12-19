@@ -1,0 +1,30 @@
+{
+  "url": "https://mg-04.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://mg-04.github.io/posts/2026/10/pyvisa",
+      "title": "Peeling a Scope: The Layers of PyVISA",
+      "description": "On This Page 1. The Command: SCPI 2. The Resource: PyVISA’s Class Hierarchy 3. The Backend: '@py' 4. The Session 5. The Transport 6. The OS: Where USB Breaks Debugging by Layer Code: mg-04/PyVISA_bench . Scripts for the scopes, function generator, and power supplies on our bench, controlled from a PYNQ board This line sets channel 4 of a Siglent SDS1104X-E scope to 500 mV/div: osc . write ( 'C4:VDIV 0.5' ) It looks like one function call, but it passes through about six layers before the scope’s front panel changes. Knowing them makes debugging much easier: every “it can’t find my instrument” error lives in exactly one of them. flowchart TD A[\"Your script<br/>osc.write('C4:VDIV 0.5')\"] --> B[\"PyVISA resource<br/>TCPIPInstrument\"] B --> C[\"VISA backend<br/>pyvisa-py ('@py')\"] C --> D[\"Session<br/>TCPIPInstrVxi11 / USBInstrSession\"] D --> E[\"Transport<br/>VXI-11 over TCP / USBTMC over libusb\"] E --> F[\"OS<br/>network stack / USB device node\"] F --> G[\"Instrument<br/>SCPI parser\"] 1. The",
+      "date": "2026-10-17",
+      "topics": [
+        "python"
+      ]
+    },
+    {
+      "link": "https://mg-04.github.io/posts/2026/10/elmore",
+      "title": "Elmore Delay Analysis",
+      "description": "On This Page (a) Gate Elmore Delay i. Identify the Switching Paths ii. Develop an RC Model iii. Find and Compute Relevant RC Values iv. Compute the Elmore Delay (b) Wire Elmore Delay Recitation 01: Elmore Delay Analysis The 18-4/622 Staff Recitation Notes, Fall 2026 (a) Gate Elmore Delay The following problem was taken from the 18-4/622 F25 Midterm Exam i. Identify the Switching Paths To calculate RC delay, we first identify which transistors are actively turned on during the switching event to form the charging and discharging paths: Initial state : A = 0, F = 1, B = 0, X = 0, G = 0 After transition : A → 1, F → 0 pulls down to GND through M1 X → 1 pulls up to VDD through M2 G → 1 pulls up to VDD through M2 and M3 What if M2 and M3 inputs are swapped? X = 1 throughout the transition. All parasitic caps at X will not draw switching current and will not be part of the delay ii. Develop an RC Model Recall the switched-RC model of a transistor: \\(R_{drive}\\) is the resistance of the semic",
+      "date": "2026-10-13",
+      "topics": []
+    },
+    {
+      "link": "https://mg-04.github.io/posts/2026/05/sr",
+      "title": "Simon’s Rock: Now & Then",
+      "description": "After graduation, move-out, and commencement, I was grateful for the chance to return to Simon’s Rock and attend the ceremony. This article is more compatible on desktop The ceremony itself was rather uninteresting, but watching former new students graduate felt both familiar and strange; familiar in how their names unlocked frozen memories; yet strange and haunting in how much time had passed. Friends scattered by time. I was left standing there alone, in a place that's no longer my campus, surrounded by a crowd that no longer felt like my peers. I no longer belong here. Then came the tirade from the provost, on how they \"acquired\" our school, only to kill it by their own hands. Bullshit. Total bullshit. They may still call it \"early college\" and slap the name \"Simon's Rock\", but everything is gone: the students, the faculty, the curriculum, and the spirit. My mind kept drifting back to my AA commencement, the cheers, the laughter, the sunlight. But here we are, standing on a damp, mu",
+      "date": "2026-05-22",
+      "topics": [
+        "schools"
+      ]
+    }
+  ]
+}

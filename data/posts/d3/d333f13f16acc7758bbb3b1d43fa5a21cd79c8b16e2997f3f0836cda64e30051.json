@@ -1,0 +1,35 @@
+{
+  "url": "https://msg.samsonov.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://msg.samsonov.io/2026-12-17-self-healing-loop-from-issue-to-pr/",
+      "title": "Self-Healing Loop: From Support Email to Pull Request",
+      "description": "I maintain a small Rails app that extracts articles from web pages and sends them to Kindle. Sometimes users write to support because an image did not load or a site menu got into the extracted text. Even a small fix means switching to another project. It is almost 2027. In a perfect world, an agent would just open the email, fix the bug, and prepare a PR: In the real world, this lasts until the first spam email — imagine the PR the agent would open for an SEO offer. Even if we ignore spam, not every message is about the parser. So we put a classifier in front that passes only article-extraction bugs. Yellow shows LLM calls, gray shows inputs and outputs. Independent acceptance criteria If the agent chooses its own acceptance criteria, it can change them to match its patch. So the criteria ( expectations ) are created independently before the agent starts — and the same criteria show whether the bug reproduces. The system extracts the article from the link in the email. Then a separate",
+      "date": "2026-12-17",
+      "topics": [
+        "spam"
+      ]
+    },
+    {
+      "link": "https://msg.samsonov.io/2026-12-11-sse-vs-action-cable-for-llm-streaming-in-rails/",
+      "title": "SSE vs. Action Cable for LLM Streaming in Rails",
+      "description": "In the OpenAI and Anthropic streaming APIs, the model’s response arrives as Server-Sent Events: the server holds an HTTP response open and writes text chunks to it. The Vercel AI SDK and FastAPI streaming examples use the same format. Rails apps usually do it differently: generation runs in an Active Job, and chunks reach the browser over Action Cable. The chat that RubyLLM generates works this way. In this post I compare the two approaches: why Rails apps usually stream over Action Cable, what happens to chunk order, how to serve SSE from a Rails app without holding a Puma thread per stream, and what each option costs in CPU and memory under the same load. Why Rails streams over WebSocket The built-in way to stream a response in Rails, ActionController::Live , holds a Puma thread for the entire stream, and an LLM response takes tens of seconds to write. So you cannot have more concurrent streams than threads in the pool. Action Cable avoids this. When it receives a WebSocket upgrade r",
+      "date": "2026-12-11",
+      "topics": [
+        "ruby-on-rails",
+        "webhooks-websockets"
+      ]
+    },
+    {
+      "link": "https://msg.samsonov.io/2026-12-10-a-second-way-breeds-a-third/",
+      "title": "A Second Way Breeds a Third",
+      "description": "A year ago, a popular idea was that with agents, technical debt had entered a zero-interest-rate era : cleaning up code now costs almost nothing, so there is no need to fear debt. Around the same time, token-maxxing came into fashion. Both ideas pushed people to try more and to take on work they would not have touched before. In recent months I feel the conversation has changed: everyone is talking about code quality again. Models did get smarter, as promised, but that alone is not enough to get rid of debt. Refactoring really did get cheaper, but it does not happen on its own. It needs the attention of someone who cares. And debt has never stood still: it grew with every commit, and with agents it grows faster. There are several reasons code gets worse with agents: agents eagerly chase edge cases nobody asked for; when the task and the plan are not worked out well enough, the agent builds a lot that nobody needs; agents love comments, though whether comments are needed is still up for",
+      "date": "2026-12-10",
+      "topics": [
+        "technical-debt",
+        "programming",
+        "debt"
+      ]
+    }
+  ]
+}

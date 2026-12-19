@@ -1,0 +1,33 @@
+{
+  "url": "https://www.mikestreety.co.uk/rss.xml",
+  "posts": [
+    {
+      "link": "https://www.mikestreety.co.uk/blog/changing-a-gitlab-ci-job-image-based-on-a-previous-job/",
+      "title": "Changing a Gitlab CI job image based on a previous job",
+      "description": "We wanted to determine the image for a job which runs as part of a pipeline off a value calculated in an earlier job. We have a shared CI library at Liquid Light which includes jobs for running Playwright tests. This has a pinned image in the CI library but the local versions of Playwright installed in a project could differ. If they didn't match, the CI spent about 45 seconds downloading the relevant browsers before running the job. The fix was to let each project's pipeline choose its own image. It turns out an earlier job can set the image for a later one, and it only takes a few lines. 1. WORK OUT THE VALUE IN AN EARLY JOB install:npm already runs early and has node_modules to hand, so it reads the installed Playwright version and writes it to a dotenv artifact report: .install:npm: script: - npm install $NPM_INSTALL_FLAGS # Pass the project's Playwright version to later jobs, so they run on the image with the matching browsers already installed - | if [ -f node_modules/@playwright",
+      "date": "2026-12-14",
+      "topics": [
+        "pipelines"
+      ]
+    },
+    {
+      "link": "https://www.mikestreety.co.uk/blog/testing-your-site-with-steeplejack/",
+      "title": "Testing your site with Steeplejack",
+      "description": "I've always had a bit of a thing for security, SEO, performance and all the tools that promise to make your site better. Whenever a new one popped up in my feed, I'd immediately throw my website at it and try to chase the best score (I'm aware this says more about me than the tools). The trouble was, none of them ever quite did what I wanted. They were either built by bigger companies as a shop window for their suite of enterprise tooling, too narrowly focused on one area, or so vague with their feedback that it was hard to know what to actually do with it. So, as developers are prone to do, I decided to build my own: Steeplejack [https://steeplejack.app/]. Steeplejack runs a whole host of existing tools, along with several checks of its own, and combines the results into one report. You could run all of these tools individually, but realistically nobody does - and certainly not on a regular basis. Not only does Steeplejack run them for you, it tells you what the problem is and (more i",
+      "date": "2026-12-03",
+      "topics": [
+        "websites",
+        "rss"
+      ]
+    },
+    {
+      "link": "https://www.mikestreety.co.uk/blog/rolling-out-a-self-hosted-infisical/",
+      "title": "Rolling out a self-hosted Infisical",
+      "description": "Back in July I compared Bitwarden Secrets Manager to Infisical [https://www.mikestreety.co.uk/blog/comparing-bitwarden-secrets-manager-to-infisical/]. Since then we've been running a self-hosted version of Infisical which, after a bit of setup, has been quietly providing our secrets ever since. Before committing to anything, we had a couple of requirements for whatever secrets manager we picked: * It shouldn't add mountains of setup or extra commands for our developers * Client servers shouldn't need anything installing for us to use it Infisical ticked both boxes. Locally, it's one extra word in front of a command developers already run, and for production, GitLab CI generates the .env file and drops it on the server, so there's nothing for the client's server to install or know about. USING INFISICAL Each project has a .infisical.yaml (or .infisical.json) file containing the Infisical project ID it's associated with. To start DDEV with the secrets loaded, our developers run: infisica",
+      "date": "2026-10-27",
+      "topics": [
+        "secrets-management"
+      ]
+    }
+  ]
+}

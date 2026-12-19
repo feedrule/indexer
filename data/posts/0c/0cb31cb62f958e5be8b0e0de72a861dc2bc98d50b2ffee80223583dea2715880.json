@@ -1,0 +1,23 @@
+{
+  "url": "https://momandpop.network/feed/",
+  "posts": [
+    {
+      "link": "https://momandpop.network/2026/12/03/mikrotik-hap-be3-media-on-capsman-fixing-wi-fi-7-mlo-disconnects-on-mac-and-iphone-disabling-mlo/",
+      "title": "MikroTik hAP be3 Media on CAPsMAN: Fixing Wi-Fi 7/MLO disconnects on Mac and iPhone (Disabling MLO)",
+      "description": "My home’s Wi-Fi is currently MikroTik hAP be3 Media units to replace HPE Instant On. One is unboxed pending an outdoor enclosure. However, by default, after the first connection my M5 Pro MacBook Pro not only disconnects from Wi-Fi, but also Bluetooth where it gets “bricked” for a while until I delete my Wi-Fi configs. There are bugs between Apple’s and MikroTik’s MLO handling. Yes, I don’t expect MikroTik’s Latvian engineers to be able to afford a M5 Pro MacBook Pro when most Americans can’t afford one. But despite that, it’s still a major issue, considering my Pixel 10 Pro (running GrapheneOS) and Asus Zenbook (running Fedora) work with MLO. My iPhone 16e lacks Wi-Fi 6E support, and my mom’s iPhone 16 Pro Max can’t be a testing bed for obvious reasons. To fix this, you’ll have to disable MLO. To do so: /interface wifi provisioning set [find] multi-link-mode=disabled Yes, I don’t really want to disable MLO. And considering how popular Apple products are, having a Wi-Fi 7 feature not w",
+      "date": "2026-12-03"
+    },
+    {
+      "link": "https://momandpop.network/2026/11/29/mikrotik-hap-be3-media-fixing-bridging-to-a-capsman-controller/",
+      "title": "MikroTik hAP be3 Media: Fixing bridging to a CAPsMAN controller",
+      "description": "With the future of HPE Instant On being murky, I purchased a MikroTik hAP be3 Media for use with MikroTik’s CAPsMAN. The reason is because I don’t want to go into a dead end technology. However, a bug in RouterOS’ Wi-Fi 7 means CAPsMAN does not bridge automatically. If you’re using RouterOS, on the hAP be3 Media, hAP be lite or any other MikroTik Wi-Fi 7 device, set the following: /interface wifi cap set mld-datapath= capdp Replace capdp with your MLD datapath bridge name. If you don’t have slave SSIDs, you can also do: /interface wifi cap set mld-static=yes However, mld-static is incompatible with slave SSIDs. Subsequently, reprovision CAPsMAN on the MikroTik Wi-Fi 7 device: /interface wifi capsman remote-cap provision [ find ] This makes a MikroTik Wi-Fi 7 device successfully bridge to a cAP.",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://momandpop.network/2026/11/24/major-hurricane-electric-nyc-to-t-mobile-nyc-routing-issues/",
+      "title": "Major Hurricane Electric NYC to T-Mobile NYC routing issues",
+      "description": "I use Calyx’s Sprout SIM as my main home internet in NYC, which uses T-Mobile towers. I cannot get Fios and T-Mobile’s upload speeds beat Spectrum, while regular T-Mobile home internet has slower downloads. However, since both Calyx and TMHI uses Carrier Grade NAT, I use a VPN to a BuyVM BGP VPS which gives me a public IPv4, while not being filtered as a “proxy”. I technically run the rival Fourplex, but Fourplex doesn’t have the resources to do BGP. However, today there’s a major peering issue: HE.net in NYC is routing NYC packets through Denver, where there’s a lot of packet loss: [admin@CHR] > /tool/traceroute 2607:fb91:3181:4ebf:8e9:30ff:fe9e:6d7b Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV # ADDRESS LOSS SENT LAST AVG BEST WORST STD-DEV 0 2605:6400:10::1 0% 69 0.2ms 5.1 0.1 95.3 17.3 1 2001:470:1:eab::1 0% 69 2.5ms 2.7 0.6 4.2 0.8 2 2001:470:0:71f::1 0% 69 3.9ms 3.4 1.7 5 0.8 3 100% 69 timeout 4 2001:470:e:b::2 23.5% 68 timeout 3.7 1.9 5.6 0.8 5 2001:470:e:60::1",
+      "date": "2026-11-24"
+    }
+  ]
+}

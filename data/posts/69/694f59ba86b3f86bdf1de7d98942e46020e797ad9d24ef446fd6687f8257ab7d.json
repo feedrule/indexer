@@ -1,0 +1,23 @@
+{
+  "url": "https://onurozkan.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://onurozkan.dev/blog-posts/another-synchronization-primitive-for-rust-drivers-srcu/",
+      "title": "Another Synchronization Primitive for Rust Drivers: SRCU",
+      "description": "Another Synchronization Primitive for Rust Drivers: SRCU My Rust abstraction for SRCU (sleepable read-copy update) has now been merged into Linus's tree as part of the latest RCU updates. SRCU is useful when readers need the scalability of RCU but must also be allowed to sleep inside read-side critical sections. This makes it a good fit for drivers with shared state accessed from paths that may sleep. The primary motivation for this work was the GPU reset support I have been implementing for the Arm Mali Tyr driver . A reset must block new hardware access, wait until all ongoing accesses have finished and then give the reset worker exclusive access to the GPU's MMIO registers. We do this through an HwGate that combines a mutex with SRCU. The mutex controls admission while SRCU tracks active hardware users. This lets hardware access paths run concurrently and sleep without holding the mutex for their entire lifetime. The gate owns the MMIO mapping together with the mutex and SRCU domain",
+      "date": "2026-08-24"
+    },
+    {
+      "link": "https://onurozkan.dev/blog-posts/becoming-core-member-rust-for-linux-team/",
+      "title": "Becoming a Core Member of Rust-for-Linux",
+      "description": "Becoming a Core Member of Rust-for-Linux I want to share a small but very meaningful update, I have officially become a core member of Rust-for-Linux in the Linux kernel. Since a year or so I have been working almost exclusively on the kernel, mostly on Tyr driver for Arm Mali GPUs, workqueue and synchronization primitives such as SRCU and wound/wait Mutex. Recently, I was added to the Rust-for-Linux organization on GitHub and added as a reviewer in the main kernel MAINTAINERS entry for this area. Before that, I was also picked as one of the reviewers for synchronization primitives. Linux has been part of my life for more than half of it. It is a privilege to join such a group of talented engineers and to work together on one of the most sophisticated project powering billions of devices worldwide. I am willing to carry this responsibility for a long time and extend it when required. Relevant commits: MAINTAINERS: add Onur Özkan as Rust reviewer MAINTAINERS: Add RUST [SYNC] entry",
+      "date": "2026-06-17"
+    },
+    {
+      "link": "https://onurozkan.dev/blog-posts/the-cost-of-ai-coding-for-open-source-maintainers/",
+      "title": "The Cost of AI Coding for Open-Source Maintainers",
+      "description": "The Cost of AI Coding for Open-Source Maintainers I have been active in open-source development for many years on critical software projects such as the rust compiler, libp2p in the past and linux kernel, mavlink and px4 today. From what I have seen so far, one of the biggest costs of AI-coding is being pushed directly to open-source maintainers, especially the ones maintaining large and popular projects. People often talk about how AI makes contributors faster. Maybe it does. But in open source, that speed usually does not remove work. It transfers it in the worst possible way. The Review Cost The pattern is very common now. Someone writes a prompt, gets some output, makes 1-2 commits and sends the PR right away. But maintainers cannot merge things by magic. Someone has to verify that the change makes sense and is correct, does not introduce regressions, does not break things and is worth for what it's doing. Getting help from AI is not the problem by itself. The problem starts when t",
+      "date": "2026-05-08"
+    }
+  ]
+}

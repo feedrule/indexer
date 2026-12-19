@@ -1,0 +1,23 @@
+{
+  "url": "https://vinnie.work/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.vinnie.work/blog/2026-04-17-purging-snap-forever",
+      "title": "Purging Snap Forever",
+      "description": "I've had a lot of bad experiences with snap. For a time, it drove me to pure Debian. Debian of course has its own issues, especially in regards to hardware support. Therefore I've switched back to Ubuntu, critically WITHOUT snap. The synopsis is: # See the impact before removal. (Know what needs to be replaced.) snap list # Tell snap to remove all the things it manages. snap remove --purge <snap-name> # Stop snap services (and prevent anything from restarting them). systemctl stop snapd systemctl disable snapd systemctl mask snapd systemctl stop snapd.socket systemctl disable snapd.socket systemctl mask snapd.socket # Remove snap from the system (and prevent anything from re-installing). apt purge snapd apt autoremove apt-mark hold snapd My Problems With Snap It doesn't have a conventional way to allow mirroring. From a functionality perspective, I now depend on my ISP and upstream services to install applications. From a security perspective, I can't manually defer or scan for supply",
+      "date": "2026-04-17"
+    },
+    {
+      "link": "https://www.vinnie.work/blog/2026-02-18-firecracker-faster-huh-how-why",
+      "title": "\"Firecracker faster than QEmu!\" Huh? How? Why?",
+      "description": "Recently, I've been reading up on MicroVMs. I've been a long time user of QEMU for its flexibility and open nature. You can run KVM machines with near-native performance as well as emulate completely foreign architectures on an x86 (64-bit) based architecture. Its open source nature also allows developers to tailor feature sets and add new machine configurations within it framework. All good things, right? Apparently this hasn't been good enough for Amazon because they've been developing and maintaining their own hypervisor called Firecracker. It boast fast loading times and security, but I call bullshit on all the review articles because they don't seem to know what is really happening within. What is Firecracker really ? Disclaimer: I'm writing this article based on my \"general knowledge\" of hypervisor technology. Not a thorough set of experiments and results. Virtualization Hardware Around 2005, Intel introduced VT-x (i.e. vmx) that provided hardware assisted virtualization instruct",
+      "date": "2026-02-18"
+    },
+    {
+      "link": "https://www.vinnie.work/blog/2026-02-02-better-do-file",
+      "title": "A Better Do File",
+      "description": "Coming from a strong C/C++ background, I have been a big user of make as a project action manager. Since most of my projects are no longer C/C++, I've migrated away from using make . Instead, I generally will lean in on the ecosystem of the project I am using (e.g. packages.js commands for Javascript/Typescript projects or setup.py for Python projects). For projects that don't have a straight forward project action manager I've established a do file pattern. The do file is always committed along side the project code itself for maximum portability (i.e. binaries are discouraged). You can think of do as a black box action interface that behaves like make : do build do run do deploy In practice, the do script is a BASH script, but I think we can do better... Current Shell Variant The anatomy of my existing boilerplate do is something like the following: #!/bin/sh SCRIPT_DIR=$(dirname $(realpath $0)) usage() { echo \"Possible Targets:\" echo \"- build - build project\" echo \"- start - start s",
+      "date": "2026-02-02"
+    }
+  ]
+}

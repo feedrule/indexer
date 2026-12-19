@@ -1,0 +1,23 @@
+{
+  "url": "https://jfr.im/blog/posts/index.xml",
+  "posts": [
+    {
+      "link": "https://jfr.im/blog/2026/01/selfhosting-git-cgit-and-git-http-backend/",
+      "title": "Selfhosting git with cgit and git-http-backend",
+      "description": "I’ve been self-hosting my git repositories for some time, but I’ve just upgraded them to use git-http-backend. Previously, clones were served by cgit (and before that by gitweb), which both present as a “dumb HTTP transport”. The smart protocol is much faster, though, especially with relatively high latency like my repositories tend to have. Git includes a CGI implementation of this called git-http-backend, and even comes with instructions to use it with Apache. Thankfully that made it pretty simple to translate to nginx… at least, since I already have fcgiwrap set up for cgit. You’ll need cgit, fcgiwrap, xinetd, and nginx. You’ll also have to adapt paths from your setup; mine assumes you’re on Gentoo and store repos under /data/git/git/. /etc/nginx/nginx.conf Add these location blocks. Note that the relative order of these is important. You’ll also want to make sure any other regex blocks which might match them are listed later in the config. location ~ \"^/git/(.*\\.git/objects/[0-9a-f",
+      "date": "2026-01-02"
+    },
+    {
+      "link": "https://jfr.im/blog/2025/09/capitalism-minimizes-efficiency/",
+      "title": "Capitalism",
+      "description": "(Originally written as a response to the video Electricity is About to be Like Housing by Hank Green. Go watch it.) The one true constant of capitalism is not that it moves towards efficiency. That is an outright bald-faced lie. Capitalism grows towards maximum profit extraction (i.e. minimum efficiency). Those capitalists who are willing to behave more badly than the rest (loss lead their competitors out of business, ignore the laws, scalp, fail to deliver the promised product, fail to deliver the promised support for the faulty product, etc.) will make more money, and thus receive more investment, and thus be able to drive more companies out of business and pay more lawyers and PR flacks to keep them out of trouble. This is yet another example of that. In theory, capitalism says that other businesses will come in and offer the same product for a lower price. But that doesn’t end up matching reality. In the real world, when that does happen, it takes time - lots of it. During that tim",
+      "date": "2025-09-05"
+    },
+    {
+      "link": "https://jfr.im/blog/2025/03/recovering-luks-keys/",
+      "title": "Recovering LUKS keys from running system",
+      "description": "The other day, while doing some normal maintenance and removing a few files, I accidentally removed the only copy of a particularly important disk encryption key. I have no backups for most of the data on these drives 1 , and while it would be possible to rebuild most of it, it would take significant effort. To make matters worse, while I theoretically had the drive space available to copy the data off, it would have taken at least 2 drives, multiple days, and I had about 12 hours left before leaving town for a week. I briefly considered two options. First, the key was stored on an ext4 filesystem, and there are easy-to-use tools available which will attempt to recover recently deleted files from such a filesystem. However, there’s no way to tell if such a tool will work without rebooting and trying it out. I had the disk open, which means the volume key was in memory somewhere; I quickly realized that I would need to find a way to dump the key from memory. dmsetup In the beginning, th",
+      "date": "2025-03-19"
+    }
+  ]
+}

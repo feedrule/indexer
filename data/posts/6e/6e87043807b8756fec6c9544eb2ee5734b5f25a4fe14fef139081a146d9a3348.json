@@ -1,0 +1,23 @@
+{
+  "url": "https://www.drewhyde.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://drewhyde.io/blog/envsave-conductor-worktrees",
+      "title": "Envsave: keeping secrets across worktrees",
+      "description": "I've started using Conductor recently and it's been great. You give each coding agent its own Git worktree, set them off on different bits of work and they all crack on without trampling over each other's files. It's now my daily driver. But in learning to work with worktrees, I've found one recurring gripe: env files. Files like .env.local are gitignored, because committing your API keys to GitHub is generally a bad idea. The downside is they don't follow you into new worktrees either. So if I add a new API key while building a feature, everything works. I archive the workspace, the worktree disappears and later I realise I've just binned the only copy of the new key. I kept manually copying .env.local back to the main checkout before archiving anything, which is exactly the kind of boring little job I'm guaranteed to forget. So I made a Codex skill called envsave . What it does Before I archive a Conductor workspace, I tell Codex to save the env file. It runs: python3 ~/.codex/skills",
+      "date": "2026-08-29"
+    },
+    {
+      "link": "https://drewhyde.io/blog/cc-alias-claude-code",
+      "title": "Bonnie and Claude: Aliasing --dangerously-skip-permissions",
+      "description": "There's a flag in Claude Code called --dangerously-skip-permissions . It does exactly what it sounds like. Instead of Claude asking you \"can I run this command?\" or \"can I edit this file?\" every thirty seconds, it just... does it. No prompts, no confirmation dialogs, no safety net. The first time I used it I was nervous. The flag has \"dangerously\" right there in the name — that implies danger. But I was spinning up a new project and got bored of typing out --dangerously-skip-permissions every single time, so I ran it. Over time I got to the point where I trusted Claude Code enough to just let it run. It's not going to rm -rf your home directory or push to main unprompted. Once you've watched it work for a while, the approval prompts start to feel like they're slowing you down more than protecting you. The alias So I did what any self-respecting developer would do. I made it two letters. alias cc=\"claude --dangerously-skip-permissions\" Drop that in your ~/.zshrc (or ~/.bashrc if you're",
+      "date": "2026-03-05"
+    },
+    {
+      "link": "https://drewhyde.io/blog/claude-code-beep-hooks",
+      "title": "Making Claude Beep: a dive into hooks with Claude Code",
+      "description": "So I have ADHD and whilst Claude Code is a great tool for my short-lived attention span, it takes anywhere from a few seconds to dozens of minutes to finish a task, and in that time I’ll inevitably find something else to focus on: Twitter (I’ll never call it X), Hacker News, or exploring a map of Malta. You get the picture. By the time I remember I was supposed to be prompting, it's been fifteen minutes and Claude has been sat there patiently waiting for me to get my arse in gear. So I wanted a beep. Just a simple sound that says \"hey, I'm done, what's next?.\" Turns out Claude Code has a hooks system that makes this rather easy. Hooks Hooks are commands that Claude Code triggers automatically when certain events happen. There's a bunch of events you can hook into like tool calls, errors, session start etc, but the one I care about is Stop . It fires when Claude finishes responding and is waiting for my input. The config lives in ~/.claude/settings.json . Here's what you need: { \"hooks\"",
+      "date": "2026-02-28"
+    }
+  ]
+}

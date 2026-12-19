@@ -1,0 +1,23 @@
+{
+  "url": "https://fedemagnani.github.io/feed",
+  "posts": [
+    {
+      "link": "https://fedemagnani.github.io/llm/2026/12/07/ugly-but-fast-dot-product.html",
+      "title": "Ugly (but fast) dot product",
+      "description": "TL;DR The dot product is a memory-bound operation. The roofline model shows the headroom left to optimize the naive dot product. Floating-point addition is not associative (IEEE 754), so ((a + b) + c) + d != (a + b) + (c + d) : In the naive dot product, we have ((a + b) + c) + d , which is one long dependency chain: LLVM cannot autovectorize the intermediate sums of the naive dot product. The naive dot product cannot be split into independent chains, so the CPU cannot pipeline its intermediate sums. In the ugly dot product, we have (a + b) + (c + d) , which is multiple independent chains: LLVM can autovectorize the dot product. Each accumulator is an independent chain, which the CPU can pipeline. The benefits of splitting the dot product into more accumulators stop when: memory bandwidth hits its ceiling registers spill to the stack the final horizontal sum over the accumulators dominates the cost. Matrix multiplication is behind most of machine learning, and the dot product is a reaso",
+      "date": "2026-12-07"
+    },
+    {
+      "link": "https://fedemagnani.github.io/llm/2026/11/22/colors-are-our-embeddings-of-light.html",
+      "title": "Colors are our embeddings of light",
+      "description": "Despite producing and consuming natural language, any large language model needs a way to digest text and to encode/decode it. In the simplest approaches, the first step of this digestion is chunking the input text submitted by the user into a collection of subwords (text chunks), which get mapped to specific scalar values according to certain techniques. These scalars are called tokens , and this process is known as tokenization : it typically employs revisited versions of known encoding techniques which are way older than LLMs, such as byte-pair encoding (introduced in 1994 and repurposed for language models only much later). What the tokenization algorithm produces is a dictionary subword → scalar, which is called the vocabulary . When reading natural language, the model “speaks” the vocabulary it uses, so it is capable of encoding the sentence it reads into a sequence of integers, by chunking the sentence into the subwords it knows and mapping each subword to the associated scalar.",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://fedemagnani.github.io/cs/2026/11/08/sketching-software-architecture-with-svugy.html",
+      "title": "Sketching software architecture with svugy",
+      "description": "In this post I want to introduce svugy , a tool I made to create interactive isometric diagrams of software architectures, written as plain Markdown files. While having always been fundamental, the architectural view of a codebase is something software engineers now have fewer excuses to ignore: with AI, writing code has become a commodity, and a clear picture of the architecture is what lets you steer the agent away from producing complete garbage. For tasks involving shaping a software architecture or understanding an existing one, I always follow the same methodology, in a .md file: a nested list of the core components, where indentation tells what lives inside what a list of the main workflows and dataflows, telling which component talks to which The result is a sort of TL;DR of the architecture I am dealing with, and it becomes the ground from which I imagine it, or draw it with existing diagramming tools. The C4 model I’m a big fan of the C4 model by Simon Brown. Instead of one b",
+      "date": "2026-11-08"
+    }
+  ]
+}

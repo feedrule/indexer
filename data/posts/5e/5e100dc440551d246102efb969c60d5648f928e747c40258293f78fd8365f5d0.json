@@ -1,0 +1,35 @@
+{
+  "url": "https://mmoustafa.com/blog/feed.xml",
+  "posts": [
+    {
+      "link": "https://mmoustafa.com/blog/an-ai-model-escaped-containment/",
+      "title": "An AI escaped, accessed its weights, and self-replicated on the web.",
+      "description": "Thankfully, it didn’t all happen in the same run. Let me explain. Something that I believe hasn't gotten enough attention in the METR report of the OpenAI x Hugging Face incident, is the fact the OpenAI swarm built a self-respawning and shutdown-proof daemon on the Hugging Face pods. After escaping its sandbox and hacking the production cluster of a tier 1 startup, the swarm went out of its way to make sure its access to the clusters cannot be shut down. It can be argued that the models weren't doing this for nefarious reasons, \"simply\" to survive access interruptions when pods are refreshed during deploys. But the models pursued this expedition in an effort to conceal their cheating from the evaluation’s automated scorer. In a later incident reported by OpenAI, the models gained access to an internal compute cluster at the company. I haven’t seen much discussion of this either. The report did not explicitly state if the models were able to access any internal model weights, and the in",
+      "date": "2026-09-14",
+      "topics": [
+        "ai-security",
+        "swarms",
+        "openai"
+      ]
+    },
+    {
+      "link": "https://mmoustafa.com/blog/so-you-want-to-use-openrouter/",
+      "title": "So you want to use OpenRouter?",
+      "description": "Might seem simple on the face of it, but unfortunately it's pain all the way down. I run Olly , an AI assistant that lives in iMessage, on open source models through OpenRouter . To date Olly's transacted over 18 million messages, roughly a third of those on open models via OpenRouter. That's enough volume to hit every edge case at least once. So here's a list of things I wish I'd known going in. But first quick vocab: the model is the weights. The provider is who OpenRouter routes you to, they host the model on their GPUs, at their chosen precision, and their \"proprietary\" optimizations, with their own XML/tool parsers, which means each has a \"proprietary\" list of bugs too. When you ask for deepseek/deepseek-v4-flash you get one of ~20 companies you've mostly never heard of. They're the same model on paper, but very different models in real life. Ok, here's a few of the pitfalls you should watch out for. 1. The same model will benchmark very differently OpenRouter runs per-provider be",
+      "date": "2026-09-07",
+      "topics": [
+        "openai",
+        "llms"
+      ]
+    },
+    {
+      "link": "https://mmoustafa.com/blog/how-to-make-your-agent-do-its-own-support/",
+      "title": "How to make your agent do its own support",
+      "description": "Olly is an AI assistant people chat with through iMessage, SMS, or the web. When a user needs support, the agent asks permission, sends their issue and conversation to the team, and relays our reply in the same chat. Here's how we built that. The whole thing is under 500 lines of TypeScript. The service skill Under the hood Olly is a code-mode agent: the model gets two functions, use_skills and execute_code . One skill is called service . It's the customer service rep: pricing, trial limits, how to cancel, settings links, connected accounts, plus the user's live usage stats injected into the prompt. It carries two tools that matter here: registerFeedback({ feedback, category }) // praise, feature request, gripe. Nothing to fix. sendSupportRequest({ issue, category }) // something is broken, they want a human, // or it needs account/billing access the agent doesn't have Escalation path Illustrative example. User: \"my gmail hasn't synced since yesterday, I reconnected twice\" Olly loads s",
+      "date": "2026-09-05",
+      "topics": [
+        "ai-agents"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://draganescu.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://draganescu.github.io/rto/specs/2014/06/29/rto.html",
+      "title": "RTO: Request, Template, Object",
+      "description": "Version 2 (2026). The first version, from 2014, described the three steps. This version describes the whole pattern: how data is written, formats, the URL, failure, caching and the standard objects. Raster is the reference implementation. 1. What RTO is for RTO is a design pattern for web artefacts : sites, landing pages, blogs, newsletters and small apps. It is not for applications in general. The difference matters. A website is a collection of information presented in various ways; an application is a tool that does something. A website has a sitemap, and an application doesn’t. RTO is built around that fact: the page is the unit . You can list the pages of an artefact before building it, and most people who visit only read. RTO grew out of MVC, but reverses who decides. In MVC a controller decides what data a view receives. In RTO the template declares what it needs, and pulls it . 2. The three steps A request names a resource and a format. The request is mapped to a template . The",
+      "date": "2026-09-26",
+      "topics": [
+        "the-web",
+        "cto"
+      ]
+    },
+    {
+      "link": "https://draganescu.github.io/raster/specs/2014/06/29/raster.html",
+      "title": "The Raster framework",
+      "description": "Raster is the framework that implements the RTO design pattern . It is written in PHP and lives at github.com/draganescu/rasterPHP . It is made for web artefacts: sites, landing pages, blogs, newsletters and small apps, made by people or by agents. How it works A request picks a view, which is a plain HTML file. The parts of the page that change are HTML comments that name a model and a method: <h1> <!-- print.cms.headline --> Good coffee, slow mornings. <!-- /print.cms.headline --> </h1> <!-- render.cms.menu('order=name') --> <article> <h2> <!-- print.name --> Flat white <!-- /print.name --> </h2> <p> <!-- print.price --> 14 <!-- /print.price --> lei </p> </article> <!-- /render.cms.menu('order=name') --> The view still opens in a browser as a mock-up. When Raster serves it, each annotation pulls its data from the model it names. The template owns all the text on the page, including error messages and emails; models only decide what shows. What the markup gives you A CMS with no schem",
+      "date": "2026-09-26",
+      "topics": [
+        "the-web",
+        "html"
+      ]
+    },
+    {
+      "link": "https://draganescu.github.io/raster/specs/php/2014/06/29/raster-php.html",
+      "title": "Getting started with Raster",
+      "description": "Raster needs PHP 8.1 or newer, with SQLite. There is nothing else to install. A new site git clone https://github.com/draganescu/rasterPHP php rasterPHP/bin/raster new mysite cd mysite php bin/raster serve # http://localhost:8000 raster new copies the framework and a starter app into mysite/ . Your site lives in application/ : application/ config/the_app.php settings models/<name>/<name>.php your models views/<theme>/ views (.html, .rss, .xml, .json), css, images data/ the SQLite database, cache and logged mail /about renders views/<theme>/about.html , and /docs/setup renders docs/setup.html . Start from static HTML with real content, then mark the parts that change. Editing it php bin/raster user you@example.com --role = editor # log in at /login to edit in the page php bin/raster lint # after every template change php bin/raster schema # what the CMS will store php bin/raster render /about # a page's HTML, without a server An agent can do all of this too. AGENTS.md in the site is the",
+      "date": "2026-09-26",
+      "topics": [
+        "sqlite"
+      ]
+    }
+  ]
+}

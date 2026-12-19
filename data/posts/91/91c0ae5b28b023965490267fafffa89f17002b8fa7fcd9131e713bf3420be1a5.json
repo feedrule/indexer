@@ -1,0 +1,34 @@
+{
+  "url": "https://ronaldsvilcins.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://ronaldsvilcins.com/2026/12/18/custom-controls-forced-colors/",
+      "title": "Making Custom Controls Work in Forced Colors Mode",
+      "description": "Forced colors mode can replace your chosen colours and remove effects such as shadows. A control that depends on a background fill or subtle shadow may lose the thing that makes it look clickable. Windows contrast themes are a useful place to test this. A dark browser theme alone does not exercise the same behaviour. Give controls an actual border <button class=\"action\" type=\"button\">Save settings</button> <label> <input type=\"checkbox\" name=\"updates\"> Send me updates </label> .action { padding: 0.65rem 1rem; border: 2px solid transparent; border-radius: 0.4rem; background: #153e35; color: white; box-shadow: 0 2px 5px #0003; } .action:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; } @media (forced-colors: active) { .action { border-color: ButtonText; background: ButtonFace; color: ButtonText; box-shadow: none; } } The native checkbox retains its own interaction and checked state. The button has a border even when its shadow disappears, with system colours that fo",
+      "date": "2026-12-18",
+      "topics": [
+        "colors",
+        "color-contrast",
+        "dark-mode"
+      ]
+    },
+    {
+      "link": "https://ronaldsvilcins.com/2026/12/16/css-isolation-component-stacking/",
+      "title": "Keep z-index inside a component with isolation: isolate",
+      "description": "isolation: isolate creates a stacking context without requiring a transform, reduced opacity, or an arbitrary positioned z-index . It is useful when a component contains its own decorative layers. A local stacking context gives those layers a boundary. They still need sensible ordering inside it. Put the decoration behind the content <article class=\"panel\"> <h2>Latest photographs</h2> <p>A few images from the last collection.</p> </article> .panel { position: relative; isolation: isolate; padding: 2rem; } .panel::before { content: \"\"; position: absolute; inset: 0; z-index: -1; border-radius: 1rem; background: #edf3f0; transform: rotate(-2deg); } The pseudo-element sits behind the panel’s content while remaining inside the panel’s stacking context. Without that boundary, a negative z-index can participate in an ancestor’s stacking context and end up behind more than you intended. MDN’s isolation reference also covers its relationship with blending. A stacking context is the useful part",
+      "date": "2026-12-16",
+      "topics": [
+        "css"
+      ]
+    },
+    {
+      "link": "https://ronaldsvilcins.com/2026/12/12/css-linear-bounce-animation/",
+      "title": "CSS linear() for a Small Bounce Animation",
+      "description": "CSS linear() can describe an easing curve with several progress stops. Despite the name, the result does not have to look like constant-speed motion. The browser joins the stops with straight segments. Add values above the final progress and you can get a small overshoot without a JavaScript animation library. Describe progress, not positions <button class=\"bounce\" type=\"button\">Try the motion</button> .bounce { transform: translateY(0); transition: transform 320ms ease-out; } .bounce:is(:hover, :focus-visible) { transform: translateY(-0.4rem); } @supports (transition-timing-function: linear(0, 1)) { .bounce { transition-timing-function: linear( 0, 1.18 55%, 0.94 78%, 1 ); } } @media (prefers-reduced-motion: reduce) { .bounce { transition: none; transform: none; } } At 55% of the transition’s duration, progress reaches 1.18 : slightly past the target. It then falls below the target before settling at 1 . These values describe interpolation progress, not pixel distances. The plain linea",
+      "date": "2026-12-12",
+      "topics": [
+        "animation"
+      ]
+    }
+  ]
+}

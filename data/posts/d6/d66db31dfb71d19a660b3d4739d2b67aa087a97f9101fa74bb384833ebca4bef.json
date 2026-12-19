@@ -1,0 +1,32 @@
+{
+  "url": "https://www.loicb.dev/blog/rss/all-feed.xml",
+  "posts": [
+    {
+      "link": "https://www.loicb.dev/blog/evolution-of-the-magic-compiler",
+      "title": "Evolution of the MAGIC Compiler",
+      "description": "MAGIC genesis Clojure is a hosted language on the JVM, meaning it compiles to JVM bytecode and runs on the JVM like any Java program, and therefore benefits from the Java ecosystem. Clojure came out in 2007. Soon enough, some people wanted to run Clojure on other hosts like the CLR, the runtime of .NET. There is an official Clojure-to-CLR compiler called ClojureCLR by David Miller , made public in 2009. It works the same way, but this time the Clojure program is compiled to IL (bytecode that .NET runs) and runs like any other C# program on the CLR. It follows the releases of JVM Clojure closely and it is still active today. Just to clarify, \"runtime\" is used to mean different things, and it confused me: The CLR is a virtual machine that runs .NET code. ClojureCLR's runtime is a library : the C# code that every compiled Clojure program calls, like the collections and the vars. \"at runtime\" means while the program runs , as opposed to at build time. In 2014, Tims Gardner and Ramsey Nasse",
+      "date": "2026-12-04",
+      "topics": [
+        "clojure",
+        "compilers"
+      ]
+    },
+    {
+      "link": "https://www.loicb.dev/blog/rich-comment-tests-on-the-clr",
+      "title": "Rich Comment Tests on the CLR",
+      "description": "Intro Rich Comment Tests only runs on the JVM and I wanted to have it somehow run on the CLR, hence rct-clr . It extracts the comment block assertions on the JVM and writes a plain .cljc test file for the CLR to run. While doing this I noticed that the way ;=> was evaluated was too permissive so I modified a bit its behaviour on Robert Luo's fork of RCT, which we use at Flybot. Make ;=> less permissive First, in our projects at Flybot, we do not use upstream RCT from Matthew Downey but a fork made by Robert Luo . Robert's fork adds a few things, notably: throws=>> operator for expected exceptions it swaps the argument order of => to match the (is (= expected actual)) reading Another change I wanted to make was for how ;=> behaves. Its meaning changed several times, in two repos, as the timeline below shows: timeline title What the expectation after => means section Upstream RCT Until Dec 2022 : code, evaluated Dec 2022 : data, compared as written section Robert's fork Feb 2023 : forks",
+      "date": "2026-09-16",
+      "topics": []
+    },
+    {
+      "link": "https://www.loicb.dev/blog/magic-compiler-tested-against-33-real-libraries",
+      "title": "Magic Compiler tested Against 33 Real Libraries",
+      "description": "Two compilers for one game Our client has a card and board game platform. The backend is rewritten in Clojure and packaged to be run on JVM servers. And the frontend is written in C# in Unity. We wanted to be able to reuse our good Clojure game API libraries (they are very generic and well tested, see Meta-game ) in our Unity frontend. Of course it is not possible to do that unless we can compile the Clojure code to .NET assemblies for the CLR. This is what ClojureCLR permits. On top of that, our client was using hot reloading to reload a Clojure file on change inside the Unity Editor. However, a Unity game for iOS, Android or a console is built with IL2CPP, which converts all .NET code to C++ ahead of time, so the game cannot run code generated at run time. ClojureCLR generates code at run time, through the DLR , so it works in the Editor but not in the game build, which Unity calls the Player ( details ). So the Player runs code compiled by MAGIC , which compiles Clojure to .NET at b",
+      "date": "2026-09-14",
+      "topics": [
+        "clojure",
+        "compilers"
+      ]
+    }
+  ]
+}

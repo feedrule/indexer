@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.kpmckay.io/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://blog.kpmckay.io/2023/04/why-ssds-lie-about-flush.html",
+      "title": "Why SSDs \"Lie\" About Flush",
+      "description": "A Flush command requests that an SSD controller writes any data held in its volatile write cache to the NAND media. The intent is to ensure that all completed writes by the controller are actually persisted to the media. I sometimes hear people complain that SSDs \"lie\" about the Flush command, implying some nefarious, lazy, or outright bad firmware design. The truth is that Flush is quite a pernicious operation for NAND-based SSDs, and SSD designers are forced to balance between honoring Flush as it is intended and protecting the SSD from premature wear-out in the face of excessive Flush operations. The root of the problem is the mismatch between host write units and the minimum write unit of the SSD, which is a NAND page (it could be larger depending on the controller design). Hosts typically write to SSDs in units of 4kB while a NAND page today is commonly 16kB. An SSD controller would like to accumulate enough data from the host to write out at least a single page of data to NAND. I",
+      "date": "2026-07-17"
+    },
+    {
+      "link": "https://blog.kpmckay.io/2026/05/maxing-random-read-iops-on-datacenter.html",
+      "title": "Maxing Random Read IOPS on a Datacenter SSD with a Single Desktop E-Core",
+      "description": "Sitting under my desk is a three year old system based on an Intel i9-13900KS CPU. This is a consumer CPU with 8 \"performance cores\" and 16 \"efficient cores\" (p-cores and e-cores). It's been a fine personal test system, but with the mix of core types, I've always pinned my benchmarking workloads to the p-cores, leaving the e-cores to whatever else the scheduler had in store for them. I knew that an e-core could not drive as many IOPS as a p-core, but I always wondered about their performance limits for IO work. There is no way around their lower frequency, but it’s not clear whether their other architectural tradeoffs strongly affect the task of moving data to and from an SSD. This blog documents my exploration process as I tried to saturate the random read performance of a Gen5 datacenter-class NVMe drive using a single e-core. For this testing, I used a ScaleFlux CSD5310. This model advertises 2.8M 4kB random read IOPS. I would have liked to use a CSD5320, which can reach 3.2M IOPS,",
+      "date": "2026-07-08"
+    },
+    {
+      "link": "https://blog.kpmckay.io/2023/04/nvme-sysfs-helper-script.html",
+      "title": "NVMe & sysfs",
+      "description": "The Linux NVMe driver exports a really useful set of information to sysfs . While there's absolutely no comparison to nvme-cli's capabilities, there are a few nice things about using the information reported by sysfs to do basic inspection of the NVMe drives connected to a system. First, the information is available in user space, so super user privileges are not required. Second, there are no dependencies to download. Lastly, you can get some information that's not available in nvme-cli, or would require a set of nvme-cli commands to execute and parse. I'm often adding drives to different systems and interested in the drives' NUMA affinity and whether they negotiated to the proper PCIe generation and link width. It's very easy to retrieve this information via sysfs and print it along with other useful information about the drives such as model numbers, firmware revisions, and namespace configurations. I have a small Bash function that I use in my own custom .rc file. The output looks",
+      "date": "2026-07-08"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://www.niladicpodcast.com/feed.atom",
+  "posts": [
+    {
+      "link": "https://www.niladicpodcast.com/2026/05/23/how-to-setup-ubuntu-26.04-btrfs/",
+      "title": "How to Setup Ubuntu 26.04 with Btrfs",
+      "description": "Ubuntu 26.04 LTS was released a month ago and it comes with Linux kernel version 7.0 which was also release a month ago. https://en.wikipedia.org/wiki/Linux_kernel_version_history Let's evaluate if Ubuntu is a good recommendation for someone looking for an alternative to Windows. On paper it is a great recommendation: Data corruption repair (Btrfs/ZFS) Immune to Windows malware Immune to phone scams Can't install three different antiviruses at the same time and make the computer slow No forced disruptive updates (ex. Copilot all the things) No long waits for Windows to update I'm using a Dell Latitude 5520 laptop from 2021, so there shouldn't be any drivers missing or any issues for 5 year old hardware. My goal is simple, install Ubuntu 26.04 and use Btrfs with local snapshots as backups on a 5 year old laptop. Since you can't create Btrfs subvolumes in the Installer this is a guide to create Btrfs subvolumes, configure hibernate to work with them and improve the suspend battery usage.",
+      "date": "2026-06-01"
+    },
+    {
+      "link": "https://www.niladicpodcast.com/2018/01/10/setup-a-local-sftp-server-for-development/",
+      "title": "Setup a local SFTP server for development",
+      "description": "OpenSSH comes with an SFTP server. First install OpenSSH Server. sudo apt install openssh-server Create sftponly group. sudo groupadd sftponly Create a directory for SFTP files. The ChrootDirectory set in sshd_config must be owned by root and only writable by root . sudo mkdir /sftp/ sudo chown root:sftponly /sftp/ sudo chmod 2755 /sftp/ # The leading 2 is for g+s If the ChrootDirectory is not owned by root you will get the following error: packet_write_wait: Connection to 127.0.0.1 port 22: Broken pipe Couldn't read packet: Connection reset by peer Configure SFTP server only available from localhost only available to users in the sftponly group /sftp/ is the directory on disk Add the following to the bottom of /etc/ssh/sshd_config Match Group sftponly ChrootDirectory /sftp/ ForceCommand internal-sftp AllowTcpForwarding no sudo service ssh restart You can create directories inside and copy files into them and they will be owned by the sftponly group. sudo mkdir /sftp/files/ # Allow sft",
+      "date": "2026-05-23"
+    },
+    {
+      "link": "https://www.niladicpodcast.com/2016/05/15/how-to-setup-lets-encrypt-with-nginx/",
+      "title": "How to Setup Let's Encrypt with nginx",
+      "description": "Let's Encrypt is a service to get free HTTPS certificates and automate renewing them. This is a guide to setting up Let's Encrypt when using nginx as a reverse proxy. Let's say you have a service running on localhost on a port other than 80 (ex. 8080). Nginx will listen on port 80 and transfer traffic to the service or services only available internally. If you would like to use a domain or a subdomain to access the service then add a DNS record for the server's IP address. To get a certificate first use this nginx config. Replace example.com with your domain or subdomain. server { listen 80 ; server_name example . com ; location /. well - known / acme - challenge { root / var / www / letsencrypt ; } } Create the web root sudo mkdir -p /var/www/letsencrypt Install Let's Encrypt git clone https://github.com/certbot/certbot cd certbot # replace $email with your email address ./certbot-auto certonly -a webroot --webroot-path /var/www/letsencrypt --agree-tos --expand --text --email $email",
+      "date": "2026-04-07"
+    }
+  ]
+}

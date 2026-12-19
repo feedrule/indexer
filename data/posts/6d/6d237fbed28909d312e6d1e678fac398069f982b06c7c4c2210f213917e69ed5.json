@@ -1,0 +1,24 @@
+{
+  "url": "https://strebkov.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://strebkov.dev/posts/freehand-vs-claude-code/",
+      "title": "Don't sleep on it: Freehand vs Claude Code on two real bug fixes",
+      "description": "Microsoft Research open-sourced Freehand this month: an agent harness that hands the model one bash tool and a prompt of about 200 words. The paper , posted on December 1, reports that it outscores Codex, Claude Code and Gemini CLI while costing far less. I ran it against Claude Code on two real bug fixes with the same model. Both harnesses fixed both bugs in every run. The minimal one cost more, and the reason starts with commands like sleep 580 . TL;DR : on two NATS server bugs with Claude Fable 5.2, Freehand and Claude Code each resolved 6 of 6 runs. Freehand took 81% more wall time (160.9 vs 89.0 minutes) and cost 16% more ($22.21 vs $19.18). The prompt cache expires after five minutes. Freehand’s model slept through its own test sweeps for 7 to 14 minutes at a time, and every call after such a wait paid about $1 to rewrite the whole conversation. Capping waits at four minutes in the prompt removed every miss, and saved 9% where the logs had promised 39%. Changing the harness worke",
+      "date": "2026-12-09"
+    },
+    {
+      "link": "https://strebkov.dev/posts/tell-clients-no/",
+      "title": "Tell clients no: load spikes, slowdowns and retries, live",
+      "description": "I took the simulated pipeline from Shed your load and rebuilt it as a real distributed system (browser clients, a Go frontend, a Redis queue, a Go backend). I hit it with an eight-second load spike, watched it collapse, and then did what any on-call engineer would do: I cleared the queue. Goodput came back for about one second. Then it collapsed again. TL;DR : a short spike plus clients that retry on timeout gives you a collapse that outlives its cause: throughput pinned at 80 ops/s, goodput at zero , and a queue growing by about 280 items a second for as long as you care to watch. Flushing the queue doesn’t fix it, because the retry loop that sustains the collapse runs in the clients. What fixes it is refusing the work you can’t finish: backpressure at the front door and load shedding at the backend. With a 429 the client honors, the same spike leaves the queue at 66 items instead of 11,900. A backend slowdown is the same failure as a load spike, and it is where a static limit stops b",
+      "date": "2026-11-24"
+    },
+    {
+      "link": "https://strebkov.dev/posts/hand-rolled-vs-libraries/",
+      "title": "Do you even need to? Sharded maps vs xsync and otter",
+      "description": "Last time I built the same in-memory cache six ways with nothing but Go’s standard library, and a 256-way sharded map won: it scaled near-linearly and beat a single sync.Mutex by up to 8×. The conclusion was “shard your locks.” The most common reply — including a pull request from Michael Gebetsroither — was fair: stdlib-only is a nice constraint, but in the real world you’d reach for a library. How does hand-rolled actually compare? So I dropped the constraint and added the two everyone names: xsync (a CLHT-based concurrent map) and otter (a W-TinyLFU cache), and re-ran the whole pinned benchmark with all of them. TL;DR: For reads , xsync beats my hand-rolled sharded map — its lock-free reads are the real deal. For writes , sharded still wins, and it’s zero-allocation. And otter is a trap if you benchmark it as a map: it’s slower than a plain mutex on writes, because it’s not a map — it’s an eviction cache, and eviction isn’t free. The new contenders Cache What it is Notes sharded 256",
+      "date": "2026-06-28",
+      "topics": []
+    }
+  ]
+}

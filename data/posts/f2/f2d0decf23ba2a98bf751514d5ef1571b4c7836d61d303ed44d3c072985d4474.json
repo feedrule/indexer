@@ -1,0 +1,23 @@
+{
+  "url": "https://ngyro.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ngyro.com/blog/germ-as-bootstrap-guile.html",
+      "title": "Germ as Bootstrap Guile",
+      "description": "Introduction Very recently, Germ learned another new trick. It can now replace Guile as the build-side Scheme interpreter for Guix when building the GNU Hello package. This is an exciting milestone, as the fear in my heart of trying to do this with Mes was what motivated Germ in the first place. Of course, Germ can’t do all of Mes’s tricks just yet, but this is the first thing that Germ can do that Mes cannot. What it looks like Here are some shell commands you can run in your own home to see the results for yourself: git clone https://git.ngyro.com/germ/ cd germ git checkout wip-guix-boot guix shell -m manifest.scm autoreconf -vif ./configure make germ0-start germ0-boot.scm dist gunzip -c germ-0.1.0.tar.gz \\ | ./etc/make-ses.scm \\ > germ-0.1.0.ses guix build -f guix/boot.scm If everything goes well, you should see something like: successfully built /gnu/store/...-hello-2.12.3.drv /gnu/store/...-hello-2.12.3 Of course whether this works depends on the version of Guix you’re using, but",
+      "date": "2026-05-08"
+    },
+    {
+      "link": "https://ngyro.com/blog/germ-as-a-c-compiler.html",
+      "title": "Germ as a C Compiler",
+      "description": "Introduction Germ can now compile basic C code using MesCC , and that’s a nice milestone to write a blog post about! I have a bunch to say about it, but I want to start by showing how you can try it for yourself. Note that Germ only runs on the Linux kernel and only on x86-compatible architectures (I’m running Guix on top of x86_64). Also, I assume you have access to the Guix package manager. If not, you will have to scrounge together the dependencies some other way. Demo For the demo, I will assume that we’re working out of a single directory. That is, the Mes and Germ checkouts should live in the same place. Note that building Mes is quite slow (dozens of minutes) and building the MesCC image with Germ is also quite slow (about 10 minutes). Obtaining and building Mes First, we need to checkout and build Mes 0.27.1: git clone -b v0.27.1 https://git.savannah.gnu.org/git/mes.git cd mes guix shell -D -f guix.scm CC=i686-unknown-linux-gnu-gcc ./configure make exit cd .. The reason we do t",
+      "date": "2025-12-03"
+    },
+    {
+      "link": "https://ngyro.com/blog/germ-lisp-update.html",
+      "title": "Germ Lisp Update",
+      "description": "Previously… In a previous post , I introduced Germ Lisp. Germ is a small (less than 2.5 KiB ) Lisp interpreter – written in x86 assembly – that can assemble itself. At the end of my previous post, I presented three ways I would like to see Germ improve. I’ve made significant progress on making Germ more capable which is what I’ll present in this post. Two Germs In order to keep the original Germ tiny, all of the improvements are behind a feature flag. This means there are two Germs: the original one, now called “Germ0” and the new one, which has stolen the name “Germ”. This allowed me to write whatever new features I wanted without worrying about size. Kernel improvements Speaking of new features, there are quite a few! There are also a few bug fixes, but I’m not going to cover them. Here are the splashy new features at the kernel level. Memory management Germ now supports allocations of contiguous bytes (“bytes objects”) and allocations of contiguous objects (“structs”). Bytes objects",
+      "date": "2025-06-27"
+    }
+  ]
+}

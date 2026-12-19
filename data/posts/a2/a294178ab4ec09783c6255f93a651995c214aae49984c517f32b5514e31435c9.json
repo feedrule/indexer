@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.hgomez.net/index.xml",
+  "posts": [
+    {
+      "link": "http://blog.hgomez.net/p/strata-0.2.32-verifying-the-announced-performance-on-an-rtx-3060/",
+      "title": "Strata 0.2.32: verifying the announced performance on an RTX 3060",
+      "description": "Strata 0.2.32 was released a few hours ago, and I wanted to verify the performance figures that were announced. This follows my last post , where I measured around 120 tokens per second on an RTX 3060 with the GSQ-RCO-IQ3_XXS quantization. I did not observe the advertised gains; suspecting an issue with MTP, I used Gemini to verify whether MTP was indeed enabled, and then to confirm whether the performance improvements were real. Verifying MTP (Multi-Token Prediction) in Strata When running MoE models like Qwen4-35B-A3B (GSQ-RCO-IQ3_XXS) with Strata (v0.2.32+), checking the UI or static config JSON isn’t always enough, especially when qwen4_mtp_mode is set to auto , where the engine dynamically decides whether to load the MTP sidecar based on available VRAM. Here is the reliable way to confirm that MTP is active and actually accelerating inference: 1. Inspect the engine startup logs Look at the engine log file (typically under ~/.local/share/strata/install/*.log ) rather than cached UI",
+      "date": "2026-12-16",
+      "topics": [
+        "benchmarks"
+      ]
+    },
+    {
+      "link": "http://blog.hgomez.net/p/rtx-3060-strata-qwen4-35b-a3b-local-llm-is-real/",
+      "title": "RTX 3060, Strata, Qwen4-35B-A3B: Local LLM Is Real",
+      "description": "Running a 35B-parameter MoE model on a 12 GB graphics card sounded impossible a couple of years ago. It is not, thanks to Strata Engine and its quantized pack of Qwen4-35B-A3B . What is Strata? Strata is a free, open source inference engine that runs big AI models on consumer hardware, one-click install for Windows, Linux and Mac, supporting Intel, AMD, Nvidia and Apple hardware. No account needed, and everything stays on your machine. The model I tested is Qwen4-35B-A3B, a Mixture-of-Experts model where only ~3B parameters are active per token. That makes it a great fit for modest GPUs: you get the quality of a 35B model at roughly the speed of a 3B one. More precisely, I ran the GSQ-RCO-IQ3_XXS quantization. Picking the right pack Strata ships the model in three packs depending on your GPU: Pack Size Made for Strata Compact 11.49 GB 12 GiB graphics card Strata Balanced 22.64 GB 24 GiB graphics card Strata Ultra 28.08 GB 32 GiB graphics card With an RTX 3060 (12 GB), there were two op",
+      "date": "2026-12-10",
+      "topics": [
+        "llms",
+        "pc-hardware"
+      ]
+    },
+    {
+      "link": "http://blog.hgomez.net/p/install-linux-mint-22-on-a-macpro-2.1/",
+      "title": "Install Linux Mint 22 on a MacPro 2.1",
+      "description": "Once powerhouses, Apple Mac Pro machines remain usable today with the help of OpenCore Legacy Patcher (OCLP). However, Mac Pro 1.1 and 2.1 aren’t officially supported by OCLP. This means you’ll likely be limited to macOS El Capitan (released in 2015). While El Capitan is still functional, most modern macOS software requires macOS 10.13 (High Sierra) or later versions like 10.15 (Catalina). As a result, you cannot have up to date browsers nor SSL/TLS certificates and your Internet usage will be very limited. So why not try to install Linux on those old MacPro 1.1/2.1 ? I tried a few Linux distributions and it didn’t goes well because those MacPro are 64bits machines but with a 32bits EFI (Bios) You should have a 32 bits EFI in USB or MacPro won’t recognize them at startup (keeping alt key down while booting) Ubuntu 24.04.1 no 32 bits EFI in CD, Mac didn’t recognized USB as bootable EFI/boot/bootx64.efi EFI/boot/grubx64.efi EFI/boot/mmx64.efi Fedora 40 Workstation 32 bits EFI in CD insta",
+      "date": "2024-09-14",
+      "topics": [
+        "mac"
+      ]
+    }
+  ]
+}

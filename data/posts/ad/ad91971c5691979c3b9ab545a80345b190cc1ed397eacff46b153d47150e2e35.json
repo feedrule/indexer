@@ -1,0 +1,23 @@
+{
+  "url": "https://grahamdumpleton.me/feed.xml",
+  "posts": [
+    {
+      "link": "https://grahamdumpleton.me/posts/2026/11/muru-working-with-coding-agents/",
+      "title": "Muru: working with coding agents",
+      "description": "When I wrote about twenty years of mod_wsgi and why I had started on Muru, part of the answer was AI coding tools. They are what made it practical for me to build something this size. The flip side is that coding agents are now often the ones running a web application while it is being worked on. They start it, poke at it, read what went wrong and change the code, and they do all of that through whatever the server gives them. With gunicorn or uvicorn, what the server gives them is not much. An agent starts the server in the background, sends it some requests with curl , and reads whatever the server happened to print. If a request hangs, the agent sees a timeout and nothing else, so it goes back to reading the code and guessing. Seeing what a stuck thread is doing means reaching for something like py-spy, which may need privileges the agent doesn't have. And when it wants to try a change, it restarts the server and the old version is gone. The earlier posts in this series covered what",
+      "date": "2026-11-23"
+    },
+    {
+      "link": "https://grahamdumpleton.me/posts/2026/11/muru-when-lazy-imports-help/",
+      "title": "Muru: when lazy imports help",
+      "description": "Lazy imports are having a moment. Python 3.15 adds a lazy import statement, from PEP 810 , and a module can name imports it wants deferred in a __lazy_modules__ list. A deferred import binds its name straight away, but the module isn't loaded until the code first uses it. Most of the excitement is about command line tools. A tool which imports everything it might ever need, just to print its --help , can start in a fraction of the time when most of those imports are deferred. A web application served by a pre-forking server is a different calculation, and deferring imports there can make things worse rather than better. Whether it helps depends on the application, on how it is deployed, and on what its requests actually use, which is why Muru measures imports rather than leaving it to guesswork. Where import time goes under Muru As covered in the import once, fork many post, Muru imports an application once in a host process, and forks the workers from it. Everything the host imported",
+      "date": "2026-11-22"
+    },
+    {
+      "link": "https://grahamdumpleton.me/posts/2026/11/muru-tracing-in-the-toolbar/",
+      "title": "Muru: tracing in the toolbar",
+      "description": "The last post was about the development toolbar Muru adds to each HTML page under muructl run , with the record Muru keeps of each request. That record can say a lot about how a request was served, how long it waited for a worker, how long the application took, what it logged and what went wrong. What it can't say is what the application did with its time, because Muru only sees the application from the outside. For that, Muru uses wrapture , the package I wrote for monkey patching, testing and tracing, which I covered in a series of posts earlier this year. With tracing turned on, wrapture's instrumentation records the calls the application makes while it serves a request, such as its database queries and calls to other services, and the toolbar gains panels showing them. Turning tracing on The shop from the last post is a Flask application which uses sqlite3 for its database, and urllib.request to call its stock service. Tracing needs wrapture and its instrumentation packages added t",
+      "date": "2026-11-21"
+    }
+  ]
+}

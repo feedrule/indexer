@@ -1,0 +1,32 @@
+{
+  "url": "https://justin.poehnelt.com/feed/all.xml",
+  "posts": [
+    {
+      "link": "https://justin.poehnelt.com/posts/bazel-nativelink-rbe-46-second-ci/",
+      "title": "Cutting Polyglot Bazel CI from 17m44s to 46s",
+      "description": ":first-child]:mt-0 [&>:last-child]:mb-0 rounded-r border-l-4 border-callout-summary-border bg-callout-summary p-4\"> I consolidated 20 TypeScript, Rust, and Python polyrepos into one Bazel 9 monorepo backed by self-hosted NativeLink RBE on a homelab k3s cluster. Moving CI from GitHub-hosted runners over a TLS proxy to an in-cluster ARM64 runner, locking rules_rust crate_universe , persisting --repo_contents_cache , and bumping the runner pod from 2 to 4 CPUs cut warm CI from 17m44s to 46s (23x faster across 107 tests and 57,597 targets). Remote Linux ARM64 execution caught a real cross-architecture O_NOFOLLOW bug ( 0x10000 vs 0o100000 ) that passed locally on macOS. I hit a point where 20 small polyrepos across TypeScript, Rust, and Python were slowing down both human work and coding agents. In one 30-minute stretch, commits landed across 10 repositories while 52 pull requests sat open across 13 active repos. Every repo had its own CI workflow, lockfile drift, and copy-pasted release sc",
+      "date": "2026-12-08",
+      "topics": []
+    },
+    {
+      "link": "https://justin.poehnelt.com/posts/lifting-github-actions-secrets-infisical-oidc/",
+      "title": "Moving GitHub Secrets to Infisical with OIDC",
+      "description": ":first-child]:mt-0 [&>:last-child]:mb-0 rounded-r border-l-4 border-callout-summary-border bg-callout-summary p-4\"> GitHub Actions secrets cannot be read back via API, and copying them into repository-level secrets on a monorepo widens blast radius across every workflow. Instead of using a static PAT to sync secrets between repos, create one short-lived Infisical OIDC Machine Identity scoped to your org and refs/heads/main (300-second token TTL), run a one-shot workflow_dispatch lift in each legacy repo, and delete the identity afterward. In steady state, bind each monorepo deploy workflow to its own read-only Infisical OIDC identity scoped by job_workflow_ref and folder path. After moving 18 repositories into one monorepo in Part 2 , most apps already fetched secrets from self-hosted Infisical. Four outgoing repositories still kept production credentials inside GitHub Actions secrets. GitHub does not let you read secret values back over the API. When you consolidate repos, you have th",
+      "date": "2026-12-08",
+      "topics": [
+        "credentials",
+        "github",
+        "github-actions"
+      ]
+    },
+    {
+      "link": "https://justin.poehnelt.com/posts/migrating-polyrepos-into-monorepo-waves/",
+      "title": "Migrating 18 Polyrepos into a Monorepo in Waves",
+      "description": ":first-child]:mt-0 [&>:last-child]:mb-0 rounded-r border-l-4 border-callout-summary-border bg-callout-summary p-4\"> Rather than freezing 20 active repositories at once, I migrated and archived 18 of 20 repos in three waves while leaving two repos with active branches untouched. Scoped release-please tags ( <app>/v*.*.* ) and a reusable release gate proved independent per-app releases before any active repo moved. Moving repos broke npm OIDC Trusted Publishers by design, exposed GitHub’s 100-commit rebase-merge cap, and surfaced pnpm catalog and TypeScript diamond dependency mismatches. In Part 1 , I got full-monorepo Bazel 9 and NativeLink RBE CI down to 46 seconds. Fast CI makes a monorepo pleasant once code is inside it, but moving 20 live repositories without breaking production deploys or losing open issues is a separate problem. I moved and archived 18 of 20 repositories in three waves during a single migration push, leaving the last two repositories unarchived until their active",
+      "date": "2026-12-08",
+      "topics": [
+        "repositories"
+      ]
+    }
+  ]
+}

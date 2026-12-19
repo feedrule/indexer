@@ -1,0 +1,23 @@
+{
+  "url": "https://ishan.page/index.xml",
+  "posts": [
+    {
+      "link": "https://ishan.page/blog/cloudflare-r2-workers-presigned/",
+      "title": "How to Generate Presigned URLs for R2 When Using Cloudflare Workers (And Make Sure They Actually Work)",
+      "description": "So you want to let users upload files directly to Cloudflare R2 from their browser? Great idea! Presigned URLs are the way to do it. You follow the documentation, you generate a presigned URL, and… 403 Forbidden . Let me show you how to fix all of this. Step 1: Use the Right Library Don’t use the official AWS SDK. It doesn’t work in Cloudflare Workers because it needs Node.js APIs that Workers don’t have. Do use aws4fetch - it’s built specifically for Workers and uses the Web APIs that Workers actually support. 1 npm install aws4fetch Step 2: Generate the Presigned URL Here’s the code that actually works: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 import { AwsClient } from 'aws4fetch' ; async function generatePresignedUrl ( key : string , // e.g., \"uploads/myfile.mp3\" expiresIn : number // seconds, e.g., 3600 = 1 hour ) { // Create the client const client = new AwsClient ({ accessKeyId : env.R2_ACCESS_KEY_ID , secretAccessKey : env.R2_SECRET_ACC",
+      "date": "2026-01-14"
+    },
+    {
+      "link": "https://ishan.page/blog/dbms-neon/",
+      "title": "What I Learned Using Neon Postgres for a Week of Live Traffic",
+      "description": "I recently built a SQL practice platform for my DBMS course at IITM BS Degree . About 50-100 students were hitting it simultaneously during peak exam prep. I chose Neon as the backend database, mostly because I was curious about their serverless Postgres offering. Here’s what I learned after a week of actual traffic. Let me be clear about what this actually tested: student queries don’t hit Neon at all. Those run in WASM on the client side (which I’ll write about in Part 2 because that setup was wild ). Neon’s job was simple: serve metadata like problem sets, some aggregate stats, and admin operations. This is basically the lightest possible database workload - maybe 2-3 queries per page load, all reads except when I manually added new problems through TablePlus. Strictly speaking, this website didn’t even need a database since it could have been entirely pre-rendered. But this project is experimental for me. I used Lovable to scaffold the UI, tried TRPC for the first time, used Bun in",
+      "date": "2025-12-09"
+    },
+    {
+      "link": "https://ishan.page/blog/fastapi-query-arrays/",
+      "title": "How to Handle \"Bracket\" Array Query Parameters (key[]=val) in FastAPI",
+      "description": "FastAPI expects array parameters in the standard key=v1&key=v2 format. However, many frontend client generators like my favourite, Orval , default to key[]=v1&key[]=v2 . If you cannot change the client configuration, FastAPI will fail to validate these lists. The fix is to add a middleware that strips the brackets from keys before the request reaches the routing layer. The Code This middleware intercepts the HTTP scope, reconstructs the query_string , and ensures it is re-encoded to bytes to avoid AttributeError: 'str' object has no attribute 'decode' errors in Uvicorn. 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 from fastapi import Request , FastAPI from fastapi.datastructures import QueryParams class FixListQueryParamsMiddleware : def __init__ ( self , app ): self . app = app async def __call__ ( self , scope , receive , send ): # Adapted from https://github.com/fastapi/fastapi/discussions/7827#discussioncomment-5144572 if scope [ \"type\" ] != \"http\" : await self .",
+      "date": "2025-11-27"
+    }
+  ]
+}

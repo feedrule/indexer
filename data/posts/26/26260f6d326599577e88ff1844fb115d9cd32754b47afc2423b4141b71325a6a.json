@@ -1,0 +1,23 @@
+{
+  "url": "https://empt1e.blogspot.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://empt1e.blogspot.com/2026/06/using-qemu-guest-agent-with-bhyve.html",
+      "title": "Using QEMU Guest Agent with bhyve",
+      "description": "I assume readers of the blog post are already familiar with FreeBSD and its bhyve hypervisor. Some might not be familiar with the qemu guest agent . Briefly, it's a process running within the guest which allows communicating between the hypervisor and the guest. It allows both querying information, such as disks, filesystems, network interfaces and a lot more. It also allows to manage guests, for example triggering a graceful reboot or shutdown, setting time, updating SSH keys and so forth. Here's an overview on how to use the qemu guest agent on a FreeBSD guest running on a FreeBSD host with bhyve. Host (bhyve) configuration On the bhyve side, it needs to be started like that: bhyve -c 4 -m 4096 -S -A -I -u -H -P \\ -s 0:0,hostbridge -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd \\ -s 1:0,lpc \\ -s 2:0,virtio-console,org.qemu.guest_agent.0=/var/run/bhyve/bhyve.agent \\ -s 3:0,virtio-net,tap1 \\ -s 4:0,virtio-blk,/var/img/disk-freebsd.img \\ -l com1,stdio \\ freebsd Here, the most i",
+      "date": "2026-06-13"
+    },
+    {
+      "link": "https://empt1e.blogspot.com/2026/02/running-freebsd-and-bhyve-on-pine.html",
+      "title": "Running FreeBSD (and bhyve!) on Pine Quartz64 Model A",
+      "description": "I needed a cheap solution to run bhyve on FreeBSD/arm64. After some research, I decided to try the Quartz64 Model A board. Requirements for bhyve on arm64 as per vmm(4) are: • arm64: The boot CPU must start in EL2 and the system must have a GICv3 interrupt controller. VHE support will be used if available. The Quartz64 board satisfies these requirements, so I decided to give it a shot. FreeBSD installation with u-boot The FreeBSD Wiki page for Rockchip recommends using the RockPro64 image and using the loader from the sysutils/u-boot-quartz64-a port. It is also possible to use a UEFI-based installation, which I will cover later. I downloaded the latest CURRENT snapshot image for RockPro64 and flashed it to a USB memstick. Then I installed sysutils/u-boot-quartz64-a and flashed the loader to an SD card. I think it's possible to flash everything to the same media, but it's easier for me to have a working loader on the SD card while I experiment with the main OS on the USB memory stick. T",
+      "date": "2026-02-21"
+    },
+    {
+      "link": "https://empt1e.blogspot.com/2026/01/running-bhyve-virtual-machines-in-jail.html",
+      "title": "Running bhyve Virtual Machines in a Jail",
+      "description": "A couple of months ago I briefly described a libvirt CI setup that I run to make sure libvirt/bhyve keeps working. One thing I'd like to cover in more depth is running bhyve in a jail. Why is that needed in the first place? My primary motivation was separating the host's libvirt instance from the one being tested. It also helps ensure that the host configuration and packages do not interfere with the ones being tested. I imagine, however, that there could be more cases where running bhyve in a jail makes sense, for example as an additional security measure. I use Bastille to manage my jails, but the concept is the same for plain jails and probably other jail management software as well. The settings I have in my Bastillefile are as follows. Some of these are not strictly required to run bhyve(8) , but may be necessary to run libvirt , pf , and related tools. It is up to the reader to trim down anything that seems unnecessary. CONFIG set allow.chflags=1; CONFIG set allow.raw_sockets=1;",
+      "date": "2026-01-04"
+    }
+  ]
+}

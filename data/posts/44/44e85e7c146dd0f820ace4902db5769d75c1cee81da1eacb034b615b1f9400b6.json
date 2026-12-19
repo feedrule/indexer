@@ -1,0 +1,23 @@
+{
+  "url": "https://randomblock1.com/feed.xml",
+  "posts": [
+    {
+      "link": "http://randomblock1.com/blog/vbus-early-errata",
+      "title": "Pi 5 / CM5 Errata: USB VBUS up before host ready",
+      "description": "5 generations of SBCs, and they messed up USB. Context At work, I needed to use a Pi CM5 (in its IO board) to control an Android device via ADB. Sounds simple, what could possibly go wrong? I mean, controlling another device with USB… that’s like what the Pi was made for! And the Android in question was a Google Pixel, THE Android phone, by the people who made Android. This was going to be easy. Well, I found that if the phone was connected while the Pi rebooted, it would not be detected again, unless a physical replug happened. At first I thought this was because the data lines needed to be disconnected (Hi-Z) or something. Not so, the bug is much simpler, but it’s in something I didn’t even know you could mess up. Problems Eventually I narrowed down this behavior to 2 things that combined: Pi-side The CM5 drops VBUS for a few seconds on reboot The CM5 brings up VBUS before the host is alive and it hasn’t actually set up xHCI USB yet (data lines not ready) The phone sees VBUS return w",
+      "date": "2026-09-08"
+    },
+    {
+      "link": "http://randomblock1.com/blog/cursor-openai-proxy",
+      "title": "Use Cursor Composer 2.5 Anywhere With an OpenAI-Compatible API",
+      "description": "TL;DR I built cursor-openai-api , a small HTTP server that speaks OpenAI’s API but routes every request through the Cursor SDK . Point any OpenAI client (like OpenCode, OpenClaw, your own scripts, whatever) at it, and you get Composer 2.5 (and every other model Cursor exposes) with your Cursor plan’s usage. And the timing is good: Cursor just announced Composer via the SDK is 90% off this weekend. Composer is already one of the best agentic coding models out there for the price, and at a 90% discount it feels almost free. It’s a great excuse to actually try it in your own tools, and to use the more expensive Fast Mode. Why this exists Cursor’s editor is great, but Composer is locked behind it. If you wanted to use it in a script, in OpenCode, in a custom agent, or just hit it from curl , you couldn’t. The Cursor SDK opened the door, but almost everything expects OpenAI’s /v1/chat/completions shape, not a vendor-specific SDK. The Cursor SDK also has a different way of handling tool call",
+      "date": "2026-05-23"
+    },
+    {
+      "link": "http://randomblock1.com/blog/speedup-gemini-cli-bun",
+      "title": "Speeding up Gemini CLI 2x with Bun",
+      "description": "2X Performance With One Line The Gemini CLI is a powerful tool for interacting with Gemini AI models, but one of my biggest peeves with it is its slow startup time. It takes about 10 seconds to start up on my laptop in efficiency mode but that’s still quite a lot for a CLI tool. Sure, it has a TUI, but at that point I might as well just use an IDE or web interface. Of course the CLI has its advantages, like sandboxing and MCP, but the slow startup time is a real hindrance to productivity. Bun is a new JavaScript runtime that is designed to be fast and efficient. It has a number of features that make it well-suited for CLI tools, like: Fast startup time Built-in package manager Native TypeScript support Highly performant It’s capable of running most Node.js code with minimal or no modifications, making it a great candidate for speeding up the Gemini CLI. In fact, I was able to get the Gemini CLI running on Bun quite easily. Bun doesn’t yet allow running globally installed programs with",
+      "date": "2025-11-07"
+    }
+  ]
+}

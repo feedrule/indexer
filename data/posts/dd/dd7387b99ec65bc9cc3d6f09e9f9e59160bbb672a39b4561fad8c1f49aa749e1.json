@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.samirparikh.com/feeds/posts/default",
+  "posts": [
+    {
+      "link": "https://blog.samirparikh.com/2026/04/options-in-fsharp.html.html",
+      "title": "Options in F#",
+      "description": "One type of discriminated union that is commonly used in F# is the Option type. The Option type is used to represent a value that may be present or absent. It is defined as follows: type Option<'T> = | Some of 'T | None The Option type is generic; we can use with any value type but it’s more like a wrapper around a value, rather than a value itself. Let’s see how it works: > let aNumber = 5;; // regular int val aNumber: int = 5 > let maybeNumber = Some 10;; // optional int that is present val maybeNumber: int option = Some 10 > let missingNumber : int option = None;; // optional int that is absent val missingNumber: int option = None It’s important to note that maybeNumber and missingNumber are of type int option , which is different from aNumber , which is of type int . This means you can’t do this: > let sum = aNumber + maybeNumber;; // error: type mismatch Instead, we have to pattern match on the Option type to access the value inside it: 1 > let sum = - match maybeNumber with - | S",
+      "date": "2026-04-15",
+      "topics": [
+        "type-systems"
+      ]
+    },
+    {
+      "link": "https://blog.samirparikh.com/2026/03/deck-of-cards.html",
+      "title": "Deck of Cards",
+      "description": "In my last post , I used the analogy of creating a deck of cards to illustrate the relationship between discriminated unions and pattern matching. That example was taken from Chris Smith’s “Programming in F# 3.0” . I know that the approach taken there was more to serve as a teaching example but a few things about the way we constructed the PlayingCard type bothered me: > type PlayingCard = - | Ace of Suit - | King of Suit - | Queen of Suit - | Jack of Suit - | ValueCard of int * Suit;; type PlayingCard = | Ace of Suit | King of Suit | Queen of Suit | Jack of Suit | ValueCard of int * Suit First off, I didn’t like how the union types for Ace and the face cards differed in type from the numeral cards. The former consisted of just the Suit while the latter was constructed using a tuple of int and Suit . Second, there was nothing preventing someone from creating a card such as: > let card = ValueCard (723, Spade);; val card: PlayingCard = ValueCard (723, Spade) I think if I were to do this",
+      "date": "2026-03-29",
+      "topics": [
+        "card-games"
+      ]
+    },
+    {
+      "link": "https://blog.samirparikh.com/2026/03/higher-order-functions-in-f.html",
+      "title": "Higher Order Functions in F#",
+      "description": "One of the things about F# that I am still trying to better understand is the concept of treating functions as “first class citizens”, especially when it comes to passing functions to other functions or having functions return another function. Functions that can take another function as an argument or return a function as a result are called higher-order functions . Coming from more mainstream programming languages, this idea really makes my head explode! Here’s a simple example. Suppose we define a function applyFunction as follows: > let applyFunction funct a b = funct a b;; val applyFunction: funct: ('a -> 'b -> 'c) -> a: 'a -> b: 'b -> 'c In this example, applyFunction takes three arguments: A function funct that takes two generic arguments and returns a generic value. A generic argument 'a . A generic argument 'b . It then applies the function funct to 'a and 'b , returning the generic value 'c . Note: Another way to define applyFunction , which makes the type signature more expl",
+      "date": "2026-03-28",
+      "topics": [
+        "functions",
+        "programming-languages"
+      ]
+    }
+  ]
+}

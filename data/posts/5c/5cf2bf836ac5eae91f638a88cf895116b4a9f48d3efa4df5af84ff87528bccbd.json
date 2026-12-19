@@ -1,0 +1,26 @@
+{
+  "url": "https://blog.kukiel.dev/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.kukiel.dev/posts/lucee-8-on-lambda-container.html",
+      "title": "CFML in Lambda, Six Years On: Lucee 8, One Container and Optional SnapStart",
+      "description": "Back in 2020 I wrote about running CFML in AWS Lambda using Fuseless. It worked, but it was fiddly. You compiled things, you packaged jars, and what ran in Lambda was not what ran on your laptop. I wanted to see how far that has come, so I had another go with Lucee 8. The short version: you can now take the stock Lucee Docker image, add one file from AWS, and run it in Lambda. Same image locally and in AWS. No fork of Lucee, no recompile. Live demo: d15bsk1y2cq34t.cloudfront.net How it fits together: the architecture page Code: github.com/kukielp/lucee-snapstart One thing up front, because the repo name gives the wrong idea. The demo is running without SnapStart. SnapStart works and I will show the numbers, but it costs money for a container image and I did not want to pay for it on a demo. It is one setting if you want it. More on that below. What it is lucee/lucee:8.0.0.304-light as the base image, untouched. The AWS Lambda Web Adapter copied in. It turns a Lambda event back into a n",
+      "date": "2026-11-30",
+      "topics": [
+        "aws-lambda"
+      ]
+    },
+    {
+      "link": "https://blog.kukiel.dev/posts/cfml-seo-metadata-ai-on-lucee.html",
+      "title": "AI-Written SEO Metadata in CFML on Lucee",
+      "description": "I came across a neat little open-source component from codemonkeystudios : give it a page’s title and content, and it uses AI to write you an SEO meta title and description. Clean, practical, the kind of thing every CMS could use. It’s built on ColdFusion 2025’s native AI , the new ChatModel() function. Credit where it’s due — in CF2025 that’s a single built-in call, no SDK, no HTTP plumbing: var chat_model = ChatModel ( config ); var response = chat_model.chat ( prompt ); That’s about as easy as it gets. The catch for me is just licensing: ChatModel() lives in Adobe ColdFusion 2025, and I don’t have an ACF licence — I run Lucee , which is free and open source and what my CFML projects sit on. So the component won’t run for me out of the box. Getting it working on Lucee turned out to be a tidy little exercise, so here’s what I did. Don’t rewrite it — replace the one missing piece The thing is, the component is good . It builds a careful prompt, sanitizes the input, asks the model for s",
+      "date": "2026-06-20"
+    },
+    {
+      "link": "https://blog.kukiel.dev/posts/cfml-ai-images-with-cloudflare.html",
+      "title": "AI Image Generation from CFML in One Function Call",
+      "description": "I wanted to generate images from CFML. Not call out to some heavyweight Python service, not stand up a GPU — just write a prompt in Lucee and get a picture back. So I built a small library that wraps Cloudflare’s Workers AI image models, and the whole thing comes down to this: cf = new cloudflareimages.CloudflareImages (); // creds from env img = cf.generate ( prompt = \"a lighthouse on a rocky coast at sunset, painterly\" ); img.toFile ( expandPath ( \"./lighthouse.jpg\" ) ); That call produced this: Try it right now I put a public demo up — type a prompt, hit generate, get an image: cfml-image-with-cloudflare.kukiel.dev It’s capped at a handful of images a day so it stays free, but it’s a real, live CFML app calling real AI models. Here are a few things people (well, me) have made with it: The annoying part it hides Cloudflare gives you a bunch of text-to-image models, and they don’t agree on how to answer. Most of the Stable Diffusion family hand you raw image bytes . Flux hands you JSO",
+      "date": "2026-06-14"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://mcgillij.dev/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://mcgillij.dev/pathfinding-ten-million-stars.html",
+      "title": "Pathfinding Ten Million Stars",
+      "description": "My space game has a fairly ordinary navigation problem hiding inside a very large map: given a ship’s jump range, find a chain of stars that gets it to its destination. The first version was tiny and obvious. It used A* and asked every star in the galaxy if it was close enough for the next jump. That worked. Then the galaxy grew, and I started caching the answers. That also worked, until the cache for about 1.13 million systems grew to 29 GiB . The funny part was that choosing a route was no longer the slow part. Loading, decoding and assembling the giant road map was taking far longer than searching it. The latest version takes the opposite approach. It stores compact information about the stars, calculates nearby connections only when a route needs them, and uses a small high-level map to point long searches in the right direction. That same design is now routing across 10,794,958 systems with a 336.8 MiB catalog on disk. This is how it got there, including a few approaches that work",
+      "date": "2026-07-13"
+    },
+    {
+      "link": "https://mcgillij.dev/intro-to-llm.html",
+      "title": "LLM Presentation on the basics",
+      "description": "Had todo a presentation for work recently about how LLM ’s work / general usage best-practices. Here’s the link: LLM Presentation",
+      "date": "2026-06-10"
+    },
+    {
+      "link": "https://mcgillij.dev/luks-encryption-auto-unlocking.html",
+      "title": "Encrypted disk chain unlocking",
+      "description": "Goal After installing Arch on my new machine over the holidays, I had a secondary nvme drive that I wanted to also have encrypted / unlocked during the boot process. However I didn’t want to have to remember essentially 2 passphrases, or have to type multiple passphrases on boot. The solution: Store encrypted key on the root disk, so when it’s mounted / unencrypted, we can use that to chain unlock the secondary volume automatically. This functionality is avavailable in cryptsetup / systemd-cryptsetup. So it should be pretty straight forward. Note: Do not follow these directions verbatime as they will be different on your own machines. Make sure you are comfortable with lsblk , mkfs , parted etc. Initial state The layout, current root disk and mounts. ~ ❯ sudo parted /dev/nvme0n1 --script \\ mklabel gpt \\ mkpart primary 0 % 100 % ~ ❯ lsblk NAME MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS zram0 252 :0 0 4G 0 disk [ SWAP ] nvme1n1 259 :0 0 1 .9T 0 disk ├─nvme1n1p1 259 :4 0 1G 0 part /boot └─nvme1n",
+      "date": "2026-01-20"
+    }
+  ]
+}

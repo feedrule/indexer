@@ -1,0 +1,23 @@
+{
+  "url": "https://lassesunix.wordpress.com/feed/",
+  "posts": [
+    {
+      "link": "https://lassesunix.wordpress.com/2025/12/21/adding-swap-space-for-linux-systems/",
+      "title": "Adding Swap Space for Linux Systems",
+      "description": "I have some applications (read Matlab) that consume memory when I work with my data and I have seen that I need a larger swap space than default from install. Default size in my laptop distro install is only 3 GB, but I want a size that is en-par with the physical memory. Having used swap-partitions from the beginning of time I have learned that there is little to no performance benefits with partitions compared to swap files on modern file systems and SSD disks. The flexibility with files is a great advantage, as there is no need to repartition the drive if the swap size need to be changed. So this is what I did to get a 16 GB swap file. sudo fallocate -l 16G /swapfile sudo chmod 600 /swapfile sudo mkswap /swapfile sudo swapon /swapfile # added the following line to the /etc/fstab file /swapfile swap swap defaults 0 0 # testing with the free command or lsmem free -h",
+      "date": "2025-12-21"
+    },
+    {
+      "link": "https://lassesunix.wordpress.com/2023/01/23/installing-pybamm-and-accessing-it-remotely/",
+      "title": "Installing PyBaMM and accessing it remotely",
+      "description": "This is what I did to install PyBaMM on my Linux server and access it remotely over SSL. I work with PyBaMM in a virtual environment so I set it up as follows python3 -m venv PyBaMM source PyBaMM/bin/activate pip3 install pybamm cd PyBaMM jupyter notebook & Now I have everything containerised and my Jupyter notebook is started in the PyBaMM container root, I also set it to be a background task so I kan loose the terminal. Next up is to setup an SSH tunnel to the machine so I can access the server’s localhost from my other machines. Jupyter works with port 8888 so I setup the local machine to forward the local port (option -L) over ssh to the server’s localhost address with the port of the same number. So I run this on my local machine. ssh -L 8888:127.0.0.1:8888 server To get access to the notebook from my remote machine I also need a token, this is done by logging into the remote machine and activating the virtual environment and listing the running notebooks. ssh server source Work/B",
+      "date": "2023-01-23"
+    },
+    {
+      "link": "https://lassesunix.wordpress.com/2022/01/12/doing-bulk-copy-and-rename-with-find-sed/",
+      "title": "Doing Bulk Copy and Rename with find & sed",
+      "description": "This is my recipe for doing bulk renaming of files where there are directories containing interesting files with the identical name. Since I don’t use sed regularly I stored my solution here for myself in the hope that it could be useful for someone else too. I have a bunch of directories DIR000, DIR001, … , DIR132, etc, in my case created by an oscilloscope that is logging data. These directories contain files that have identical names like SCR.PNG, DATA.CSV. There is a lot of directories and I want to get a quick overview of the contents which is troublesome if they are spread out in different directories. I want to browse the data by glancing at the PNG files, so I easily can see which directories contain the most relevant data for my deeper analysis. Here I have DIR000/SCR.PNG, DIR001/SCR.PNG, etc and I want to move them to a single directory that I call SCR that should contain DIR000.PNG, DIR001.PNG, etc After reading man pages and GNU help my magic oneliner became. find . -name '",
+      "date": "2022-01-12"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "url": "https://colinhacks.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://colinhacks.com/essays/typescript-content-mappers",
+      "title": "Content Mappers are the biggest TypeScript feature in years",
+      "description": "TypeScript 7.1 is quietly dropping a feature nobody really saw coming: Content Mappers . It's a true, first-party plugin system built directly into the TypeScript compiler. If you build dev tools of any kind, this is a whole new way to integrate external tools straight into TypeScript projects without LSP hacks or magic. Hover any variable below: import { createApp } from \"vue\"; import getAuthor from \"./get_author.sql\"; import config from \"./config.toml\"; import Counter from \"./Counter.vue\"; const author = await getAuthor.run(db, { id: 1 }); createApp(Counter, { label: config.counter.label, initial: author?.post_count ?? config.counter.initial, }); select u.id, u.name, count(p.id)::int as post_count from users u left join posts p on p.user_id = u.id where u.id = :id::int group by u.id [counter] label = \"Posts\" initial = 0 <script setup lang=\"ts\"> import { ref } from \"vue\"; const props = defineProps<{ label: string; initial: number }>(); const count = ref(props.initial); </script> <temp",
+      "date": "2026-12-11",
+      "topics": [
+        "typescript"
+      ]
+    },
+    {
+      "link": "https://colinhacks.com/essays/introducing-zod-codecs",
+      "title": "Introducing Zod Codecs",
+      "description": "Zod 4.1 introduced a new z.codec() API for defining bi-directional transformations in Zod. The problem with transforms Zod's .transform() method is great for one-way data conversion: const stringToNumber = z.string().transform(val => parseFloat(val)); stringToNumber.parse(\"42\"); // 42 But what if you need to go both ways? Say, you're storing dates as ISO strings in a database but want to work with Date objects in your app. const stringToDate = z.string().transform(str => new Date(str)); const dateToString = z.date().transform(date => date.toISOString()); // Two separate schemas, manually kept in sync stringToDate.parse(\"2024-01-15T10:30:00.000Z\"); // Date dateToString.parse(new Date()); // \"2024-01-15T10:30:00.000Z\" This works, but it's brittle. You need to keep track of two schemas and remember that they are intended as inverses. You need to manually verify that the output type of one matches the input type of the other. If you change one, you have to remember to update the other. Int",
+      "date": "2025-08-23",
+      "topics": [
+        "zig"
+      ]
+    },
+    {
+      "link": "https://colinhacks.com/essays/ai-autodiscovery-in-package-json",
+      "title": "Making AI resources auto-discoverable via package.json",
+      "description": "I propose the following convention for JavaScript libraries to make their AI resources auto-discoverable via package.json. { // package.json \"llms\": \"https://docs.cool-library.com/llms.txt\", \"llmsFull\": \"https://docs.cool-library.com/llms-full.txt\", \"mcpServer\": \"https://mcp.cool-library.com\", } I've implemented this in Zod and encourage my fellow library authors to do the same. Moreover, I encourage agentic IDEs/CLIs to implement first-party support for this convention. If you add support to your library or agent, please fill out this form . Details The llms field is a URL pointing to an llms.txt file. If you aren't familiar, this is a proposed convention for documentation sites to provide an AI-friendly \"sitemap\" to AI agents. It's a simple spec: basically just a bunch of categorized Markdown links. The llmsFull field is a URL pointing to an llms-full.txt file containing the full documentation for the library. Typically this is a concatenation of all the .md / .mdx documentation page",
+      "date": "2025-07-30",
+      "topics": [
+        "llms",
+        "using-ai"
+      ]
+    }
+  ]
+}

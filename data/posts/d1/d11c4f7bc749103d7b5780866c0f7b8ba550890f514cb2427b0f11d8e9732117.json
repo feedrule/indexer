@@ -1,0 +1,23 @@
+{
+  "url": "https://pvk.ca/atom.xml",
+  "posts": [
+    {
+      "link": "https://www.pvk.ca/Blog/2025/12/30/six-versions-accessing/",
+      "title": "Six versions accessing: wait-free protected versions with bounded cardinality",
+      "description": "For moon child . This post describes a reader/writer version management scheme I recently came up with. I find it interesting because it is wait-free for readers and for the writer doesn’t need atomics (including fences) on TSO , or on ARMv8-a 1 for readers that keep up with the writer supports dynamic reader registration (dually, supports sleeping readers) bounds the number of protected (live) versions as a function of the number of stuck readers, assuming all other readers keep up guarantees that once a version is unreachable, it won’t come back to life 2 The last point is interesting for the higher level system, since it’s now practical to allocate storage for all protected versions statically… safe memory reclamation (SMR) makes sense even without dynamic storage management! We can always build regular memory reclamation on top of the version tracking, but we can also directly use the bounded set of protected versions to, e.g., implement multi-version read transactions in constant",
+      "date": "2025-12-30"
+    },
+    {
+      "link": "https://www.pvk.ca/Blog/2025/08/19/monoid-augmented-fifos/",
+      "title": "Monoid-augmented FIFOs, deamortised",
+      "description": "Nothing novel, just a different presentation for a decade-old data structure . I want to nail the presentation because this data structure is useful in many situations. Augmented FIFOs come up frequently in streaming analytics. For example, to compute the sum of the last \\(k\\) values observed in a stream (or more generally, in the turnstile model ), we can increment an accumulator by each value as it’s pushed onto the FIFO, and decrement the accumulator by the exiting value (increment by the value’s additive inverse) when it’s popped off the FIFO. This simple increment/decrement algorithm works because the underlying algebraic structure is a group (addition is associative, and we have additive inverses). However, that can be too strong of an assumption: a lot of times, we want windowed aggregates over operators that are associative but lack inverses (or whose inverses are annoying to compute ). For a toy example, a service could summarise its tail latencies by tracking the two longest",
+      "date": "2025-08-20"
+    },
+    {
+      "link": "https://www.pvk.ca/Blog/2024/11/22/vpternlog-ternary-isnt-50-percent/",
+      "title": "VPTERNLOG: when three is 100% more than two",
+      "description": "Like many, when I first saw VPTERNLOG , my reaction was “\\(\\log_2(3) \\approx 1.58\\) is a nice reduction in depth, but my code mostly doesn’t have super deep reductions.” A little bit of thinking reveals a big win at smaller (reasonable) scales: a binary operator takes two values and outputs one, while a ternary operator takes three and outputs one. In a reduction, each application of the binary operator decrements the number of values by \\(2 - 1 = 1\\), but each application of the ternary operator decrements it by \\(3 - 1 = 2\\)! We thus need half as many ternary operations to reduce a given number of bitvectors, compared to binary operations… and it’s not like the throughput (or latency for that matter) is worse . Plus it’s hard to be more orthogonal than a lookup table. Cute lightweight instruction, two thumbs up!",
+      "date": "2024-11-23"
+    }
+  ]
+}

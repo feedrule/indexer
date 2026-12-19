@@ -1,0 +1,34 @@
+{
+  "url": "https://slaptijack.com/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://slaptijack.com/articles/reconcile-missed-webhooks-against-the-source-of-truth.html",
+      "title": "Reconcile Missed Webhooks Against the Source of Truth",
+      "description": "The webhook endpoint is healthy again. A customer who paid during the outage still sees an expired subscription. The provider has the right subscription state, and your database has the wrong one. There might be a retry on the way, but a healthy endpoint tells you nothing about when this particular customer will get access back. Suppose a billing provider owns subscription status and your service keeps a local copy for access checks. During a fictional outage, some deliveries timed out, and others got a success response just before a worker failed to commit. A delivery report helps explain what happened. To repair access, compare the local copy with the provider's current records. Bound the incident before you page through it Start with the last interval in which you can show that incoming changes were making it into the local database. The first alert is often later than the first missed write. Use the application commit metrics, queue backlog, deploy timeline, and provider delivery h",
+      "date": "2026-12-16",
+      "topics": [
+        "customer-service",
+        "outages"
+      ]
+    },
+    {
+      "link": "https://slaptijack.com/articles/who-owns-the-alert-after-a-service-moves.html",
+      "title": "Who Owns the Alert After a Service Moves?",
+      "description": "The service catalog says the Fulfillment team owns the shipment worker. Fulfillment can deploy it and sees its dashboards. The first time the worker falls behind after the transfer, the page lands on the Commerce rotation. Commerce figures out whom to call, eventually. The service changed hands, but one of the systems that assigns work still has the old answer. That's a fictional handoff, and it has a useful acceptance test. Can the receiving on-call engineer get the page, open the incident, and acknowledge it using the account and device they'll use when the service really breaks? A routing-table review tells you where the configuration says a page should go. An acknowledgment tells you who could actually pick it up. Get both before you close the transfer. Start with the alert as it actually fires Pick one page that matters. For the shipment worker, use sustained queue age. The responder has a concrete job: work out whether the backlog threatens the dispatch deadline and decide whethe",
+      "date": "2026-12-14",
+      "topics": [
+        "alerting",
+        "phone-calls"
+      ]
+    },
+    {
+      "link": "https://slaptijack.com/articles/who-still-reads-the-old-database-column.html",
+      "title": "Who Still Reads the Old Database Column?",
+      "description": "The new column is populated, the API is reading it, and the old field hasn't turned up in the logs all week. The finance export runs on the first business day of the month. Before you drop the column, find out what that export actually reads. A column can stop mattering to the main application while remaining part of several other interfaces. A reporting view might name it. A worker might still write it when it replays an old job. A downstream loader might assume it occupies the fifth field in a CSV. Those dependencies leave different evidence, and the team that owns the table may see only one of them. Walk one migration all the way through Suppose an order service moves from orders.customer_email to orders.receipt_email . This is an illustrative rename that keeps the meaning and type. The service has added the new column, backfilled it, and deployed a version that writes both fields and reads the new one. Before switching off the old writes, check that every writer is on a compatible",
+      "date": "2026-12-11",
+      "topics": [
+        "databases"
+      ]
+    }
+  ]
+}

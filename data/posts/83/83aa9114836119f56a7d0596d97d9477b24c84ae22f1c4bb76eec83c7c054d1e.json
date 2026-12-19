@@ -1,0 +1,32 @@
+{
+  "url": "https://alexalejandre.com/index.xml",
+  "posts": [
+    {
+      "link": "https://alexalejandre.com/notes/my-work-on-janet/",
+      "title": "State of Janet",
+      "description": "December 2026 Writing a tutorial and docs for gistish, a VSA/hyperdimensional programming library in Janet, which is fairly performant (built on varray ). I’m polishing up the stuff which interacts with my logic programming library etc. Chipping away at Janet performance optimization ideas (I spent a few weeks playing with the parser, garbage collector etc. and burnt out on the curiosity side, so now I’m polishing up the ones which show the biggest changes.) 5 ideas ended up breaking code I wasn’t testing etc., but 3 recent PRs: change GC pacing and counting, partially it just increases RAM to collect less, my benchmarks (focusing on big things) end up ~30% (some 100%) faster for ~10-20% increase, because it previously assumed block sizes etc. and was constantly collecting, sometimes 90% of execution time was garbage collection inline obvious stuff which -O3 already does, but the community didn’t want to make optimization the default build, which sees a 10% general speedup to everythin",
+      "date": "2026-12-09",
+      "topics": [
+        "programming"
+      ]
+    },
+    {
+      "link": "https://alexalejandre.com/notes/state-of-janet/",
+      "title": "State of Janet",
+      "description": "Garbage Collection if Janet uses mark-sweep and calls malloc for every single cons, etc, but that suggests they’re leaving a lot on the table by not taking more direct control of memory layout and their memory management strategy - prevognsen Janet does not have cons, but works on arrays, hash maps etc. Nevertheless, every single object does get its own malloc… There were some original sins, perhaps made from ignorance (and certainly not expecting an actual user base to appear) mixed in with a desire to keep the implementation from bloating too much (a big use case is embedding, even docstrings are kept short because they go into the binary and RAM). There are some optimizations, but fundamentally backwards compatibility with the C API has trapped us: The caveat to this is that we would need write barriers to mutating instructions in vm.c, as well as on any C code that modified parts of mutable, recursive data structures such as tables, arrays, fibers, and closures. Any C code that cur",
+      "date": "2026-12-09",
+      "topics": [
+        "memory-management"
+      ]
+    },
+    {
+      "link": "https://alexalejandre.com/programming/lisp/gistish-intro/",
+      "title": "Introduction to Hyperdimensional Computing with Gistish",
+      "description": "Gistish is a vector symbolic architecture (VSA) (also known as hyperdimensional computing) library for Janet. But what is that? Tutorial A hypervector (HV) is an array of 10,000 random 1 s and -1 s. (g/hv :usa) uses :usa as the seed to always make the same HV, so :usa is the HV. To store facts, combine HVs: (g/bind (g/hv :capital) (g/hv :washington)) makes an HV for “capital is washington”. g/bind is its own inverse, so binding “capital is washington” with (g/hv :capital) gives you (g/hv :washington) . But a 10,000 element array is not particularly useful by itself. To get names back, save a table of names and their HVs: ( import gistish :as g ) # all the names you will use ( def memory ( tabseq [ k :in [:capital :currency :washington :dollar :usa :mexico-city :peso :mexico]] k ( g/hv k ))) (g/nearest memory (g/hv :usa)) then compares :usa with the HVs in memory (a table of :names to their HVs), returning the closest name (and its similarity) [:usa 1] . Normally, we will g/bundle many",
+      "date": "2026-12-05",
+      "topics": [
+        "computing"
+      ]
+    }
+  ]
+}

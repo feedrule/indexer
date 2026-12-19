@@ -1,0 +1,33 @@
+{
+  "url": "https://www.scaramanga.co.uk/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.scaramanga.co.uk/journal/resynth-v0-7-0-is-released/",
+      "title": "Resynth v0.7.0 is Released",
+      "description": "resynth v0.7.0 changes how a program is compiled. Earlier versions read a .rsyn file a line at a time and ran each statement as soon as it was parsed. Now the whole program is lexed, parsed and type-checked before the pcap is opened, then run by a new interpreter. Most mistakes, such as a typo in an argument name or a value of the wrong type, are now reported with a precise location before any packets are written. Before, they showed up at run time, after half the pcap had been written. This release also fixes a long list of packet-encoding bugs, found by a new test suite that reads every header back and checks it byte by byte. Upgrading from v0.6.0? Running an unchanged program will probably produce a different pcap. Most of the differences are bug fixes, but some are deliberate changes to the defaults. Read Your pcaps will change before regenerating any reference captures. Your pcaps will change If you compare generated pcaps against stored copies, expect differences from all of the",
+      "date": "2026-11-23",
+      "topics": [
+        "async-programming"
+      ]
+    },
+    {
+      "link": "https://www.scaramanga.co.uk/journal/arbitrary-remote-code-exec/",
+      "title": "Arbitrary Remote Code Execution is (Still) Arbitrary Remote Code Execution",
+      "description": "Long gone are the days when servers were like little pets. You logged in to them, you stroked them, you ran little commands on them. Probably some commands you copied and pasted out of stackoverflow or that you found in some google search results. Then when the server died, you had a little funeral, buried it in a little pet cemetery, and then tried to remember how the hell you had set it up. But that was fine, you were in grief, you didn't want another pet to be identical to your dead pet anyway. That is, unless you were trying to deliver consistent, performant, and uninterrupted service to colleagues, customers, or the like. Cattle, not Pets In that case you'd want something a bit more repeatable. A bit more automated. A bit more like a production-line eviscerating pigs for the manufacture of sausage. First there were configuration management systems, like: 1993: CFEngine 2000: Spooner (proprietary, developed by yours truly) :) 2005: Puppet 2009: Chef 2012: Ansible These tools allowe",
+      "date": "2020-02-08",
+      "topics": [
+        "servers"
+      ]
+    },
+    {
+      "link": "https://www.scaramanga.co.uk/journal/abusing-add/",
+      "title": "Abusing the CPU's adder circuits",
+      "description": "Have you ever been asked the interview question \"how do you count the number of bits set in an integer?\" A smart-ass like myself might answer something like: unsigned int count_set_bits ( unsigned int x ) { return __builtin_popcount ( x ) ; } Which, on x86_64 , produces: xor eax, eax popcnt eax, edi ret The interviewer, of course, doesn't like that. He wants to see you come up with an algorithm. So you come up with something like this: unsigned int count_set_bits ( uint32_t x ) { unsigned int i , ret ; for ( ret = i = 0 ; i < 32 ; i + + ) { ret += ! ! ( x & ( 1U << i ) ) ; } return ret ; } Which gives you something like: xor r8d, r8d xor eax, eax mov ecx, 1 .p2align 4,,10 .p2align 3 .L4: shlx edx, ecx, eax test edx, edi setne dl movzx edx, dl inc eax add r8d, edx cmp eax, 32 jne .L4 mov eax, r8d ret Which is, of course, dreadful. But the reason the interviewer likes this is because it sets up the next question: \"how can we optimize this?\" Or if you want to be more circumspect: \"what if",
+      "date": "2019-06-15",
+      "topics": [
+        "binary-bits",
+        "cpus"
+      ]
+    }
+  ]
+}

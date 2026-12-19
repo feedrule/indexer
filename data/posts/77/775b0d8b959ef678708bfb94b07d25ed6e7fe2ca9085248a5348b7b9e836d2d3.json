@@ -1,0 +1,32 @@
+{
+  "url": "https://jefftriplett.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://jefftriplett.com/2026/why-your-django-login-403s-when-1password-fills-it-in/",
+      "title": "Why Your Django Login 403s When 1Password Fills It In",
+      "description": "The page I've seen after logging in to my Django sites for far too long. For way too many years, I've put off figuring out why I get a 403 Forbidden page after I log in to any of my Django websites. I always assumed 1Password was caching the CSRF token, and seeing /accounts/login/?next=/ haunted me. Then I click back to the homepage, and I'm logged in. Most of these sites use django-allauth, so it could have been allauth or something else. When I finally looked into it, the fix took about ten lines. What's happening The login form gets submitted twice. 1Password fills the form and, depending on your settings, submits it. If you also press Enter, or the extension fires twice, a second POST goes out right behind the first. The first POST succeeds. Django's login() calls rotate_token() , which replaces the CSRF secret in your cookie. This is deliberate: a new token after a privilege change guards against session fixation and token reuse. The second POST arrives with the old token. It stil",
+      "date": "2026-12-12",
+      "topics": [
+        "django",
+        "password-managers",
+        "auth-tokens"
+      ]
+    },
+    {
+      "link": "https://talkpython.fm/episodes/show/567/personal-ai-agents-for-pythonistas",
+      "title": "Talk Python: Personal AI Agents for Pythonistas",
+      "description": "Michael Kennedy and I dig into always-on, self-hosted personal AI agents like Hermes and OpenClaw. Topics include how they differ from coding agents, skills and memories, turning fuzzy steps into deterministic Python and CLIs, MCP for Django sites, picking models with Ollama, running agents on Mac minis and Orange Pis, voice as the main interface, Home Assistant automation, morning briefings, and keeping AI personas honest and safe.",
+      "date": "2026-10-27",
+      "topics": [
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://jefftriplett.com/2026/writing-this-post-from-my-car-while-i-wait-for-pizza/",
+      "title": "Writing This Post from My Car While I Wait for Pizza",
+      "description": "I went to pick up pizzas for my family tonight, but when I got there, the app said they weren’t ready yet. So I parked, checked that my website’s MCP server was enabled, and started playing around. A few minutes later, I decided to write this blog post from my car. I’m not typing it into a CMS or a text editor. I’m talking to Claude Code , and it’s creating the draft on my website through my site’s MCP server. How it works My website is a Django app now (more on that in Moving My Websites from Jekyll and Hugo to Django ), and it has an MCP server at jefftriplett.com/mcp. I built the server with django-mcpz , Adam Johnson ’s \"easy peasy MCP servers in Django\" package. The server exposes tools to list, create, update, and publish my posts. Once I connected it to my Claude account, every Claude Code session I start can talk to my website. Yesterday, I used it to find my Default Apps 2026 draft, compare it against the copy in my Obsidian vault, and publish it. Now I’m using it to write a n",
+      "date": "2026-10-15",
+      "topics": []
+    }
+  ]
+}

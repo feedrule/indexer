@@ -1,0 +1,37 @@
+{
+  "url": "https://dnitza.com/feeds/rss",
+  "posts": [
+    {
+      "link": "https://dnitza.com/posts/week-106-nearly-time-to-wrap",
+      "title": "Week 106 — Nearly time to wrap 🎁",
+      "description": "We're in the home stretch of the work year! I am so so ready for a break and excited to visit some family for Christmas :) I finished reading \"A Short Stay In Hell\" this week. A short novella about a man who ends up in hell (but not the fire and brimstone kind). His only way out and into heaven is to find a book that details his life's story without any mistakes. The only catch is, he's basically in the Library of Babel. Every book is a fixed length, and every book that could possibly be written is in the library. If a story is too long, it will be broken up in to multiple volumes. And the books don't have to make sense — so a book of all \"A\"s is there, and a book of all \"A\"s and one \"B\". A book of your life's story, but your name is spelled wrong once, twice, or every time. Around 25^1,312,000 books to sift through. Along the way he finds friends, companions, love and cults. There was no happily ever after ending, with a library so vast, losing someone really means just that. They're",
+      "date": "2026-12-13",
+      "topics": [
+        "books",
+        "heaven-and-hell",
+        "book-reviews"
+      ]
+    },
+    {
+      "link": "https://dnitza.com/posts/advent-of-code-2026-day-04",
+      "title": "Advent of Code 2026: Day 04",
+      "description": "Day 4 took me way too long to work out! But I did bet there in the end! We were tasked with taking a set of barcodes: rgbrgbrgbr ?rv o??v???y ??bg?v?? ??b????? ??? and working out what the shortest repeatable sequence was for each barcode (so that the printer could print the cheapest barcode, you see). A sequence can repeat off the end, so rgbrgbr would have a sequence of rgb where the last bg are cut off. def smallest_repeat(str) (1..str.length).find do |pattern_len| (0...pattern_len).all? do |group| (group...str.length).step(pattern_len).map { str[it] }.reject { it == \"?\" }.uniq.size <= 1 end end || 0 end The code above finds the smallest repeatable pattern in each barcode, by: Trying each possible length from 1 to the length of the barcode in turn, and For the given length, split the barcode into groups of that length. The group is every set of characters at some position. Finally, check that each group (without ? s) is a single unique character, meaning that the group repeats on it",
+      "date": "2026-12-07",
+      "topics": [
+        "advent-of-code",
+        "encoding-decoding",
+        "digital-color"
+      ]
+    },
+    {
+      "link": "https://dnitza.com/posts/advent-of-code-2026-day-03",
+      "title": "Advent of Code 2026: Day 03",
+      "description": "Already a bit behind, but we have all month, so should be fine? Day 3 has us examining a forrest of trees # s in a sea of soil . . Our job is to find how many grid-aligned squares are made up of trees in each forrest map. #...# ..... ..... ..... #...# .#..# ..... ..... .#..# ..... ..... ..... .##.. .##.. ..... #.### .##.# ##.## .#.#. .##.# Each of these has 1 square, and this one has 5: #.#.# ..... #.#.# ..... #.#.# Part 1 was simple enough: ⭐️ In each row, look for a tree. Then if one is found, go out N spaces to the right, down and diagonally down-right until the end of the map, or a tree is found. If a tree is found N spaces away from the starting square, that's ~amore~ a square. rows = input.map{ it.split(\"\") } start = [] squares = [] rows.each_with_index do |row, rowidx| row.each_with_index do |cell, cellidx| if cell == \"#\" c = cellidx + 1 start = [rowidx, cellidx] while c <= row.length squares << (rowidx + c - start[1] < row.length && row[c] == \"#\" && rows[c + rowidx - start[1]][",
+      "date": "2026-12-07",
+      "topics": [
+        "advent-of-code",
+        "forests"
+      ]
+    }
+  ]
+}

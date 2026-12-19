@@ -1,0 +1,35 @@
+{
+  "url": "https://georgeguimaraes.com/rss/",
+  "posts": [
+    {
+      "link": "https://georgeguimaraes.com/from-bostons-subway-to-crop-sensors-unexpected-companies-that-use-elixir/",
+      "title": "From Boston's Subway to Crop Sensors: Unexpected Companies That Use Elixir",
+      "description": "I run elixir.land , a list of companies that use Elixir. Everything there comes from LinkedIn: if people list Elixir on a job at a company, that company goes on the list. I don't ask companies for numbers, since those get stale fast. When people think of Elixir, they usually picture chat apps, fintechs and telecoms. And sure, a lot of the list looks like that. But every now and then a company shows up that I never expected. Here are some of my favorites. The most unexpected (for me) MBTA , the public transit agency. Yes, the subway people for the Boston area. International Registries (Reston, Virginia) runs the ship and corporate registries of the Marshall Islands, on behalf of its government. The Marshall Islands flag flies on one of the largest ship fleets in the world, and there's Elixir in the software behind it. Loblaw Digital (Toronto) builds online shopping and loyalty products for Loblaw, the biggest grocery retailer in Canada. Instinct Science (Philadelphia) makes software for",
+      "date": "2026-12-08",
+      "topics": [
+        "elixir",
+        "companies"
+      ]
+    },
+    {
+      "link": "https://georgeguimaraes.com/stop-putting-mimic-copy-in-test_helper-exs/",
+      "title": "Stop Putting Mimic.copy in test_helper.exs",
+      "description": "I put them in setup_all blocks, right next to the tests that need them. I think it's better to have them colocated to the tests. The standard advice Mimic's README is clear about it: # test/test_helper.exs Mimic.copy(Calculator) Mimic.copy(HTTPClient) Mimic.copy(PaymentGateway) ExUnit.start() One central place, all your mockable modules listed upfront. Here's what that looks like six months into a real project: a growing list of modules, potentially all of the modules of your app will be there, half of which you're not sure are still needed, and zero indication of which tests actually use which mocks. What I do instead # test/my_app/payments/checkout_test.exs defmodule MyApp.Payments.CheckoutTest do use ExUnit.Case, async: true setup_all do Mimic.copy(PaymentGateway) :ok end # tests that actually mock PaymentGateway... end The mock declaration lives with the tests that use it. Open the file, see the dependency. Why this matters more now This was already a good idea before LLMs started",
+      "date": "2026-09-23",
+      "topics": [
+        "testing",
+        "mocks"
+      ]
+    },
+    {
+      "link": "https://georgeguimaraes.com/review-nvim-code-review-annotations-ai/",
+      "title": "review.nvim: Code Review Annotations for AI Feedback Loops",
+      "description": "I've been using AI coding assistants a lot this past year, and one thing keeps bugging me: reviewing the diffs. The AI spits out a bunch of changes, I read through them, I have thoughts, but there's no clean way to write those thoughts down and send them back. So I built review.nvim . It's a Neovim plugin that lets you annotate code diffs with typed review comments, then export everything as markdown you can paste into Claude Code, Codex, whatever. Built on codediff.nvim , inspired by tuicr . The problem When an AI generates a big changeset, I want to go through it properly. Mark lines with notes, suggest alternatives, flag problems, sometimes acknowledge something well done. Then I want all of that as a structured document I can hand back to the AI so it addresses every point. GitHub PR reviews are built for teams, not for this. I wanted something I could do entirely in my editor, from the keyboard. How it works :Review opens a side-by-side diff of your working tree. Tab and Shift-Tab",
+      "date": "2026-09-17",
+      "topics": [
+        "ai-coding",
+        "reviewing"
+      ]
+    }
+  ]
+}

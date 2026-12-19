@@ -1,0 +1,23 @@
+{
+  "url": "https://hasufell.github.io/atom",
+  "posts": [
+    {
+      "link": "https://github.com/hasufell/hasufell.github.io/posts/2026-02-28-LLMs.html",
+      "title": "Yet another opinion on LLMs",
+      "description": "TOC Opinion What is good use of LLMs Using LLMs to build things What now? Opinion After I’ve been exposed to LLMs more frequently at work doing Haskell, there are a couple of things that have crystallized for me: they are exceptionally poor at reasoning they lie more often than not they are gigantic guessing/templating machines What is good use of LLMs The issue with using LLMs isn’t just the well-known hallucination issue, which is btw. massively understated, it’s also that it will not by default go out of its way to find anything but the most average answer. If you’re dealing with complicated problems you’ll end up with messy prompts and lots of back and forth, because the agent will just shuffle through possible answers, starting with the most direct one. You’ll keep pointing out flaws or saying it’s plain wrong and it will just try the next possibility. After all, it doesn’t really reason, it’s just guessing. But once we know that, that’s fine. The consequences of that is what I fe",
+      "date": "2026-02-28"
+    },
+    {
+      "link": "https://github.com/hasufell/hasufell.github.io/posts/2026-01-22-dynamic-ghcup-action.html",
+      "title": "Dynamic GHC matrix in GitHub CI",
+      "description": "TOC How to Reacting to failures All put together A few notes Prior Art How to When new GHC versions are released, I often have to go through all my library CI systems and update the ghc version matrix in my github action. You could argue a CI generation system like haskell-CI makes this somewhat simpler, but I’m a strong opponent of generating CI configurations, because: it makes debugging harder (where does the line in my 800 LOC config come from?) it requires frequent manual updates (e.g. when new GHC versions are released) it requires to learn the generation script/format and keep up with updates the output is often awful to read, verbose and lacks commentary Instead, you can dynamically get the latest, say, 5 major GHC versions in GHCup via: ghcup -s GHCupURL list -r -t ghc -c available | awk '{ print $2 }' | awk -F '.' '{ print $1 \".\" $2}' | sort -Vu | tail -5 That’s nice… we could just be done now, but I also want to make sure GHCup’s recommended and latest versions are always te",
+      "date": "2026-01-22"
+    },
+    {
+      "link": "https://github.com/hasufell/hasufell.github.io/posts/2025-04-01-use-nix.html",
+      "title": "April fools': GHCup discontinued (or why you should use Nix)",
+      "description": "After working on GHCup for 6 years, I’ve realized that it’s obsolete. Everyone should just use nix . Nix is a purely functional package manager with declarative configuration, reproducible builds and high quality packages. In fact, it is so simple that you just have to understand: the nix package manager: https://nix.dev/manual/nix/2.26/store/ the nix language: https://nix.dev/tutorials/nix-language.html how nixpkgs work: https://nixos.org/manual/nixpkgs/stable/ the straight forward contribution guide: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md nix-shell: https://nix.dev/manual/nix/2.24/command-ref/nix-shell nix flakes https://www.tweag.io/blog/2020-05-25-flakes/ https://www.tweag.io/blog/2020-06-25-eval-cache/ https://www.tweag.io/blog/2020-07-31-nixos-flakes/ https://serokell.io/blog/practical-nix-flakes or an easier alternative to nixpkgs, haskell.nix: https://input-output-hk.github.io/haskell.nix/tutorials/getting-started you can also start purchasing templates: h",
+      "date": "2025-04-01"
+    }
+  ]
+}

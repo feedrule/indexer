@@ -1,0 +1,35 @@
+{
+  "url": "https://blog.sentry.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://blog.sentry.io/debugging-ai-agent-conversations/",
+      "title": "Debugging our AI agents from the conversation to the stack trace",
+      "description": "I work on query tools that are called by Seer Agent and Autofix to look things up whenever the agent needs an answer. When it comes to debugging their behavior, my workflow is simple: I ask the agent a question, see which tools it called and what answer it gave, then investigate why it did something unexpected. Before we could see agent conversations in Sentry, this meant reading through a raw JSON dump in a separate LLM tracing tool. All of the information I needed, including user exchanges with the agent and tool calls, was in there. The problem was that it was difficult to parse through the file every time to find it. I was also constantly switching tabs between the agent transcript and the stack trace, which lived in Sentry. Now, I open my agent conversations in Sentry (inside Explore > Agents ) and see my agent runs like a chat log, with full visibility into agent-user exchanges and the full agent run: tool calls, LLM reasoning, and system prompts in each turn. The agent activity",
+      "date": "2026-12-15",
+      "topics": [
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://blog.sentry.io/using-application-metrics-to-understand-product-adoption/",
+      "title": "Using Application Metrics to understand product adoption",
+      "description": "TL;DR: Sentry's Application Metrics can carry high-cardinality attributes like user IDs and replay IDs, so you can break a metric down by person or by visit. That lets you see how a change affects what users do, not only how fast your code runs. Create one gauge metric for each funnel you want to track, with the step number as its value. The highest value each person sent is how far they got, and you can pull up the Session Replay for anyone who stopped at a particular step. It's pretty simple to track application performance when we're measuring the code : response times, error rates, etc. But how do we measure how a change affects users, especially when nothing is technically wrong? If we release a new checkout page and measure that it loads 10% faster, but we see more people abandon their carts, that doesn't necessarily mean it's \"performing\" better in all the ways we care about. Usually, this is where you'd reach for a traditional analytics tool. But you might already have the data",
+      "date": "2026-12-14",
+      "topics": [
+        "metrics",
+        "profiling"
+      ]
+    },
+    {
+      "link": "https://blog.sentry.io/nextjs-use-cache/",
+      "title": "Does your Next.js app really 'use cache'?",
+      "description": "Your product page is slow, so you do the first thing that comes to mind: cache something. Conveniently, Next.js has a directive for that. Put 'use cache' at the top of a function, and its result gets reused. We tried it on a function that queries a database, started the app with next start , and loaded the page twice. The second request never touched the database. Great, ship it. On Vercel, the same function ran on every request with zero cache hits. As most \"works on my machine\" stories go, this one was quite literal. What we eventually figured out: 'use cache' tells Next.js what it can compute before the request. Whether a result computed during a request is kept depends on the host. On Vercel, it wasn't. 'use cache: remote' keeps it. Jump down to see how Sentry helps you check your own app. A page can come from the CDN and still run your function Back to that product page. It has two cached functions: async function getProduct(id: string) { 'use cache' return db.product.findUnique({",
+      "date": "2026-12-10",
+      "topics": [
+        "caching",
+        "nextjs",
+        "web-performance"
+      ]
+    }
+  ]
+}

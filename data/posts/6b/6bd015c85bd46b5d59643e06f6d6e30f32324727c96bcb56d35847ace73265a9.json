@@ -1,0 +1,34 @@
+{
+  "url": "https://roland.leth.ro/api/feed/tech",
+  "posts": [
+    {
+      "link": "https://roland.leth.ro/blog/tech/default-mainactor-isolation-crashes-in-swift-6",
+      "title": "Default MainActor isolation crashes in Swift 6",
+      "description": "With MainActor as a module's default actor isolation, most isolation mistakes are compile errors. A few aren't: the code compiles clean, then crashes at runtime with an EXC_BREAKPOINT , and the frames under the crash tell you which mistake it was. All of my apps build this way, in Swift 6 language mode with SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor (the -default-isolation setting from SE-0466 , new in Swift 6.2). The crashes below are ones I hit in them, and the code is theirs. Where I kept the stack, the top of it looked pretty much like this (trimmed to the frame names): _dispatch_assert_queue_fail swift_task_isCurrentExecutorWithFlagsImpl closure #1 in Color.init(light:dark:) -[UIDynamicProviderColor _resolvedColorWithTraitCollection:] The first two frames are Swift's runtime checking that the code runs on the main actor, and libdispatch stopping the process because it doesn't. The migration guide shows the same _dispatch_assert_queue_fail under the same EXC_BREAKPOINT . In Swift 6",
+      "date": "2026-12-15",
+      "topics": [
+        "bugs",
+        "swift"
+      ]
+    },
+    {
+      "link": "https://roland.leth.ro/blog/tech/why-i-removed-apples-foundation-models-from-my-app",
+      "title": "Why I removed Apple's Foundation Models from my app",
+      "description": "Apple's Foundation Models framework does a really nice thing: you describe a Swift type, mark it @Generable (the macro that lets the model answer with an instance of that type), and Apple's on-device model hands you back a filled-in instance, without you parsing a single string. I used it in Digest , a food journal I'm working on, to read meals typed naturally: \"two eggs and toast with butter around 8\". I hardened it twice. A few days later, I deleted it. Why? It kept answering where it should've stayed quiet: it filled a field the note had nothing for, and it changed foods I'd already picked by hand. This is what happened in one app, for one job, with the iOS 26 SDK. It's not a verdict on the framework, and a different job or a newer model might go a lot better. The contract The model reads, the code verifies. The model returned spans of the note, word for word, my code checked each one against what was actually typed before using it, and anything you picked by hand outranked the mode",
+      "date": "2026-12-12",
+      "topics": [
+        "swift",
+        "ios"
+      ]
+    },
+    {
+      "link": "https://roland.leth.ro/blog/tech/detecting-a-new-day-in-a-swiftui-app",
+      "title": "Detecting a new day in a SwiftUI app",
+      "description": "If your app shows \"today\" or \"this week\", it has to notice when the day changes: at midnight if it's open, and the next time it runs if it isn't. In SwiftUI, the first thing you might reach for is NSCalendarDayChanged , and 2 of my apps started out relying on it. Both needed more, for different reasons: one because it can be suspended when midnight passes, the other because it can start without a window at all. An app suspended across midnight Reckon (a decision journal) has lists that count from today: which decisions are due for a second look, for example. The view models behind them keep their own \"today\" in a currentDate property, and the first version set it to .now whenever NSCalendarDayChanged arrived, through a small onDayChange modifier on the view. The gap came up in a code review: if Reckon is suspended when midnight passes, nothing promises the notification gets to it, so on the first return the next morning, the lists would still count from yesterday. Apple's page for NSCa",
+      "date": "2026-12-08",
+      "topics": [
+        "swiftui"
+      ]
+    }
+  ]
+}

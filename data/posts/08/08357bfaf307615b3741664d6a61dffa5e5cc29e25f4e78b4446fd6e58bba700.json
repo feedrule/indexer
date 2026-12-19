@@ -1,0 +1,36 @@
+{
+  "url": "https://techfortalk.co.uk/feed/",
+  "posts": [
+    {
+      "link": "https://techfortalk.co.uk/2026/12/09/processes-and-threads-in-action-a-c-perspective/",
+      "title": "Processes and Threads in Action: A C++ Perspective",
+      "description": "In the last two posts, I gave a brief introduction to locking and synchronization. You can read the past posts here: Introduction to Locking and Synchronization Nested Locking, Deadlock and Priority Inversion: What Goes Wrong and How to Avoid It Now we move on to the C++ implementation. But before we start that discussion, it will be useful to cover processes and threads and how they differ. In the next few sections, I will continue discussing related topics and gradually move into the C++ way of implementing threads, along with other aspects. Processes have disjoint address spaces Two or more different processes have their own disjoint address spaces. They have no common ground, and hence sharing memory between two processes requires a special mechanism to map the same shared memory into their respective virtual address spaces; otherwise, they cannot directly access each other’s memory. Processes can also exchange data without shared memory using pipes, sockets, or message queues. Phy",
+      "date": "2026-12-09",
+      "topics": [
+        "concurrency",
+        "multi-threading",
+        "c++"
+      ]
+    },
+    {
+      "link": "https://techfortalk.co.uk/2026/12/02/nested-locking-deadlock-and-priority-inversion-what-goes-wrong-and-how-to-avoid-it/",
+      "title": "Nested Locking, Deadlock and Priority Inversion: What Goes Wrong and How to Avoid It",
+      "description": "In the last post , I explained the fundamentals of locking and synchronization mechanisms. In this post, I will expand on that with a few more concepts, including nested locking, deadlock, and priority inversion. These topics are important for your day-to-day work as well as sometimes in job interviews. Nested Locking Threads may have to take consecutive locks while operating in the critical section. For example, thread 1 takes lock 1, then enters the critical section, then takes lock 2 and so on. Locks taken should be unlocked/released in the reverse order in which they were taken in the first place. So if thread 1 has taken lock 1 and lock 2 in that order, lock 2 should be released first, then lock 1. If any of the unlocks go missing, other threads that are waiting on that lock may have to wait forever, and the system may hang. As a rule of thumb, when multiple locks are taken, they should be released in the reverse order in which they were taken. Nested Locking and Deadlock Assume t",
+      "date": "2026-12-02",
+      "topics": [
+        "multi-threading",
+        "concurrency"
+      ]
+    },
+    {
+      "link": "https://techfortalk.co.uk/2026/12/01/introduction-to-locking-and-synchronization/",
+      "title": "Introduction to Locking and Synchronization",
+      "description": "Whether you are a C or C++ programmer or work in another discipline, understanding these concepts is important for your work and deliverables. Locking and synchronization confuse many programmers. In this short post, I’ll explain some of these concepts in simple terms. The race condition A race condition is when two or more threads of execution compete for the same resource, like shared memory, and try to access and modify the memory, and the final result depends on which thread gets there first. It is as if the threads are racing for that resource or memory. Let’s take an example where two threads share the same counter, i, and each tries to increment it by one. Two threads trying to access and modify the same memory location Each thread updates the counter in three separate steps. Read the shared counter into a register. Add one to the value in the register. Write the result back to the shared counter. These steps may interleave, and one may overwrite the result of the other. Incorre",
+      "date": "2026-12-01",
+      "topics": [
+        "multi-threading",
+        "concurrency"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://checkmyworking.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://checkmyworking.com/posts/2026/02/every-toot-ive-ever-written-in-alphabetical-order/",
+      "title": "Every toot I've ever written, in alphabetical order",
+      "description": "In the shower this morning, one of those stupid thoughts formed itself in my mind: I wonder what the entire corpus of toots looks like, in alphabetical order? I can sort of answer this: I'm one of the admins of mathstodon.xyz , a big-ish Mastodon instance. I could run a query to get the text from every toot the server is aware of. The immediate concern that arises is whether this could reveal any private information. I don't think it would unless I do it twice in quick succession and someone recreates a private toot from the difference between the two, but just to be safe I've done it on just my posts. I ran this query on the postgres database: sudo -u postgres psql mastodon_production -c \"copy (select text from statuses where account_id=1) to '/tmp/cp_statuses.csv';\" (a normal mastodon user who doesn't have direct database access could request an export of their account data and wait a few minutes) That produced a CSV file with a row containing the text of each post. Then I sorted tha",
+      "date": "2026-02-04"
+    },
+    {
+      "link": "https://checkmyworking.com/posts/2025/06/how-i-set-up-my-raspberry-pi-to-boot-from-an-external-usb-drive/",
+      "title": "how I set up my Raspberry Pi to boot from an external USB drive",
+      "description": "I have a raspberry pi that serves a Nextcloud instance and some other personal sites. Rather than storing data in the cloud, we say we store ours in the cupboard. Until this week, it was a Raspberry Pi 3. Working on it was a bit of a pain because it didn't have much memory, so I've finally cracked and bought an 8GB Raspberry Pi 5. The old machine had been booting from an SD card, but with big things like databases, server files and the nextcloud data on an external USB hard disk. I'd already lost some data and had to remake it once due to a corrupted SD card, so I wanted to take the opportunity to switch to booting from the hard disk. All the guides I found online on booting from USB assume you're happy to wipe the USB disk. I didn't want to do that because it had all my data on it. I've worked out how to do it, so I thought I'd write this down in case it helps anyone else. The old Pi had a 32GB SD card in it, with a FAT boot partition and an ext4 partition called rootfs which had the",
+      "date": "2025-06-12"
+    },
+    {
+      "link": "https://checkmyworking.com/posts/2025/04/help-me-work-out-whats-wrong-with-this-latex/",
+      "title": "Help me work out what's wrong with this LaTeX (now solved!)",
+      "description": "Note Well, that didn't take long to solve! Mair A-W pointed out on mathstodon that it was missing a \\makeatother command after the \\renewcommand . Doh! One of my jobs at work is to help lecturers to get their LaTeX documents working with Chirun . Doing this, I've learnt a lot more about LaTeX than I ever wanted to. I've spent hours debugging errors. Usually, I delete sections of the code until I get to the smallest document that has the error, then I spend a while working out what's wrong and how to resolve it. Well, today I've spent hours doing that, and I've got to a point where I'm completely stuck. The notes that the lecturer sent me do a lot of complicated layout stuff in PDF LaTeX. Almost all of that is omitted when we run it through Chirun. However, when we tried to compile it on the Chirun server, it wouldn't work. After a while, I worked out that they're doing something funny with a \"mini table of contents\" at the start of each chapter, and if you don't have a .ptc file from a",
+      "date": "2025-04-17"
+    }
+  ]
+}

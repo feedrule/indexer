@@ -1,0 +1,34 @@
+{
+  "url": "https://paagman.dev/feed.xml",
+  "posts": [
+    {
+      "link": "https://paagman.dev/store-rubygems-api-keys-in-1password/",
+      "title": "Store your RubyGems API keys in 1Password",
+      "description": "RubyGems and Bundler 4.1 added a credential store . Your API keys no longer have to sit in plain text in ~/.gem/credentials and ~/.bundle/config , but can live in a proper secret store instead. That came at just the right time for me. Last week I wrote Lock away your Rails credentials key, enter it only when needed , as part of moving credentials off my disk. With agents running around in my worktrees (some of them in the cloud), every plain text key lying around is one I don’t want there. Today I’m introducing rubygems-1password , which adds a 1Password backend to that store. The credential store in RubyGems 4.1 Out of the box, the credential store uses your OS keychain: Keychain on macOS, Secret Service on Linux, Credential Manager on Windows. It also lets gems add their own backends. From the announcement: Bundler can use a different store per host. bundle config set --global credential_store.gems.example.com 1password A name instead of true selects the backend with that name. Exter",
+      "date": "2026-12-06",
+      "topics": [
+        "ruby",
+        "security-keys"
+      ]
+    },
+    {
+      "link": "https://paagman.dev/lock-away-rails-credentials-key/",
+      "title": "Lock away your Rails credentials key, enter it only when needed",
+      "description": "For years I had config/master.key sitting in every checkout of my apps. Gitignored, so it felt safe enough. But with agents running around in my worktrees these days, some of them in the cloud, a key to my production secrets on disk (or in an ENV var) is a risk I don’t want to take anymore. I’d rather keep the key in my password manager and paste it in when I need to change a credential. Rails doesn’t really let you do that though, so I patched it in. The problem Run bin/rails credentials:edit without a key present and Rails doesn’t ask for the key. It happily generates a new key, which of course can’t decrypt the existing file: $ bin/rails credentials:edit Adding config/master.key to store the encryption key: 3f1a... Save this in a password manager your team can access. If you lose the key, no one, including you, can access anything encrypted with it. create config/master.key Editing config/credentials.yml.enc... Couldn't decrypt config/credentials.yml.enc. Perhaps you passed the wron",
+      "date": "2026-11-23",
+      "topics": [
+        "security-keys",
+        "secrets-management"
+      ]
+    },
+    {
+      "link": "https://paagman.dev/can-you-patch-ruby-faster-now/",
+      "title": "Can you patch Ruby faster now?",
+      "description": "Three weeks ago I checked how fast you could actually patch Ruby . For 4.0.9, the official Docker image took almost 16 hours, and some hosting platforms more than four days. Last night, Ruby 4.0.10 fixed seven vulnerabilities in Regexp and String case conversion ( of course it’s regex ). Ruby’s security team confirmed remote code execution was possible for some of them. Exactly the kind of release where every hour counts. Ruby 3.4.13 and 3.3.14 were released at the same time, but I only tracked 4.0.10 here. The base image for Ruby 4.0.10 in Rails’ generated Dockerfile was available 1 hour and 14 minutes after the source tarball went up. For 4.0.9, it took nearly 16 hours. Ruby now triggers the Dockerfile update automatically, and a maintainer still merges the PR that kicks off publication. What improved The official Docker image went from almost 16 hours to 1 h 14 m. On 28 October, Ruby release manager @k0kubun asked the Docker maintainers how Ruby could help, and then added a workflow",
+      "date": "2026-11-18",
+      "topics": [
+        "ruby"
+      ]
+    }
+  ]
+}

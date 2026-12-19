@@ -1,0 +1,23 @@
+{
+  "url": "https://stof.dev/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://stof.dev/blog/many-sources-one-doc",
+      "title": "Many Sources In, One Doc That Runs",
+      "description": "Most apps keep data in one place and the logic that uses it somewhere else. Settings in a JSON file, plans in a database, an API response in memory, and the rules that tie them together in code. Every change touches three of them. I drew the alternative, because it's simpler as a picture: many sources in, one document in the middle, whatever you need out. In A Stof document reads anything it has a format for: JSON, YAML, TOML, Stof, text, Markdown, XML, and form data everywhere, plus PDFs, images, and Word files in Python, Rust, and the CLI. There are three ways in: From your app: doc.parse(src, 'yaml') . Data you fetched from an API is just another source. Hand it over. From inside the document, while it runs: parse(source, object, format) . When the document is parsed: import './rates.json' as self.rates . parse only adds to the document. It can't reach files or the network, so parsing something you don't trust is as safe as running the rest of the document. The middle Once it's in,",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://stof.dev/blog/just-in-time-software",
+      "title": "Just-in-Time Software",
+      "description": "Almost all software is decided ahead of time. Someone writes it, it's built and tested, and one release goes out to everyone. Whatever a customer needs that the release didn't plan for becomes a setting, a feature flag, or a ticket. Just-in-time software is decided at the moment it's needed instead: logic written, changed, and run for one account, one request, or one agent, while the product is running. That's what Stof is for. Why now Ahead-of-time made sense when code was expensive to write. It isn't anymore. A model can write a pricing term, a validation rule, or an agent's tool in seconds, and a user can describe what they want in a sentence. So the hard part has moved. It's no longer writing the logic. It's everything around it: Where does it run? Inside your app, on every request, not in a container per customer. What can it touch? Only what you hand it: not your files, your network, or another customer's data. How do you know it's right? Checked against the cases that matter bef",
+      "date": "2026-12-08"
+    },
+    {
+      "link": "https://stof.dev/blog/your-first-intent",
+      "title": "Your First Intent",
+      "description": "What if AI wrote your code at runtime? intent fn pirate ( text : str ) -> str { 'rewrite the text like a pirate' } That's the whole function. No body, just what it should do. The first time it's called, a model writes it, Stof checks it and locks it in a sandbox, and from then on it's normal code. No model, no tokens. I wanted the first one you try to be something you can paste and run in a minute, so that's what this is. Bring an Anthropic API key. Python pip install stof , save this as pirate.py , and run it with python pirate.py : import os , time from pystof import Doc ANTHROPIC_API_KEY = os . environ . get ( 'ANTHROPIC_API_KEY' , 'paste your key here' ) doc = Doc ( ) doc . ai ( ) doc . parse ( \"\"\" #[intents] Ai writer: { intent_model: 'anthropic/claude-sonnet-5-5' } intent fn pirate(text: str) -> str { 'rewrite the text like a pirate' } \"\"\" ) doc . allow_http_hosts ( [ 'api.anthropic.com' ] ) doc . secret ( 'anthropic' , ANTHROPIC_API_KEY , [ 'api.anthropic.com' ] ) print ( doc .",
+      "date": "2026-12-04"
+    }
+  ]
+}

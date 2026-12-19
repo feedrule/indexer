@@ -1,0 +1,11 @@
+{
+  "url": "https://codingmarginalia.blogspot.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://codingmarginalia.blogspot.com/2026/02/both-gcc-and-clang-generate.html",
+      "title": "Both gcc and clang generate strange/inefficient code",
+      "description": "I ran into some surprisingly weird output of both Clang and gcc on a simple code snippet, and I thought I'd share it. Consider the following C++ function which, in a roundabout way, checks whether an std::array passed as an argument only contains zeros: #include <array> static constexpr int arraySize = 1; bool isAllZeros (const std::array<int, arraySize> &array) { std::array<int, arraySize> allZeros {}; return array == allZeros; } In case you're wondering, the reason why this is correct is that initializing an array with { } results in each element of the array being value initialized , or in other words set to zero. What happens if we compile this with gcc? Using godbolt and the latest gcc version (15.2), with optimizations on (\"-O3\") we get the following x86-64 Assembly code: isAllZeros(std::array<int, 1ul> const&): mov eax, DWORD PTR [rdi] test eax, eax sete al ret Already here we get fairly non-intuitive output! We have set arraySize to 1, so we're effectively checking whether a si",
+      "date": "2026-02-06"
+    }
+  ]
+}

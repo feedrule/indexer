@@ -1,0 +1,35 @@
+{
+  "url": "https://ardentperf.com/feed/",
+  "posts": [
+    {
+      "link": "https://ardentperf.com/2026/12/16/pg_duckdb-copy-parquet-out-of-memory-error/",
+      "title": "pg_duckdb COPY Parquet Out of Memory Error",
+      "description": "Lot of time lately with pg_duckdb postgres extension. Great extension. Easy to run on CloudNativePG: https://cnpg-extensions.github.io/extensions/pg-duckdb I’ve exported TB of data from postgres into S3 parquet files. Turns out DuckDB can be a major resource hog . TLDR: After much pain, I now have a SQL query to estimate parquet-export memory requirements on pg_duckdb 1.2.3 (bundles DuckDB 2.0.1) – scroll down. [ I also opened PR 30422 ] against DuckDB with a mere 13 LOC which fixes this bad memory code. We’ll see if they find it amongst hundreds of AI generated issues and PRs. Below: DuckDB had 210 GB and it ran for 7 hours – then crashed. This run only had 2 threads . (!!) Restarted that same job with 1 thread. It completed after 52 hours… no crash… but sloooooow. [ DuckDB’s official documentation says ] you should usually need 1-4 GB/thread. The export in that screenshot crashes with over 200GB of memory and only 2 threads. This DB is only 4TB and I still have another 50-100TB to ex",
+      "date": "2026-12-16",
+      "topics": [
+        "duckdb",
+        "postgresql",
+        "parquet"
+      ]
+    },
+    {
+      "link": "https://ardentperf.com/2026/11/30/introducing-cnpg-extensions-catalog/",
+      "title": "Introducing CNPG Extensions Catalog",
+      "description": "Postgres is an extensible platform, not just a database. I’ve been cooking this year on a side project with Postgres extensions and Kubernetes – finally ready to share what I’ve built. The CNPG Extensions Catalog is over a hundred extension images for CloudNativePG with inspectable SBOMs, rapid updates (driven by renovate with automerge when tests pass), a framework for building extensions from source when it makes sense, and a website to browse the catalog. https://cnpg-extensions.github.io Before we get into the controversial bits, here’s a 5-minute intro. Some history of extensions on kubernetes, licensing reasons for an independent project, a demo of catalog install and automated upgrades. Background Reading The best general collection of links I’ve seen is [ the PGXN_v2 page on the Postgres wiki ] – especially the blog posts, presentations and ecosystem summit. Abigale Kim’s VLDB publication deserves a special callout: [ Anarchy in the Database: A Survey and Evaluation of Database",
+      "date": "2026-11-30",
+      "topics": [
+        "postgresql",
+        "databases"
+      ]
+    },
+    {
+      "link": "https://ardentperf.com/2026/11/13/postgres-18-7-debian-and-redhat-packagers-protect-you/",
+      "title": "Postgres 18.7 Debian and Redhat Packagers Protect You",
+      "description": "Just a short & quick follow-up to [ yesterdays blog ] before I run out the door. I hadn’t been paying attention, and yesterday’s postgres release had a few surprises for me. I’m catching up now. First: read [ Devrim’s blog ] and [ Lukas’ 5-minutes-of-postgres ] for the TLDR. Second: I had this in yesterday’s blog – “RPM packaging now adds a header to require a specific minor. I haven’t checked Debian ecosystem yet but it might also be addressing this.” I took a quick look this morning, and Debian packaging does have the same protection. This matters because lots of people won’t upgrade Postgres today (even though we tell them to). Next week they will try to install some new extension, and their OS packager will try to pull the latest version. Devrim and Christoph (two of our primary Postgres packagers ) have ensured that the packaging systems will protect you from a bad installation. On Debian: apt-mark hold postgresql-18 apt-get install -y postgresql-18-cron Key output (installation f",
+      "date": "2026-11-13",
+      "topics": [
+        "postgresql"
+      ]
+    }
+  ]
+}

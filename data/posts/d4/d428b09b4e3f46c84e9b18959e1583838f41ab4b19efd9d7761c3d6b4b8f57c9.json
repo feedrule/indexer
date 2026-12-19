@@ -1,0 +1,33 @@
+{
+  "url": "https://rust-glancer.github.io/atom.xml",
+  "posts": [
+    {
+      "link": "https://rust-glancer.github.io/blog/expanding-proc-macros-without-executing-them/",
+      "title": "Expanding proc macros without executing them",
+      "description": "I might be rationalizing/misremembering things, but IIRC it’s exactly around adding proc macros that the thing began to feel unreasonably bulky. Expanding proc macros is slow as we are running real code, we can’t really do normal IDE cheats. (c) matklad ...but what if I told you that we can cheat? And that it is possible to expand procedural macros without executing them? You just have to be a bit mad. So... Look at this bad boy ( don't try to understand it tho ): macro_rules! input { attr ( $ ( $ args : tt ) * ) ( $ s : named_struct ) => { $ { when none { let [ _ ] = args . entries ( ( key = $ ty : ty ) ) } { $ s } } $ { let [ key ] = args . entries ( ( key = $ ty : ty ) ) let runtime = match args . entry ( path , ( crate = $ path : path ) ) { ( $ path : path ) => { $ path } ; _ => { :: ajika } ; } { $ { s . outer_attrs } $ { s . vis } struct $ { s . name } { key : $ { key . ty } } impl $ { s . name } { pub fn at ( key : $ { key . ty } ) -> Self { unimplemented! ( ) } pub fn forget_al",
+      "date": "2026-12-11",
+      "topics": [
+        "macros"
+      ]
+    },
+    {
+      "link": "https://rust-glancer.github.io/blog/0-5-0/",
+      "title": "Rust Glancer 0.5.0: Matching rust-analyzer performance",
+      "description": "Uh-oh. That is certainly a title I did not expect to ever write. If you're not aware, Rust Glancer is an experimental LSP server for Rust that keeps idle RAM under 100mb. It is built on a simple concept: when we work on a project, we need only a small fraction of indexed workspace data at a time. Thus, we can just offload our indexed data to filesystem, load just what we needed to execute the query, and offload it again. This idea works, and it works well. However, to me it was obvious that it will never match rust-analyzer performance, because... Well, come on. rust-analyzer is in-memory, Rust Glancer is on disk. Memory is faster than disk. Simple, right? Well, (after a significant time spent working on optimizations) turns out that the answer is \"it depends\". Now Rust Glancer matches rust-analyzer performance on a range of projects where I measured it, and I believe that it should generally be the base case. Obviously, big claims need proofs, so below I provide benchmarks and explana",
+      "date": "2026-11-24",
+      "topics": [
+        "rust"
+      ]
+    },
+    {
+      "link": "https://rust-glancer.github.io/changelog/0-5-0/",
+      "title": "#4: v0.5.0",
+      "description": "Incremental analysis and unsaved edits Moved analysis to Ajika. Startup indexes declarations. Function bodies, const and static initializers, and most associated items are analyzed on demand. The disk cache can reuse unchanged results across edits and restarts. ( #295 , #296 , #297 , #298 , #300 , #301 , #303 , #305 ) Unsaved changes now take effect across open files. Completion can see a method added in another unsaved buffer, and Go to Definition uses the destination’s edited location. ( #306 , #308 ) Removed the package residency, indexing performance preference, and package batch size settings. ( #276 , #291 ) Completion and signature help Auto-imports are back. Completion can suggest out-of-scope items and methods from applicable extension traits, then add the use when selected. Suggestions respect #[doc(hidden)] across crates and can use documented re-exports. Zed displays the import path alongside the suggestion. ( #313 , #319 ) Completion ranks candidates by expected type, incl",
+      "date": "2026-11-24",
+      "topics": [
+        "caching",
+        "files"
+      ]
+    }
+  ]
+}

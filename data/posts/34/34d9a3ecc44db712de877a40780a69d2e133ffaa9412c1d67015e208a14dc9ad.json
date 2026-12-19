@@ -1,0 +1,29 @@
+{
+  "url": "https://www.securesql.info/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.securesql.info/2026/12/16/deepseek-r1-think-leakage/",
+      "title": "Chain-of-Thought Data Exfiltration: The Hidden Flaw in DeepSeek-R1",
+      "description": "Test-time compute scaling ( DeepSeek-R1 , QwQ , reasoning distillations) dramatically improves code synthesis and static analysis—by externalizing an unaligned scratchpad directly into the output token stream. In a monolithic local server ( ollama serve or vllm ), collapsing <think> tags in a web UI is purely cosmetic: the underlying HTTP SSE stream still emits every raw scratchpad token to client logs, crash reporters, and sibling agent turns. STANDARD OLLAMA / vLLM STREAM: [Untrusted PR] -> [R1 Model] --SSE--> \"<think>Found token sk_live_...\" |-> Written to IDE disk log & history! HEIMDALL REASONING QUARANTINE: [UID 502 Worker: <think> held in mlock() RAM] --(<1ms Canary Check)-->+ If clean: strip <think>, emit ONLY typed answer over Mach IPC | If canary tripped: SIGKILL worker in <1ms, zero bytes emitted <-----+ Why <think> Tokens Are Easier to Hijack Than Final Outputs Alignment post-training heavily penalizes unsafe final answers while leaving <think> blocks lightly constrained so",
+      "date": "2026-12-16",
+      "topics": [
+        "open-source-ai",
+        "linux-kernel"
+      ]
+    },
+    {
+      "link": "https://www.securesql.info/2026/12/15/sep-touch-id-custody/",
+      "title": "Zero Plaintext on Disk: Decrypting LLM Output on the Secure Display",
+      "description": "When an autonomous agent proposes a production Terraform plan, rotates an API secret, or pushes commits to main , clicking “Allow” in an Electron window proves only that a mouse event occurred in user space—not that a human operator inspected and authorized that exact payload. +----------------------- APPLICATION PROCESSOR (XNU) -----------------------+ | [UID 502 Proposal] -> [Canonical AST SHA-256] -> [LAContext + CoreAuthUI] | +------------------------------------|--------------------------------------+ | Hardware Mailbox Bus (UID-isolated) +------------------------------------v--------------------------------------+ | APPLE SECURE ENCLAVE PROCESSOR (sepOS) | | 1. Verify physical Touch ID sensor match | | 2. Sign SHA256(AST || nonce) / Unseal ECIES AES-GCM session key | | (Private P-256 scalar NEVER leaves hardware enclave silicon) | +---------------------------------------------------------------------------+ Why Software Approval Prompts Fail PTY & Accessibility Injection: Any co-",
+      "date": "2026-12-15",
+      "topics": []
+    },
+    {
+      "link": "https://www.securesql.info/2026/12/13/three-horizon-pivot-and-aredn/",
+      "title": "Q1 2027 PQC Execution: Three-Horizon Pivot and Zero-CapEx AREDN Edge Hardening",
+      "description": "Episode 4 of 4 in the Asymmetric Compute vs. Immutable Silicon series. On January 1, 2027, DoD and National Security Systems enforce the mandatory CNSA 2.0 new-acquisition gate ( ML-KEM-1024 , ML-DSA-87 , LMS / XMSS ). Boards can pass the 2029 Accountability Test. It takes three moves in parallel. During Horizon 1 (the first 90 days of Q1 2027), leadership freezes non-crypto-agile hardware CapEx, turns on RFC 10024 hybrid KEX, and rotates active 256-bit authentication surfaces ( ECDSA P-256 / Ed25519 certs, ES256 JWTs, SSH host keys). Across Horizon 2 (2027 to 2028), teams move internal PKI and ALTS onto P-384 bridges toward ML-DSA , while wrapping unpatchable OT behind bump-in-the-wire FIPS 140-3 proxies and local Stratum-1 timing. Horizon 3 (2029 to 2031) retires legacy ASICs on normal refresh cycles under a binding Board Resolution. Appendix A: Zero-CapEx Edge Hardening ( AREDN ) Edge networks cannot wait for 2030 silicon. Constrained hub-and-spoke RF and OT fleets do not need new h",
+      "date": "2026-12-13",
+      "topics": []
+    }
+  ]
+}

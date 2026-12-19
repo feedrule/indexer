@@ -1,0 +1,34 @@
+{
+  "url": "https://www.daniellittle.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://daniellittle.dev/embedded-bff",
+      "title": "The Embedded BFF: Keep Your Tokens Out of the Browser",
+      "description": "I’ve been building Praisable , but I noticed I was being logged out every day. Nothing was broken. It was a standard React single-page app using MSAL.js, an authorization code flow with PKCE, and tokens in the browser. That design is widely used, well documented, and, as it turns out, no longer what the OAuth standards recommend for most browser apps. In this post I want to share a better alternative: the Backend-for-Frontend (BFF) pattern with SameSite cookies. It’s more secure, it’s simpler for the browser, and it removes the daily sign-out. However, the usual BFF is another service standing in front of your API. But when you only have one service, it can be its own BFF: an embedded BFF . After explaining what that is, I’ll go through the less comfortable part: .NET’s identity packages don’t support this well, which is why I ended up writing a small OIDC component instead. The problem with tokens in the browser When a single-page app runs OAuth itself, the browser ends up holding the",
+      "date": "2026-12-13",
+      "topics": [
+        "auth-tokens",
+        "react",
+        "oauth"
+      ]
+    },
+    {
+      "link": "https://daniellittle.dev/dont-ignore-your-functions",
+      "title": "Don't Ignore Your Functions",
+      "description": "Ignoring return values can often be dangerous in subtle ways but you may be so used to doing it that you don’t even notice anymore. It’s likely that at some point you have run into an issue caused by forgetting to use the return value of a function. It’s even more likely you throw away the return values of functions without thinking too much about it. Most of the time there’s no real impact of doing so, and if there is it’s certainly not immediate. But if you find yourself doing this often it is important to ask why. Presumably, the function is returning this value for a reason? Is there something wrong with the design of the API, or are you missing something important? Adding to a date doesn’t change it Have you ever seen code like this? var date = new DateTime ( 2000 , 01 , 01 ) ; date . AddYears ( 1 ) ; Console . WriteLine ( $\" { date . ToShortDateString ( ) } \" ) ; It looks pretty straightforward, but there’s a bug in this code. If you’re familiar with the dotnet DateTime API it mi",
+      "date": "2020-10-05",
+      "topics": [
+        "functions"
+      ]
+    },
+    {
+      "link": "https://daniellittle.dev/type-safe-hypermedia-controls",
+      "title": "Type-Safe Hypermedia Controls",
+      "description": "Hypermedia Controls in REST provide links and actions with each response pointing to related resources. This concept is a powerful tool that enables the server to remain in control of links and access. If you’re not sure what I mean by this, take a moment to read my previous article on my approach regarding Practical Hypermedia Controls . Enter Typescript. Adding types to JavaScript allows us to write safer code, so naturally I wanted to figure out how to make a Hypermedia Controls type-safe. Typically when writing a type-safe API you might start out with something like this. const api = ( fetch : Fetch ) => ( { getAccount : async ( id : string ) : AccountResource => { const response = await fetch ( ` /account/ ${ id } ` , jsonGetOptions ) ; return response . json ( ) as AccountResource ; } updateAccount : async ( account : AccountResource ) : AccountResource => { const response = await fetch ( ` /account/ ${ account . id } ` , jsonPutOptionsWith ( account ) ) ; return response . json",
+      "date": "2020-07-12",
+      "topics": [
+        "javascript"
+      ]
+    }
+  ]
+}

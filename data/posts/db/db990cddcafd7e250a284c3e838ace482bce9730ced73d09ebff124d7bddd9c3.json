@@ -1,0 +1,36 @@
+{
+  "url": "https://gshell.dev/rss.xml",
+  "posts": [
+    {
+      "link": "https://gshell.dev/blog/wake-on-request-vllm/",
+      "title": "vLLM and suspend: 1-2 GB to disk per sleep instead of 31",
+      "description": "My GPU host alpha has 32 GB of VRAM in total (two RTX 5060 Ti 16 GB) and serves one model, Qwen4-35B-A3B, to coding agents and to an assistant I talk to from my phone. Most of the day nobody asks it anything, yet the whole machine keeps running. I want it off while there are no requests, and back by itself when one comes. Suspend to RAM (S3) with Wake-on-LAN does that. The catch is the GPU memory. Before the cards lose power, the NVIDIA driver copies every allocated buffer to disk, and on resume it reads it all back. vLLM allocates nearly all of the VRAM when it starts, so an idle server writes as much as a busy one: 31 GB per cycle, and another 31 GB read back. The question: how do I get a vLLM server to sleep whenever it is idle, without writing its VRAM to the disk every time, and still answer the first request after a wake within seconds, prefix cache included? The data: every cycle, GPU sample and wake The vLLM arguments: one args file per run, as it ran The tools: the cycle scrip",
+      "date": "2026-12-17",
+      "topics": [
+        "gpu",
+        "suspend-and-wake",
+        "computer-memory"
+      ]
+    },
+    {
+      "link": "https://gshell.dev/blog/parallel-agents-on-qwen4/",
+      "title": "Parallel agents on Qwen4: four coding agents on two RTX 5060 Ti",
+      "description": "In the Qwen4 post the best all-round setup for Qwen4-35B-A3B on two RTX 5060 Ti 16 GB was f10: NVFP4 on vLLM, tensor parallel, MTP 3, and two requests at once. Two is enough for one agent and its side requests. It is not enough for what I want next: several coding agents working on separate tasks at the same time, each of them in a session that often grows past 100K tokens before it compacts. So this time the question is not which engine is fastest, but how to serve one model to four agents at once on 32 GB of VRAM without the long sessions falling over. All tables on one page: 17 configurations, synthetic load and real agents The data: every configuration and run The backends: one args file per configuration, as it ran The load generator: agentload.py , standard library only In short More slots than the KV cache can hold is worse than fewer slots. f10 with four sequences instead of two drops from 165 to 98 tokens per second at four sessions, because vLLM starts preempting them. For tw",
+      "date": "2026-12-12",
+      "topics": [
+        "llms",
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://gshell.dev/blog/claude-qwen-codex-local-llm/",
+      "title": "Claude Code, Qwen Code and Codex on the same local model",
+      "description": "Most people hear \"Claude Code\" and think of Anthropic: an account, a subscription, a bill per token. Codex means OpenAI, Qwen Code means Alibaba's Qwen. Here all three are the terminal clients, the command-line agents you start in a project directory, not the desktop or web apps that carry the same names. As such they are programs that send requests to an API, and all three can send them to an API you run yourself. Claude Code works against a local model with no Anthropic account at all; the previous post showed how, on my box with two RTX 5060 Ti 16 GB, an i7-14700 and 64 GB. Codex CLI is open source and takes any OpenAI-compatible endpoint as a provider in its config, no OpenAI account needed. Qwen Code is open source too and talks to any OpenAI-compatible endpoint. So for a homelab these are three candidates for the same job: the agent in front of your own models. They are the three I would pick from, and before I settle on one for my local backend I wanted to see how they compare o",
+      "date": "2026-12-06",
+      "topics": [
+        "ai-coding",
+        "claude-code"
+      ]
+    }
+  ]
+}

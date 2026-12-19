@@ -1,0 +1,33 @@
+{
+  "url": "https://robert.ocallahan.org/feed.xml",
+  "posts": [
+    {
+      "link": "https://robert.ocallahan.org/2026/12/effectiveness-of-rr-chaos-mode.html",
+      "title": "The Effectiveness Of rr Chaos Mode: A Chromium Case Study",
+      "description": "rr chaos mode lets you record and replay program executions with somewhat cleverly randomized scheduling and memory allocation to try to make rare bugs reproduce more frequently. I recently did an experiment to measure the effectiveness of rr chaos mode on a set of Chromium flaky tests and I think the results are interesting: it worked. The full methodology is below but basically I spent 640 vCPU hours running several hundred Chromium flaky tests, with rr and without rr, and got these results: no-rr rr Runs per test 477 56 Total tests with a successful reproduction 147 239 Number of tests reproduced by this mode only 26 118 So in this experiment, with its fixed compute budget, using rr chaos mode is significantly more effective at reproducing failures than running them normally. This is in spite of the fact that recording with rr chaos mode was 8x slower on average so it does many fewer test runs. (rr overhead isn’t normally this high, but overhead on short-lived multiprocess tests is",
+      "date": "2026-12-13",
+      "topics": [
+        "testing"
+      ]
+    },
+    {
+      "link": "https://robert.ocallahan.org/2026/12/rr-remix.html",
+      "title": "Releasing rr Remix",
+      "description": "In our work on Pernosco Kyle Huey and I extended rr to support dynamic binary instrumentation of rr replays. That means you can record an application under rr running normally on the CPU, then replay that execution while injecting extra instructions. For example you could inject code to count the frequency of certain operations, or log the addresses of all memory writes, or check the preconditions of certain functions. We call this feature “remix”. With AI agents it’s now pretty easy to replicate this functionality, so there’s no point in keeping remix private, and I’ve just merged it into rr master (minus some code that is only relevant to Pernosco). This will make it easier to maintain and let other people build on top of it. The theory and implementation are similar to Valgrind and DynamoRio . During replay, instead of running the recorded process’s machine code normally, we disassemble the code, add instrumentation instructions, compile that back to modified machine code, and run t",
+      "date": "2026-12-03",
+      "topics": [
+        "ai-security"
+      ]
+    },
+    {
+      "link": "https://robert.ocallahan.org/2026/11/ai-credit-laundering.html",
+      "title": "The AI Credit Laundering Problem",
+      "description": "AI is interacting with copyright law in interesting ways, so that most new software is probably not copyrightable , in the USA at least. But there is an even bigger and more general problem, which is that AI has broken the informal systems we have always used to assign credit for intellectual work. At Google we had a situation where person A developed system X the hard way, then person B used AI agents to develop system Y to solve the same task. System Y gave better results than system X , and included a number of techniques similar to those present in system X . The AI agents had access to system X , both directly via tool calls that retrieve code, and because system X was in the training data. The question is, should person A receive some of the credit for the results of system Y ? In the pre-AI days, person B would have had a good understanding of how much they had learned from system X and, being a reasonable person, would have assigned credit to A accordingly. Now they probably ju",
+      "date": "2026-11-18",
+      "topics": [
+        "ai-business",
+        "open-source-ai"
+      ]
+    }
+  ]
+}

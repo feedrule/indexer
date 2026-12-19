@@ -1,0 +1,33 @@
+{
+  "url": "https://thelazysre.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://thelazysre.com/posts/serving-markdown-to-ai-agents-cloudflare-pages/",
+      "title": "Serving Clean Markdown to AI Agents From a Static Site on Cloudflare Pages",
+      "description": "A growing share of requests hitting technical blogs do not come from a browser. They come from coding agents pulling in a reference, CLI tools summarizing an article, or AI search fetchers checking a specific command. When those clients fetch a standard page, most of the payload is navigation bars, inline SVGs, CSS classes, theme toggles, and footer chrome rather than the article itself. The obvious workaround is to publish parallel .md endpoints next to every HTML page. I did not want that. Separate routes mean extra build plumbing, duplicated URLs, and another thing that quietly drifts out of sync when templates or permalinks change. HTTP already has a mechanism for this: content negotiation via the Accept header. If a client asks for Accept: text/markdown , the edge returns clean Markdown for the exact same URL. Browsers keep sending their normal Accept: text/html header and never notice anything changed. How the Cloudflare Pages catch-all Function works This site is a static Zola b",
+      "date": "2026-12-14",
+      "topics": [
+        "cloudflare"
+      ]
+    },
+    {
+      "link": "https://thelazysre.com/posts/ai-audio-tts-static-zola-blog-cloudflare-workers-r2/",
+      "title": "Adding On-Demand AI Audio (TTS) to a Static Zola Blog With Cloudflare Workers and R2",
+      "description": "Sometimes I want to listen to a long technical post while walking or making coffee instead of staring at another browser tab. Most blogs solve this by dropping in a third-party audio widget, which usually means a SaaS subscription, a heavyweight iframe, and analytics scripts phoning home to somebody else's domain. This blog is a static Zola site on Cloudflare Pages with a strict Content Security Policy and no trackers. Adding a Listen button only made sense if it stayed inside those same constraints: no third-party audio player, no client-side frameworks, no external TTS vendor, and no per-request AI bill every time someone hits play. The result is a small Cloudflare Worker, one R2 bucket, roughly a hundred lines of vanilla JavaScript, and a CI script that pre-generates audio when posts change. How the pieces fit together The architecture stays boring on purpose: Browser (static/js/tts.js) -> POST https://tts.thelazysre.com/tts/<slug> -> R2 bucket (tts-cache/<slug>.audio) -> HIT: strea",
+      "date": "2026-12-14",
+      "topics": [
+        "audio"
+      ]
+    },
+    {
+      "link": "https://thelazysre.com/posts/mirroring-gitlab-ce-to-github-with-github-app-tokens/",
+      "title": "Mirroring Self-Hosted GitLab CE to GitHub With Short-Lived GitHub App Tokens",
+      "description": "I keep my primary repositories on a self-hosted GitLab CE instance, while maintaining a public GitHub mirror for this blog so Cloudflare Pages can keep auto-deploying from GitHub. That split works fine until someone tries to treat both remotes as writable. Two-way Git sync sounds tidy until a commit lands on GitHub while another lands on GitLab. Once histories diverge, automated sync either stalls on manual merges or silently rewrites history with a force push. One-way mirroring from GitLab to GitHub removes the ambiguity: GitLab is the source of truth, GitHub is a read-only mirror, and pushes only move forward. Why built-in GitLab mirroring fell short GitLab CE includes Push mirroring out of the box (Pull mirroring is a Premium feature), so that was my first stop. The catch is how it authenticates. Push mirroring only supports static SSH deploy keys or HTTPS with a Personal Access Token. Neither ages well in practice: GitHub enforces global SSH key uniqueness. Try reusing a deploy key",
+      "date": "2026-12-14",
+      "topics": [
+        "gitlab",
+        "git"
+      ]
+    }
+  ]
+}

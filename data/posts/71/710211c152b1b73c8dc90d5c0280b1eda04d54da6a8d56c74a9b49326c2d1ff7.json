@@ -1,0 +1,23 @@
+{
+  "url": "https://oppi.li/posts/index.rss",
+  "posts": [
+    {
+      "link": "https://oppi.li/posts/disposable_ci/",
+      "title": "Your CI should be disposable",
+      "description": "Your CI should have one job: scheduling. It should decide when to do the thing. Your builds itself, should be controlled by you. Use Docker, Nix, a Makefile or what have you. The ideal workflow file looks like this: steps: name: Do the thing run: nix build .# This way, you can always run your CI locally, its just one command after all. Don't use CI as a way to install packages, compilers, shared libraries, toolchains. Do use it to schedule builds. The next time GitHub Actions goes down, you'll still be able to deliver your software. Consider an alternative though.",
+      "date": "2026-08-18"
+    },
+    {
+      "link": "https://oppi.li/posts/we_need_a_federation_of_forges/",
+      "title": "We Need a Federation of Forges",
+      "description": "Crossposted from the Tangled blog . GitHub seems to be crumbling the past couple of weeks. Whatever the reason, ultimately its not great for 90% of the world's OSS to depend on one provider. Centralized systems always crumble; it's the emails, gits, and IRCs that stand the test of time. Tangled aims to fit in this space, allow me to explain. Code collaboration has always made use of two protocols, one for code transfer and one for communication: It began with the email flow: git (code transfer) + email (comms) Then there was GitHub: git (code transfer) + GitHub the website (comms) There is the ForgeFed project: git (code transfer) + maybe ActivityPub (comms) We are building Tangled: git (code transfer) + AT protocol (comms) Tangled federates events among git servers (called \"knots\"). You can collaborate on repositories on any server and you can fork across servers. You can even push to a repository on your own server, and open a pull-request on a repo hosted on a completely different s",
+      "date": "2026-04-29"
+    },
+    {
+      "link": "https://oppi.li/posts/jjj/",
+      "title": "jjj",
+      "description": "Several jujutsu commands require a revset. When I am hacking on a project, I tend to poke at multiple stacks simultaneously. Many of these stacks use a generated bookmark name . Identifying them becomes a bit tricky after a while, so I've created a little script with fzf , called jjj (jujutsu jump i suppose), to help me select revsets: cmd=\"${1:-show}\" shift selected=$( jj log -r 'all()' --color=always \\ | fzf \\ --min-height=15 \\ --cycle \\ --ansi \\ --prompt \"jj $cmd> \" ) || exit 0 rev=$(echo \"$selected\" | awk '{for(i=1;i<=NF;i++) if(length($i)>=7){print $i; exit}}') jj \"$cmd\" -r \"$rev\" \"$@\" jjj is exactly like jj , except your revset selection happens inside fzf . Every other arg is just passed straight through. This opens up jj log in an fzf window: $ jjj new jj new> 4774/4774 @ srppunpn (empty) (no description set) default@ 2h > • qknsmttw knotserver: remove `--allow-empty` from `git am`.. • lqvzlslt knotserver: calculate old/new SHAs in merge 2h │ · lqvzlslt knotserver: calculate ol",
+      "date": "2026-04-28"
+    }
+  ]
+}

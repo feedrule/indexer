@@ -1,0 +1,23 @@
+{
+  "url": "https://paquari.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://paquari.com/posts/might-as-well-speed-up-python/",
+      "title": "Might as well speed up Python",
+      "description": "Anthropic recently gave me 250 dollars of free credit for Claude Code’s cloud sessions, and I wanted to try them out. A cloud session only has what you give it, so I picked a project that could work entirely off public data, one I would otherwise have done on my desktop. I typed this into my phone: I want you to take the latest cpython upstream main (or master or so) and look for making it faster. […] As a rule of thumb, if you can get a 1% speedup across a general benchmark of cpython performance, that’s already a win. Most of the work was done by Claude; I steered, mostly from my phone, and I checked what went out under my name. Measuring on borrowed hardware The cloud container had four cores and was busy with its own builds most of the time. Two runs of the same binary differed by up to 15%. Noise alone just means doing more runs, but each run was also slow, and to find 1% under that much noise we would have needed far more runs than the box could manage. So I suggested using the C",
+      "date": "2026-09-29"
+    },
+    {
+      "link": "https://paquari.com/posts/seeing-through-template-black-magic/",
+      "title": "Seeing through the template black magic",
+      "description": "A recent Hacker News discussion about Boost’s random number library featured this typedef: typedef xor_combine_engine< xor_combine_engine< linear_feedback_shift_engine< uint32_t , 32 , 31 , 13 , 12 >, 0 , linear_feedback_shift_engine< uint32_t , 32 , 29 , 2 , 4 >, 0 >, 0 , linear_feedback_shift_engine< uint32_t , 32 , 28 , 3 , 17 >, 0 > taus88; taus88 is three linear-feedback-shift registers with different constants, advanced independently and XORed together. The template tower instantiates the same step function three times, once per constant set, and the compiler inlines and merges the copies into one small function. One commenter called this template-based compile-time programming and credited it with guaranteeing merged, optimal code “even in a 1999 C++ compiler” . I replied that plain C functions with constant arguments ought to get the same treatment from any reasonably smart compiler. So I ran the experiment. The contenders The C++ side is the real boost (1.92), whose LFSR step",
+      "date": "2026-09-17"
+    },
+    {
+      "link": "https://paquari.com/posts/bcachefs-swap-and-testing/",
+      "title": "Why experimental bcachefs swap is such a useful stress test",
+      "description": "This is a companion to Towards full SSD performance in mixed SSD/HDD bcachefs . The filesystem and block-layer details are in Where slow members enter the bcachefs foreground path . What “bcachefs swap” means here Linux commonly swaps to a dedicated block partition. It also supports swapfiles on filesystems which can provide a stable mapping from swap offsets to disk blocks. Once activated, those ordinary swapfiles mostly bypass the filesystem’s normal buffered I/O path. The bcachefs work in this project is more exotic. Bcachefs is copy-on-write and moves extents around; the experimental swap implementation lets the filesystem itself translate and service swap I/O. It is development work, not a feature deployed on my physical filesystem, and not something an ordinary bcachefs user should infer from seeing a swapfile on another filesystem. I resurrected the branch partly because I want swapfiles on bcachefs eventually, but also because it is a remarkably effective stress workload for th",
+      "date": "2026-09-07"
+    }
+  ]
+}

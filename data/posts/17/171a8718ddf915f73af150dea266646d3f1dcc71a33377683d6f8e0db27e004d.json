@@ -1,0 +1,36 @@
+{
+  "url": "https://nstlopez.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://nstlopez.com/blog/nextjs-react-layers-module-federation/",
+      "title": "How Next.js resolves 'react' and why layers matter for Module Federation",
+      "description": "I wanted to explain why Rspack’s new layer support for Module Federation is so cool. Take a product page in Next.js. The page is a Server Component. The little + button next to the quantity is a Client Component. Both files import React the same way. import * as React from 'react' Which React do you get? We’re on the server, by the way. That still leaves us with two answers. On the first page load, Next.js runs the Server Component and also renders the Client Component to HTML. The button can call React.useState(1) to set the initial quantity. The React that the page imports doesn’t even export useState . In the App Router’s webpack config , Next.js checks the layer of the module doing the importing. That’s issuerLayer . Follow it through to the React aliases and you’ll find two different paths in the Node build. // Server Component (runs on the server) 'next/dist/server/route-modules/app-page/vendored/rsc/react' // Client Component (rendered to HTML on the server) 'next/dist/server/ro",
+      "date": "2026-12-14",
+      "topics": [
+        "nextjs",
+        "react",
+        "ui-components"
+      ]
+    },
+    {
+      "link": "https://nstlopez.com/blog/my-planetary-datacenter-ii/",
+      "title": "My Planetary Datacenter II: Regions",
+      "description": "Almost two years ago, in part one , I wrote this about my homelab. And in a worst case scenario, migrating can be done with a click of a button . I love how I casually threw that in there and then went on to explain which Wi-Fi access point I bought. I've been tinkering with my Planetary Datacenter for four years now. These days, if my house goes offline, my services automatically restart on a second Proxmox host in another country. They even keep their IPs. Take the little app I use to send people files. I don't have to change a single DNS record or touch the config on my reverse proxy when it moves. Now, if I sent you a link yesterday and my house went offline today, where's your file? How I move an IP to another country In part one I described ZeroTier as a big virtual switch. I've since gone a little overboard and drawn the whole thing as an MPLS network . You can click around the diagram and follow the connections. If you've ever worked with MPLS, the layout should look familiar.",
+      "date": "2026-12-12",
+      "topics": [
+        "space-data-centers",
+        "wifi"
+      ]
+    },
+    {
+      "link": "https://nstlopez.com/blog/botwarden/",
+      "title": "How I Use Bitwarden with Coding Agents",
+      "description": "I can have five worktrees of the same repo on my Mac and the integration tests will only pass in one of them. The one with the .env file. I could copy the file over to the other four. Now, if I change an API key, how many of those files do you think I'll remember to update? I already have the key in Bitwarden. I'd like to be able to ask a coding agent to run the tests in a fresh worktree and have the tests pick it up from there. Kit Langton built 2password to do this with 1Password. I use Bitwarden, so I ported it and called it botwarden . Where's my API key? Say the tests need OPENAI_API_KEY . The agent runs botwarden find openai . This is what it gets back from the fake vault I use to test botwarden. { \"matches\": [ { \"ref\": \"bw://22222222-2222-4222-8222-222222222222/field/credential\", \"title\": \"OpenAI API Key\", \"kind\": \"secure-note\" } ] } I made up the bw:// bit. I can have two items called \"OpenAI API Key\" in Bitwarden, so I use the ID of the item. The rest of the URL tells botwarde",
+      "date": "2026-12-11",
+      "topics": [
+        "testing",
+        "ai-coding"
+      ]
+    }
+  ]
+}

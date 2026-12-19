@@ -1,0 +1,23 @@
+{
+  "url": "https://aljaz.murerzen.eu/atom.xml",
+  "posts": [
+    {
+      "link": "https://aljaz.murerzen.eu/sql-precedence/",
+      "title": "Binary operator precedence in SQL",
+      "description": "I've recently read a blog post where the author is documenting one of their struggles when migrating from Oracle Database to PostgreSQL. I want to drill down on the core problem further and expose what's the difference between the two SQL dialects. This is the query that caused problems the original author: CASE WHEN TO_CHAR(varmonth, ' MI ' ) + 1 = 60 THEN varhr - 1 || TO_CHAR(varmonth, ' MI ' ) + 1 + 40 ELSE varhr - 1 || TO_CHAR(varmonth, ' MI ' ) + 1 END AS varhour After some experimentation, I've boiled the snippet down to just this: select ' 5 ' || 2 + 10 ; PostgreSQL postgres@localhost:postgres> select '5' || 2 + 10; +----------+ | ?column? | |----------| | 512 | +----------+ Oracle SQL> select '5' || 2 + 10; '5'||2+10 _________ 62 What's going on here? I cannot say for sure, because I cannot use EXPLAIN to analyze what's happening, because PostgreSQL is optimizing the whole expression down to '512'::text : postgres@localhost:postgres > select ' 5 ' || 2 + 10 ; ○ Total Cost: 0 ○",
+      "date": "2026-02-05"
+    },
+    {
+      "link": "https://aljaz.murerzen.eu/hello-lutra/",
+      "title": "This is Lutra, a query language",
+      "description": "Lutra General-purpose query language Home Docs Code Zulip chat For the past year I've been working on my own query language that I now call Lutra. It's a continuation of my work on PRQL , with more focus on language design and correctness. In its current state, Lutra is not ready for production use, but it is in the form where it can be tried out, critisized, and most importantly, improved. For the most part, I've been building it because it is fun and because I want to see what does it take to construct a proper programming language. Then there is an actual need for something like this in the world of data engineering and databases. Currently, the project is working, but it is easy to find broken things. Here is quick list of things it can do: query PostgreSQL, selecting from and inserting into tables, run on a local interpreter that can read and write Apache Parquet files, work with deeply nested data, express sum type as enums, define arbitrary functions with generic type paramaters",
+      "date": "2025-11-18"
+    },
+    {
+      "link": "https://aljaz.murerzen.eu/sql-selects-and-queries/",
+      "title": "SELECTs and queries",
+      "description": "This simple query does what we expect it to do. ( SELECT ' a ' LIMIT 1 ) UNION ( SELECT ' b ' LIMIT 1 ) It returns: ?column? a b What if we remove parenthesis? SELECT ' a ' LIMIT 1 UNION SELECT ' b ' LIMIT 1 syntax error at or near \"UNION\" LINE 2: UNION Alright, a syntax error. What if we remove paretenthesis from the last select? ( SELECT ' a ' LIMIT 1 ) UNION SELECT ' b ' LIMIT 1 ?column? a What!!? Where is the 'b' ? It turns out that LIMIT is not parsed as a part of the select query (where FROM and GROUP BY are). It is parsed as part of set query , which is the parent of select query . So our last query is parsed the same as this: ( SELECT ' a ' LIMIT 1 ) UNION ( SELECT ' b ' ) LIMIT 1 This is also the reason why the query without parenthesis produces a syntax error: LIMIT means the end of set query , which cannot be directly encapsulated in UNION . UNION can join either select queries or parenthesized subqueries. How lovely. \\s",
+      "date": "2025-09-03"
+    }
+  ]
+}

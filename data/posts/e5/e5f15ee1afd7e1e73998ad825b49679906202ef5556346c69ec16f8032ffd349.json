@@ -1,0 +1,23 @@
+{
+  "url": "https://sarat.dev/index.xml",
+  "posts": [
+    {
+      "link": "https://sarat.dev/blog/mullvad-tailscale/",
+      "title": "Using Mullvad VPN with Tailscale",
+      "description": "I wanted to use Mullvad VPN and Tailscale together on my Android phone. The problem is Android only allows one active VPN at a time. Tailscale does have a built-in option to purchase Mullvad through them, but that's not available in India. So I built a small tool to work around this: mullvad-tailscale . It's a Docker container that takes a Mullvad WireGuard tunnel and exposes it as a Tailscale exit node. Once it's running, it shows up as a node in your tailnet with exit node enabled. Any device on your tailnet can then route traffic through it and out via Mullvad. It also comes with a small web UI called mullvad-switcher that lets you change the Mullvad server location on the fly. Check out the repo for setup details.",
+      "date": "2026-03-23"
+    },
+    {
+      "link": "https://sarat.dev/blog/waitgroup-leaky-abstractions/",
+      "title": "Using WaitGroups in Go without Leaky Abstractions",
+      "description": "In many Go codebases, I come across patterns like this: func main () { var wg sync . WaitGroup wg. Add ( 1 ) go func1 ( & wg) wg. Wait () } In this pattern, the goal is to let a function call the Done() method once it is finished, synchronizing multiple goroutines with a sync.WaitGroup . However, there's a disadvantage: now the function needs to take a WaitGroup as one of its arguments. Consequently, we force the caller to pass in a waitgroup, which might not always be necessary. This issue is a leaky abstraction provoking unwanted dependencies. A better way to achieve the same result without affecting the function signature is: func main () { var wg sync . WaitGroup wg. Add ( 1 ) go func () { defer wg. Done () func1 () // Any cleanup code can be run here. }() wg. Wait () } By using an anonymous function, we encapsulate the WaitGroup handling without affecting function signatures. This way, we don't force the caller to pass in a waitgroup unnecessarily, and func1 doesn't need to be awa",
+      "date": "2023-05-25"
+    },
+    {
+      "link": "https://sarat.dev/blog/fuzzy-search-fzf/",
+      "title": "Fuzzy Search with fzf",
+      "description": "fzf is a powerful tool for fuzzy searching, and can greatly enhance your workflow. Here are some ways that I use fzf : 1. Changing directories with ease To quickly change directories, I use a bash alias that combines the speed of fd (an alternative to find ) and the convenience of fzf . cdh () { cd $( fd --type d . \" /home/sarat \" | fzf ) } This command lists all directories under the /home/sarat directory (replace this with your desired directory) and pipes them to fzf, allowing you to select the desired directory with fuzzy search. For example, if I need to search for the personal directory under $HOME/projects/ , I just run cdh, search for personal, and hit enter. This command will change the current directory to $HOME/projects/personal/ . 2. Easily connecting to remote servers. When you have many servers defined in your .ssh/config file, it can be difficult to find the one you need quickly. This is where fzf comes in handy. Here's a bash alias I use to search for and SSH into a ser",
+      "date": "2023-04-28"
+    }
+  ]
+}

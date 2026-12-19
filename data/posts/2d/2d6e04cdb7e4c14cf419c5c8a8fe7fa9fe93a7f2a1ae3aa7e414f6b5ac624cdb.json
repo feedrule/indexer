@@ -1,0 +1,34 @@
+{
+  "url": "https://blog.erincandescent.net/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.erincandescent.net/2026/12/so-everyone-wants-to-get-rid/",
+      "title": "So everyone wants to get rid of secrets (good!)",
+      "description": "So everyone wants to get rid of secrets (good!) and is doing stuff they generally call Workload Identity Federation or similar, which is basically the idea that you get a token (normally a JWT) from your IDP and exchange it for an access tokenwith the service's IDP, and there are OAuth nearly-standards for doing this and nobody seems to have read it and they almost all do something subtly different and non-standard >_<",
+      "date": "2026-12-14",
+      "topics": [
+        "single-sign-on"
+      ]
+    },
+    {
+      "link": "https://blog.erincandescent.net/2026/12/oidc-pqc/",
+      "title": "Your OpenID Connect Setup might already be PQ-Ready",
+      "description": "There's been a lot of talk of migrating systems over to post-quantum-safe cryptography lately. For TLS key exchange, this is incresingly solved; and for certificates in the WebPKI, it's already in motion . But TLS is not the only security protocol in use. OAuth is one of them, and along with its OpenID Connect extension, it faces two major issues with regards to becoming PQ-Safe: An RSA-2048 signature is 256 bytes, or 342 when base64 encoded. An ML-DSA-44 signature is 2420 bytes, or 3227 when base64 encoded, as required for JWT. Lots of implementations fail if they see an unknown key type in a JWK Set . Since every relying party reads the same JWK Set, this means that if you're an Originating Party (OP) and you start presenting ML-DSA keys today, a lot of your relying parties will be unable to validate tokens even if you sign them with a pre-quantum algorithm. That said, the situation is a lot less dire than it might at first seem, because most applications use the Authorization Code F",
+      "date": "2026-12-06",
+      "topics": [
+        "tls",
+        "single-sign-on",
+        "oauth"
+      ]
+    },
+    {
+      "link": "https://blog.erincandescent.net/2026/12/p256-doom/",
+      "title": "Impact of the WebPKI P-256 distrust.",
+      "description": "Google announced that Chrome is distrusting P-256 CAs on March 15th 2027 . I did some CCADB data mining on the Mozilla root program, and there are three roots impacted: GlobalSign ECC Root CA - R4 (exp. 2038-01-19. Yes, that expiry date is in fact the time_t rollover ). Also confusingly this CA cert is now owned by Google, not GlobalSign. Amazon Root CA 3 (exp. 2040-05-26) e-Szigno Root CA 2017 (exp. 2042-08-22) So that's not a big impact. The three CAs all have root certificates with alternate algorithms too. What will be a bigger impact is the ~411 intermediate CAs that need replacing. Lots of people doing urgent key ceremonies over the next couple of weeks, I think.",
+      "date": "2026-12-04",
+      "topics": [
+        "tls"
+      ]
+    }
+  ]
+}

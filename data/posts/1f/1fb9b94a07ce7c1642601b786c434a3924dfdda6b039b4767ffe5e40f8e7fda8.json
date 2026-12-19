@@ -1,0 +1,23 @@
+{
+  "url": "https://www.aaron-powell.com/posts/index.xml",
+  "posts": [
+    {
+      "link": "https://www.aaron-powell.com/posts/2026-12-11-reviving-the-tessel-2-the-upper-rungs/",
+      "title": "Reviving the Tessel 2 - The Upper Rungs",
+      "description": "The last post left the Tessel 2 running OpenWrt 19.07. The bridge worked, the firmware partition split correctly, and the flash command was finally doing more than announcing a successful transfer. Next came the upper half of the ladder: 21.02, 22.03, 23.05, 24.10, and 25.12. This takes the kernel from 4.14 through 5.4, 5.10, 5.15, 6.6, and finally 6.12. We had predictions about where that would hurt. Some were right but early. Some never happened. And the nastiest failure made a perfectly readable flash chip look as though every byte had been erased. 21.02: the expected rewrite gets smaller The first 5.x kernel looked like a natural boundary for a bigger rewrite. Would generic spidev finally stop binding? Would the old sysfs GPIO interface disappear, forcing a port to libgpiod? Checking the actual 21.02 source made the job smaller. Kernel 5.4 still warned about the generic spidev device-tree compatible, but created the device anyway. OpenWrt still enabled CONFIG_GPIO_SYSFS=y , and the",
+      "date": "2026-12-10"
+    },
+    {
+      "link": "https://www.aaron-powell.com/posts/2026-11-30-how-copilot-projects-released-aspire-community-toolkit-17/",
+      "title": "How Copilot Projects Released the Aspire Community Toolkit 17",
+      "description": "A major release of the Aspire Community Toolkit is never just “bump a version number”. The Toolkit is a monorepo with dozens of hosting integrations, a pile of example AppHosts in C#, TypeScript and now Go, and a CI pipeline that has to keep all of that honest. As the release date for Aspire 17 drew nearer, I wanted to start the process of supporting it early. Traditionally, the process of an upgrade goes a bit like this: Switch to the nightly feed for the upcoming Aspire release in the nuget.config . Try to figure out what the latest Aspire build in the target version is. Update our Directory.Build.props to reference the new Aspire version. Create a PR and work through CI issues. Forget to update over a few days. Repeat the process until the CI is green and we can merge the upgrade. This results in a lot of manual work, monitoring the (very long) CI run (seriously, try running the full Aspire CI locally, that’s a good hour or two!), and constantly keeping track of which fixes depend o",
+      "date": "2026-11-29"
+    },
+    {
+      "link": "https://www.aaron-powell.com/posts/2026-10-15-triaging-dependabot-with-a-copilot-canvas/",
+      "title": "Triaging Dependabot With a Copilot Canvas",
+      "description": "Dependabot is one of those tools that I really appreciate, right up until I open a repository and see a pile of pull requests waiting for me. And this is particularly noticeable when working on a monorepo, such as the Aspire Community Toolkit . Individually, each PR is pretty simple: a dependency moves from one version to another, the lockfile changes, CI runs, and if all is well you merge it. The problem is that they don’t arrive individually. They arrive as a queue, and that queue has relationships that GitHub’s PR list doesn’t really make obvious. Which PRs fix security alerts? Which ones touch the same lockfile and will conflict with each other once I merge the first one? Are there alerts with no PR fixing them at all? I found myself doing that analysis in my head (or across a bunch of browser tabs) whenever I sat down to tidy up dependencies. So I built a canvas for the Copilot app to help: the Dependabot Triage Canvas . Looking at the queue differently Canvases are apps that you",
+      "date": "2026-10-15"
+    }
+  ]
+}

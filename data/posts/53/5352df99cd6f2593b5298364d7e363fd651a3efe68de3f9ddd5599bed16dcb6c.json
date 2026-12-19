@@ -1,0 +1,36 @@
+{
+  "url": "https://aliirz.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://aliirz.com/full-circle-back-to-a-coding-agent-whose-only-tool-is-bash",
+      "title": "Full circle back to a coding agent whose only tool is bash",
+      "description": "pi, which I use every day, shows ads now, so I’ve come “full circle” back to a tool that just needs bash. The meme I shared about it is the IQ bell curve: The tool I came back to is bashcrab , my Rust port of mini-swe-agent v2.4.6. It’s MIT licensed. I kept mini’s behaviour and changed the terminal UI. One tool, run as a fresh subprocess The model gets one tool, bash. By default it asks for commands through tool calls, and the text-based model classes read fenced commands from the reply instead. The README describes the rest of the step in one line: each command runs in an independent subprocess, and its output goes back into the conversation. On the local machine, src/env/local.rs runs each command as /bin/sh -c , with stderr merged into stdout, so stdout and stderr come back interleaved the way mini returns them. Each command starts in its own process group. When the timeout runs out, which is 30 seconds by default, bashcrab kills the whole group, so background children go away with",
+      "date": "2026-12-14",
+      "topics": [
+        "command-line",
+        "bash"
+      ]
+    },
+    {
+      "link": "https://aliirz.com/the-repo-bundle-that-was-too-big-for-my-build-loop",
+      "title": "The repo bundle that was too big for my build loop",
+      "description": "Dev diary, entry 3: building the loop. Earlier entries: The 5-minute ghost in my build loop and The first live run of my build loop crashed in two seconds . On the evening of December 11, I gave the loop its first real client task, a GitHub issue on a client’s monorepo. The job crashed in the building station with Repository bundle is over the size limit , before the writer started. It retried three times by itself and stopped in “needs attention”. Earlier that day the same client task had been blocked by an empty reviewer setting, and entry 1 covers what happened to it after the bundle was fixed. How the repo gets into the job The job container never gets a GitHub token. Instead, the publisher, which runs inside the API service, fetches the repo from GitHub with the token and packs it into a git bundle. A bundle is one file that holds git objects and refs, and git can fetch from it like from a remote. The bundle goes into MinIO, and the runner passes it to the job container. Before th",
+      "date": "2026-12-13",
+      "topics": [
+        "bugs",
+        "git",
+        "build-systems"
+      ]
+    },
+    {
+      "link": "https://aliirz.com/the-first-live-run-of-my-build-loop",
+      "title": "The first live run of my build loop crashed in two seconds",
+      "description": "Dev diary, entry 2: building the loop. Entry 1 is The 5-minute ghost in my build loop . The loop is the self-hosted engineering platform I’m building under BoostPanda. It’s a Docker stack, and the web UI, the CLI and MCP all call one API. A card goes in, a planner model writes a plan, a writer agent builds it, a reviewer checks it, and a PR opens. Entry 1 was about builds dying at exactly five minutes. This entry goes back six days, to the first time the whole thing ran against a real GitHub repo. Getting to a live run On December 2 I reset the project to a self-contained, API-first Docker proof of concept. The weekend build started on December 3 with a set of my agents doing the work. By the evening of December 4 the priority was one card on a scratch repo going all the way to a real PR. The card was small on purpose. It asked for a file with one line in it: slice: Create acceptance-marker.txt containing exactly loop scratch acceptance followed by a newline. Change no other file. Comm",
+      "date": "2026-12-12",
+      "topics": [
+        "build-systems",
+        "build-times"
+      ]
+    }
+  ]
+}

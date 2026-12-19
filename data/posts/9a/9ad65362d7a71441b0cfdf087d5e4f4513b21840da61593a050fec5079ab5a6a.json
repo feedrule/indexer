@@ -1,0 +1,23 @@
+{
+  "url": "https://thuongvuho.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://thuongvuho.com/writing/early-turn-end/",
+      "title": "I tested four agent harnesses and found the same bug",
+      "description": "When a turn ends early, they forget a write that already happened. Most models then do it again. Summary An agent harness runs the model’s tool calls, often in parallel, and records each result. When a turn ends early (a cancel, timeout, tool error), four open source harnesses can, on some paths, throw away a finished write’s result. They save it as “interrupted” or drop it. The model is told a finished write didn’t happen, so it may try again, like a client retrying a write it thinks failed. Do models catch the harness’s mistake? They mostly didn’t. In a small eval on one task, when the user said “Please finish the task,” four of five models redid the already-finished write in nearly every run. However, when the harness kept the real result and passed it to the model, the models almost never redid the write. The models almost never told the user that the first write had already gone through. Asked “Did that work?”, gpt-5-mini and Qwen looked up the existing records first in nearly eve",
+      "date": "2026-10-31"
+    },
+    {
+      "link": "https://thuongvuho.com/writing/when-503s/",
+      "title": "When 503s Are the Right Answer (Part 2 of LLM Inference Bottlenecks)",
+      "description": "In Post 1 , I doubled the request arrival rate on an Azure-derived replay and diagnosed what limit vLLM was hitting first. 1 Before pushing harder, I needed a definition of what counted as a request being served well. I used time to first token (TTFT), the time a user waits before the response starts streaming. At low load, p99 TTFT was 689 ms. I used that as an experimental SLO: a request counted as SLO-compliant if its first token arrived within 689 ms. Using p99 meant almost every request in the healthy run still counted as good. I wanted the threshold to pick up latency from load. That 689 ms is specific to this workload, not a universal latency target. A client sent requests at their recorded arrival times, without waiting for earlier requests to finish. Here’s what the two arrival rates looked like: ~2.5 req/s ~5.1 req/s output tok/s 277 506 requests/s meeting SLO 2.51 1.01 TTFT p50 142 ms 13.1 s completed / offered 1,533 / 1,533 3,065 / 3,065 Output throughput rose 83%. Every re",
+      "date": "2026-09-01"
+    },
+    {
+      "link": "https://thuongvuho.com/writing/what-filled-up/",
+      "title": "What Filled Up First? Diagnosing LLM Inference Bottlenecks",
+      "description": "I took production traffic from Azure’s LLM inference service and replayed it at a scale that fit a single Nvidia A100, preserving the original request sizes and arrival times. 1 When I doubled the arrival speed of the requests, median time to first token (TTFT) jumped from 142 ms to 13.8 seconds. I had a few theories about the cause, but rather than start tuning knobs, I wanted to reproduce different inference failure modes one at a time to learn what each one looks like. I designed synthetic workloads to make different serving bottlenecks easier to see. Then I returned to the Azure replay to pattern match the bottleneck. 2 The dataset provides request arrival timestamps and token counts from Azure’s LLM inference services. For the lower load replay, I kept every tenth request from a ten-minute window. For the higher load replay, every fifth. This roughly doubled the arrival rate while preserving the timing. I used the same set of signals: signal what it tells me TTFT time from request",
+      "date": "2026-08-31"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://blog.izissise.net/atom.xml",
+  "posts": [
+    {
+      "link": null,
+      "title": "Piping terminal output to the browser using systemfd",
+      "description": "An opportunity I use systemfd in combination with watchexec to run a web server project with a tight development loop. While I'm using Rust and Cargo for the examples in this post, this technique works for any compiled backend language. The compiled program can reuse the already opened listening socket so web clients see no disruption (the socket is never closed). systemfd will keep the listening socket open on the specified port while watchexec will recompile the server and run it on source file changes. While the compilation process is running, nothing is handling requests on the listening socket! We have three options: Do nothing, the browser will display a blank page during the whole compilation process. Wait until the compilation is successful before killing the previous web server version. Stream the compilation process to the web page. 👈 we're going with this one TLDR: Complete script Bash script The script has two parts, the systemfd/watchexec runner and the compile/run functio",
+      "date": "2026-05-11"
+    },
+    {
+      "link": null,
+      "title": "Allowlist for .gitignore",
+      "description": "At my current job, while reorganizing our company's root git monorepo, we decided to adopt a .gitignore allowlist pattern. I had previously experimented with this approach on raconn , but this monorepo is significantly larger. The complexity required a dedicated script to generate the .gitignore file effectively. Why use an allowlist? Pros: Pure state: You know exactly what is being tracked and must explicitly write tracking patterns. No unintended files: Prevents accidental commits of secrets, large binaries, or build artifacts. Cons: Noise: Spurious files aren't listed as untracked, making them harder to spot. Maintenance: The .gitignore must be regenerated. Git gotchas By default, every line in a .gitignore file is a pattern to exclude. Files matching these patterns cannot be added to version control easily and do not appear as untracked in git status . The Git documentation states the following regarding negation: An optional prefix \"!\" which negates the pattern; any matching file",
+      "date": "2026-01-25"
+    },
+    {
+      "link": null,
+      "title": "Raconn - Ssh multi hostname",
+      "description": "TLDR: Raconn Introduction Recently I wanted to connect to a local machine with ssh but didn't know it's IP, I knew the MAC address which I could translate into the IPv6 link-local address but since the connect syscall requires the local iface name for ip6 link local, it would need to be hardcoded in the ssh config, making it inconvenient to change. Also if the same machine is accessible from a wider network, I'd need a second entry in the config and have to remember which one to use depending on which network my computer is connected to. That’s a lot of complexity and I thought most of it could be solved if ssh config allowed multiple hostnames for a single host entry. Unfortunately, OpenSSH 's Hostname directive doesn't support multiple entries: Host machineA Hostname machinea.local 192.168.1.65 2a00: 1450 : 4007 :81a::200e 142.250.201.174 00 : 00 : 07 : 00 : 00 : 00 ... Port 22 User admin PubkeyAuthentication yes IdentityFile ~/.ssh/id_rsa But there’s a silver lining ProxyCommand . I",
+      "date": "2025-10-24"
+    }
+  ]
+}

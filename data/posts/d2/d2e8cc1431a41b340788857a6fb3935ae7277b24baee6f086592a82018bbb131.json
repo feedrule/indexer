@@ -1,0 +1,33 @@
+{
+  "url": "https://peng.fyi/index.xml",
+  "posts": [
+    {
+      "link": "https://peng.fyi/post/overcommitting-memory-for-dense-firecracker-microvms/",
+      "title": "Overcommitting memory for dense microVMs: getting freed guest memory back in Firecracker",
+      "description": "A Firecracker microVM's RAM is one anonymous mmap inside the Firecracker process. A guest page turns into host memory the first time the guest touches it, and it stays host memory until the Firecracker process exits. Whatever the guest does with the page afterwards, the host never hears about it: the app can free its heap, a process can exit, the guest kernel can drop its page cache. When a guest frees 1 GiB, its MemFree goes up by 1 GiB, and the Firecracker process's RSS does not move.",
+      "date": "2026-12-13",
+      "topics": [
+        "computer-memory"
+      ]
+    },
+    {
+      "link": "https://peng.fyi/post/unused-virtual-memory-can-use-physical-memory/",
+      "title": "Why untouched Go slices can end up in physical memory more often under GOMEMLIMIT",
+      "description": "A Go program that allocates large slices and never writes to them should need almost no physical memory. Linux backs anonymous memory with physical pages on first write, so untouched virtual memory is free. Yet a program that does nothing but allocate 400 MiB slices ends up with 0.9 GiB of RSS, and 2.1 GiB once GOMEMLIMIT is set. The cause is how the runtime decides when it has to clear memory before handing it out.",
+      "date": "2026-12-03",
+      "topics": [
+        "memory-management",
+        "golang"
+      ]
+    },
+    {
+      "link": "https://peng.fyi/post/gomaxprocs-for-small-go-programs/",
+      "title": "Set GOMAXPROCS for small Go programs on big hosts",
+      "description": "Multi-tenant hosts often run many copies of small Go programs: shims, credential refreshers, sidecars, one per container or one per tenant. Each copy does little work, but each one starts with GOMAXPROCS set to the number of CPUs it can see, which on a large host is the whole machine. The Go runtime sizes parts of its allocator, its garbage collector, and its thread pool by GOMAXPROCS, so every copy carries overhead for 64 processors on a 64-vCPU host.",
+      "date": "2026-12-01",
+      "topics": [
+        "golang"
+      ]
+    }
+  ]
+}

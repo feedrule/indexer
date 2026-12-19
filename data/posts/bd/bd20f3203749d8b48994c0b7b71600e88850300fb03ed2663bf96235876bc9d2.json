@@ -1,0 +1,32 @@
+{
+  "url": "https://webofmike.com/index.xml",
+  "posts": [
+    {
+      "link": "https://webofmike.com/openai-mcpfs-fuse-filesystem/",
+      "title": "OpenAI's mcpfs Turns an MCP Server Into a Read-Only Filesystem",
+      "description": "OpenAI shipped mcpfs on December 1, an Apache-2.0 tool that mounts an MCP server as a read-only filesystem. It picked up 2,410 GitHub stars and a 132-point, 59-comment Hacker News thread in under a week. The idea is simple enough to say in one sentence: every MCP tool becomes an executable script under tools/ , every resource becomes a file you can cat , and every skill gets its own directory with a SKILL.md . The part worth sitting with is what that does to the authorization boundary that normally sits between a tool call and the thing it’s allowed to touch. What gets mounted Run the FUSE backend against a real MCP server and you get an ordinary-looking directory tree: mkdir -p /tmp/openai-docs target/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs ls /tmp/openai-docs/tools /tmp/openai-docs/tools/list_api_endpoints --help /tmp/openai-docs/tools/search_openai_docs --pretty --query 'Responses API streaming' --limit = 1 fusermount3 -u -- /tmp/openai-docs (Co",
+      "date": "2026-12-17",
+      "topics": [
+        "mcp"
+      ]
+    },
+    {
+      "link": "https://webofmike.com/vocci-ring-review/",
+      "title": "Vocci Ring Review: Is It Legit, and Is a Ring a Dumb Place for a Microphone?",
+      "description": "The Vocci Ring is a real product from a real company, and it’s a legitimate Pocket and Plaud competitor. It’s a $249 ring with one microphone that you double-click to record (checked November 19, 2026), and TechCrunch and TechRadar both reviewed it. I haven’t used one, so this is the sourced version: what Vocci says, what reviewers found, and what the privacy policy promises. My problem is the ring. I don’t see why a recorder lives on a finger, and the reviews give me reasons. Most of this page is about that, and I’ll give it credit where it earned some. The short version: it works, it costs more than the Plaud NotePin S and Pocket , and the free tier matches Plaud’s 300 minutes. Buy it only if you want a ring. If you just want to record, a clip or a card on the back of your phone does the same job with fewer compromises. Some links here are affiliate links. If you buy through them I may earn a commission, at no extra cost to you. It doesn’t change what I recommend. Vocci isn’t on Amaz",
+      "date": "2026-12-15",
+      "topics": [
+        "microphones"
+      ]
+    },
+    {
+      "link": "https://webofmike.com/vscode-agent-agentgateway/",
+      "title": "VS Code Agents on agentgateway: Custom Models and Entra MCP",
+      "description": "VS Code agent mode can run entirely through agentgateway : GPT and Claude come in as Custom Endpoint models with one gateway API key, and the agent’s MCP tools sit behind an Entra ID login that VS Code handles itself. I put together a step-by-step guide with 24 screenshots , written for someone who has never opened VS Code. This post covers the design and the errors you’ll hit if you set this up from scratch. Short answer: Add the gateway as a Custom Endpoint in Chat: Manage Language Models , using the Chat Completions API type for both OpenAI and Anthropic. Put the gateway’s /mcp URL in .mcp.json with no token. VS Code gets the 401, follows OAuth discovery to Entra, and signs you in. On the gateway side, set the email guardrail to mask and strip temperature and top_p for Claude, or the first chat fails. What the setup looks like One gateway process carries two kinds of traffic: VS Code (agent mode) | LLM calls: Authorization: Bearer <gateway API key> | MCP calls: Authorization: Bearer",
+      "date": "2026-12-15",
+      "topics": [
+        "networking"
+      ]
+    }
+  ]
+}

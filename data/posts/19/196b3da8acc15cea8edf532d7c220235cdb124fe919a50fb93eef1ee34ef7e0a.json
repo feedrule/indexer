@@ -1,0 +1,23 @@
+{
+  "url": "https://stephantul.github.io/feed",
+  "posts": [
+    {
+      "link": "https://stephantul.github.io/blog/prompt/",
+      "title": "Hiding a prompt in a tokenizer",
+      "description": "The Hugging Face tokenizer.json spec allows you to hide a prompt in a post processor. In this post, I show you how that works, and how it improves portability for tokenizers. Prefix prompts Prompting, or maybe more technically, setting a system prompt, has become ubiquitous ever since OpenAI allowed users to send their own system prompts in API calls to their models. Maybe less well known is that many regular transformers are trained with simple prompts prefixed to their documents, not as separate messages. For example, intfloat/multilingual-e5-base asks you to prepend query : to queries or general documents, and passage : to documents to be retrieved. These prompts are not inherently part of the model artifact; you need to know to use them, and forgetting to use them reduces performance. 1 I think this last part is especially salient: forgetting to add a prompt will reduce performance, but in a way that is difficult to notice without running an evaluation. Your model will work fine, i",
+      "date": "2026-08-23"
+    },
+    {
+      "link": "https://stephantul.github.io/blog/tnf/",
+      "title": "From continuing subword markers to word-initial markers",
+      "description": "Under a very specific but nevertheless very common reading of the practice of “tokenization”, tokenizers are things that turn a string into sequences of atomic identifiers, i.e., integers. These identifiers are then sent to a downstream model, which uses them in some way. 1 Modern tokenizers are subword tokenizers . As the name implies, these tokenizers can segment text into pieces which are shorter than a word, which, in turn, makes them able to meaningfully segment words that would have been out of vocabulary for word-level tokenizers. An example to illustrate the contrast: a word-level tokenizer can not show that “distinguish” and “indistinguishable” are related. Both words get unique and opaque IDs. Hence, if either one of these words has not been seen in training, then that word is just not usefully representable. 2 A subword tokenizer can work around this by representing words as sequences of (subword) tokens. For example, “distinguish” and “indistinguishable” can, respectively,",
+      "date": "2026-08-17"
+    },
+    {
+      "link": "https://stephantul.github.io/blog/skeletoken-update/",
+      "title": "Skeletoken 0.4.0 release",
+      "description": "skeletoken has a new version! For those not in the know: skeletoken is a set of Pydantic datamodels that fully describe the Hugging Face tokenizer.json format, so you can validate, edit, and transform tokenizers as typed objects instead of editing JSON files. So: version 0.4.0 is out, and it’s a pretty big jump from 0.3.3, which is why I decided to write a blog post about it. Highlights Consolidating vocabularies Adding a normalizer or pre-tokenizer can leave a vocabulary with entries that have become unreachable, or that now collide with another entry after the change. The new consolidate_vocabulary method finds and removes these automatically, while keeping the merge table and token IDs consistent. from skeletoken import TokenizerModel from skeletoken.normalizers import ReplaceNormalizer model = TokenizerModel . from_pretrained ( \"bert-base-cased\" ) print ( \"A\" in model . vocabulary , \"a\" in model . vocabulary ) # True True # Add a normalizer that maps \"A\" to \"a\", making the two toke",
+      "date": "2026-08-02"
+    }
+  ]
+}

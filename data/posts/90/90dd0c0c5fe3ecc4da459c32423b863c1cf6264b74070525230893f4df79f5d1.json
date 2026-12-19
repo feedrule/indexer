@@ -1,0 +1,31 @@
+{
+  "url": "https://openforecast.org/feed/",
+  "posts": [
+    {
+      "link": "https://openforecast.org/2026/12/14/same-shots-different-winner-why-error-measures-matter/",
+      "title": "Same shots, different winner: why error measures matter",
+      "description": "Why have I spent so many posts discussing error measures and what they reward? Who cares that RMSE rewards the mean and sMAPE a weighted median? Can we not just use whatever measure we like and be done with it? Well, no. Let me explain why this is important with a simple analogy. Imagine a shooting competition (see the image in the post), where two contestants shoot at targets. Shooter A has all the bullets land close to the centre, while Shooter B hits the outer ring more often than the centre. Between these two, who is the better shooter? Wait! Don’t answer yet! Because it actually depends on what they aimed for and how their scores were calculated. Look at the image. The shots are exactly the same in both targets. The only thing that differs is the scoring rule. If the centre gives the most points (Rule 1), Shooter A wins: 100 vs 61. If the outer ring gives the most points (Rule 2), Shooter B wins: 79 vs 40. Same shots, different rules, different winner. This is exactly what happens",
+      "date": "2026-12-14",
+      "topics": [
+        "averages"
+      ]
+    },
+    {
+      "link": "https://openforecast.org/2026/12/07/smape-the-thermometer-that-cannot-tell-39-from-42/",
+      "title": "sMAPE: the thermometer that cannot tell 39 from 42",
+      "description": "sMAPE is a weird error measure. It was proposed as a remedy for MAPE, which punishes overforecasts more than underforecasts . But it was then shown not to be symmetric either. Several studies have been published over the years showing issues with sMAPE, yet it is still occasionally used by some practitioners and academics. So, let me explain what it is, what the issues with it are, and what it rewards. This article is based on a recent study I’ve done, available here . What is sMAPE? sMAPE (symmetric Mean Absolute Percentage Error) divides the absolute error not by the actual value (as MAPE does), but by the average of the actual value and the forecast: \\begin{equation} \\mathrm{sMAPE} = \\frac{2}{n} \\sum_{t=1}^{T} \\frac{|y_t – f_t|}{|y_t| + |f_t|} \\times 100\\%, \\end{equation} where \\(y_t\\) is the actual value, \\(f_t\\) is the forecast and \\(T\\) is the number of observations. The idea was that, because both the actual value and the forecast are in the denominator, overforecasts and underf",
+      "date": "2026-12-07",
+      "topics": []
+    },
+    {
+      "link": "https://openforecast.org/2026/11/30/what-does-mape-reward/",
+      "title": "What does MAPE reward?",
+      "description": "In my previous post, I showed what it means that RMSE rewards the mean and MAE rewards the median . But what about MAPE, which is still one of the most popular error measures in practice? Which forecasts does it reward? As discussed in an old post of mine , MAPE measures the error as a percentage of the actual value. If you sold 100 units and forecasted 50, the error is 50%. If you forecasted 150, it is also 50%. Sounds fair, but the underforecast can never be worse than 100% (forecasting zero), while the overforecast is not bounded at all: forecast 300 and you get 200%. So, MAPE punishes overforecasts more than underforecasts and pushes the forecast down. To see this, I took the same example as before: weekly sales of a product, explained by two promotional campaigns via a linear regression. This time, I estimated it using MAPE. The main image in this post shows a histogram of the residuals (actuals minus forecast) with the mean (red), the median (blue) and zero (dashed line). Zero co",
+      "date": "2026-11-30",
+      "topics": [
+        "forecasting",
+        "averages"
+      ]
+    }
+  ]
+}

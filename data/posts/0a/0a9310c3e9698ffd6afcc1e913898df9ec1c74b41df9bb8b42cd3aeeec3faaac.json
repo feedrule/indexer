@@ -1,0 +1,23 @@
+{
+  "url": "https://benword.com/feed",
+  "posts": [
+    {
+      "link": "https://benword.com/discourse-to-markdown-serve-your-forum-to-ai-agents",
+      "title": "Discourse to Markdown: Serve Your Forum to AI Agents",
+      "description": "I built roots/discourse-to-markdown , a Discourse plugin that does content negotiation on every forum route. Send Accept: text/markdown or append .md to any URL and you get Markdown back instead of HTML. What it does Every route a reader hits has a Markdown equivalent: Route HTML Markdown Topic /t/:slug/:id /t/:slug/:id.md Single post /t/:slug/:id/:post_number /t/:slug/:id/:post_number.md Category /c/:slug/:id /c/:slug/:id.md Tag /tag/:tag /tag/:tag.md Latest /latest /latest.md Top /top /top.md Hot /hot /hot.md User activity /u/:username/activity /u/:username/activity.md Two ways to ask for it: # Accept header — for programmatic clients curl -H \"Accept: text/markdown\" https://discourse.roots.io/t/welcome/5 # .md URL suffix — shareable, paste-into-chat friendly curl https://discourse.roots.io/t/welcome/5.md Content negotiation gotchas Rails’ Accept handling doesn’t rank text/markdown above */* , so Accept: text/markdown, */* gets you HTML. The plugin ships its own parser that ranks by s",
+      "date": "2026-04-21"
+    },
+    {
+      "link": "https://benword.com/the-free-data-sitting-in-common-crawl",
+      "title": "The Free Data Sitting in Common Crawl",
+      "description": "Common Crawl crawls ~3 billion pages every few months and publishes all of it for free: pages, link graph, and ranks. A lot of paid SaaS is a nicer UI over data you could pull yourself. If you wanted to, nothing stops you from building the tool you’re paying for. Backlink tools like Ahrefs, Semrush, and Moz charge hundreds a month for who-links-to-whom data that’s in the domain edge file. Domain authority scores are a pagerank-ish function over that edge list. CC ships harmonic centrality and pagerank in its ranks file. Historical web archives are a paid product, but CC has ~10 years of releases sitting in S3. Anchor text, nofollow, and first-seen dates live in the raw HTML, which CC publishes as WARCs. All you need is a shell and DuckDB . A barebones example: backlinks Here’s a gist that pulls backlinks for any domain. Run it like this: ./backlinks.sh roots.io And you get: ┌────────────────────┬───────────┐ │ linking_domain │ num_hosts │ ├────────────────────┼───────────┤ │ github.io",
+      "date": "2026-04-20"
+    },
+    {
+      "link": "https://benword.com/serving-markdown-to-ai-agents-via-accept-headers",
+      "title": "Serving Markdown to AI Agents via Accept Headers",
+      "description": "Bun announced they started serving their documentation as raw Markdown to Claude Code instead of rendered HTML. The results were a 10× reduction in token usage. It’s a great idea. I immediately wanted to implement it on our roots.io docs. The catch: doing it correctly — parsing the Accept header properly, ranking by q-values, setting Vary: Accept so CDNs don’t poison caches, returning 406 Not Acceptable when appropriate — turned out to be more nuanced than a quick str_contains check. I ended up building a full reference site to cover it end-to-end. → acceptmarkdown.com It’s an evergreen reference for content negotiation with Accept: text/markdown : Quick start — the smallest working setup: one URL, two representations, a correct Vary header. How AI-ready is your URL? — paste any URL in, get a pass/fail rubric against the four things that actually matter. Guides — fundamentals, parsing q-values correctly, returning 406 , caching and CDN gotchas, how to generate the Markdown from your ex",
+      "date": "2026-04-18"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://zhenyu.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://zhenyu.github.io/2026/09/02/why-a-gpu-profiling-capture-turned-into-a-distributed-systems-problem/",
+      "title": "Why a GPU Profiling Capture Turned into a Distributed Systems Problem",
+      "description": "Starting from the ideas behind Meta’s MAIProf, I redesigned capture ownership, process discovery, and trace delivery for Kubernetes. A training job has already been running for hours when throughput suddenly starts to fluctuate. At that point, the thing you usually want is not to stop the job, add a pile of profiler flags, and try to reproduce the issue. You want to take a snapshot of what is happening right now: Start capturing for a few seconds, now, and bring back GPU traces from every rank. On a single machine, this sounds like one profiler call. On Kubernetes, it quickly turns into a distributed systems problem: training processes are spread across nodes, a single Pod may contain multiple torchrun workers, sending a request does not mean Kineto actually accepted it, and a file appearing on disk does not mean it is complete—or that downstream analysis knows which rank it belongs to. I did not start from scratch. The real starting point was Meta’s 2022 PyTorch Blog post: Performance",
+      "date": "2026-09-02"
+    },
+    {
+      "link": "https://zhenyu.github.io/2026/06/29/starting-from-the-gpu-roofline-tuning-the-data-path-for-multimodal-video-training-dataloader/",
+      "title": "Starting from the GPU Roofline: Tuning the Data Path for Multimodal Video Training",
+      "description": "In a previous post , I wrote about design patterns for large-scale multimodal training data pipelines: metadata + blobs, distributed streaming DAGs, and pre-sharded training artifacts. The main difference between these patterns is not the tool. It is which work should remain dynamic, and which work should be materialized into a training-time artifact . This post is a concrete case study from that design space. It is not a Ray Data tutorial, and it is not a checklist of parameters I tuned. The real question is more basic: when GPU utilization is low, should we scale the data path, change the data layout, or stop optimizing the dataloader entirely? My conclusion is simple: The goal of data pipeline tuning is not to make the loader infinitely fast. It is to make the GPU stop waiting for data under the largest per-device batch or micro-batch allowed by the current training recipe. The observations in this post come from a specific video training workload, with details abstracted where need",
+      "date": "2026-06-29"
+    },
+    {
+      "link": "https://zhenyu.github.io/2026/06/05/how-to-get-tensor-core-metrics-from-sagemaker-training/",
+      "title": "How to Get Tensor Core Metrics from a SageMaker Training Job",
+      "description": "W&B will happily tell you your GPU is at “100% utilization.” It will not tell you whether the workload actually hit the tensor-instruction path, whether the SMs were meaningfully occupied, or whether the memory subsystem was the real bottleneck. Those are very different facts. A default dashboard usually shows only one of them. I went looking for the second fact — Tensor Core activity, SM occupancy, DRAM bandwidth — inside a normal SageMaker training job. It turned into a satisfying little rabbit hole about Linux capabilities, two different ways NVIDIA exposes GPU data, and one narrow door that happens to be open on Hopper and newer GPUs. This post is the map I wish I’d had. The gap nvidia-smi and W&B’s built-in system monitor both answer “is a kernel running?” They show you gpu.0.gpu utilization, memory, temperature, power, and clocks. None of that tells you how full the silicon actually is. “Utilization 100%” can mean your SMs are saturated doing real work. It can also mean one small",
+      "date": "2026-06-05"
+    }
+  ]
+}

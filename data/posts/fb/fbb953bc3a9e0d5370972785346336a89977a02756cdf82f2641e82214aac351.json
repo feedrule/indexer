@@ -1,0 +1,34 @@
+{
+  "url": "https://jeremydmiller.com/feed/",
+  "posts": [
+    {
+      "link": "https://jeremydmiller.com/2026/12/16/testing-scheduled-message-delivery-with-wolverine-7/",
+      "title": "Testing Scheduled Message Delivery with Wolverine 7",
+      "description": "This post is part of a series on the Critter Stack 2027 releases. The announcement post has the full list. As part of our work in Wolverine 7.0 to improve long running workflow support, we were building samples that used a polling workflow like “ask a slow export job whether it’s done every few minutes, and give up after a deadline.” The code for the saga in question itself was easy, but testing the polling was a little clumsy. Our existing PlayScheduledMessagesAsync() API on a tracked session (Wolverine’s built in mechanism for integration testing over asynchronous workflows) plays everything that was scheduled at once, so an overall deadline scheduled at the start fired together with the very first poll. What we needed was a way to control time in a test. With a hat tip to core team member Jakob Andersen for his suggestion to utilize TimeProvider more throughout the Wolverine internals, you can now control time in tests targeting Wolverine. With that in mind, we added more options to",
+      "date": "2026-12-16",
+      "topics": [
+        "messaging",
+        "scheduling"
+      ]
+    },
+    {
+      "link": "https://jeremydmiller.com/2026/12/15/c-union-types-in-marten-linq/",
+      "title": "C# Union Types in Marten LINQ",
+      "description": "For F# folks, we’ve supported your discriminated unions for quite some time and will improve our support for that as needed as well, so don’t feel left out by this post! C# 15 on .NET 11 finally gives us union types, many people are probably going to be excited to use them, and Marten 10 can store and query them out of the gate: public record Card ( string Last4 ); public record Cash ( decimal Amount ); // Both cases are JSON objects, so System.Text.Json needs a classifier to read the union back [ JsonUnion ( TypeClassifier = typeof ( JsonUnionTypeStructuralClassifier ))] public union Payment ( Card , Cash ); public class Invoice { public Guid Id { get ; set ; } public string Name { get ; set ; } = \"\" ; public Payment Payment { get ; set ; } } Everything in this post is net11.0 only. Marten 10 targets both net10.0 and net11.0 , and on net10.0 no type is a union, so nothing here applies and nothing changes for existing code. Querying a union member System.Text.Json writes a union as its",
+      "date": "2026-12-16",
+      "topics": [
+        "labor-unions",
+        "type-systems"
+      ]
+    },
+    {
+      "link": "https://jeremydmiller.com/2026/12/14/workload-profiles-with-wolverine/",
+      "title": "Workload Profiles with Wolverine",
+      "description": "JasperFx Software is ready and able to help your shop scale Critter Stack applications and we’d love to talk to you about what kind of services we can provide. Here’s a cool new feature in our big Wolverine 7.0 release last week that was probably long overdue. Let’s say your system has a busy HTTP API and a lot of background messaging, and you’d like to scale the two separately. You want a pool of nodes that only serve HTTP requests, another pool that chews through your queues, and a couple of nodes that do the durability work — the inbox and outbox recovery, scheduled messages and so on — without your web tier ever getting involved. And you want to do that from one build of one application, because that’s what you actually have. That’s what the new Durability.Workloads setting in Wolverine 7.0 is for. Every node of the application runs the same code against the same message store, and each node is told which workloads it takes on: Workload What the node does Messaging Starts your appl",
+      "date": "2026-12-14",
+      "topics": [
+        "scalability"
+      ]
+    }
+  ]
+}

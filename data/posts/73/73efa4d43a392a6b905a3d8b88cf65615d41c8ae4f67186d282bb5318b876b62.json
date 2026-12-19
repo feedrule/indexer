@@ -1,0 +1,23 @@
+{
+  "url": "https://eignex.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://eignex.com/posts/agentic-coding-has-no-floor/",
+      "title": "Agentic Coding Has No Floor",
+      "description": "You ask an agent to clean up a function. It removes a check you still need. The tests pass because none of them covered that check. With agentic coding, you’re supposed to review the changes. With vibe coding, you mostly trust them. In practice, reviewing every diff is easy to promise and hard to keep doing. That’s how one turns into the other (the disciplined version comes with its own skill atrophy issue either way). The issue is structural, since coding agents have no equivalent of the source/generated-output boundary that a compiler gives us, and so prompt, code, tests, and previous agent output are all editable and all treated as input. The fix has to come from the harness vendors, in the form of a protected region the agent can read but can’t rewrite without an explicit human unlock, because another instruction file isn’t going to cut it. Until they ship the real thing, the workarounds are all a bit unsatisfying. Public case of vibe coding fail. Lemkin was experimenting on a pers",
+      "date": "2026-05-11"
+    },
+    {
+      "link": "https://eignex.com/posts/one-shape-across-the-eignex-stack/",
+      "title": "One Shape Across the Eignex Stack",
+      "description": "Three months on from the last status update , the Eignex rewrite has actually moved. The original plan was to split one tangled experimentation library into focused pieces, and that’s mostly what’s happened. Quick checkpoint on where things landed. How the stack converged The big shift since February is that kumulant and (soon) combo now share a single API shape for declaring computation graphs and config, both backed by skema . The same definition compiles as a typed Kotlin singleton object and serializes to a YAML or JSON document that a service can author by hand or POST over HTTP. In practice, almost nobody actually calls these libraries in-process from Kotlin, the real callers are cloud deployments reading a YAML config. So designing the typed schema and the wire format as one thing rather than two saves a translation layer I would otherwise have had to maintain forever. The previous post, From Stringly to Strongly Typed , walked through how that design landed. This happened repo",
+      "date": "2026-05-08"
+    },
+    {
+      "link": "https://eignex.com/posts/from-stringly-to-strongly-typed/",
+      "title": "From Stringly to Strongly Typed",
+      "description": "Imagine a D&D character sheet. It has typed fields (Strength 1 to 18, Class is Fighter or Wizard or Rogue) and rules between them (Halflings can’t be Paladins, Hit Points depend on Class and Constitution). The blank sheet is the schema ; a filled-in character is one instance of it. If you only have one schema, you can just write a CharacterSheet data class with the right fields plus some validation, and call it a day. This post is about the harder version: writing the library behind the sheet, where every user brings their own. Pathfinder, 5e, Call of Cthulhu, all different fields, all different rules, all driven by your code. The type system has to help, even though you don’t know any of the user schemas in advance. A few years ago I built combo (Constraint Oriented Multi-variate Bayesian Optimization), an A/B-testing tool that picks variants subject to constraints between variables. I’ve been splitting the rewrite into two libraries: kumulant , a streaming aggregator with just the va",
+      "date": "2026-05-07"
+    }
+  ]
+}

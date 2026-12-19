@@ -1,0 +1,30 @@
+{
+  "url": "https://blog.sephiroth.it/feed/",
+  "posts": [
+    {
+      "link": "https://blog.sephiroth.it/2026/11/16/lokyr-another-terminal-for-macos/",
+      "title": "Lokyr, another terminal for macOS",
+      "description": "I’d like to introduce Lokyr , a terminal emulator for macOS I started a little more than a month ago. I spend most of my day in a terminal, and over the years I’ve tried practically all of them: Terminal.app, iTerm2, Alacritty, kitty, WezTerm, Ghostty, and probably a few more I don’t even remember. Every one of them had something I liked, but none of them had everything I wanted, at least not all together.. so I always ended up going back and forth between two or three of them. So I thought: why not make my own? Writing a terminal emulator from scratch is not exactly a small project (and honestly I know a little about it), so I decided to make it an experiment in vibe coding too: I described what I wanted, an AI agent wrote the code, and my job was to use it every day, test it, measure it and ask for changes until it worked the way I wanted. The result is Lokyr. What it is Lokyr is written in Rust and it’s native on macOS: an AppKit window, Metal for the rendering, CoreText for the fon",
+      "date": "2026-11-16",
+      "topics": [
+        "terminals"
+      ]
+    },
+    {
+      "link": "https://blog.sephiroth.it/2026/10/14/building-an-all-in-one-home-server-on-raspberry-pi-5/",
+      "title": "Building an All-in-One Home Server on Raspberry Pi 5",
+      "description": "I am writing this guide for my future self, for the next time he inadvertently destroys the Raspberry Pi’s SD card.! This is a simple deep-dive on turning a Raspberry Pi 5 into a secure home server. In this guide, we will transform a raw micro-SD card into a self-hosted infrastructure featuring network-wide ad-blocking (AdGuard Home), private VPN access (WireGuard), reverse proxy routing (Nginx Proxy Manager), root-level file management (Filebrowser), centralized Docker administration (Portainer), automated encrypted cloud backups (Kopia + Rclone), and a clean unified dashboard (Homepage). Table of Contents 1. Hardware & Prerequisites 2. MicroSD Preparation with Raspberry Pi Imager 3. Initial System Setup & Network Discovery 4. Docker & Docker Compose Installation 5. Deploying AdGuard Home (DNS & Ad-Blocking) 6. Router Configuration & Networking 7. Deploying Core Infrastructure Services WireGuard & WireGuard-UI (Secure Remote Access) Nginx Proxy Manager (Reverse Proxy) Portainer CE (Co",
+      "date": "2026-10-14",
+      "topics": [
+        "self-hosting"
+      ]
+    },
+    {
+      "link": "https://blog.sephiroth.it/2022/10/22/android-pipe-and-processbuilder/",
+      "title": "Android: pipe(“|”) and ProcessBuilder",
+      "description": "As of today there’s no public implementation of the java ProcessBuilder.startPipeline in Android. So I came out with this quick solution, using Kotlin , to pipe multiple processes in Android: object ProcessUtil { private fun check(process: Process, error: (() -> String)) { try { if (process.errorStream.available() > 0) { process.errorStream.bufferedReader().use { it.readText().also { errorText -> check(errorText.isBlank()) { \"${error.invoke()} failed with error: $errorText\" } } } } } catch (_: IOException) { // ignore } } @Throws(IOException::class, IllegalStateException::class) fun pipe(vararg processes: ProcessBuilder): String { check(processes.size > 1) { \"At least 2 processes are required\" } var previous: Process? = null var result: String = \"\" processes.forEachIndexed { index, builder -> val cmdString = builder.command().joinToString(\" \") println(\"Executing command $index -> $cmdString\") if (index > 0) { check(builder.redirectInput() == Redirect.PIPE) { \"Builder redirectInput must",
+      "date": "2022-10-22",
+      "topics": []
+    }
+  ]
+}

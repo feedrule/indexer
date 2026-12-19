@@ -1,0 +1,17 @@
+{
+  "url": "https://johan-sjolen.github.io/index.xml",
+  "posts": [
+    {
+      "link": "https://johan-sjolen.github.io/post/compiler-sympathy/compiler-sympathy/",
+      "title": "Value Classes Still Need Compiler Sympathy",
+      "description": "This post discusses preview features in JDK 28 JEP 401 , a major Valhalla milestone, has been integrated as a preview feature in JDK 28. This is very exciting, as value classes increase both our ability to communicate the semantics of our programs to others and the optimization opportunities available to the JVM. However, I have seen people online essentially taking a “Value all the classes!” approach to this. I worry that there is a belief that ordinary classes give you a floor on performance, and that value classes will do their best to raise you above that floor, but won’t ever take you below it. Unfortunately, that is not true. A well-intentioned program may put the JVM into a situation where a flattened representation is faster for some methods, and a reference representation is faster for others. When these methods interact, the JVM is forced to convert between the two representations. I want value classes to be more than just magic, so today I am going to show you what the JVM i",
+      "date": "2026-08-21"
+    },
+    {
+      "link": "https://johan-sjolen.github.io/post/async-ul/async-ul-expanded/",
+      "title": "You should be using Async UL when collecting GC logs!",
+      "description": "TL;DR: If you are on a modern JDK (25 or newer) and perform GC log analysis, you probably want to add this startup argument: -Xlog:async:stall It will make all GC logging asynchronous, while guaranteeing that no messages will be dropped. The older mode, which was accessed with -Xlog:async , could potentially drop messages. This mode will instead stall producer threads to allow the output thread to catch up. Use -XX:AsyncLogBufferSize=N to change the buffer size, an increased buffer size helps with temporary hiccups in output speed. A complete invocation could look something like this: java -XX:AsyncLogBufferSize=8M -Xlog:async:stall -Xlog:gc*:file=gc-%p-%t.log:uptime,level,tags:filecount=5,filesize=20M Run java -Xlog:help for more information. Background GC logs are one of those things that have become standard to enable for your Java application. You turn them on, forget about them, and then one day they are the only thing standing between you and a very annoying afternoon. Unfortunat",
+      "date": "2026-06-23"
+    }
+  ]
+}

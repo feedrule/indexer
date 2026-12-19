@@ -1,0 +1,34 @@
+{
+  "url": "https://benfattori.com/atom/",
+  "posts": [
+    {
+      "link": "https://benfattori.com/upcast-and-avx2/",
+      "title": "UPCAST and AVX2",
+      "description": "Background One of tinygrad's AST axis optimizations is UPCAST (the yellow axes in DEBUG=2 output). To UPCAST an axis is to perform some amount of unrolling in the rendered code (thus increasing the amount of work done per core / thread). Once some of the operations have been unrolled, depending on the contiguity and alignment of the data, the loads and stores can also be vectorized. Upcasting is applied as a SPLIT OptOp , taking in the axis to apply the upcast to as well as the amount to upcast. This would apply an UPCAST of 4 elements to the second axis: k . apply_opt ( Opt ( OptOps . SPLIT , 1 , ( 4 , AxisType . UPCAST ))) Applying this just modifies the axis in the AST (by creating an axis of type UPCAST ), so at this stage it isn't yet determined whether this will remain scalar unrolling or become vectorized. Next, the expander and devectorize stages run to completely unroll all the instructions into scalar loads and stores, offset by their index (e.g., idx+0 , idx+1 , idx+2 , ...)",
+      "date": "2026-11-30",
+      "topics": []
+    },
+    {
+      "link": "https://benfattori.com/profiled-ddpm/",
+      "title": "Profiling and Optimizing a CIFAR10 DDPM Training Loop",
+      "description": "TL;DR: I have a simple DDPM UNet training loop in PyTorch on CIFAR-10 that looks like this: ... running_loss = 0.0 for step in tqdm ( range ( n_train_steps ), total = n_train_steps ): batch , _ = next ( train_loader ) model . train () batch = batch . to ( \"cuda\" , non_blocking = True ) with torch . autocast ( device_type = \"cuda\" , dtype = torch . bfloat16 ): loss = ddpm . forward_batch ( batch ) loss . backward () running_loss += loss . item () torch . nn . utils . clip_grad_norm_ ( model . parameters (), max_norm = 1.0 ) optimizer . step () optimizer . zero_grad ( set_to_none = True ) ema_ddpm . model . update ( ddpm . model ) ... The model is similar to the CIFAR-10 UNets proposed in the original DDPM Paper and the Improved DDPM Paper : 32M parameters Attention at 16x16, 8x8, and 4x4 resolution UNet channel sizes of [128, 256, 256, 256] 2 residual blocks per stage The model is trained with batch size 128 with AdamW. My goal is to improve per-step runtime using only systems-level cha",
+      "date": "2026-11-09",
+      "topics": [
+        "cuda",
+        "machine-learning",
+        "benchmarks"
+      ]
+    },
+    {
+      "link": "https://benfattori.com/overview-of-a-24-sparse-gemm/",
+      "title": "Implementing a 2:4 Sparse GEMM Kernel with Tensor Cores",
+      "description": "TL;DR: I have spent the last few months learning about and implementing a 2:4 bfloat16 Sparse GEMM kernel in CUDA. On a range of (nice) problem sizes it achieves between 94% and 98% the throughput of cuSPARSE. There are many excellent posts covering dense GEMM optimization in CUDA, building up the final kernel piece-by-piece, this post is not that. Instead, we will provide an overview of how sparse tensor cores work and then go over the details of the sparse GEMM kernel. The kernel code discussed in this post is available on Github An overview of 2:4 Sparse Tensor Cores and Sparsity Since Ampere ( sm80 ), NVIDIA GPUs include sparse tensor cores which can accelerate an MxNxK GEMM if the reduction dimension (K) of either the LHS or RHS operands, is \"2:4 Sparse\". \"2:4 sparse\" means that in every block of four contiguous values, two of them are identically zero. In these situations, a sparse GEMM can theoretically achieve twice the throughput of the equivalent dense GEMM. Note: For the res",
+      "date": "2026-01-14",
+      "topics": [
+        "cuda",
+        "performance",
+        "cpu-cores"
+      ]
+    }
+  ]
+}

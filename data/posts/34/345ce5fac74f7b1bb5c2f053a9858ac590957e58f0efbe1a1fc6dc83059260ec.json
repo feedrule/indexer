@@ -1,0 +1,35 @@
+{
+  "url": "https://status.minifeed.net/blog?format=rss",
+  "posts": [
+    {
+      "link": "https://status.minifeed.net/blog/introducing-internet-rip",
+      "title": "Introducing internet.rip: a status page for the whole internet",
+      "description": "Introducing internet.rip: a status page for the whole internet When one of your checks goes down, the first question is usually \"is it my server, or is it the internet? \" 🤔 Answering that is not always easy and sometimes involves opening a dozen tabs: status pages, Twitter (sorry, X), outage trackers, Hacker News, looking glass, reddit… So I wanted to build a single page that gives a quick overview: internet.rip (×_×) The goal The goal is a simple, high-level status page for the internet itself, not for one company. It's a dark fullscreen dashboard on a world map, designed to be readable in a few seconds (and to look nice on a wall screen, I'll admit 😄). It doesn't try to measure everything itself. Lots of very good people and organizations already monitor the internet's core infrastructure with way more vantage points than I'll ever have. internet.rip collects their data and puts it on one page, with every panel linking back to its source. What's on it (as of December 2026) DNS root s",
+      "date": "2026-12-15",
+      "topics": [
+        "internet",
+        "the-web"
+      ]
+    },
+    {
+      "link": "https://status.minifeed.net/blog/ruby-4-0-upgrade-faster-but-more-memory-growth",
+      "title": "Ruby 4.0 upgrade: faster, but more memory growth",
+      "description": "Upgrading to Ruby 4.0 (from 3.3) made the updown.io Sidekiq workers 15% faster in my benchmark (yay 🎉) but one day after deploying it, my servers started running low on memory. Here's how I tracked it down to a change in the Ruby 4.0 garbage collector, and the \"fix\". In 2024 I upgraded from Ruby 3.1 to 3.3 (after some weird results ) and the results in production were great. Two years later, it was time for the next big jump. 1. The upgrade The upgrade itself was pretty smooth (still with jemalloc and YJIT of course). The test suite only needed a few minor changes, most of them coming from 3.4 actually as I skipped it: Error messages now use a single quote instead of a backtick: undefined method 'foo' instead of undefined method `foo' , and I had a few specs matching on them. String literals are now \"chilled\": mutating them prints a deprecation warning as they will be frozen by default in the future, so a few \"\" became String.new . The benchmark looked good, so I deployed Ruby 4.0.9 in",
+      "date": "2026-11-21",
+      "topics": [
+        "ruby"
+      ]
+    },
+    {
+      "link": "https://status.minifeed.net/blog/asynchronous-render-but-faster-and-without-xhr-ajax-turbo",
+      "title": "Asynchronous render, but faster, and without XHR/AJAX/Turbo",
+      "description": "I've been using a simple trick on updown.io since May 2015 to make pages feel faster without doing much work. And I extracted it as a gem so you can too. It's called render-later and I thought it deserved a quick write-up (better late than never). The problem You know that annoying moment when you're building a dashboard and there's one metric that takes 200ms to compute? Maybe it's a database aggregation, an API call to some external service, or just a heavy calculation. The rest of your page is blazing fast, but this one thing is holding everything up. Of course you can (and should) cache it, but there will always be that first uncached load which will feel slow, and that's what the user will remember. The usual solutions are: Render everything inline - Simple but slow. Your users stare at a white screen for 1s+ waiting for the server to finish. Load it with AJAX/XHR - For example using Turbo. Faster initial paint, but wow is it complex. You need a new endpoint, an Ajax call, loading",
+      "date": "2026-03-18",
+      "topics": [
+        "web-performance",
+        "rendering",
+        "async-programming"
+      ]
+    }
+  ]
+}

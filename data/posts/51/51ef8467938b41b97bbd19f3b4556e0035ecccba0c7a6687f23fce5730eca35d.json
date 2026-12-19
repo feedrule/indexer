@@ -1,0 +1,28 @@
+{
+  "url": "https://ilukes.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ilukes.com/blog/2026/git-bisect-reproducible-regressions-zh/",
+      "title": "用 git bisect 和可重复测试定位回归提交",
+      "description": "一个用于规范化名称的函数原来会去掉首尾空格。发版后，界面把空格一起存了下来，随后按名称查找就找不到这条记录。两个版本之间相隔几十次提交。只要把这个现象变成一项能反复运行的检查，就可以让 Git 缩小范围，同时继续在原工作目录里编辑。 先验证范围的两端 选一个能验证旧行为的正常版本和一个用同样输入能复现回归的异常版本。发版标签或两个构建产物对应的源码提交都可以作为起点。记下准确版本和输入。如果问题只在特定开关、区域设置或运行时复现，就在搜索中固定这些条件。如果仓库是浅克隆，先取得所需的历史记录。 用分离 HEAD 的工作树给二分过程单独准备目录和索引，路径应尚未使用。把检查脚本保存在两个工作树以外，避免切换提交时改到它。示例中的标签和脚本路径需要换成项目实际值。开始二分前，先在新目录中分别运行两端的检查。 good = v1.4.0 bad = v1.5.0 probe = /absolute/path/to/check-normalize.sh git worktree add --detach ../project-bisect \" $bad \" cd ../project-bisect git switch --detach \" $good \" sh \" $probe \" printf 'Exit code: %s\\n' \" $? \" git switch --detach \" $bad \" sh \" $probe \" printf 'Exit code: %s\\n' \" $? \" 正常端应退出 0，异常端应退出 1。截图或其他环境的报告可以帮助找到候选提交，在同一环境跑同一项检查才能验证范围。如果任一结果不符，先查清差异。 如果同一提交在两个部署中的表现不同，先比对实际生效的配置和外部输入。生产开关变动，即使源码没变，也可能改变行为。如果检查依赖外部服务响应，可以保存一份本地测试样本，保证每次运行拿到相同输入。 给检查定义明确的结果 示例假设应用在 src/normalize.mjs 中导出 normalizeKey 。它先用一个始终应当正常的输入检查基本行为，再用带空格的输入判断是否发生目标回归。项目依赖较多时，按当前提交的锁文件准备依赖，并按提交或依赖状态隔离生成文件。跨版本复用产物可能导致同一提交的结果取决于上一次跑了什么。 #!/bin/sh comm",
+      "date": "2026-12-15",
+      "topics": []
+    },
+    {
+      "link": "https://ilukes.com/blog/2026/git-bisect-reproducible-regressions-en/",
+      "title": "Finding a Regression With git bisect and a Repeatable Test",
+      "description": "A name-normalization helper used to trim surrounding spaces. After a release, the UI stores the spaces and a lookup misses the key. The two releases are dozens of commits apart. Checking each diff by eye means guessing which refactor matters. With a short test that distinguishes the old behavior from the regression, Git can narrow the history while you keep editing in your original checkout. Verify both ends of the range Pick a good revision where you can demonstrate the old behavior and a bad revision where the same input demonstrates the regression. Release tags or the source revisions behind two build artifacts are useful starting points. Capture the exact versions and the input. If the issue requires a particular feature flag, locale, or runtime, carry that setting across the search. When the available history is shallow, fetch the required history before starting. Use a detached worktree so bisect checkouts have their own directory and index. Pick an unused path. Save the test scr",
+      "date": "2026-12-15",
+      "topics": [
+        "git"
+      ]
+    },
+    {
+      "link": "https://ilukes.com/blog/2026/postgresql-explain-analyze-query-plans-zh/",
+      "title": "用 EXPLAIN ANALYZE 读懂 PostgreSQL 查询计划",
+      "description": "管理后台要显示某个租户最近的 20 个未完成订单。应用收到的都是 20 行，但在一张包含 10 万行的示例表上，PostgreSQL 可能先扫描整张表再排序，也可能从索引中顺序读取前 20 条符合条件的记录。看执行计划，可以确认数据库实际做了多少工作，再用同一条查询验证改动。 先看估算，再量实际工作量 普通 EXPLAIN 显示计划。沿着树从扫描节点往上读。 cost 两个数字分别表示启动和完整执行的估算成本，采用规划器内部的成本单位，不能直接换算成毫秒。 rows 是节点完整运行预计输出的行数。扫描节点可能访问远多于输出行数的记录，因为过滤后只返回匹配项。 EXPLAIN (ANALYZE, BUFFERS, TIMING OFF) 会实际执行语句，报告行数、循环、缓冲区及总执行耗时。 TIMING OFF 省去各节点的计时调用。对写语句及预计耗时较大的查询，应在测试库测量。即使是读操作，也可能占用 I/O 和 CPU，或等待锁。若应用请求慢，也要检查取连接和向客户端返回结果的耗时。 在同一会话中复现查询 创建临时表并收集统计。示例有 100 个租户，每个租户 1,000 行，其中 250 行处于未完成状态。几段 SQL 需要在同一会话中运行。 CREATE TEMP TABLE demo_orders AS SELECT n AS id , ( n - 1 ) % 100 AS tenant_id , CASE WHEN (( n - 1 ) / 100 ) % 4 = 0 THEN 'open' ELSE 'closed' END AS status , timestamp '2025-01-01' + n * interval '1 second' AS created_at FROM generate_series ( 1 , 100000 ) AS g ( n ); ANALYZE demo_orders ; 先在没有索引时执行下面的查询计划。 EXPLAIN ( ANALYZE , BUFFERS , TIMING OFF ) SELECT id , created_at FROM demo_orders WHERE tenant_id = 42 AND status = 'open' ORDER BY created_at DESC , id DES",
+      "date": "2026-12-11",
+      "topics": []
+    }
+  ]
+}

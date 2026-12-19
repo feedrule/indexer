@@ -1,0 +1,23 @@
+{
+  "url": "https://johnpili.com/index.xml",
+  "posts": [
+    {
+      "link": "https://johnpili.com/mount-and-unmount-a-luks-volume-using-bash-functions/",
+      "title": "Mount and unmount a LUKS volume using Bash functions",
+      "description": "I have a LUKS encrypted volume that I only need from time to time. Opening it manually means typing the cryptsetup command, then the mount command, and remembering the correct device and mapper names every single time. Closing it is worse because a leftover shell sitting inside the mount point will keep the volume busy and the unmount will fail. The usual advice here is to add an /etc/crypttab and /etc/fstab entry with the noauto option. That works, but it needs root access to edit system configuration files and it still leaves you to deal with the busy mount point on your own. I wanted something I can drop into any machine I have a shell on, so instead I wrote two small Bash functions, vopen and vclose, and placed them in my ~/.bashrc file.",
+      "date": "2026-08-07"
+    },
+    {
+      "link": "https://johnpili.com/postgres-initial-linux-configuration-guide/",
+      "title": "Postgres Initial Linux Configuration Guide",
+      "description": "Accessing psql sudo -i -u postgres psql Create a new database and user Create a new user: CREATE USER theusername WITH PASSWORD 'thepassword' ; Create a new database: CREATE DATABASE thedatabase; Grant privileges: GRANT ALL PRIVILEGES ON DATABASE thedatabase TO theusername; Allow Remote Access Edit postgresql.conf , usually located in /etc/postgresql/<version>/main/ , and set listen_addresses = '*' . #------------------------------------------------------------------------------ # CONNECTIONS AND AUTHENTICATION #------------------------------------------------------------------------------ # - Connection Settings - listen_addresses = '*' # what IP address(es) to listen on; # comma-separated list of addresses; # defaults to 'localhost'; use '*' for all # (change requires restart) port = 5432 # (change requires restart) max_connections = 100 # (change requires restart) #reserved_connections = 0 # (change requires restart) #superuser_reserved_connections = 3 # (change requires restart) un",
+      "date": "2026-04-05"
+    },
+    {
+      "link": "https://johnpili.com/bash-string-manipulation-in-program-arguments/",
+      "title": "Bash string manipulation in program arguments",
+      "description": "In this code snippet, I would like to run an application with a URL payload based on date and time. This code will be executed in a specific schedule everyday and I would like to dynamically inject the date and time in the program argument when the program executes. ./json2csv rules.json \"ncp\" \"http://localhost:8080/api/zget?eid=get-ncp-mv-by-starttime-endtime&starttime;= $( date --date = 'yesterday' + \\% Y- \\% m- \\% d ) +00:00:00&endtime;= $( date --date = 'yesterday' + \\% Y- \\% m- \\% d ) +23:59:00&container;=false\" > $( echo \"nercc_mv_ $( date --date = 'yesterday' + \\% Y- \\% m- \\% d ) .csv\" ) The way to do this is using the Bash String Manipulation Inside a string, the bash will evaluate statement inside “$()” in this example:",
+      "date": "2025-12-27"
+    }
+  ]
+}

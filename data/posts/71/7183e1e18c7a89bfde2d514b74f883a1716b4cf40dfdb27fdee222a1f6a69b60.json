@@ -1,0 +1,33 @@
+{
+  "url": "https://satpulse.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://satpulse.net/2026/12/15/beaglebone-ai-64-as-a-ptp-grandmaster.html",
+      "title": "BeagleBone AI-64 as a PTP grandmaster",
+      "description": "In an earlier post , I wrote about using the BeagleY-AI as a PTP grandmaster. Since then I also tried out the BeagleY-AI’s older brother, the BeagleBone AI-64 , and I can report that it also works. Its SoC is the TI TDA4VM , which uses the same Jacinto 7 architecture as the AM67A in the BeagleY-AI. It has dual Cortex-A72 cores at 2.0 GHz compared to the BeagleY-AI’s quad Cortex-A53 cores at 1.4 GHz. It is available from DigiKey and Mouser . It has several advantages compared to the BeagleY-AI: much better single-core performance (a bit better than Raspberry Pi 4); this translates into better PTP server performance: it can timestamp received delay requests and transmitted sync messages (as measured by ntpperf -D/-N) at 17k/s and 7.5k/s as compared to 10k/s and 4k/s for BeagleY-AI 4 PRUs (programmable real-time units); these are small real-time cores with predictable timing; TI does not officially support these on the TDA4VM, but they appear to be available on all BeagleBone AI-64s (the",
+      "date": "2026-12-15",
+      "topics": [
+        "cpus"
+      ]
+    },
+    {
+      "link": "https://satpulse.net/2026/11/30/designing-a-gnss-hat-with-ai.html",
+      "title": "Designing a GNSS HAT with AI",
+      "description": "I designed a GNSS HAT with AI and got it fabricated by JLCPCB. It has been one of the most exciting and interesting experiences I have had with AI. I am not a hardware person at all. I couldn’t design a basic circuit. I can just about solder on some header pins, but that’s about it. On the other hand, I have had a lot of experience with using GNSS boards for timing, particularly with SBCs. For my own use, I wanted a HAT that was a bit different from anything out there. Key design goals: dual-band GNSS module: dual-band is what makes the biggest difference to timing performance cheap: the minimum order size is 5, and I didn’t know if it was going to work compatible with a wide range of SBCs: there are lots of SBCs that have 40-pin headers, but are not fully compatible with the HAT specification, in terms of the use of all pins or the available space provides flexibility for the PPS signal: when used with PTP hardware clocks, the PPS signal almost always needs to go somewhere board-speci",
+      "date": "2026-11-30",
+      "topics": [
+        "hats"
+      ]
+    },
+    {
+      "link": "https://satpulse.net/2026/11/29/limitations-in-the-ptp-support-on-the-raspberry-pi-cm4-cm5.html",
+      "title": "Limitations in the PTP support on the Raspberry Pi CM4/CM5",
+      "description": "The Raspberry Pi CM4 and CM5 have a SYNC_OUT pin, which is brought out onto the official IO boards. This is connected to the BCM54210PE PHY, which has support for PTP. In particular, the PHY allows a PPS signal to be timestamped in hardware with respect to a clock on the PHY. This is supported by Linux. In Linux terms, the clock is called a PTP hardware clock, and the timestamping capability is called external timestamping. This is an extremely unusual capability, and it enables a PPS signal to be timestamped with an accuracy of the order of 10 ns. The normal method of timestamping a PPS signal on a Raspberry Pi is to connect the PPS signal to a GPIO pin, and then use the kernel PPS subsystem to timestamp it; the delay between the occurrence of the physical PPS edge and the kernel timestamping it is of the order of 10 us. This feature became available in 2022 and was one of my main motivations for starting work on SatPulse. Originally I worked on developing scripts and documentation to",
+      "date": "2026-11-29",
+      "topics": [
+        "time-sync",
+        "hardware"
+      ]
+    }
+  ]
+}

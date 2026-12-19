@@ -1,0 +1,33 @@
+{
+  "url": "https://blog.queze.net/feed/atom.xml",
+  "posts": [
+    {
+      "link": "https://blog.queze.net/post/2026/12/17/Fixing-flaky-tests-efficiently-with-agents",
+      "title": "Fixing flaky tests efficiently with agents",
+      "description": "Ask an AI agent to fix an intermittent test failure, and it will produce a patch, usually a good looking one. Whether that patch fixes the failure we actually see in CI is another question, and answering it shouldn't cost engineers their time. Fixing the failure seen in CI When pointed at a log that doesn't say what happened, agents often produce fixes for issues they made up. When they find a real race by reading the code, it may not be the one failing in CI: the fix gets reviewed and landed, the failure still occurs, and we have to work on it again. Introducing delays to make the test fail more often, with chaos mode or by simulating a slow CI machine , has the same problem: it produces a failure we can reproduce, not necessarily the one that's painful in CI. Some of our test harnesses run with the profiler enabled , so a failing test comes with detailed information about what happened. We can thus know what happens even for failures we don't know how to reproduce yet, even for one t",
+      "date": "2026-12-17",
+      "topics": [
+        "testing"
+      ]
+    },
+    {
+      "link": "https://blog.queze.net/post/2026/12/07/Reproducing-CI-only-failures-on-a-fast-workstation",
+      "title": "Reproducing CI-only failures on a fast Linux machine",
+      "description": "When a test fails in CI but not on my workstation, these are the commands I use to make my machine behave more like a CI machine. Run the test many times --verify is what the Test Verify job runs: the test 10 times in one browser, 5 times in a fresh browser each time, then all of that again in chaos mode. ./mach test --verify < test > --run-until-failure keeps running the test until it fails, up to the --repeat count: ./mach mochitest --run-until-failure --repeat 100 < test > The chaos mode of --verify ( MOZ_CHAOSMODE=0xfb ) randomizes everything except timers. To randomize thread, network and timer scheduling instead: MOZ_CHAOSMODE=0x7 ./mach test < test > A slow CPU Run Firefox on only 2 cores: taskset -c 0,1 ./mach test < test > To also keep these 2 cores busy, without loading the rest of the machine, start 3 busy loops on them first: for i in 1 2 3; do taskset -c 0,1 sh -c 'while :; do :; done' & done taskset -c 0,1 ./mach test < test > kill $( jobs -p) A slow disk Delay every fsyn",
+      "date": "2026-12-07",
+      "topics": [
+        "ci-cd",
+        "testing"
+      ]
+    },
+    {
+      "link": "https://blog.queze.net/post/2026/11/28/Every-mochitest-can-now-run-alone-and-twice-in-a-row",
+      "title": "Every mochitest can now run alone, and twice in a row",
+      "description": "Yesterday, mochitest-plain-repeat jobs started running on autoland and mozilla-central . With that, every mochitest suite now has tier 1 jobs enforcing that each test passes when it runs alone in a fresh browser, and when it runs twice in a row. If you have ever tried to debug a test locally and been confused by a failure that had nothing to do with what you were investigating, this is for you. Why this matters When fixing a test locally. Running a single test with ./mach mochitest path/to/test.js should now work: no more hidden dependency on another test of the same manifest that happened to run first. And when trying to reproduce an intermittent failure with --repeat 10 or --run-until-failure , the second run will no longer perma-fail just because the first one left something behind. If the test fails, it's likely the failure you are looking for. Making Test Verify reliable. Test Verify (TV) is the job that runs the tests modified by a push many times: 10 times in the same browser, 5",
+      "date": "2026-11-28",
+      "topics": [
+        "testing"
+      ]
+    }
+  ]
+}

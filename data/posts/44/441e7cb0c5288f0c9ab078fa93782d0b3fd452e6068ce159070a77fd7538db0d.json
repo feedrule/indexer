@@ -1,0 +1,36 @@
+{
+  "url": "https://terokarvinen.com/index.xml",
+  "posts": [
+    {
+      "link": "https://terokarvinen.com/add-disk-to-virt-manager/",
+      "title": "Add disk to virt-manager - no partitioning, no preallocation",
+      "description": "No space left on device? Out of disk space on your virtual machine? Add a new disk to virt-manager. You can create a big disk, because only the contents take space on host OS. E.g. create a 1000 GB disk, store a 1 GB, the disk only takes 1 GB on host OS. You don't even need to partition the new disk, making the instructions easier to remember. Prerequisites # ↑ You should be familiar with Linux command line and virt-manager to follow this. Too short version for gurus # ↑ Too short version for gurus: Create custom storage ; mkfs.ext4 directly on disk without partitioning; 'lsblk -f' for UUID; use \"nofail\" in fstab . UUID=5eaf00dcafe5 /mnt/cello ext4 defaults,discard,nofail 0 0 Create a virtual disk # ↑ Virt-manager: Details (Lightbulb) Add hardware: Storage Select or create custom storage: Manage... Locate or create storage volume (window) Advice: Pool is a folder where qcow2 disks are stored on host OS. Location shows host OS folder. Size shows free space on host OS. Volumes: + (tiny b",
+      "date": "2026-12-11",
+      "topics": [
+        "disk-space",
+        "disk-partitions"
+      ]
+    },
+    {
+      "link": "https://terokarvinen.com/nvidia-driver-and-cuda-on-debian/",
+      "title": "NVidia Driver and CUDA on Debian",
+      "description": "Install NVidia driver to play games. Install CUDA to run local AI and crack passwords. In just 4 commands. Debian Wiki now recommends the approach used here: install NVidia drivers from NVidia. Updated for Debian 13-Trixie. Install NVidia driver # ↑ Make sure you have non-free and contrib in your sources.list . Add NVidia repository, creates a new trust relationship. $ wget https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/cuda-keyring_1.1-1_all.deb $ sudo dpkg - i cuda-keyring_1.1-1_all.deb $ sudo apt-get update Install the packages. NVidia \"open\" driver, for some small values of open. CUDA toolkit for calculations. And the packages to make it all work trough system updates. $ sudo apt-get install nvidia-open cuda-toolkit linux-headers-amd64 dkms Reboot. Optionally, you can see your driver version with 'nvidia-smi'. That's it. If you just want to play games, you can now buy KCDII from Gog and start Heroic Launcher... Or see Tricks for NVidia and CUDA on Debian .",
+      "date": "2026-10-31",
+      "topics": [
+        "nvidia",
+        "cuda",
+        "gaming"
+      ]
+    },
+    {
+      "link": "https://terokarvinen.com/nvidia-and-cuda-tricks-on-debian/",
+      "title": "Tricks for NVidia and CUDA on Debian",
+      "description": "Moved some NVidia and CUDA tricks here, to keep the install instructions to basics. You need to install the drivers first. See NVidia Driver and CUDA on Debian . Coding with CUDA # ↑ You just installed CUDA. 'sudo apt-get install cuda-toolkit'. If you actually want to code with it, you might need additional packages. $ sudo apt-get install g++ freeglut3-dev build-essential libx11-dev libxmu-dev libxi-dev libglu1-mesa-dev libfreeimage-dev libglfw3-dev Test CUDA with hashcat # ↑ You can test CUDA with hashcat. Crack some password with hashcat . Without CUDA, hashcat says \"CUDA SDK Toolkit not installed or incorrectly installed.\". With CUDA, hashcat says \"CUDA API (CUDA 13.0)\". Sources.list for Debian 13-trixie # ↑ You are going to need non-free and contrib in sources.list. Edit it 'sudoedit /etc/apt/sources.list', then 'sudo apt-get update'. /etc/apt/sources.list deb https://deb.debian.org/debian trixie main contrib non-free-firmware non-free deb-src https://deb.debian.org/debian trixie",
+      "date": "2026-10-31",
+      "topics": [
+        "cuda",
+        "nvidia"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://mardy.it/feed.atom",
+  "posts": [
+    {
+      "link": "http://mardy.it/blog/2026/11/some-thoughts-on-generative-ai.html",
+      "title": "Some thoughts on generative AI",
+      "description": "Among all the blog posts and videos in the internet which are critical of AI (specifically LLM, generative AI), I haven't yet met one which puts the main focus where I'd put it, so here's yet another text critical of AI. A good list of points can be found on this site , which, to my surprise, is missing exactly that point that I'd bring up first: the destructive impact of AI on society . Many other pain points, such environmental, copyright, centralization and quality issues, can (and, hopefully, will) be addressed and fixed as the technology improves, but one aspect that will never be resolved is the disintegration of human relationships. They are already at a pretty low stage, judging by the amount of people who sit in restaurants looking at their phones instead of talking to each other, but generative AI takes this further down by quite a few steps. By empowering the individual to reach their goal in autonomy , AI renders social contacts less necessary: if I ask it to generate a pic",
+      "date": "2026-11-02"
+    },
+    {
+      "link": "http://mardy.it/blog/2026/10/tip-setup-debugging-messages-for-wiigamecube-applications.html",
+      "title": "Tip: setup debugging messages for Wii/GameCube applications",
+      "description": "Here's a small piece of advice if you are into Wii/GameCube development and are not sure how to produce debug messages in a way that allows you to easily see them. On the Dolphin emulator This is the way I'd recommend you to debug your application, since Dolphin makes it quite easy: Write your messages to stderr. For example: fprintf(stderr, \"%s:%d Hello!\\n\", __func__, __LINE__); . Or use a macro, like those I have in bt-embedded . Near the beginning of your main() , call \" SYS_STDIO_Report(false); \": this instructs libogc to redirect all the stderr to Dolphin's OSReport log type (setting the parameter to \" true \" will also send the stdout to the log; but at least for console applications, this is something you probably don't want to do). In Dolphin, enable the OSREPORT log type, and disable OSREPORT_HLE (otherwise this will capture stdout too; which is better done by calling \" SYS_STDIO_Report(true) \"), as shown in the image below: Enabling logging in Dolphin If you follow this setup,",
+      "date": "2026-10-30"
+    },
+    {
+      "link": "http://mardy.it/blog/2026/04/teaser-connecting-nintendo-switch-controllers-to-the-wii.html",
+      "title": "Teaser: connecting Nintendo Switch controllers to the Wii",
+      "description": "A few months ago I started playing with the Bluetooth controller embedded in the Nintendo Wii, to see if it was possible to get it to connect to other devices than just the Wii remotes. If you ask internet forums, you might fall into the impression that the Wii is not using a standard Bluetooth controller, or that it has been somehow \"crippled\" in order to restrict it to connect to the Wiimotes only, but that's not the case: it's an ordinary controller from its era, it's just that the Wii software (both the official SDK and the homebrew libogc) only uses it for the Wiimotes. I first started looking into lwBT , the bluetooth stack used in libogc, but I quickly realized that it was impossible to get full control over the controller via this library: it has been adapted to work with the subset of the HID protocol used by the Wiimotes, and even if you can issue bluetooth commands to the controller via the HCI layer, you cannot receive the replies, since they are already intercepted by lwBT",
+      "date": "2026-04-11"
+    }
+  ]
+}

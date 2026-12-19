@@ -1,0 +1,33 @@
+{
+  "url": "https://schrottner.at/feed.xml",
+  "posts": [
+    {
+      "link": "https://schrottner.at/2026/12/18/a-flag-relay-built-from-parts.html?ref=rss",
+      "title": "A Flag Relay Built from Parts",
+      "description": "I wrote this post with the help of AI, from the relay’s README, specification and benchmark runs. Read it as an easy-to-use summary of my work on OpenFeature Relay, and the repository has the full detail. A flag relay syncs flag configuration from somewhere, keeps it, evaluates it and serves it to OpenFeature clients. flagd is one, and so is every vendor’s edge proxy or relay proxy, each built again from scratch. OpenFeature Relay is my attempt to build that process once, from parts. It’s a proof of concept in a forking organization, not an OpenFeature or CNCF project, and the TC hasn’t endorsed any of it. If the idea holds up, the pieces are shaped so they can be proposed to flagd later. One binary with everything flagd ships as one binary with every sync provider, file, HTTP, gRPC, Kubernetes, GCS, Azure Blob and S3, every service endpoint and the full OpenTelemetry SDK. The relay’s README counts roughly 700 transitive dependencies in flagd’s core module, whatever you actually use. A",
+      "date": "2026-12-18",
+      "topics": [
+        "feature-flags"
+      ]
+    },
+    {
+      "link": "https://schrottner.at/2026/12/16/how-flagd-evaluator-got-fast-and-then-small.html?ref=rss",
+      "title": "How flagd-evaluator Got Fast, and Then Small",
+      "description": "I wrote this post with the help of AI, from the pull requests, issues and benchmark runs in the repository. Read it as an easy-to-use summary of my work on flagd-evaluator, and the linked sources have the full detail. Every flagd provider carries its own JSON Logic evaluator, one per language, and they don’t always agree. flagd-evaluator replaces them with one Rust core and thin wrappers for Go, Java, .NET, JavaScript and Python. The first WebAssembly version was about 200 times slower than the native Java evaluator on the simplest flag. This is the slow version of what happened between that number and today, small tweaks included, mostly because I find the path more interesting than the result. Every number below comes from a pull request description, an issue, or a benchmark run, and I name which, with its commit where the source gives one. Many of the pull request comparisons ran on a busy laptop, and their authors said to trust the ratios and not the absolute times, so I quote them",
+      "date": "2026-12-16",
+      "topics": [
+        "feature-flags",
+        "benchmarks"
+      ]
+    },
+    {
+      "link": "https://schrottner.at/2026/12/14/what-makes-a-flag-vendor-special.html?ref=rss",
+      "title": "What Makes a Flag Vendor Special",
+      "description": "OpenFeature gave applications one way to ask for a flag. I feel like it has to evolve from there, to a state where it helps vendors focus on their core business. Two things are special In the end, what is special about each vendor is two things: their approach to managing flags, and their evaluation engine. The rest looks the same from vendor to vendor. Everybody uses the same transport and the same ways of communicating, and only the evaluation and the format of the flags differ. flagd fits that picture better than it first looks. It is a format and an engine, more than a whole provider, and the format doesn’t define the transport, whether that is gRPC, HTTP, or a protocol of your own. The OpenFeature Relay README names the cost of that: “A vendor that wants OFREP, flag sync, event streams and telemetry for its own flag engine has to build all of it again.” Vendors also differ in what happens around an evaluation, data enrichment and the like. OpenFeature already has concepts for that",
+      "date": "2026-12-14",
+      "topics": [
+        "feature-flags"
+      ]
+    }
+  ]
+}

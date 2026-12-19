@@ -1,0 +1,23 @@
+{
+  "url": "https://tokleine.de/feed/",
+  "posts": [
+    {
+      "link": "https://tokleine.de/search-is-dead-long-live-agentic-search/",
+      "title": "Search is dead, long live agentic search",
+      "description": "tl;dr Agents search differently than humans do: in parallel, with far more expressive queries, and patiently. But they are also naive — they (mostly) believe everything they read. That turns retrieval into a context hygiene problem, and it breaks the relevance metrics of traditional search systems. How agents search I attended Berlin Buzzwords this year, and if there was one buzzword, it was \"agentic search\". Since I've worked on search myself, here is a short write-up of what stuck with me. The clearest way to put it, is a table: Human Agent searches sequentially, 2-3 keywords searches in parallel, with filters, facets, synonyms ignores the docs happily reads the docs — if you give them to it scans the result list top to bottom, stops around 10 reads the whole list at once, position 47 is as visible as position 1 spots contradictions between hits intuitively takes every hit at face value knows which sources to trust from experience has no sense of source authority unless you hand it o",
+      "date": "2026-08-31"
+    },
+    {
+      "link": "https://tokleine.de/configuring-docker-sbx-some-more/",
+      "title": "Configuring Docker sbx some more",
+      "description": "I gave this as an internal talk last week, so here's the short written version. It's a follow-up to the last post on wiring up sbx with Azure AI Foundry — less \"why did I get a 401\", more \"where does configuration actually live\". Maybe this post should have come first... tl;dr Docker sbx uses templates (Dockerfiles - where you install SDKs and other \"heavy\" stuff) with kits (a dir with a spec.yaml file - where you set env vars and such) to build your sandbox. By combining these two (you can even have multiple kits stacked together) you can build just about any agent setup that you need. sbx create <agent> --name my-sandbox ` --template localhost:5000/my-custom-template ` --kit \"path/to/base-configuration/kit\" ` --kit \"path/to/my-special-kit\" ` path/to/my-project-dir Why you can't trust Klaus The way I explain it to people who haven't touched a sandbox yet: imagine you hire Klaus. Brilliant, fast, works through the night, wants nothing more than to build you that table. So you hand him",
+      "date": "2026-08-11"
+    },
+    {
+      "link": "https://tokleine.de/lessons-from-wiring-up-docker-sbx-for-a-net-team-with-claude-code-and-azure-ai-foundry/",
+      "title": "Lessons from wiring up Docker sbx for a .NET team with Claude Code and Azure AI Foundry",
+      "description": "We wanted Claude Code to run unattended - knwon as yolo-mode - but safely. Docker sbx does exactly that, but getting it to talk to our infrastructure took me some time to wrap my head around. Our stack: docker sbx v0.31.1 .NET 10 Windows host machine private Azure DevOps Artifacts feed Azure AI Foundry for Claude model hosting First, what sbx actually is sbx doesn't run agents in containers — it runs them in isolated microVMs , each with its own Docker daemon, filesystem, and network. That's a stronger boundary than a container with a mounted socket: the agent gets full hypervisor isolation from your host, so it can install packages, build images, and run commands without having to trust it with your laptop. sbx is under active development and new features and fixes come out often The piece that drives everything in this post is the network path. All outbound traffic from the sandbox routes through an HTTP/HTTPS proxy running on your host . That proxy enforces network policy and inject",
+      "date": "2026-06-03"
+    }
+  ]
+}

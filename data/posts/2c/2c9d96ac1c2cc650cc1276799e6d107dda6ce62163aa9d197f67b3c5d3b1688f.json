@@ -1,0 +1,23 @@
+{
+  "url": "http://plasmasturm.org/feed",
+  "posts": [
+    {
+      "link": null,
+      "title": "Working around freebsd-update’s lack of /etc merging",
+      "description": "For a time, I could not just run freebsd-update normally, because it would just bail out with an error due to some of my local changes in /etc (namely in my case to /etc/ssh/sshd_config). The error handling has since improved, but patch-level updates still won’t merge changes to files in /etc. This meant figuring out how to work around this with a manually operated 3-way merge around freebsd-update. Currently I no longer need this workaround; evidently, there is no longer a patch that touches that file. Since the workaround is a bit ungainly, I would like to get rid of it. However, the behavior fundamentally remains (if now with a friendlier UX), and so the workaround may again become necessary someday in future. Therefore instead of either keeping it around commented out forever or dumping it without any record, I am documenting it here for myself before removing it. As setup it is necessary to obtain a patch containing local changes, for which the base revision can be gleaned from th",
+      "date": "2026-10-04"
+    },
+    {
+      "link": null,
+      "title": "It’s all in the name",
+      "description": "Daniel Stenberg: Mythos finds a curl vulnerability Yes, as in singular one. […] My personal conclusion can however not end up with anything else than that the big hype around this model so far was primarily marketing. I see no evidence that this setup finds issues to any particular higher or more advanced degree than the other tools have done before Mythos. Maybe this model is a little bit better, but even if it is, it is not better to a degree that seems to make a significant dent in code analyzing. This corroborates my own experience that I reported over on the fediverse: Having now seen Mythos vulnerability scan reports, I can say first-hand that the “OMG the sky is falling” narrative was hype. I'm not saying there’s nothing there, it does find things, even things here and there that humans have overlooked, and some fraction of its findings may be scary ones – but the only way in which Mythos is a step change over previous models is the signal-to-noise ratio of its results. So far t",
+      "date": "2026-05-19"
+    },
+    {
+      "link": null,
+      "title": "Supplying Git a commit message prepared ahead of time",
+      "description": "Say you want to write script that will set up the next Git commit for you without creating it – just stage some content and prepare a commit message. The next bare git commit should automatically populate the editor with that message, without any flags passed to it, nor any Git configuration changes, and without affecting any subsequent invocations of git commit. The staging part is obvious… but where do you put the commit message? The answer, which appears to be undocumented, turns out to be .git/MERGE_MSG: echo 'there we go' > .git/MERGE_MSG If you now run git commit, your editor will open with the “there we go” commit message already entered. Update: originally in this entry I suggested using .git/SQUASH_MSG, which probably seems more eccentric than .git/MERGE_MSG. Because I could not remember how to trigger this behaviour in Git outside of a merge or rebase, I was reduced to reading the code of git commit, where the related logic is somewhat convoluted, and the .git/SQUASH_MSG case",
+      "date": "2025-03-31"
+    }
+  ]
+}

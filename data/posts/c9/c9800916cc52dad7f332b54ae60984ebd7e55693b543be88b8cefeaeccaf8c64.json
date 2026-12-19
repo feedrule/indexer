@@ -1,0 +1,23 @@
+{
+  "url": "https://shankhs.com/feed/",
+  "posts": [
+    {
+      "link": "https://shankhs.com/how-to-remap-ctrlc-to-copy-in-alacritty-without-losing-sigint/",
+      "title": "How to Remap Ctrl+C to Copy in Alacritty (Without Losing SIGINT)",
+      "description": "Alacritty is a fast, lightweight terminal emulator written in Rust. It uses the computer’s GPU to render text smoothly, and the configuration goes in a single text file ( alacritty.toml ). I used the linuxjunkies guide to configure my alacritty keybindings. One thing I miss the most is the normal behavior of CTRL+C to copy and CTRL+V to paste. The alacritty configuration file is not very beginner friendly and I couldn’t find how to send signal s. When I finally failed, I decided to send chars instead of signal s. So now my keyboard bindings in alacritty.toml looks like this: [keyboard] bindings = [ ... # Copy / paste with Ctrl-Shift (leaves Ctrl-C for signals) { key = \"C\", mods = \"Control\", action = \"Copy\" }, { key = \"V\", mods = \"Control\", action = \"Paste\" }, # Rebind SIGINT (Ctrl+C) to Ctrl+Shift+C so you can still interrupt processes { key = \"C\", mods = \"Control|Shift\", chars=\"\\u0003\" } , ... ] This helped me map CTRL+C to copy and CTRL+SHIFT+C to terminate the running program in the",
+      "date": "2026-12-06"
+    },
+    {
+      "link": "https://shankhs.com/use-cmake-to-build-and-run-cross-platform-win32-and-linux-code-part-1/",
+      "title": "Use CMake to build and run cross-platform (WIN32 and LINUX) code. (Part 1)",
+      "description": "CMake is a build configuration tool. In other words, CMake generates Makefile s. This post gives an example on how to configure CMake (the actual content of CMakeLists.txt) to build and run C++ code in Windows as well as in Linux. Here it goes: cmake_minimum_required(VERSION 3.22.1) # Enable Hot Reload for MSVC compilers if supported. if (POLICY CMP0141) cmake_policy(SET CMP0141 NEW) set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT \"$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>\") endif() message(STATUS \"Checking target system...\") if(WIN32 OR MSVC) message(STATUS \"Target system is Windows\") set(BOOST_ROOT <Path to your boost directory in Windows>) set(Boost_INCLUDE_DIR ${BOOST_DIR}) endif() if(UNIX) message(STATUS \"Target system is Linux\") set(BOOST_ROOT <Path to your boost directory in Linux>) endif() set(Boost_USE_STATIC_LIBS_ON) find_package(Boost REQUIRED) include_directories(${B",
+      "date": "2024-03-07"
+    },
+    {
+      "link": "https://shankhs.com/how-to-assess-your-level-of-preparation-for-the-tech-interviews/",
+      "title": "How to assess your level of preparation for the tech interviews",
+      "description": "PREPARATION. PREPARATION. PREPARATION. Preparation is the key to be successful in any interview and land that job or internship that you always wanted. When you decide you need a job, the first thing you do is evaluate your preparation level. Self-assessment can be tricky. Sometimes we are over confident, and sometimes we are under confident. Knowing what you know is the key. Before we proceed further, I am assuming that you are well familiar with Computer Science fundamentals and can at least solve how to reverse a linked list using two pointers and using recursion without any hints. If you are not sure you can answer these directly, go to the section ‘Prepare from scratch’ explained below first and then come back and continue with the rest of the sections. How to know what you know The best way to judge yourself is to have a mock interview or multiple mock interviews with the genre of questions similar to what the software companies ask. The Internet is filled with interview question",
+      "date": "2017-08-01"
+    }
+  ]
+}

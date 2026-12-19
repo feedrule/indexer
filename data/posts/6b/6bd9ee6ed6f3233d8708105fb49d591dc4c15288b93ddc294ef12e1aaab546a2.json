@@ -1,0 +1,34 @@
+{
+  "url": "https://rastamouse.me/rss/",
+  "posts": [
+    {
+      "link": "https://rastamouse.me/detection-engineering-wsb/",
+      "title": "Detection Engineering with the Windows Sandbox",
+      "description": "The Windows Sandbox is a temporary desktop environment that lets you run untrusted apps and open sketchy files in isolation from your main computer. Installation is very straight-forward with just a single command: Enable-WindowsOptionalFeature -FeatureName \"Containers-DisposableClientVM\" -All -Online Run the sandbox for the first time by finding Windows Sandbox in the start menu. default sandbox The default sandbox you get is barebones but you can configure the environment using .wsb files, which are written in XML. Use and configure Windows Sandbox Use and configure Windows Sandbox You can enable or disable networking, map shared folders with read/write or just read access, and run commands automatically when the sandbox starts. The following example creates a sandbox with default networking, mounts the C:\\Tools\\WSB folder from the host as C:\\wsb inside the sandbox, and runs the install.cmd script after it starts. <Configuration> <ProtectedClient>Enable</ProtectedClient> <Networking>",
+      "date": "2026-12-15",
+      "topics": [
+        "sandboxing"
+      ]
+    },
+    {
+      "link": "https://rastamouse.me/coff-mixing/",
+      "title": "COFF Mixing - Hiding in Plain Sight",
+      "description": "Capabilities written to PICO conventions can be output as PIC, PICOs, or COFFs. These formats typically require some sort of 'runner' to inject them into memory - whether that's a shellcode runner, PICO runner, or COFF/BOF runner. There are several challenges with memory-injected content, including: RW/RX memory allocation/flux. Unbacked RX memory or janky module stomping. Call stack analysis of WinAPI calls. The Simple Loader takes a COFF, turns it into a PICO, and pairs it with a loader. The following call stack is from a memory-injected PICO executing MessageBoxA: # Child-SP RetAddr Call Site 00 0000000d`b7fffc58 00007ff4`dde6002d USER32!MessageBoxA 01 0000000d`b7fffc60 0000000d`b7fffd50 0x00007ff4`dde6002d 02 0000000d`b7fffc68 00000133`170e1360 0x0000000d`b7fffd50 03 0000000d`b7fffc70 00000000`00000000 0x00000133`170e1360 COFF Mixing is an idea to mix a capability with benign code and output a PE-ready COFF. Linking said COFF to a PE frees us from memory-injected content as the cap",
+      "date": "2026-07-28",
+      "topics": [
+        "computer-memory"
+      ]
+    },
+    {
+      "link": "https://rastamouse.me/crystal-palace-user-intrinsics/",
+      "title": "Crystal Palace User Intrinsics",
+      "description": "Intrinsics are functions used in code that are later replaced - typically with compiler-generated instructions. Examples of intrinsics include __movsb , which generates a rep movsb instruction; and __stosb , which generates a rep stosb instruction. Crystal Palace provides a handful of built-in intrinsics, such as __resolve_hook , __tag_x , and __ror13_x ; but recently introduced a new feature called user-defined intrinsics. Users can now declare a function and call it anywhere they like. void __my_intrinsic( ); void go( ) { __my_intrinsic( ); } The above will produce a call __my_intrinsic instruction in the go function. The new intrinsic command is then used in a spec file to replace that call instruction with any custom code that the user wants. For example: pack $CODE \"b\" 0x90 intrinsic \"__my_intrinsic\" $CODE This will replace call __my_intrinsic with a single nop . There's an intrinsic that I wish Crystal Palace had, so this was a great opportunity for me to create a POC and advocat",
+      "date": "2026-07-17",
+      "topics": [
+        "programming-languages",
+        "compilers",
+        "functions"
+      ]
+    }
+  ]
+}
