@@ -203,6 +203,9 @@ def test_topic_page_rows_open_their_posts_about_the_topic() -> None:
     assert 'POSTS = "https://p.example/posts/", EXCERPT = 1000' in html
     assert "${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json" in html
     assert "post.topics.includes(TOPIC)" in html  # only the posts about the page's topic
+    # preloaded once the pointer rests on a summary (or focus reaches it), fetched once per row
+    assert '"pointerover"' in html and "setTimeout(() => load(details)" in html
+    assert '"focusin"' in html and "if (!loads.has(details))" in html
     # the same renderer as the preview page: description_html rebuilt, never inserted
     assert "const Posts = (() => {" in html and "Posts.list(posts, { excerpt: EXCERPT })" in html
     assert 'new DOMParser().parseFromString(source, "text/html")' in html

@@ -129,7 +129,24 @@ with keyword filters and no account.</span></p>
     for (const tr of body.rows) tr.hidden = Boolean(pick.value) && tr.dataset.source !== pick.value;
     if (more) more.hidden = ended() && ready === null;
   };
-  // The posts about the topic, from the feed's posts file (named by the hash in its Preview link).
+  // A row's posts about the topic, from the feed's posts file (named by the hash in its Preview
+  // link): fetched once, when the row opens or the pointer rests on (or focus reaches) its
+  // summary; a failed fetch is forgotten, so the next try fetches again.
+  const loads = new WeakMap();
+  const load = (details) => {
+    if (!loads.has(details)) {
+      loads.set(details, (async () => {
+        const sha = new URL(details.closest("td").querySelector(".preview").href).searchParams.get("sha");
+        if (!/^[0-9a-f]{64}$/.test(sha ?? "")) throw new Error("no feed");
+        const r = await fetch(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const stored = await r.json();
+        return (Array.isArray(stored?.posts) ? stored.posts : [])
+          .filter((post) => Array.isArray(post.topics) && post.topics.includes(TOPIC));
+      })().catch((error) => { loads.delete(details); throw error; }));
+    }
+    return loads.get(details);
+  };
   const open = async (details) => {
     // opening a row closes the open one above it, which moves this one up: keep it in view
     details.querySelector("summary").scrollIntoView({ block: "nearest" });
@@ -139,13 +156,7 @@ with keyword filters and no account.</span></p>
     const status = Posts.el("p", "muted status", "Loading…");
     details.append(status);
     try {
-      const sha = new URL(details.closest("td").querySelector(".preview").href).searchParams.get("sha");
-      if (!/^[0-9a-f]{64}$/.test(sha ?? "")) throw new Error("no feed");
-      const r = await fetch(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const stored = await r.json();
-      const posts = (Array.isArray(stored?.posts) ? stored.posts : [])
-        .filter((post) => Array.isArray(post.topics) && post.topics.includes(TOPIC));
+      const posts = await load(details);
       status.replaceWith(posts.length ? Posts.list(posts, { excerpt: EXCERPT })
         : Posts.el("p", "muted", "No recent posts about this topic."));
       details.dataset.state = "loaded";
@@ -158,6 +169,20 @@ with keyword filters and no account.</span></p>
   body.addEventListener("toggle", (event) => {
     if (event.target.matches?.("details.fposts") && event.target.open) open(event.target);
   }, true);
+  // Preloading: after the pointer rests 150 ms on a summary (not while it sweeps past), or at once
+  // when keyboard focus reaches it.
+  const summary = (event) => event.target.closest?.("details.fposts > summary")?.parentElement;
+  let resting = null;
+  body.addEventListener("pointerover", (event) => {
+    const details = summary(event);
+    clearTimeout(resting);
+    if (details) resting = setTimeout(() => load(details).catch(() => {}), 150);
+  });
+  body.addEventListener("pointerout", () => clearTimeout(resting));
+  body.addEventListener("focusin", (event) => {
+    const details = summary(event);
+    if (details) load(details).catch(() => {});
+  });
   document.getElementById("source-pick").hidden = false;
   pick.addEventListener("change", () => { if (note) note.hidden = true; update(); });
   if (more) {
