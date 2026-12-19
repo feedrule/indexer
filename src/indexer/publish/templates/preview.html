@@ -9,8 +9,10 @@
 <script>
 // Shows one feed: ?sha=<SHA-256 of its URL, 64 hex> names its preview (output branch) and its
 // posts file (posts branch). ?highlight=<query> marks the query's words, as the home page's
-// search matches them (the last word, of 3+ characters, also as a prefix). Everything fetched is untrusted text: it only ever goes in through
-// textContent, and only http(s) URLs become links.
+// search matches them (the last word, of 3+ characters, also as a prefix). Everything fetched is
+// untrusted: text only ever goes in through textContent, and only http(s) URLs become links. A
+// post's description_html (sanitized HTML) is parsed into an inert document and rebuilt element
+// by element (`formatted`), never inserted as HTML.
 (() => {
   const DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }},
     FEEDRULE = {{ feedrule_form|tojson }}, EXCERPT = {{ excerpt_chars }};
@@ -62,6 +64,42 @@
     }
     out.append(text.slice(at));
     return out;
+  };
+  // A post's description_html, rebuilt: only these elements are made again (every heading as h4,
+  // below the post's title), with createElement and textContent; links and https images keep
+  // only their URL (and alt); anything else keeps only its text, script and style not even that.
+  const ALLOWED = { P: "p", H1: "h4", H2: "h4", H3: "h4", H4: "h4", H5: "h4", H6: "h4", UL: "ul",
+    OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", PRE: "pre", CODE: "code", STRONG: "strong",
+    B: "strong", EM: "em", I: "em", U: "u", TABLE: "table", THEAD: "thead", TBODY: "tbody",
+    TR: "tr", TH: "th", TD: "td", BR: "br" };
+  const SKIPPED = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
+  const image = (node) => {
+    const src = href(node.getAttribute("src"));
+    if (!src || !src.startsWith("https:")) return null;  // http: blocked on an https page
+    const img = el("img");
+    img.alt = node.getAttribute("alt") || "";
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", () => img.remove());  // gone or refused (hotlinking)
+    img.src = src;
+    return img;
+  };
+  const formatted = (source) => {
+    const copy = (from, to) => {
+      for (const node of from.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE) to.append(marked(node.data));
+        else if (node.nodeType !== Node.ELEMENT_NODE || SKIPPED.has(node.tagName)) continue;
+        else if (node.tagName === "A") to.append(copy(node, link(node.getAttribute("href"), "", null)));
+        else if (node.tagName === "IMG") {
+          const img = image(node);
+          if (img) to.append(img);
+        } else if (ALLOWED[node.tagName]) to.append(copy(node, el(ALLOWED[node.tagName])));
+        else copy(node, to);
+      }
+      return to;
+    };
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return copy(doc.body, document.createDocumentFragment());
   };
   // Topic names as links to their topic pages; a name that makes no safe slug is left out.
   const chips = (names) => {
@@ -141,8 +179,13 @@
         t.dateTime = post.date;
         item.append(t);
       }
+      const body = typeof post.description_html === "string" ? formatted(post.description_html) : null;
       const text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
-      if (text) {
+      if (body && body.textContent.trim()) {
+        const div = el("div", "pbody");
+        div.append(body);
+        item.append(div);
+      } else if (text) {
         const p = el("p");
         p.append(marked(cut(text, EXCERPT)));
         item.append(p);

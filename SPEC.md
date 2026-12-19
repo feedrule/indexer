@@ -44,9 +44,15 @@ per feed at `data/posts/<h:2>/<h>.json`, holding the latest posts seen:
   - `topics`: the post's own topic names, at most 3, the main one first. Empty if it has none or is
     not in English. Missing from files written before December 2026 and not updated since: the
     post's topics are unknown.
+  - `description_html`: the start of the post as sanitized HTML: paragraphs, headings, lists,
+    quotes, code, tables, links (`href`), up to 3 images (`src` and `alt`), bold, italic and
+    underline; no other element or attribute, and http(s) URLs only. Cut after about as much text
+    as `description`, with "…". Missing when the post has none, its HTML would be too long, or
+    the file was written before December 2026 and not updated since.
 
 Titles, subtitles and posts come from the feeds: treat them as untrusted plain text, never as
-HTML.
+HTML. `description_html` is the exception: it is sanitized, but sanitize it again with your own
+allowlist before displaying it.
 
 ## Search index
 

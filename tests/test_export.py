@@ -612,6 +612,14 @@ def test_preview_page_fetches_by_hash_only(tmp_path: Path) -> None:
     )
     assert "${DATA}previews/${name}" in html and "${POSTS}data/posts/${name}" in html
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
+    assert "outerHTML" not in html and "document.write" not in html and "setHTML" not in html
+    # description_html: parsed into an inert document, rebuilt from a fixed list of elements
+    assert 'new DOMParser().parseFromString(source, "text/html")' in html
+    assert "ALLOWED[node.tagName]" in html and '"A") to.append(copy(node, link(' in html
+    assert 'src.startsWith("https:")' in html and 'referrerPolicy = "no-referrer"' in html
+    allowed = html.split("const ALLOWED = ")[1].split("};")[0]
+    for tag in ("IFRAME", "SCRIPT", "STYLE", "SVG", "FORM", "INPUT", "OBJECT", "IMG", "DIV"):
+        assert f"{tag}:" not in allowed  # links and images have their own code
     assert '"Imported from "' in html and 'a.href = "../#sources"' in html
     assert 'href="../style.css?v=' in html
     sitemap = (out / "docs" / "sitemap.xml").read_text()

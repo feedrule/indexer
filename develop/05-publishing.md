@@ -40,7 +40,9 @@ scripts for the search box, filters and the preview page.
 
 Everything that comes from a feed is untrusted: it is escaped, only http(s) URLs become links, and
 links to feeds and their sites are `nofollow`. The scripts build pages with `textContent`, never
-HTML strings.
+HTML strings. A post's `description_html` (sanitized by nh3 in the check, and again on export) is
+the one piece of HTML: the preview page parses it into an inert document and makes only the
+allowed elements again, with only links and https images keeping a URL.
 
 A topic page's HTML holds its 20 most recently active feeds; past those, "Show more" reads the
 topic's `links.txt` once and builds the next rows from the feeds' previews.
