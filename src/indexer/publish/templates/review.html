@@ -243,7 +243,10 @@
     dirty = true;
     at++;
     render();
-    scrollTo(0, 0);
+    // The next feed starts under the buttons: scroll only if they are out of sight (a key pressed
+    // further down), and only up to them, so a click leaves the page where it is.
+    const actions = document.querySelector(".rv-actions");
+    if (actions.getBoundingClientRect().top < 0) actions.scrollIntoView();
   };
 
   // The file with the decisions, or null (and why, in the status line) if an edit fails its check.
