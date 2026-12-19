@@ -1,0 +1,33 @@
+{
+  "url": "https://abhij.it/feed/",
+  "posts": [
+    {
+      "link": "https://abhij.it/fossil-auto-sync-to-git-using-hooks/",
+      "title": "Fossil auto-sync to Git using hooks",
+      "description": "I have a Fossil repository and a corresponding Git repository. I wanted to have the fossil repo auto-sync to the git repo. This is very well explained on the fossil website page – How To Mirror A Fossil Repository On GitHub I have used this before, but this requires setting up a cron to do periodic updates to the git repo. This time, I wanted to do it using the after-receive hook . Initiate fossil git export There are essentially three steps. First set-off the sync by having both the git repo and the fossil repo available and set it up. fossil git export /path/to/git/repo --autopush \\ https://username:password@github.com/username/project.git All of this is listed in the How To Mirror A Fossil Repository On GitHub The second step is to call the following repeatedly fossil git export -R /path/to/fossil/repository.fossil Set up after-receive.sh shell script For this to happen, create a after-receive.sh shell script. #!/bin/sh # * after-receive-hook-sync-fossil-with-git.sh # * Hook command",
+      "date": "2026-11-18",
+      "topics": [
+        "git"
+      ]
+    },
+    {
+      "link": "https://abhij.it/visudo-what-happens-when-you-save-etc-sudoers/",
+      "title": "visudo – what happens on save of /etc/sudoers",
+      "description": "I was trying to edit the sudoers file using visudo in new Ubuntu system. The default editor was set to nano as usual. After making the changes, when I went to save the file using Ctrl+O , I noticed that it was writing it out to /etc/sudoers.tmp file instead of /etc/sudoers file. The explanation of why it was this way was interesting. I had never really put any thought to this earlier. /etc/sodoers will always have 440 as the permissions. So even root does not have write access to it. -r--r----- 1 root root 1830 Sep 16 07:24 /etc/sudoers visudo does not simply open /etc/sudoers directly. It creates a temporary copy, invokes your editor on that temporary file, and then validates and installs the result. I never knew about this before. Interesting!",
+      "date": "2026-09-16",
+      "topics": [
+        "sudo"
+      ]
+    },
+    {
+      "link": "https://abhij.it/installing-headscale-and-headscale-ui-on-ubuntu-behind-nginx-proxy/",
+      "title": "Installing Headscale and Headscale UI on Ubuntu behind Nginx proxy",
+      "description": "Tailscale is an open-source VPN. It works very well. However, its control server is still on their systems. Headscale is an open-source, self-hosted implementation of the Tailscale control server. Here, I’ll list down the steps required to install Headscale on Ubuntu. Download the correct Headscale version get the latest release number from Github Releases Page get system architecture (for Linux, amd64 ) Use the following command to get the correct version. Substitute the version number from 1 above and the system architecture from 2. HEADSCALE_VERSION=\"0.27.1\" HEADSCALE_ARCH=\"amd64\" wget --output-document=headscale.deb \\ \"https://github.com/juanfont/headscale/releases/download/v${HEADSCALE_VERSION}/headscale_${HEADSCALE_VERSION}_linux_${HEADSCALE_ARCH}.deb\" Install the Headscale server sudo apt install ./headscale.deb Modify config.yaml The Headscale config.yaml is available in /etc/headscale/config.yaml The following variables need to be set there: server_url , listen_addr , metrics_",
+      "date": "2026-08-07",
+      "topics": [
+        "nginx",
+        "tailscale"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "url": "https://kenneth.fm/feed.xml",
+  "posts": [
+    {
+      "link": "https://kenneth.fm/blog/washington-bike-map/",
+      "title": "Washington Bike Map",
+      "description": "I’ve been wanting a better map for route planning around Washington state that focuses on protected bike paths now that we’re taking our little one on trips in the bike trailer. GIS data is generally scattered across ESRI embeds and PDFs from various state, county and city agencies and I decided to combine all the data I could into a single vector-based web map called Washington Bike Map . I took inspiration for the categorization and visual styling from Seattle DOT’s great PDF-based bike map . The map breaks paths into two categories, Separate Pathways and Marked Streets. I’ve moved the Healthy Streets symbol into Marked Streets, since local traffic can still drive on them, and split Separate Bikeways into three symbols - multi-use paved trail, multi-use gravel trail and protected bike lane - to differentiate surfaces and flag fully separated trails for added safety. All of the data sources are linked in the side panel, and you can also tap on a line to view the trail name, its source",
+      "date": "2026-09-02",
+      "topics": [
+        "maps"
+      ]
+    },
+    {
+      "link": "https://kenneth.fm/blog/selenium-nokogiri-rails-heroku-scraper/",
+      "title": "Shortest path to a functional webscraper using Selenium + Nokogiri + Rails + Heroku",
+      "description": "Create a new Rails 7 application: $ rails new webscraper --database=postgresql Move the following gems outside of the test group and bundle: gem 'selenium-webdriver' gem 'webdrivers' Run the following to add Linux as a supported platform within your Gemfile.lock, this is necessary to support the Heroku deployment: $ bundle lock --add-platform x86_64-linux Add a new file under ./app/scrapers/scraper.rb with the following code: class Scraper def scrape require \"selenium-webdriver\" Selenium :: WebDriver :: Chrome . path = ENV [ \"GOOGLE_CHROME_BIN\" ] if Rails . env . production? arguments = %w[--headless --no-sandbox --disable-gpu] options = Selenium :: WebDriver :: Chrome :: Options . new ( args: arguments ) driver = Selenium :: WebDriver . for ( :chrome , options: options ) driver . get ( \"https://quotes.toscrape.com/js/\" ) doc = Nokogiri :: HTML ( driver . page_source ) doc . css ( '.quote' ). each do | link | puts link . content end driver . quit end end Next create a rake task under .",
+      "date": "2022-02-27",
+      "topics": [
+        "ruby"
+      ]
+    },
+    {
+      "link": "https://kenneth.fm/blog/firebase-authentication-on-ios-backed-by-rails-api/",
+      "title": "Setting up Firebase Auth for iOS backed by a Rails API",
+      "description": "Recently I integrated Firebase Authentication in an iOS application and used it to authenticate against a Rails API. I hadn’t found a complete resource that documents this end to end and wanted to share the steps I went through along with code samples to give others a head start. This specifically explores adding Firebase’s email and password authentication with a custom user interface. Here are the steps: 1. Set up Firebase iOS SDK Follow the instructions in this doc: https://firebase.google.com/docs/ios/setup In this step you’ll set up a new Firebase project, add the Firebase/Auth library and configure Firebase in your app delegate. 2. Create a struct to manage authentication on the client Next you’ll want to set up a struct in the client for interacting with the Firebase Auth API. You can create functions for the basic auth operations that accept success and error handlers. The Firebase docs here are a great place to read more about these API calls: https://firebase.google.com/docs/",
+      "date": "2020-02-13",
+      "topics": [
+        "authentication"
+      ]
+    }
+  ]
+}

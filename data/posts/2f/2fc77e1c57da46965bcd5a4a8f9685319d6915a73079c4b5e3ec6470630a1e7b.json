@@ -1,0 +1,31 @@
+{
+  "url": "https://winterdom.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://winterdom.com/2026/11/23/soli-solitaire-games-in-rust/",
+      "title": "Soli: Solitaire games in Rust",
+      "description": "For the last few weeks, I’ve spent some of my spare time building Soli , a small collection of solitaire card games for the desktop, written in Rust. It currently has Klondike, Spider, FreeCell and an original game called Cairn. Why build it? There is absolutely nothing novel here, and there are plenty of solitaire games out there. I built Soli because I missed playing the old Solitaire and FreeCell games that used to ship with Windows, and I haven’t found a replacement I liked. Building it has been a lot of fun. And yes, it’s all Claude. I don’t mind. How it is structured The code is split into two crates: soli-core holds the rules of every game. It has no dependencies at all, which keeps the rules easy to test. soli is the desktop front end, built on macroquad . It owns layout, drawing, animation, input, settings and statistics. The front end doesn’t know the rules of any particular game. It talks to every game through a single Game trait, and only asks things like “can these cards m",
+      "date": "2026-11-23",
+      "topics": [
+        "indie-games"
+      ]
+    },
+    {
+      "link": "https://winterdom.com/2026/09/16/kondex-teaching-claude-to-use-it/",
+      "title": "Kondex: Teaching Claude to use it",
+      "description": "In my previous two posts, I covered how kondex builds its index and how you can query it . There’s one part I haven’t talked about yet, though: an index is not very useful if the LLM never thinks of using it. In this post, I’d like to go over how I got Claude Code to actually reach for kondex , which turned out to be surprisingly hard, and what I learned along the way. If you look back at the architecture diagram in the first post, you’ll notice a box labeled “kondex plugin”, which contains a SessionStart hook and a skill. Let’s see why both of them are there. Starting with a skill Claude Code supports skills , which are just a folder with a SKILL.md file describing what the skill is for and how to use it. Claude sees a list of the available skills (only their names and a short description), and loads the full contents of one when it decides it is relevant to the task at hand. Creating a skill was the obvious thing to try, so the first thing I did was write a skill, originally just cal",
+      "date": "2026-09-16",
+      "topics": [
+        "claude",
+        "claude-code"
+      ]
+    },
+    {
+      "link": "https://winterdom.com/2026/09/15/kondex-searching-the-index/",
+      "title": "Kondex: Searching the index",
+      "description": "In my last post , I introduced kondex , a declaration indexing tool I wrote for our team. Today, I’d like to spend some time going over how to use the index to navigate the code base. Note: kondex will automatically detect a stale the index on any command and do an incremental scan if necessary. Search The first entry point to the index is the search command, which uses a case-insensitive substring match on the declaration name and finds matching declarations: > kondex search OnViewportWidthChanged method Winterdom.Viasfora.Rainbow.RainbowLines#OnViewportWidthChanged(object,EventArgs) src/Viasfora.Rainbow/RainbowLines.cs:154-157 method Winterdom.Viasfora.Text.CurrentLineAdornment#OnViewportWidthChanged(object,EventArgs) src/Viasfora.Core/Text/CurrentLineAdornment.cs:83-85 method Winterdom.Viasfora.Text.PresentationMode#OnViewportWidthChanged(object,EventArgs) src/Viasfora.Core/Text/PresentationMode.cs:28-31 method Winterdom.Viasfora.Util.ToolTipWindow#OnViewportWidthChanged(object,Even",
+      "date": "2026-09-15",
+      "topics": []
+    }
+  ]
+}

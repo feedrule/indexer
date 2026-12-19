@@ -1,0 +1,35 @@
+{
+  "url": "https://david-bach.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://david-bach.com/pages/posts/2026-12-09-relational-decision-programs/",
+      "title": "Relational Decision Programs",
+      "description": "Relational Decision Programs A decision problem is a set of variables, constraints, and objectives. Solvers attempt to find an optimal or feasible assignment that satisfies all constraints. Algorithms to solve these decision problems have been around for a while. Simplex dates back to 1947. Numerical solvers need numerical encodings of the problem: rows and columns of numbers encoding the constraints and objectives. There is an elegant connection between relational languages and decision problems. I refer to these as relational decision programs 1 . Examples of this are Alloy or Rel . I’ve been building one such language: mica . There are three reasons why I think this is a particularly good match: A relational language like Datalog has all the building blocks to encode decisions It has limited and proven semantics It can be efficiently computed and optimized There are modeling languages such as AMPL, Pyomo, or JuMP that already represent the program as sets + indexed constraints groun",
+      "date": "2026-12-09",
+      "topics": [
+        "decision-models",
+        "programming-languages"
+      ]
+    },
+    {
+      "link": "https://david-bach.com/pages/posts/2026-07-15-comptime-is-funtime/",
+      "title": "Comptime is funtime: Container-level Mutable State",
+      "description": "Comptime is funtime: Container-level Mutable State In my free time, I have been following Casey Muratori’s excellent Performance-Aware Programming Series . In Part 2: Basic Profiling, the task is to build a simple profiler. While doing so, I discovered a neat feature of Zig’s comptime and generics. The profiler is supposed to be easy to use, accurate, and, crucially, have low overhead. It has the three global variables shown below. These are not thread-safe, as we intentionally only want to profile single-threaded programs: A buffer of spans with a fixed capacity holding the timings for each profiling block. The current index. The current parent index. The fixed size means we can only have up to that number of unique spans. That is fine because we are instrumenting our code and it is unlikely we want to time more than 4096 unique functions or blocks. var spans : [ 4096 ] Span = undefined ; var current_index : SpanIndex = . reserved ; var current_parent_index : ? SpanIndex = null ; pub",
+      "date": "2026-07-15",
+      "topics": [
+        "profiling",
+        "zig"
+      ]
+    },
+    {
+      "link": "https://david-bach.com/pages/posts/2026-06-15-fixed-csv/",
+      "title": "Comptime is funtime",
+      "description": "Comptime is fun time For a recent project we had to write a columnar CSV parser with a fixed schema and decided to use Zig for this. The CSV files we were supposed to read were all with a set of compile-time known schemas, about 13 different ones. After parsing we needed to efficiently access the records in a columnar way. We could not use a columnar format like Arrow, we had to read CSV files. Schema We decided to use MultiArrayList to represent slices of records in a columnar way. In our case some of the data we dealt with encoded linear constraints we passed to solvers like HiGHs or Gurobi. // Each row is in COO (coordinate list). const SparseMatrixRow = struct { row : u64 , col : u64 , value : f64 , } ; const SparseMatrix = MultiArrayList ( SparseMatrixRow ) ; The record type is our schema. We want to compile a specialized reader for this particular schema, parsing CSV records and returning or filling a MultiArrayList . We want to support a subset of primitive types in Zig, notably",
+      "date": "2026-06-15",
+      "topics": [
+        "csv",
+        "data-modeling"
+      ]
+    }
+  ]
+}

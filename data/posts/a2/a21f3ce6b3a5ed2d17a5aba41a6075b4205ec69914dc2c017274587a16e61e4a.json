@@ -1,0 +1,24 @@
+{
+  "url": "https://www.mohitc.com/rss.xml",
+  "posts": [
+    {
+      "link": "https://mohitc.com/cfs/",
+      "title": "Containers From Scratch with cgroup v2",
+      "description": "I recently came across the Containers From Scratch video by Liz Rice, which is a really great introduction to the concepts behind containerization systems such as Docker. I followed along on my own system (Fedora 44) and noticed a few differences. The main one is that the video, from 2018, uses the cgroup v1 interface, while newer systems use cgroup v2. Updating the cgroup code for v2 The video uses cgroup v1, where the pids controller has its own hierarchy: /sys/fs/cgroup/pids/<name> Cgroup v2 uses one unified hierarchy. The equivalent directory is: /sys/fs/cgroup/<name> The v1 tasks file corresponds to cgroup.threads in v2, but cgroup.procs is the appropriate interface for moving the whole container process. The v1 notify_on_release file is not used in v2. The cgroup v2 counterpart to v1's memory.limit_in_bytes is memory.max . It sets a hard memory limit in bytes, while max means no limit. To limit the container to 20 tasks: Create /sys/fs/cgroup/<name> . Write 20 to pids.max . Write",
+      "date": "2026-09-19",
+      "topics": [
+        "containers"
+      ]
+    },
+    {
+      "link": "https://mohitc.com/slate-orm/",
+      "title": "Building a Simple ORM for SlateDB in Go",
+      "description": "Over the past few weeks, I’ve been experimenting with slatedb , mainly to evaluate its potential as a durable cache. In the process, I ended up writing Go bindings , which were later merged into the project itself—a fun way to get my hands dirty with the internals. These explorations got me thinking: while slatedb provides a solid foundation, many common application patterns could benefit from a higher-level abstraction. That line of thought naturally led me to sketch out what an Object-Relational Mapping (ORM) layer on top of slatedb might look like. What is SlateDB? SlateDB is an embedded storage engine that writes its data directly to object storage instead of local disk. This design gives it bottomless capacity, strong durability, and simple replication while still being lightweight and embeddable in your application. Note: I’m simplifying quite a bit here. For a deeper dive, check out the official docs and the SlateDB GitHub repo . Here’s an example of typical usage: db , _ := sla",
+      "date": "2025-09-18",
+      "topics": [
+        "data-modeling",
+        "software"
+      ]
+    }
+  ]
+}

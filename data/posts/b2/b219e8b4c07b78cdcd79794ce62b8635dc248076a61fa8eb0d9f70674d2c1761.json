@@ -1,0 +1,32 @@
+{
+  "url": "https://mitrev.net/feed.xml",
+  "posts": [
+    {
+      "link": "https://mitrev.net/2026/11/19/how-to-measure-performance-of-pension-fund/",
+      "title": "Как да следим доходността на втория стълб",
+      "description": "Напоследък много се говори за втория пенсионен стълб и опитите на правителството да си присвои част от парите ни. Това ме накара да се замисля как всъщност се справят инвестициите ми там - имам някаква идея, защото всяка година фондът ми ми изпраща summary email, но той не е особено детайлен. От години разработвам Stonksfolio - приложение, което дава по-добра видимост върху различните ми инвестиции в различните брокери, и поддръжката на тези пенсионни фондове е “натурален фит”. Остава само да намерим актуални цени на дяловете на фондовете, които за щастие КФН публикуват на сайта си . Тук следва по-трудната част - да намерим подробна история на движенията в пенсионния фонд. Аз бях много приятно изненадан от ОББ , където е моята партида. Просто им пуснах един мейл и ги помолих да ми изпратят пълната история, и след (не се шегувам) един час ми бяха върнали един PDF с всички транзакции. Доста ме впечатлиха :) След като имах историята и исторически данни за цените на различните фондове, тря",
+      "date": "2026-11-19",
+      "topics": []
+    },
+    {
+      "link": "https://mitrev.net/ruby/2026/08/07/streaming-uploads-to-s3-in-ruby-rails/",
+      "title": "Streaming uploads to S3 in Ruby/Rails",
+      "description": "When I started working on boring-backup , I wanted to make the process of backing up a PostgreSQL database as frictionless as possible. In my vision, all you had to do was execute bundle add boring-backup , provide an S3 bucket and AWS credentials and maybe setup a slack webhook. Backups would then be executed in a background worker or manually with a cron. This means that, ideally, the executor would not dump a huge database on the filesystem where it happens to run - databases tend to be pretty large and this can cause a lot of issues. Instead of dumping the database and then uploading it to S3 and then deleting it, I decided to look into a different way of doing it - streaming directly from pg_dump into S3 without touching the disk at all. Naive implementation The input in our example will come out of pg_dump : pg_dump database_name This just dumps out the database to stdout . We can capture it in Ruby by using the Open3 module: require 'open3' stdin , pg_dump_out = Open3 . popen2 (",
+      "date": "2026-08-07",
+      "topics": [
+        "s3-storage",
+        "aws",
+        "backups"
+      ]
+    },
+    {
+      "link": "https://mitrev.net/rails/2026/07/06/til-restrict-with-error/",
+      "title": "TIL: :restrict_with_error",
+      "description": "I’ve been using Rails for 15+ years and I still find useful stuff that I didn’t know about. This week, my discovery is the restrict_with_error option for the has_one and has_many :dependent setting. Example I developed a tiny workout tracking application which has an Exercise model. This is stuff like “Squat” or “Deadlift”. Every workout session consists of multiple WorkoutExercise objects, which record a concrete session of that Exercise being used in a workout. class WorkoutExercise < ApplicationRecord belongs_to :workout has_many :sets # and sets have reps end The question is what happens when I decide to delete an Exercise . Previously, I would manually write a before_destroy callback to check if an Exercise has been used in any workouts and prevent it from being deleted. Turns out this has been baked into the has_one and has_many methods ever since Rails 4 in 2013: class Exercise has_many :workout_exercises , dependent: :restrict_with_error # ... end With this, attempting to delet",
+      "date": "2026-07-06",
+      "topics": [
+        "ruby-on-rails"
+      ]
+    }
+  ]
+}

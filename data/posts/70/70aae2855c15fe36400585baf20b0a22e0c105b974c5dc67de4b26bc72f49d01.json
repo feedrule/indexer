@@ -1,0 +1,32 @@
+{
+  "url": "https://chrisg777.github.io/feed",
+  "posts": [
+    {
+      "link": "https://chrisg777.github.io/blog/2026/dissociated-reasoning/",
+      "title": "Dissociated Reasoning: RL Can Make a Model’s Answer Contradict Its Own Chain of Thought",
+      "description": "Short Summary We found a phenomenon we call dissociated reasoning : after RL, a model’s final answer explicitly contradicts the conclusion of its own chain of thought (CoT), even though nothing in training supervised the CoT except a KL penalty to the base model. We then studied it in two ways. Mechanism. We diffed the post-RL model against the base model and traced the circuit responsible. On the </think> token, earlier MLP layers write a direction that an attention query at a later layer reads. Attention from </think> to the reasoning tokens drops and is replaced by attention to the prompt, and the model writes out the trained-in answer instead of the one its reasoning reached. Cause. We diagnosed how dissociated reasoning arises by reading CoTs from checkpoints throughout RL, patching weights between the post-RL and base models, and retraining under modified settings. Our findings suggest that the KL term drives dissociated reasoning, typically after training reward has already satu",
+      "date": "2026-12-15",
+      "topics": [
+        "llms",
+        "reasoning",
+        "reinforcement-learning"
+      ]
+    },
+    {
+      "link": "https://chrisg777.github.io/blog/2026/preliminary-investigation-kl-penalties-in-rl-can-increase-cot-unfaithfulness/",
+      "title": "Preliminary investigation: KL penalties in RL can increase CoT unfaithfulness",
+      "description": "wait so their mechanism for KL causing the CoT obfuscation is not the same as mine, since theirs starts well before the training reward gets saturated presumably Potential mitigations KL on output only: still results in half unfaithful faithfulness on CoT: yikes lol Explanations they do point out that KL could be lower for unfaithful CoT, and that it’s surprising that even KL counts as supervising the CoT",
+      "date": "2026-12-03",
+      "topics": []
+    },
+    {
+      "link": "https://chrisg777.github.io/blog/2026/when-chain-of-thought-is-necessary-language-models-struggle-to-evade-monitors/",
+      "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+      "description": "basically found that for harder problems where reasoning is necessary to get to the answer, the CoT remains monitorable unless you specifically train in a specific obfuscation strategy by hand, or use a weaker monitor curriculum sort of relates to my paper in the sense that I also thought about trying something where you can get a small variation which makes it so that the model can or cannot do the task via reasoning, but I couldn’t come up with one.",
+      "date": "2026-12-03",
+      "topics": [
+        "llms"
+      ]
+    }
+  ]
+}

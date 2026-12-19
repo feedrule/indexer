@@ -1,0 +1,32 @@
+{
+  "url": "https://aabiji.github.io/feed",
+  "posts": [
+    {
+      "link": null,
+      "title": "Notes on RoPE",
+      "description": "Transformers don’t have an inherent notion of order, so positional information needs to be encoded somewhere. Fixed sinusoidal encodings and learned encodings do this by adding a position vector to the input embeddings (Vaswani et al., 2017) . Rotary Position Embedding (RoPE) (Su et al., 2021) instead encodes position directly into the attention score, so that the score between a query at position $m$ and a key at position $n$ depends on their contents and on their offset $n - m$. The following derivation is based off of Su et al. The idea starts with a fact about 2D vectors. Take two vectors, $v_1$ and $v_2$ with lengths $r_1, r_2$ and angles $\\theta_1, \\theta_2$. Their dot product will be \\[\\begin{aligned} & \\langle r_1 \\cos \\theta_1 , r_1 \\sin \\theta_1 \\rangle \\cdot \\langle r_2 \\cos \\theta_2 , r_2 \\sin \\theta_2 \\rangle \\\\ &= (r_1 \\cos \\theta_1) (r_2 \\cos \\theta_2) + (r_1 \\sin \\theta_1) (r_2 \\sin \\theta_2) \\\\ &= r_1 r_2 (\\cos \\theta_1 \\cos \\theta_2 + \\sin \\theta_1 \\sin \\theta_2) \\\\ &",
+      "date": "2026-11-11",
+      "topics": [
+        "transformers"
+      ]
+    },
+    {
+      "link": null,
+      "title": "Notes on signed distance functions",
+      "description": "Signed Distance Functions are really cool. They’re functions that take a point in space and return the shortest signed distance to the nearest surface. Positive if outside the shape, negative if inside, and zero if exactly on the surface. Using the classic sphere example: $f(x, y, z) = \\sqrt{x^2 + y^2 + z^2} - r$ Where $(x, y, z)$ is the point being tested, and $r$ is the sphere’s radius, centered at (0, 0, 0) for simplicity. Combined with ray marching, SDFs are very powerful rendering tools. Instead of solving ray-shape intersections analytically, we march along the ray, using the SDF to tell us how far we can safely jump without missing anything. In the best case, a ray heading straight at an isolated object converges in very few, very large steps. vec3 raymarch ( vec3 camera_position , vec3 ray_direction ) { // These constants are arbitrary const float max_steps = 64 ; const float max_distance = 200 ; const float epsilon = 0 . 001 ; float total_distance = 0 ; vec3 ray_origin = camer",
+      "date": "2026-02-22",
+      "topics": [
+        "distances"
+      ]
+    },
+    {
+      "link": null,
+      "title": "What do noise functions sound like?",
+      "description": "Lately I’ve been building a voxel game engine, which requires procedurally generated terrain. A nice approach is to break up the terrain into chunks and then sample a noise function to get the height values of the top layer voxels. This has led me to be curious about how different functions work, as well as how they sound like. White noise White noise is the simplest type of noise; it’s quite literally just a sequence of random values. A basic implementation might look like this: float white () { static std :: random_device rd ; static std :: mt19937 gen ( rd ()); static std :: uniform_real_distribution < float > dist ( 0.0 f , 1.0 f ); return dist ( gen ); } To actually hear the noise, the samples need to be written to an audio file. Here, we’ll just write to a wav file . struct WavHeader { // riff header uint8_t riff_chunk_id [ 4 ]; uint32_t total_file_size ; uint8_t riff_format [ 4 ]; // fmt chunk uint8_t fmt_chunk_id [ 4 ]; uint32_t fmt_chunk_size ; uint16_t audio_format ; uint16_t",
+      "date": "2025-11-10",
+      "topics": [
+        "terrain"
+      ]
+    }
+  ]
+}

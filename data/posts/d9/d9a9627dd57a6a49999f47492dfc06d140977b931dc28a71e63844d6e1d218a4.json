@@ -1,0 +1,32 @@
+{
+  "url": "https://blog.anishansari.com.np/rss.xml",
+  "posts": [
+    {
+      "link": "https://blog.anishansari.com.np/system-design-drill-day-23-job-schedulers-for-delayed-and-recurring-tasks",
+      "title": "System Design Drill Day 23: Job Schedulers for Delayed and Recurring Tasks",
+      "description": "Every backend has work that has to happen later. An unpaid order gets cancelled after 30 minutes. A cart reminder goes out an hour after someone walks away. A seller's sale starts Saturday at 12:00, and the seller payout report runs every night at 2 AM. On one server, cron handles all of this and nobody thinks about it. Add a second app server and the nightly report runs twice. That's the point where timed work stops being boring, and it's what this post is about. Core concepts I find it helps to split timed work into three kinds, because each one wants a different tool. Recurring jobs run on a clock: every minute, every night, every Monday. In Laravel you define them in the scheduler and a single cron line on each server runs php artisan schedule:run once a minute. That command checks the list and starts whatever is due. Relative delays are tied to an event. \"Thirty minutes after this order was created, cancel it if it's still unpaid.\" You know the delay when the event happens, and it",
+      "date": "2026-12-19",
+      "topics": [
+        "scheduling",
+        "time-management"
+      ]
+    },
+    {
+      "link": "https://blog.anishansari.com.np/system-design-drill-day-22-news-feeds-fan-out-and-the-celebrity-problem",
+      "title": "System Design Drill Day 22: News Feeds, Fan-Out and the Celebrity Problem",
+      "description": "Say a shopper follows 30 sellers on a marketplace. The first tab of the app shows new listings and price drops from those 30, newest first. One of them is a phone brand with 800,000 followers. The other 29 are small shops with a few hundred followers each. That tab is a news feed. Twitter and Instagram had to solve the same thing. There are two basic ways to build one, and each breaks in its own way. Most real systems end up with a mix of both. Core concepts The obvious version is just a query. Take the sellers this user follows and ask MySQL for the latest 20 posts from any of them: SELECT p.id, p.created_at FROM seller_posts p JOIN follows f ON f.seller_id = p.seller_id WHERE f.user_id = ? AND p.status = 'published' AND p.created_at > NOW() - INTERVAL 30 DAY ORDER BY p.created_at DESC LIMIT 20; This is fan-out on read, the pull model. Nothing happens when a seller posts. All the work happens when somebody opens the feed. For one user with 30 follows and an index on (seller_id, create",
+      "date": "2026-12-13",
+      "topics": []
+    },
+    {
+      "link": "https://blog.anishansari.com.np/system-design-drill-day-21-flash-sales-and-inventory-without-overselling",
+      "title": "System Design Drill Day 21: Flash Sales and Inventory Without Overselling",
+      "description": "A marketplace puts 500 phones on sale at half price, starting at 12:00. At 11:59 fifty thousand people are sitting on the product page with a finger on the Buy button. Now you have two problems at the same time. You might sell unit 501 to somebody. And the database might fall over while 49,500 people find out they were too late. The overselling part is a race, and one line of SQL fixes it. That line is not enough at noon on its own, though, so the rest of the post is about what goes in front of it: a Redis gate, reservations that expire, and a waiting room. Core concepts The bug looks innocent. The code reads available , checks it's above zero, writes available - 1 and creates the order. Two requests come in a few milliseconds apart. Both read 1, both pass the check, both write 0. Congratulations, two people now own the last phone. It's a read, decide, write race. Wrapping it in a transaction doesn't save you at MySQL's default isolation level either. A plain SELECT under InnoDB's REPE",
+      "date": "2026-12-12",
+      "topics": [
+        "sales-deals",
+        "selling"
+      ]
+    }
+  ]
+}

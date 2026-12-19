@@ -1,0 +1,31 @@
+{
+  "url": "https://keith.gaughan.ie/feeds/all.xml",
+  "posts": [
+    {
+      "link": "https://keith.gaughan.ie/creating-a-signed-rpm-with-nfpm-and-gnupg.html",
+      "title": "Creating a signed RPM with nFPM and GnuPG",
+      "description": "I have a need to be able to build a signed RPM , which isn’t something I’ve done before.The RPM that I need is a simple one that’s well-suited to nFPM , which supports building signed RPMs. nFPM definitely isn’t the hard part here: the hard part is using GnuPG , a piece of software with a notoriously arcane interface. I haven’t done anything with GnuPG in maybe two decades (outside of signing archives of stuff to be sent to Iron Mountain, and even that was almost twenty years ago), so I’m almost starting from scratch. Note Obviously, I’m just a clueless software engineer, not a security professional, so take everything here with a grain of salt. Setup Let’s start by making sure I have a suitable directory for the configuration. Given GnuPG will (rightly) complain if the directory is world-readable, let’s make sure it’s only readable by my user while we’re at it: mkdir -m 700 ~/.gnupg And to show that I’m starting from scratch, let’s list the keys: $ gpg --list-keys gpg: keybox '.../.gn",
+      "date": "2026-06-25",
+      "topics": [
+        "pgp"
+      ]
+    },
+    {
+      "link": "https://keith.gaughan.ie/converting-komorebi-to-firebird.html",
+      "title": "Converting Komorebi to Firebird",
+      "description": "After trying out Firebird initially , I figured I’d might as well use it for a proper project, namely, converting Komorebi , the small linklog engine I use for my Inklings linklog from using SQLite to FirebirdSQL . This proved to be a mildly awkward. Now, I don’t blame Firebird for much of this. There are certainly some quirks that reveal its origins, but mostly these are just things that are different from the likes of MySQL/MariaDB, PostgreSQL, and SQLite rather than things that are wrong or bad. I’m not going to do into detail on the code changes: you can read the PR for that. Mostly, it was just code cleanup and expected changes from the fact that the time fields could now be assigned a proper data type. I did hit some odd quirks when converting it though. UNIQUE constrants and page sizes First had do to with the UNIQUE constraint . I’d expected this to be implemented not as an index, but with something more akin to a Bloom filter for the first approximation to detect possible viol",
+      "date": "2025-12-24",
+      "topics": []
+    },
+    {
+      "link": "https://keith.gaughan.ie/totp-implementation.html",
+      "title": "A TOTP implementation",
+      "description": "Here’s a TOTP ( RFC 6238 ) implementation I submitted to a library. The PR was rejected because the maintainer considered it out of scope, but the implementation is fine. I’ll be deleting the branch, but I figured I’d might as well store it here for posterity. import base64 import hmac import secrets import struct import time as _time import typing as t import urllib.parse as _parse _allowed_hashes = [ \"sha1\" , \"sha256\" , \"sha512\" ] _pack_uint64 = struct . Struct ( \">Q\" ) . pack _unpack_uint32 = struct . Struct ( \">I\" ) . unpack class UnknownHashAlgorithmError ( Exception ): \"\"\"Raised if the named hash algorithm was not recognised.\"\"\" def __init__ ( self , alg : str ): \"\"\" Args: alg: Hash algorithm name given \"\"\" self . alg = alg message = f \"' { alg } ' is not a supported TOTP hash algorithm\" super () . __init__ ( message ) class TOTP : \"\"\"An implementation of TOTP (RFC 6238).\"\"\" def __init__ ( self , key : t . Optional [ bytes ] = None , * , alg : str = \"sha1\" , digits : int = 6 , pe",
+      "date": "2025-12-16",
+      "topics": [
+        "protocols",
+        "binary-encoding"
+      ]
+    }
+  ]
+}

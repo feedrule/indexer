@@ -1,0 +1,33 @@
+{
+  "url": "https://mpark.github.io/feed.xml",
+  "posts": [
+    {
+      "link": "https://mpark.github.io/programming/2026/11/30/pattern-matching-for-cpp29/",
+      "title": "Pattern Matching for C++29",
+      "description": "TL;DR : Pattern matching takes complex code such as: return std :: visit ( [ & ]( const auto & S ) -> llvm :: Error { using T = std :: decay_t < decltype ( S ) > ; if constexpr ( std :: is_same_v < T , TUSummary > ) { return writeTUSummary ( S , Path ); } else if constexpr ( std :: is_same_v < T , LUSummary > ) { return writeLUSummary ( S , Path ); } else { static_assert ( std :: is_same_v < T , WPASuite > , \"Artifact visitor must cover all variant alternatives\" ); return writeWPASuite ( S , Path ); } }, A ); and simplifies it to: return match ( A ) { case { const TUSummary & S } => writeTUSummary ( S , Path ); case { const LUSummary & S } => writeLUSummary ( S , Path ); case { const WPASuite & S } => writeWPASuite ( S , Path ); }; EWG discussed P2688R6 in Búzios, and took the following poll ( EWG Paper Tracker ): EWG encourages more work in direction of P2688R6 SF F N A SA 33 11 2 0 0 Result: Consensus My plan is to bring wording to the Istanbul meeting in March 2027. The feedback on",
+      "date": "2026-11-30",
+      "topics": [
+        "c++"
+      ]
+    },
+    {
+      "link": "https://mpark.github.io/programming/2019/01/22/variant-visitation-v2/",
+      "title": "Variant Visitation V2",
+      "description": "Introduction In 2015, I wrote an article titled Variant Visitation which described an implementation strategy for std::visit . The approach involved a matrix of function pointers, and many have raised concerns regarding poor code-gen caused by optimization limitations of function pointers on some compilers. Here are a few that I remember: Open GCC issue from Vittorio Romeo Tweet from Jason Turner @lefticus Blog post from Björn Fahller @bjorn_fahller CppCon 2018 Talk from Nir Friedman quicknir Several Reddit threads: Disappearing C++17 std::variant act std::variant code bloat? Looks like it’s std::visit fault ( Part 1 ) ( Part 2 ) When performance guarantees hurts performance: std::visit std::visit unable to generate optimal assembly std::visit overhead . Anyway, it’s been on my list of things to do for a while. The motivation for action didn’t come however until a few months ago when Nir Friedman ( quicknir ) filed an issue on mpark/variant and generously offered to help with the effor",
+      "date": "2019-01-22",
+      "topics": [
+        "c++",
+        "pointers"
+      ]
+    },
+    {
+      "link": "https://mpark.github.io/programming/2018/11/16/how-i-format-my-cpp-papers/",
+      "title": "How I format my C++ papers",
+      "description": "Introduction A few weeks ago, the Fall 2018 C++ Committee meeting took place in San Diego. It was a record-breaking meeting with 274 papers submitted to the pre-meeting mailing and 180 people in attendance. As the number of authors grow, there seems to be an increasing interest in easily creating beautiful documents. The format of papers vary widely - Plain Text, HTML, LaTeX, Bikeshed, MS Word, etc. Personally, I prefer the look and stability of a PDF document generated from LaTeX. My first paper, N3887 was indeed written in LaTeX: N3887.latex . But writing LaTeX is a real pain. I couldn’t transfer my thoughts into LaTeX directly so I ended up writing in Google Docs first then converting to LaTeX afterwards. This was completely unreasonable so I started looking for ways to write Markdown instead. I soon came across Pandoc , which is a Swiss army knife that can convert basically any document format to another. Today, I write my papers in Markdown, which gets translated to LaTeX then gen",
+      "date": "2018-11-16",
+      "topics": [
+        "journaling"
+      ]
+    }
+  ]
+}

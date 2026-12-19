@@ -1,0 +1,32 @@
+{
+  "url": "https://thibaud.space/feeds/all.atom.xml",
+  "posts": [
+    {
+      "link": "https://thibaud.space/2026/12/-wswitch-wswitch-default-wswitch-enum-and-you.html",
+      "title": "-Wswitch, -Wswitch-default, -Wswitch-enum and You",
+      "description": "Gcc and clang offer three different flags to control the warnings they generate on switch statements. -Wswitch -Wswitch-default -Wsiwtch-enum Which ones should you enable, and why? Switches over enumerations Consider the following snippet enum class Color { Red, Green, Blue }; std::string to_string(Color color) { switch (color) { case Color::Red: return \"Red\"; case Color::Green: return \"Green\"; case Color::Blue: return \"Blue\"; } } --> The switch seems exhaustive, but the compiler will complain about it $ g++ -Wall -Wextra switch-test.cpp -o switch-test switch-test.cpp:12:1: warning: control reaches end of non-void function [-Wreturn-type] 12 | } | ^ Here’s a fun fact: in C++, it is valid for an enumeration to hold a value that is not an enumerator of the enumeration. We can write int main () { Color color { 12 }; std :: cout << to_string ( color ) << \" \\n \" ; } But when we run it, bad things happen . $ ./switch-test Illegal instruction (core dumped) The to_string function returns garba",
+      "date": "2026-12-10",
+      "topics": [
+        "clang-llvm"
+      ]
+    },
+    {
+      "link": "https://thibaud.space/2026/11/meson-should-you-use-it.html",
+      "title": "Meson: Should you use it?",
+      "description": "Coming from the world of janky Makefiles held together by years of accumulated cruft that nobody dares look at for too long, Meson is a breath of fresh air. The declarative syntax makes it easier to understand the structure of the build. The question then is: if you are starting a greenfield project today, should you use Meson , CMake , or something else? Meson is just enough Compared to CMake, with its million variables and many ways of doing things, Meson is just enough . It imposes a structure and provides conveniences to work within that structure. Take coverage, for example: in CMake, adding coverage usually involves copying the CodeCoverage.cmake file from a repository, discovering that it is somehow 400 lines of code, and deciding that there is something more urgent to do. In Meson, it’s as simple as passing -Db_coverage=true to the build. In the time it takes to find the first scary code-coverage CMake module on GitHub, you can have it running in Meson. The downside is that if",
+      "date": "2026-11-24",
+      "topics": [
+        "build-systems"
+      ]
+    },
+    {
+      "link": "https://thibaud.space/2026/11/pydantic-in-100-lines-part-2.html",
+      "title": "Pydantic in 100 Lines (Part 2)",
+      "description": "In part 1 of this series we implemented a validator for dataclasses, but we left some important features untouched. Storing a list in a dataclass is hardly an advaced feature. What about dictionaries, and unions? Are they so hard to implement? Let’s try, and see for ourselves. To validate the types of the dataclass fields, we wrote a hydrate_dataclass function, that loops through all the fields of the dataclass, and calls _coerce on each one. def hydrate_dataclass [ T ]( cls : type [ T ], data : dict [ str , Any ]) -> T : assert is_dataclass ( cls ) result = data . copy () hints = get_type_hints ( cls ) for f in fields ( cls ): # Skip fields that are not present in the source dictionary. # When constructing the dataclass, these will become missing # arguments. if f . name not in result : continue result [ f . name ] = _coerce ( hints [ f . name ], result [ f . name ], f . name ) unknown = set ( data ) - { f . name for f in fields ( cls )} if unknown : raise ValueError ( f \"Unknown fiel",
+      "date": "2026-11-02",
+      "topics": [
+        "python"
+      ]
+    }
+  ]
+}

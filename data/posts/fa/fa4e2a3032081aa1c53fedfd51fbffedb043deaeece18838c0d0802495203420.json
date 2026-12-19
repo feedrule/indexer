@@ -1,0 +1,35 @@
+{
+  "url": "https://johnoct.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://johnoct.com/blog/2026/03/07/moca-docsis-frequency-conflict-screenbeam-fix/",
+      "title": "How a $15 MoCA Filter Saved My 1 Gbps Internet from a Hidden Frequency War",
+      "description": "I switched from Cogeco to oxio internet last week, and what should have been a straightforward modem swap turned into one of the most satisfying troubleshooting sessions I’ve had in a while. My shiny new Gemtek GT-DUO31 DOCSIS 3.1 modem was delivering painfully slow speeds despite paying for a 1 Gbps plan. Speed tests were coming back at a fraction of what I was paying for, pages were timing out, and video calls were dropping constantly. The old Cogeco modem had worked flawlessly for years, so I knew something was fundamentally wrong with the new setup. The Symptoms That Didn’t Add Up I logged into the modem’s admin page at 192.168.100.1 and immediately saw trouble. The signal levels were way out of spec: Metric Actual Value Acceptable Range Downstream OFDM Power -14.7 to -16.0 dBmV -7 to +7 dBmV Upstream Transmit Power 50+ dBmV Max 47 dBmV The event logs were even worse. SYNC Timing Synchronization failures every 3-6 seconds, Lost MDD Timeouts, and constant channel loss/degradation ev",
+      "date": "2026-03-07",
+      "topics": [
+        "internet-speed",
+        "modems"
+      ]
+    },
+    {
+      "link": "https://johnoct.com/blog/2026/02/14/claude-mem-persistent-memory-for-claude-code/",
+      "title": "Claude-Mem: The Persistent Memory System That Solves Claude Code's Biggest Weakness",
+      "description": "I was halfway through a complex Terraform refactoring last week when I had to step away for a meeting. When I came back and started a new Claude Code session, I was greeted with that familiar, deflating experience: Claude had no idea what I’d been working on. The module dependencies I’d mapped out, the naming conventions I’d established, the three failed approaches I’d already tried – all gone. I spent twenty minutes re-explaining context that had taken an hour to build up in the previous session. This isn’t a new frustration. Anyone who uses Claude Code heavily has felt it. You build up rich context over a session – your AI assistant understands your project’s quirks, remembers the decisions you’ve made, knows which approaches failed and why – and then the session ends and it all evaporates. CLAUDE.md files help, but they’re static. They capture what you’ve documented, not what you’ve experienced. That’s why claude-mem caught my attention. It’s a persistent memory system built specifi",
+      "date": "2026-02-14",
+      "topics": [
+        "claude-code",
+        "claude"
+      ]
+    },
+    {
+      "link": "https://johnoct.com/blog/2026/02/13/terraform-plan-validation-gap-production-outage/",
+      "title": "The Terraform Plan Validation Gap That Caused a Production Outage",
+      "description": "I’ve been digging into Terraform’s apply lifecycle recently, and I found a failure mode that genuinely scared me. A clean terraform plan – no warnings, no errors, nothing suspicious – can leave you in an irrecoverable state during apply. Not a failed apply you can retry. An apply that destroys a resource, fails to create its replacement, and leaves you with nothing. The plan said everything was fine. It wasn’t. The Scenario Here’s the setup. Imagine a Terraform-managed IAM inline policy attached to a role used by an API gateway. Someone adds several new permission statements to the policy document. terraform plan shows a clean update: old policy out, new policy in. Standard stuff. What’s easy to miss is that Terraform’s update lifecycle for inline policies is destroy-then-create . During terraform apply , Terraform deletes the existing inline policy first, then attempts to create the replacement. But if the new policy document exceeds AWS’s 2,048-byte limit for inline policies – say it",
+      "date": "2026-02-13",
+      "topics": [
+        "terraform",
+        "retries"
+      ]
+    }
+  ]
+}

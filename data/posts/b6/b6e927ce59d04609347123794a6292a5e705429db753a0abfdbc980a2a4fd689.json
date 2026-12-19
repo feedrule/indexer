@@ -1,0 +1,35 @@
+{
+  "url": "https://json-structure.org/rss.xml",
+  "posts": [
+    {
+      "link": "https://json-structure.org/2026/12/09/json-structure-draft-updates.html",
+      "title": "What's New in the December JSON Structure Drafts",
+      "description": "Eight updated JSON Structure Internet-Drafts are now on the Internet Engineering Task Force (IETF) Datatracker. These are drafts, not finished standards. The changes I want to call out are the ones that affect what a processor accepts and what a reader can learn from a schema. A list of known values need not be a closed list Suppose a device reports a status string. You know about idle and running , but newer devices can send a status your software has not seen. In Core -05 , you can write this fragment inside a schema: { \"type\" : \"string\" , \"enum\" : [ \"idle\" , \"running\" , {}] } The empty object can appear once and marks the enumeration as open. It is not a value the device can send. \"warming-up\" can pass the enumeration check, but 42 still fails the string type check. Remove {} if the list is meant to be exhaustive. Core also defines what maxLength counts. A validator rejects a string over the limit. It counts Unicode scalar values in the decoded string, without normalizing it. A smil",
+      "date": "2026-12-09",
+      "topics": [
+        "json"
+      ]
+    },
+    {
+      "link": "https://json-structure.org/2026/11/10/using-structurize-through-mcp.html",
+      "title": "Using Structurize Through MCP",
+      "description": "Structurize exposes its conversion catalog through a local Model Context Protocol (MCP) server. An MCP client can discover a conversion, inspect its options, invoke it, and examine the generated files. MCP and CLI invoke the same converter implementation. Resolve imports before conversion. The Structurize converters tested here follow local references but do not implement $import or $importdefs . Structurize parses the closed schema, follows local references, applies its target policy, and writes the artifact. After conversion, compare the generated artifact with the source constraints. A PostgreSQL projection may turn required properties into a composite primary key and store sets, maps, or choices as JSONB ; a Parquet projection may turn a set into a list. Expose the conversion catalog Avrotize and Structurize expose the same conversion catalog through a local Model Context Protocol (MCP) server. Each package installs a console script that calls avrotize.avrotize:main , and both read",
+      "date": "2026-11-10",
+      "topics": [
+        "mcp",
+        "serialization",
+        "module-imports"
+      ]
+    },
+    {
+      "link": "https://json-structure.org/2026/11/06/three-clocks-in-one-observation.html",
+      "title": "Three Clocks in One Observation",
+      "description": "Keep separate timestamps for separate events. A weather observation can carry three: phenomenonTime says when the value applied to the world, resultTime says when the result became available, and ingestionTime says when a declared receiving system accepted the record. The values may be close or even equal, but a generic timestamp leaves consumers guessing which event it records. A weather observation with three timestamps This station samples air temperature, computes a quality-controlled result, and then sends the record through a telemetry gateway: { \"$schema\" : \"https://json-structure.org/meta/semantic-annotations/v0/#\" , \"$id\" : \"https://schemas.example.com/weather/temperature-observation/v1\" , \"$uses\" : [ \"JSONStructureSemanticAnnotations\" ], \"name\" : \"TemperatureObservationDocument\" , \"$root\" : \"#/definitions/TemperatureObservation\" , \"definitions\" : { \"TemperatureObservation\" : { \"name\" : \"TemperatureObservation\" , \"type\" : \"object\" , \"observedProperty\" : { \"reference\" : \"http:/",
+      "date": "2026-11-06",
+      "topics": [
+        "clocks",
+        "weather"
+      ]
+    }
+  ]
+}

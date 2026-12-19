@@ -1,0 +1,36 @@
+{
+  "url": "https://deanpcmad.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://deanpcmad.com/2026/ai-usage-widget/",
+      "title": "AI Usage Widget for KDE",
+      "description": "I’ve been using AI coding tools quite a bit over the past year, but it can be hard to keep track of how much usage I’ve got left. And because I use Fedora KDE, I wanted a simple widget that can sit in the panel which shows the current usage and a pop-up with extra information. So I built an AI Usage Widget - with the help of both Claude and Codex, of course. Here’s some screenshots of it in action: It’s available from the KDE Store . After installing the widget, it has some basic config options for changing what allowances are used on the gauges and the refresh interval.",
+      "date": "2026-09-03",
+      "topics": [
+        "kde",
+        "using-ai",
+        "gui"
+      ]
+    },
+    {
+      "link": "https://deanpcmad.com/2026/mysql-ssl-error-after-alpine-3-23-upgrade/",
+      "title": "MySQL SSL Error After Alpine 3.23 Upgrade",
+      "description": "If you’ve recently rebuilt a Docker image based on Alpine Linux and your app suddenly can’t connect to MySQL with SSL certificate errors, you’ve hit a breaking change in Alpine 3.23. The error looks like this: ActiveRecord::ConnectionNotEstablished (TLS/SSL error: self-signed certificate in certificate chain) What Changed Alpine 3.23 upgraded the MariaDB Connector/C library from version 3.3.x to 3.4.x. Version 3.4 now verifies SSL certificates by default , whereas 3.3 did not. If your MySQL server uses a self-signed certificate (common with RDS, internal infrastructure, or development environments), the new connector will reject the connection. The Fix Add this environment variable to your application container: MARIADB_TLS_DISABLE_PEER_VERIFICATION=1 For Docker Compose: services : app : image : your-app-image environment : - MARIADB_TLS_DISABLE_PEER_VERIFICATION=1 For other platforms (Kubernetes, ECS, etc.), add the same environment variable to your app container. Why ssl_mode=DISABLE",
+      "date": "2026-03-01",
+      "topics": [
+        "tls"
+      ]
+    },
+    {
+      "link": "https://deanpcmad.com/2025/dependabot-auto-pr-merge/",
+      "title": "Automatically Merging Dependabot Pull Requests",
+      "description": "GitHub has a great feature called Dependabot, which allows dependencies to be updated easily in your apps. For example, if there’s a new security release for Rails, all of my GitHub repos that use Rails will get a Pull Request created to update that gem. The problem I’ve found is that sometimes these PRs can get out of hand, especially if your app has a lot of gems or dependencies or if you manage multiple projects! To help fix that, I’ve now enabled automatic PR merging if it’s created by Dependabot and all the tests passed. Here’s an example GitHub workflow: name : CI on : pull_request : push : branches : [ main ] permissions : contents : write pull-requests : write jobs : dependabot : name : ' Dependabot' # Update needs as required needs : [ lint , brakeman , test ] runs-on : ubuntu-latest if : ${{ github.actor == 'dependabot[bot]' && github.event_name == 'pull_request'}} steps : - name : Dependabot metadata id : metadata uses : dependabot/fetch-metadata@v2 with : github-token : ' $",
+      "date": "2025-11-24",
+      "topics": [
+        "pull-requests",
+        "ruby",
+        "github-actions"
+      ]
+    }
+  ]
+}

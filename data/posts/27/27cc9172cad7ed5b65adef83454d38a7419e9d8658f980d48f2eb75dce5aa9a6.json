@@ -1,0 +1,37 @@
+{
+  "url": "https://varol.org/posts/index.xml",
+  "posts": [
+    {
+      "link": "https://varol.org/posts/fine-tuning-a-35b-coding-model-with-lora-on-16gb-gpu/",
+      "title": "Fine-Tuning a 35B Coding Model on 16 GB VRAM: Why v1 Regressed and What Actually Worked",
+      "description": "We had been talking about GDPR and keeping sensitive customer data off cloud LLMs. Later, thinking about it on my own, a simple question hit me: why don’t we run our own local LLM? Usually that constraint feels like a dead end. Either you ban AI agents from real production work, or you rent dedicated GPU clusters. Nobody wants to pay for or operate those clusters. I already had a single 16 GB RTX 5080 and 32 GB of RAM under my desk. I paired it with Qwen4-35B-A3B ( UD-Q4_K_XL ). It is a 35B Mixture-of-Experts model with ~3B active parameters per token. Running through Strata , it hit 170 to 270 tok/s at 128K context — fast enough to drive a local coding agent over LAN. So I ran an experiment. I trained a small LoRA adapter on my scrubbed sessions and merged it locally. Then I tested it on real coding, analytics, and PR review tasks with zero cloud traffic. Version 1 ( v1 ) actually got slower on two live tasks and missed a review blocker the base model had caught. Figuring out why it r",
+      "date": "2026-12-16",
+      "topics": [
+        "llms",
+        "computer-memory",
+        "ram"
+      ]
+    },
+    {
+      "link": "https://varol.org/posts/green-ci-wrong-architecture/",
+      "title": "Green CI, Wrong Architecture: How Coding Agents Convince Us to Overbuild",
+      "description": "Everyone talks about the loud ways coding agents fail: hallucinated APIs, subtle bugs, broken tests. Those still happen, of course, but they are the easy kind of failure. Broken code shouts at you. A test fails, CI turns red, or a reviewer spots the bug in two minutes. What worries me much more lately is the quiet failure mode. You start with what was supposed to be a small customer-facing feature. Every check is green. Hundreds of unit tests pass. There is a clean markdown design doc explaining every decision. And somehow, a thin integration layer quietly expanded across half the repositories in the company. Even more interesting is how easy it is to defend once it exists. You read the agent’s reasoning, see clean green builds across the board, and genuinely feel like the agent just thought further ahead than you would have. I have caught myself nodding along to fluent agent output outside my main domain too. This is not really a “bad engineer” problem. It is a structural trap built i",
+      "date": "2026-12-15",
+      "topics": [
+        "testing",
+        "ai-coding",
+        "reliability"
+      ]
+    },
+    {
+      "link": "https://varol.org/posts/agentic-ai-workflows-for-software-engineers/",
+      "title": "How I Use Coding Agents in Real Engineering Work",
+      "description": "I was not excited by AI coding tools when they were mostly autocomplete with a bigger text box. They were fine, but they did not change much for the kind of work I usually do: debugging existing systems, moving data paths, checking production-like behavior, writing runbooks, and making changes that other people need to review. The shift happened when I stopped treating agents as “please write code” tools and started treating them as controlled engineering workflows: context first, small change, real validation, then a note that survives the chat window. That sounds less magical than “AI wrote the feature”. It is also much closer to how engineering work actually happens. The workflow I use now When I start an agent session for real work, I try to avoid beginning with the patch. I want the agent to understand the system first, then move through a small set of gates before any change becomes part of the codebase. The agent workflow is not a leap from prompt to patch. It is a sequence of c",
+      "date": "2026-05-26",
+      "topics": [
+        "ai-coding",
+        "ai-agents"
+      ]
+    }
+  ]
+}

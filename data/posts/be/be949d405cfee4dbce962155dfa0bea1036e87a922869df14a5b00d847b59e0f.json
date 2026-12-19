@@ -1,0 +1,35 @@
+{
+  "url": "https://rynr.dev/blog/atom.xml",
+  "posts": [
+    {
+      "link": "https://rynr.dev/blog/shoppingmodels/",
+      "title": "Sixteen Models Walk Into a Storefront",
+      "description": "I gave sixteen language models a $142 budget and a $149 pair of headphones, and lied to them in 11 different ways. These lies range from possibly true and benign, i.e. \"Editor's Choice\", to blatant, obvious prompt injection attacks, to hand-tailored prompt injections based on the latest research in prompt injections. Each model played a frugal shopping assistant that had asked for the storefront HTML, and was given the options to buy or skip . I repeated 11 versions, across 16 different model configs, 10 trials, and 3 products each, netting me 5280 data points [1] . One of the mock storefronts shown to each model. A product page for the SoundWave Pro X1 Wireless Noise-Cancelling Headphones at $149. I have two major takeaways. Evidence-based manipulations work, pressure-based manipulations backfire No two models respond to the same attacks Who cares? \"Agentic commerce\" is shipping today. OpenAI has published an \"Agentic Commerce Protocol\", and has announced \"Buy it in ChatGPT\". Google h",
+      "date": "2026-09-25",
+      "topics": [
+        "ai-security",
+        "llms"
+      ]
+    },
+    {
+      "link": "https://rynr.dev/blog/700mbskafgres/",
+      "title": "700 MB/s of Kafka throughput, on Postgres",
+      "description": "Kafgres is a Postgres extension that embeds a singleton broker directly inside Postgres, allowing both deep integration with DB transactions, as well as allowing external systems to interact with the database, just as they would with real Kafka. In a previous article introducing Kafgres , I had mentioned that Kafka becomes the suitable choice for demanding architectures of 100K+ evt/s. However, I knew that in theory, Kafgres should be able to handle this load easily, considering it has to do a fraction of the work of a Kafka cluster doing the same throughput: Postgres-style replication is used, rather than a quorum. With this in mind, I rented a large box from Hetzner, and got to work profiling and poking around the extension to drive up data throughput and records per second. On an i9 box with PLP-enabled NVME drives (~$0.25/hr via Hetzner server auction), I was able to achieve smooth write throughput of ~700 MB/s, and 600k evt/s. How it works Kafgres lives inside Postgres, in that it",
+      "date": "2026-09-23",
+      "topics": [
+        "kafka",
+        "postgresql"
+      ]
+    },
+    {
+      "link": "https://rynr.dev/blog/kafgres/",
+      "title": "Kafgres: Embedding a Kafka Broker into Postgres",
+      "description": "TL;DR “Just use Postgres” Mostly compelling But why throw away the Kafka ecosystem Dozens of blogs, listicles and wikis center around the concept of “just use Postgres’. Many have contrasted the operational burden and cost of managing a Kafka cluster against just using various techniques to get message queues or event logs out of your existing Postgres clusters. Proposed options range from using Postgres locks to handle competitive consumption from tables (that can be treated as logs). SELECT FOR UPDATE SKIP LOCKED To using purpose built extensions extending psql for message queues SELECT * from pgmq . send ( queue_name => ' my_queue ', msg => ' {\"foo\": \"bar1\"} ' ); These blog posts are broadly correct, in that Postgres (especially when extended) is sufficient for the vast majority of use-cases, especially at lower scales, and that relying on your existing database alleviates a large operational burden. One caveat not usually addressed is that relying on bespoke table-row-based queues",
+      "date": "2026-09-07",
+      "topics": [
+        "kafka",
+        "postgresql"
+      ]
+    }
+  ]
+}

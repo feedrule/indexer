@@ -1,0 +1,34 @@
+{
+  "url": "https://ahmedmemon.io/rss.xml",
+  "posts": [
+    {
+      "link": "https://ahmedmemon.io/posts/ebpf-process-hider-getdents64/",
+      "title": "A 60-line eBPF getdents64 hook hides a process from ps and pgrep",
+      "description": "ps and pgrep list processes by reading /proc and keeping the directory entries whose names are numeric. A tracepoint program attached to getdents64 can change that list for one caller: on syscall exit it walks the linux_dirent64 records in the caller’s buffer and rewrites the first byte of one PID name. The process stays alive; ps and pgrep no longer show it. The hider is about 60 lines of BPF C and a small libbpf loader. It runs on the same Linux 6.8 lab kernel as the execve sensor , with the source in hidepid.bpf.c and hidepid.c in blog-labs/ebpf-execve-sensor . TL;DR sys_enter_getdents64 saves the user buffer pointer in a per-thread hash map; sys_exit_getdents64 walks the linux_dirent64 records and uses bpf_probe_write_user() to change the first byte of the target PID’s d_name from 9 to x . ps and pgrep only accept numeric names, so they skip x21446 ; /proc/921446/comm still returns sleep , and bpftool shows both tracepoint programs. Two verifier constraints shaped the code: the loo",
+      "date": "2026-12-18",
+      "topics": [
+        "syscall-tracing",
+        "unix-processes"
+      ]
+    },
+    {
+      "link": "https://ahmedmemon.io/posts/gguf-quantization-q4-0-vs-q8-0/",
+      "title": "Q4_0 packs 32 weights into 18 bytes and costs 16x the error of Q8_0",
+      "description": "The first two bytes of blk.0.attn_q.weight in a Q4_0 file are b0 b0 . Decoded as an fp16 scale, that is −0.146484375. A negative scale looks like a byte-order mistake, so I checked the hex twice before finding the rule in ggml-quants.c : the quantizer sets d = max / -8 . A Q4_0 block stores 32 weights in 18 bytes: a 2-byte fp16 scale followed by 16 bytes of packed nibbles. Q8_0 stores the same 32 weights in 34 bytes: the same scale plus one signed byte per weight. I decoded all 4,202,496 blocks of both files for SmolLM2-135M-Instruct and compared them against the f16 model. The 18-byte block produces 16× the reconstruction error of the 34-byte block. This is the second half of the GGUF walkthrough. The first post covered the header, metadata, tensor directory, and alignment, and decoded one block of each format by hand. Here I decoded every quantized tensor in the f16, Q8_0, and Q4_0 files: where the scale comes from, why half of Q4_0’s scales are negative, the nibble order, and the er",
+      "date": "2026-12-18",
+      "topics": [
+        "low-level-programming",
+        "applied-math"
+      ]
+    },
+    {
+      "link": "https://ahmedmemon.io/posts/kvm-escape-trilogy-shadow-mmu/",
+      "title": "Three 2026 KVM escapes lived in KVM's in-kernel emulation, not QEMU",
+      "description": "Hyunwoo Kim (@v4bel) published three KVM guest-to-host escapes in 2026: ITScape (CVE-2026-46316) on arm64, and Januscape (CVE-2026-53359) and Zapscape (CVE-2026-64561) on x86. None of the three is in QEMU. ITScape is a double-put in the vGIC-ITS translation cache; Januscape and Zapscape are use-after-free bugs in the x86 shadow MMU that KVM uses to shadow nested EPT/NPT page tables. Two of the three live in the same structure. When an L1 guest runs an L2 guest, the host has to build software shadow page tables for L1’s nested EPT/NPT, and the bookkeeping for those pages ( kvm_mmu_page , its role, its root count, its reverse map) is driven by guest-controlled nested page tables. The third bug is the same pattern in an interrupt controller emulator. All three are reachable with guest instructions and no host userspace process in the path. These are not the 3,786-cycle I/O exit from the KVM exit-cost post . They are in the code that runs on the other side of the exit, and the userspace ex",
+      "date": "2026-12-18",
+      "topics": [
+        "virtualization"
+      ]
+    }
+  ]
+}

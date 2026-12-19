@@ -1,0 +1,34 @@
+{
+  "url": "https://clungu.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://www.clungu.com/Timestral-forcaster/",
+      "title": "Timestral usage notes",
+      "description": "The gist Mistral launched Timestral as a timeseries transformer based forecasting model. They’ve released pretrained models of various sizes. You don’t train it in a traditional sense, there is no .fit on it. It just one-shot predicts the next values in the series. You load the frozen weights from HuggingFace, arrange your historical timeseries data into multiple (B) same-length (T) sequences of the thing you want to predict into a (B, 1, T) array and pass that to the model. It returns 32 future steps each with percentile ranges from P1 to P99 (1, 32, 21) . Most of the time, just the target series isn’t enough for accurate predictions so you can pass multiple variables to the forecaster ( (B, V, T) instead of (B, 1, T) ) and also pass dependent series that you can compute in advance (day-of-week, holidays, etc.. - called known_covariates ) or outside clues (called past_covariates ): Put a series in targets ( V ) if you want its forecast. Use past_covariates if it’s only a clue and its",
+      "date": "2026-11-19",
+      "topics": [
+        "forecasting"
+      ]
+    },
+    {
+      "link": "https://www.clungu.com/Astra-ML-reverse-engineering/",
+      "title": "Astra ml reverse engineering",
+      "description": "Reading an RL model’s weights with an LLM A few recent posts have discussed “Weight-Space Programming”, a term coined by Rikiya Takehi, Jayden Teoh, Alex Zhang and Omar Khattab in “Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights” . The authors make several claims about LLMs’ ability to read and write neural network weights. I wanted to see whether I could reproduce some of those claims on a problem I control. Why this problem? I’ve been working with one of my clients on a multi-agent warehouse routing algorithm. Think Amazon warehouse robots. I know the problem, the environment and the reinforcement learning algorithms used to solve it well. I chose this problem for a few reasons: It is far from niche, but RL policies are probably not the most common models an LLM would have encountered during training. The environment has complex dynamics: real-time clocks, movement simulations and various constraints. Not your average gridworld. The training",
+      "date": "2026-11-04",
+      "topics": [
+        "llms",
+        "open-source-ai"
+      ]
+    },
+    {
+      "link": "https://www.clungu.com/Finding-substrings-in-a-numpy-vectorized-function/",
+      "title": "Finding substrings in a numpy vectorized function",
+      "description": "Hide 10 needles in the haystack 20220612174519 This document explores how a vectorized numpy solution for finding all occurrences of a sublist (needle) in a bigger list (haystack) works. The solution (and question) comes form this stack overflow page called Python/NumPy first occurrence of subarray and is referenced also in the From Python to Numpy ebook import numpy as np haystack = np . random . randint ( 1000 , size = ( int ( 1e6 ),)) needle = np . random . randint ( 1000 , size = ( 100 ,)) place = np . random . randint ( int ( 1e6 - 100 + 1 ), size = 10 ) for idx in place : haystack [ idx : idx + 100 ] = needle Solution def find_subsequence ( seq , subseq ): target = np . dot ( subseq , subseq ) candidates = np . where ( np . correlate ( seq , subseq , mode = ' valid ' ) == target )[ 0 ] # some of the candidates entries may be false positives, double check check = candidates [:, np . newaxis ] + np . arange ( len ( subseq )) mask = np . all (( np . take ( seq , check ) == subseq ),",
+      "date": "2022-06-11",
+      "topics": [
+        "algorithm-problems",
+        "python"
+      ]
+    }
+  ]
+}
