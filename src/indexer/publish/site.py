@@ -237,7 +237,7 @@ def render_topic_page(
         links_max=links_max,
         rows=rows,
         listed=min(total, links_max),  # the feeds of links.txt
-        sources=[s.name for s in SOURCES] + [UNKNOWN_SOURCE],  # the same on every page
+        sources=[s.name for s in SOURCES],  # the same on every page (Unknown only under All)
         template_row=TEMPLATE_ROW,
         feedrule_form=FEEDRULE_FORM,
         subtitle_chars=SUBTITLE_CHARS,

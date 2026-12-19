@@ -50,6 +50,7 @@ with keyword filters and no account.</span></p>
 </table>
 {% if listed > rows|length %}
 <p class="more"><button id="more" class="button ghost" type="button" hidden>Show more</button></p>
+<p class="muted" id="note" aria-live="polite" hidden></p>
 <template id="row">{{ feed_row(template_row) }}</template>
 {% endif %}
 <script>
@@ -62,7 +63,7 @@ with keyword filters and no account.</span></p>
     FEEDRULE = {{ feedrule_form|tojson }}, TOPIC = {{ topic|tojson }}, SUBTITLE = {{ subtitle_chars }},
     UNKNOWN = {{ unknown_source|tojson }};
   const more = document.getElementById("more"), pick = document.getElementById("source"),
-    body = document.querySelector(".feeds tbody");
+    note = document.getElementById("note"), body = document.querySelector(".feeds tbody");
   let links = null, next = STEP, ready = null;  // ready: the next batch of rows (a promise)
 
   const http = (url) => {
@@ -126,15 +127,21 @@ with keyword filters and no account.</span></p>
     if (more) more.hidden = ended() && ready === null;
   };
   document.getElementById("source-pick").hidden = false;
-  pick.addEventListener("change", update);
+  pick.addEventListener("change", () => { if (note) note.hidden = true; update(); });
   if (more) {
     more.addEventListener("click", async () => {
       more.disabled = true;
+      note.hidden = true;
       try {
         const rows = await prepare();
         ready = null;
         body.append(...rows);
         if (!ended()) prepare().catch(() => {});  // retried by the next click
+        // A batch with none of the selected source's feeds: say so, or the click looks broken.
+        if (pick.value && rows.length && !rows.some((tr) => tr.dataset.source === pick.value)) {
+          note.textContent = `Fetched ${rows.length} feeds, none from ${pick.value}`;
+          note.hidden = false;
+        }
       } catch { /* the next click tries again */ }
       more.disabled = false;
       update();

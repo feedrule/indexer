@@ -872,7 +872,7 @@ def test_source_selector_lists_every_source_on_every_topic_page() -> None:
     ]
     (topic,) = top_topics(feeds, 1)
     html = page(topic)
-    every = [("", "All sources")] + [(s.name, s.name) for s in SOURCES] + [("Unknown", "Unknown")]
+    every = [("", "All sources")] + [(s.name, s.name) for s in SOURCES]  # no Unknown: none today
     assert re.findall(r'<option value="([^"]*)">([^<]*)</option>', html) == every
     assert sorted(re.findall(r'<tr data-source="([^"]*)">', html)) == [
         "Unknown",
