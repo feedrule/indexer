@@ -196,7 +196,7 @@ def test_topic_page_rows_open_their_posts_about_the_topic() -> None:
     (topic,) = top_topics([feed(i, "x") for i in range(PAGE_ROWS + 5)], 1)
     html = page(topic)
     details = (
-        '<details class="fposts" name="posts"><summary>Recent posts about x</summary></details>'
+        '<details class="fposts" name="posts"><summary>Recent posts</summary></details>'
     )
     # every row, "Show more"'s template included; one name: one open at a time
     assert html.count(details) == PAGE_ROWS + 1
