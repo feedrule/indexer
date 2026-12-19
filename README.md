@@ -30,8 +30,9 @@ A few popular topics: [ai](https://feedrule.github.io/indexer/topic/ai/) ·
   feed reader (Feedly, Inoreader, NetNewsWire, FreshRSS, Miniflux, Thunderbird and most others
   have **Import OPML**). It holds the topic's 500 most recently active feeds, so for a big topic
   you may prefer to pick feeds from its page.
-- **Get a feed by email.** The icon at the top right of each feed opens
-  [feedrule.com](https://feedrule.com/) with that feed filled in. Feedrule also combines feeds and
+- **Get a feed by email.** A feed's Newsletter link (an icon in search results) leads to
+  [feedrule.com](https://feedrule.com/) with that feed filled in, through a page that says the
+  digest comes from Feedrule, not the blog. Feedrule also combines feeds and
   filters them.
 
 ## Which feeds are listed

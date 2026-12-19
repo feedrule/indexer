@@ -395,6 +395,13 @@ def write_output(
         ),
         encoding="utf-8",
     )
+    (docs / "newsletter").mkdir()
+    (docs / "newsletter" / "index.html").write_text(
+        site.render_newsletter_page(
+            generated, site_url=site_url, data_url=data_url, index_dates=index_dates
+        ),
+        encoding="utf-8",
+    )
     (docs / "api").mkdir()
     (docs / "api" / "index.html").write_text(
         site.render_api_page(generated, site_url=site_url, index_dates=index_dates),

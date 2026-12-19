@@ -39,7 +39,6 @@ from indexer.publish.site import (
     SOURCES,
     STYLE_VERSION,
     SUBTITLE_CHARS,
-    feedrule_href,
     other_topics,
     render_topic_page,
     safe_href,
@@ -69,7 +68,7 @@ def page(topic: object) -> str:
 
 
 def rows(html: str) -> list[str]:
-    return re.findall(r'<a class="digest corner" href="([^"]*)"', untemplated(html))
+    return re.findall(r'<a class="digest" href="([^"]*)"', untemplated(html))
 
 
 def feed_links(html: str) -> list[str]:
@@ -157,37 +156,27 @@ def test_topic_page_rows_are_escaped_and_capped() -> None:
     assert '<a class="title" href="https://f0.example/" rel="nofollow">ok</a>' in page(only)
 
 
-def test_feedrule_link_is_prefilled_and_encoded() -> None:
-    assert (
-        feedrule_href("https://github.com/rust-lang/rust/releases.atom")
-        == "https://feedrule.com/?feed=https://github.com/rust-lang/rust/releases.atom"
-    )
-    assert feedrule_href('https://e.example/f?a=1&b="><script>|x').endswith(
-        "feed=https://e.example/f%3Fa%3D1%26b%3D%22%3E%3Cscript%3E%7Cx"
-    )
+def test_topic_rows_link_the_newsletter_page() -> None:
     (topic,) = top_topics([feed(1, "x")], 1)
     html = page(topic)
-    assert rows(html) == ["https://feedrule.com/?feed=https://f1.example/feed"]
-    # the row starts with the title; the digest icon comes last (placed top right), labelled
-    assert '<td class="feed">\n<a class="title"' in html
-    icon = '<img src="../../feedrule.svg" width="20" height="20" alt="Email digest by Feedrule">'
-    assert f"{icon}</a>\n</td>" in html
-    # links repeated for every feed are nofollow; the other feedrule.com links are not
-    assert (
-        '<a class="digest corner" href="https://feedrule.com/?feed=https://f1.example/feed"'
-        ' rel="nofollow" title=' in html
-    )
     digest = hashlib.sha256(b"https://f1.example/feed").hexdigest()
-    # the title and "Website" link to the website; "Feed" to the feed
+    assert rows(html) == [f"../../newsletter/?sha={digest}"]
+    # the row starts with the title; no icon in the row: the digest is the Newsletter link
+    assert '<td class="feed">\n<a class="title"' in html
+    assert "corner" not in html.split("<tbody>")[1].split("</tbody>")[0]
+    # the title and "Site" link to the website; "Feed" to the feed
     assert '<a class="title" href="https://f1.example/" rel="nofollow">T</a>' in html
-    # one cell per feed: the domain under the title; the date; at the bottom, Website, Feed and
-    # Preview on one line with Posts
+    # one cell per feed: the domain under the title; the date; at the bottom, Site, Feed, Preview
+    # and Newsletter on one line with Posts; links repeated for every feed are nofollow
     assert '>T</a>\n<span class="meta host">f1.example</span>\n' in html
     assert (
         '<span class="meta links">'
         '<a class="site" href="https://f1.example/" rel="nofollow">Site</a>'
         ' · <a class="rss" href="https://f1.example/feed" rel="nofollow">Feed</a>'
-        f' · <a class="preview" href="../../preview/?sha={digest}">Preview</a> ·</span>\n'
+        f' · <a class="preview" href="../../preview/?sha={digest}">Preview</a>'
+        f' · <a class="digest" href="../../newsletter/?sha={digest}"'
+        ' rel="nofollow" title="Email digest by Feedrule: get this feed\'s new posts by email">'
+        "Newsletter</a> ·</span>\n"
         '<details class="fposts" name="posts">' in html
     )
     assert html.count("<td") == html.count('<td class="feed">') == 1
@@ -296,6 +285,7 @@ def test_write_output(tmp_path: Path) -> None:
         "googleb49cf20fcade157e.html",
         "index.html",
         "js-yaml.min.js",
+        "newsletter",
         "og.png",
         "preview",
         "review",
@@ -644,9 +634,46 @@ def test_preview_page_fetches_by_hash_only(tmp_path: Path) -> None:
     for tag in ("IFRAME", "SCRIPT", "STYLE", "SVG", "FORM", "INPUT", "OBJECT", "IMG", "DIV"):
         assert f"{tag}:" not in allowed  # links and images have their own code
     assert '"Imported from "' in html and 'a.href = "../#sources"' in html
+    # the email digest: a Newsletter link after Website and Feed, no icon
+    assert 'el("a", "digest", "Newsletter")' in html and "corner" not in html
+    assert "digest.href = `../newsletter/?sha=${sha}`" in html and "feedrule.com/?feed" not in html
     assert 'href="../style.css?v=' in html
     sitemap = (out / "docs" / "sitemap.xml").read_text()
     assert "preview" not in sitemap
+
+
+def test_newsletter_page_says_who_runs_the_digest(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    write_output(
+        out,
+        [feed(1, "x")],
+        top=1,
+        generated=NOW,
+        success_days=180,
+        item_years=5,
+        site_url=SITE,
+        data_url=DATA,
+        posts_url="https://p.example/posts/",
+    )
+    html = (out / "docs" / "newsletter" / "index.html").read_text()
+    assert '<meta name="robots" content="noindex">' in html
+    assert f'<link rel="canonical" href="{SITE}newsletter/">' in html
+    assert "newsletter" not in (out / "docs" / "sitemap.xml").read_text()
+    assert "/^[0-9a-f]{64}$/.test(sha)" in html  # the feed: a SHA-256, so only listed feeds
+    assert f'DATA = "{DATA}", FEEDRULE = "https://feedrule.com/?feed="' in html
+    assert "${DATA}previews/${sha.slice(0, 2)}/${sha}.json" in html
+    # not affiliated with the blog; the form prefilled with the feed, encoded as one query value
+    assert 'It is not "\n        + `affiliated with ${host} or its author' in html
+    assert 'go.href = FEEDRULE + encodeURIComponent(feed.url).replace(/%3A/gi, ":")' in html
+    assert 'go.rel = "nofollow noopener"' in html
+    # Back: history.back() when the reader came from this site, else the home page
+    assert 'el("a", "button ghost", "Back")' in html and 'back.href = "../"' in html
+    assert "document.referrer.startsWith(location.origin" in html and "history.back()" in html
+    for unsafe in ("innerHTML", "insertAdjacentHTML", "outerHTML", "document.write", "setHTML"):
+        assert unsafe not in html
+    # every Newsletter link and the search results' icon lead here, never straight to the form
+    index = (out / "docs" / "index.html").read_text()
+    assert "digest.href = `newsletter/?sha=${sha}`" in index and "feedrule.com/?feed" not in index
 
 
 def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None:

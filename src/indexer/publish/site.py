@@ -1,7 +1,8 @@
 """The published website: static HTML pages in output/docs/, served by GitHub Pages from the
 output branch's /docs folder. An index of the topics, one page per topic (its most recently
 active feeds), one preview page (preview/?sha=<SHA-256 of a feed URL>: a script fetches that
-feed's preview and posts files and shows them), one review page (review/?p=<yyyymmdd-HHMMSS>:
+feed's preview and posts files and shows them), one newsletter page (newsletter/?sha=...: who
+runs the email digest, before feedrule.com's form), one review page (review/?p=<yyyymmdd-HHMMSS>:
 a script lists the open proposal branches, loads a proposal file and lets the operator decide
 feed by feed, then downloads the edited file), a stylesheet, feedrule.com's icon, a sitemap
 and .nojekyll. The data files (links.txt, OPML, previews) stay outside docs/ and are linked on
@@ -11,10 +12,10 @@ The pages are Jinja templates (publish/templates/) with autoescaping on, so ever
 a feed is escaped unless marked safe (nothing is). Escaping does not make a URL safe, so a link
 is only written for an http(s) URL (`safe_href`: a feed's site URL could be `javascript:`).
 Links repeated for every feed (the feed, its site, the email digest) are rel="nofollow". The
-preview page's script takes only a 64-hex parameter, builds the page with textContent (never
-HTML) and links only http(s) URLs. The review page does the same with the proposal file it
-loads (parsed with the vendored js-yaml, JS_YAML), and edits only the file's accept, learn and
-reason lines, as `proposals.review` does.
+preview and newsletter pages' scripts take only a 64-hex parameter, build the page with
+textContent (never HTML) and link only http(s) URLs. The review page does the same with the
+proposal file it loads (parsed with the vendored js-yaml, JS_YAML), and edits only the file's
+accept, learn and reason lines, as `proposals.review` does.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime
 from importlib.resources import files
 from typing import TYPE_CHECKING, Any, NamedTuple
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
@@ -35,7 +36,7 @@ if TYPE_CHECKING:
 PAGE_ROWS = 20  # feeds in a topic page's HTML (its links.txt's first); "Show more" adds as many
 # The row "Show more" copies per feed it adds: every part present, set or removed by the script.
 TEMPLATE_ROW = {
-    "label": "", "subtitle": "-", "feed": "", "site": "", "host": "", "feedrule": "",
+    "label": "", "subtitle": "-", "feed": "", "site": "", "host": "", "newsletter": "",
     "preview": "", "topics": [("-", None)], "date": "-", "source": "",
 }  # fmt: skip
 UNKNOWN_SOURCE = "Unknown"  # the source selector's name for a feed not in SOURCES (or inputs)
@@ -179,12 +180,6 @@ def url_hash(url: str) -> str:
     return hashlib.sha256(url.encode("utf-8")).hexdigest()
 
 
-def feedrule_href(url: str) -> str:
-    """feedrule.com's form prefilled with the feed `url`, percent-encoded (only ':' and '/'
-    kept) so it stays one query value."""
-    return FEEDRULE_FORM + quote(url, safe=":/")
-
-
 def other_topics(
     feed: ListedFeed, current: str, published: Mapping[str, str]
 ) -> list[tuple[str, str | None]]:
@@ -241,7 +236,6 @@ def render_topic_page(
         listed=min(total, links_max),  # the feeds of links.txt
         sources=[s.name for s in SOURCES],  # the same on every page (Unknown only under All)
         template_row=TEMPLATE_ROW,
-        feedrule_form=FEEDRULE_FORM,
         subtitle_chars=SUBTITLE_CHARS,
         unknown_source=UNKNOWN_SOURCE,
         posts_url=posts_url,
@@ -304,7 +298,6 @@ def render_index(
         filter_matches=FILTER_MATCHES,
         search_cards=SEARCH_CARDS,
         subtitle_chars=SUBTITLE_CHARS,
-        feedrule_form=FEEDRULE_FORM,
         sources=sources or [SourceCount(s, 0, 0) for s in SOURCES],
     )
 
@@ -330,8 +323,32 @@ def render_preview_page(
         index_dates=index_dates,
         data_url=data_url,
         posts_url=posts_url,
-        feedrule_form=FEEDRULE_FORM,
         excerpt_chars=EXCERPT_CHARS,
+        noindex=True,
+    )
+
+
+def render_newsletter_page(
+    generated: datetime,
+    *,
+    site_url: str,
+    data_url: str,
+    index_dates: Mapping[str, str] | None = None,
+) -> str:
+    """The one newsletter page (docs/newsletter/index.html), between a feed's Newsletter link and
+    feedrule.com's form: its script reads ?sha=<64 hex>, fetches the feed's preview from
+    `data_url`, and says who runs the digest (not the blog) before linking to the form.
+    noindex and not in the sitemap."""
+    return _env.get_template("newsletter.html").render(
+        title="Get a feed by email",
+        description="An email digest of a feed's new posts, by Feedrule.",
+        canonical=f"{site_url}newsletter/",
+        site_url=site_url,
+        root="../",
+        generated=generated,
+        index_dates=index_dates,
+        data_url=data_url,
+        feedrule_form=FEEDRULE_FORM,
         noindex=True,
     )
 
@@ -528,7 +545,7 @@ def _row(feed: ListedFeed, current: str, published: Mapping[str, str]) -> dict[s
         "feed": safe_href(feed.url) or "",
         "site": site,
         "host": urlsplit(site).hostname or "",
-        "feedrule": feedrule_href(feed.url),
+        "newsletter": f"newsletter/?sha={url_hash(feed.url)}",
         "preview": f"preview/?sha={url_hash(feed.url)}",
         "topics": other_topics(feed, current, published),
         "date": feed.last_item_date.date().isoformat() if feed.last_item_date else "",

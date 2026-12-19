@@ -15,9 +15,8 @@
 {% if row.topics %}
 <span class="ftopics">{% for name, slug in row.topics %}{% if slug %}<a href="../{{ slug }}/">{{ name }}</a>{% else %}<span>{{ name }}</span>{% endif %}{% endfor %}</span>
 {% endif %}
-<span class="meta links"><a class="site" href="{{ row.site }}" rel="nofollow">Site</a> · <a class="rss" href="{{ row.feed }}" rel="nofollow">Feed</a> · <a class="preview" href="../../{{ row.preview }}">Preview</a> ·</span>
+<span class="meta links"><a class="site" href="{{ row.site }}" rel="nofollow">Site</a> · <a class="rss" href="{{ row.feed }}" rel="nofollow">Feed</a> · <a class="preview" href="../../{{ row.preview }}">Preview</a> · <a class="digest" href="../../{{ row.newsletter }}" rel="nofollow" title="Email digest by Feedrule: get this feed's new posts by email">Newsletter</a> ·</span>
 <details class="fposts" name="posts"><summary>Posts</summary></details>
-<a class="digest corner" href="{{ row.feedrule }}" rel="nofollow" title="Email digest by Feedrule: get this feed's new posts by email"><img src="../../{{ icon }}" width="20" height="20" alt="Email digest by Feedrule"></a>
 </td>
 </tr>
 {% endmacro %}
@@ -31,8 +30,8 @@
 {% endif %}
 <p class="actions"><a class="button" href="{{ data }}feeds.opml">.OPML</a>
 <a class="button ghost" href="{{ data }}links.txt">.TXT</a></p>
-<p class="tip"><img src="../../{{ icon }}" width="20" height="20" alt=""><span data-nosnippet>Click the icon at the right
-of a feed to get its new posts by email: a free digest from <a href="{{ feedrule }}">feedrule.com</a>,
+<p class="tip"><img src="../../{{ icon }}" width="20" height="20" alt=""><span data-nosnippet>Click Newsletter
+on a feed to get its new posts by email: a free digest from <a href="{{ feedrule }}">feedrule.com</a>,
 with keyword filters and no account.</span></p>
 <p class="source-pick" id="source-pick" hidden><label for="source">Source</label>
 <select id="source">
@@ -63,7 +62,7 @@ with keyword filters and no account.</span></p>
 {% include "posts.js" %}
 (() => {
   const STEP = {{ rows|length }}, LINKS = {{ (data ~ "links.txt")|tojson }}, DATA = {{ data_url|tojson }},
-    FEEDRULE = {{ feedrule_form|tojson }}, TOPIC = {{ topic|tojson }}, SUBTITLE = {{ subtitle_chars }},
+    TOPIC = {{ topic|tojson }}, SUBTITLE = {{ subtitle_chars }},
     UNKNOWN = {{ unknown_source|tojson }}, POSTS = {{ posts_url|tojson }}, EXCERPT = {{ excerpt_chars }};
   const more = document.getElementById("more"), pick = document.getElementById("source"),
     note = document.getElementById("note"), body = document.querySelector(".feeds tbody");
@@ -88,7 +87,7 @@ with keyword filters and no account.</span></p>
     at(".site").href = site;
     at(".rss").href = feed.url;
     at(".preview").href = `../../preview/?sha=${sha}`;
-    at(".digest").href = FEEDRULE + encodeURIComponent(feed.url).replace(/%3A/gi, ":").replace(/%2F/gi, "/");
+    at(".digest").href = `../../newsletter/?sha=${sha}`;
     let sub = [...line(feed.subtitle)];
     if (sub.join("").toLowerCase() === label.toLowerCase()) sub = [];
     if (sub.length > SUBTITLE) sub = [...sub.slice(0, SUBTITLE - 1).join("").trimEnd(), "…"];

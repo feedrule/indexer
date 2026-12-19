@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block body %}
+<nav class="crumbs"><a href="../">All topics</a> / Newsletter</nav>
+<article class="pv nl" id="newsletter">
+<h1 id="title">Get a feed by email</h1>
+<p id="status" class="lead">Loading…</p>
+<noscript><p class="lead">This page needs JavaScript to load the feed.</p></noscript>
+</article>
+<script>
+// Between a feed's Newsletter link and feedrule.com's form: says who runs the digest, and that
+// the blog has nothing to do with it. ?sha=<SHA-256 of the feed's URL, 64 hex> names the feed's
+// preview (output branch), so only listed feeds get a page. The preview is untrusted: its text
+// only goes in through textContent, and the form's link is built from its http(s) URL.
+(() => {
+  const DATA = {{ data_url|tojson }}, FEEDRULE = {{ feedrule_form|tojson }};
+  const sha = new URLSearchParams(location.search).get("sha") || "";
+  const page = document.getElementById("newsletter"), status = document.getElementById("status");
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const http = (url) => {
+    try { return ["http:", "https:"].includes(new URL(url).protocol) ? new URL(url) : null; } catch { return null; }
+  };
+
+  const show = (feed, url) => {
+    const title = String(feed.title ?? "").replace(/\s+/g, " ").trim() || url.hostname;
+    const host = (http(feed.site) || url).hostname;
+    document.title = `${title} by email`;
+    document.getElementById("title").textContent = `Get ${title} by email`;
+    status.remove();
+    page.append(
+      el("p", "lead", "This email digest is a free service from Feedrule (feedrule.com). It is not "
+        + `affiliated with ${host} or its author: they don't send it, and may not know about it.`),
+      el("p", null, "Feedrule checks the feed and emails you its new posts, with optional keyword "
+        + "filters and no account. Your email address goes to Feedrule, not to the blog's author."));
+    const actions = el("p", "actions");
+    const go = el("a", "button", "Continue to Feedrule");
+    go.href = FEEDRULE + encodeURIComponent(feed.url).replace(/%3A/gi, ":").replace(/%2F/gi, "/");
+    go.rel = "nofollow noopener";
+    // back to wherever the reader came from on this site (topic, preview or search page);
+    // the home page when they came from elsewhere
+    const back = el("a", "button ghost", "Back");
+    back.href = "../";
+    back.addEventListener("click", (event) => {
+      if (!document.referrer.startsWith(location.origin + "/")) return;
+      event.preventDefault();
+      history.back();
+    });
+    actions.append(go, " ", back);
+    page.append(actions);
+  };
+
+  if (!/^[0-9a-f]{64}$/.test(sha)) {
+    status.textContent = "This link doesn't name a feed.";
+    return;
+  }
+  fetch(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`)
+    .then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then((feed) => {
+      const url = feed && http(feed.url);
+      if (!url) status.textContent = "This feed is not listed any more.";
+      else show(feed, url);
+    })
+    .catch(() => { status.textContent = "The page could not be loaded. Try again later."; });
+})();
+</script>
+{% endblock %}

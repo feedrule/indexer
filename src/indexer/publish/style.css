@@ -129,7 +129,7 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 .feeds .title { color: var(--fg); font-weight: 500; }
 .feeds .meta, .feeds .meta a { color: var(--muted); font-size: 13px; }
 .feeds .meta.host { margin: 2px 0; }
-.feeds .meta a.site, .feeds .meta a.rss, .feeds .meta a.preview { color: var(--link); }
+.feeds .meta a.site, .feeds .meta a.rss, .feeds .meta a.preview, .feeds .meta a.digest { color: var(--link); }
 /* the links float left of "Posts", on one line; the opened posts go below both */
 .feeds .meta.links { float: left; margin: 8px 0.3em 0 0; }
 .fposts { margin-top: 6px; }
@@ -145,14 +145,12 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 .fposts .posts > li:first-child { padding-top: 4px; }
 .fposts .posts > li:last-child { border-bottom: 0; padding-bottom: 4px; }
 .fposts .posts .ptitle { font-size: 16px; }
-/* the email-digest icon: top right of each feed (and of the preview page), after the feed's own content */
-td.feed { position: relative; padding-right: 40px; }
+/* the email-digest icon: top right of each search result, after the feed's own content (topic and preview pages: a Newsletter link) */
+td.feed { position: relative; }
+td.feed:has(> a.corner) { padding-right: 40px; }
 a.corner { position: absolute; top: 10px; right: 8px; line-height: 0; }
 a.corner img { width: 20px; height: 20px; border-radius: 4px; }
 a.corner:hover img { outline: 2px solid var(--accent); outline-offset: 1px; }
-.pv { position: relative; padding-right: 44px; }
-.pv a.corner { top: 6px; right: 0; }
-.pv a.corner img { width: 24px; height: 24px; }
 .ftopics { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .ftopics a, .ftopics span {
   padding: 0 7px;
@@ -189,6 +187,8 @@ a.corner:hover img { outline: 2px solid var(--accent); outline-offset: 1px; }
 .pv .host { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
 .pv .sub { font-size: 17px; max-width: 70ch; margin: 0 0 8px; overflow-wrap: anywhere; }
 .pv .meta { color: var(--muted); font-size: 14px; margin: 0 0 4px; overflow-wrap: anywhere; }
+.nl p { max-width: 62ch; }
+.nl .actions { margin-top: 20px; }
 .posts { list-style: none; padding: 0; margin: 0; }
 .posts > li { padding: 22px 0 24px; border-bottom: 2px solid var(--border); }
 .posts > li:first-child { padding-top: 8px; }

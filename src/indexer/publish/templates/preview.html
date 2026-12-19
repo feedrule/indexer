@@ -15,7 +15,7 @@
 {% include "posts.js" %}
 (() => {
   const DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }},
-    FEEDRULE = {{ feedrule_form|tojson }}, EXCERPT = {{ excerpt_chars }};
+    EXCERPT = {{ excerpt_chars }};
   const params = new URLSearchParams(location.search);
   const sha = params.get("sha") || "";
   const page = document.getElementById("preview"), status = document.getElementById("status");
@@ -74,14 +74,12 @@
     }
 
     const meta = el("p", "meta");
-    const digest = el("a", "digest corner");
-    digest.href = FEEDRULE + encodeURIComponent(feed.url).replace(/%3A/gi, ":").replace(/%2F/gi, "/");
+    const digest = el("a", "digest", "Newsletter");  // who runs it, before feedrule.com's form
+    digest.href = `../newsletter/?sha=${sha}`;
+    digest.rel = "nofollow";
     digest.title = "Email digest by Feedrule: get this feed's new posts by email";
-    const icon = el("img");
-    Object.assign(icon, { src: "../{{ icon }}", width: 24, height: 24, alt: "Email digest by Feedrule" });
-    digest.append(icon);
-    meta.append(link(site, "Website"), " · ", link(feed.url, "Feed"));
-    page.append(meta, digest);
+    meta.append(link(site, "Website"), " · ", link(feed.url, "Feed"), " · ", digest);
+    page.append(meta);
 
     const facts = [];
     if (feed.last) facts.push(`Last indexed post: ${feed.last}`);

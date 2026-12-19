@@ -61,7 +61,7 @@ function showTopics(v) {
 // containing every word of the query, and the last word as a prefix (3+ characters), ranked by
 // `matches`. Feed text is untrusted: it only goes in through textContent, and only
 // http(s) URLs become links.
-const SEARCH = "search/", DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }}, FORM = {{ feedrule_form|tojson }},
+const SEARCH = "search/", DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }},
   CARDS = {{ search_cards }}, SUBTITLE = {{ subtitle_chars }},
   MAX_WORD = 40, MIN_PREFIX = 3, PREFIX_SHARDS = 3, IDS_PER_FILE = 1000, MENTION_WEIGHT = 0.3; // as in search.py
 const results = document.getElementById("results"), body = results.tBodies[0],
@@ -242,7 +242,7 @@ async function card(id, td) {
     td.append(ft);
   }
   const digest = el("a", "digest corner"), icon = el("img");
-  digest.href = FORM + encodeURIComponent(feed.url).replace(/%3A/gi, ":").replace(/%2F/gi, "/");
+  digest.href = `newsletter/?sha=${sha}`;  // who runs it, before feedrule.com's form
   digest.rel = "nofollow";
   digest.title = "Email digest by Feedrule: get this feed's new posts by email";
   Object.assign(icon, { src: {{ icon|tojson }}, width: 20, height: 20, alt: "Email digest by Feedrule" });
