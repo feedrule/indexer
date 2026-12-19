@@ -2,6 +2,17 @@
   "url": "https://www.afp548.com/feed/",
   "posts": [
     {
+      "link": "https://www.afp548.com/2026/12/18/welcome-to-the-ram-crisis-when-memory-pressure-cancels-tonights-macos-update/",
+      "title": "Welcome to the RAM Crisis: when memory pressure cancels tonight’s macOS update",
+      "description": "TL;DR The install-tonight arm lives only in softwareupdated’s memory. If that process ends before the night, the arm goes with it. macOS ends it on purpose. Its launchd job opts into pressured exit, an armed softwareupdated counts as idle, and under memory pressure the kernel kills idle daemons. It’s been that way since macOS 11. Memory pressure is normal. A few dozen browser tabs will do it on 16 GB, and it lasts all night. One root syscall fixes it. memorystatus_control command 14 keeps the process out of the idle band. A one-plist LaunchDaemon is below. On a key-only Mac, a lost arm needs a scan and then a typed password to come back. The last post was about a Mac talked out of updating by one bad answer from Apple. This one needs no help from anyone. 27.3 is prepared and keyed. At 9 a.m. the user unlocks with their password and softwareupdated logs SUOSUScheduler: ARMED . By 10:30 there are 40 tabs open, the kernel needs memory, and softwareupdated has been idle for an hour and a h",
+      "date": "2026-12-18",
+      "topics": [
+        "mac",
+        "unix-processes",
+        "memory-management"
+      ]
+    },
+    {
       "link": "https://www.afp548.com/2026/11/15/glitch-disarms-mac-fleet-when-last-nights-macos-auto-update-didnt-happen/",
       "title": "Glitch Disarms Mac Fleet: when last night’s macOS auto-update didn’t happen",
       "description": "Update, November 16: Apple fixed 17.171.47.23 . Since about 21:05 UTC on November 16, every Mac and iOS model gets the update brain from it again. The macOS bug this post is about hasn’t changed. TL;DR macOS treats a failed update check as \"you’re up to date.\" When a scan fails for any reason (a server error, a timeout, a refused connection), softwareupdated publishes an empty list, drops the update from tonight’s queue and disarms install-tonight (the scheduled overnight install). It doesn’t distinguish a failed scan from a real \"nothing new\" when it replaces the list. One of Apple’s update servers made it a daily problem for four days. From November 12 to 16, 17.171.47.23 , one of the four addresses behind gdmf.apple.com , was missing the update brain every Mac needs for a scan, and Apple’s DNS handed it out in about a quarter of answers. Fixing the server won’t fix the Mac. Pulling a bad server out of DNS stops new hits, but armed Macs that already checked against it may have lost t",
@@ -17,18 +28,8 @@
       "description": "TL;DR macOS’s cleanup for a removed software update declaration has never worked. It leaves ManagedProductMarketingVersion behind, and from then on every scan asks Apple for the old version and nothing newer, for about three months. Delete it as root (and please don’t write it yourself). Retargeting a declaration in place is fine; taking it away from a Mac that hasn’t installed it yet isn’t. Remove a declaration while someone’s logged in and the Mac is still downloading, and the download usually wins. The Mac finishes the update you just took away. Remove at prepared . When AutoInstallProductKeys \"does nothing,\" it’s usually priorities. Its download is the lowest priority Software Update has, so an update that a declaration or the CLI prepared turns it away, and a superseded update never arms. A declaration can delete itself a few seconds after it arrives and take a stale prepared update with it: no 17 GB of free space, no timing. The predicate is below. The surprise \"schedule the soft",
       "date": "2026-11-13",
       "topics": [
-        "system-cleanup",
-        "mac",
-        "software-updates"
-      ]
-    },
-    {
-      "link": "https://www.afp548.com/2026/11/09/bypass-the-ramp-update-tonight-faster-macos-updates-with-autoinstallproductkeys/",
-      "title": "Bypass the Ramp, Update Tonight: faster macOS updates with AutoInstallProductKeys",
-      "description": "TL;DR A lot of Macs on automatic updates never actually update automatically. Apple holds every macOS update back from automatic updates for a while (the ramp), and it now ships releases fast enough that a new one often replaces the last before its ramp opens. This summer 26.6 (July 27), 26.6.1 (August 6, for an actively exploited bug) and 26.6.2 (August 17) each replaced the last while it was still held back, so Macs left to update themselves couldn’t download any of them until late August. 27.2 never got out of the ramp before 27.2.1 replaced it on November 9. DDM gets you most of the way. A software update declaration gets supervised Macs to downloaded and prepared within minutes, but it doesn’t combine with automatic updates, so in practice every declared update waits for the user to click or for the deadline to force it. One root-written preference fixes both. AutoInstallProductKeys in /Library/Preferences/com.apple.SoftwareUpdate.plist , the list the \"Update Tonight\" button write",
-      "date": "2026-11-09",
-      "topics": [
-        "software-updates"
+        "software-updates",
+        "mac"
       ]
     }
   ]

@@ -2,27 +2,36 @@
   "url": "https://joshuao.com/index.xml",
   "posts": [
     {
-      "link": "https://joshuao.com/posts/page-faults-in-macos.html",
+      "link": "https://joshuao.com/posts/page-faults-in-macos/",
       "title": "Counting Page Faults in MacOS",
-      "description": "This post is about counting page faults in MacOS, using the task interface.",
-      "date": null
-    },
-    {
-      "link": "https://joshuao.com/posts/msi-hashbtable.html",
-      "title": "MSI Hashtable In Zig",
-      "description": "This post is about converting a C hash lookup to Zig. It covers moving from implicit (and sometimes implementation defined) C to explicit Zig.",
-      "date": null,
+      "description": "tl;dr use task_info() , scroll down for the snippet. Early on in Casey Muratori’s Computer Enhance course, he covers using Windows’ Performance Monitor to track the number of page faults for a process, and sets you to do the same for homework. I know how to do this on Linux, but I got to keep my M1 Mac laptop after a previous job exploded and it’s become by go-to ever since. Neither the Activity Monitor, nor the built-in Instruments tool seem to have this information, and I was a little stumped. It seemed like maybe you can use dtrace , an equivalent to Linux’ strace , but with the added twist you need to boot into some recovery mode to disable a protection system to use it! I did not like this idea, mostly because I didn’t want to open my laptop lid and press the power button. After some more sleuthing I found that top has this information. It was at this point I realised I have no idea where top comes from, this tool I use all the time that is written by actual humans, but I couldn’t",
+      "date": "2026-05-12",
       "topics": [
-        "zig"
+        "logging",
+        "profiling",
+        "syscall-tracing"
       ]
     },
     {
-      "link": "https://joshuao.com/posts/zig-assert-strategies.html",
-      "title": "Zig Assert Strategies",
-      "description": "This post is about how to express various kinds of assert in Zig. - std.debug.assert is a normal function, and it may evaluate its parameter even in ReleaseFast mode. - All safety-checked illegal behaviour can be dealt with using a custom panic handler. - Use if (@import(\"builtin\").mode == .Debug) when you’re feeling paranoid about slow asserts.",
-      "date": null,
+      "link": "https://joshuao.com/posts/msi-hashtable/",
+      "title": "MSI Hashtable Lookup in Zig",
+      "description": "Introduction Chris Wellons has a neat blog post about a tiny hash table he likes to use. It’s dripping with implicit C behaviours, and I wanted to see how simple it could look in Zig , which tends to be more verbose explicit. The core of the table is the index lookup function, which generates the next index you should check for your value. int32_t ht_lookup ( uint64_t hash , int exp , int32_t idx ) { uint32_t mask = (( uint32_t ) 1 << exp ) - 1 ; uint32_t step = ( hash >> ( 64 - exp )) | 1 ; return ( idx + step ) & mask ; } // The caller should initialise `idx` to the bottom 32 bits of `hash`. e.g: int32_t idx = hash ; idx = ht_lookup ( hash , exp , idx ) ; Exactly why this is doing what it’s doing is not the focus of this post, for that see Chris’ original article 1 , instead we’ll be breaking down the behaviour of the function, both explicit and implicit, so that we can write it in Zig. This is not a flashy post, just going line-by-line and seeing how to rewrite it. The Cast int32_t",
+      "date": "2026-04-30",
       "topics": [
-        "zig"
+        "hashing",
+        "zig",
+        "binary-bits"
+      ]
+    },
+    {
+      "link": "https://joshuao.com/posts/zig-assert-strategies/",
+      "title": "Zig Assert Strategies",
+      "description": "This post is about how to express various kinds of assert in Zig. Here’s the short version: std.debug.assert is a normal function, and it may evaluate its parameter even in ReleaseFast mode. All safety-checked illegal behaviour can be dealt with using a custom panic handler Use if (@import(\"builtin\").mode == .Debug) when you’re feeling paranoid about slow asserts, or you want to mimic C assert macros A note on humans Different people mean different things when they say assert . In online discussions this can lead to confusing posts of people talking past one another. Whether reading a forum, or reading a piece of code make sure you know: What does the assert mechanism they’re using do in various release modes? What is the author communicating when they assert on a condition? It’s best to not assume that you and the person who wrote the code have the same idea on 1 and 2. If them using the word assert in a different way to you is annoying, feel free to s/assert/blassert/ std.debug.asser",
+      "date": "2025-10-20",
+      "topics": [
+        "zig",
+        "testing",
+        "debugging"
       ]
     }
   ]

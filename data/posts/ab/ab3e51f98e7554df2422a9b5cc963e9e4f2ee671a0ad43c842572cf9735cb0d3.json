@@ -2,32 +2,32 @@
   "url": "https://igor.works/feed",
   "posts": [
     {
+      "link": "https://igor.works/blog/tabletist-0-11-references",
+      "title": "Tabletist 0.11: which rows point at this one?",
+      "description": "Tabletist 0.11 shipped with six new neat little features. The first one added up the cells you select. Today I’ll show you the second one. A book from the Bookshop demo, its covers and order items, and the four order items opened Following a foreign key forward was always one click. Now you can go the other way and ask: which rows point at this one? The row panel counts them per table, and a click opens them, already filtered. Before, answering that meant knowing which tables have a key to this one, then writing a query for each. Now a line at the foot of the row panel says Referenced by 2 tables . Open it, and each foreign key that points at the table gets a line: the table, the key’s columns, and how many rows point at the selected one. Choose a line and that table opens, filtered to those rows. From the keyboard it is ⌥⌘R on macOS, Ctrl+Alt+R on Windows and Linux, and gr in the Omarchy look. The arrows move through the list, Enter opens a line, and Esc goes back to the rows. Cheap o",
+      "date": "2026-12-18",
+      "topics": [
+        "tables"
+      ]
+    },
+    {
+      "link": "https://igor.works/blog/tabletist-0-11-selection-totals",
+      "title": "Tabletist 0.11: add up the cells you select",
+      "description": "I’ve always enjoyed when software has neat little features that make your daily routines easier. Tabletist 0.11 shipped with six new neat little features. Today I’ll show you the first one. Twelve prices from the Bookshop demo, added up in the footer Select a few numbers and the footer adds them up: sum, average, min and max. Exact to the cent, since it adds decimal digits, not floats. Click a total to copy it. Adding up a few cells used to mean pasting them into a spreadsheet. Now it works in a table’s grid and in a SQL result’s grid. With two or more numbers selected, the footer says the selection’s size, then the totals: 12 rows × 1 column selected Sum 229.17 Avg 19.0975 Min 9.99 Max 30 Exact to the cent Money in decimal columns and integers past 2^53 come out whole. Only the average is rounded. A float counts as the text the grid shows for it, so 0.1 + 0.2 is 0.3 , not 0.30000000000000004 . What counts Only numbers. NULLs, text, dates and booleans are skipped. When some of the sele",
+      "date": "2026-12-17",
+      "topics": [
+        "tables",
+        "spreadsheets",
+        "averages"
+      ]
+    },
+    {
       "link": "https://igor.works/blog/tabletist-0-9-keyboard-json-groups",
       "title": "Tabletist 0.9: one part of a JSON value, and keys you can see",
       "description": "Tabletist 0.9.0 is out. Tabletist is a database client for PostgreSQL, MySQL and MariaDB, SQLite and BigQuery, and for CSV, Parquet and JSON files. It is written in Rust and runs on Linux, macOS and Windows. This release is about the keyboard and the row panel: JSON values you can take apart, and keys you no longer have to remember. One part of a JSON value A JSON column rarely holds one thing. To get at plan.seats in a settings document, you used to copy the whole value and dig through it somewhere else, then write the expression that reads it by hand. Now right-click a line of the JSON tree in the row panel. Copy value copies that part alone: a string without its quotes, anything else exactly as the database stored it. Copy path copies an expression you can paste straight into a query, written the way your database reads it: Database A value An object or array PostgreSQL meta->'a'->>'b' meta->'a' MySQL, SQLite meta->>'$.a.b' meta->'$.a' MariaDB, BigQuery JSON_VALUE(meta, '$.a.b') JSO",
       "date": "2026-12-01",
       "topics": [
         "json"
-      ]
-    },
-    {
-      "link": "https://igor.works/blog/tabletist-0-8-files-languages-groups",
-      "title": "Tabletist 0.8: your CSV and Parquet files, joined to your database",
-      "description": "Tabletist 0.8.0 is out. Tabletist is a database client for PostgreSQL, MySQL and MariaDB, SQLite and BigQuery. It is written in Rust and runs on Linux, macOS and Windows. This release adds a new connection type for data files, two interface languages, and connection groups. A folder of files is a database now Exports pile up: a CSV here, a Parquet file there. To read one next to the data in your database, you used to import it somewhere first. The new connection type, Files, takes a folder or a list of files, and each file becomes a table. A CSV file joined to the orders table of a PostgreSQL database It reads CSV, TSV, Parquet, JSON, NDJSON and Excel files (the first sheet only). A .duckdb file becomes a schema with its own tables. DuckDB does the reading inside Tabletist, so nothing is uploaded and there is no server to run. The grid with its filters and sorting, Structure, the SQL editor, History, Export, Copy as and agents all work on these tables as on any other connection. A File",
-      "date": "2026-11-29",
-      "topics": [
-        "parquet",
-        "sqlite",
-        "csv"
-      ]
-    },
-    {
-      "link": "https://igor.works/blog/how-tabletist-is-built-a-native-database-client-in-rust-and-egui",
-      "title": "How Tabletist is built: a native database client in Rust and egui",
-      "description": "Tabletist is a database client for PostgreSQL, MySQL, SQLite and BigQuery. It is written in Rust on egui, and it runs on Linux, macOS and Windows. This post is about how it is built: the rules the compiler holds for me, the rules tests hold by reading the source, how I test a GUI without a screen, and where the code is still only as good as review. Everything quoted here is real code from the repository, linked at the commit it came from. Why native, and what it costs When I moved to Omarchy, a Hyprland setup where everything is driven from the keyboard and follows one theme, no database client felt at home there. I wanted a client that looks like the rest of my desktop on Omarchy, and like a Mac app on my Mac. So I built one on egui, an immediate-mode GUI library for Rust, through eframe, its app framework. There is no browser inside. One codebase builds a binary for each of the three systems, and the window is drawn with OpenGL: Cargo.toml, lines 50 to 55 # The whole UI. glow keeps t",
-      "date": "2026-11-17",
-      "topics": [
-        "rust"
       ]
     }
   ]

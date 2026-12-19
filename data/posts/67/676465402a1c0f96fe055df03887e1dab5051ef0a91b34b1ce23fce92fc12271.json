@@ -2,6 +2,15 @@
   "url": "https://carteakey.dev/feed.xml",
   "posts": [
     {
+      "link": "https://carteakey.dev/blog/local-inference/strata-vs-llama-cpp/",
+      "title": "Strata vs llama.cpp: Does It Actually Lose Quality?",
+      "description": "Every time Strata comes up in a local LLM thread - like this Hacker News discussion on Mistral 5 - the same two objections land almost immediately: that Strata fakes its speed by substituting whichever MoE experts happen to sit in VRAM , and that nobody's checked whether its outputs match llama.cpp. I get why people are skeptical. An AI-assisted engine claiming 2 to 3x the speed of llama.cpp on the same GPU sounds too good to be true, and Strata's docs can feel like an overwhelming dump of environment variables. To be fair to the critics, Strata did briefly ship two defaults that traded routing fidelity for speed. Still, the idea that Strata's speedup is a routing hack, or that you can't verify its accuracy against llama.cpp, is outdated. Every lossy shortcut sits behind an environment variable, upstream reverted both controversial defaults back to opt-in, and I've spent the past two months turning \"no parameter degrades quality\" into a hard engineering guardrail across my l3ms stack (",
+      "date": "2026-12-18",
+      "topics": [
+        "performance"
+      ]
+    },
+    {
       "link": "https://carteakey.dev/blog/auditing-my-fleet-for-ssd-wear/",
       "title": "Auditing Coding Harnesses and Desktop Apps for SSD Wear",
       "description": "A Hacker News thread popped up today about Google Antigravity CLI writing 287 GB to disk in 3.5 hours to maintain a 25 MB background task log. I use agy across my machines, so my first instinct was to check whether it had already chewed through my drives. My second instinct was to stop assuming agy was the only harness doing it. I run a lot of AI coding harnesses and desktop apps across four machines: 💻 m2-air , 🍎 m1-server , 🧠 Yeti , and 🗄️ fx505 (all tracked on my devices directory ). I had audited them once back in July when the Codex TRACE-to-SQLite bug made the rounds, patched Codex, and moved on. This time I audited every harness and desktop app I run - Codex, Claude Code, Claude Desktop, OpenCode, Hermes, Pi, ZCode, Herdr, Orcherd, Unsnooze, Zed, and Muse - then packaged the check into a portable agent skill anyone can run. Yes, agy hit one of my Macs too Even while focusing on the other harnesses, the process scan caught an idle agy session on 🍎 m1-server (up 46 hours) sitting",
@@ -17,15 +26,6 @@
       "date": "2026-12-04",
       "topics": [
         "llms"
-      ]
-    },
-    {
-      "link": "https://carteakey.dev/blog/local-inference/optimizing-inkling-2-mini-on-an-rtx-4070/",
-      "title": "Optimizing Inkling 2 Mini on an RTX 4070: From 5.9 to 109.6 tok/s",
-      "description": "November 28 update: 109.6 tok/s with GSQ-RCO IQ3_S and DFlash 2 2026-11-28 Four days after I published this, ISTA-DASLab released a 3.5-bit GSQ-RCO IQ3_S quant and DFlash 2 drafting landed in Strata and PolyStrata. On the same 12 GB card, PolyStrata with DFlash 2 now reaches 109.6 tok/s decode and 2,431 tok/s prefill at 256k context - see the IQ3_S and DFlash 2 shootout below. I still keep the 4-bit UD-Q4_K_XL build beside it as inkling-2-mini-q4 . I downloaded Thinking Machines Lab's Inkling 2 Mini (the 4-bit Unsloth Dynamic quant, 16.4 GiB plus its vision projector and DSpark drafter) onto 🧠 Yeti expecting a quick drop-in on my 12 GB RTX 4070 and 64 GB of DDR5. It wouldn't even boot at first. Unsloth's prebuilt binary only knew the older architecture name, while the Hugging Face upload had already switched to the looped layout. A fresh llama.cpp master build loaded the file, then OOM'd right away because passing -ngl 99 alongside --fit on aborts the fitter without warning. Once I fix",
-      "date": "2026-11-24",
-      "topics": [
-        "pc-hardware"
       ]
     }
   ]

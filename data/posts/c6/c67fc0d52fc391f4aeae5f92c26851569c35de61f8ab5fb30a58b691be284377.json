@@ -2,6 +2,20 @@
   "url": "https://work.njae.me.uk/rss/",
   "posts": [
     {
+      "link": "https://work.njae.me.uk/2026/12/18/advent-of-code-2026-day-9-part-2/",
+      "title": "Advent of Code 2026 day 9 part 2",
+      "description": "This follows on from my post on Day 9 part 1. The second part of the day 9 challenge was to fill the grid with a single closed loop of cells. In essence, fairly simple. It's a search problem. Pick an open end of a trace, add a cell to it, deterministically extend what traces you can, then pick another one. Fail and backtrack if the traces form more than one closed loop, or any closed loops without filling the whole board. To keep things neat, I finally defined a data structure to bundle the board and boundaries. data SearchState = SearchState { getSSBoard :: Board , getSSBoundaries :: Boundaries } deriving (Show) instance Eq SearchState where (==) = (==) `on` getSSBoard instance Ord SearchState where compare = compare `on` getSSBoard Searching follows the logic above. search :: [SearchState] -> Maybe (Board, Boundaries) search [] = Nothing search (SearchState{..} : agenda) | boardFull && (loopCount == 1) = Just (getSSBoard, getSSBoundaries) | otherwise = search (successors ++ agenda) w",
+      "date": "2026-12-18",
+      "topics": []
+    },
+    {
+      "link": "https://work.njae.me.uk/2026/12/18/advent-of-cod-2/",
+      "title": "Advent of Code 2026 day 9, part 1",
+      "description": "Day 9 turned into a mammoth effort. I've almost certainly over-engineered it, and even so the solution was too slow. Because my solution is so large, I've split it into two posts. Representation I chose to represent the board as a Map from position to the contents of that cell. This map contains only the known positions: unknown positions are omitted from the map. type CellPosition = V2 Int -- r, c -- named for the open boundaries of the cell data Cell = Unknown | Obstacle -- # | TopBottom -- | | LeftRight -- - | TopLeft -- J | TopRight -- L | BottomLeft -- 7 | BottomRight -- F deriving (Show, Eq, Ord, Enum, Bounded) type Board = M.Map CellPosition Cell I also decided to explicitly store the known boundaries of a cell, again in a map from a pair of positions to the type of boundary (open, blocked, or unknown). type BoundaryPosition = (CellPosition, CellPosition) data Boundary = UnknownBoundary | Blocked | Open deriving (Show, Eq, Ord) type Boundaries = M.Map BoundaryPosition Boundary T",
+      "date": "2026-12-18",
+      "topics": []
+    },
+    {
       "link": "https://work.njae.me.uk/2026/12/09/advent-of-code-2026-day-8/",
       "title": "Advent of Code 2026 day 8",
       "description": "Day 8 had a very obvious twist coming for part 2, but I adopted the YAGNI approach and didn't solve that until it had been revealed and confirmed. The puzzle was about applying an operation to a string to extend the string. Part 1 was a small extension, that could be done explicitly. Part 2 needed a huge extension (10 14 characters), so I had to work out how to reverse the operations. I use a record to store the details of the password, and heavy use of record puns and record wildcards to access the fields. data Specification = Spec { getSeed :: String , getPwStart :: Int , getPwLength :: Int } deriving (Show, Eq) Part 1 This was a direct translation of the problem specification. To perform the n th step, take the n characters from position n onwards, reverse them, append them to the string. Repeat until the string is long enough to pull off the characters in position 1600-odd. I solved with with iterate to perform an infinite sequence of steps, dropping stages that were too short. par",
@@ -10,26 +24,6 @@
         "strings",
         "advent-of-code",
         "passwords"
-      ]
-    },
-    {
-      "link": "https://work.njae.me.uk/2026/12/08/advent-of-code-20-2/",
-      "title": "Advent of Code 2026 day 7",
-      "description": "Day 7 part 1 was fairly straightforward forward-chaining inference. Part 2 was full of simultaneous equations and I used an external solver. Representation Positions are the usual V2 instance, but this time of Rational numbers (needed for division for the Between rules). The rules are fairly direct translations of the problem specification. I also keep a Map of known positions of labels. type Position = V2 Rational -- x, y data Rule = Absolute String Position | Relative String Position String | Between String String String deriving (Show, Eq, Ord) type RuleBase = S.Set Rule type Locations = M.Map String Position Reading the input file is simple enough parsing, helped by defining the fields of each Rule as being in the same order as the input! rulesP = S.fromList <$> ruleP `sepBy` endOfLine ruleP = absoluteP <|> betweenP <|> relativeP absoluteP = Absolute <$> labelP <* \" is at \" <*> positionP relativeP = Relative <$> labelP <* \" is \" <*> positionP <* \" from \" <*> labelP betweenP = Betwe",
-      "date": "2026-12-08",
-      "topics": [
-        "formal-logic",
-        "solvers"
-      ]
-    },
-    {
-      "link": "https://work.njae.me.uk/2026/12/07/advent-of-code-2026-day-6/",
-      "title": "Advent of Code 2026 day 6",
-      "description": "Day 6 was the hardest day for me so far. It started with a blind alley, then I forgot some basic features of graph searching. One to forget. Representation I represent the grid as an adjacency list, implemented as a Map from a node to a list of its neighbouring nodes. (As the IDs are integers, I can use an IntMap for this.) Coordinates, for part 2, are a pair of integers. Parsing the input is fairly simple, making a Map for each line of input then merging them together. The only wrinkle is that I include the adjacency elements for both directions for each line of input. type Grid = M.IntMap [Int] type Distances = M.IntMap Int type Coord = (Int, Int) type Locations = M.IntMap Coord gridP = M.unionsWith (++) <$> instructionP `sepBy` endOfLine instructionP = instrify <$> decimal <* \"-\" <*> (decimal `sepBy` \",\") where instrify here theres = M.fromList ( (here, theres) : [(t, [here]) | t <- theres] ) Part 1 This is to find the centre of the grid. I defined that as the node that's the same d",
-      "date": "2026-12-07",
-      "topics": [
-        "advent-of-code",
-        "graphs"
       ]
     }
   ]

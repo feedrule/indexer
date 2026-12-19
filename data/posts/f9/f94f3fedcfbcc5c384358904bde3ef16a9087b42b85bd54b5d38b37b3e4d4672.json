@@ -2,6 +2,16 @@
   "url": "https://sajalchoudhary.net/rss.xml",
   "posts": [
     {
+      "link": "https://sajalchoudhary.net/til/response-streaming/",
+      "title": "Response Streaming",
+      "description": "This allows us to stream the model's response, instead of sending it back in one go. This solves the problem of the user looking at a empty chat box waiting for the model to respond. To do this in python, compared to the earlier chat option, we add a stream=True option in the function. So, messages = [] add_user_message(messages, \"Write a 1 sentence description of a fake database\") stream = client.messages.create( model=model, max_tokens=1000, messages=messages, stream=True ) for event in stream: print(event) This of course gives a bunch of information, which we don't need. What we care about is the RawContentBlockDeltaEvent . We get a sequence of these blocks. It looks like this: RawContentBlockDeltaEvent(delta=TextDelta(text='Wh', type='text_delta'), index=0, type='content_block_delta') RawContentBlockDeltaEvent(delta=TextDelta(text='is', type='text_delta'), index=0, type='content_block_delta') RawContentBlockDeltaEvent(delta=TextDelta(text='per\" database is', type='text_delta'), ind",
+      "date": "2026-12-18",
+      "topics": [
+        "chat",
+        "llms"
+      ]
+    },
+    {
       "link": "https://sajalchoudhary.net/til/how-do-multi-turn-conversations-happen-in-chatbots/",
       "title": "How Do Multi-turn Conversations Happen in Chatbots",
       "description": "We know that models don't have any memory. Any time we are talking to an LLM, the model gets our message, then model response, then our message, then model response and so on. Everything gets appended. I knew about it, in abstract, but today, while doing the lessons as part of my CCAF prep, I found this out. It goes like this: Two helper functions: For appending user message For appending agent message Create a empty message list Use append user message helper to add a question to messages list Then use the chat function to make the api call. Append the returned message to the messages list Use the append user message helper to add user question to the messages list Use the chat function to get the response And on, and on, and on. In the course it was in Python. def add_user_message(messages, text): user_message = {\"role\": \"user\", \"content\": text} messages.append(user_message) def add_assistant_message(messages, text): assistant_message = {\"role\": \"assistant\", \"content\": text} messages",
@@ -18,16 +28,6 @@
       "date": "2026-12-16",
       "topics": [
         "vibe-coding"
-      ]
-    },
-    {
-      "link": "https://sajalchoudhary.net/micro/ios-273-out-now/",
-      "title": "IOS 27.3 Out Now",
-      "description": "Apple’s iOS 27.3 update expands Siri AI by Jess Weatherbed With iOS 27.3, Siri AI can now perform more actions across Apple’s own apps like Messages, Mail, Music, Photos, and Calendar, instead of just responding to questions or basic voice commands. That means you can ask Siri to manage your calendar events, create playlists Apple Music, schedule or unsend messages, organize your Files folders and Safari tabs, and more. The redesigned Health app that Apple previewed in September is also rolling out in this update, which provides a new Insights tab for your most relevant health data, and a new Longevity tab that gives you a “health age.” More excited about the Health update than the Siri changes. I don’t really use SiriAI as much. Maybe it can do more stuff - like I have asked it to look at my screen and create calendar entries, it is genuinely useful for that. Not much outside of that. I guess I need ideas.",
-      "date": "2026-12-14",
-      "topics": [
-        "siri",
-        "ios"
       ]
     }
   ]

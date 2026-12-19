@@ -2,31 +2,33 @@
   "url": "https://pipeawk.com/feed/",
   "posts": [
     {
-      "link": "https://pipeawk.com/unix-users-groups-umask-chown-chgrp-explained/?utm_source=rss&utm_medium=rss&utm_campaign=unix-users-groups-umask-chown-chgrp-explained",
-      "title": "UNIX Users, Groups, and umask Explained: chown, chgrp, /etc/passwd, and Default Masks",
-      "description": "In our previous posts on UNIX file permissions , directory permissions , and setuid/setgid , we focused on what the rwx bits mean. But permissions only make sense when you know who owns a file—and why newly created files always seem to start with 644 or 664 before you ever touch chmod . Today we are going to look at the identity and default-mask side of UNIX access control: how users and groups are defined in /etc/passwd and /etc/group , how to change ownership with chown and chgrp , and how umask decides the permissions on every new file and directory you create. Users, UIDs, and /etc/passwd To the Linux kernel, you are not a username—you are a number called a UID (User ID). Usernames are just human-friendly labels mapped to UIDs in /etc/passwd . id # uid=1000(mike) gid=1000(mike) groups=1000(mike),27(sudo),999(docker) grep '^mike:' /etc/passwd # mike:x:1000:1000:Michael Montuori:/home/mike:/bin/bash Each line in /etc/passwd has seven colon-separated fields: Username: mike Password pl",
-      "date": "2026-12-17",
+      "link": "https://pipeawk.com/unix-sudo-explained-sudoers-least-privilege-auditing/?utm_source=rss&utm_medium=rss&utm_campaign=unix-sudo-explained-sudoers-least-privilege-auditing",
+      "title": "UNIX sudo Explained: sudoers, Least Privilege, and Auditing",
+      "description": "Every UNIX administrator eventually needs elevated privileges to install packages, restart services, or edit system configuration files. On older systems, that meant logging in as root or running su —an all-or-nothing approach that leaves little room for error and even less visibility into who did what. Today, sudo is the standard way to grant controlled administrative access on Linux and UNIX systems. In this guide, we will cover why sudo is safer than su , how the /etc/sudoers file works, practical real-world rules, and how to audit every privileged command executed on your system. What Is sudo and Why Is It Better Than su? sudo (originally “superuser do,” now more accurately “substitute user do”) lets an authorized user run a specific command as root —or as another user—without sharing the target account’s password. Under the hood, the sudo binary carries the setuid root bit , allowing it to check policy rules in /etc/sudoers and temporarily elevate privileges when permitted. Compar",
+      "date": "2026-12-18",
       "topics": [
-        "permissions"
+        "sudo",
+        "privileges"
       ]
     },
     {
-      "link": "https://pipeawk.com/google-gemini-titanium-frontier-cyber-defense-fairwind-beacon-2026/?utm_source=rss&utm_medium=rss&utm_campaign=google-gemini-titanium-frontier-cyber-defense-fairwind-beacon-2026",
-      "title": "Google Launches Gemini Titanium: 100+ Zero-Days in 48 Hours and a Restricted Cyber Defense Tier",
-      "description": "On December 16, 2026, Google DeepMind unveiled Gemini Titanium , a specialized frontier AI model engineered specifically for end-to-end cyber defense. Unlike general-purpose flagship releases, Titanium will not ship to the public or even to standard enterprise AI tiers. Instead, Google is gating direct API access behind Fairwind Beacon , a newly created, high-assurance tier of its Fairwind Program reserved for vetted critical infrastructure operators, allied governments, and authorized red-team providers. The numbers behind the launch explain why Google is keeping the weights and API tightly controlled. During a 48-hour early-access preview with five independent security researchers and teams, Gemini Titanium helped uncover and responsibly report more than 100 previously unknown zero-day vulnerabilities across critical internet-facing systems—turning what was planned as a routine feedback session into an unprecedented disclosure sprint. Why Google Built a Restricted Cyber Defense Model",
-      "date": "2026-12-17",
+      "link": "https://pipeawk.com/mistral-5-flash-nano-nemotron-4-single-h100-2026/?utm_source=rss&utm_medium=rss&utm_campaign=mistral-5-flash-nano-nemotron-4-single-h100-2026",
+      "title": "Mistral 5 Flash and Nano: 95B Model Fits on a Single H100 and Beats Mistral Large 4",
+      "description": "On December 17, 2026, Mistral AI unveiled Mistral 5 Flash and Mistral 5 Nano —internally dubbed the NemoChonks —two multimodal Mixture-of-Experts (MoE) models pretrained jointly with NVIDIA through the Nemotron Coalition. The headline result is a stark demonstration of how fast parameter efficiency is moving: the smaller 95.2B-parameter Mistral 5 Nano fits on a single 80GB H100 GPU and scores 35.6 on the Artificial Analysis (AA) Intelligence Index v5, outscoring Mistral’s own 1.05-trillion-parameter flagship Mistral Large 4 (26.1). Meanwhile, the larger Mistral 5 Flash (422.1B total parameters, 24.1B active) scores 40.4 on the AA Intelligence Index, overtaking Amazon’s 1.1T-parameter Ergo (38.0) to become the highest-scoring open-weight model outside China and pulling within 0.2 points of DeepSeek V4.1 Flash 1214 (40.6 at 552B parameters). Architecture, Hardware Footprint, and the Nemotron 4 Base Both models mark the first public fruit of the NVIDIA–Mistral Nemotron Coalition . Rather",
+      "date": "2026-12-18",
       "topics": [
-        "gemini",
-        "google"
+        "benchmarks",
+        "nvidia"
       ]
     },
     {
-      "link": "https://pipeawk.com/unix-exit-codes-defensive-scripting-set-euo-pipefail-trap/?utm_source=rss&utm_medium=rss&utm_campaign=unix-exit-codes-defensive-scripting-set-euo-pipefail-trap",
-      "title": "UNIX Exit Codes and Defensive Scripting: $?, &&/||, set -euo pipefail, and trap",
-      "description": "By default, a UNIX shell script is surprisingly optimistic. If step two in a ten-step deployment script fails—say, a directory does not exist or a download times out— bash will print an error and happily march right into step three, four, and five as if nothing went wrong. That is how a missing variable turns into rm -rf / or a failed backup silently overwrites good data. Today we are going to cover the foundation of reliable shell automation: exit codes ( $? ), conditional command chaining ( && and || vs. ; ), defensive strict mode ( set -euo pipefail ), and automatic cleanup with trap . What Is an Exit Code ($?)? Every UNIX command, script, and utility returns an integer between 0 and 255 to its parent process when it finishes. The shell stores the exit code of the most recently completed foreground command in the special variable $? . 0 means success (everything worked as expected). Non-zero ( 1 – 255 ) means failure (or a specific non-fatal status, such as grep returning 1 when no",
-      "date": "2026-12-16",
+      "link": "https://pipeawk.com/why-non-technical-leaders-beginners-understand-code-ai-era/?utm_source=rss&utm_medium=rss&utm_campaign=why-non-technical-leaders-beginners-understand-code-ai-era",
+      "title": "Why Non-Technical Leaders and Beginners Still Need to Understand Code in the AI Era",
+      "description": "Every week, a new headline claims that AI has made learning how software works obsolete. Why learn how computers execute logic when a model can generate a working script, web app, or SQL query in ten seconds? In practice, the opposite happens. When code is cheap to generate, judgment becomes the bottleneck . Whether you are a non-technical manager approving an AI-assisted prototype, a founder evaluating technical risk, or a beginner breaking into tech, you do not need to memorize language syntax—but you do need to understand how computers think so you can verify and govern what AI produces. The Illusion of “It Looks Right” Large language models are trained to produce plausible, idiomatic code. That is also their biggest trap for non-engineers and beginners: AI-generated code almost always looks clean, well-formatted, and confident—even when it invents a nonexistent library flag, ignores an error condition, or silently drops data on an edge case. After more than 30 years working across",
+      "date": "2026-12-18",
       "topics": [
-        "bash"
+        "ai-coding",
+        "ai-business"
       ]
     }
   ]

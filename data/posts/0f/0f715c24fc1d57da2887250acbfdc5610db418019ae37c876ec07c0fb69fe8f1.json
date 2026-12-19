@@ -7,14 +7,18 @@
       "description": "Early on when I was building my app homeroll.app I had a most unsettling experience. When working in dev everything was lovely. When I started making production/staging builds things got weird. Enums that were most definitely the same, when compared, were returning false. This was a real head scratcher, as I was unable to reproduce the issue in dev. I use a library that I wrote called smart-enums to manage constants pretty extensively. I have a package in my monorepo called @packages/enums. This is the central place I keep all constants across the different consumers. Each enum defined once and shared between packages. It took some Hail Mary's and then some actual thinking to figure it out. My smart-enums are rich enums. Each member is an object carrying several representations of itself: Status.isArchived.key; // 'isArchived' Status.isArchived.value; // 'IS_ARCHIVED' Status.isArchived.display; // 'Is archived' So myObject.status === Status.isArchived was comparing two objects, not two",
       "date": "2026-10-21",
       "topics": [
-        "enums"
+        "enums",
+        "bugs"
       ]
     },
     {
       "link": "https://cannibalcode.com/blog/2026-10-20-i-argued-ioc-was-pointless/",
       "title": "I argued IoC was pointless in JavaScript, forgetting I’d published my own container to npm",
       "description": "Why I built ioc-manifest: convention-based DI codegen for TypeScript and Awilix. Some weeks ago I had a job interview. We were chatting away — this is the tech stack we use, and this lib and that lib, and we use Awilix for IoC. \"Really,\" I said. \"You use IoC?\" Inversion of control. In JavaScript. \"Nobody uses IoC in JavaScript. What would you even use it for? You've got that delightful ES6 modules implementation that almost does some of what you wish it did. I mean, I get why you might want to use it. But nobody does. You'll be fighting every engineer you come across.\" What a dunce, I thought. \"Yes, we use IoC, and every developer I know uses it. If they don't use a library they at least wire up a poor man's container.\" What a dunce, he thought. Well. That interview went really well. When I started using Node about ten years ago I came from C#, where I'd used IoC heavily. In Node I found not just little appetite for it but open hostility — the very notion that JavaScript might have the",
-      "date": "2026-10-20"
+      "date": "2026-10-20",
+      "topics": [
+        "javascript"
+      ]
     },
     {
       "link": "https://cannibalcode.com/blog/2026-08-your-status-enum-lives-in-five-files/",
@@ -22,7 +26,8 @@
       "description": "You need to add one value to a status. PENDING , AWAITING_PAYMENT , ACTIVE , SUSPENDED — and now ARCHIVED . So you go looking for where statuses live. Here's what you find: constants.ts — a frozen const object, ORDER_STATUS , screaming case. types.ts — a union of string literals, written by someone else, with the same members in a different order. orderService.ts — a switch with the literals inlined, because whoever wrote it didn't find either of the above. migrations/0031_orders.ts — a CHECK constraint listing the values a third time, in SQL. OrderFilter.tsx — a <select> with hardcoded <option> elements, and display labels — someone typed Awaiting payment by hand — that exist nowhere else in the codebase. Five representations. None of them is the source of truth. The problem isn't which of the five you pick. It's that there's no canonical place or shape for this kind of data, so the concept gets re-invented every time someone needs it, and none of the copies know about each other. Tha",
       "date": "2026-08-14",
       "topics": [
-        "enums"
+        "enums",
+        "typescript"
       ]
     }
   ]

@@ -2,6 +2,16 @@
   "url": "https://genbox.sh/feed.xml",
   "posts": [
     {
+      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-18.html",
+      "title": "Optimizing .NET: Day 18",
+      "description": "From December 1 through Christmas Eve, I'll cover one .NET runtime-library optimization a day. BigInteger.CompareTo() # This method tells us whether an integer is smaller than, equal to or larger than another integer. C# using System.Numerics; BigInteger high = BigInteger.One << 1023 ; BigInteger a = high + 256 ; BigInteger b = high + 255 ; int order = a.CompareTo(b); // 1, even though b has more low bits set. When you compare two long decimal numbers, you can often decide which one is larger from the first digit alone. Here the difference lies in the least significant limb. In .NET, CompareTo() first deals with different signs and values stored directly in the _sign field. For two large integers of the same sign it compares their magnitudes. Each array stores the least significant native word, or limb, at index zero. C# public int CompareTo(BigInteger other) { // After checking the signs and handling inline integers. int bitsResult = BigIntegerCalculator.Compare(_bits, other._bits); r",
+      "date": "2026-12-17",
+      "topics": [
+        "binary-bits",
+        "floating-point"
+      ]
+    },
+    {
       "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-17.html",
       "title": "Optimizing .NET: Day 17",
       "description": "From December 1 through Christmas Eve, I'll cover one .NET runtime-library optimization a day. BigInteger bitwise operators # Bitwise XOR sets a bit wherever two integers differ. C# using System.Numerics; BigInteger common = BigInteger.One << 1023 ; BigInteger before = common + 5 ; BigInteger after = common + 3 ; BigInteger changed = before ^ after; // 0101 XOR 0011 is 0110, so changed is 6. The answer fits in an int . Each input has a 128-byte magnitude. How much space should we set aside for the result? A large BigInteger stores its sign separately from its magnitude. The magnitude is an array of native unsigned integers called limbs, with the least significant limb first. On a 64-bit system the two numbers above have 16 limbs each. In .NET, BitwiseXor() asks for one more limb than the longer operand. The extra limb keeps the result's sign unambiguous in two's complement. C# private static BigInteger BitwiseXor( ref readonly BigInteger left, ref readonly BigInteger right) { int xLen",
@@ -19,17 +29,6 @@
       "topics": [
         "dotnet",
         "sorting"
-      ]
-    },
-    {
-      "link": "https://genbox.github.io/2026/12/optimizing-dotnet-day-15.html",
-      "title": "Optimizing .NET: Day 15",
-      "description": "From December 1 through Christmas Eve, I'll cover one .NET runtime-library optimization a day. PriorityQueue<TElement, TPriority>.EnqueueRange() # This overload adds a sequence of elements to a priority queue and gives every element the same priority. C# var queue = new PriorityQueue< string , int >(); queue.Enqueue( \"urgent\" , 0 ); queue.EnqueueRange( new [] { \"build\" , \"test\" , \"package\" }, 7 ); string next = queue.Dequeue(); // next is \"urgent\". The remaining elements all have priority 7. In .NET, EnqueueRange() already uses Count to reserve space for the whole batch when the input implements ICollection<TElement> . If the queue is empty, the new elements all tie, so any arrangement satisfies the heap property. If the queue contains items, each new element has to find its place in the heap. C# public void EnqueueRange(IEnumerable<TElement> elements, TPriority priority) { ArgumentNullException.ThrowIfNull(elements); int count; if (elements is ICollection<TElement> collection && (coun",
-      "date": "2026-12-14",
-      "topics": [
-        "queues",
-        "optimization",
-        "dotnet"
       ]
     }
   ]

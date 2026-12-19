@@ -2,6 +2,16 @@
   "url": "https://joshfrye.com/feed.xml",
   "posts": [
     {
+      "link": "https://joshfrye.com/blog/2026/12/patching-the-cachyos-installer-iso/",
+      "title": "Patching the CachyOS ISO to Fix a Broken Installer",
+      "description": "The last time I installed CachyOS, the installer died partway through and I had to patch its Python code by hand on the live USB. I went to install it again, and the bug is still there in the 261123 ISO: Command '['umount', '-v', '/tmp/calamares-root-s12ljf8x']' died with <Signals.SIGPIPE: 13>. This time I put the fix in the ISO. Here’s how to build one yourself. The Bug CachyOS uses the Calamares installer. The failing line is in /usr/lib/calamares/modules/mount/main.py : subprocess . check_call ([ \" umount \" , \" -v \" , root_mount_point ]) The -v makes umount print a message. SIGPIPE means it tried to print into a pipe nobody was reading anymore, so the kernel killed it. check_call sees the failure and the whole install stops. Without -v there’s nothing to print. Credit to FelixYoung on the CachyOS forum for posting the one-line fix. If You Only Need to Install Once You don’t need a custom ISO. Boot the stock one, click Launch installer , and wait for the installer window to open. Bef",
+      "date": "2026-12-18",
+      "topics": [
+        "iso-images",
+        "bugs"
+      ]
+    },
+    {
       "link": "https://joshfrye.com/blog/2026/08/lightsaber-repair-replacing-a-fried-tc4056a-ic/",
       "title": "Lightsaber Repair: Replacing a fried TC4056A IC",
       "description": "I recently fixed a lightsaber that went completely dead and refused to take a charge. When your weapon goes dark like that, there’s only one thing to do: break out the multimeter, draw up some schematics, and get the soldering iron hot. Here’s a step-by-step breakdown of how I diagnosed and fixed the issue: Step 1: Diagnosis & Schematics I started by pulling out the internal circuit board. Before diving into the weeds, I checked the battery’s voltage just to make sure it actually had power. Probing the battery to check voltage Once I confirmed the battery wasn’t the issue, I went ahead and desoldered it from the PCB. Pro tip: always remove power from your board before measuring resistance, otherwise you’ll get completely bogus readings or end up frying your equipment. With the board safely unpowered, I grabbed some paper, sketched out the circuit paths, and started probing the tiny surface-mount ceramic chip resistors to check their resistance. Probing the ceramic resistors to check re",

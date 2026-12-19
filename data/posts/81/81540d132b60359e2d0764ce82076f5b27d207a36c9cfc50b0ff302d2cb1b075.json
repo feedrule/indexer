@@ -1,0 +1,33 @@
+{
+  "url": "https://emanueldanci.com/atom.xml",
+  "posts": [
+    {
+      "link": "https://emanueldanci.com/building-ari-note-3-the-trust-problem/",
+      "title": "Building Ari, note #3: the trust problem",
+      "description": "Building an agent that replies to customers on its own (autonomous), and that can answer differently on different runs (non-deterministic), comes with a hard problem: trust . How do you know it does a good enough job to handle support on its own? There are two sides to this. How we, the builders, know Ari is good, and how our customers know Ari is good. In both cases the answer is a spectrum of checks. At the simplest end you ask it questions and read the answers one by one. At the other end you build datasets and run statistical evaluations that tell you how often it answers correctly (called evals ). We run those checks constantly. But we also want to put them in our customers' hands, and we're building a series of features in that direction. The latest is Shadow Mode . Shadow Mode runs Ari on the threads you choose, and instead of replying to the customer it records what it would have done as a timeline entry only your team sees: the answer it would have sent, or the reason it would",
+      "date": "2026-12-18",
+      "topics": [
+        "trust",
+        "ai-agents"
+      ]
+    },
+    {
+      "link": "https://emanueldanci.com/building-ari-note-2-behind-the-magic/",
+      "title": "Building Ari, note #2: behind the magic",
+      "description": "Ari can now understand attachments: screenshots, logs, PDFs. A customer drops in a log file and Ari pulls the error straight out of it. This is one of my favorite features we've added to Ari. Here's a quick demo from an early version. Here's what building it actually looked like. Migrating to a new SDK version, so it would accept file types that aren't images. Sniffing MIME types because someone sends a PDF named screenshot.png. Sanitizing file names. Being defensive about broken and malformed inputs. Chasing latency, measuring runs and trying variations to keep it fast enough. Wiring in deterministic guardrails so our zero data retention promise holds. And covering a wider attack surface: prompt injection, text hidden in a screenshot, commands buried inside a PDF. A powerful feature sitting on unglamorous work, as with many AI features nowadays.",
+      "date": "2026-12-18",
+      "topics": [
+        "files"
+      ]
+    },
+    {
+      "link": "https://emanueldanci.com/building-knowledge-note-1-finding-the-gaps/",
+      "title": "Building Knowledge, note #1: fixing the gaps",
+      "description": "An agent's answer can't be better than the knowledge it has access to. Since this is critical for Ari , Sidekick and every other agent running on Plain, we've started treating knowledge as a product of its own. The goal is a self-improving knowledge loop: it learns from the answers your team has already written, and when an agent can't answer something, you see what's missing, you fill it in, and next time the agent can answer. The first part we built is Knowledge Gaps . When Ari can't answer, it hands off to a human and records the question. Plain then classifies the question, and if it's a general product question your docs should cover, it creates a knowledge gap. This is necessary as not all unanswered questions are knowledge gaps. For example, \"Can you escalate this?\" is someone asking for an action and \"What plan am I on?\" needs access to the customer's account, which Ari doesn't have yet. Then Sidekick helps you fill it. It reads the threads linked to the gap, past closed thread",
+      "date": "2026-10-09",
+      "topics": [
+        "ai-agents"
+      ]
+    }
+  ]
+}

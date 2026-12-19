@@ -7,14 +7,19 @@
       "description": "MonkeyPatch is a fascinating tool provided by pytest, which is one a famous testing framework for Python. An example clarifying its usage is shown in the [ documentation ]: Given a file we wish to test: import requests def get_json ( url ) : r = requests . get ( url ) return r . json ( ) We can have the following test file: import requests import app # the file above class MockResponse : @ staticmethod def json ( ) : return { \"mock_key\" : \"mock_response\" } def test_get_json ( monkeypatch ) : def mock_get ( * args , ** kwargs ) : return MockResponse ( ) monkeypatch . setattr ( requests , \"get\" , mock_get ) result = app . get_json ( \"https://fakeurl\" ) assert result [ \"mock_key\" ] == \"mock_response\" And, voila. monkeypatch patched requests.get to return the static json we wanted. And so, the natural question is: how does Pytest do it? Is there some magic behind the scenes? Is it simple and obvious? Let’s find out! Taking a Look We start with our usual [ CTRL+F ] procedure: Cloning the [",
       "date": "2026-02-17",
       "topics": [
-        "python"
+        "python",
+        "mocks"
       ]
     },
     {
       "link": "https://harpaz.wordpress.com/2025/12/21/power-prime-numbers/",
       "title": "Power-Prime Numbers",
       "description": "Here’s a fun little idea: Prime numbers are numbers which factor only to 1 and to themselves, with respect to the operation of multiplication . What about the operation of power? What would power-prime numbers look like? As a rough definition, we can think of it this way: A multiplication-prime number is a number which is built only using itself. For example, , are primes, is not. Note that we do not care about the “lower tier” operation, which is addition. 3 may be composed of , but that doesn’t stop 3 from being a multiplication-prime number. Likewise, we can look at the first few numbers and decompose them to powers: , , , , , , , . We see that most numbers are similar: are both multiplication-prime and power-prime. are neither. is special. It is not a multiplication-prime, but is a power-prime. Starting off Small – Counting Primes Onto the internet we go, to find a piece of code that finds multiplication-prime numbers. And indeed, we find a nice function [ here ] It works well, and",
-      "date": "2025-12-21"
+      "date": "2025-12-21",
+      "topics": [
+        "prime-numbers",
+        "numbers"
+      ]
     },
     {
       "link": "https://harpaz.wordpress.com/2025/11/23/debugging-python-printing-the-python-call-stack/",

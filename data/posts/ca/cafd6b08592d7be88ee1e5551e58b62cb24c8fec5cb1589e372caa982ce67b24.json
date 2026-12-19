@@ -2,33 +2,32 @@
   "url": "https://www.yellowduck.be/posts/feed",
   "posts": [
     {
-      "link": "https://www.yellowduck.be/posts/how-i-use-ai-oct-2026",
-      "title": "🔗 How I Use AI (Oct 2026)",
-      "description": "What changes when coding agents become faster than the people managing them? Ben Stolovitz’s annual account describes a year of AI moving from helpful autocomplete to a daily crew of five or six agents, each tackling features, bugs, tests, and pull requests. They make rapid experiments and tedious fixes easier, but still need human judgment: left alone, they can produce unreadable code and poor architecture. Stolovitz now reviews agents’ work at the level of design and patterns, while building rules and test harnesses to catch recurring mistakes. The shift has costs, too. Juggling agents is tiring, and delegating code can drain the craft from programming. Beyond coding, AI summaries have become Stolovitz’s default for search, while LLMs serve as patient tutors for topics from emergency response to legal documents. The piece weighs those benefits against trust, learning, and the need to deliberately ask AI to teach rather than simply do the work. Continue reading on ben.stolovitz.com #r",
-      "date": "2026-12-17",
+      "link": "https://www.yellowduck.be/posts/simple-feature-flags-in-elixir",
+      "title": "🔗 Simple feature flags in Elixir",
+      "description": "What if feature flags could be stable, predictable, and require no third-party service? Dan Schultzer shows how to build a lightweight flag system in Elixir using a user’s UUID and an MD5 hash to assign users deterministically to rollout cohorts. A ratio such as 0.25 puts roughly a quarter of users in the enabled group, while Ecto queries apply the same calculation in PostgreSQL so the database can filter users by flag. The article also covers gating application behavior, returning flags from an API, and comparing outcomes for enabled and disabled cohorts with analytics queries. Its practical warning matters: cohort identifiers must be both stable and unique, or users can shift groups and undermine the results. The approach keeps rollout logic close to the app and makes basic A/B testing possible with Elixir and PostgreSQL alone. Continue reading on danschultzer.com #reading-list #database #http #elixir #postgresql",
+      "date": "2026-12-19",
       "topics": [
-        "ai-coding",
+        "feature-flags",
+        "elixir"
+      ]
+    },
+    {
+      "link": "https://www.yellowduck.be/posts/how-im-fighting-the-ai-brain-fry",
+      "title": "🔗 How I'm Fighting the AI Brain Fry",
+      "description": "What happens when AI coding assistants turn one task into 20 open threads? Sergey Kuhne describes how juggling Claude Code and Codex sessions left him exhausted, distracted, and unsure where to pick up. His experiment tackles the problem with a priority queue stored in Git: each ticket is a Markdown file beside the relevant code, and committed snapshots preserve the work across sessions. An agent researches tickets, builds those marked safe, runs tests and browser checks, and verifies deployed work, but it does not make decisions or deploy to production. Instead, items needing human judgment appear in an owner inbox, with a Claude artifact providing one review page per ticket. Kuhne’s key habit is to handle one item, make a decision or request an action, then put it back into the queue. That closure helps clear the context from memory. The system is still evolving, especially around preparing context and preventing blocked tickets from looping, but it offers a practical way to keep AI-",
+      "date": "2026-12-18",
+      "topics": [
+        "using-ai",
         "ai-agents"
       ]
     },
     {
-      "link": "https://www.yellowduck.be/posts/elixir-and-rust-is-a-good-mix",
-      "title": "🔗 Elixir and Rust is a Good Mix",
-      "description": "What if an Elixir app could borrow Rust’s speed without taking on a whole new development workflow? This Fly.io post shows how Rustler connects Rust code to Elixir through Native Implemented Functions, starting with a simple addition function and moving on to image conversion with Rust’s image crate. The example turns a PNG into a JPEG at a chosen quality, with Rustler rebuilding changed code during an open IEx session. The post also highlights an important BEAM constraint: a long-running NIF can block scheduler work. Marking the image function with schedule = \"DirtyCpu\" lets the runtime handle CPU-heavy work without freezing everything else. For deployment, it demonstrates building the Rust library in a Docker stage and configuring Rustler to load the prebuilt artifact. It’s a practical route to Rust’s ecosystem when Elixir lacks a suitable package, with the scheduling and build details that make the integration usable. Continue reading on fly.io #reading-list #rust #development #elix",
-      "date": "2026-12-17",
+      "link": "https://www.yellowduck.be/posts/use-ash-and-get-an-mcp-for-free",
+      "title": "🔗 Use Ash and Get an MCP for Free",
+      "description": "What if an MCP server didn’t mean weeks of extra endpoints, schemas, and permissions work? Zach Daniel shows how AshAi can turn existing Ash actions into MCP tools, deriving input schemas from action arguments, types, constraints, and descriptions. The article walks through installing AshAi, selecting and describing tools, and mounting the MCP router. It also covers remote authentication with OAuth 2.1, or API keys for simpler setups. The strongest point is that MCP calls run through the same Ash policies, validations, and multitenancy rules as the rest of the app. AshAi can even hide tools an actor isn’t authorized to use. For teams tracking agent behavior, Daniel also demonstrates adding PostHog intent capture with AshAi’s transformer hooks and telemetry, without needing a dedicated Elixir SDK. Continue reading on ash-hq.org #reading-list #ai #elixir #phoenix #auth",
+      "date": "2026-12-18",
       "topics": [
-        "rust"
-      ]
-    },
-    {
-      "link": "https://www.yellowduck.be/posts/how-i-design-database-schemas-as-a-senior-developer-for-better-results",
-      "title": "🔗 How I Design Database Schemas as a Senior Developer for Better Results",
-      "description": "What if a schema can pass every standard checklist and still quietly rewrite your financial history? Vinod Pal draws on more than a decade of database work to show how subtle modeling choices can trigger production failures and costly rewrites. Using six examples from a ride-sharing app, he examines ambiguous NULL values, the need to track both when a fact was true and when it was recorded, and why payments should preserve the exchange rate and converted amount used at the time. The examples also challenge familiar advice: normalization is not a reason to recalculate past transactions from today’s rates. The article turns each failure into a practical design question, with SQL examples that make the trade-offs concrete. Its central point is that schemas must preserve business meaning over time, not merely satisfy textbook rules. The supplied text ends partway through the fourth review, so the remaining examples are not available here. Continue reading on freedium-mirror.cfd #reading-li",
-      "date": "2026-12-17",
-      "topics": [
-        "financial-data",
-        "databases",
-        "data-modeling"
+        "mcp"
       ]
     }
   ]

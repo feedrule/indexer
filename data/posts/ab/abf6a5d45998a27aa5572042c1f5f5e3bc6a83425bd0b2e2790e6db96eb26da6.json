@@ -2,13 +2,25 @@
   "url": "https://00f.net/atom.xml",
   "posts": [
     {
+      "link": "https://00f.net/2026/12/18/post-quantum-authentication-for-javascript/",
+      "title": "Post-quantum authentication for JavaScript",
+      "description": "A lot of HTTP request authentication happens in JavaScript. This is especially true on CDNs. JavaScript is the primary way to run code at the edge, and a CDN is typically where authentication gets enforced: invalid requests get rejected before they cost the origin anything. And for fast cryptography, JavaScript code typically use the widely available WebCrypto APIs. And ML-DSA is slowly showing up there: Chrome 158, Node 26 and Deno 2.9 support it. Bun doesn’t yet, and neither do CDNs that haven’t updated yet. Still, even where it’s available, ML-DSA has the problem I described in my previous post about JWT : ML-DSA-44 signatures are 2420 bytes. A token that takes 212 characters with ES256 takes 3359 characters with ML-DSA-44, and it’s sent with every authenticated request. Not great. UOV doesn’t have that problem. With UOV-Is, the same token is 256 characters long, about the size of an ES384 token, and smaller than an RS256 one. But UOV isn’t part of WebCrypto. Enter js-uov , an imple",
+      "date": "2026-12-17",
+      "topics": [
+        "javascript",
+        "post-quantum",
+        "authentication"
+      ]
+    },
+    {
       "link": "https://00f.net/2026/12/15/clever-wasm-libsodium-benchmark/",
       "title": "clever-wasm, a new WebAssembly runtime",
-      "description": "There’s a new WebAssembly runtime out there, named clever-wasm . It ships a JIT for x86_64 and ARM64, an interpreter, and a compiler from WebAssembly to C. It’s pretty new so it wasn’t part of the previous webassembly benchmarks , but as its README calls it the fastest WebAssembly JIT, I wanted to quickly see how it actually performs. So I took the exact libsodium benchmark suite I used last time and ran it on clever-wasm, next to Wasmtime, Wasmer, WAVM and wasm2c. Ingredients As usual, the test programs are libsodium’s own tests, run in benchmark mode, from libsodium commit 2a15872a . They were compiled with Zig: zig build -Dtarget = wasm32-freestanding --release = fast -Dcpu = lime1+simd128+wide_arithmetic+relaxed_simd And the same with fewer features for the other builds. The host was the same as before: my good old AMD Ryzen 7700, with frequency boost disabled. Versions: Runtime Version SIMD Wide arithmetic Wasmtime 48.0.11 yes yes Wasmer (LLVM and Cranelift) 7.6.0 yes yes WAVM nig",
+      "description": "Update (December 18, 2026): A few days after this post was published, the clever-wasm developers released clever-wasm 0.1.1 , with huge performance improvements and support for SIMD and wide arithmetic. So I ran all the benchmarks again and rewrote this post. There’s a new WebAssembly runtime out there, named clever-wasm . It ships a JIT for x86_64 and ARM64, an interpreter, and a compiler from WebAssembly to C. It’s pretty new so it wasn’t part of the previous webassembly benchmarks , but as its README calls it the fastest WebAssembly JIT, I wanted to quickly see how it actually performs. So I took the exact libsodium benchmark suite I used last time and ran it on clever-wasm, next to Wasmtime, Wasmer, WAVM and wasm2c. Ingredients As usual, the test programs are libsodium’s own tests, run in benchmark mode, from libsodium commit 2a15872a . They were compiled with Zig: zig build -Dtarget = wasm32-freestanding --release = fast -Dcpu = lime1+simd128+wide_arithmetic+relaxed_simd And the s",
       "date": "2026-12-14",
       "topics": [
+        "benchmarks",
         "webassembly",
-        "benchmarks"
+        "assembly-language"
       ]
     },
     {
@@ -20,17 +32,6 @@
         "migrations",
         "post-quantum",
         "public-key-crypto"
-      ]
-    },
-    {
-      "link": "https://00f.net/2026/12/09/post-quantum-jwt/",
-      "title": "Post-quantum JWT and HTTP headers",
-      "description": "After the rush to deploy post-quantum cryptography that followed the NSA announcements, people quickly realized that TLS key exchange was only a small part of the story. JWT tokens are a horrible and inefficient design. Yet they are used everywhere and commonly sent in HTTP requests as HTTP headers. And this is where going post-quantum gets tricky. At the lowest security level, an ML-DSA signature takes up 2420 bytes, or 3227 base64 characters. With HTTP cookies typically limited to 4096 bytes, that doesn’t leave much room for actual data, especially with the overhead of JWT’s JSON and base64 encoding. For many existing applications using classical 64 byte ECDSA signatures, switching to ML-DSA is technically impossible. And as an auth token goes out with every authenticated request, you want to keep it as small as possible anyway. So what can we do? Worried about someone recovering your secret signing key? Whatever algorithm you use, start by making sure you aren’t using the same key p",
-      "date": "2026-12-08",
-      "topics": [
-        "jwt",
-        "post-quantum",
-        "auth-tokens"
       ]
     }
   ]
