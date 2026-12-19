@@ -250,7 +250,19 @@ async function card(id, td) {
   td.append(digest);
 }
 
-let ids = [], shown = 0, run = 0, timer = 0;
+let ids = [], shown = 0, run = 0, timer = 0, inView = false;
+// The next CARDS results' files, fetched into the cache ahead (from when "Show more" is in view),
+// so the next click's cards fill in at once.
+function preload() {
+  for (const id of ids.slice(shown, shown + CARDS)) {
+    get(`${SEARCH}ids/${Math.floor(id / IDS_PER_FILE)}.json`).then((list) => {
+      const sha = list[id % IDS_PER_FILE];
+      if (!/^[0-9a-f]{64}$/.test(sha)) return;
+      get(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`).catch(() => {});
+      get(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`).catch(() => {});
+    }).catch(() => {});
+  }
+}
 // CARDS cards for a new query, then as many again per "Show more" click.
 function showMore() {
   for (const id of ids.slice(shown, shown + CARDS)) {
@@ -261,8 +273,13 @@ function showMore() {
   }
   shown = Math.min(ids.length, shown + CARDS);
   more.hidden = shown >= ids.length;
+  if (inView && !more.hidden) preload();
 }
 more.addEventListener("click", showMore);
+new IntersectionObserver((entries) => {
+  inView = entries.some((e) => e.isIntersecting);
+  if (inView) preload();
+}).observe(more);
 
 async function searchFeeds(query, mine) {
   try {
