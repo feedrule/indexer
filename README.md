@@ -20,7 +20,7 @@ A few popular topics: [ai](https://feedrule.github.io/indexer/topic/ai/) ·
 
 ## Find feeds
 
-- **Browse by topic.** Each topic has a page with up to 200 feeds, most recently active first.
+- **Browse by topic.** Each topic has a page with all its feeds, most recently active first.
 - **Search.** The search box on the home page finds topics, and feeds by any word in their title,
   description or recent posts. A search is a link you can share:
   [`?q=spring boot`](https://feedrule.github.io/indexer/?q=spring%20boot).

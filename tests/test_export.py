@@ -36,7 +36,6 @@ from indexer.publish.site import (
     INDEX_TOPICS,
     MIN_INDEXED_FEEDS,
     PAGE_ROWS,
-    SHOWN_ROWS,
     SOURCES,
     STYLE_VERSION,
     SUBTITLE_CHARS,
@@ -69,11 +68,16 @@ def page(topic: object) -> str:
 
 
 def rows(html: str) -> list[str]:
-    return re.findall(r'<a class="digest corner" href="([^"]*)"', html)
+    return re.findall(r'<a class="digest corner" href="([^"]*)"', untemplated(html))
 
 
 def feed_links(html: str) -> list[str]:
-    return re.findall(r'<a class="rss" href="([^"]*)"', html)
+    return re.findall(r'<a class="rss" href="([^"]*)"', untemplated(html))
+
+
+def untemplated(html: str) -> str:
+    """The page without its row template (the empty row "Show more" fills in)."""
+    return re.sub(r'<template id="row">.*?</template>', "", html, flags=re.S)
 
 
 def chips(index: str) -> list[str]:
@@ -141,6 +145,11 @@ def test_topic_page_rows_are_escaped_and_capped() -> None:
     assert "<script>" not in html.split("<table")[1].split("</table>")[0]
     assert "&lt;script&gt;alert(1)&lt;/script&gt; &amp; &#34;x&#34;" in html  # autoescaped
     assert f"{PAGE_ROWS + 6} active feeds are about" in html
+    # past the page's rows, "Show more" reads the rest from links.txt and the previews
+    assert '<button id="more"' in html
+    assert f'const STEP = {PAGE_ROWS}, LINKS = "{DATA}topic/x/links.txt"' in html
+    assert '<template id="row">' in html
+    assert f'DATA = "{DATA}"' in html
     # a non-http site URL is never a link: the feed's home page replaces it
     (only,) = top_topics([feeds[-1]], 1)
     assert "javascript:" not in page(only)
@@ -393,7 +402,6 @@ def test_per_file_caps_keep_the_most_recently_active() -> None:
     html = page(topic)
     assert feed_links(html) == opml[:PAGE_ROWS]  # the page shows the start of feeds.opml
     assert f"{LINKS_MAX + 300:,} active feeds are about" in html
-    assert f"Below: the {PAGE_ROWS} most recently active" in html
     assert f"has the {OPML_MAX} most recently active" in html
     assert f"lists the {LINKS_MAX:,} most recently active" in html
 
@@ -844,17 +852,16 @@ def test_rows_show_the_subtitle_escaped_and_cut() -> None:
     assert len(subs[1]) == SUBTITLE_CHARS and subs[1].endswith("…")
 
 
-def test_show_more_reveals_the_rest_of_the_rows() -> None:
-    (topic,) = top_topics([feed(i, "x") for i in range(SHOWN_ROWS + 5)], 1)
+def test_show_more_loads_the_rest_of_the_rows() -> None:
+    (topic,) = top_topics([feed(i, "x") for i in range(PAGE_ROWS + 5)], 1)
     html = page(topic)
-    assert len(rows(html)) == SHOWN_ROWS + 5  # all in the page: it works without the script
+    assert len(rows(html)) == PAGE_ROWS  # the rest come from links.txt
     assert '<button id="more" class="button ghost" type="button" hidden>Show more</button>' in html
-    assert f"const step = {SHOWN_ROWS}," in html
-    (small,) = top_topics([feed(i, "x") for i in range(SHOWN_ROWS)], 1)
-    assert 'id="more"' not in page(small)  # nothing more to show
+    (small,) = top_topics([feed(i, "x") for i in range(PAGE_ROWS)], 1)
+    assert 'id="more"' not in page(small) and 'id="row"' not in page(small)  # nothing more
 
 
-def test_source_selector_lists_the_page_sources_in_order() -> None:
+def test_source_selector_lists_every_source_on_every_topic_page() -> None:
     smallweb = "https://raw.githubusercontent.com/kagisearch/smallweb/main/smallweb.txt"
     proposals = "https://github.com/feedrule/indexer/blob/proposals/data/proposals/x.yaml"
     feeds = [
@@ -865,13 +872,8 @@ def test_source_selector_lists_the_page_sources_in_order() -> None:
     ]
     (topic,) = top_topics(feeds, 1)
     html = page(topic)
-    options = re.findall(r'<option value="([^"]*)">([^<]*)</option>', html)
-    assert options == [
-        ("", "All sources (4 feeds)"),
-        ("kagisearch/smallweb", "kagisearch/smallweb (2 feeds)"),
-        ("data/proposals/", "data/proposals/ (1 feed)"),
-        ("Unknown", "Unknown (1 feed)"),
-    ]
+    every = [("", "All sources")] + [(s.name, s.name) for s in SOURCES] + [("Unknown", "Unknown")]
+    assert re.findall(r'<option value="([^"]*)">([^<]*)</option>', html) == every
     assert sorted(re.findall(r'<tr data-source="([^"]*)">', html)) == [
         "Unknown",
         "data/proposals/",
@@ -879,8 +881,8 @@ def test_source_selector_lists_the_page_sources_in_order() -> None:
         "kagisearch/smallweb",
     ]
     assert 'id="source-pick" hidden' in html  # shown by the script only
-    (single,) = top_topics([feed(i, "x") for i in range(3)], 1)
-    assert 'id="source"' not in page(single)  # one source: nothing to choose
+    (single,) = top_topics([feed(i, "x") for i in range(3)], 1)  # one source: the same list
+    assert re.findall(r'<option value="([^"]*)">([^<]*)</option>', page(single)) == every
 
 
 def test_preview_source_names_the_list() -> None:

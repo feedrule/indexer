@@ -1,31 +1,7 @@
 {% extends "base.html" %}
 {% macro some(cap) %}{% if total <= cap %}all {{ total|num }}{% else %}the {{ cap|num }} most recently active{% endif %}{% endmacro %}
-{% block body %}
-<nav class="crumbs"><a href="../../">All topics</a> / {{ topic }}</nav>
-<h1>{{ topic }} <span class="muted">blogs and RSS feeds</span></h1>
-{% if total <= rows|length %}
-<p class="lead">{{ total|num }} active feeds about <b>{{ topic }}</b>, newest post first. Subscribe to all of them at once by importing the OPML file into a feed reader.</p>
-{% else %}
-<p class="lead">{{ total|num }} active feeds are about <b>{{ topic }}</b>. Below: the {{ rows|length|num }} most recently active, newest post first. The OPML file (to import into a feed reader) has {{ some(opml_max) }}; links.txt lists {{ some(links_max) }}, one feed URL per line.</p>
-{% endif %}
-<p class="actions"><a class="button" href="{{ data }}feeds.opml">.OPML</a>
-<a class="button ghost" href="{{ data }}links.txt">.TXT</a></p>
-<p class="tip"><img src="../../{{ icon }}" width="20" height="20" alt=""><span data-nosnippet>Click the icon at the right
-of a feed to get its new posts by email: a free digest from <a href="{{ feedrule }}">feedrule.com</a>,
-with keyword filters and no account.</span></p>
-{% if sources|length > 1 %}
-<p class="source-pick" id="source-pick" hidden><label for="source">Source</label>
-<select id="source">
-<option value="">All sources ({{ rows|length|num }} feeds)</option>
-{% for name, count in sources %}
-<option value="{{ name }}">{{ name }} ({{ count|num }} {{ "feed" if count == 1 else "feeds" }})</option>
-{% endfor %}
-</select></p>
-{% endif %}
-<table class="feeds">
-<thead><tr><th>Feed</th></tr></thead>
-<tbody>
-{% for row in rows %}
+{# One feed's row: the page's own rows, and the template "Show more" fills in. #}
+{% macro feed_row(row) %}
 <tr data-source="{{ row.source }}">
 <td class="feed">
 <a class="title" href="{{ row.site }}" rel="nofollow">{{ row.label }}</a>
@@ -35,7 +11,7 @@ with keyword filters and no account.</span></p>
 {% endif %}
 <span class="meta"><a class="site" href="{{ row.site }}" rel="nofollow">Website</a> · <a class="rss" href="{{ row.feed }}" rel="nofollow">Feed</a> · <a class="preview" href="../../{{ row.preview }}">Preview</a></span>
 {% if row.date %}
-<span class="meta">Last indexed post: <time datetime="{{ row.date }}">{{ row.date }}</time></span>
+<span class="meta date">Last indexed post: <time datetime="{{ row.date }}">{{ row.date }}</time></span>
 {% endif %}
 {% if row.topics %}
 <span class="ftopics">{% for name, slug in row.topics %}{% if slug %}<a href="../{{ slug }}/">{{ name }}</a>{% else %}<span>{{ name }}</span>{% endif %}{% endfor %}</span>
@@ -43,33 +19,133 @@ with keyword filters and no account.</span></p>
 <a class="digest corner" href="{{ row.feedrule }}" rel="nofollow" title="Email digest by Feedrule: get this feed's new posts by email"><img src="../../{{ icon }}" width="20" height="20" alt="Email digest by Feedrule"></a>
 </td>
 </tr>
+{% endmacro %}
+{% block body %}
+<nav class="crumbs"><a href="../../">All topics</a> / {{ topic }}</nav>
+<h1>{{ topic }} <span class="muted">blogs and RSS feeds</span></h1>
+{% if total <= rows|length %}
+<p class="lead">{{ total|num }} active feeds about <b>{{ topic }}</b>, newest post first. Subscribe to all of them at once by importing the OPML file into a feed reader.</p>
+{% else %}
+<p class="lead">{{ total|num }} active feeds are about <b>{{ topic }}</b>, newest post first. The OPML file (to import into a feed reader) has {{ some(opml_max) }}; links.txt lists {{ some(links_max) }}, one feed URL per line.</p>
+{% endif %}
+<p class="actions"><a class="button" href="{{ data }}feeds.opml">.OPML</a>
+<a class="button ghost" href="{{ data }}links.txt">.TXT</a></p>
+<p class="tip"><img src="../../{{ icon }}" width="20" height="20" alt=""><span data-nosnippet>Click the icon at the right
+of a feed to get its new posts by email: a free digest from <a href="{{ feedrule }}">feedrule.com</a>,
+with keyword filters and no account.</span></p>
+<p class="source-pick" id="source-pick" hidden><label for="source">Source</label>
+<select id="source">
+<option value="">All sources</option>
+{% for name in sources %}
+<option value="{{ name }}">{{ name }}</option>
+{% endfor %}
+</select></p>
+<table class="feeds">
+<thead><tr><th>Feed</th></tr></thead>
+<tbody>
+{% for row in rows %}
+{{ feed_row(row) }}
 {% endfor %}
 </tbody>
 </table>
-{% if rows|length > shown_rows %}
+{% if listed > rows|length %}
 <p class="more"><button id="more" class="button ghost" type="button" hidden>Show more</button></p>
+<template id="row">{{ feed_row(template_row) }}</template>
 {% endif %}
-{% if rows|length > shown_rows or sources|length > 1 %}
 <script>
-// All rows are in the page. Of the selected source's rows (all by default), show SHOWN_ROWS,
-// then as many again per "Show more" click.
-const step = {{ shown_rows }}, more = document.getElementById("more"),
-  pick = document.getElementById("source"),
-  rows = [...document.querySelectorAll(".feeds tbody tr")];
-let shown = step;
-function update() {
-  const want = pick ? pick.value : "";
-  const match = rows.filter((row) => !want || row.dataset.source === want);
-  rows.forEach((row) => { row.hidden = true; });
-  match.slice(0, shown).forEach((row) => { row.hidden = false; });
-  if (more) more.hidden = shown >= match.length;
-}
-if (pick) {
+// The source picker hides the other sources' rows. "Show more" adds the next rows of the topic's
+// links.txt (read once: the page's rows are its first lines), filled in from the feeds' previews
+// into the #row template; the next batch is prepared ahead, from when the button comes into view. Fetched text is untrusted: it only goes in through textContent, and only
+// http(s) URLs become links.
+(() => {
+  const STEP = {{ rows|length }}, LINKS = {{ (data ~ "links.txt")|tojson }}, DATA = {{ data_url|tojson }},
+    FEEDRULE = {{ feedrule_form|tojson }}, TOPIC = {{ topic|tojson }}, SUBTITLE = {{ subtitle_chars }},
+    UNKNOWN = {{ unknown_source|tojson }};
+  const more = document.getElementById("more"), pick = document.getElementById("source"),
+    body = document.querySelector(".feeds tbody");
+  let links = null, next = STEP, ready = null;  // ready: the next batch of rows (a promise)
+
+  const http = (url) => {
+    try { return ["http:", "https:"].includes(new URL(url).protocol) ? url : null; } catch { return null; }
+  };
+  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  const hex = async (text) => [...new Uint8Array(await crypto.subtle.digest(
+    "SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+  // The page's row for a feed (site.py's _row), from its preview.
+  const row = (sha, feed) => {
+    const tr = document.getElementById("row").content.firstElementChild.cloneNode(true);
+    const at = (selector) => tr.querySelector(selector);
+    const label = line(feed.title) || feed.url, url = new URL(feed.url);
+    const site = http(feed.site) || `${url.protocol}//${url.host}/`;
+    tr.dataset.source = feed.source?.name || UNKNOWN;
+    Object.assign(at(".title"), { href: site, textContent: label });
+    at(".host").textContent = new URL(site).hostname;
+    at(".site").href = site;
+    at(".rss").href = feed.url;
+    at(".preview").href = `../../preview/?sha=${sha}`;
+    at(".digest").href = FEEDRULE + encodeURIComponent(feed.url).replace(/%3A/gi, ":").replace(/%2F/gi, "/");
+    let sub = [...line(feed.subtitle)];
+    if (sub.join("").toLowerCase() === label.toLowerCase()) sub = [];
+    if (sub.length > SUBTITLE) sub = [...sub.slice(0, SUBTITLE - 1).join("").trimEnd(), "…"];
+    if (sub.length) at(".sub").textContent = sub.join(""); else at(".sub").remove();
+    if (feed.last) Object.assign(at("time"), { dateTime: feed.last, textContent: feed.last });
+    else at(".date").remove();
+    const others = (Array.isArray(feed.topics) ? feed.topics : []).filter((t) => t !== TOPIC);
+    at(".ftopics").replaceChildren(...others.map((name) => {
+      const slug = String(name).replaceAll("+", "plus").replaceAll("#", "sharp");
+      const safe = /^[a-z0-9_-]{1,100}$/.test(slug), chip = document.createElement(safe ? "a" : "span");
+      chip.textContent = name;
+      if (safe) chip.href = `../${slug}/`;
+      return chip;
+    }));
+    if (!others.length) at(".ftopics").remove();
+    return tr;
+  };
+
+  // The next STEP feeds of links.txt, as rows (a failed preview is left out).
+  const batch = async () => {
+    if (links === null) {
+      const r = await fetch(LINKS);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      links = (await r.text()).split("\n").filter(Boolean);
+    }
+    const urls = links.slice(next, next + STEP);
+    const found = await Promise.all(urls.map(async (u) => {
+      const sha = await hex(u), r = await fetch(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`);
+      const feed = r.ok ? await r.json() : null;
+      return feed && http(feed.url) ? row(sha, feed) : null;
+    }));
+    next += urls.length;
+    return found.filter(Boolean);
+  };
+  const ended = () => links !== null && next >= links.length;
+  const prepare = () => (ready ??= batch().catch((error) => { ready = null; throw error; }));
+  const update = () => {
+    for (const tr of body.rows) tr.hidden = Boolean(pick.value) && tr.dataset.source !== pick.value;
+    if (more) more.hidden = ended() && ready === null;
+  };
   document.getElementById("source-pick").hidden = false;
-  pick.addEventListener("change", () => { shown = step; update(); });
-}
-if (more) more.addEventListener("click", () => { shown += step; update(); });
-update();
+  pick.addEventListener("change", update);
+  if (more) {
+    more.addEventListener("click", async () => {
+      more.disabled = true;
+      try {
+        const rows = await prepare();
+        ready = null;
+        body.append(...rows);
+        if (!ended()) prepare().catch(() => {});  // retried by the next click
+      } catch { /* the next click tries again */ }
+      more.disabled = false;
+      update();
+    });
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      prepare().catch(() => {});
+    }).observe(more);
+  }
+  update();
+})();
 </script>
-{% endif %}
 {% endblock %}

@@ -32,8 +32,12 @@ if TYPE_CHECKING:
     from indexer.publish.export import ListedFeed, Topic
 
 
-PAGE_ROWS = 200  # feeds on a topic page (the first ones of its feeds.opml)
-SHOWN_ROWS = 20  # of those, shown at first; "Show more" reveals as many again
+PAGE_ROWS = 20  # feeds in a topic page's HTML (its links.txt's first); "Show more" adds as many
+# The row "Show more" copies per feed it adds: every part present, set or removed by the script.
+TEMPLATE_ROW = {
+    "label": "", "subtitle": "-", "feed": "", "site": "", "host": "", "feedrule": "",
+    "preview": "", "topics": [("-", None)], "date": "-", "source": "",
+}  # fmt: skip
 UNKNOWN_SOURCE = "Unknown"  # the source selector's name for a feed not in SOURCES (or inputs)
 SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
 EXCERPT_CHARS = 1000  # a post's description on the preview page: all the posts branch keeps
@@ -232,21 +236,14 @@ def render_topic_page(
         opml_max=opml_max,
         links_max=links_max,
         rows=rows,
-        sources=page_sources(rows),
-        shown_rows=SHOWN_ROWS,
+        listed=min(total, links_max),  # the feeds of links.txt
+        sources=[s.name for s in SOURCES] + [UNKNOWN_SOURCE],  # the same on every page
+        template_row=TEMPLATE_ROW,
+        feedrule_form=FEEDRULE_FORM,
+        subtitle_chars=SUBTITLE_CHARS,
+        unknown_source=UNKNOWN_SOURCE,
         noindex=not indexed(topic),
     )
-
-
-def page_sources(rows: Sequence[Mapping[str, object]]) -> list[tuple[str, int]]:
-    """The sources of a topic page's rows with their row counts, in SOURCES order, Unknown
-    last: the options of its source selector."""
-    counts: dict[str, int] = {}
-    for row in rows:
-        name = str(row["source"])
-        counts[name] = counts.get(name, 0) + 1
-    order = [s.name for s in SOURCES] + [UNKNOWN_SOURCE]
-    return [(name, counts[name]) for name in order if name in counts]
 
 
 def indexed(topic: Topic) -> bool:

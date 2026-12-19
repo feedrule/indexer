@@ -42,6 +42,9 @@ Everything that comes from a feed is untrusted: it is escaped, only http(s) URLs
 links to feeds and their sites are `nofollow`. The scripts build pages with `textContent`, never
 HTML strings.
 
+A topic page's HTML holds its 20 most recently active feeds; past those, "Show more" reads the
+topic's `links.txt` once and builds the next rows from the feeds' previews.
+
 Small topic pages are `noindex` and left out of the sitemap, so search engines don't see thin
 pages. The sitemap itself lists only the main pages and a hand-picked set of topics
 (`src/indexer/publish/sitemap-topics.txt`).

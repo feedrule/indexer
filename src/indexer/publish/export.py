@@ -40,7 +40,7 @@ MARKER = ".indexer-output"
 SLUG = re.compile(r"[a-z0-9_-]{1,100}")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")  # a post's date, as stored
 # Per-topic caps. Each file keeps the most recently active feeds (newest post first), so the topic
-# page (site.PAGE_ROWS) lists the first feeds of feeds.opml, which lists the first of links.txt.
+# page (site.PAGE_ROWS, then more from links.txt) and feeds.opml list the first of links.txt.
 LINKS_MAX = 50_000  # links.txt (~35 bytes a line: ~1.7 MB at most)
 OPML_MAX = 500  # feeds.opml
 # Where the output branch is served: docs/ by GitHub Pages, the data files from raw.
