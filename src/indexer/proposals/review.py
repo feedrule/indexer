@@ -16,9 +16,10 @@ answer for the person who checks the review, never written to the file.
 
 `apply_decisions` sets only the `accept`, `learn` and `reason` keys of each feed (with
 `partial`, of the feeds decided, the others left as they are): accept gives
-`accept: true` and `learn: true`, reject `accept: false`, `learn: true` and the reason if any,
-unsure `accept: false` and `learn: false` (no reason; a feed nobody could judge doesn't teach the
-proposal filter). Every other line of the file stays as it was, byte for byte.
+`accept: true` and `learn: true`, reject `accept: false`, `learn: true` and the reason if any
+(`learn: false` for either when the decision says so), unsure `accept: false` and
+`learn: false` (no reason; a feed nobody could judge doesn't teach the proposal filter). Every
+other line of the file stays as it was, byte for byte.
 
 The answer is untrusted (feed text may have steered the model), so it is all or nothing: an
 unknown word or reason, a URL not in the file or given twice, or a feed left without a line
@@ -166,6 +167,7 @@ class Decision:
     verdict: Verdict
     reason: str | None  # for a reject only, and optional
     note: str = ""  # the model's note (between the URL and the verdict), for people; not written
+    learn: bool = True  # False: `learn: false` whatever the verdict (unsure is never learned)
 
 
 def parse_decisions(text: str) -> dict[str, Decision]:
@@ -263,7 +265,13 @@ def apply_decisions(text: str, decisions: Mapping[str, Decision], partial: bool 
 def apply_file(path: Path, answer: str, partial: bool = False) -> dict[Verdict, int]:
     """Apply the model's answer to the proposal file at `path` (atomically: a failure leaves it
     as it was) and count the verdicts. With `partial`, the answer may decide some feeds only."""
-    decisions = parse_decisions(answer)
+    return write_decisions(path, parse_decisions(answer), partial)
+
+
+def write_decisions(
+    path: Path, decisions: Mapping[str, Decision], partial: bool = False
+) -> dict[Verdict, int]:
+    """Apply decisions to the proposal file at `path`, as `apply_file` does, and count them."""
     edited = apply_decisions(path.read_text("utf-8"), decisions, partial)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(edited, "utf-8")
@@ -276,7 +284,7 @@ def apply_file(path: Path, answer: str, partial: bool = False) -> dict[Verdict, 
 
 def _keys(decision: Decision) -> dict[str, Any]:
     keys: dict[str, Any] = {"accept": decision.verdict == "accept"}
-    keys["learn"] = decision.verdict != "unsure"
+    keys["learn"] = decision.learn and decision.verdict != "unsure"
     if decision.reason is not None:
         keys["reason"] = decision.reason
     return keys

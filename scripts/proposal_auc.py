@@ -1,7 +1,7 @@
 """How well the proposal filter's scores ranked a reviewed proposal file: the AUC of each feed's
-`score` against its `accept`, over every feed in the file (`learn: false` ones count as rejected,
-as they are). Each score was written by `indexer proposals` before the review, from a model that
-never saw the file, so this is a held-out measure.
+`score` against its `accept`, over every feed in the file (`learn: false` ones too). Each score
+was written by `indexer proposals` before the review, from a model that never saw the file, so
+this is a held-out measure.
 
     uv run python scripts/proposal_auc.py proposals/data/proposals/202611/28-161818.yaml [...]
 

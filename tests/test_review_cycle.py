@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from indexer.check.feed import RecentPost
-from indexer.proposals.cycle import Cycle, CycleError, combine, top_rejects
+from indexer.proposals.cycle import Cycle, CycleError, by_score, combine, top_rejects
 from indexer.proposals.files import render_entries
 from indexer.proposals.review import (
     Decision,
@@ -144,7 +144,8 @@ def test_the_cycle(checkout: Path, tmp_path: Path) -> None:
     log = git(work, "log", "--format=%s%n%b", "origin/proposals-20261208-125343").splitlines()
     assert log[0] == (
         "Proposals 08-125343: Opus review of the 3 accepted feeds (1 kept, 1 rejected, 1 unsure)"
-        " and of the top 1 rejects by score (1 accepted)"
+        " and of the top 1 rejects by score (1 accepted);"
+        " 0 scored 3, decided by the proposal score (0 accepted, 0 rejected, not learned)"
     )
     assert "Proposals 08-125343: Haiku review, 3 accepted, 2 rejected, 0 unsure" in log
     assert "Co-Authored-By: T <t@example.com>" in log
@@ -185,12 +186,54 @@ def test_the_cycle_commits_nothing_when_the_second_model_agrees(
 ) -> None:
     def agreeing(argv: Sequence[str], text: str) -> str:
         url = next(line[5:] for line in text.splitlines() if line.startswith("url: "))
-        return f"reason: as haiku | score: {SAYS['haiku', False][url]}\n"
+        score = SAYS["haiku", False][url]
+        return f"reason: as haiku | score: {4 if score == 3 else score}\n"  # a 3 goes to the score
 
     Cycle("p", tmp_path / "traces", run=agreeing)(checkout)
     work = checkout.parents[3]
     log = git(work, "log", "--format=%s", "origin/proposals-20261208-125343").splitlines()
     assert log[0].startswith("Proposals 08-125343: Haiku review") and len(log) == 2
+
+
+def test_a_full_review_of_3_leaves_it_to_the_proposal_score(checkout: Path, tmp_path: Path) -> None:
+    # Haiku accepts A (score 0.5), B (0.4) and C (0.3). Opus in full says 3 to A and B, and to D
+    # (0.9), the top reject; cut short, it accepts A and B and rejects C, which it accepts in full.
+    says = {
+        ("haiku", False): {A: 4, B: 4, C: 4, D: 2, E: 1},
+        ("opus", True): {A: 4, B: 3, C: 2},
+        ("opus", False): {A: 3, B: 3, C: 4, D: 3, E: 1},
+    }
+
+    def tied(argv: Sequence[str], text: str) -> str:
+        model = argv[argv.index("--model") + 1]
+        url = next(line[5:] for line in text.splitlines() if line.startswith("url: "))
+        return f"reason: {model} | score: {says[model, '…' in text][url]}\n"
+
+    traces = tmp_path / "traces"
+    Cycle("p", traces, reject_share=0.5, run=tied)(checkout)
+    assert verdicts(checkout) == {
+        A: (True, False),  # 3 in full, score 0.5: accepted, not learned
+        B: (False, False),  # 3 in full, score 0.4: rejected, not learned
+        C: (False, False),  # the two reviews disagree: unsure, whatever the full one says
+        D: (True, False),  # the top reject, 3 in full, score 0.9: accepted, not learned
+        E: (False, True),  # not read again
+    }
+    log = git(checkout.parents[3], "log", "--format=%s", "origin/proposals-20261208-125343")
+    assert (
+        "; 3 scored 3, decided by the proposal score (2 accepted, 1 rejected, not learned)" in log
+    )
+    final = (traces / "202612-08-125343.final.txt").read_text()
+    assert "/ proposal score 0.400: reject, not learned | reject -" in final
+
+
+def test_by_score_rejects_without_a_score_and_keeps_unsure() -> None:
+    accepted = Decision("accept", None, "score 3: x")
+    assert by_score(accepted, None) == Decision(
+        "reject", None, "score 3: x / proposal score none: reject, not learned", learn=False
+    )
+    assert by_score(accepted, 0.5).verdict == "accept" and not by_score(accepted, 0.5).learn
+    unsure = Decision("unsure", None, "semi … / full …")
+    assert by_score(unsure, 0.9) is unsure
 
 
 def answers_for(files: list[Path], model: str) -> str:

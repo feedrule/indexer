@@ -6,6 +6,9 @@
    both reject: rejected; they disagree: unsure (`learn: false`).
 3. Opus reviews the REJECT_SHARE of the other feeds with the highest `score` (the proposal
    filter's), in full; its verdict replaces Haiku's.
+   In 2 and 3, a full review that scores 3 (unsure) leaves the verdict to the proposal's `score`
+   (`by_score`): accepted from TIE_SCORE, rejected below or without one, and `learn: false`
+   either way, so the filter never learns from its own tie-breaks.
 4. The file is committed and pushed. Merging into `proposals` stays by hand.
 
 Every answer is appended to a trace file as soon as it is given (TRACE_DIR, one file per pass,
@@ -55,12 +58,14 @@ from indexer.proposals.review import (
     review_file,
     reviewer_feeds,
     reviewer_with,
+    write_decisions,
 )
 
 FIRST_MODEL = "haiku"
 SECOND_MODEL = "opus"
 SEMI_CHARS = 100  # the start of each post's description the semi review reads
 REJECT_SHARE = 0.2  # the share of rejects, highest score first, the second model reads in full
+TIE_SCORE = 0.5  # a full review's 3 accepts from this proposal score (the filter's probability)
 TRACE_DIR = Path("review-traces")
 
 Step = Literal["first", "second"]
@@ -157,6 +162,27 @@ def combine(semi: Decision, full: Decision) -> Decision:
     return Decision(verdict, None, f"semi {semi.note} / full {full.note}")
 
 
+_SCORE_NOTE = re.compile(r"score (\d):")
+
+
+def unsure_score(full: Decision) -> bool:
+    """Whether the full review scored the feed 3, unsure (its note starts `score 3: …`)."""
+    found = _SCORE_NOTE.match(full.note)
+    return found is not None and found[1] == "3"
+
+
+def by_score(decision: Decision, score: object) -> Decision:
+    """An unsure full review decided by the proposal's score: accepted from TIE_SCORE, rejected
+    below it or without one; learn: false either way. A disagreement (unsure) stays as it is."""
+    if decision.verdict == "unsure":
+        return decision
+    value = float(score) if isinstance(score, int | float) and not isinstance(score, bool) else None
+    verdict: Verdict = "accept" if value is not None and value >= TIE_SCORE else "reject"
+    shown = "none" if value is None else f"{value:.3f}"
+    note = f"{decision.note} / proposal score {shown}: {verdict}, not learned"
+    return Decision(verdict, None, note, learn=False)
+
+
 def answer_text(decisions: Mapping[str, Decision]) -> str:
     return "".join(
         f"{url} | {d.note} | {d.verdict} {d.reason or '-'}\n" for url, d in decisions.items()
@@ -240,17 +266,24 @@ class Cycle:
     ) -> None:
         accepted, rejects = list(full), list(second)
         decisions = {url: combine(semi[url], full[url]) for url in accepted} | dict(second)
+        unsure = {u for u in accepted if unsure_score(full[u])}
+        unsure |= {u for u in rejects if unsure_score(second[u])}
+        scores = {f["url"]: f.get("score") for f in proposal_feeds(path.read_text("utf-8"))}
+        for url in unsure:
+            decisions[url] = by_score(decisions[url], scores.get(url))
         final = answer_text(decisions)
         (self.trace_dir / f"{path.parent.name}-{path.stem}.final.txt").write_text(final, "utf-8")
-        apply_file(path, final, partial=True)
+        write_decisions(path, decisions, partial=True)
         kept = [decisions[u].verdict for u in accepted]
-        flipped = sum(second[u].verdict == "accept" for u in rejects)
+        flipped = sum(decisions[u].verdict == "accept" for u in rejects)
+        tied = [decisions[u].verdict for u in unsure if not decisions[u].learn]
         model = self.second_model.capitalize()
         message = (
             f"Proposals {label(path)}: {model} review of the {len(accepted)} accepted feeds"
             f" ({kept.count('accept')} kept, {kept.count('reject')} rejected,"
             f" {kept.count('unsure')} unsure) and of the top {len(rejects)} rejects by score"
-            f" ({flipped} accepted)"
+            f" ({flipped} accepted); {len(tied)} scored 3, decided by the proposal score"
+            f" ({tied.count('accept')} accepted, {tied.count('reject')} rejected, not learned)"
         )
         if git.commit_and_push(path, message, self.trailers):
             self.log(f"committed and pushed: {message}")

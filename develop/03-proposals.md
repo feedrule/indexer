@@ -51,7 +51,8 @@ You can review:
   show them too;
 - **with a model**: `indexer review FILE` asks Haiku about each feed, and `indexer review-cycle FILE`
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score
-  liked best). Inside Claude Code, the `review-proposal` skill runs the same cycle with one
+  liked best). When Opus's full read scores a feed 3 (unsure), the proposal score decides it:
+  accepted from 0.5, rejected below, and `learn: false` either way. Inside Claude Code, the `review-proposal` skill runs the same cycle with one
   subagent per feed: the command splits the proposal into one file per feed, each reviewer reads
   only its own file, and the command checks the answers and commits them.
 
