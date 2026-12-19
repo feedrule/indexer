@@ -5,9 +5,11 @@ The data files of the `output` branch, for apps and scripts. A tutorial with exa
 URL in UTF-8; `<h:2>` is its first 2 characters.
 
 - `topic/topics.txt`: the published topic names, one per line, most feeds first.
-- `topic/<slug>/links.txt`: the topic's feed URLs, one per line, most recently active first (at
-  most 50,000).
-- `topic/<slug>/feeds.opml`: OPML 2.0, the 500 most recently active feeds of the topic.
+- `topic/<slug>/links.txt`: the topic's feed URLs, one per line (at most 50,000). First come the
+  feeds whose recent posts are most, and most recently, about the topic: each such post counts 1
+  if from today, halving every 30 days of age. Ties, and feeds with no such post, go newest post
+  first.
+- `topic/<slug>/feeds.opml`: OPML 2.0, the first 500 feeds of `links.txt`.
 - `all/links.txt` and `all/feeds.opml`: the same for every listed feed, with a topic or not.
 - `previews/<h:2>/<h>.json`: one JSON file per listed feed (see below).
 - `stats.json`: the numbers of the statistics page.

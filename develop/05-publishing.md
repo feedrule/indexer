@@ -44,7 +44,10 @@ HTML strings. A post's `description_html` (sanitized by nh3 in the check, and ag
 the one piece of HTML: the preview and topic pages (`templates/posts.js`) parse it into an inert document and makes only the
 allowed elements again, with only links and https images keeping a URL.
 
-A topic page's HTML holds its 20 most recently active feeds; past those, "Show more" reads the
+A topic lists first the feeds whose recent posts are most, and most recently, about it: each
+such post adds 0.5 ^ (its age in days / 30) to the feed's score (`topic_scores`), read from the
+feeds' posts files at publish; ties, and feeds with none, go newest post first. A topic page's
+HTML holds its first 20 feeds; past those, "Show more" reads the
 topic's `links.txt` once and builds the next rows from the feeds' previews. Each row's "Posts"
 shows the feed's posts about the topic, from its posts file, fetched once: when the pointer
 rests on it (150 ms) or focus reaches it, or else when it opens. One row is open at a time.

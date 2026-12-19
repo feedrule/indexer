@@ -20,7 +20,8 @@ A few popular topics: [ai](https://feedrule.github.io/indexer/topic/ai/) ·
 
 ## Find feeds
 
-- **Browse by topic.** Each topic has a page with all its feeds, most recently active first.
+- **Browse by topic.** Each topic has a page with all its feeds. Those whose recent posts are
+  most, and most recently, about the topic come first.
 - **Search.** The search box on the home page finds topics, and feeds by any word in their title,
   description or recent posts. A search is a link you can share:
   [`?q=spring boot`](https://feedrule.github.io/indexer/?q=spring%20boot).
@@ -28,7 +29,7 @@ A few popular topics: [ai](https://feedrule.github.io/indexer/topic/ai/) ·
   judge it before subscribing.
 - **Subscribe to a whole topic.** Click **.OPML** on a topic's page and import the file in your
   feed reader (Feedly, Inoreader, NetNewsWire, FreshRSS, Miniflux, Thunderbird and most others
-  have **Import OPML**). It holds the topic's 500 most recently active feeds, so for a big topic
+  have **Import OPML**). It holds the first 500 feeds of the topic's page, so for a big topic
   you may prefer to pick feeds from its page.
 - **Get a feed by email.** A feed's Newsletter link (an icon in search results) leads to
   [feedrule.com](https://feedrule.com/) with that feed filled in, through a page that says the

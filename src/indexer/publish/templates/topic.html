@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% macro some(cap) %}{% if total <= cap %}all {{ total|num }}{% else %}the {{ cap|num }} most recently active{% endif %}{% endmacro %}
+{% macro some(cap) %}{% if total <= cap %}all {{ total|num }}{% else %}the first {{ cap|num }}{% endif %}{% endmacro %}
 {# One feed's row: the page's own rows, and the template "Show more" fills in. #}
 {% macro feed_row(row) %}
 <tr data-source="{{ row.source }}">
@@ -24,9 +24,9 @@
 <nav class="crumbs"><a href="../../">All topics</a> / {{ topic }}</nav>
 <h1>{{ topic }} <span class="muted">blogs and RSS feeds</span></h1>
 {% if total <= rows|length %}
-<p class="lead">{{ total|num }} active feeds about <b>{{ topic }}</b>, newest post first. Subscribe to all of them at once by importing the OPML file into a feed reader.</p>
+<p class="lead">{{ total|num }} active feeds on <b>{{ topic }}</b>, those with the most recent posts about it first. Subscribe to all of them at once by importing the OPML file into a feed reader.</p>
 {% else %}
-<p class="lead">{{ total|num }} active feeds are about <b>{{ topic }}</b>, newest post first. The OPML file (to import into a feed reader) has {{ some(opml_max) }}; links.txt lists {{ some(links_max) }}, one feed URL per line.</p>
+<p class="lead">{{ total|num }} active feeds on <b>{{ topic }}</b>, those with the most recent posts about it first. The OPML file (to import into a feed reader) has {{ some(opml_max) }}; links.txt lists {{ some(links_max) }}, one feed URL per line.</p>
 {% endif %}
 <p class="actions"><a class="button" href="{{ data }}feeds.opml">.OPML</a>
 <a class="button ghost" href="{{ data }}links.txt">.TXT</a></p>

@@ -65,11 +65,11 @@ show_feed(sha_of("https://blog.example.com/feed.xml"))</code></pre>
 error.</p>
 
 <h2>2. The feeds of a topic</h2>
-<p>Each topic has a <code>links.txt</code>: its feed URLs, one per line, most recently active first.
+<p>Each topic has a <code>links.txt</code>: its feed URLs, one per line, those with the most recent posts about the topic first.
 Hash them, and <code>show_feed</code> does the rest. The topic names are in
 <code>topic/topics.txt</code>, and each topic also has an OPML file to import into a feed reader.</p>
 <pre class="code"><code>def topic_feeds(slug):
-    """A topic's feed URLs, most recently active first."""
+    """A topic's feed URLs, best matches first."""
     return download(f"{OUTPUT}topic/{slug}/links.txt").split()
 
 

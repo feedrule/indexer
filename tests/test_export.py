@@ -29,6 +29,7 @@ from indexer.publish.export import (
     render_posts,
     render_preview,
     top_topics,
+    topic_scores,
     topic_slug,
     write_output,
 )
@@ -126,6 +127,45 @@ def test_feeds_in_a_topic_newest_first() -> None:
     ]
 
 
+def posted(days_ago: float, *topics: str) -> dict[str, object]:
+    """A recent post from `days_ago` days before NOW, about `topics`."""
+    return {
+        "date": f"{datetime.fromtimestamp(NOW.timestamp() - days_ago * 86400, UTC):%Y-%m-%d}",
+        "topics": list(topics),
+    }
+
+
+def test_topic_scores_halve_every_30_days() -> None:
+    scores = topic_scores([posted(0, "x", "y"), posted(30, "x"), posted(60, "x", "x")], NOW)
+    assert scores == pytest.approx({"x": 1 + 0.5 + 0.25, "y": 1.0})
+    # any number of posts counts; a post without a valid date or topics adds nothing
+    many = [posted(0, "x")] * 10
+    assert topic_scores(many, NOW) == pytest.approx({"x": 10.0})
+    bad = [
+        {"date": None, "topics": ["x"]},
+        {"date": "2026-13-45", "topics": ["x"]},
+        {"date": "2026-11-16"},
+        {"date": "2026-11-16", "topics": "x"},
+    ]
+    assert topic_scores(bad, NOW) == {}
+    assert topic_scores([posted(-5, "x")], NOW) == {"x": 1.0}  # a future date counts as today
+
+
+def test_feeds_in_a_topic_by_score_then_newest() -> None:
+    # neither count nor recency wins on its own: two posts this week beat three a year ago and
+    # one today; feeds with no post about the topic come last, newest post first
+    old_burst = replace(feed(1, "x", day=9), recent_posts=[posted(d, "x") for d in (300, 320, 340)])
+    fresh_two = replace(feed(2, "x", day=3), recent_posts=[posted(2, "x"), posted(5, "x")])
+    one_today = replace(feed(3, "x", day=4), recent_posts=[posted(0, "x"), posted(1, "y")])
+    other = replace(feed(4, "x", day=9), recent_posts=[posted(0, "y")])
+    unknown = feed(5, "x", day=8)
+    (topic,) = top_topics([unknown, other, one_today, old_burst, fresh_two], 1, now=NOW)
+    assert [f.url[8:10] for f in topic.feeds] == ["f2", "f3", "f1", "f4", "f5"]
+    # given posts (a posts branch's) take the place of the feed's own
+    (topic,) = top_topics([other, unknown], 1, posts={unknown.url: [posted(0, "x")]}, now=NOW)
+    assert [f.url[8:10] for f in topic.feeds] == ["f5", "f4"]
+
+
 def test_only_http_links_are_written() -> None:
     # returned as is: the templates escape it
     assert safe_href(" https://a.example/x?a=1&b=2") == "https://a.example/x?a=1&b=2"
@@ -144,7 +184,7 @@ def test_topic_page_rows_are_escaped_and_capped() -> None:
     assert len(rows(html)) == PAGE_ROWS
     assert "<script>" not in html.split("<table")[1].split("</table>")[0]
     assert "&lt;script&gt;alert(1)&lt;/script&gt; &amp; &#34;x&#34;" in html  # autoescaped
-    assert f"{PAGE_ROWS + 6} active feeds are about" in html
+    assert f"{PAGE_ROWS + 6} active feeds on <b>x</b>, those with the most recent posts" in html
     # past the page's rows, "Show more" reads the rest from links.txt and the previews
     assert '<button id="more"' in html
     assert f'const STEP = {PAGE_ROWS}, LINKS = "{DATA}topic/x/links.txt"' in html
@@ -414,9 +454,9 @@ def test_per_file_caps_keep_the_most_recently_active() -> None:
 
     html = page(topic)
     assert feed_links(html) == opml[:PAGE_ROWS]  # the page shows the start of feeds.opml
-    assert f"{LINKS_MAX + 300:,} active feeds are about" in html
-    assert f"has the {OPML_MAX} most recently active" in html
-    assert f"lists the {LINKS_MAX:,} most recently active" in html
+    assert f"{LINKS_MAX + 300:,} active feeds on <b>x</b>" in html
+    assert f"has the first {OPML_MAX}" in html
+    assert f"lists the first {LINKS_MAX:,}" in html
 
 
 def test_small_topic_lists_everything() -> None:
@@ -776,7 +816,7 @@ def test_repository_spec_matches_the_output() -> None:
         "docs/search/",
     ):
         assert f"`{pattern}`" in spec
-    assert f"{LINKS_MAX:,}" in spec and f"the {OPML_MAX} most" in spec
+    assert f"{LINKS_MAX:,}" in spec and f"the first {OPML_MAX} feeds" in spec
     assert "SHA-256" in spec
     assert "`cplusplus`" in spec and "`csharp`" in spec  # the slug rule
     for field in (
@@ -987,3 +1027,15 @@ def test_sitemap_topics_stay_within_25_urls() -> None:
     picked = site.sitemap_topics()
     assert 0 < len(picked) <= site.SITEMAP_MAX_TOPICS == 22
     assert len(set(picked)) == len(picked)
+
+
+def test_topic_order_reads_the_posts_branch(tmp_path: Path) -> None:
+    # the database cleared f2's posts, but its file on the posts branch still has one about x
+    out, posts = tmp_path / "out", tmp_path / "posts"
+    newer, cleared = feed(1, "x", day=9), feed(2, "x", day=3)
+    kept = posts / posts_path(cleared.url)
+    kept.parent.mkdir(parents=True)
+    kept.write_text(json.dumps({"url": cleared.url, "posts": [posted(1, "x")]}))
+    write_with_posts(out, posts, [newer, cleared])
+    links = (out / "topic" / "x" / "links.txt").read_text().splitlines()
+    assert links == [cleared.url, newer.url]

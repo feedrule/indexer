@@ -13,7 +13,8 @@ A feed is listed when it had a successful check in the last `success_days` days 
 item (as of its latest successful check) is less than `item_years` years old. Its topics are
 chosen from its posts when it is checked (see `indexer.text.topics`). Only the `top` topics with
 the most listed feeds get a directory; output/all has every listed feed, including those with no
-topic.
+topic. A topic lists first the feeds whose recent posts are most, and most recently, about it
+(`topic_scores`), then the others, newest post first.
 
 Everything here comes from untrusted feeds, so text is escaped for HTML and XML, and topic
 names are checked again before they become directory names. The output directory is cleared
@@ -27,7 +28,7 @@ import shutil
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
@@ -40,14 +41,15 @@ from indexer.publish import site
 MARKER = ".indexer-output"
 SLUG = re.compile(r"[a-z0-9_-]{1,100}")
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")  # a post's date, as stored
-# Per-topic caps. Each file keeps the most recently active feeds (newest post first), so the topic
-# page (site.PAGE_ROWS, then more from links.txt) and feeds.opml list the first of links.txt.
+# Per-topic caps. Each file keeps a topic's first feeds (`top_topics`), so the topic page
+# (site.PAGE_ROWS, then more from links.txt) and feeds.opml list the first of links.txt.
 LINKS_MAX = 50_000  # links.txt (~35 bytes a line: ~1.7 MB at most)
 OPML_MAX = 500  # feeds.opml
 # Where the output branch is served: docs/ by GitHub Pages, the data files from raw.
 SITE_URL = "https://feedrule.github.io/indexer/"
 DATA_URL = "https://raw.githubusercontent.com/feedrule/indexer/output/"
 POSTS_URL = "https://raw.githubusercontent.com/feedrule/indexer/posts/"  # the posts branch
+HALF_LIFE_DAYS = 30  # a recent post's weight in its feed's topic scores halves every 30 days
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,22 +94,74 @@ def topic_slug(name: str) -> str:
 @dataclass(frozen=True, slots=True)
 class Topic:
     name: str  # a kept cluster's label: "rust" (older ones may hold + or #: "c++")
-    feeds: tuple[ListedFeed, ...]  # newest item first, then by URL
+    feeds: tuple[ListedFeed, ...]  # highest score first (`top_topics`)
 
     @property
     def slug(self) -> str:
         return topic_slug(self.name)
 
 
-def top_topics(feeds: Iterable[ListedFeed], limit: int | None = None) -> list[Topic]:
+def top_topics(
+    feeds: Iterable[ListedFeed],
+    limit: int | None = None,
+    *,
+    posts: Mapping[str, Sequence[Mapping[str, Any]]] | None = None,
+    now: datetime | None = None,
+) -> list[Topic]:
     """The `limit` topics with the most feeds (all of them if None; ties broken by name), each
-    with its feeds."""
+    with its feeds: highest score for the topic first (`topic_scores` of the feed's recent
+    posts, as of `now`), then newest post first, then by URL. `posts` maps a feed's URL to its
+    recent posts (its `recent_posts` when missing)."""
+    when = now or datetime.now(UTC)
     members: defaultdict[str, list[ListedFeed]] = defaultdict(list)
+    scores: dict[str, dict[str, float]] = {}
     for feed in feeds:
+        recent = (posts or {}).get(feed.url, feed.recent_posts or ())
+        scores[feed.url] = topic_scores(recent, when)
         for name in feed.topic_names():
             members[name].append(feed)
     ranked = sorted(members.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:limit]
-    return [Topic(name, tuple(sorted(fs, key=_newest_first))) for name, fs in ranked]
+    return [
+        Topic(
+            name,
+            tuple(sorted(fs, key=lambda f: (-scores[f.url].get(name, 0.0), *_newest_first(f)))),
+        )
+        for name, fs in ranked
+    ]
+
+
+def topic_scores(posts: Iterable[Mapping[str, Any]], now: datetime) -> dict[str, float]:
+    """A feed's score for each topic of its recent posts: each post about the topic adds
+    0.5 ** (its age in days / HALF_LIFE_DAYS), so 1 for a post from today, 0.5 for one from
+    HALF_LIFE_DAYS ago. However many posts the feed keeps, all count. A post without a valid
+    date or topics adds nothing."""
+    scores: defaultdict[str, float] = defaultdict(float)
+    for post in posts:
+        day, topics = post.get("date"), post.get("topics")
+        if not (isinstance(day, str) and DAY.fullmatch(day) and isinstance(topics, list)):
+            continue
+        try:
+            age = (now - datetime.fromisoformat(day).replace(tzinfo=UTC)).total_seconds() / 86400
+        except ValueError:  # 2026-13-45
+            continue
+        weight = 0.5 ** (max(age, 0.0) / HALF_LIFE_DAYS)
+        for name in {t for t in topics if isinstance(t, str)}:
+            scores[name.strip()] += weight
+    return scores
+
+
+def stored_posts(directory: Path, feeds: Iterable[ListedFeed]) -> dict[str, list[Any]]:
+    """The posts in each feed's file in `directory` (a checkout of the posts branch, see
+    `write_posts`), by feed URL; feeds with no readable file are left out."""
+    found: dict[str, list[Any]] = {}
+    for feed in feeds:
+        try:
+            doc = json.loads((directory / posts_path(feed.url)).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(doc, dict) and isinstance(doc.get("posts"), list):
+            found[feed.url] = [p for p in doc["posts"] if isinstance(p, dict)]
+    return found
 
 
 # --- rendering --------------------------------------------------------------------------------
@@ -125,15 +179,15 @@ def render_topic_names(topics: Iterable[Topic]) -> str:
 
 
 def render_links(topic: Topic, limit: int | None = LINKS_MAX) -> str:
-    """The `limit` most recently active feeds (all if None), newest post first: the first lines
-    are the best results, so a search page can show them in file order."""
+    """The topic's first `limit` feeds (all if None), in its order: the first lines are the best
+    results, so a search page can show them in file order."""
     return "".join(f"{f.url}\n" for f in topic.feeds[:limit])
 
 
 def render_opml(
     topic: Topic, generated: datetime, limit: int | None = OPML_MAX, title: str | None = None
 ) -> str:
-    """The `limit` most recently active feeds (all if None), sorted by URL."""
+    """The topic's first `limit` feeds (all if None), sorted by URL."""
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<opml version="2.0">',
@@ -143,7 +197,7 @@ def render_opml(
         "  </head>",
         "  <body>",
     ]
-    for feed in sorted(topic.feeds[:limit], key=lambda f: f.url):  # most active, by URL
+    for feed in sorted(topic.feeds[:limit], key=lambda f: f.url):  # the first, by URL
         title = quoteattr(" ".join((feed.title or feed.url).split()))
         attrs = f'type="rss" text={title} title={title} xmlUrl={quoteattr(feed.url)}'
         if feed.site_url:
@@ -328,10 +382,15 @@ def write_output(
         raise ExportError(f"{posts_dir} is not a directory (a checkout of the posts branch)")
     if not all(url.endswith("/") for url in (site_url, data_url, posts_url)):
         raise ExportError("--site-url, --data-url and --posts-url must end with '/'")
-    topics = top_topics(feeds, top)
     clean_output_dir(path)
     root = path.resolve()
     unique = {f.url: f for f in feeds}.values()
+    posts: dict[str, list[Any]] = {}
+    if posts_dir is not None:
+        write_posts(posts_dir, unique)
+        # what a feed's topic scores read: its file keeps its posts after the database clears them
+        posts = stored_posts(posts_dir, unique)
+    topics = top_topics(feeds, top, posts=posts, now=generated)
     published = {t.name: t.slug for t in topics}
     checked = [f.last_checked_at for f in unique if f.last_checked_at is not None]
     index_dates = site.indexed_dates((min(checked), max(checked)) if checked else None)
@@ -369,8 +428,6 @@ def write_output(
     (path / "all" / "feeds.opml").write_text(
         render_opml(everything, generated, None, "All active feeds"), encoding="utf-8"
     )
-    if posts_dir is not None:
-        write_posts(posts_dir, everything.feeds)
     for feed in everything.feeds:
         preview = path / preview_path(feed.url)
         preview.parent.mkdir(parents=True, exist_ok=True)

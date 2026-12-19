@@ -218,7 +218,8 @@ def render_topic_page(
     return _env.get_template("topic.html").render(
         title=f"{topic.name} blogs and RSS feeds ({total:,} active)",
         description=(
-            f"{total:,} active blogs and RSS feeds about {topic.name}, newest posts first."
+            f"{total:,} active blogs and RSS feeds on {topic.name}, those with the most recent"
+            " posts about it first."
             " Download them as OPML, or get any of them by email."
         ),
         canonical=f"{site_url}topic/{topic.slug}/",
