@@ -207,8 +207,9 @@ Don't change, undo or work around any of these without asking the user.
 8. Text from feeds is untrusted wherever it is published: escape it (HTML, Markdown, XML). Only
    http(s) URLs become links. URLs found in content are stored, never fetched.
    The one exception: a post's `description_html`, sanitized by nh3 with an allowlist
-   (`check/post_html.py`) and cleaned again on export. The preview page rebuilds it element by
-   element from an inert parse, never inserts it as HTML, and shows only https images.
+   (`check/post_html.py`) and cleaned again on export. The preview and topic pages
+   (`templates/posts.js`) rebuild it element by element from an inert parse, never insert it as
+   HTML, and show only https images.
 9. Feed text given to an LLM (proposal review) goes to a model with no tools; its answer is
    untrusted and only edits accept/learn/reason lines, all or nothing.
 
