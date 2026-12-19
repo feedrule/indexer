@@ -10,7 +10,7 @@ fresh crawl can't tell you.
 
 ## How a run works
 
-1. Read a slice of one random WAT file from a crawl a few years old. WAT files list the `<link>`
+1. Download one or more random WAT files (about 300 MB each) from a crawl a few years old. WAT files list the `<link>`
    elements of every crawled page, so they contain the feeds each page advertises.
 2. Keep only links that look like a site's main feed: no comment, category or tag feeds, no
    forums or wikis. These rules look at the URL only (`proposals/feed_links.py`).
@@ -79,9 +79,8 @@ answer can't be read, the file is left untouched.
 ## The score
 
 Each proposed feed has a `score` from a small text classifier trained on past reviews, and the file
-lists the best first. By default the score only orders the feeds and never drops one. A run can be
-given a minimum score: a feed below it is dropped like one failing a rule, so the run keeps checking
-until enough feeds pass. Dropped feeds are never seen by a reviewer, so nobody can tell how many
+lists the best first. A feed below the minimum score (0.3 by default; 0 drops none) is dropped like
+one failing a rule, so the run keeps checking until enough feeds pass (200 by default). Dropped feeds are never seen by a reviewer, so nobody can tell how many
 good ones were lost, and a later run may propose them again. Retrain it by hand (`train.yml`) after
 merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 
@@ -90,7 +89,7 @@ merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 ```sh
 git worktree add proposals origin/proposals   # the layout the workflow uses
 mkdir -p output && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm proposals \
-  proposals --slice-mb 5 --report output/proposals.md
+  proposals --report output/proposals.md
 ```
 
 Run `indexer proposals --help` for the options.

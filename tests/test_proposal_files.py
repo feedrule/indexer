@@ -301,7 +301,7 @@ def test_opml_lists_every_proposal_in_order_escaped() -> None:
 def test_funnel_and_rejections_summarise_a_run() -> None:
     result = ProposalsResult(
         crawl="CC-MAIN-2021-49",
-        scan=WatScan("crawl-data/CC-MAIN-2021-49/segments/1/wat/x.warc.wat.gz"),
+        scan=WatScan(["crawl-data/CC-MAIN-2021-49/segments/1/wat/x.warc.wat.gz"], 293_594_311),
         candidates=120,
         known=20,
         checked=50,  # stopped before the 100 new ones were all checked
@@ -309,8 +309,8 @@ def test_funnel_and_rejections_summarise_a_run() -> None:
     )
     result.rejected.update({"failed": 10, "inactive": 15, "not_english": 5, "keyword": 0})
     result.rejected.update({"untitled": 3, "tracking": 1})
-    assert funnel(result, 25, 243) == [
-        "25 MB of x.warc.wat.gz",
+    assert funnel(result, 243) == [
+        "294 MB in x.warc.wat.gz",
         "120 feed URLs (0 with a phone link, 20 already known)",
         "50 checked (stopped: enough feeds)",
         "40 working today",

@@ -1,8 +1,8 @@
 """`indexer proposals`: feeds advertised in a ~5-year-old Common Crawl crawl that are still
 active today, proposed for review.
 
-    1. pick the crawl closest to `years_ago` and one random WAT file of it      wat.py
-    2. download the file's first slice and list the feeds its pages advertise,  wat.py,
+    1. pick the crawl closest to `years_ago` and `wat_files` random WAT files   wat.py
+    2. download each whole file and list the feeds its pages advertise,         wat.py,
        minus those the URL rules skip                                          feed_links.py
     3. drop the feeds whose advertising pages link a phone number (`tel:`), and
        the feeds we already know; at most 10 per site, the shortest first
@@ -32,7 +32,7 @@ from indexer.proposals.filters import (
     rejection,
     served_url,
 )
-from indexer.proposals.wat import DATA_URL, Fetch, complete_prefix, pick_wat_file
+from indexer.proposals.wat import DATA_URL, Fetch, pick_wat_files
 
 # Progress of a run: `indexer proposals` shows it (INFO) on stderr.
 log = logging.getLogger("indexer.proposals")
@@ -77,7 +77,7 @@ class Proposal:
 @dataclass(slots=True)
 class ProposalsResult:
     crawl: str
-    scan: WatScan  # the WAT slice that was read
+    scan: WatScan  # the WAT files that were read
     candidates: int = 0  # distinct feed URLs
     phone: int = 0  # advertised by pages linking a phone number (a business): skipped
     known: int = 0  # already proposed or in inputs (before or after redirects): skipped
@@ -102,10 +102,10 @@ class ProposalsResult:
 
 async def propose(
     fetch: Fetch,
-    fetch_slice: Fetch,
     check: _Check,
     *,
     years_ago: int,
+    wat_files: int = 1,
     active_days: int,
     max_feeds: int | None = None,
     known: KnownFeeds | None = None,
@@ -116,7 +116,7 @@ async def propose(
     score: _Score | None = None,
     min_score: float | None = None,
 ) -> ProposalsResult:
-    """Runs steps 1-5 above. `fetch_slice` is the range request for the WAT file; `known` (if
+    """Runs steps 1-5 above. `fetch` downloads Common Crawl's files; `known` (if
     given) holds the feeds we already have, dropped under any of their URLs; `exclude` holds
     excluded domains, `keywords` excluded title words. Given `score` and `min_score`, a feed
     scoring below the minimum is dropped like one failing a rule, so the run goes on until
@@ -126,21 +126,21 @@ async def propose(
     known = known or KnownFeeds()
     rules = Rules(now, active_days, exclude, keywords)
 
-    # 1-2. One WAT slice and the feeds it advertises.
+    # 1-2. The WAT files and the feeds they advertise, one file in memory at a time.
     target = now - timedelta(days=round(365.25 * years_ago))  # no Feb 29 surprise
-    crawl, path = await pick_wat_file(fetch, target, rng)
-    wat_url = DATA_URL + path
-    log.info(
-        "crawl %s (ended closest to %s): downloading the start of %s", crawl, target.date(), wat_url
-    )
-    data = await fetch_slice(wat_url)
-    scan = scan_wat(complete_prefix(data), path, exclude)
-    log.info(
-        "%.1f MB: %d pages, %d advertise a feed",
-        len(data) / 1e6,
-        scan.pages,
-        scan.pages_with_feed,
-    )
+    crawl, paths = await pick_wat_files(fetch, target, rng, wat_files)
+    log.info("crawl %s (ended closest to %s)", crawl, target.date())
+    scan = WatScan()
+    for path in paths:
+        log.info("downloading %s", DATA_URL + path)
+        size = scan.size
+        scan_wat(await fetch(DATA_URL + path), path, exclude, into=scan)
+        log.info(
+            "%.1f MB: %d pages so far, %d advertise a feed",
+            (scan.size - size) / 1e6,
+            scan.pages,
+            scan.pages_with_feed,
+        )
     result = ProposalsResult(crawl, scan)
 
     # 3. The URLs worth checking.
@@ -223,7 +223,7 @@ def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | N
     advertisers = result.scan.advertisers.get(row.url)
     return Proposal(
         url,
-        DATA_URL + result.scan.path,
+        DATA_URL + result.scan.found_in[row.url],
         row.title,
         row.language,
         row.last_item_date,

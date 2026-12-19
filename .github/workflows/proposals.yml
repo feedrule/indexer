@@ -1,5 +1,5 @@
 # Proposes feeds from a ~5-year-old Common Crawl crawl that are still active, weekly or by hand:
-# reads the first 25 MB (input slice-mb) of one random WAT file, checks every feed found, and
+# downloads one random WAT file (input wat-files), checks the feeds found until enough pass, and
 # writes the ones that pass to a new data/proposals/<yyyymm>/<dd-HHMMSS>.yaml (UTC), with its
 # .opml and .summary.md, on a new orphan branch holding only those three files. Nothing is
 # inserted here: the daily input job checks out the proposals branch and loads the feeds marked
@@ -19,10 +19,10 @@ on:
     - cron: "11 4 * * 3" # Wednesdays
   workflow_dispatch:
     inputs:
-      slice-mb:
-        description: MB to read from the start of one random WAT file
+      wat-files:
+        description: Random WAT files to download, about 300 MB each
         type: number
-        default: 25
+        default: 1
       years-ago:
         description: Use the crawl that ended closest to this many years ago
         type: number
@@ -34,11 +34,11 @@ on:
       max-feeds:
         description: Stop once this many new feeds pass
         type: number
-        default: 20
+        default: 200
       min-score:
-        description: Drop the feeds the model scores below this (0 to 1; empty drops none)
+        description: Drop the feeds the model scores below this (0 to 1; 0 drops none)
         type: string
-        default: ""
+        default: "0.3"
 
 permissions:
   contents: write # to push the run's proposals-<timestamp> branch
@@ -63,11 +63,11 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       # Scheduled runs have no inputs: fall back to the defaults. Passed through the
       # environment, never pasted into the script.
-      SLICE_MB: ${{ inputs.slice-mb || 25 }}
+      WAT_FILES: ${{ inputs.wat-files || 1 }}
       YEARS_AGO: ${{ inputs.years-ago || 5 }}
       ACTIVE_DAYS: ${{ inputs.active-days || 243 }}
-      MAX_FEEDS: ${{ inputs.max-feeds || 20 }}
-      MIN_SCORE: ${{ inputs.min-score || '' }}
+      MAX_FEEDS: ${{ inputs.max-feeds || 200 }}
+      MIN_SCORE: ${{ inputs.min-score || '0.3' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -107,9 +107,9 @@ jobs:
         run: |
           mkdir -p output data/models data/proposals
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T proposals \
-            proposals --report output/proposals.md --slice-mb "$SLICE_MB" \
+            proposals --report output/proposals.md --wat-files "$WAT_FILES" \
             --years-ago "$YEARS_AGO" --active-days "$ACTIVE_DAYS" --max-feeds "$MAX_FEEDS" \
-            ${MIN_SCORE:+--min-score "$MIN_SCORE"}
+            --min-score "$MIN_SCORE"
 
       - name: Propose them
         run: |

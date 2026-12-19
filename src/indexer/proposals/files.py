@@ -287,14 +287,15 @@ def render_opml(proposals: Iterable[Proposal], crawl: str, generated: datetime) 
     return "\n".join(lines) + "\n"
 
 
-def funnel(result: ProposalsResult, slice_mb: int, active_days: int) -> list[str]:
-    """The run's steps, from the WAT slice to the feeds that passed the rules, one line each,
+def funnel(result: ProposalsResult, active_days: int) -> list[str]:
+    """The run's steps, from the WAT files to the feeds that passed the rules, one line each,
     for the log and the summary file."""
     passed = len(result.rows)
+    names = ", ".join(path.rsplit("/", 1)[-1] for path in result.scan.paths)
     to_check = result.candidates - result.phone - result.known - result.over_site_limit
     stopped = " (stopped: enough feeds)" if result.checked < to_check else ""
     return [
-        f"{slice_mb} MB of {result.scan.path.rsplit('/', 1)[-1]}",
+        f"{result.scan.size / 1e6:.0f} MB in {names}",
         f"{result.candidates} feed URLs ({result.phone} with a phone link,"
         f" {result.known} already known)",
         f"{result.checked} checked{stopped}",

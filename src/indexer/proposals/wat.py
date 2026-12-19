@@ -5,8 +5,8 @@ worth checking: callers apply their own rules.
 A WAT file holds metadata for every page of a crawl, including the `<link>` elements of its HTML
 head. A page that advertises a feed has
 `<link rel="alternate" type="application/rss+xml" href=...>`.
-A WAT file is a series of gzip members, one per WARC record; we download only its first slice
-(a range request) and keep the records that arrived whole.
+A WAT file (about 300 MB) is a series of gzip members, one per WARC record; we download whole
+files only.
 
 Everything read here is untrusted data. Downloads are not retried: if one fails, the run fails.
 """
@@ -16,7 +16,6 @@ import io
 import json
 import random
 import re
-import zlib
 from collections.abc import Awaitable, Callable, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -27,7 +26,6 @@ DATA_URL = "https://data.commoncrawl.org/"
 
 _CRAWL_ID = re.compile(r"CC-MAIN-\d{4}-\d{2}")
 _WAT_PATH = re.compile(r"crawl-data/CC-MAIN-\d{4}-\d{2}/[A-Za-z0-9/._-]+\.warc\.wat\.gz")
-_CHUNK = 64 * 1024
 
 type Fetch = Callable[[str], Awaitable[bytes]]
 
@@ -60,39 +58,18 @@ class HtmlPage:
         return None
 
 
-async def pick_wat_file(fetch: Fetch, target: datetime, rng: random.Random) -> tuple[str, str]:
-    """(crawl id, WAT file path): a random WAT file of the crawl that ended closest to `target`."""
+async def pick_wat_files(
+    fetch: Fetch, target: datetime, rng: random.Random, count: int
+) -> tuple[str, list[str]]:
+    """(crawl id, WAT file paths): `count` distinct random WAT files of the crawl that ended
+    closest to `target` (all of them if it has fewer)."""
     crawl = _crawl_near(await fetch(_INDEX_URL), target)
     paths = _wat_paths(await fetch(f"{DATA_URL}crawl-data/{crawl}/wat.paths.gz"), crawl)
-    return crawl, rng.choice(paths)
-
-
-def complete_prefix(data: bytes) -> bytes:
-    """The leading complete gzip members of a range download, so the record the range cut off
-    is dropped, not misread."""
-    # Fed in small chunks of a memoryview: passing the whole remainder for each member made this
-    # quadratic (zlib copies everything after the member into unused_data), which took over an
-    # hour for a 100 MB slice of ~300,000 members.
-    view = memoryview(data)
-    end = 0  # end of the last complete member
-    while end < len(data):
-        member = zlib.decompressobj(wbits=31)
-        fed = end
-        try:
-            while not member.eof and fed < len(data):
-                chunk = view[fed : fed + _CHUNK]
-                fed += len(chunk)
-                member.decompress(chunk)
-        except zlib.error:
-            break
-        if not member.eof:
-            break  # cut off by the range request
-        end = fed - len(member.unused_data)
-    return data[:end]
+    return crawl, rng.sample(paths, min(count, len(paths)))
 
 
 def html_pages(data: bytes, path: str) -> Iterator[HtmlPage]:
-    """Each HTML page of a (complete) WAT slice; `path` names the file in errors."""
+    """Each HTML page of a WAT file; `path` names the file in errors."""
     try:
         with gzip.open(io.BytesIO(data), "rb") as stream:
             for envelope in _metadata_envelopes(stream):

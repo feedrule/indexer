@@ -2,9 +2,7 @@
 
 import gzip
 import json
-import os
 import random
-import time
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from urllib.parse import urlsplit
@@ -37,7 +35,6 @@ from indexer.proposals.wat import (
     Fetch,
     _crawl_near,
     _wat_paths,
-    complete_prefix,
 )
 
 CRAWL = "CC-MAIN-2026-43"
@@ -318,34 +315,6 @@ def test_scan_wat_counts_phone_links_and_finds_the_wordpress_theme() -> None:
     assert scan.advertisers["https://d.wordpress.com/feed/"].theme == "varia"  # not h4, not pub
 
 
-def test_complete_prefix_drops_a_record_cut_off_by_the_range() -> None:
-    whole = wat(page("https://a.example/", [feed_link("/feed")]), page("https://b.example/", []))
-    assert complete_prefix(whole) == whole
-    cut = whole[:-10]
-    first = gzip.compress(page("https://a.example/", [feed_link("/feed")]))
-    assert complete_prefix(cut) == first
-    assert complete_prefix(whole[:5]) == b""
-    assert complete_prefix(b"") == b""
-    assert scan_wat(complete_prefix(cut), PATH).page_feeds == [["https://a.example/feed"]]
-
-
-def test_complete_prefix_with_records_larger_than_a_chunk() -> None:
-    big = os.urandom(200_000)  # incompressible: a gzip member of ~200 KB spans several chunks
-    members = [gzip.compress(big), gzip.compress(b"small"), gzip.compress(big)]
-    whole = b"".join(members)
-    assert complete_prefix(whole) == whole
-    assert complete_prefix(whole[:-1]) == members[0] + members[1]
-    assert complete_prefix(members[0][:-1]) == b""
-
-
-def test_complete_prefix_is_linear() -> None:
-    # 50,000 records in 2 MB; the old version copied the remainder for each one (quadratic).
-    data = b"".join(gzip.compress(b"record %d" % i) for i in range(50_000))
-    started = time.perf_counter()
-    assert complete_prefix(data + data[:-3]) == data + data[: data.rfind(b"\x1f\x8b")]
-    assert time.perf_counter() - started < 5
-
-
 def checked(
     url: str,
     days_ago: float | None,
@@ -458,7 +427,7 @@ def test_served_url_is_https_after_redirects() -> None:
 
 async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site() -> None:
     paths = [f"crawl-data/{OLD}/segments/1/wat/CC-MAIN-1-{i:05}.warc.wat.gz" for i in range(3)]
-    slice_ = wat(
+    data = wat(
         page("https://s.example/", [feed_link("/feed/"), feed_link("/comments/feed/")]),
         page("https://s.example/a/", [feed_link("/category/news/feed/")]),  # nothing to pick
         page("https://s.example/b/", [feed_link("/feed/")]),  # the same pick: fetched once
@@ -486,7 +455,6 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
         page("https://adult.example/", [feed_link("/feed/")]),  # excluded by keyword
         page("https://untitled.example/", [feed_link("/feed/")]),  # no title
         page("https://www.youtube.com/@x", [feed_link("/feeds/videos.xml")]),
-        page("https://cut.example/", [feed_link("/feed/")]),  # cut off by the range
     )
     collinfo = [
         {"id": CRAWL, "to": "2026-10-31T00:00:00"},
@@ -496,14 +464,13 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
         _INDEX_URL: json.dumps(collinfo).encode(),
         f"{DATA_URL}crawl-data/{OLD}/wat.paths.gz": gzip.compress("\n".join(paths).encode()),
     }
-    sliced: list[str] = []
+    downloaded: list[str] = []
 
     async def fetch(url: str) -> bytes:
-        return served[url]
-
-    async def fetch_slice(url: str) -> bytes:
-        sliced.append(url)
-        return slice_[:-7]
+        if url in served:
+            return served[url]
+        downloaded.append(url)
+        return data
 
     asked: list[str] = []
 
@@ -533,7 +500,6 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
 
     result = await propose(
         fetch,
-        fetch_slice,
         check,
         years_ago=5,
         active_days=365,
@@ -543,14 +509,14 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
         now=NOW,
     )
     assert result.crawl == OLD
-    assert len(sliced) == 1 and sliced[0].removeprefix(DATA_URL) in paths  # one random file
-    assert result.scan.path == sliced[0].removeprefix(DATA_URL)
+    assert len(downloaded) == 1 and downloaded[0].removeprefix(DATA_URL) in paths  # one file
+    assert result.scan.paths == [downloaded[0].removeprefix(DATA_URL)]
     assert not any("/category/" in u or "/comments/" in u for u in asked)
     assert result.candidates == 16 == len(asked) == len(set(asked))
     assert all(u.startswith("https://") for u in asked)
     assert "https://board.example/feed" in asked
     assert {"https://multi.example/a/feed", "https://multi.example/b/feed"} <= set(asked)
-    assert not any("youtube" in u or "cut.example" in u or "feedburner" in u for u in asked)
+    assert not any("youtube" in u or "feedburner" in u for u in asked)
     assert result.working == 16
     assert result.rejected == {
         "inactive": 2,  # old, shared
@@ -576,13 +542,13 @@ async def test_proposals_checks_every_link_and_keeps_the_shortest_url_per_site()
     for row in result.rows:
         if row is not blog:
             assert row.generator is row.og_type is None
-        assert row.wat_url == sliced[0]  # credited to the WAT file it was found in
+        assert row.wat_url == downloaded[0]  # credited to the WAT file it was found in
         assert row.language == "en"
         days = 3 if row.url == "https://new.example/feed" else 30  # as the fake check said
         assert row.last_item_date == NOW - timedelta(days=days)
 
 
-async def test_proposals_fails_when_the_slice_fails() -> None:
+async def test_proposals_fails_when_a_download_fails() -> None:
     path = f"crawl-data/{OLD}/segments/1/wat/CC-MAIN-1-00000.warc.wat.gz"
     served = {
         _INDEX_URL: json.dumps([{"id": OLD, "to": "2021-12-09T00:00:00"}]).encode(),
@@ -590,36 +556,71 @@ async def test_proposals_fails_when_the_slice_fails() -> None:
     }
 
     async def fetch(url: str) -> bytes:
-        return served[url]
-
-    async def busy(url: str) -> bytes:
+        if url in served:
+            return served[url]
         raise CommonCrawlError("http_5xx 503")
 
     async def check(urls: Sequence[str]) -> list[CheckRow]:
         raise AssertionError("nothing to check")
 
     with pytest.raises(CommonCrawlError, match="http_5xx 503"):  # no retries, no other file
-        await propose(fetch, busy, check, years_ago=5, active_days=365, now=NOW)
+        await propose(fetch, check, years_ago=5, active_days=365, now=NOW)
+
+
+async def test_proposals_reads_several_whole_wat_files() -> None:
+    paths = [f"crawl-data/{OLD}/segments/1/wat/CC-MAIN-1-{i:05}.warc.wat.gz" for i in range(3)]
+    served = {
+        _INDEX_URL: json.dumps([{"id": OLD, "to": "2021-12-09T00:00:00"}]).encode(),
+        f"{DATA_URL}crawl-data/{OLD}/wat.paths.gz": gzip.compress("\n".join(paths).encode()),
+    }
+    files = {  # each file advertises its own site, and all of them the shared one
+        DATA_URL + path: wat(
+            page(f"https://f{i}.example/", [feed_link("/feed")]),
+            page("https://both.example/", [feed_link("/feed")]),
+        )
+        for i, path in enumerate(paths)
+    }
+    downloaded: list[str] = []
+
+    async def fetch(url: str) -> bytes:
+        if url in served:
+            return served[url]
+        downloaded.append(url)
+        return files[url]
+
+    async def check(urls: Sequence[str]) -> list[CheckRow]:
+        return [checked(u, 3) for u in urls]
+
+    result = await propose(
+        fetch, check, years_ago=5, active_days=365, wat_files=2, rng=random.Random(3), now=NOW
+    )
+    assert len(downloaded) == len(set(downloaded)) == 2  # two distinct files, whole
+    assert result.scan.paths == [u.removeprefix(DATA_URL) for u in downloaded]
+    assert result.scan.size == sum(len(files[u]) for u in downloaded)
+    assert result.candidates == 3  # the shared feed once
+    by_url = {row.url: row.wat_url for row in result.rows}
+    assert by_url["https://both.example/feed"] == downloaded[0]  # the first file it was in
+    for url in downloaded:
+        i = int(url[-14:-12])
+        assert by_url[f"https://f{i}.example/feed"] == url
 
 
 async def test_proposals_stops_once_enough_feeds_pass() -> None:
-    fetch, fetch_slice = _one_slice(_CHECK_BATCH * 3)
+    fetch = _one_file(_CHECK_BATCH * 3)
     asked: list[str] = []
 
     async def check(urls: Sequence[str]) -> list[CheckRow]:
         asked.extend(urls)
         return [checked(u, 3) for u in urls]  # every feed passes
 
-    result = await propose(
-        fetch, fetch_slice, check, years_ago=5, active_days=365, max_feeds=10, now=NOW
-    )
+    result = await propose(fetch, check, years_ago=5, active_days=365, max_feeds=10, now=NOW)
     assert len(result.rows) == 10
     assert len(asked) == result.checked == _CHECK_BATCH  # one batch was enough
     assert result.candidates == _CHECK_BATCH * 3
 
 
 async def test_proposals_min_score_drops_like_a_rule_and_checks_on() -> None:
-    fetch, fetch_slice = _one_slice(_CHECK_BATCH * 3)
+    fetch = _one_file(_CHECK_BATCH * 3)
     asked: list[str] = []
 
     async def check(urls: Sequence[str]) -> list[CheckRow]:
@@ -634,7 +635,6 @@ async def test_proposals_min_score_drops_like_a_rule_and_checks_on() -> None:
     want = _CHECK_BATCH // 2  # more than one batch holds (about a quarter of 200)
     result = await propose(
         fetch,
-        fetch_slice,
         check,
         years_ago=5,
         active_days=365,
@@ -663,10 +663,7 @@ async def test_proposals_checks_at_most_10_feeds_per_site_shortest_first() -> No
     )
 
     async def fetch(url: str) -> bytes:
-        return served[url]
-
-    async def fetch_slice(url: str) -> bytes:
-        return data
+        return served.get(url, data)
 
     asked: list[str] = []
 
@@ -674,7 +671,7 @@ async def test_proposals_checks_at_most_10_feeds_per_site_shortest_first() -> No
         asked.extend(urls)
         return [checked(u, 3) for u in urls]
 
-    result = await propose(fetch, fetch_slice, check, years_ago=5, active_days=365, now=NOW)
+    result = await propose(fetch, check, years_ago=5, active_days=365, now=NOW)
     news = sorted(u for u in asked if "news." in u)
     assert news == sorted(f"https://news.example/rss/{'s' * i}" for i in range(1, 11))
     assert "https://b.example/feed" in asked
@@ -695,10 +692,7 @@ async def test_proposals_never_checks_a_feed_whose_pages_link_a_phone_number() -
     )
 
     async def fetch(url: str) -> bytes:
-        return served[url]
-
-    async def fetch_slice(url: str) -> bytes:
-        return data
+        return served.get(url, data)
 
     asked: list[str] = []
 
@@ -706,7 +700,7 @@ async def test_proposals_never_checks_a_feed_whose_pages_link_a_phone_number() -
         asked.extend(urls)
         return [checked(u, 3) for u in urls]
 
-    result = await propose(fetch, fetch_slice, check, years_ago=5, active_days=365, now=NOW)
+    result = await propose(fetch, check, years_ago=5, active_days=365, now=NOW)
     # one advertising page with a phone link is enough
     assert asked == ["https://blog.example/feed"]
     assert (result.candidates, result.phone) == (2, 1)
@@ -714,7 +708,7 @@ async def test_proposals_never_checks_a_feed_whose_pages_link_a_phone_number() -
 
 
 async def test_proposals_skips_known_urls_before_and_after_checking() -> None:
-    fetch, fetch_slice = _one_slice(3)
+    fetch = _one_file(3)
     asked: list[str] = []
 
     async def check(urls: Sequence[str]) -> list[CheckRow]:
@@ -727,9 +721,7 @@ async def test_proposals_skips_known_urls_before_and_after_checking() -> None:
 
     # both known under another URL of the same feed
     known = KnownFeeds(["http://www.s0.example/rss.xml", "https://moved.example/feed/atom/"])
-    result = await propose(
-        fetch, fetch_slice, check, years_ago=5, active_days=365, known=known, now=NOW
-    )
+    result = await propose(fetch, check, years_ago=5, active_days=365, known=known, now=NOW)
     assert "https://s0.example/feed" not in asked  # known before checking: never fetched
     assert [r.url for r in result.rows] == ["https://s2.example/feed"]
     assert result.known == 2
@@ -950,8 +942,8 @@ def test_keywords_count_categories() -> None:
     assert not _has_keyword(row, frozenset({"otk"}))  # once is not enough
 
 
-def _one_slice(feeds: int) -> tuple[Fetch, Fetch]:
-    """fetch and fetch_slice serving one WAT file with `feeds` sites, each advertising a feed."""
+def _one_file(feeds: int) -> Fetch:
+    """A fetch serving one WAT file with `feeds` sites, each advertising a feed."""
     path = f"crawl-data/{OLD}/segments/1/wat/CC-MAIN-1-00000.warc.wat.gz"
     served = {
         _INDEX_URL: json.dumps([{"id": OLD, "to": "2021-12-09T00:00:00"}]).encode(),
@@ -960,12 +952,9 @@ def _one_slice(feeds: int) -> tuple[Fetch, Fetch]:
     data = wat(*(page(f"https://s{i}.example/", [feed_link("/feed")]) for i in range(feeds)))
 
     async def fetch(url: str) -> bytes:
-        return served[url]
+        return served.get(url, data)
 
-    async def fetch_slice(url: str) -> bytes:
-        return data
-
-    return fetch, fetch_slice
+    return fetch
 
 
 def test_with_topics_assesses_each_proposal_from_its_recent_posts() -> None:

@@ -84,20 +84,26 @@ def _theme(page: HtmlPage) -> str | None:
 
 @dataclass(slots=True)
 class WatScan:
-    """What one WAT slice held."""
+    """What the WAT files read held."""
 
-    path: str  # the WAT file, relative to wat.DATA_URL
+    paths: list[str] = field(default_factory=list)  # the WAT files, relative to wat.DATA_URL
+    size: int = 0  # bytes downloaded
     pages: int = 0  # HTML pages
     pages_with_feed: int = 0  # of those, pages advertising at least one feed
     feed_links: int = 0  # feed links on those pages
     # per page with at least one: its valid feed links outside the excluded domains
     page_feeds: list[list[str]] = field(default_factory=list)
     advertisers: dict[str, Advertisers] = field(default_factory=dict)  # by feed URL
+    found_in: dict[str, str] = field(default_factory=dict)  # feed URL: the first file it was in
 
 
-def scan_wat(data: bytes, path: str, exclude: frozenset[str] = frozenset()) -> WatScan:
-    """The feed URLs worth checking on each page of a (complete) WAT slice."""
-    scan = WatScan(path)
+def scan_wat(
+    data: bytes, path: str, exclude: frozenset[str] = frozenset(), into: WatScan | None = None
+) -> WatScan:
+    """The feed URLs worth checking on each page of a WAT file, added to `into` if given."""
+    scan = into if into is not None else WatScan()
+    scan.paths.append(path)
+    scan.size += len(data)
     for page in html_pages(data, path):
         scan.pages += 1
         feeds = filter_page_links(page.url, page.links, exclude)
@@ -107,6 +113,7 @@ def scan_wat(data: bytes, path: str, exclude: frozenset[str] = frozenset()) -> W
             scan.page_feeds.append(feeds)
         for url in feeds:
             scan.advertisers.setdefault(url, Advertisers()).add(page)
+            scan.found_in.setdefault(url, path)
     return scan
 
 

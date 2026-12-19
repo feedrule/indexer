@@ -85,8 +85,8 @@ def test_cleanup_refuses_to_cut_into_the_export_window(capsys: pytest.CaptureFix
 
 def test_proposals_defaults() -> None:
     args = parser().parse_args(["proposals"])
-    assert (args.years_ago, args.slice_mb, args.active_days, args.max_feeds) == (5, 25, 243, 20)
-    assert args.min_score is None  # drop none
+    assert (args.years_ago, args.wat_files, args.active_days, args.max_feeds) == (5, 1, 243, 200)
+    assert args.min_score == 0.3
     assert str(args.config) == "data/sources.toml"
     assert str(args.dir) == "data/proposals" and args.report is None
 
