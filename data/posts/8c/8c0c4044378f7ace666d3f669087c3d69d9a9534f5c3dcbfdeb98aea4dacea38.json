@@ -4,20 +4,32 @@
     {
       "link": "https://blog.revathskumar.com/2026/06/waybar-custom-module-to-help-you-refocus.html",
       "title": "waybar: custom module to help you refocus",
-      "description": "Couple of months ago when I read the post How I hacked my clock to control my focus by Marc Päpper, It quickly became a daily driver for me. This small hack using a shell script helped me to get back to work quickly when ever I get distracted. I quickly realized that I needed something comparable with waybar after moving to Hyprland. Custom Module I want the module to be dead simple and use only t",
-      "date": null
+      "description": "Couple of months ago when I read the post How I hacked my clock to control my focus by Marc Päpper, It quickly became a daily driver for me. This small hack using a shell script helped me to get back to work quickly when ever I get distracted. I quickly realized that I needed something comparable with waybar after moving to Hyprland. Custom Module I want the module to be dead simple and use only the basic unix tools I already have. Hence, I decided to store the text in a separate file and read the contents to display on waybar. That way I can ignore the file from my dotfiles and update the text easily without any parsing overhead. { \"custom/focus\" : { \"format\" : \"<span color='#ff6699'><b> Focus: {}</b></span>\" , \"exec\" : \"cat ~/.config/waybar/.focus\" , \"signal\" : 8 , } } Create a script named waybar-focus.sh with the below content. #!/bin/bash set -e -o pipefail # Set focus text from command line argument or prompt user if [ -z \" $1 \" ] ; then echo \"What's your current focus?\" read FOC",
+      "date": "2026-06-09",
+      "topics": [
+        "ui-components",
+        "file-handling"
+      ]
     },
     {
       "link": "https://blog.revathskumar.com/2026/02/hide-your-dotenv-secrets-from-llms-using-pass.html",
       "title": "hide your dotenv secrets from LLMs using pass",
-      "description": "I have been using pass for a while to avoid credentials being saved into CLI history. AWS_SECRET = $( pass show project/dev/aws_secret ) < command > After reading about enveil project, I thought, rather than adding another tool into my arsenal, Why don’t I just use the tools I already have? TLDR: The pass extension and setup instructions can be found in the pass-env Codeberg repository. the bash s",
-      "date": null
+      "description": "I have been using pass for a while to avoid credentials being saved into CLI history. AWS_SECRET = $( pass show project/dev/aws_secret ) < command > After reading about enveil project, I thought, rather than adding another tool into my arsenal, Why don’t I just use the tools I already have? TLDR: The pass extension and setup instructions can be found in the pass-env Codeberg repository. the bash script The script below will reads the .env file and uses the pass command to retrieve the real secret at the time of execution. This means that even if we give the LLM access to the project folder, the real credentials will remain hidden from LLM agents. #!/bin/bash # exec 1> >(logger -s -t $(basename $0)) 2>&1; ENV_FILE = \".env\" # if command -v pass >/dev/null 2>&1 ; then # echo \"Error: passwordstore/pass not found!\" # exit 1 # fi while [[ $# -gt 0 ]] ; do case $1 in --env-file ) ENV_FILE = \" $2 \" shift 2 ;; -- ) shift 1 ;; * ) break ;; esac done if [[ ! -f \" $ENV_FILE \" ]] ; then echo \"Error",
+      "date": "2026-02-27",
+      "topics": [
+        "password-managers",
+        "secrets-management"
+      ]
     },
     {
       "link": "https://blog.revathskumar.com/2026/02/update-semantic-version-using-bash-script.html",
       "title": "update semantic version using bash script",
-      "description": "For all of my JavaScript projects, I depend on the npm version command to update the version number for generating a release. So when I wanted to release my Zig project (clipz) , I was looking for something similar to update the version number in the build.zig.zon file. Since Zig doesn’t have any command equivalent to npm version , I decided to go with a simple shell script. The bash script #!/bin",
-      "date": null
+      "description": "For all of my JavaScript projects, I depend on the npm version command to update the version number for generating a release. So when I wanted to release my Zig project (clipz) , I was looking for something similar to update the version number in the build.zig.zon file. Since Zig doesn’t have any command equivalent to npm version , I decided to go with a simple shell script. The bash script #!/bin/bash # version.sh # USAGE : ./version.sh <major|minor|patch> current_version = $( grep -oP '\\.version = \"\\K[^\"]+' build.zig.zon ) IFS = '.' read -r major minor patch <<< \" $current_version \" case \" $1 \" in major ) major = $(( major + 1 )) ; minor = 0 ; patch = 0 ;; minor ) minor = $(( minor + 1 )) ; patch = 0 ;; patch ) patch = $(( patch + 1 )) ;; esac new_version = \" $major . $minor . $patch \" sed -i \"s/ \\. version = \\\" [^ \\\" ]* \\\" /.version = \\\" $new_version \\\" /\" build.zig.zon echo $new_version The above script will read the version from build.zig.zon file and update the version number bas",
+      "date": "2026-02-15",
+      "topics": [
+        "zig",
+        "npm"
+      ]
     }
   ]
 }

@@ -4,20 +4,32 @@
     {
       "link": "https://www.die-welt.net/2026/03/converting-dovecot-password-schemes-on-the-fly-without-too-much-cursing/",
       "title": "Converting Dovecot password schemes on the fly without (too much) cursing",
-      "description": "I finally upgraded my mail server to Debian 13 and, as expected, the Dovecot part was quite a ride. The configuration syntax changed between Dovecot 2.3 (Debian 12) and Dovecot 2.4 (Debian 13), so I started first with diffing my configuration against a vanilla Debian 12 one (this setup is slightly old) and then applied the same (logical) changes to a vanilla Debian 13 one. This mostly went well. M",
-      "date": null
+      "description": "I finally upgraded my mail server to Debian 13 and, as expected, the Dovecot part was quite a ride. The configuration syntax changed between Dovecot 2.3 (Debian 12) and Dovecot 2.4 (Debian 13), so I started first with diffing my configuration against a vanilla Debian 12 one (this setup is slightly old) and then applied the same (logical) changes to a vanilla Debian 13 one. This mostly went well. Mostly because my user database is stored in SQL and while the Dovecot Configuration Upgrader says it can convert old dovecot-auth-sql.conf.ext files to the new syntax, it only does so for the structure, not the SQL queries themselves. While I don't expect it to be able to parse the queries and adopt them correctly, at least a hint that the field names in userdb changed and might require adjustment would've been cool. Once I got that all sorted, Dovecot would still refuse to let me in: Error: sql: Invalid password in passdb: Weak password scheme 'MD5-CRYPT' used and refused Yeah, right. Did I m",
+      "date": "2026-03-28",
+      "topics": [
+        "passwords",
+        "email"
+      ]
     },
     {
       "link": "https://www.die-welt.net/2026/01/validating-cloud-init-configs-without-being-root/",
       "title": "Validating cloud-init configs without being root",
-      "description": "Somehow this whole DevOps thing is all about generating the wildest things from some (usually equally wild) template. And today we're gonna generate YAML from ERB , what could possibly go wrong?! Well, actually, quite a lot , so one wants to validate the generated result before using it to break systems at scale. The YAML we generate is a cloud-init cloud-config , and while checking that we genera",
-      "date": null
+      "description": "Somehow this whole DevOps thing is all about generating the wildest things from some (usually equally wild) template. And today we're gonna generate YAML from ERB , what could possibly go wrong?! Well, actually, quite a lot , so one wants to validate the generated result before using it to break systems at scale. The YAML we generate is a cloud-init cloud-config , and while checking that we generated a valid YAML document is easy (and we were already doing that), it would be much better if we could check that cloud-init can actually use it. Enter cloud-init schema , or so I thought. Turns out running cloud-init schema is rather broken without root privileges , as it tries to load a ton of information from the running system . This seems like a bug (or multiple), as the data should not be required for the validation of the schema itself. I've not found a way to disable that behavior. Luckily, I know Python . Enter evgeni-knows-better-and-can-write-python : #!/usr/bin/env python3 import",
+      "date": "2026-01-21",
+      "topics": [
+        "yaml",
+        "cloud"
+      ]
     },
     {
       "link": "https://www.die-welt.net/2025/12/home-assistant-govee-lights-local-vlans-oh-my/",
       "title": "Home Assistant, Govee Lights Local, VLANs, Oh my!",
-      "description": "We recently bought some Govee Glide Hexa Light Panels , because they have a local LAN API that is well integrated into Home Assistant . Or so we thought. Our network is not that complicated, but there is a dedicated VLAN for IOT devices. Home Assistant runs in a container (with network=host ) on a box in the basement, and that box has a NIC in the IOT VLAN so it can reach devices there easily. So",
-      "date": null
+      "description": "We recently bought some Govee Glide Hexa Light Panels , because they have a local LAN API that is well integrated into Home Assistant . Or so we thought. Our network is not that complicated, but there is a dedicated VLAN for IOT devices. Home Assistant runs in a container (with network=host ) on a box in the basement, and that box has a NIC in the IOT VLAN so it can reach devices there easily. So far, this has never been a problem. Enter the Govee LAN API. Or maybe its Python implementation . Not exactly sure who's to blame here. The API involves sending JSON over multicast, which the Govee device will answer to. No devices found on the network After turning logging for homeassistant.components.govee_light_local to 11, erm debug , we see: DEBUG (MainThread) [homeassistant.components.govee_light_local.config_flow] Starting discovery with IP 192.168.42.2 DEBUG (MainThread) [homeassistant.components.govee_light_local.config_flow] No devices found with IP 192.168.42.2 That's not the IP add",
+      "date": "2025-12-14",
+      "topics": [
+        "smart-home",
+        "apis"
+      ]
     }
   ]
 }

@@ -4,21 +4,29 @@
     {
       "link": "https://charlesxu.io/tp-cp-sp-ep-dp-pp/",
       "title": "Trace a Token Through TP + CP + SP + EP + DP + PP in MoE Inference",
-      "description": "How tensor, context, sequence, expert, data and pipeline parallelism compose in MoE prefill on 32 GPUs, and why experts force DP replicas into lockstep.",
-      "date": null,
-      "topics": []
+      "description": "Let’s trace one prompt token through prefill of a Mixture-of-Experts (MoE) model on 32 GPUs with six parallelisms: data (DP), context (CP), sequence (SP), tensor (TP), expert (EP), and pipeline (PP). Prefill is the forward pass over the prompt that fills the KV cache before the first output token. Each is easy alone. The hard part is how they compose: which GPUs form which group, why the layout is ordered as it is, and why data-parallel replicas stop being independent once you add experts. Following one token answers all three. No one deploys all six; on 4 nodes × 8 GPUs, DeepSeek prefills with attention DP32 + EP32. This mesh puts every axis in one trace. The map above is the route; its six numbered steps are the six hops below. Prefill discards everything it computes for the token except its K/V. Six Cuts Each parallelism cuts one axis of the work. It pays in communication wherever a later step needs something the cut put on another GPU. Parallelism Cuts Buys Pays with Hops DP reques",
+      "date": "2026-05-11",
+      "topics": [
+        "llms"
+      ]
     },
     {
       "link": "https://charlesxu.io/parallel-tokenizer/",
       "title": "5.5x Faster HuggingFace Tokenizers for a Single Sequence",
-      "description": "Use all cores on one long input with output identical to serial: Llama 3 tokenizes 4MB in 163ms, not 805ms, cutting text only where it's proven safe.",
-      "date": null
+      "description": "I made HuggingFace tokenizers encode a single long input on all cores. The Llama 3 tokenizer now encodes 4MB of text 4.9x faster, in 163ms instead of 805ms, and the four tokenizers in the main benchmark are 2.1-5.5x faster at that size. The output is identical to serial encode() : same ids, tokens, offsets and word ids, and not just on the inputs I tried. Each stage of the tokenizer proves that the way the input is cut can’t change its output, and tokenizers that can’t prove it get a slower exact strategy. Fast tokenization is critical to achieve low TTFT given long context. The Long Context Revolution Has a Bottleneck LLM models now routinely handle 1M+ token contexts, which enables new use cases: AI Agents : load entire codebases into context instead of fumbling with RAG retrieval. Document Analysis : process entire legal contracts, medical records, or research papers in one shot: no chunking, no context loss. Displacing RAG : Google’s “infinite context” approach suggests a future wh",
+      "date": "2025-11-25",
+      "topics": [
+        "llm-tokens"
+      ]
     },
     {
       "link": "https://charlesxu.io/speculative-decoding/",
       "title": "Accelerate LLM Inference with Speculative Decoding",
-      "description": "Verify a draft model's tokens in one forward pass without changing the output distribution, or drop the draft model for Medusa heads and tree attention.",
-      "date": null
+      "description": "Many inference speedup techniques mirror the classic systems regime—such as caching, paging, tiling, pipelining, and speculative execution (e.g. branch prediction and cache prefetch). Speculative decoding, generalizing speculative execution to stochastic settings, produces several tokens in each forward pass, without changing the output distribution (model quality) or model parameters. This post discusses two approaches of Speculative Decoding: Speculative sampling with a draft model (2023 paper ) Multiple decoding heads with Tree Attention (2024 paper ) Speculative Sampling with a Draft Model Speculative sampling, or rejection sampling, uses an approximation/draft model—smaller and faster than the model you want to accelerate—to generate $k$ tokens autoregressively and then uses the larger model to verify the $k$ tokens in one pass. How to verify each speculative token Let $M_p$ be the target model and $M_q$ be the approximation model. Let $p(x)$ be the probability of $x$ under $M_p$",
+      "date": "2025-03-11",
+      "topics": [
+        "llm-inference"
+      ]
     }
   ]
 }

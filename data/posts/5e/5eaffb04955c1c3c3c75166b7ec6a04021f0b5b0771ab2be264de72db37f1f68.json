@@ -2,6 +2,24 @@
   "url": "https://mighil.com/feed",
   "posts": [
     {
+      "link": "https://mighil.com/how-to-mount-a-storage-box-on-macos-with-rclone",
+      "title": "How to mount a storage box on macOS with rclone",
+      "description": "I'm mostly writing this down so I remember how I did it. Maybe someone else will find it useful too. I wanted my HostBrr storage box to show up as a regular folder in Finder, so I could browse, play and drag files in and out without opening an SFTP app every time. I set this up on my HostBrr box, but it should work on pretty much any storage box or server you can SSH into. This uses rclone's nfsmount , so you don't need to install any extra drivers or kernel extensions. Tested on macOS 27.3 with rclone v1.76.1. How it works rclone connects to the box over SFTP and runs a tiny NFS server on 127.0.0.1 . macOS then mounts that with its own built-in NFS client. You get a normal folder in Finder that you can read from and write to. What you need SSH access to your box, with key login already working Homebrew The SSH port, username and host of your box (HostBrr gives you a custom SSH port) Make sure key login works before going further: ssh -p SSH_PORT USERNAME@SERVER_HOST Installing rclone",
+      "date": "2026-12-19",
+      "topics": [
+        "filesystems"
+      ]
+    },
+    {
+      "link": "https://mighil.com/how-to-run-qbittorrent-web-ui-on-a-hostbrr-storage-box",
+      "title": "How to run qBittorrent Web UI on a HostBrr storage box",
+      "description": "I wanted to see if I could get qBittorrent running directly on my HostBrr storage box without using another VPS just for it. The storage box already has terminal access, a decent amount of storage, and a regular Linux environment. The idea was to run qBittorrent-nox, access its Web UI, and save everything directly inside the existing media directory. There is one important thing to mention before getting into the commands. This article is for archival and educational purposes only. Running qBittorrent or other persistent applications on a storage box may be against the provider's default Terms of Service or Acceptable Use Policy. This setup demonstrates technical possibilities, not permission to run prohibited workloads. :) Getting SSH access When you create a HostBrr storage box account, they provide the connection details you'll need to access it, including your username, server address and a specific SSH port. You'll also need to configure your SSH key. Generate an SSH key pair on y",
+      "date": "2026-12-18",
+      "topics": [
+        "file-transfer"
+      ]
+    },
+    {
       "link": "https://mighil.com/how-the-astrohonk-game-soundtrack-is-made",
       "title": "How the Astrohonk game soundtrack is made",
       "description": "Every song in Astrohonk is original, written from scratch for the game. The last post covered how the songs are typed in as text and played by a small synth in the browser while you play. That synth was made to play quietly behind the game, so it needed work before the songs could stand on their own as albums. The pulse waves got cleaner, the bitcrusher lost its fizz, and every song got a mix and master step. This post follows one track from start to finish: number 56, \"One Angry Goose (Main Theme)\". It starts as a list of numbers and ends up as a 24-bit WAV, with sound samples along the way. The soundtrack has 96 songs in total: Original Soundtrack: 56 tracks, as they play in the game. Extended: the same 56, each rearranged into a longer song. Bonus Rooms: 40 short songs from the bonus rooms. The engine The synth borrows its layout from the NES sound chip, with two pulse waves, a triangle wave and a noise channel. Every sound in the game comes from those four. Pulse waves A pulse wave",
@@ -9,24 +27,6 @@
       "topics": [
         "music",
         "songs"
-      ]
-    },
-    {
-      "link": "https://mighil.com/notes-from-building-astrohonk-game",
-      "title": "Notes from building Astrohonk (game)",
-      "description": "Astral Goose began as a music project of mine. Over time she got a helmet, a blaster and a backstory, and now she has a game too...it's called Astrohonk. This post has two halves. First, some notes on how the game is built. Then the legend of the goose, which has been sitting in my notes for a while. If you're only here for the story, skip to the legend . How it's built Astrohonk is a side-scrolling platform shooter. There are ten sectors with four levels each, a boss at the end of every sector, and bonus rooms tucked away here and there. The whole game is a single JavaScript file, and it doesn't load a single image or sound file. size JavaScript, minified 356 KB JavaScript, Brotli 85 KB CSS, Brotli 2 KB Font (Silkscreen, woff2) 7.5 KB Image files 0 Audio files 0 That's under 100 KB over the wire for the full game. Everything you see and hear gets made in code while it runs. Here's how. The sprites are text This is the crawler, the first enemy you meet: ...oooooo..... .ooAhAAAAoo... oA",
-      "date": "2026-12-11",
-      "topics": [
-        "game-development"
-      ]
-    },
-    {
-      "link": "https://mighil.com/i-made-a-doctor-doom-mini-game",
-      "title": "I made a Doctor Doom mini game",
-      "description": "So I made a small pixel game where Victor von Doom tells you his origin story. It has nine short chapters. You start as a boy in a Romani camp in Latveria and end on Midsummer's Eve at Castle Doom, where he fights Mephisto for his mother's soul. Along the way you sneak past the Baron's soldiers, find his mother's books, build the machine at university and climb to the monastery in Tibet. You can play it right here. It works with a keyboard or on your phone. Press H (or tap ?) to see the controls. If the embed doesn't load, you can play it at doom.mighil.com . How it's made The whole game is one HTML page of about 140 KB, around 40 KB once compressed. There are no image files or sound files. Every sprite is drawn in code on a 240×160 screen, the same size as a Game Boy Advance, and the music is played live in your (modern) browser with the Web Audio API. There are eight tracks, from a Romani fiddle tune in the camp to brass, choir and war drums for the fight with Mephisto. I use the sam",
-      "date": "2026-12-10",
-      "topics": [
-        "gaming"
       ]
     }
   ]

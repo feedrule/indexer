@@ -4,25 +4,30 @@
     {
       "link": "https://reinout.vanrees.org/weblog/2026/10/15/9-keynote-sustaining-open-source.html",
       "title": "Pycon NL keynote: sustaining open source for the future - Georgi Ker",
-      "description": "(One of my summaries of the 2026 one-day Pycon NL conference in Utrecht, NL). This year is the first community-organized Pycon NL: hurray! Most of us use open source as users . It is free! But all those open source projects only exist because someone started it and because someone maintains it. \"Care became contagious\": she told the story about someone in Mumbay, India that started to clean up pla",
-      "date": null,
+      "description": "(One of my summaries of the 2026 one-day Pycon NL conference in Utrecht, NL). This year is the first community-organized Pycon NL: hurray! Most of us use open source as users . It is free! But all those open source projects only exist because someone started it and because someone maintains it. \"Care became contagious\": she told the story about someone in Mumbay, India that started to clean up plastic waste that covered the whole beach. He and a 84 year old neighbor. Slowly other people joined in. Then a lot more. Care became contagious! Python started when Guido van Rossum made a new language in his Christmas holiday. But projects like this are fragile. The beach cleanup (almost?) stopped after 109 weeks: administrative lethargy, heckling, etc. (She said it stopped, but I guess it almost stopped, as later on she had photos of a clean beach with newly-hatched turtles). If you start a nice open source project, you're probably not thinking my dream is to answer Github issues for the next",
+      "date": "2026-10-15",
       "topics": [
-        "python"
+        "open-source"
       ]
     },
     {
       "link": "https://reinout.vanrees.org/weblog/2026/10/15/8-asyncio-event-loop-internals.html",
       "title": "Pycon NL: what's inside an asyncio event loop? - Taras Kozlov",
-      "description": "(One of my summaries of the 2026 one-day Pycon NL conference in Utrecht, NL). An asyncio event loop is defined by asyncio.AbstractEventLoop . That's a large API with more than 50 public methods, but only three are fundamental. At the lowest useful leve, the loop manages callbacks, i/o and timers. We need a way to put events on a queue and a way to grab events from a queue and execute them. call_so",
-      "date": null
+      "description": "(One of my summaries of the 2026 one-day Pycon NL conference in Utrecht, NL). An asyncio event loop is defined by asyncio.AbstractEventLoop . That's a large API with more than 50 public methods, but only three are fundamental. At the lowest useful leve, the loop manages callbacks, i/o and timers. We need a way to put events on a queue and a way to grab events from a queue and execute them. call_soon() We need timers too, for callbacks that must be run after some time. call_later() Sleep only knows about time. Often we want to sleep until the next time, unless a socket becomes ready first. So we need a \"sleep\" that can be interrupted by I/O readiness. add_reader() , add_writer() His own example implementation of asyncio for educational purposes is at: https://github.com/tarasko/eduloop , it is only 250 lines. Handy if you want to understand asyncio . He showed this simple example code, incrementally implementing the points above. The nice thing about asyncio is coroutines . A coroutine",
+      "date": "2026-10-15",
+      "topics": [
+        "asyncio",
+        "event-driven-architecture"
+      ]
     },
     {
       "link": "https://reinout.vanrees.org/weblog/2026/10/15/7-pipelines.html",
       "title": "Pycon NL: building resumable Python pipelines - Yuvraj Singh Pathania",
-      "description": "(One of my summaries of the 2026 one-day Pycon NL conference in Utrecht, NL). Full title: fire, forget, regret: building resumable Python pipelines. If you run a task in an async loop, there's often no reference to the task. So it can be garbage collected! You can solve that by keeping a reference in some list. But even then, the whole process can die. What happens with your task then? Often you h",
-      "date": null,
+      "description": "(One of my summaries of the 2026 one-day Pycon NL conference in Utrecht, NL). Full title: fire, forget, regret: building resumable Python pipelines. If you run a task in an async loop, there's often no reference to the task. So it can be garbage collected! You can solve that by keeping a reference in some list. But even then, the whole process can die. What happens with your task then? Often you have to re-run the task. He himself is into LLMs, so failed tasks that you have to re-run can become expensive. BackgroundTasks is part of FastAPI and it works great for spinning off longer running tasks. Real handy, but there is no retry mechanism and no recoverability in case of crashes. \"Fire-and-forget\". You can use specific task queues. ARQ, Celery, Dramatiq. In this case, the job itself is safe and can be re-tried. But not the individual steps within the job. What he wants is durable execution . Write down every step you finish; on restart, skip what is written. It can save you lots of ti",
+      "date": "2026-10-15",
       "topics": [
-        "python"
+        "python",
+        "data-pipelines"
       ]
     }
   ]

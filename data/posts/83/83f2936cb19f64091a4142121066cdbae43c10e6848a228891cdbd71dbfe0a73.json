@@ -12,7 +12,12 @@
       "link": "https://v4bel.github.io/linux/2026/03/23/ooc.html",
       "title": "Out-of-Cancel: A Vulnerability Class Rooted in Workqueue Cancellation APIs",
       "description": "Introduction Last year, while exploiting a kernel vulnerability in a specific Linux distribution, I encountered a situation where I needed to intentionally delay the execution of a worker. To deal with this, I looked into the Linux kernel workqueue mechanism and happened to find a relatively new API called disable_work_sync() . This API was introduced not just to cancel work that is currently running, but to prevent the work itself from being queued again later. With existing work items, the cancel_work_sync() family of APIs could stop a “currently running task”, but there was no fundamental way to prevent the same work from being scheduled again through another path. Unlike tasklets, this means that, in a workqueue-based asynchronous execution model, it is hard to safely control an object’s lifetime using cancellation alone. The fact that disable_work_sync() was added to cover this gap strongly suggests that there is a subtle design issue or vulnerability related to this somewhere in",
-      "date": "2026-03-23"
+      "date": "2026-03-23",
+      "topics": [
+        "linux-kernel",
+        "cancellations",
+        "unix-processes"
+      ]
     }
   ]
 }

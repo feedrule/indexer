@@ -4,20 +4,30 @@
     {
       "link": "https://swiftunwrap.com/article/binding-side-effect",
       "title": "The unexpected @Binding side effect",
-      "description": "How switching from a get-only Binding to a let variable might not be as innocent as you think",
-      "date": null
+      "description": "I recently stumbled upon a view defining a @Binding while never using the setter. Pretty much useless, don't you think? Sure enough I just replaced it with a simple let . If we never use the setter, nothing could go wrong, right? Well of course... it did. But why and how? Once stated it actually makes sense but this is something you probably didn't realise until now. The scenario Let's grab the culprit code: a simple view having a Boolean binding. When isAddingCard changes from true to false , the view gets animated. struct CompetitionCardCollectionSlotView: View { let slot: PlayerCardCollectionSlot @Binding var isAddingCard: Bool @State var scaleEffect = CGFloat ( 1.0 ) @State var opacity = CGFloat ( 1.0 ) @State var brightness = CGFloat ( 0.0 ) var body: some View { cardView . onAppear (perform: { if isAddingCard { scaleEffect = 1.3 opacity = 0 brightness = 0.7 } }) . onChange (of: isAddingCard) { oldValue, newValue in if oldValue, !newValue { opacity = 1 withAnimation (. timingCurve",
+      "date": "2026-01-20",
+      "topics": [
+        "variable-scope"
+      ]
     },
     {
       "link": "https://swiftunwrap.com/article/running-package-from-xcode-build-phase",
       "title": "Running a package from Xcode Build phase",
-      "description": "You’ve been using a SPM package in Xcode and desperately wonder how to do swift run package with it? Then here’s the answer!",
-      "date": null
+      "description": "I’ve been recently struggling with Xcode while I was facing (twice) the need of running a SPM package from it. First with Apollo after migration to 1.x and which does no more support generating models from Build phase. Then with https://github.com/pjechris/AnnotationInject (my homemade dependency injection library) where someone also asked how to integrate it with Xcode . After many searches and failures here is the final solution I came up with! The problem But first let me explain you why I needed to do this. Thos libraries don’t have SPM Build plugin support (which is not a great tool, sorry!) and so I needed to do swift package run in order to use them. But anyone who ever tried to run swift package run <my_package> from Build Phase knows that… it just plainly fails 😬 Why is it so? I suspect Apple felt it would be fun for developers to have different behaviours when including packages either using Package.swift or Xcode 🤭: indeed using Package.swift you get your dependencies downlo",
+      "date": "2024-06-25",
+      "topics": [
+        "xcode",
+        "build-systems"
+      ]
     },
     {
       "link": "https://swiftunwrap.com/article/dangerswift",
       "title": "DangerSwift",
-      "description": "A very brief introduction to DangerSwift and how to use it to automate repetitive tasks for your merge requests.",
-      "date": null
+      "description": "Have you ever heard about Danger ? It’s a tool created by Orta allowing to use your merge request metadata to automate reviewing such as linting, naming convention, … Today I’ll show you its Swift counterpart: DangerSwift . See this article as a cheat sheet… for myself 🤣: while the tool is not complex we/I tend to always forget how to use it. Here are the steps we’ll see: Installing the tool Making our own Dangerfile.swift Testing locally Connecting the tool to our CI Installation You have plenty of possibilities to install the tool: 📦 SPM… but according to the doc you’ll have to install DangerJS first 🤔 🏃 ♂️ Marathon … which has been deprecated 🍺 Homebrew So my advice is simple: go with homebrew. Dangerfile Dangerfile.swift contains all your validation rules. Avoid creating it by hand and rather prefer using danger-swift edit command. This will launch Xcode with your configuration file. Even better, you’ll get autocompletion! In my opinion this is super useful and the biggest advantag",
+      "date": "2024-04-16",
+      "topics": [
+        "swift"
+      ]
     }
   ]
 }

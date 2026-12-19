@@ -4,14 +4,20 @@
     {
       "link": "https://www.allddd.onl/blog/what-systemd-time-leaves-out/",
       "title": "What systemd.time(7) leaves out",
-      "description": "Timers, journalctl --since and many unit settings use the same time syntax, and its only documentation is systemd.time(7) . Writing a Go implementation of it for a separate project showed that the man page leaves out a lot of cases and isn’t always right, so the closest thing to a spec is the C code, which (luckily) has comments for many of the odd parts. The output below comes from systemd 262, with faketime -f '2027-01-01 00:00:00' from libfaketime in front of every systemd-analyze .",
-      "date": "2026-11-17"
+      "description": "Timers, journalctl --since and many unit settings use the same time syntax, and its only documentation is systemd.time(7) . Writing a Go implementation of it for a separate project showed that the man page leaves out a lot of cases and isn’t always right, so the closest thing to a spec is the C code, which (luckily) has comments for many of the odd parts. The output below comes from systemd 262, with faketime -f '2027-01-01 00:00:00' from libfaketime in front of every systemd-analyze . Time spans A time span is a list of numbers and units, which are all added up, so 2h 30min is 150 minutes. systemd-analyze timespan prints the result in microseconds and the way systemd displays it. Months The man page says a month is 30.44 days, but systemd uses a year divided by 12, which is 30.4375 days. $ systemd-analyze timespan 1M 30.44d Original: 1M μs: 2629800000000 Human: 1month Original: 30.44d μs: 2630016000000 Human: 1month 3min 36s A parser that follows the man page is off by 3 minutes and 3",
+      "date": "2026-11-17",
+      "topics": [
+        "systemd"
+      ]
     },
     {
       "link": "https://www.allddd.onl/blog/do-not-iptables-translate/",
       "title": "Do not iptables-translate",
-      "description": "Many users, including some large projects, migrate to nftables by running their existing iptables rules through iptables-translate and leaving it at that. It works, sure, but it only changes the syntax, and the syntax was never the point. nftables can keep data in the ruleset, and rules can look things up in it and change it as needed, so a lot of what used to need a daemon/script next to the firewall can now be done by the firewall itself.",
-      "date": "2026-10-20"
+      "description": "Many users, including some large projects, migrate to nftables by running their existing iptables rules through iptables-translate and leaving it at that. It works, sure, but it only changes the syntax, and the syntax was never the point. nftables can keep data in the ruleset, and rules can look things up in it and change it as needed, so a lot of what used to need a daemon/script next to the firewall can now be done by the firewall itself. All examples were run on Linux 7.2 with nftables 1.1.7, so older versions may print stuff differently or not support every feature. Sets Sets group multiple elements under a single identifier, so rules can match against them without listing every element separately. So far that’s just ipset , but in nftables each element can have its own state, like a rate limit, a quota or when it last matched. Give a set flags dynamic and rules can add elements to it using add @s { key } , remove them using delete @s { key } , or use update @s { key } , which work",
+      "date": "2026-10-20",
+      "topics": [
+        "firewalls"
+      ]
     }
   ]
 }

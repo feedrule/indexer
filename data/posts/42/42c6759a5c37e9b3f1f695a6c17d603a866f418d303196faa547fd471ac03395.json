@@ -5,7 +5,11 @@
       "link": "https://riftmap.dev/blog/what-pinning-cant-tell-you/",
       "title": "Pinning is a consent control, not a blast-radius control",
       "description": "I asked platform engineers how they work out who is downstream of a shared change before it ships. Then I scanned two public organisations. In one, 149 of 149 consumers of a shared module were pinned, across six versions. The best answer I got was not a problem I have spent a chunk of this year sending cold emails to platform engineers with one question in them. How do you work out which repositories a shared change lands in, before it ships. The best answers I got were not problems. They were mechanisms. Semver as a contract, so a major bump is itself the signal. Exact version pinning everywhere, so nothing moves in anybody's build until a human moves it. Generated configuration committed to git, so a generator's blast radius stops being a surprise at apply time and becomes an ordinary reviewable diff. A terraform plan posted into the pull request, so the resource-level consequence is on screen before merge. Renovate on the consumer side, opening the bump PR so the loop closes without",
-      "date": "2026-08-26"
+      "date": "2026-08-26",
+      "topics": [
+        "git",
+        "repositories"
+      ]
     },
     {
       "link": "https://riftmap.dev/blog/nx-polygraph-synthetic-monorepo/",
@@ -20,7 +24,8 @@
       "description": "I parsed the public HCL of four Terraform module estates and bucketed how every module block pins its version. How a module version is written turns out to be an organisational habit, not a per-module choice. I expected the Azure Verified Modules to be a ~> world. I was wrong, and the way I was wrong is the point of this post. I mirrored twelve of the AVM pattern modules into a throwaway org and parsed how their examples/ pin the modules they consume. The unit I am counting is a module block that pins a registry module version: a module block whose source points at a registry and which carries a version attribute. Relative source = \"../../\" blocks have no version, so they are out. Git sources carry their version in the URL, and they get their own section later. Of AVM's 134 such pins, 113 were bare exact pins like version = \"0.10.2\" (84%), and only 21 used the pessimistic ~> operator (16%). I had assumed the opposite, because I associate registry-style module consumption with ~> ranges",
       "date": "2026-07-21",
       "topics": [
-        "terraform"
+        "terraform",
+        "azure"
       ]
     }
   ]

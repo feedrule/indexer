@@ -4,20 +4,32 @@
     {
       "link": "https://seoulsaram.org/articles/RK3588/mainline-hwdec/",
       "title": "Hardware-accelerated 4K video on RK3588 with Linux 7.0",
-      "description": "Background Collabora team has been doing amazing work. Now you don't need to use vendor BSP to use hardware acceleration. Now with upstream linux kernel 7.0, you can play 4K 60fps video with hardware acceleration without any vendor kernel patch. First of all, thank you so much to my friend for lending me Odroid-M2 1 in this RAMpocalypse. But how to do it? I couldn't find a guide on how to actually",
-      "date": null
+      "description": "Background Collabora team has been doing amazing work. Now you don't need to use vendor BSP to use hardware acceleration. Now with upstream linux kernel 7.0, you can play 4K 60fps video with hardware acceleration without any vendor kernel patch. First of all, thank you so much to my friend for lending me Odroid-M2 1 in this RAMpocalypse. But how to do it? I couldn't find a guide on how to actually run it on an upstream kernel. That's why I wrote this article. I could get some hints from Collabora's blog post 2 . And this Github discussion 3 was helpful too. This is what you need Upstream Linux kernel 7.0+ Enable CONFIG_VIDEO_ROCKCHIP_VDEC=m in the default kernel config. linux-firmware (It's for Panthor GPU driver, not for VPU) gstreamer 1.28+ sway or any wayland compositor that supports dmabuf for zero copy (you may be able to use DRM or X11, but not tested) NOTE: Some of these aren't needed if you just want decoding . It's done by VPU, so you might only need the upstream kernel. I'm f",
+      "date": "2026-04-19",
+      "topics": [
+        "frame-rate",
+        "linux-kernel",
+        "videos"
+      ]
     },
     {
       "link": "https://seoulsaram.org/articles/GSoC25/final-report/",
       "title": "GSoC 2025 Final Report: RVV Optimization for the dav1d AV1 Decoder",
-      "description": "Project Overview and Goals dav1d 1 is an open-source AV1 video decoder that aims for the highest possible performance. The primary goal of this GSoC project was to optimize dav1d 's core video processing functions by implementing hand-written assembly using the RISC-V Vector (RVV) Extension . The objective was to maximize performance to enable smooth playback of high-definition AV1 video on low-po",
-      "date": null
+      "description": "Project Overview and Goals dav1d 1 is an open-source AV1 video decoder that aims for the highest possible performance. The primary goal of this GSoC project was to optimize dav1d 's core video processing functions by implementing hand-written assembly using the RISC-V Vector (RVV) Extension . The objective was to maximize performance to enable smooth playback of high-definition AV1 video on low-power RISC-V devices, thereby demonstrating and enhancing the multimedia capabilities of the RISC-V ecosystem. Key Activities and Achievements During the project, I performed the following key activities: Building a RISC-V Gentoo Development Environment: To facilitate this project, I first built and stabilized a cutting-edge Gentoo Linux development image. This involved using the crossdev-stages 2 scripts to cross-compile the entire system for RISC-V with full RVV support, a process during which I identified, debugged, and contributed fixes for numerous upstream bugs in core packages like GCC, c",
+      "date": "2025-08-31",
+      "topics": [
+        "risc-v",
+        "videos"
+      ]
     },
     {
       "link": "https://seoulsaram.org/articles/GSoC25/perf/",
       "title": "How to build perf for spacemit x60 and use it with dav1d",
-      "description": "This time we are going to explore how to use Perf command. This allows us to determine which functions have the most significant impact on decoding with dav1d. How to build perf cd linux/tools/perf/pmu-events ./jevents.py riscv spacemit/x60 . pmu-events.c It will fail, so remove the failing codes in jevents.py. if len(archs) < 2 : raise IOError ( f 'Missing architecture directory \\' { _args . arch",
-      "date": null
+      "description": "This time we are going to explore how to use Perf command. This allows us to determine which functions have the most significant impact on decoding with dav1d. How to build perf cd linux/tools/perf/pmu-events ./jevents.py riscv spacemit/x60 . pmu-events.c It will fail, so remove the failing codes in jevents.py. if len(archs) < 2 : raise IOError ( f 'Missing architecture directory \\' { _args . arch } \\' ' ) Then, (I know some make options are not needed but it just works). cd .. make -j 8 V = 1 VF = 1 HOSTCC = riscv64-unknown-linux-gnu-gcc HOSTLD = riscv64-unknown-linux-gnu-ld CC = riscv64-unknown-linux-gnu-gcc CXX = riscv64-unknown-linux-gnu-g++ AR = riscv64-unknown-linux-gnu-ar LD = riscv64-unknown-linux-gnu-ld NM = riscv64-unknown-linux-gnu-nm PKG_CONFIG = riscv64-unknown-linux-gnu-pkg-config prefix = /usr bindir_relative = bin tipdir = share/doc/perf-6.8 'EXTRA_CFLAGS=-O2 -pipe' 'EXTRA_LDFLAGS=-Wl,-O1 -Wl,--as-needed' ARCH = riscv BUILD_BPF_SKEL = BUILD_NONDISTRO = 1 JDIR = CORESIGH",
+      "date": "2025-06-26",
+      "topics": [
+        "encoding-decoding"
+      ]
     }
   ]
 }

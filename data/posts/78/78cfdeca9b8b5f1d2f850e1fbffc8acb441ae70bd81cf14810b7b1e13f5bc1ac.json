@@ -4,21 +4,25 @@
     {
       "link": "https://blog.vladzahorodnii.com/2026/07/16/server-side-drop-shadows/",
       "title": "Server-side Drop Shadows",
-      "description": "Update: Automatic server-side drop shadows were reverted because that regressed the visuals of a reasonable number of apps. It appears like applications use normal toplevel windows to implement popups instead of relying on more appropriate window types. The window rule is still there. We’d like to revisit automatic SSD drop shadows, but at the moment, … Continue reading Server-side Drop Shadows",
-      "date": null,
+      "description": "Update : Automatic server-side drop shadows were reverted because that regressed the visuals of a reasonable number of apps. It appears like applications use normal toplevel windows to implement popups instead of relying on more appropriate window types. The window rule is still there. We’d like to revisit automatic SSD drop shadows, but at the moment, it’s on the back burner. It’s been a long time since I wrote here last time. I would like to share a few details about a feature that I’m really excited about, which landed in KWin recently. Drop shadows are drawn either by the compositor or the application. For example, a good chunk of GTK applications employ the latter strategy, the drop shadows are drawn on the client side; Qt applications usually ask the compositor to draw a window decoration plus the drop shadow. However, there are also applications that do neither. For the consistency sake, it will be nice if you could force the compositor to add drop shadows for those windows. Thi",
+      "date": "2026-07-16",
       "topics": []
     },
     {
       "link": "https://blog.vladzahorodnii.com/2026/03/24/addressing-global-removal-race-in-wayland/",
       "title": "Addressing global removal race in Wayland",
-      "description": "Global objects are one of the core abstractions in Wayland. They are used to announce supported protocols or announce semi-transient objects, for example available outputs. The compositor can add and remove global objects on the fly. For example, an output global object can be created when a new monitor becomes available, and be removed when … Continue reading Addressing global removal race in Way",
-      "date": null
+      "description": "Global objects are one of the core abstractions in Wayland. They are used to announce supported protocols or announce semi-transient objects, for example available outputs. The compositor can add and remove global objects on the fly. For example, an output global object can be created when a new monitor becomes available, and be removed when the corresponding monitor gets disconnected. While there are no issues with announcing new global objects, the global removal is a racy process and if things go bad, your application will crash. Application crashes due to output removal were and still are fairly common, unfortunately. The race Let’s start from the start. If the compositor detects a new output, it may announce the corresponding wl_output global object. A client interested in outputs will then eventually bind it and receive the information about the output, e.g. the name, geometry, and so on: A new wl_output announcement. Things get interesting when it is time to remove the wl_output",
+      "date": "2026-03-24",
+      "topics": []
     },
     {
       "link": "https://blog.vladzahorodnii.com/2026/03/22/improving-animations/",
       "title": "Improving animations",
-      "description": "Animations… Everybody loves animations. They make your desktop look more eye candy, and they also help with guiding or drawing the user’s attention towards certain elements on the screen, for example a new window or a popup or a button, etc. An animation is a just quick series of images to simulate the movement of … Continue reading Improving animations",
-      "date": null
+      "description": "Animations… Everybody loves animations. They make your desktop look more eye candy, and they also help with guiding or drawing the user’s attention towards certain elements on the screen, for example a new window or a popup or a button, etc. An animation is a just quick series of images to simulate the movement of an object on the screen. For example, consider a basic animation that only lists digits A digits animation. Animation frames. As you can see, it’s just a sequence of individual digit images that are presented quick enough. The animation frames have to presented at a steady pace to maintain the smooth feeling. If one or two frames are late, a frame drop can occur, which the user will likely notice. There are various reasons why a frame may not be presented on time. One reason might be that the app has been busy doing something else, for example loading a big file from the disk. However, there can also be reasons that are not exactly under the direct influence of the app, for e",
+      "date": "2026-03-22",
+      "topics": [
+        "animation"
+      ]
     }
   ]
 }

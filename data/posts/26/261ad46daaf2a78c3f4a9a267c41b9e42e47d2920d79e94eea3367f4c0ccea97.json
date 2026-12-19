@@ -4,20 +4,33 @@
     {
       "link": "https://blog.iany.me/2026/09/install-plannotator-for-claude-code-without-touching-global-config/",
       "title": "Install Plannotator for Claude Code Without Touching Global Config",
-      "description": "Plannotator gives Claude Code a browser UI for marking up plans, files, and pull requests. It ships as three separate things—a CLI , a Claude Code plugin , and a set of skills —and the obvious install path for each one drops it into your user-level environment, where it loads in every project forever. You can keep the whole thing inside one repo instead. Trying it out shouldn’t cost you a permanen",
-      "date": null
+      "description": "Plannotator gives Claude Code a browser UI for marking up plans, files, and pull requests. It ships as three separate things—a CLI , a Claude Code plugin , and a set of skills —and the obvious install path for each one drops it into your user-level environment, where it loads in every project forever. You can keep the whole thing inside one repo instead. Trying it out shouldn’t cost you a permanent resident in ~/.claude . Install the CLI, minimally The plugin and the skills both shell out to a plannotator binary, so that has to exist first. Its installer defaults to a full setup: the sem semantic-diff sidecar, the CallDiff and agent-terminal runtimes, and per-agent integrations—skills, hooks, slash commands, and config written into the homes of Claude, Codex, OpenCode, Gemini, and Kiro. That is precisely the global footprint this post is about avoiding. --minimal (aliased --binary-only ) drops all of it and installs just the binary: curl -fsSL https://plannotator.ai/install.sh | bash -",
+      "date": "2026-09-22",
+      "topics": [
+        "ai-coding",
+        "claude-code",
+        "claude"
+      ]
     },
     {
       "link": "https://blog.iany.me/2026/09/vibe-coding-a-pixel-clock/",
       "title": "Vibe Coding a Pixel Clock",
-      "description": "The Ulanzi TC002 Pixbar Smart Pixel Clock II is a clock with a 16×52 LED pixel canvas and a built-in battery. What makes it interesting to me is the HTTP API: I can send it GIFs and text, so I can decide what belongs on that little screen. I vibe coded ulanzi-tc002 to work with it. Two uses have become part of my day: animated pixel art from my Grok Bot, and a display that tells me whether my codi",
-      "date": null
+      "description": "The Ulanzi TC002 Pixbar Smart Pixel Clock II is a clock with a 16×52 LED pixel canvas and a built-in battery. What makes it interesting to me is the HTTP API: I can send it GIFs and text, so I can decide what belongs on that little screen. I vibe coded ulanzi-tc002 to work with it. Two uses have become part of my day: animated pixel art from my Grok Bot, and a display that tells me whether my coding agents are still working. For the pixel art, I ask my Grok Bot to generate a random animated GIF and send it to the clock. The bot reads my calendar, local weather, and current world news to choose something relevant to the time. There is room for surprise, but the result has some connection to what is happening around me. The chat hiastory shows how this works: an easel and palette for painting practice at 19:00, then a twinkling crescent moon for a clear evening with nothing coming up on my calendar. That combination is what I enjoy: a little useful information, expressed through a funny",
+      "date": "2026-09-09",
+      "topics": [
+        "vibe-coding",
+        "pixel-art"
+      ]
     },
     {
       "link": "https://blog.iany.me/2026/09/forwarding-desktop-notifications-to-pushover/",
       "title": "Forwarding Desktop Notifications to Pushover",
-      "description": "I already forwarded mako notifications to Pushover on Linux. The hook is tiny: mako runs a command with the notification id, the script reads makoctl list -j , skips loops and Pushover itself, and POSTs to the Pushover API. Windows has no equivalent of on-notify=exec . I wanted one binary, dn-pushover , that does the same job on both desktops: titles become [DN][hostname] … so a notification that",
-      "date": null
+      "description": "I already forwarded mako notifications to Pushover on Linux. The hook is tiny: mako runs a command with the notification id, the script reads makoctl list -j , skips loops and Pushover itself, and POSTs to the Pushover API. Windows has no equivalent of on-notify=exec . I wanted one binary, dn-pushover , that does the same job on both desktops: titles become [DN][hostname] … so a notification that bounces back is easy to drop. Linux stayed simple. Windows did not. How it works Linux. dn-pushover setup writes a managed block into ~/.config/mako/config : on-notify=exec dn-pushover \"$id\" Then it reloads mako. If makoctl is missing, setup fails instead of pretending to work. An old mako-pushover block is migrated so deleting the old binary cannot leave a dead hook behind. Windows. There is no desktop-wide exec hook. The supported API is UserNotificationListener : after the user grants access, an app can read other apps’ toast notifications. setup therefore: Checks Pushover credentials. Buil",
+      "date": "2026-09-08",
+      "topics": [
+        "notifications",
+        "windows-apps"
+      ]
     }
   ]
 }

@@ -4,14 +4,17 @@
     {
       "link": "https://ctxt.dev/posts/en/taskroute-delegation-overhead/",
       "title": "Delegating code to Claude did not automatically save Codex tokens",
-      "description": "Early TaskRoute measurements, handoff overhead, and what a 59% reduction in execution input actually means.",
-      "date": null
+      "description": "[Читать по-русски](/posts/ru/taskroute-delegation-overhead/) I use Astra in Codex for work beyond software development. Opus writes code well, so I wanted to hand implementation to Claude Code and keep more of Astra's allowance for everything else. The obvious workflow was to send the task, wait for the code, and check the result. I started building TaskRoute to handle that exchange without making me copy messages between two models. I compared that route with having Astra implement the same task directly. ## What Astra still had to do In one early comparison, delegation reduced Astra's uncached input tokens by only 3% and took 49% longer. Both versions passed the same 45 independent checks. The first small-task comparison had been worse: 29% more uncached input, despite producing less output. The logs showed the work Astra was still doing around the handoff. Astra read large snapshots, repeated verification, and assembled the result from several files. In the 45-check comparison, the",
+      "date": "2026-09-29",
+      "topics": [
+        "claude-code"
+      ]
     },
     {
       "link": "https://ctxt.dev/posts/en/tasks-are-not-goals/",
       "title": "Tasks Are Not Goals",
-      "description": "A task tells an agent what to change. A goal should also carry intent, boundaries, stop conditions, and evidence.",
-      "date": null,
+      "description": "A task is a useful handle. It is not enough context to delegate work to an agent. \"Fix the export bug\" sounds clear until the agent starts filling in the missing parts. Which export path is authoritative? Which user role matters? Is the bug in the API, the UI, the queue, or the data contract? Can the agent touch migrations? Should it preserve the current file format? What counts as proof that the bug is fixed? A human teammate often carries that context in memory. An agent usually does not. When the task is thin, the agent has to infer the rest from the repo, recent chat, file names, test shape, and whatever it can reach. Some of those inferences will be good. Some will be wrong. The hard part is that both can look equally confident in the final diff. That is the failure mode I care about: the visible task is real, but the execution boundary is missing. ## The Thin Task Issue trackers are good at inventory. They are less good at execution context. A task title usually answers one quest",
+      "date": "2026-05-22",
       "topics": [
         "ai-agents"
       ]
@@ -19,8 +22,12 @@
     {
       "link": "https://ctxt.dev/posts/en/signum-codex-app-plugin/",
       "title": "Signum Can Now Be Installed in Codex App as a Plugin",
-      "description": "What changes when a contract-first agent workflow becomes an installable Codex App plugin, not just a Claude Code command.",
-      "date": null
+      "description": "AI-agent workflows have a boring but important problem: a good process often lives inside one runtime. Signum started as a Claude Code plugin. That was the right first layer: slash command, local artifacts, contract-first pipeline, proofpack. But the principle is not Claude-specific. If an agent writes code in Codex App, it needs the same context: contract before implementation, verification after implementation, proof in files instead of \"looks done\" in chat. The latest Signum changes close that distribution gap: Signum can now be added to Codex App through the Plugins UI. ## What changed Signum now ships a complete Codex App install surface: ```text .codex-plugin/plugin.json .agents/plugins/marketplace.json platforms/codex/.codex-plugin/plugin.json platforms/codex/SKILL.md platforms/codex/assets/signum-icon.png ``` This is not a README instruction that says \"copy this prompt\". Codex gets a plugin manifest, marketplace metadata, a skill entrypoint, and UI metadata for the plugin card.",
+      "date": "2026-05-08",
+      "topics": [
+        "ai-coding",
+        "ai-agents"
+      ]
     }
   ]
 }

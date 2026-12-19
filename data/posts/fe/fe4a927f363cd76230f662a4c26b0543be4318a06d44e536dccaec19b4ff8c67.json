@@ -5,7 +5,12 @@
       "link": "https://coderkini.dev/decltype-demystified/",
       "title": "decltype, Demystified",
       "description": "The auto type specifier deduces a type from an initializer — but sometimes you want the type of an expression without actually evaluating it, or you want to keep details that auto deliberately throws away (like top-level const and references). That's the job of decltype . It asks the compiler a simple question — \"what is the type of this expression?\" — and gives you that type to declare a variable with. In this post, I will walk through what decltype does, how it differs from auto , and the handful of corner cases that surprise nearly everyone. The basic idea: a type without an evaluation decltype(e) yields the type of the expression e . Crucially, e is not evaluated — the compiler only inspects its type: int f () { return 1024 ; } decltype ( f ()) sum = 23 ; // sum has whatever type f returns (int); f is NOT called Here f() is never invoked. The compiler looks at f 's declared return type, decides sum is an int , and moves on. This is the headline difference from auto : auto needs a r",
-      "date": "2026-06-03"
+      "date": "2026-06-03",
+      "topics": [
+        "type-systems",
+        "programming-languages",
+        "pointers"
+      ]
     },
     {
       "link": "https://coderkini.dev/understanding-constants-in-cpp/",
@@ -13,7 +18,8 @@
       "description": "const looks like one of the simplest keywords in C++ — it just means \"this can't change,\" right? In practice it has surprising depth, especially once pointers, references, and compile-time evaluation enter the picture. This post walks through the concepts that actually matter, with small, self-contained examples, and ends with a few corner cases that trip up nearly everyone. A const object must be initialized Because a const object can never be assigned to after its declaration, it has exactly one chance to get a value: at initialization. So initialization is mandatory. const int i = get_size (); // ok: initialized at runtime const int j = 42 ; // ok: initialized at compile time const int k ; // error: uninitialized const object Notice that \"const\" does not mean \"known at compile time.\" i above is initialized from a function call whose result is only known at runtime — that is perfectly legal. const is a promise about mutability , not about when the value is known. (We'll see constexpr",
       "date": "2026-06-03",
       "topics": [
-        "c++"
+        "c++",
+        "pointers"
       ]
     },
     {
@@ -23,7 +29,8 @@
       "date": "2026-05-18",
       "topics": [
         "c++",
-        "programming"
+        "programming",
+        "software"
       ]
     }
   ]

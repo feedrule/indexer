@@ -4,21 +4,32 @@
     {
       "link": "https://degenerateconic.com/brouwer-lyddane-elements.html",
       "title": "Brouwer-Lyddane Elements",
-      "description": "The Brouwer-Lyddane elements are a set of \"mean elements\" used to describe the orbit of a spacecraft. Mean elements (as opposed to osculating elements) are used as a way to smooth out fluctuations of an orbit due to the zonal spherical harmonic terms. There are two flavors: short period (considering …",
-      "date": null,
-      "topics": []
+      "description": "The Brouwer-Lyddane elements are a set of \"mean elements\" used to describe the orbit of a spacecraft. Mean elements (as opposed to osculating elements) are used as a way to smooth out fluctuations of an orbit due to the zonal spherical harmonic terms. There are two flavors: short period (considering only J2) and long period (considering J2-J5). The equations were formulated in 1959 by Brouwer [1], and then improved in 1963 by Lyddane [2]. They have a long history of use in orbital mechanics. Even though the earliest implementations of this method at NASA were in Fortran [3], I can't find any modern Fortran implementation of this algorithm. So, let's use our AI friend to create one! (see earlier post ). Like last time, we will start with a C++ implementation from GMAT [4]. Input: reason, Output: pleasure The result can be seen here . This conversion process was very smooth compared to the last time I tried something like this. Maybe the AI is getting better, or this is a more straightfo",
+      "date": "2026-08-30",
+      "topics": [
+        "equations"
+      ]
     },
     {
       "link": "https://degenerateconic.com/minimization-without-derivatives.html",
       "title": "Minimization Without Derivatives",
-      "description": "The FMIN function at Netlib is based on Richard Brent's classic localmin algorithm from [1]. The method uses a combination of golden section search and successive parabolic interpolation to compute the minimum of a 1D function without the necessity of evaluating any derivatives. There are Fortran 66 and ALGOL 60 …",
-      "date": null
+      "description": "The FMIN function at Netlib is based on Richard Brent's classic localmin algorithm from [1]. The method uses a combination of golden section search and successive parabolic interpolation to compute the minimum of a 1D function without the necessity of evaluating any derivatives. There are Fortran 66 and ALGOL 60 versions of the method in the reference. I also have a modernized version here . Let's show an example of how to use it for a simple orbital mechanics application. Problem setup Let's solve a trivial problem in orbital mechanics: computing the time of closest approach to a planet for a conic orbit. This is known as periapsis (or, for the Earth, perigee). We don't really need to use a minimizer to compute this, but it's a problem with a known solution that we can test the minimizer on. We need various algorithms to do this: A Kepler propagator and various utility routine such as Gooding's universal element transformations (we will use the Fortran Astrodynamics Toolkit ) A minimi",
+      "date": "2026-06-14",
+      "topics": [
+        "optimization",
+        "algorithms",
+        "numerical-methods"
+      ]
     },
     {
       "link": "https://degenerateconic.com/sign.html",
       "title": "Sign, Sign, Everywhere a Sign",
-      "description": "Reference [1] describes a numerical method for computing the derivative of a 1D function, using Neville's algorithm to extrapolate from a sequence of simple polynomial approximations based on interpolating points within specific bounds of a given point. The original code in the published paper in 1980 was written in ALGOL …",
-      "date": null
+      "description": "Reference [1] describes a numerical method for computing the derivative of a 1D function, using Neville's algorithm to extrapolate from a sequence of simple polynomial approximations based on interpolating points within specific bounds of a given point. The original code in the published paper in 1980 was written in ALGOL 60 . It seems as if a Fortran 77 translation was produced by David Kahaner at NIST circa 1989. I found the file on this NIST server where it has been sitting quietly since 1992 (originally this was an ftp server when I first found it). It's an interesting algorithm, and I included a modernized version in my NumDiff numerical differentiation library . I also note that a version of the code is embedded within the Dataplot package. But, there is a problem! Here is a line of code in the original faccuracy function: IF 16 * ABS ( H1 ) > ABS ( H0 ) THEN H1 : = SIGN ( H1 ) * ABS ( H0 ) / 16 ; Now, I know nothing about ALGOL 60, except that apparently John Backus (the creator",
+      "date": "2026-06-13",
+      "topics": [
+        "numerical-methods",
+        "signage"
+      ]
     }
   ]
 }

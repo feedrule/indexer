@@ -4,23 +4,29 @@
     {
       "link": "http://blog.boon.gl/2026/06/05/test-flake-chrome-clicks/",
       "title": "Test Flake: Chrome Clicks",
-      "description": "This is the first in what I expect to be an ongoing series of posts on common sources of test flake. Today: Chrome! Specifically, sometimes clicking a link in end-to-end tests, even on a static page, doesn’t navigate to the next page. In the screenshot grabbed from the failing test it might even show the link as outlined as if it had been clicked. There was a period where roughly half of our build",
-      "date": null
+      "description": "This is the first in what I expect to be an ongoing series of posts on common sources of test flake. Today: Chrome! Specifically, sometimes clicking a link in end-to-end tests, even on a static page, doesn’t navigate to the next page. In the screenshot grabbed from the failing test it might even show the link as outlined as if it had been clicked. There was a period where roughly half of our builds were failing due to this issue, which, as you might imagine, can make you start questioning the value of end-to-end tests. The Diagnosis My understanding is that Chromedriver figures out where the element is, then clicks at those coordinates. If the layout shifts in that window, the click can land in the wrong spot. My best guess at what we saw: the mousedown landed on the link, focusing it, but by the mouseup the link had moved, so the two never registered as a real click. Chromedriver has a page on click issues , but it doesn’t seem to be a priority for them to fix. The Fix Switch to Firef",
+      "date": "2026-06-05",
+      "topics": [
+        "testing",
+        "chrome",
+        "browsers"
+      ]
     },
     {
       "link": "http://blog.boon.gl/2017/12/13/react-lifecycle-edge-cases/",
       "title": "React Lifecycle Edge Cases",
-      "description": "I have a “scratch” wrapper I wrote for React as an alternative to setState for controlled components. The idea being that it’s nice to keep all data in Redux, but it’s kind of a pain in the butt to do so manually for every single form, since generally you will also want that data to be cleared from the store when the form is unmounted. My ConnectWithScratch higher order component adds lifecycle ho",
-      "date": null,
+      "description": "I have a “scratch” wrapper I wrote for React as an alternative to setState for controlled components. The idea being that it’s nice to keep all data in Redux, but it’s kind of a pain in the butt to do so manually for every single form, since generally you will also want that data to be cleared from the store when the form is unmounted. My ConnectWithScratch higher order component adds lifecycle hooks on component mount and unmount to create and delete scratch space for the component. As I’ve been using it, though, I’ve been discovering some interesting edge cases. So my current ConnectWithScratch component calls createScratch in constructor with a user provided scratchKey . (I’m not going to share the current implementation with you because it’s a hairball and I’m still finding edge cases.) It passes an updateScratch prop down to the component to use. And it calls deleteScratch when the component unmounts. In one case I’m using my scratch component for an edit task form, where the scra",
+      "date": "2017-12-13",
       "topics": [
+        "ui-components",
         "react"
       ]
     },
     {
       "link": "http://blog.boon.gl/2017/11/28/react-elm-wrapper/",
       "title": "React Elm Wrapper",
-      "description": "I’ve recently been spending a lot of time scratching my head regarding application architecture with React and Redux. It often feels like this tug of war between class based and functional programming. I’m not super attached to one paradigm or another, but I am certainly FP-curious. However, whenever I push to work exclusively in a functional way in JavaScript, I keep running into situations where",
-      "date": null,
+      "description": "I’ve recently been spending a lot of time scratching my head regarding application architecture with React and Redux. It often feels like this tug of war between class based and functional programming. I’m not super attached to one paradigm or another, but I am certainly FP-curious. However, whenever I push to work exclusively in a functional way in JavaScript, I keep running into situations where the code would be cleaner or more performant if I were doing it in a mutative or class based way. It feels like I’m trying to awkwardly shoehorn functional methods into a language that really wasn’t built for it. Enter Elm I’ve been hearing more and more about this language Elm and how happy people are on that side of the fence, so I decided it’s finally time to give it a shot. It’ll be a good opportunity to really immerse myself in functional programming, and even if I come away feeling it’s not for me, I should hopefully come back with some new wisdom and appreciation for the React ecosyste",
+      "date": "2017-11-28",
       "topics": [
         "react"
       ]

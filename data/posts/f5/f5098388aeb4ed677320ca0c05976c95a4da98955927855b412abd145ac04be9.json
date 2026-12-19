@@ -12,13 +12,19 @@
       "link": "https://foursixnine.io//blog/security/software/2026/02/19/exportingyourpasswordsfrompasstobitwardencsvformat.html",
       "title": "Introducing pass-exporter - Export your passwords from pass to bitwarden csv format",
       "description": "This is a rudimentary attempt (that surprisingly works) to export passwords from pass to Bitwarden csv format As a requisite you need to have the private key that protects the passwords, exported as an ASCII armored key (Or whatever the nomenclature is), the important bit is that you export it: gpg --export-secret-keys --armor $YOURFINGERPRINT > private-key.asc To run simply run, you need to clone the sources from the git repo 1 and inside the directory run: go run . --private-key private-key.asc --identity alice@example.com Alternatively you can build it and then run it (Sky is the limit) You can check usage too by passing --help , It runs fairly fast, and in the end up with a pass_exported_passwords.csv (again see program help for defaults). A feature that I’d like to add is a support for user plugins, to i.e check if an otp token is duplicated, or if a password is being reused, but that’s for the future. 2 As usual PRs are welcome, specially for adding tests. PS: “Maybe” I fix the p",
-      "date": "2026-02-19"
+      "date": "2026-02-19",
+      "topics": [
+        "passwords"
+      ]
     },
     {
       "link": "https://foursixnine.io//blog/systemd/linux/hacks/2024/12/31/quickhowtoforsystemdinhibit.html",
       "title": "Quick howto for systemd-inhibit",
       "description": "Bit of the why So often I come across the need to avoid my system to block forever, or until a process finishes, I can’t recall how did I came across systemd inhibit, but here’s my approach and a bit of motivation Motivation I noticed that the Gnome Settings , come with Rygel After some fiddling (not much really), it starts directly once I login and I will be using it instead of a fully fledged plex or the like, I just want to stream some videos from time to time from my home pc over my ipad :D using VLC. The Hack systemd-inhibit --who=foursixnine --why=\"maybe there be dragons\" --mode block \\ bash -c 'while $(systemctl --user is-active -q rygel.service); do sleep 1h; done' One can also use waitpid and more. Thank you for comming to my ted talk.",
-      "date": "2024-12-31"
+      "date": "2024-12-31",
+      "topics": [
+        "systemd"
+      ]
     }
   ]
 }

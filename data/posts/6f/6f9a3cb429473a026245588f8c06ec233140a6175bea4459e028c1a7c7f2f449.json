@@ -5,7 +5,12 @@
       "link": "https://viiwork.pulu.app/blog/kv-share-two-5090-hosts/",
       "title": "Two RTX 5090 hosts sharing a KV cache over Ethernet",
       "description": "A large language model does not reread your whole conversation from scratch on every turn. As it works through the prompt, each layer produces key and value tensors for every token — the KV cache (also called the prompt cache). Keep that cache and the model can skip straight to generating the next token. Lose it and it has to push the whole prompt through the model again first, a step called prefill . On a long coding-agent conversation that can mean reading tens of thousands of tokens before the first new one appears — seconds to minutes of waiting. The catch is that this cache lives in the GPU process that served the turn, on one machine. A viiwork mesh normally sends a session's next turn back to the same host for exactly that reason: its cache is still warm. But when that host is busy, the turn has to run somewhere else, and the new host starts cold — a full prefill before it can answer. KV-cache sharing is viiwork's way around that. After a turn, kv_share copies a replica of the s",
-      "date": "2026-10-27"
+      "date": "2026-10-27",
+      "topics": [
+        "llms",
+        "kv-cache",
+        "llm-tokens"
+      ]
     },
     {
       "link": "https://viiwork.pulu.app/blog/session-affinity-coding-agents/",

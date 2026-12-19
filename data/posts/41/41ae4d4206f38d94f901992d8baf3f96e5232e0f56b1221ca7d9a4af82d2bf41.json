@@ -4,20 +4,32 @@
     {
       "link": "https://anniecherkaev.com/images-to-fs",
       "title": "how does my container get a root fs?",
-      "description": "this is part 2 of a two-part series on how container images and filesystems work: what is a container image? how does my container get a root filesystem? intro in part 1, we built a two-layer OCI image by hand, imported it into containerd, and ran it. we saw that a container image is an ordered list of filesystem layers plus metadata, and that the container runtime merges them into a single view u",
-      "date": null
+      "description": "this is part 2 of a two-part series on how container images and filesystems work: what is a container image? how does my container get a root filesystem? intro in part 1, we built a two-layer OCI image by hand, imported it into containerd, and ran it. we saw that a container image is an ordered list of filesystem layers plus metadata, and that the container runtime merges them into a single view using overlayfs. in this post, we’ll go deeper. we’ll build two images that share a base layer, then trace exactly how containerd unpacks them — the overlay mount mechanics, the prepare-apply-commit loop, writable layers, and pivot_root . by the end, you’ll understand the full chain from a downloaded image to a running container’s root filesystem. the reason containers use these layered filesystems is sharing. lots of containers might use the same base (like ubuntu), and with layers that base only needs to exist on disk once. the ordering of the lower layers matters — it’s a list, not a set. we",
+      "date": "2026-03-02",
+      "topics": [
+        "containers",
+        "filesystems",
+        "docker"
+      ]
     },
     {
       "link": "https://anniecherkaev.com/what-is-a-container-image",
       "title": "what is a container image?",
-      "description": "this is part 1 of a two-part series on how container images and filesystems work: what is a container image? (this post) how does my container get a root filesystem? intro my first mental model of a container was: a container is like when your friend wants to send you some files to run, and you put them in a tiny computer so the files work everywhere. that’s… kind of right, and kind of not. so… if",
-      "date": null
+      "description": "this is part 1 of a two-part series on how container images and filesystems work: what is a container image? (this post) how does my container get a root filesystem? intro my first mental model of a container was: a container is like when your friend wants to send you some files to run, and you put them in a tiny computer so the files work everywhere. that’s… kind of right, and kind of not. so… if kind of not, then how do container images work? a container image is not a set of files. it’s an ordered list of filesystems, plus some metadata. container runtimes use union filesystems to stack these filesystems on top of each other. it’s like a stack of overhead transparencies: you have several sheets and if you layer them, what gets projected looks like a single unified view. the bottom layers are read-only, and the top layer is writable. why do container images use layers? why bother? the answer is sharing. because the lower layers are read-only, we can share them between containers. lot",
+      "date": "2026-03-02",
+      "topics": [
+        "containers",
+        "container-images"
+      ]
     },
     {
       "link": "https://anniecherkaev.com/choosing-learning-over-autopilot",
       "title": "choosing learning over autopilot",
-      "description": "I use ai coding tools a lot. I love them. I’m all-in on ai tools. They unlock doors that let me do things that I cannot do with my human hands alone. But they also scare me. As I see it, they offer me two paths: ✨ The glittering vision ✨ The glittering vision is they let me build systems in the way that the version of me who is a better engineer would build them. Experimentation, iteration and com",
-      "date": null
+      "description": "I use ai coding tools a lot. I love them. I’m all-in on ai tools. They unlock doors that let me do things that I cannot do with my human hands alone. But they also scare me. As I see it, they offer me two paths: ✨ The glittering vision ✨ The glittering vision is they let me build systems in the way that the version of me who is a better engineer would build them. Experimentation, iteration and communication have become cheaper. This enables me to learn by doing at a speed that was prohibitive before. I can make better decisions about what and how to build because I can try out a version and learn where some of the sharp edges are in practice instead of guessing. I can also quickly loop in others for feedback and context. All of this leads to building a better version of the system than I would have otherwise. ☠️ The cursed vision ☠️ The cursed vision is I am lazy, and I build systems of ai slop that I do not understand. There’s a lot of ink spilled about perils and pains of ai slop, es",
+      "date": "2026-01-11",
+      "topics": [
+        "using-ai"
+      ]
     }
   ]
 }

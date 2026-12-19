@@ -12,13 +12,21 @@
       "link": "https://www.janbambas.cz/visual-studio-code-auto-complete-displays-mdn-reference-for-css-and-html-tags/",
       "title": "Visual Studio Code auto-complete displays MDN reference for CSS and HTML tags",
       "description": "Mozilla Developer Network (now MDN Web Docs ) is great, probably the best Web development reference site from them all. And therefor even Microsoft defaults to us now in Visual Studio Code. Snippet from they Release Notes for 1.38.0: Languages MDN Reference for HTML and CSS VS Code now displays a URL pointing to the relevant MDN Reference in completion and hover of HTML & CSS entities: We thank the MDN documentation team for their effort in curating mdn-data / mdn-browser-compat-data and making MDN resources easily accessible by VS Code. The post Visual Studio Code auto-complete displays MDN reference for CSS and HTML tags appeared first on Jan Bambas - mayhemer's blog .",
-      "date": "2024-06-15"
+      "date": "2024-06-15",
+      "topics": [
+        "autocomplete",
+        "visual-studio-code"
+      ]
     },
     {
       "link": "https://www.janbambas.cz/illusion-atomic-reference-counting/",
       "title": "Illusion of atomic reference counting",
       "description": "Regardless if an object's reference counter is atomic, there is one major problem when a single RefPtr holding it is being re-assigned and read concurrently. Here I'll explain on a simple example. Note that all the time we are in a method of a single object, Type has ThreadSafeAutoRefCnt reference counter, when talking Mozilla code-base terms: RefPtr<Type>; local = mMember; // mMember is RefPtr<mType>, holding an object And another piece of code then, on a different thread: mMember = new Type(); // mMember's value is rewritten with a new object Usually, people believe this is perfectly safe. But it's far from it. Just break this to actual atomic operations and put the two threads side by side: Thread 1 local.value = mMemeber.value; /* context switch */ . . . . . . local.value->AddRef(); Thread 2 . . Type* temporary = new Type(); temporary->AddRef(); Type* old = mMember.value; mMember.value = temporary; old->Release(); /* context switch */ . Similar for clearing a member (or a global, w",
-      "date": "2024-04-22"
+      "date": "2024-04-22",
+      "topics": [
+        "concurrency",
+        "multi-threading"
+      ]
     }
   ]
 }

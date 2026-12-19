@@ -27,6 +27,7 @@
       "description": "Do you like C++? Do you like the convenience of shell scripts where you just execute the source code without needing a separate build/compile step? Do you like both so much that you wish you could write shell scripts in C++? If you’re still nodding, here’s one possible way to do it: #!/bin/bash CXX=g++ ; CXXFLAGS=\"-O2\" fname=$(mktemp --tmpdir cscript.XXXX) ; exec 999<\"$fname\" ; rm \"$fname\" sed '1c#if 0' \"$0\" | $CXX $CXXFLAGS -xc++ - -o /dev/fd/999 && exec -a \"$0\" /dev/fd/999 \"$@\" ; exit 1 #endif #include <stdio.h> int main(int argc, char *argv[]) { printf (\"%d arguments:\\n\", argc); for (int i=0; i < argc; i++) { printf (\"%d: %s\\n\", i, argv[i]); } return 42; } This is a POSIX shell script with embedded C++ source code (starting at line 6). The shell script runs the C++ compiler on itself to produce an executable, then runs the executable. (This isn’t a new idea, though it wasn’t easy to find examples of it. Here are a few examples: 1 , 2 , 3 . The same technique is also used to make sel",
       "date": "2025-02-28",
       "topics": [
+        "c++",
         "build-systems"
       ]
     }

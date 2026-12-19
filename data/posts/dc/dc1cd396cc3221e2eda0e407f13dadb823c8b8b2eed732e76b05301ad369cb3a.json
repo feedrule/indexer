@@ -16,6 +16,7 @@
       "description": "A backend keeps its mapping of the arena in its cache. As a result, if another backend drops or truncates the table, the memory of the old arena is not returned until that backend disconnects, so the cache has to be invalidated when the relation changes. This post uses the relcache invalidation messages of Postgres to find out when a table has changed, shows why the callback can only remember what has to be done, and detaches the mappings when the transaction ends. > “There are only two hard things in Computer Science: cache invalidation and naming things.” > > Phil Karlton In [Part 7](https://dbmsdrops.kindahl.net/2026/11/02/building-a-table-access-method-part-7/) any backend could find the arena of a table, and the mapping was kept in the cache entry of the relation so that it only had to be made once. A comparison of the handle of the entry with `relfilenode` made sure that a backend that had read a table started to use the new arena when another backend truncated the table. That co",
       "date": "2026-11-10",
       "topics": [
+        "caching",
         "postgresql"
       ]
     },

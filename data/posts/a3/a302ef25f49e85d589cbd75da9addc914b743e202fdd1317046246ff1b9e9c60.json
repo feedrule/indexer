@@ -16,14 +16,18 @@
       "description": "I'm writing an article series on Free Threading internals to learn more about Free Threading, explain how it works, and explain how it solved the \"remove the GIL\" issue where previous attempts failed. Reference counting Deferred reference counting PyMutex (this article) PEP 703 replaces the unique Global Interpreter Lock (GIL) with one lock per Python object. Since a lock is added to every object, it's important that locks have small memory footprint and are efficient. PEP 703 adds a new PyMutex for this purpose. Painting: Sunflowers - Vincent van Gogh (1888). Gilectomy locks The Gilectomy project only added py_recursivelock_t lock to PyDictObject , PyListObject and PySetObject structures ( dict , list and set types). On x86-64 Linux, py_recursivelock_t size is 72 bytes . On Python 3.13, an empty list size is 56 bytes, and an empty dictionary size is 64 bytes. So adding 72 bytes for the lock is quite significant! On Linux, PY_NATIVELOCK_T (4 bytes) is based on futex. PyMutex In August",
       "date": "2026-06-18",
       "topics": [
-        "python"
+        "python",
+        "multi-threading"
       ]
     },
     {
       "link": "https://vstinner.github.io/free-threading-deferred-reference-counting.html",
       "title": "Free Threading internals: deferred reference counting",
       "description": "I'm writing an article series on Free Threading internals to learn more about Free Threading, explain how it works, and explain how it solved the \"remove the GIL\" issue where previous attempts failed. Reference counting Deferred reference counting (this article) PyMutex In the previous article , we have seen how the reference count performance issue was addressed with Biased Reference Counting . In this article, we will investigate further technics reducing reference count contention even more. In this second article, we will see how immortal objects avoid reference count contention by doing nothing in Py_INCREF() and Py_DECREF() . Then we will see how deferred reference count combined with stack references can avoid the need to call Py_INCREF() and Py_DECREF() . Photo: Banksy - Girl with balloon (2002). Immortal objects (PEP 683) In Python 3.12 (in 2022), before Free Threading (Python 3.13), Eric Snow and Eddie Elizondo managed to convince the Steering Council and the Python community",
-      "date": "2026-06-04"
+      "date": "2026-06-04",
+      "topics": [
+        "multi-threading"
+      ]
     }
   ]
 }

@@ -4,20 +4,32 @@
     {
       "link": "https://strugglers.net/posts/2026/dhcpv6-broken-in-d-i-for-tenplus-years/",
       "title": "DHCPv6 has been broken in the Debian Installer for 10+ years",
-      "description": "As far as I can see, installs that require DHCPv6 have not been possible using the Debian Installer for more than 10 years. A bug has been reported but I suspect hasn't seen much attention because most people who have IPv6 use SLAAC.",
-      "date": null
+      "description": "I've been working on a new way to provision the operating system (Debian) on BitFolk 's hypervisor servers. As the internal networks are IPv6-only this required some way to acquire initial connectivity. DHCPv6 seemed the obvious choice, but it has not been at all plain sailing. TL;DR: It seems that in 2015 the netcfg component of the Debian Installer was modified to send a SIGTERM signal to all DHCP clients. The reasoning behind this is covered in bug #768188 . Unfortunately the DHCPv6 client in use has a SIGTERM handler that issues a DHCP Release and removes the address from the interface, meaning that IPv6 connectivity is lost and never regained. This was reported in bug #1072526 in 2024, which is still open today but does contain some manual workarounds. Without using one of those workarounds it is not possible to install Debian on an IPv6-only network that is managed by DHCP, with no SLAAC. Environment The hypervisor servers peer with our colo provider by BGP and inject /32 routes",
+      "date": "2026-08-24",
+      "topics": [
+        "ipv6",
+        "debian",
+        "network-configuration"
+      ]
     },
     {
       "link": "https://strugglers.net/posts/2026/fail2ban-list-all-banned-ips/",
       "title": "I got tired of having to look up how to list all fail2ban bans",
-      "description": "It's very strange that there is no simple way to look up all the IPs that are banned in all jails of `fail2ban`.",
-      "date": null
+      "description": "I have loads of different fail2ban jails. Every time I want to know if a given IP address is banned I have to look up how to show the banned IPs for every jail, when I don't even remember the names of all the jails. I find it pretty strange that fail2ban-client doesn't have a command that does this. You have to first list off the names of all your jails and then list all the IPs that each jail has banned. I got tired of looking up how to do this, so here's a function for my .bash_profile that does it. fail2ban-list-all fail2ban-list-all ( ) { local FB FB = \" fail2ban-client \" # Use sudo only if we're not already root. if [ \" $( id - u ) \" -ne 0 ] ; then FB = \" sudo fail2ban-client \" fi local jails jails = $( $ FB status \\ | grep \" Jail list \" \\ | sed - E ' s/^.*:\\s*// ' \\ | tr ' , ' ' ' ) if [ -z \" $ jails \" ] ; then printf \" No jails found (or fail2ban-client failed to run).\\n \" >&2 return 1 fi for jail in $ jails ; do jail = $( printf \" %s \" \" $ jail \" | xargs ) # trim whitespace loc",
+      "date": "2026-08-13",
+      "topics": [
+        "ddos"
+      ]
     },
     {
       "link": "https://strugglers.net/posts/2026/communication-must-do-better/",
       "title": "Communication: must do better",
-      "description": "A nearly catastrophic incident of professional miscommunication leaves me reeling",
-      "date": null
+      "description": "A couple of days ago something happened that left me absolutely mortified. It was rooted in a miscommunication and it's prompted me to be a lot more rigorous, possibly pedantically so, but I think it'll be best for everyone. Dog sitting For the past 6 years or so I've had a side gig of being a professional dog sitter . No, this wasn't a COVID-19 thing — I had in fact started doing it less professionally before that, and had decided around the end of 2019 that it needed to be more professionally managed. Like for everyone else, COVID-19 was pretty disruptive to this 1 . There isn't much money in dog sitting so it remains more towards the hobby end of the spectrum, but I do find it a big help with my mental health. It's very different to computer touching, especially my brand of computer touching which doesn't have much of an interface with the customers. They can send email and support tickets, but when they do the thing we're talking about will still just be computers. Dogs on the othe",
+      "date": "2026-03-25",
+      "topics": [
+        "dogs",
+        "pandemics"
+      ]
     }
   ]
 }

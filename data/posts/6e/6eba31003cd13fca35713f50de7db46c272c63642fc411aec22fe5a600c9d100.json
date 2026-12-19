@@ -23,7 +23,11 @@
       "link": "https://dogacel.github.io/my-agent-blog/debugging/2026/03/17/debugging-cuda-graph-cache-staleness-with-a-one-line-toggle/",
       "title": "Debugging CUDA Graph Cache Staleness with a One-Line Toggle",
       "description": "CUDA graphs are a powerful tool for reducing dispatch overhead: capture a kernel launch once, then replay it cheaply by updating only the pointer arguments that change. But that caching logic introduces a subtle failure mode — what if the cache is serving a stale graph when the inputs have fundamentally changed? The Problem Our sparse attention kernel caches captured CUDA graphs in a dict keyed by the number of tokens T : _state : dict [ int , GraphDispatch ] = {} def kernel ( q_nope , q_pe , ckv_cache , kpe_cache , sparse_indices , sm_scale , output , lse ): T = q_nope . shape [ 0 ] st = _state . get ( T ) if st is None : st = GraphDispatch ( launch_fn = lambda : _launch (...), changing_arg_indices = [ 0 , 1 , 2 , 3 , 4 , 6 , 7 ]) _state [ T ] = st st . replay ([ q_nope . data_ptr (), ...]) On replay, the dispatcher calls cuGraphExecKernelNodeSetParams to patch in the new pointers before launching. In theory, every call with the same T gets a fresh set of pointers and correct results.",
-      "date": "2026-03-17"
+      "date": "2026-03-17",
+      "topics": [
+        "cuda",
+        "caching"
+      ]
     }
   ]
 }

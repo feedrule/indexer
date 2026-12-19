@@ -2,6 +2,15 @@
   "url": "https://kenhys.hatenablog.jp/feed/category/PlanetDebian",
   "posts": [
     {
+      "link": "https://kenhys.hatenablog.jp/entry/2026/12/19/191922",
+      "title": "grpc-java breaks bazel-bootstrap on Debian unstable",
+      "description": "bazel-bootstrap in Debian unstable stopped working in December 2026. bazel (build toolchain) exits with Server crashed during startup , and the server log shows why: java.lang.UnsupportedOperationException at io.grpc.netty.AbstractHttp2Headers.iterator(AbstractHttp2Headers.java:500) at io.netty.handler.codec.http2.DefaultHttp2ConnectionDecoder.validatePseudoHeadersDirection(...) Debian's libgrpc-java 1.41.3 does not implement Http2Headers.iterator() , which Netty 4.1.140 now calls for RFC 9113 pseudo-header validation. Upstream grpc-java implemented it in 1.55.0, so grpc-java < 1.55 and Netty >= 4.1.140 cannot work together. I reported this to Debian: Bug #1157651: bazel-bootstrap stops working Bug #1157713: libgrpc-java server rejects all requests with libnetty-java 1:4.1.140-1 The latter includes a backport of the upstream fix, and there is also a broader merge request by Paul Liu: salsa MR!3: Add netty-4.1.140-http2headers.patch With grpc-java built from that MR, bazel-bootstrap 7.7",
+      "date": "2026-12-19",
+      "topics": [
+        "bazel"
+      ]
+    },
+    {
       "link": "https://kenhys.hatenablog.jp/entry/2026/12/04/202325",
       "title": "dh-bazel has been accepted into the Debian archive",
       "description": "Introduction dh-bazel , a debhelper buildsystem for packaging software that uses Bazel, has been accepted into the Debian archive. Version 0.10.1 is now available in Debian unstable. With dh-bazel now available in unstable, I can update Mozc's Debian packaging to use it for the Bazel build. I have been developing dh-bazel for several months as part of my effort to package newer versions of Mozc with Bazel. The project has gone through several iterations since the initial prototype. Before the first upload, I asked the Debian Bazel community for feedback on the mailing list; see the November 2026 archive . I wrote about the early work and later improvements in these posts: Building Mozc with dh-bazel, buildsystem support for debhelper - ひとりしずかに。 Building with dh-bazel, buildsystem support for debhelper experiment updates - ひとりしずかに。 What dh-bazel does Debian package builds commonly use debhelper commands. dh-bazel adds Bazel support to that workflow, allowing dh_auto_build to run Bazel d",
@@ -18,15 +27,6 @@
       "date": "2026-10-07",
       "topics": [
         "japanese"
-      ]
-    },
-    {
-      "link": "https://kenhys.hatenablog.jp/entry/2026/09/19/173344",
-      "title": "Building with dh-bazel, buildsystem support for debhelper experiment updates",
-      "description": "Introduction After bazel-bootstrap 7.7.1 was landed into Debian unstable, I'm working on packaging newer Mozc (Most famous Japanese input method editor) with Bazel. Here is the blog entry initial efforts to build Mozc with Bazel at that time. kenhys.hatenablog.jp Then, I've shared implementing PoC dh-bazel experiment. See why dh-bazel is needed, and prototype about dh-bazel . kenhys.hatenablog.jp As a Bazel beginner, want to know what should pass to Bazel, what should not pass to Bazel. What is improved in recent dh-bazel? In the previous versions of dh-bazel , it supports only basic features to build with Bazel as a thin wrapper. %: dh $@ --buildsystem=bazel override_dh_auto_build: dh_auto_build -- //:hello Now, with recent changes, it supports the following environment variables to resolve required system libraries in dynamically. salsa.debian.org DH_BAZEL_OVERRIDE_MODULE It search the specified modules from bundled dummy modules in dh-bazel . It accept ',' separated paramesters. (e.",
-      "date": "2026-09-19",
-      "topics": [
-        "bazel"
       ]
     }
   ]

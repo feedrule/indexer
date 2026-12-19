@@ -12,13 +12,19 @@
       "link": "https://technicalmusings.blogspot.com/2024/08/python-requests-proxy-all-protocols.html",
       "title": "Python Requests proxy all protocols through single URL",
       "description": "The Python Requests library requires you to specify multiple proxy URLs per protocol, like this: import requests proxies = { 'http': 'http://10.10.1.10:3128', 'https': 'http://10.10.1.10:1080', } requests.get('http://example.org', proxies=proxies) The annoying thing is if you leave off either protocol, it does not error - it just doesn't proxy that traffic. While this flexibility is great, it would be nice to have both http and https traffic go through the same proxy without repeating oneself. A somewhat silly way to make this more DRY is to use my favorite collection: defaultdict ( and lambda ). import requests from collections import defaultdict proxies = defaultdict(lambda: 'http://10.10.1.10:3128') requests.get('http://example.org', proxies=proxies) A defaultdict is usually given a default value of a type, like a list or an int. Using lambda allows you to give it a specific value, in this case a string.",
-      "date": "2024-08-01"
+      "date": "2024-08-01",
+      "topics": [
+        "proxies"
+      ]
     },
     {
       "link": "https://technicalmusings.blogspot.com/2024/04/i-found-this-template-for-elixir.html",
       "title": null,
       "description": "I found this template for Elixir scripts to be really useful: https://arathunku.com/b/2024/shell-scripting-with-elixir/ To add to that, I wanted to require a particular version of Elixir: elixir_version_required=\"~> 1.14\" if not Version.match?(Version.parse!(System.version), Version.parse_requirement!(elixir_version_required)) do IO.write(\"Elixir version doesn't match requirement: #{elixir_version_required}\") System.halt(0) end",
-      "date": "2024-04-22"
+      "date": "2024-04-22",
+      "topics": [
+        "elixir"
+      ]
     }
   ]
 }

@@ -7,6 +7,8 @@
       "description": "I’ve recently been doing projects such as porting CP/M-86 to C, and the porting MP/M to C. I decided to take a look at UnixV0 and TOPS-10 the same way and quickly discovered that I would like to have a compiler that consumes C and emits… whatever back-end instruction set I want. So I decided, with the help of the LLM’s to write rcc ( RCC on Github ) If you want to just use the binaries they are here: Windows Linux OSX The structure of RCC is simple. It consumes as “pretty close to complete” dialect of C, documented here . The front-end compiler emits IR, documented here . The IR is compiled to assembler for the specific processor, in an assembler format described here . The assembler is then assembled to binary output, usually in COFF format (other options are available). The COFF is then consumed by the rcc linker and/or emitted to a chosen file format such as a PE, or maybe Apple][ PRODOS executable. Optimizations are applied at the IR level and therefore benefit all target platforms",
       "date": "2026-11-14",
       "topics": [
+        "c-programming",
+        "executables",
         "compilers"
       ]
     },
@@ -14,7 +16,12 @@
       "link": "https://blog.khubla.com/os-dev/mp-m-on-i386",
       "title": "MP/M on i386",
       "description": "Following on the work to port CP/M to C , I decided to take on MP/M from 1979, since it has multi-user capability. With Claude’s help this was a 2-stage process: Create modern 32-bit assembler for i386 that does the same as the original 8-bit 8086 assembler. This involves upgrading the assembler to the modern CPU semantics including code segments and data segments. Create C code that compiles to, as close as possible, the assembler from step 1. The net result is C code that compiles to 32-bit real mode MP/M. You can see it in QEMU here: qemu-system-i386 -drive file=build/mpm86c.img,format=raw,if=floppy -boot a -serial mon:stdio -parallel file:build/printer.txt -display none -no-reboot src-c boot: loading the kernel MP/M-86 XIOS86Q -- QEMU target (serial console, floppy disk) MP/M-86 src-c image-builder: pipeline ok sup_init: ok (sysdat 1A5E, init uda 1ACA) rt: MP/M-86 on the C kernel: code at 1000, SYSDAT at 1A5E, RSPs Tmp CLOCK ECHO MPMSTAT Cachinit MP/M-86 XIOS86Q -- QEMU target (ser",
-      "date": "2026-10-27"
+      "date": "2026-10-27",
+      "topics": [
+        "cpu-architectures",
+        "cpus",
+        "assembly-language"
+      ]
     },
     {
       "link": "https://blog.khubla.com/os-dev/cp-m-on-i386-part-2",

@@ -12,13 +12,21 @@
       "link": "https://chrisdown.name/2025/05/13/safer-signal-sending-with-pkill-require-handler.html",
       "title": "Preventing outages with pkill's new --require-handler flag",
       "description": "tl;dr: Do not use signals in production wherever possible. Use safer alternatives like sockets or varlink instead. See my earlier article for some reasons why. However, if you have to use signals, it is important to know that one cause of production outages is missing the removal of signal senders when removing signal handlers (like SIGHUP). This can cause services to terminate unexpectedly fleetwide. Many signals, like SIGHUP , SIGUSR1 , and SIGUSR2 terminate processes by default if no handler is present. The new pkill --require-handler flag ( -H ) and kill --require-handler flag only sends signals to processes that have registered handlers for them, preventing such issues. Using pkill -H -F pidfile instead of plain pkill , kill or similar can prevent outages, and turn all hands on deck incidents into something much more contained. pkill -H exits with code 1 when no matching processes were found, so admins can still monitor for errant pkill calls without them piling up and becoming te",
-      "date": "2025-05-13"
+      "date": "2025-05-13",
+      "topics": [
+        "unix-processes"
+      ]
     },
     {
       "link": "https://chrisdown.name/2024/02/05/reliably-creating-d-state-processes-on-demand.html",
       "title": "Creating controllable D state (uninterruptible sleep) processes",
       "description": "tl;dr: Using vfork() , one can create a process in a D state that is not immune to signal interruption. Using fsfreeze , one can create a process in a D state that is immune to signal interruption. But wait, how can any D state process be \"not immune to signal interruption\"? Isn't the whole point of D state processes that they are uninterruptible? If you are wondering this, read on, and you will likely find out some new things about how Linux works internally :-) Imagine you're a system administrator responsible for maintaining containers across production. One day, you encounter a problem: while trying to roll out a new version of a container – and thus first have to stop the old container – the old container will not stop because some of the processes in it are stuck and unresponsive. These kinds of processes are typically represented with the code \"D\" in ps , top , and other similar tools. D state (typically written out in full as \"uninterruptible sleep\") is a process state where a",
-      "date": "2024-02-05"
+      "date": "2024-02-05",
+      "topics": [
+        "unix-processes",
+        "state-management",
+        "suspend-and-wake"
+      ]
     }
   ]
 }

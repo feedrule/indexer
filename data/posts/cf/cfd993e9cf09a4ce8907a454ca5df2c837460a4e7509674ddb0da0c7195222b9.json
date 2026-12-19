@@ -4,19 +4,26 @@
     {
       "link": "https://blog.chay.dev/ssos-20267-season",
       "title": "SSO's 2026/7 Season",
-      "description": "My random thoughts about it",
-      "date": "2026-04-11"
+      "description": "This is a bunch of loose, unorganised thoughts. Link to season: https://issuu.com/ssogroup/docs/singapore_symphony_2026_27_season_brochure Overall context This is the first season programmed by Christopher Cheong, a good friend. I have high expectations. SSO is doing a China tour. 2027 is the 200th anniversary of Beethoven’s death. SSO has a new Music Director, Hannu Lintu. On Hannu Lintu In a November 2025 interview , he said that his ambition is to create a distinctive sound for SSO: But I think what they need – and what will happen – is that I will work with their sound. I want people to hear a recording and immediately say ‘Oh, this is the Singapore Symphony Orchestra’. In terms of programming, he said: In the beginning we are going to concentrate on composers like Beethoven, Schumann, Brahms and Richard Strauss […] One of my main projects is to build some kind of a contemporary music profile for the orchestra. Indeed, the programming does reflect these intentions. Season Booklet A",
+      "date": "2026-04-11",
+      "topics": [
+        "music"
+      ]
     },
     {
       "link": "https://blog.chay.dev/parallelized-commits",
       "title": "Parallelized commits",
-      "description": "Yet another \"jj is magic\" post",
-      "date": "2026-03-27"
+      "description": "Whenever I work on a non-trivial task, often I get pulled into a side quest, like making a refactor to tidy things up first before diving into a meaty commit. @ C │ task: add something big ○ B │ sidequest: refactor ○ A │ task: add something small ◆ main If this side quest is a blemish on the eventual pull request, I like to reorder the commits, and spin it off as a separate pull request first. Here’s how I’d do it in jj : jj rebase -r B --before A @ C │ task: add something big ○ A │ task: add something small ○ B │ sidequest: refactor ◆ main Then I’d do a jj bookmark create -r B sidequest && jj git push and create a pull request for merging B into main. This works great when there’s only one side quest. What if there’s more? Yesterday, I worked on something major that involved three side quests. The commits went something like this: @ F │ task: add feature that uses SubTypeA/B ○ E │ sidequest: add SubTypeA/B, refactor ○ D │ task: add feature that uses NewFunction ○ C │ sidequest: DRY st",
+      "date": "2026-03-27",
+      "topics": [
+        "git",
+        "pull-requests"
+      ]
     },
     {
       "link": "https://blog.chay.dev/ts-ignore-is-now-supported-in-svelte-tags",
       "title": "@ts-ignore is now supported in Svelte tags!",
-      "description": ".. finally!",
+      "description": "Before today, if you ever tried to do something like this in Svelte: < script lang = \"ts\" > export let items : unknown [ ] ; </ script > <!-- @ts-ignore --> { # each items as item } < p > { item . name } </ p > { / each } .. the @ts-ignore would be.. well, ignored. And if you tried searching for a solution, chances are you’d run into this workaround (by cough yours truly). But hurray, that’s no longer relevant, now that https://github.com/sveltejs/language-tools/pull/2950 is merged.",
       "date": "2026-02-25",
       "topics": []
     }

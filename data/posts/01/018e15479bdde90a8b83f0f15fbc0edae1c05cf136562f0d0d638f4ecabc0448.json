@@ -5,21 +5,24 @@
       "link": null,
       "title": null,
       "description": null,
-      "date": "2026-02-02",
+      "date": "2026-12-18",
       "topics": []
     },
     {
       "link": null,
-      "title": "Grokking DelBrag: Out-of-Band On-Chain Fraud Proofs through Circuit Garbling @ Bitcoin++ Austin",
-      "description": "My talk at Bitcoin++ on how DelBrag protocols work, including detailed schematics and timing analysis. Also introduces new concepts of optimistic circuit consistency checks. Get the Slides Here",
-      "date": "2025-05-04"
+      "title": "SHRINCS, wallet behavior and block capacity",
+      "description": "I wanted to evaluate the behavioral assumption behind SHRINCS . If I give you a key which can sign either statefully or statelessly, how often are you going to do each? How many payments can we fit in a block as a function of your answer? A related question occurred to me. How often do you already know, when you generate the address, that you’ll never sign statefully? This reminded me of a discussion we had in 2020. I wrote Taproot (and graftroot) complexity with a group of other contributors. We wrote it anonymously and Bryan Bishop was kind enough to forward it to the list for us. I’ve since doxxed myself as one of the authors. One concern we had was that you could enumerate all the things you might want to do with Bitcoin, find that most have an N-of-N happy path, and then the one thing that doesn’t winds up being wildly popular. And even for the ones that do, how often do you actually take it? I recommend aj’s reply , including the part where he corrects our byte counting. What am",
+      "date": "2026-12-18",
+      "topics": []
     },
     {
       "link": null,
-      "title": "Delbrag",
-      "description": "Delbrag is a paper explaining how garbled circuits can be applied to make BitVM style constructs fraud proofs substantially more efficient, at the cost of increased out-of-band information exchange. Delbrag was originally authored in November, 2024, but wasn’t published sooner as the author procrastinated. Read the full paper.",
-      "date": "2025-04-04",
-      "topics": []
+      "title": "SHRINCS: How to 'Splain your RandGen",
+      "description": "Suppose I hand my hardware wallet a PSBT with one of my SHRINCS public keys, but the key origin information is missing. How did I generate that key? I’d like my wallet to be able to tell me “account 7, change, child 42, unbalanced tree of depth 31” with one AES decryption. It should then take one SHRINCS key generation to check the answer. Following the discussion of deriving SHRINCS keys from a BIP39 seed , I think we can get that reverse lookup for zero additional witness bytes. The trick is to make part of the randomness we feed into key generation explain where it came from. Encrypt the path In the SHRINCS draft, v0.2.0 , the caller supplies three 16-byte seeds. One of them, pk_seed , gets copied verbatim into the public key. seed = sk_seed || sk_prf || pk_seed pk = pk_seed || sl_root || sf_root pk_seed is exactly one AES block. Use AES as a keyed permutation and put the ciphertext directly in pk_seed . There’s no IV or additional field to serialize. I’ll use AES-256, which has the",
+      "date": "2026-12-18",
+      "topics": [
+        "public-key-crypto"
+      ]
     }
   ]
 }

@@ -5,7 +5,10 @@
       "link": "https://davidlattimore.github.io/posts/2026/09/18/benchmarking-wild-vs-mold.html",
       "title": "Benchmarking Wild vs Mold",
       "description": "Mold has recently updated their linker benchmarks and included Wild for the first time. These benchmarks show Wild being substantially slower than Mold in contrast to Wild’s most recently published benchmarks from our last release on August 4th. This post is an attempt to understand why there’s such a difference in the benchmark results. Mold’s benchmarks were run on two machines: A 64 core (128 thread) Threadripper running Ubuntu 24.04 An Apple M1 Ultra (16 performance cores) running Asahi Linux Wild’s most recent benchmarks were run on one machine: A 16 core (32 thread) Ryzen 9955hx running Ubuntu 26.04 One substantial difference in benchmark configuration is related to the output file. Our benchmarks run with the output file already present from a previous run of the linker. Mold’s benchmarks delete the output file between linker invocations. This can make a substantial difference to the performance of the linker. What difference it makes is also very filesystem dependent. Wild’s be",
-      "date": "2026-09-18"
+      "date": "2026-09-18",
+      "topics": [
+        "benchmarks"
+      ]
     },
     {
       "link": "https://davidlattimore.github.io/posts/2026/05/24/wild-update-0.9.0.html",
@@ -18,7 +21,12 @@
       "link": "https://davidlattimore.github.io/posts/2025/11/27/graph-algorithms-in-rayon.html",
       "title": "Graph Algorithms in Rayon",
       "description": "The Wild linker makes very extensive use of rayon for parallelism. Much of this parallelism is in the form of par_iter and friends. However, some parts of the linker don’t fit neatly because the amount of work isn’t known in advance. For example, the linker has two places where it explores a graph. When we start, we know some roots of that graph, but we don’t know all the nodes that we’ll need to visit. We’ve gone through a few different approaches for how we implement such algorithms. This post covers those approaches and what we’ve learned along the way. Spawn broadcast Our first approach was to spawn a task for each thread (rayon’s spawn_broadcast ) then do our own work sharing and job control between those threads. By “our own job control” I mean that each thread would pull work from a channel and if it found no work, it’d park the thread . If new work came up, the thread that produced the work would wake a parked thread. This was complex. Worse, it didn’t allow us to use other ray",
-      "date": "2025-11-27"
+      "date": "2025-11-27",
+      "topics": [
+        "graphs",
+        "parallel-computing",
+        "algorithms"
+      ]
     }
   ]
 }

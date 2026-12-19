@@ -5,19 +5,31 @@
       "link": "https://martinhicks.dev/articles/dynamodb-vector-search-filters",
       "title": "The rules for DynamoDB vector search's new filters",
       "description": "When DynamoDB's vector search launched in August, its inline filters took = and nothing else. You could ask for category = :c but not price < :p , so anything more meant asking for a bigger TopK and filtering in your own code. On 20th November AWS added the rest : < , <= , > , >= and BETWEEN on number attributes, IN , attribute_exists and attribute_not_exists , and AND , OR and NOT to combine them. I checked what they accept and refuse against DynamoDB in eu-west-2 and us-west-2 between 30th November and 3rd December, and Dynoxide 1.9.0 gives the same answers. A filtered search Take a vector index whose search schema has tenant as its HASH attribute, and price (a number) and category (a string) as inline filter attributes. This finds one tenant's products under £20 that are books or music: { \"TableName\" : \"Products\" , \"IndexName\" : \"by-embedding\" , \"SearchVector\" : [ { \"N\" : \"0.12\" } , { \"N\" : \"-0.53\" } , { \"N\" : \"0.88\" } ] , \"TopK\" : 10 , \"SearchConditionExpression\" : \"tenant = :t AND",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "topics": [
+        "search"
+      ]
     },
     {
       "link": "https://martinhicks.dev/articles/dynamodb-bulk-put-items-locally",
       "title": "Testing DynamoDB bulk put items without S3",
       "description": "Until 5th November, loading a big file of items into a DynamoDB table that already existed meant writing your own loader. Import from S3 only creates new tables, so it was a script or a Lambda looping over BatchWriteItem and handling the retries. AWS's new bulk put items does that job. StartBulkPutItems takes a bucket and a prefix, writes every record into the table in the background, and leaves a report of anything it refused. A load like that is something you'd want to run a few times before trusting it with real data, and every run on AWS costs money. Dynoxide 1.9.0 runs the load against a folder instead of S3. A folder standing in for S3 Start Dynoxide with --s3-root pointing at a folder: dynoxide serve --db-path data.db --s3-root ./s3 Each folder inside it is a bucket, and an object's key is its path inside that bucket. With --s3-root ./s3 , s3://landing/exports/2026-12/part-1.json is the file ./s3/landing/exports/2026-12/part-1.json . DYNOXIDE_S3_ROOT does the same job if you'd r",
-      "date": "2026-12-07"
+      "date": "2026-12-07",
+      "topics": [
+        "s3-storage",
+        "databases",
+        "aws"
+      ]
     },
     {
       "link": "https://martinhicks.dev/articles/dynoxide-190-release-notes",
       "title": "Dynoxide 1.9.0 release notes",
       "description": "Dynoxide 1.9.0 runs three of the DynamoDB features AWS shipped in the run-up to re:Invent: bulk put items, the new vector search filters, and stream reads from a point in time. Backups and point-in-time restore work now as well, along with the last few operations that used to get UnknownOperationException . Read the upgrade notes before you install it. The database file moves to a new schema version the first time 1.9.0 writes to it, and older releases can't open it after that. Bulk put items AWS launched StartBulkPutItems on 5th November. It loads files from S3 into a table that already exists, which until then meant an import into a brand new table or your own loop over BatchWriteItem. Dynoxide reads the files from a folder on your machine instead. Start it with --s3-root and a bucket called landing is the folder landing inside it. The files can be DynamoDB JSON or Ion, plain or compressed with gzip or zstd. DescribeBulkOperation, ListBulkOperations and CancelBulkOperation work too,",
-      "date": "2026-12-05"
+      "date": "2026-12-05",
+      "topics": [
+        "databases",
+        "aws"
+      ]
     }
   ]
 }

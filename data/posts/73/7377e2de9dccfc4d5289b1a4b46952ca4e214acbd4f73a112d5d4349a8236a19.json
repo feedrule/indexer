@@ -4,21 +4,30 @@
     {
       "link": "https://linus.schreibt.jetzt/posts/shell-secrets.html",
       "title": "Handling secrets (somewhat) securely in shells",
-      "description": "Posted on January 9, 2026 by Linus Heckemann Sometimes, you need to deal with secrets in an interactive shell. Say, for example, you want to do things with the API of a GitLab instance for which you require authentication: $ curl -fsSLH 'Authorization: Bearer 1s7zo2a-mzsLP6yAo2SM' https://gitlab.example.com/api/v4/projects Oh no! Process information leakage By doing that, you’ve just made the toke",
-      "date": null
+      "description": "Posted on January 9, 2026 by Linus Heckemann Sometimes, you need to deal with secrets in an interactive shell. Say, for example, you want to do things with the API of a GitLab instance for which you require authentication: $ curl -fsSLH 'Authorization: Bearer 1s7zo2a-mzsLP6yAo2SM' https://gitlab.example.com/api/v4/projects Oh no! Process information leakage By doing that, you’ve just made the token available to everything on your system that can see your processes! Process command lines are visible to all processes through /proc on most Linux distributions. This is how tools like ps and pgrep work on Linux – they walk through the per-process directories in /proc and read files describing the process, like stat or status and cmdline . You can use the hidepid mount option for the proc filesystem to prevent users from inspecting processes of other users. macOS also hides other users’ processes by default. However, many tools allow you to avoid passing secrets on the command line at all, a",
+      "date": "2026-01-09",
+      "topics": [
+        "secrets-management"
+      ]
     },
     {
       "link": "https://linus.schreibt.jetzt/posts/loki-jq-listenbrainz.html",
       "title": "Odd intersections: Navidrome, Loki, jq and ListenBrainz",
-      "description": "Posted on September 20, 2024 by Linus Heckemann Today, I wanted to try out ListenBrainz in conjunction with my self-hosted Navidrome music server. I didn’t want to collect new data for several days before getting interesting suggestions from there, so I had to import some historical data. However, I haven’t been using any of the services that ListenBrainz can import from, so I needed another way t",
-      "date": null
+      "description": "Posted on September 20, 2024 by Linus Heckemann Today, I wanted to try out ListenBrainz in conjunction with my self-hosted Navidrome music server. I didn’t want to collect new data for several days before getting interesting suggestions from there, so I had to import some historical data. However, I haven’t been using any of the services that ListenBrainz can import from, so I needed another way to get that data. Unfortunately, Navidrome doesn’t record all song-play events in its database, and if none of the scrobbling functions are enabled they aren’t sent anywhere else either. Or are they? It turns out Navidrome does log when it would have scrobbled a playback: time=\"2024-09-20T20:55:31+02:00\" level=info msg=Scrobbled artist=\"Rick Astley\" requestId=sol/pnfNbNn14e-000682 timestamp=\"2024-09-20 20:55:31.014047855 +0200 CEST m=+12536.584492352\" title=\"Never Gonna Give You Up\" user=linus and while the logs on the machine running Navidrome are rotated pretty quickly, they also end up in my",
+      "date": "2024-09-20",
+      "topics": [
+        "music"
+      ]
     },
     {
       "link": "https://linus.schreibt.jetzt/posts/toggle-comments.html",
       "title": "Switching between code variants using comments",
-      "description": "Posted on April 1, 2024 by Linus Heckemann Warning: this post is for entertainment purposes only and explains a hack that everybody may hate you for actually using, as well as post-hoc justification for the hack. Proceed with caution. Sometimes I have a piece of code where I want to toggle between two variants frequently. int a = do_one_thing (); // int a = do_another_thing(); Commenting one out a",
-      "date": null,
-      "topics": []
+      "description": "Posted on April 1, 2024 by Linus Heckemann Warning: this post is for entertainment purposes only and explains a hack that everybody may hate you for actually using, as well as post-hoc justification for the hack. Proceed with caution. Sometimes I have a piece of code where I want to toggle between two variants frequently. int a = do_one_thing (); // int a = do_another_thing(); Commenting one out and uncommenting the other is a pain. A sensible person might introduce a conditional: int a = true ? do_one_thing () : do_another_thing (); However, toggling that in the obvious way* also requires typing multiple characters. I’m too lazy for that! Also, it introduces more indentation and it just doesn’t sit very well with my aesthetic preferences. Plus I like that syntax highlighting makes it really clear which piece of code is currently active. Maybe we can implement a toggle using comments? We have at our disposal: // to introduce a single-line comment /* to start a multiline comment */ to e",
+      "date": "2024-04-01",
+      "topics": [
+        "conditionals",
+        "functions"
+      ]
     }
   ]
 }
