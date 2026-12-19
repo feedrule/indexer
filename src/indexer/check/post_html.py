@@ -5,10 +5,12 @@ underline, nothing else.
 nh3 does the sanitizing with an allowlist: other elements keep only their text (scripts, styles
 and the like lose it too), `href` and `src` are the only URLs and must be http(s) (relative ones
 resolved against the post's link), and no other attribute is kept. Its output is then cut after
-MAX_TEXT characters of text (whitespace runs count once), at most MAX_IMAGES images kept, and
-cleaned once more, so what is stored has always just come out of nh3 whatever the cut does."""
+MAX_TEXT characters of text (a whitespace run counts once, and is one space outside pre), at most
+MAX_IMAGES images kept, and cleaned once more, so what is stored has always just come out of nh3
+whatever the cut does. A post whose result is longer than MAX_HTML characters gets none."""
 
 import html
+import re
 from html.parser import HTMLParser
 
 import nh3
@@ -16,6 +18,10 @@ import nh3
 MAX_SOURCE = 100_000  # characters of the feed's HTML read: the text kept is the start of it
 MAX_TEXT = 1000  # as much text as a stored description (`feed.MAX_POST_DESCRIPTION_LEN`)
 MAX_IMAGES = 3
+# Longer HTML (characters, so every script counts alike) is not kept at all: real posts stay well
+# under it; markup that carries no text (thousands of empty links, unclosed tags, a URL of
+# ampersands) can otherwise make hundreds of KB of it from MAX_TEXT characters of text.
+MAX_HTML = 8000
 TAGS = {
     *("p", "br", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "blockquote", "pre"),
     *("code", "a", "img", "strong", "b", "em", "i", "u"),
@@ -26,6 +32,7 @@ ATTRIBUTES: dict[str, set[str]] = {"*": set(), "a": {"href"}, "img": {"src", "al
 # Dropped with their content: code, not text.
 DROPPED = {"script", "style", "noscript", "template", "iframe", "object", "svg", "math", "title"}
 VOID = {"br", "img"}
+_SPACES = re.compile(r"\s+")
 
 
 def clean(source: str, base: str | None = None) -> str:
@@ -44,13 +51,14 @@ def clean(source: str, base: str | None = None) -> str:
 
 def description_html(source: str, base: str | None) -> str | None:
     """The start of a post's HTML `source`, sanitized (see the module); None if it has no text
-    and no image."""
+    and no image, or is longer than MAX_HTML."""
     cut = _Cut()
     cut.feed(clean(source[:MAX_SOURCE], base))
     cut.close()
     if not cut.text and not cut.images:
         return None
-    return clean(cut.result()) or None
+    out = clean(cut.result())
+    return out if out and len(out) <= MAX_HTML else None
 
 
 class _Cut(HTMLParser):
@@ -85,6 +93,8 @@ class _Cut(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self.done:
             return
+        if "pre" not in self.open:  # browsers show a run of whitespace as one space anyway
+            data = _SPACES.sub(" ", data)
         for i, c in enumerate(data):
             if c.isspace():
                 if self.space:

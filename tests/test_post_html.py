@@ -4,7 +4,7 @@ from dataclasses import replace
 from test_export import feed
 
 from indexer.check.feed import RecentPost, parse_feed, read_stored_post, stored_post
-from indexer.check.post_html import MAX_IMAGES, MAX_TEXT, description_html
+from indexer.check.post_html import MAX_HTML, MAX_IMAGES, MAX_TEXT, description_html
 from indexer.publish.export import render_posts
 
 BASE = "https://blog.example/2026/12/post.html"
@@ -84,9 +84,19 @@ def test_cut_after_the_text_limit_closing_what_is_open() -> None:
     assert description_html("<p>short</p>", BASE) == "<p>short</p>"  # nothing cut: no ellipsis
 
 
+def test_too_much_markup_for_its_text_gives_none() -> None:
+    url = "https://a.example/?" + "&" * 2000  # each & is 5 characters of HTML
+    assert description_html(f'<a href="{url}">x</a>', BASE) is None
+    assert description_html("x" + "<b>" * MAX_HTML, BASE) is None  # all closed at the end
+    under = '<a href="https://a.example/">x</a>' * (MAX_HTML // 40)
+    assert description_html(under, BASE) == under
+
+
 def test_whitespace_runs_count_once() -> None:
     spaced = "a" + " \n\t " * 2000 + "b"
-    assert description_html(spaced, BASE) == spaced  # 3 characters of text: not cut
+    assert description_html(spaced, BASE) == "a b"  # 3 characters of text: not cut
+    code = "<pre>x\n    y</pre>"
+    assert description_html(f"<p>a  \n b</p>{code}", BASE) == f"<p>a b</p>{code}"
 
 
 def test_nothing_to_show_is_none() -> None:
@@ -104,8 +114,7 @@ def test_feeds_give_it_from_escaped_html_or_xhtml() -> None:
     </feed>"""
     first, second = parse_feed(atom).recent_posts
     assert first.description_html == (
-        "<h3>Head</h3>\n          "
-        '<p>A <a href="https://a.example/y">link</a> &amp; &lt;text&gt;</p>'
+        '<h3>Head</h3> <p>A <a href="https://a.example/y">link</a> &amp; &lt;text&gt;</p>'
     )
     assert second.description_html == "<p>Escaped <em>html</em></p>"
 
