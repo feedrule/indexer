@@ -245,15 +245,22 @@ def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | N
 
 
 def with_topics(
-    proposals: Iterable[Proposal], assess: Callable[[Sequence[RecentPost]], tuple[list[str], int]]
+    proposals: Iterable[Proposal],
+    assess: Callable[[Sequence[RecentPost]], tuple[list[list[str]], int]],
 ) -> list[Proposal]:
-    """The proposals with their topics and penalties, as `assess` finds them in their recent
-    posts (the CLI's: the English ones, through `TopicModel.assess`). Run on the proposals only,
-    never on every checked feed: MiniLM is slow."""
+    """The proposals with each recent post's topics, the feed's (its posts' put together, in
+    order, each once) and its penalties, as `assess` finds them (the CLI's: the English posts,
+    through `TopicModel.assess`; one list per post). Run on the proposals only, never on every
+    checked feed: MiniLM is slow."""
     out = []
     for p in proposals:
-        topics, penalties = assess(p.recent_posts)
-        out.append(replace(p, topics=tuple(topics), penalties=penalties))
+        per_post, penalties = assess(p.recent_posts)
+        posts = tuple(
+            post._replace(topics=tuple(ts))
+            for post, ts in zip(p.recent_posts, per_post, strict=True)
+        )
+        topics = tuple(dict.fromkeys(t for ts in per_post for t in ts))
+        out.append(replace(p, recent_posts=posts, topics=topics, penalties=penalties))
     return out
 
 

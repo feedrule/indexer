@@ -65,9 +65,9 @@ def _english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) 
     return {i: t for (i, t), code in zip(recent.items(), codes, strict=True) if code == "en"}
 
 
-def english_post_texts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> list[str]:
-    """The texts of the English recent posts (`_english_posts`), in order."""
-    return list(_english_posts(languages, posts).values())
+def english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> dict[int, str]:
+    """The texts of the English recent posts, by their position in `posts` (`_english_posts`)."""
+    return _english_posts(languages, posts)
 
 
 class SupportsFetch(Protocol):

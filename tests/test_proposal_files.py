@@ -119,6 +119,15 @@ def test_entries_record_topics_and_penalties_when_assessed() -> None:
     a, b = proposal_documents(render_entries([assessed, plain], "C", date(2026, 1, 1)).encode())
     assert (a["topics"], a["penalties"]) == (["rust", "c++"], 0)
     assert "topics" not in b and "penalties" not in b  # not assessed: left out
+    posts = (
+        RecentPost("https://a.example/1", "One", None, topics=("rust",)),
+        RecentPost("https://a.example/2", "Two", None, topics=()),  # none, or not English
+        RecentPost("https://a.example/3", "Three", None),  # not assessed
+    )
+    (c,) = proposal_documents(
+        render_entries([replace(assessed, recent_posts=posts)], "C", date(2026, 1, 1)).encode()
+    )
+    assert [post.get("topics") for post in c["recent_posts"]] == [["rust"], None, None]
 
 
 def test_entries_show_the_website_and_each_posts_date() -> None:

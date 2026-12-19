@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from indexer.check.feed import RecentPost
-from indexer.check.runner import CheckRow, english_post_texts, run_checks
+from indexer.check.runner import CheckRow, english_posts, run_checks
 from indexer.cli.common import (
     add_database_url,
     body_fetch,
@@ -150,9 +150,12 @@ async def run(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    def assess(posts: Sequence[RecentPost]) -> tuple[list[str], int]:
-        english = english_post_texts(languages, posts)
-        return topics.assess(english) if english else ([], 0)
+    def assess(posts: Sequence[RecentPost]) -> tuple[list[list[str]], int]:
+        # Each post's topics (none for a post that isn't English) and the feed's penalties.
+        english = english_posts(languages, posts)
+        found, penalties = topics.assess(list(english.values())) if english else ([], 0)
+        by_post = dict(zip(english, found, strict=True))
+        return [by_post.get(i, []) for i in range(len(posts))], penalties
 
     new = proposals_run.with_topics(result.rows, assess)
     steps = files.funnel(result, args.active_days)

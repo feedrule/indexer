@@ -132,10 +132,11 @@ class TopicModel:
         """The feed's topics from its English posts' texts: each post's, in order, each once."""
         return feed_topics(texts, self.embed, self.kept)
 
-    def assess(self, texts: Sequence[str]) -> tuple[list[str], int]:
-        """The feed's topics (as `topics`) and its penalties, from one embedding pass."""
+    def assess(self, texts: Sequence[str]) -> tuple[list[list[str]], int]:
+        """Each post's topics (as `post_topics`) and the feed's penalties, from one embedding
+        pass."""
         found = assess(texts, self.embed, self.kept)
-        return list(dict.fromkeys(t for ts in found.post_topics for t in ts)), found.penalties
+        return found.post_topics, found.penalties
 
 
 def nearest_labels(texts: Sequence[str], embed: Embed, kept: Known) -> list[tuple[str, str]]:

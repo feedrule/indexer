@@ -207,9 +207,7 @@
     const cats = counts(feed.categories), authors = counts(feed.authors);
     if (cats) page.append(el("p", "meta", `Categories: ${cats}`));
     if (authors) page.append(el("p", "meta", `Authors: ${authors}`));
-    // The topics the site would give it and its penalty sentences (not shown to the model either).
-    const topics = Array.isArray(feed.topics) ? feed.topics.map(line).filter(Boolean) : null;
-    if (topics) page.append(el("p", "meta", `Topics: ${topics.length ? topics.join(", ") : "none"}`));
+    // Its penalty sentences (not shown to the model either; nor are each post's topics, below).
     if (typeof feed.penalties === "number") page.append(el("p", "meta", `Penalties: ${feed.penalties}`));
     const was = [];
     if (feed.accept === true) was.push("accept: true");
@@ -232,6 +230,8 @@
       if (text) item.append(el("p", null, text));
       const links = counts(post.links);
       if (links) item.append(el("p", "meta", `Links to: ${links}`));
+      const topics = Array.isArray(post.topics) ? post.topics.map(line).filter(Boolean) : [];
+      if (topics.length) item.append(el("p", "meta", `Topics: ${topics.join(", ")}`));
       list.append(item);
     }
     page.append(list);
