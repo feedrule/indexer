@@ -180,12 +180,15 @@ def test_feedrule_link_is_prefilled_and_encoded() -> None:
     digest = hashlib.sha256(b"https://f1.example/feed").hexdigest()
     # the title and "Website" link to the website; "Feed" to the feed
     assert '<a class="title" href="https://f1.example/" rel="nofollow">T</a>' in html
-    # one cell per feed: the domain under the title; Website, Feed and Preview on one line; the date
+    # one cell per feed: the domain under the title; the date; at the bottom, Website, Feed and
+    # Preview on one line with Recent posts
     assert '>T</a>\n<span class="meta host">f1.example</span>\n' in html
     assert (
-        '<span class="meta"><a class="site" href="https://f1.example/" rel="nofollow">Website</a>'
+        '<span class="meta links">'
+        '<a class="site" href="https://f1.example/" rel="nofollow">Website</a>'
         ' · <a class="rss" href="https://f1.example/feed" rel="nofollow">Feed</a>'
-        f' · <a class="preview" href="../../preview/?sha={digest}">Preview</a></span>\n' in html
+        f' · <a class="preview" href="../../preview/?sha={digest}">Preview</a> ·</span>\n'
+        '<details class="fposts" name="posts">' in html
     )
     assert html.count("<td") == html.count('<td class="feed">') == 1
     assert 'Last indexed post: <time datetime="' in html
@@ -195,9 +198,7 @@ def test_feedrule_link_is_prefilled_and_encoded() -> None:
 def test_topic_page_rows_open_their_posts_about_the_topic() -> None:
     (topic,) = top_topics([feed(i, "x") for i in range(PAGE_ROWS + 5)], 1)
     html = page(topic)
-    details = (
-        '<details class="fposts" name="posts"><summary>Recent posts</summary></details>'
-    )
+    details = '<details class="fposts" name="posts"><summary>Recent posts</summary></details>'
     # every row, "Show more"'s template included; one name: one open at a time
     assert html.count(details) == PAGE_ROWS + 1
     assert 'POSTS = "https://p.example/posts/", EXCERPT = 1000' in html

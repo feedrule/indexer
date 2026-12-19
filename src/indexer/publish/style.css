@@ -130,8 +130,15 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 .feeds .meta, .feeds .meta a { color: var(--muted); font-size: 13px; }
 .feeds .meta.host { margin: 2px 0; }
 .feeds .meta a.site, .feeds .meta a.rss, .feeds .meta a.preview { color: var(--link); }
+/* the links float left of "Recent posts", on one line; the opened posts go below both */
+.feeds .meta.links { float: left; margin: 8px 0.3em 0 0; }
 .fposts { margin-top: 6px; }
-.fposts summary { cursor: pointer; color: var(--link); font-size: 13px; width: fit-content; }
+.fposts > :not(summary) { clear: left; }
+/* inline-block, to sit beside the floated links: it then has no marker, so it draws its own */
+.fposts summary { display: inline-block; cursor: pointer; color: var(--link); font-size: 13px; }
+.fposts summary::-webkit-details-marker { display: none; }
+.fposts summary::before { content: "▸ "; }
+.fposts[open] summary::before { content: "▾ "; }
 .fposts[open] summary { margin-bottom: 4px; }
 .fposts .posts { max-width: 70ch; }
 .fposts .posts > li { padding: 14px 0 16px; }
