@@ -62,6 +62,7 @@ def page(topic: object) -> str:
         NOW,
         site_url=SITE,
         data_url=DATA,
+        posts_url="https://p.example/posts/",
         opml_max=OPML_MAX,
         links_max=LINKS_MAX,
     )
@@ -189,6 +190,24 @@ def test_feedrule_link_is_prefilled_and_encoded() -> None:
     assert html.count("<td") == html.count('<td class="feed">') == 1
     assert 'Last indexed post: <time datetime="' in html
     assert 'href="https://feedrule.com/" rel' not in html
+
+
+def test_topic_page_rows_open_their_posts_about_the_topic() -> None:
+    (topic,) = top_topics([feed(i, "x") for i in range(PAGE_ROWS + 5)], 1)
+    html = page(topic)
+    details = (
+        '<details class="fposts" name="posts"><summary>Recent posts about x</summary></details>'
+    )
+    # every row, "Show more"'s template included; one name: one open at a time
+    assert html.count(details) == PAGE_ROWS + 1
+    assert 'POSTS = "https://p.example/posts/", EXCERPT = 1000' in html
+    assert "${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json" in html
+    assert "post.topics.includes(TOPIC)" in html  # only the posts about the page's topic
+    # the same renderer as the preview page: description_html rebuilt, never inserted
+    assert "const Posts = (() => {" in html and "Posts.list(posts, { excerpt: EXCERPT })" in html
+    assert 'new DOMParser().parseFromString(source, "text/html")' in html
+    for unsafe in ("innerHTML", "insertAdjacentHTML", "outerHTML", "document.write", "setHTML"):
+        assert unsafe not in html
 
 
 def test_other_topics_most_similar_first() -> None:

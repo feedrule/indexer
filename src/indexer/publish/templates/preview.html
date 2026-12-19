@@ -10,9 +10,9 @@
 // Shows one feed: ?sha=<SHA-256 of its URL, 64 hex> names its preview (output branch) and its
 // posts file (posts branch). ?highlight=<query> marks the query's words, as the home page's
 // search matches them (the last word, of 3+ characters, also as a prefix). Everything fetched is
-// untrusted: text only ever goes in through textContent, and only http(s) URLs become links. A
-// post's description_html (sanitized HTML) is parsed into an inert document and rebuilt element
-// by element (`formatted`), never inserted as HTML.
+// untrusted: text only ever goes in through textContent, and only http(s) URLs become links
+// (posts.js renders the posts, description_html included).
+{% include "posts.js" %}
 (() => {
   const DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }},
     FEEDRULE = {{ feedrule_form|tojson }}, EXCERPT = {{ excerpt_chars }};
@@ -20,31 +20,7 @@
   const sha = params.get("sha") || "";
   const page = document.getElementById("preview"), status = document.getElementById("status");
 
-  const el = (tag, cls, text) => {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  };
-  const href = (url) => {
-    try {
-      const u = new URL(url);
-      return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
-    } catch { return null; }
-  };
-  const link = (url, text, cls) => {
-    const h = href(url);
-    if (!h) return el("span", cls, text);
-    const a = el("a", cls, text);
-    a.href = h;
-    a.rel = "nofollow noopener";
-    return a;
-  };
-  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
-  // A description of n characters or more was cut when the feed was checked (mid-word): end it
-  // at its last whole word, with an ellipsis.
-  const cut = (text, n) => (text.length >= n
-    ? (text.slice(0, n).replace(/\s*\S*$/, "") || text.slice(0, n - 1)) + "…" : text);
+  const { el, href, link, line } = Posts;
   // Must split text exactly as search.words does (tests/fixtures/search_words.json).
   const words = (text) => (text.normalize("NFKC").toLowerCase().normalize("NFKD")
     .replace(/[\p{Mn}'\u2019]/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+(?:[+#]+(?![\p{L}\p{Mc}\p{Me}]))?/gu) || [])
@@ -64,42 +40,6 @@
     }
     out.append(text.slice(at));
     return out;
-  };
-  // A post's description_html, rebuilt: only these elements are made again (every heading as h4,
-  // below the post's title), with createElement and textContent; links and https images keep
-  // only their URL (and alt); anything else keeps only its text, script and style not even that.
-  const ALLOWED = { P: "p", H1: "h4", H2: "h4", H3: "h4", H4: "h4", H5: "h4", H6: "h4", UL: "ul",
-    OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", PRE: "pre", CODE: "code", STRONG: "strong",
-    B: "strong", EM: "em", I: "em", U: "u", TABLE: "table", THEAD: "thead", TBODY: "tbody",
-    TR: "tr", TH: "th", TD: "td", BR: "br" };
-  const SKIPPED = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
-  const image = (node) => {
-    const src = href(node.getAttribute("src"));
-    if (!src || !src.startsWith("https:")) return null;  // http: blocked on an https page
-    const img = el("img");
-    img.alt = node.getAttribute("alt") || "";
-    img.loading = "lazy";
-    img.referrerPolicy = "no-referrer";
-    img.addEventListener("error", () => img.remove());  // gone or refused (hotlinking)
-    img.src = src;
-    return img;
-  };
-  const formatted = (source) => {
-    const copy = (from, to) => {
-      for (const node of from.childNodes) {
-        if (node.nodeType === Node.TEXT_NODE) to.append(marked(node.data));
-        else if (node.nodeType !== Node.ELEMENT_NODE || SKIPPED.has(node.tagName)) continue;
-        else if (node.tagName === "A") to.append(copy(node, link(node.getAttribute("href"), "", null)));
-        else if (node.tagName === "IMG") {
-          const img = image(node);
-          if (img) to.append(img);
-        } else if (ALLOWED[node.tagName]) to.append(copy(node, el(ALLOWED[node.tagName])));
-        else copy(node, to);
-      }
-      return to;
-    };
-    const doc = new DOMParser().parseFromString(source, "text/html");
-    return copy(doc.body, document.createDocumentFragment());
   };
   // Topic names as links to their topic pages; a name that makes no safe slug is left out.
   const chips = (names) => {
@@ -168,33 +108,11 @@
       page.append(el("p", "muted", "No posts saved for this feed yet."));
       return;
     }
-    const list = el("ol", "posts");
-    for (const post of posts) {
-      const item = el("li");
-      const ptitle = link(post.link, "", "ptitle");
-      ptitle.append(marked(line(post.title) || post.link || "Untitled"));
-      item.append(ptitle);
-      if (post.date) {
-        const t = el("time", null, post.date);
-        t.dateTime = post.date;
-        item.append(t);
-      }
-      const body = typeof post.description_html === "string" ? formatted(post.description_html) : null;
-      const text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
-      if (body && body.textContent.trim()) {
-        const div = el("div", "pbody");
-        div.append(body);
-        item.append(div);
-      } else if (text) {
-        const p = el("p");
-        p.append(marked(cut(text, EXCERPT)));
-        item.append(p);
-      }
-      // the post's own topics; none shown when it has none or they are not known yet
+    // each post's own topics; none shown when it has none or they are not known yet
+    const extra = (post, item) => {
       if (Array.isArray(post.topics) && post.topics.length) item.append(chips(post.topics));
-      list.append(item);
-    }
-    page.append(list);
+    };
+    page.append(Posts.list(posts, { excerpt: EXCERPT, mark: marked, extra }));
   };
 
   if (!/^[0-9a-f]{64}$/.test(sha)) {

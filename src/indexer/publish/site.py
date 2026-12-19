@@ -210,13 +210,14 @@ def render_topic_page(
     *,
     site_url: str,
     data_url: str,
+    posts_url: str,
     opml_max: int,
     links_max: int,
     published: Mapping[str, str] | None = None,
     index_dates: Mapping[str, str] | None = None,
 ) -> str:
     """`published` maps the name of each topic with a page to its slug (a feed's other topics
-    link to theirs)."""
+    link to theirs). A row's "Recent posts" read its posts file from `posts_url`."""
     total = len(topic.feeds)
     rows = [_row(f, topic.name, published or {}) for f in topic.feeds[:PAGE_ROWS]]
     return _env.get_template("topic.html").render(
@@ -243,6 +244,8 @@ def render_topic_page(
         feedrule_form=FEEDRULE_FORM,
         subtitle_chars=SUBTITLE_CHARS,
         unknown_source=UNKNOWN_SOURCE,
+        posts_url=posts_url,
+        excerpt_chars=EXCERPT_CHARS,
         noindex=not indexed(topic),
     )
 

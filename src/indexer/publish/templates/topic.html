@@ -16,6 +16,7 @@
 {% if row.topics %}
 <span class="ftopics">{% for name, slug in row.topics %}{% if slug %}<a href="../{{ slug }}/">{{ name }}</a>{% else %}<span>{{ name }}</span>{% endif %}{% endfor %}</span>
 {% endif %}
+<details class="fposts" name="posts"><summary>Recent posts about {{ topic }}</summary></details>
 <a class="digest corner" href="{{ row.feedrule }}" rel="nofollow" title="Email digest by Feedrule: get this feed's new posts by email"><img src="../../{{ icon }}" width="20" height="20" alt="Email digest by Feedrule"></a>
 </td>
 </tr>
@@ -57,11 +58,13 @@ with keyword filters and no account.</span></p>
 // The source picker hides the other sources' rows. "Show more" adds the next rows of the topic's
 // links.txt (read once: the page's rows are its first lines), filled in from the feeds' previews
 // into the #row template; the next batch is prepared ahead, from when the button comes into view. Fetched text is untrusted: it only goes in through textContent, and only
-// http(s) URLs become links.
+// http(s) URLs become links. A row's "Recent posts" fetch, when first opened, its posts file and
+// show the posts about the topic (posts.js); the rows' details share a name, so one is open at a time.
+{% include "posts.js" %}
 (() => {
   const STEP = {{ rows|length }}, LINKS = {{ (data ~ "links.txt")|tojson }}, DATA = {{ data_url|tojson }},
     FEEDRULE = {{ feedrule_form|tojson }}, TOPIC = {{ topic|tojson }}, SUBTITLE = {{ subtitle_chars }},
-    UNKNOWN = {{ unknown_source|tojson }};
+    UNKNOWN = {{ unknown_source|tojson }}, POSTS = {{ posts_url|tojson }}, EXCERPT = {{ excerpt_chars }};
   const more = document.getElementById("more"), pick = document.getElementById("source"),
     note = document.getElementById("note"), body = document.querySelector(".feeds tbody");
   let links = null, next = STEP, ready = null;  // ready: the next batch of rows (a promise)
@@ -126,6 +129,35 @@ with keyword filters and no account.</span></p>
     for (const tr of body.rows) tr.hidden = Boolean(pick.value) && tr.dataset.source !== pick.value;
     if (more) more.hidden = ended() && ready === null;
   };
+  // The posts about the topic, from the feed's posts file (named by the hash in its Preview link).
+  const open = async (details) => {
+    // opening a row closes the open one above it, which moves this one up: keep it in view
+    details.querySelector("summary").scrollIntoView({ block: "nearest" });
+    if (details.dataset.state) return;  // loading or loaded
+    details.dataset.state = "loading";
+    details.querySelector(".status")?.remove();
+    const status = Posts.el("p", "muted status", "Loading…");
+    details.append(status);
+    try {
+      const sha = new URL(details.closest("td").querySelector(".preview").href).searchParams.get("sha");
+      if (!/^[0-9a-f]{64}$/.test(sha ?? "")) throw new Error("no feed");
+      const r = await fetch(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const stored = await r.json();
+      const posts = (Array.isArray(stored?.posts) ? stored.posts : [])
+        .filter((post) => Array.isArray(post.topics) && post.topics.includes(TOPIC));
+      status.replaceWith(posts.length ? Posts.list(posts, { excerpt: EXCERPT })
+        : Posts.el("p", "muted", "No recent posts about this topic."));
+      details.dataset.state = "loaded";
+    } catch {
+      status.textContent = "The posts could not be loaded. Close and open again to retry.";
+      delete details.dataset.state;
+    }
+  };
+  // toggle does not bubble: listened to on the way down, for "Show more"'s rows too
+  body.addEventListener("toggle", (event) => {
+    if (event.target.matches?.("details.fposts") && event.target.open) open(event.target);
+  }, true);
   document.getElementById("source-pick").hidden = false;
   pick.addEventListener("change", () => { if (note) note.hidden = true; update(); });
   if (more) {

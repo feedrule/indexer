@@ -353,6 +353,7 @@ def write_output(
                 generated,
                 site_url=site_url,
                 data_url=data_url,
+                posts_url=posts_url,
                 opml_max=OPML_MAX,
                 links_max=LINKS_MAX,
                 published=published,
