@@ -1,0 +1,48 @@
+# By hand only: checks every URL in data/recheck.txt in full (no ETag or Last-Modified, so no
+# 304), whenever it was last checked, so their posts and topics are worked out again. Publish
+# follows a successful run. Results go to Supabase Postgres, as with check.yml.
+name: recheck
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read # this job fetches untrusted content; it never needs to write to the repo
+
+concurrency:
+  group: indexer-db
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LIQUIBASE_COMMAND_URL: jdbc:postgresql://${{ secrets.SUPABASE_DB_HOST }}:${{ secrets.SUPABASE_DB_PORT }}/${{ secrets.SUPABASE_DB_NAME }}?sslmode=require
+      LIQUIBASE_COMMAND_USERNAME: ${{ secrets.SUPABASE_DB_USER }}
+      LIQUIBASE_COMMAND_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      DATABASE_URL: >-
+        host=${{ secrets.SUPABASE_DB_HOST }} port=${{ secrets.SUPABASE_DB_PORT }}
+        dbname=${{ secrets.SUPABASE_DB_NAME }} user=${{ secrets.SUPABASE_DB_USER }}
+        sslmode=require
+      PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the clusters branch (the kept clusters, for the topics)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: clusters
+          path: kept
+          persist-credentials: false
+
+      - name: Build images
+        run: docker compose build liquibase check
+
+      - name: Migrate schema
+        run: docker compose run --rm --no-deps -T liquibase
+
+      - name: Check data/recheck.txt
+        run: docker compose run --rm --no-deps -T check run data/recheck.txt --concurrency 50 -v
