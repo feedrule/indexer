@@ -1,9 +1,13 @@
-# By hand only: checks every URL in data/recheck.txt in full (no ETag or Last-Modified, so no
-# 304), whenever it was last checked, so their posts and topics are worked out again. Publish
-# follows a successful run. Results go to Supabase Postgres, as with check.yml.
+# By hand, or on a push to develop that changes data/recheck.txt: checks every URL in it in full
+# (no ETag or Last-Modified, so no 304), whenever it was last checked, so their posts and topics
+# are worked out again. Publish follows a successful run. Results go to Supabase Postgres, as with
+# check.yml.
 name: recheck
 
 on:
+  push:
+    branches: [develop]
+    paths: [data/recheck.txt]
   workflow_dispatch:
 
 permissions:
