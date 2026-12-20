@@ -18,6 +18,7 @@
 </span>
 </div>
 <p id="saved" class="muted rv-note"></p>
+<select id="jump" class="rv-jump" aria-label="Jump to a feed"></select>
 <div class="rv-actions">
 <button id="prev" class="button ghost" type="button" title="Previous (←)">← Previous</button>
 <button data-verdict="accept" class="button" type="button" title="Accept (a)">Accept <kbd>a</kbd></button>
@@ -145,6 +146,12 @@
       ? `${left ? `${left} undecided feeds keep their lines as in the file (accept: false counts as rejected). ` : ""}Not downloaded or copied yet.`
       : "";
     $("prev").disabled = at === 0;
+    const jump = $("jump"), marks = { accept: "✓ ", reject: "✗ ", unsure: "? " };
+    jump.replaceChildren(...file.shown.map((x, k) => {
+      const mark = d[x] ? marks[d[x].verdict] : "";
+      return el("option", null, `${k + 1}. ${mark}${line(file.feeds[x].title) || file.feeds[x].url}`);
+    }));
+    jump.selectedIndex = at < n ? at : -1;
     for (const b of document.querySelectorAll("[data-verdict]")) {
       b.classList.toggle("on", Boolean(d[i] && d[i].verdict === b.dataset.verdict));
       b.disabled = at >= n;
@@ -333,6 +340,11 @@
     b.addEventListener("click", () => decide(b.dataset.verdict));
   }
   $("prev").addEventListener("click", () => { if (at > 0) { at--; render(); } });
+  $("jump").addEventListener("change", (e) => {
+    at = e.target.selectedIndex;
+    e.target.blur(); // the keys (a, r, u) are ignored while a select has the focus
+    render();
+  });
   $("download").addEventListener("click", download);
   $("copy").addEventListener("click", copy);
   $("pick").addEventListener("submit", (e) => {
