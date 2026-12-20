@@ -54,14 +54,44 @@ def test_build_and_search(tmp_path: Path) -> None:
     assert search.search(out, "aaa") == []  # before the first word
 
 
-def test_ids_are_delta_encoded_in_two_tiers(tmp_path: Path) -> None:
+def test_ids_are_delta_encoded_in_lists_by_points(tmp_path: Path) -> None:
     _fixtures(tmp_path)
     out = tmp_path / "index"
     search.build(search.read_feeds(tmp_path / "previews", tmp_path / "posts"), out)
     shard = json.loads((out / "words" / "0.json").read_text())
-    assert shard["example"] == [[0, 1], []]  # ids 0 (b, newer) and 1 (a): both about it
-    assert shard["rust"] == [[1], [0]]  # a (id 1) is about it, b (id 0) only mentions it
+    # ids 0 (b, newer) and 1 (a): both have it in their URL host (5 points: the 4-7 list)
+    assert shard["example"] == [[], [], [0, 1]]
+    # b (id 0): one post title (3: the 2-3 list); a (id 1): title, host and a post title (13)
+    assert shard["rust"] == [[], [0], [], [1]]
     assert search._deltas([3, 7, 8, 120004]) == [3, 4, 1, 119996]
+
+
+def test_points_and_their_lists() -> None:
+    feed = search.Feed(
+        sha="a" * 64,
+        last="",
+        title="Rust Rust weekly",  # a word counts once per title
+        subtitle="All about Rust",
+        host="rust.example",
+        topics=["rust", "rust-books"],  # once for all the topics
+        posts=[("Rust books", "rust, rust and more rust"), ("Other", "rust")],
+    )
+    points = search.points(feed)
+    # title 5, host 5, topics 5, subtitle 3, a post title 3, then 1 for each time in a description
+    assert points["rust"] == 5 + 5 + 5 + 3 + 3 + 3 + 1
+    assert points["books"] == 5 + 3 and points["weekly"] == 5 and points["more"] == 1
+    assert [search.level(n) for n in (1, 2, 3, 4, 7, 8, 15, 16, 100)] == [0, 1, 1, 2, 2, 3, 3, 4, 4]
+
+
+def test_old_posts_files_with_description_lists(tmp_path: Path) -> None:
+    _feed(
+        tmp_path,
+        "a" * 64,
+        {"url": "https://a.example/f", "title": "A", "last": "2026-01-01"},
+        [{"title": "Notes", "description": ["about", "zig"]}],  # type: ignore[list-item]
+    )
+    (feed,) = search.read_feeds(tmp_path / "previews", tmp_path / "posts")
+    assert feed.posts == [("Notes", "about zig")]
 
 
 def test_ranks_by_the_query_words_a_feed_is_about(tmp_path: Path) -> None:

@@ -90,24 +90,27 @@ Compose Notes https://compose.example.com/atom.xml
 
 <h2>3. Search one word</h2>
 <p>The search index maps each word to the feeds that contain it. It is cut into small shards by
-word, so a search downloads a few kilobytes, not the whole index. For each word it keeps two lists:
-the feeds <em>about</em> the word (in their title, description, domain or topics), then those that
-only <em>mention</em> it in a post. Feeds are numbered most recently active first, and a short
-file per thousand feeds turns a number back into a SHA.</p>
+word, so a search downloads a few kilobytes, not the whole index. A feed gets points for each of
+its words: 5 if the word is in its title, its domain or its topics, 3 if in its description, 3 for
+each post title with it and 1 for each time a post's text has it. For each word the index keeps up
+to five lists of feeds, by those points: 1, 2 to 3, 4 to 7, 8 to 15, then 16 or more. Feeds are
+numbered most recently active first, and a short file per thousand feeds turns a number back into
+a SHA.</p>
 <pre class="code"><code>def utf16(text):
     """The index sorts words as JavaScript does (by UTF-16 code unit)."""
     return text.encode("utf-16-be")
 
 
 def search_word(word):
-    """The ids of the feeds about the word, and of those that only mention it in a post."""
+    """The ids of the feeds with the word, in five lists: 1 point, 2-3, 4-7, 8-15, 16+."""
     # shards.json lists the first word of each shard: the word is in the last shard
     # that starts at or before it.
     first_words = download_json(SEARCH + "shards.json")
     shard = bisect.bisect_right(first_words, utf16(word), key=utf16) - 1
-    about, mentions = download_json(f"{SEARCH}words/{shard}.json").get(word, [[], []])
+    lists = download_json(f"{SEARCH}words/{shard}.json").get(word, [])
     # Each id is stored as the gap from the previous one: a running sum gives them back.
-    return list(accumulate(about)), list(accumulate(mentions))
+    lists = [list(accumulate(gaps)) for gaps in lists]
+    return lists + [[]] * (5 - len(lists))  # empty lists at the end are left out
 
 
 def sha_of_id(feed_id):
@@ -115,8 +118,8 @@ def sha_of_id(feed_id):
     return download_json(f"{SEARCH}ids/{feed_id // 1000}.json")[feed_id % 1000]
 
 
-about, mentions = search_word("kotlin")
-for feed_id in about[:3]:  # the most recently active first
+lists = search_word("kotlin")
+for feed_id in lists[-1][:3]:  # 16 points or more, the most recently active first
     show_feed(sha_of_id(feed_id))</code></pre>
 <pre class="out"><samp>Null Safety Weekly https://nullsafe.example.net/feed
   - 2026-11-27 Five ways to avoid !! in your codebase
@@ -134,7 +137,7 @@ Kotlin Daily https://daily.example.dev/kotlin.xml
 <h2>4. Search a whole query</h2>
 <p>Split the query into words the way the index does (lower-case, without accents, with
 <em>c++</em> and <em>c#</em> kept whole), look each word up, and keep the feeds that have them
-all, those about more of the words first.</p>
+all, those in stronger lists first.</p>
 <pre class="code"><code>def is_word(c):
     """Letters, digits and the marks that are part of a letter."""
     category = unicodedata.category(c)
@@ -170,16 +173,17 @@ def words(text):
 
 
 def search(query):
-    """The ids of the feeds that contain every word, those about more of the words first."""
+    """The ids of the feeds that contain every word, those in stronger lists first."""
     found = None
-    about_count = {}
+    strength = {}
     for word in set(words(query)):
-        about, mentions = search_word(word)
-        for feed_id in about:
-            about_count[feed_id] = about_count.get(feed_id, 0) + 1
-        ids = set(about) | set(mentions)
+        ids = set()
+        for level, level_ids in enumerate(search_word(word)):
+            for feed_id in level_ids:
+                strength[feed_id] = strength.get(feed_id, 0) + level
+            ids.update(level_ids)
         found = ids if found is None else found &amp; ids
-    return sorted(found or (), key=lambda feed_id: (-about_count.get(feed_id, 0), feed_id))
+    return sorted(found or (), key=lambda feed_id: (-strength[feed_id], feed_id))
 
 
 for feed_id in search("Kotlin coroutines")[:3]:
@@ -200,11 +204,11 @@ Backend Brew https://brew.example.io/rss.xml
 <h2>5. Rank by rarer words</h2>
 <p>A word found in almost every feed, like <em>the</em>, says little about a feed; a rare one, like
 <em>coroutines</em>, says a lot. Give each word a weight for how rare it is (its <em>IDF</em>: the
-log of one plus the number of feeds over the number with the word), count a word that a feed only
-mentions in a post at less than one it is about, and rank the feeds by the sum. The index's
+log of one plus the number of feeds over the number with the word), count it at less when the
+feed is in a weaker list for it, and rank the feeds by the sum. The index's
 <code>size.json</code> has the number of feeds. This is how the search box on the home page ranks
 them too.</p>
-<pre class="code"><code>MENTION_WEIGHT = 0.3  # a word only mentioned in a post, against one the feed is about
+<pre class="code"><code>WEIGHTS = [0.2, 0.4, 0.6, 0.8, 1.0]  # of each list: 1 point, 2-3, 4-7, 8-15, 16+
 
 
 def ranked_search(query):
@@ -213,13 +217,13 @@ def ranked_search(query):
     found = None
     score = {}
     for word in set(words(query)):
-        about, mentions = search_word(word)
-        weight = math.log(1 + feeds / max(len(about) + len(mentions), 1))
-        for feed_id in about:
-            score[feed_id] = score.get(feed_id, 0) + weight
-        for feed_id in mentions:
-            score[feed_id] = score.get(feed_id, 0) + weight * MENTION_WEIGHT
-        ids = set(about) | set(mentions)
+        lists = search_word(word)
+        weight = math.log(1 + feeds / max(sum(map(len, lists)), 1))
+        ids = set()
+        for level, level_ids in enumerate(lists):
+            for feed_id in level_ids:
+                score[feed_id] = score.get(feed_id, 0) + weight * WEIGHTS[level]
+            ids.update(level_ids)
         found = ids if found is None else found &amp; ids
     return sorted(found or (), key=lambda feed_id: (-score[feed_id], feed_id))
 

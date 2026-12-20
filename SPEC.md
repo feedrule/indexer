@@ -60,17 +60,20 @@ allowlist before displaying it.
 
 It maps each word to the feeds that contain it, as the `<h>` of their URLs (the same `<h>` as their
 preview and posts file). Served by GitHub Pages at `https://feedrule.github.io/indexer/search/`. It
-covers the feeds with a posts file. To look up a word: find its shard in `shards.json`, read its two
-id lists in that shard, then each id's `<h>` in `ids/`.
+covers the feeds with a posts file. To look up a word: find its shard in `shards.json`, read its id
+lists in that shard, then each id's `<h>` in `ids/`.
 
 - `shards.json`: the first word of each words shard, in sorted order (by UTF-16 code unit).
-- `words/<n>.json`: `{word: [about, mentions]}`, the ids of the feeds about the word (in their
-  title, subtitle, URL host or topics), then of those that only mention it (in a post). Each list
-  is ascending and delta-encoded: the first id, then each id minus the previous one.
+- `words/<n>.json`: `{word: [list, ...]}`, the ids of the feeds with the word in up to 5 lists, by
+  the feed's points for the word: 1, 2-3, 4-7, 8-15, then 16 or more (lists left empty at the end
+  are left out). A feed gets 5 points if the word is in its title, its URL host or its topics (each
+  once), 3 if in its subtitle, 3 for each post title with it and 1 for each time a post's
+  description has it. Each list is ascending and delta-encoded: the first id, then each id minus
+  the previous one.
 - `ids/<n>.json`: the `<h>` of ids n×1000 to n×1000+999. Ids are given most recently active first.
 - `size.json`: `{"feeds": n}`, the number of feeds the index covers. The site's search box ranks
-  the feeds by the sum of their query words' IDF, `log(1 + n / feeds with the word)`, a word a
-  feed only mentions counting 0.3 of one it is about; then by id.
+  the feeds by the sum of their query words' IDF, `log(1 + n / feeds with the word)`, each times
+  0.2, 0.4, 0.6, 0.8 or 1 for the feed's list for the word (1 point to 16 or more); then by id.
 
 Words are the runs of letters, digits and spacing or enclosing marks after NFKC, lower-casing, NFKD
 and removing the nonspacing marks (accents) and apostrophes (`'` and `’`: "don't" is `dont`), each

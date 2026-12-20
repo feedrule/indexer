@@ -1,26 +1,29 @@
 """A static full-text index of the listed feeds, as sharded JSON (proof of concept).
 
 It answers one question: which feeds (by the SHA-256 of their URL) contain every word of a
-query. No positions, no excerpts, no scores. Each word's feeds come in two tiers: the feeds
-*about* it (the word is in the feed's title, subtitle, URL host or topics) and the feeds that only
-*mention* it (in a post). Results rank by the weight of the query words a feed has, rarer words
-weighing more (IDF: log(1 + feeds / feeds with the word)), and a word a feed only mentions
-counting MENTION_WEIGHT of one it is about; then newest first.
+query. No positions and no excerpts. A feed gets points for each word (`points`): FEED_POINTS if
+the word is in its title, its URL host or its topics (each once), SUBTITLE_POINTS if in its
+subtitle, POST_TITLE_POINTS for each post title with the word and 1 for each time a post's
+description has it. Each word's feeds are kept in LEVELS lists by those points: 1, 2-3, 4-7, 8-15
+and 16 or more. Results rank by the query words' IDF (rarer words weigh more: log(1 + feeds /
+feeds with the word)) times the WEIGHTS of the feed's list for each word, summed; then newest
+first.
 
 Input: a checkout of the output branch's `previews/` and of the posts branch's `data/posts/`
 (both `<h:2>/<h>.json`). Output, in one directory:
 
-- `words/<n>.json`: `{word: [[gap, ...], [gap, ...]]}`: the ids of the feeds about the word, then
-  of those that only mention it, each list ascending and delta-encoded (the first id, then each
-  id minus the previous one; a running sum decodes them). Shard n holds a range of
+- `words/<n>.json`: `{word: [[gap, ...], ...]}`: the ids of the feeds in each of the word's
+  LEVELS lists, weakest first (1 point, 2-3, 4-7, 8-15, 16+; empty lists at the end are left
+  out), each list ascending and delta-encoded (the first id, then each id minus the previous one;
+  a running sum decodes them). Shard n holds a range of
   words in sorted order (by UTF-16 code unit, as JS compares strings); `shards.json` lists
   the first word of each shard, so a word's shard is found by bisection.
 - `ids/<n>.json`: the SHA-256 of ids n*IDS_PER_FILE ... as a list (id = position).
 - `size.json`: `{"feeds": n}`, how many feeds the index covers (for the IDF).
 
 Ids are given newest post first (the preview's `last`, then the SHA), so an ascending id list is
-already newest first. Words come from the preview's title, subtitle, topics and URL host (about),
-and the posts' titles and descriptions (mentions). This module imports nothing from indexer.
+already newest first. Words come from the preview's title, subtitle, topics and URL host, and the
+posts' titles and descriptions. This module imports nothing from indexer.
 """
 
 import bisect
@@ -28,6 +31,7 @@ import itertools
 import json
 import math
 import unicodedata
+from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -36,7 +40,13 @@ from urllib.parse import urlsplit
 
 SHARD_BYTES = 50_000  # a words shard is cut once its JSON reaches this size (before compression)
 IDS_PER_FILE = 1000
-MENTION_WEIGHT = 0.3  # a word only mentioned in a post, against one the feed is about (1)
+# A feed's points for a word (`points`), and the lists they put it in: the first list holds the
+# feeds with 1 point, the next 2-3, then 4-7, 8-15 and 16 or more (each from its LEVELS value).
+FEED_POINTS = 5  # the word is in the feed's title, URL host or topics (each counts once)
+SUBTITLE_POINTS = 3
+POST_TITLE_POINTS = 3  # for each post title with the word; 1 for each time a description has it
+LEVELS = (1, 2, 4, 8, 16)
+WEIGHTS = (0.2, 0.4, 0.6, 0.8, 1.0)  # of each list, against the word's IDF
 MAX_WORD = 40  # longer tokens (hashes, base64...) are not indexed
 
 
@@ -90,8 +100,34 @@ def _letter(c: str) -> bool:
 class Feed:
     sha: str
     last: str  # YYYY-MM-DD, or "" if unknown
-    about: list[str]  # the preview's title, subtitle, URL host and topics
-    posts: list[str]  # the posts' titles and descriptions
+    title: str
+    subtitle: str
+    host: str
+    topics: list[str]
+    posts: list[tuple[str, str]]  # each post's title and description ("" if none)
+
+
+def points(feed: Feed) -> Counter[str]:
+    """The feed's points for each of its words (see the module docstring)."""
+    found: Counter[str] = Counter()
+    fields = [
+        (feed.title, FEED_POINTS),
+        (feed.host, FEED_POINTS),
+        (" ".join(feed.topics), FEED_POINTS),
+        (feed.subtitle, SUBTITLE_POINTS),
+    ]
+    fields += [(title, POST_TITLE_POINTS) for title, _ in feed.posts]
+    for text, value in fields:
+        for word in set(words(text)):
+            found[word] += value
+    for _, description in feed.posts:
+        found.update(words(description))
+    return found
+
+
+def level(score: int) -> int:
+    """The list a feed with `score` points goes in: 0 for 1 point, 1 for 2-3, ... 4 for 16+."""
+    return min(score.bit_length(), len(LEVELS)) - 1
 
 
 def read_feeds(previews: Path, posts: Path, limit: int | None = None) -> list[Feed]:
@@ -105,11 +141,17 @@ def read_feeds(previews: Path, posts: Path, limit: int | None = None) -> list[Fe
         if not items:
             continue
         preview = json.loads(path.read_text(encoding="utf-8"))
-        about = [preview.get("title"), preview.get("subtitle"), urlsplit(preview["url"]).hostname]
-        about += preview.get("topics") or []
-        text = [t for item in items for t in (item.get("title"), item.get("description"))]
-        last = preview.get("last") or ""
-        feeds.append(Feed(path.stem, last, [t for t in about if t], [t for t in text if t]))
+        feeds.append(
+            Feed(
+                sha=path.stem,
+                last=preview.get("last") or "",
+                title=preview.get("title") or "",
+                subtitle=preview.get("subtitle") or "",
+                host=urlsplit(preview["url"]).hostname or "",
+                topics=[t for t in preview.get("topics") or [] if isinstance(t, str)],
+                posts=[(_text(i.get("title")), _text(i.get("description"))) for i in items],
+            )
+        )
         if limit is not None and len(feeds) == limit:
             break
     return feeds
@@ -118,18 +160,15 @@ def read_feeds(previews: Path, posts: Path, limit: int | None = None) -> list[Fe
 def build(feeds: Iterable[Feed], directory: Path) -> tuple[int, int, int]:
     """Write the index of `feeds` into `directory`: (feeds, words, words shards)."""
     ordered = sorted(feeds, key=lambda f: (f.last, f.sha), reverse=True)
-    postings: dict[str, tuple[list[int], list[int]]] = {}
+    postings: dict[str, list[list[int]]] = {}
     for doc_id, feed in enumerate(ordered):
-        about = {w for t in feed.about for w in words(t)}
-        for word in about:
-            postings.setdefault(word, ([], []))[0].append(doc_id)
-        for word in {w for t in feed.posts for w in words(t)} - about:
-            postings.setdefault(word, ([], []))[1].append(doc_id)
+        for word, score in points(feed).items():
+            postings.setdefault(word, [[] for _ in LEVELS])[level(score)].append(doc_id)
 
     (directory / "words").mkdir(parents=True, exist_ok=True)
     (directory / "ids").mkdir(exist_ok=True)
     firsts: list[str] = []
-    encoded = {word: [_deltas(about), _deltas(more)] for word, (about, more) in postings.items()}
+    encoded = {word: _trimmed([_deltas(ids) for ids in lists]) for word, lists in postings.items()}
     for n, shard in enumerate(_shards(encoded)):
         firsts.append(next(iter(shard)))
         _write(directory / "words" / f"{n}.json", shard)
@@ -165,14 +204,12 @@ def search(directory: Path, query: str) -> list[str]:
     score: dict[int, float] = {}  # id -> the weight of the query words the feed has
     for word in set(words(query)):
         n = bisect.bisect_right(firsts, _order(word), key=_order) - 1
-        tiers = _read(directory / "words" / f"{n}.json").get(word, [[], []]) if n >= 0 else [[], []]
-        strong, weak = (list(itertools.accumulate(gaps)) for gaps in tiers)
-        rarity = weight(total, len(strong) + len(weak))
-        for doc_id, tier in itertools.chain(
-            ((i, 1.0) for i in strong), ((i, MENTION_WEIGHT) for i in weak)
-        ):
+        lists = _read(directory / "words" / f"{n}.json").get(word, []) if n >= 0 else []
+        found = {i: WEIGHTS[k] for k, gaps in enumerate(lists) for i in itertools.accumulate(gaps)}
+        rarity = weight(total, len(found))
+        for doc_id, tier in found.items():
             score[doc_id] = score.get(doc_id, 0.0) + rarity * tier
-        ids = set(strong + weak) if ids is None else ids & set(strong + weak)
+        ids = set(found) if ids is None else ids & set(found)
     shas: list[str] = []
     for doc_id in sorted(ids or (), key=lambda i: (-score.get(i, 0.0), i)):
         chunk = _read(directory / "ids" / f"{doc_id // IDS_PER_FILE}.json")
@@ -189,6 +226,20 @@ def weight(feeds: int, with_word: int) -> float:
 def _deltas(ids: list[int]) -> list[int]:
     """Ascending ids as the first id, then the gaps between neighbours."""
     return [b - a for a, b in zip([0, *ids], ids, strict=False)]
+
+
+def _text(value: object) -> str:
+    """A post's title or description: a string, or a list of strings (older files)."""
+    if isinstance(value, list):
+        return " ".join(v for v in value if isinstance(v, str))
+    return value if isinstance(value, str) else ""
+
+
+def _trimmed(lists: list[list[int]]) -> list[list[int]]:
+    """Without the empty lists at the end."""
+    while lists and not lists[-1]:
+        lists = lists[:-1]
+    return lists
 
 
 def _order(word: str) -> bytes:

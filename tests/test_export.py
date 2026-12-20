@@ -1039,3 +1039,13 @@ def test_topic_order_reads_the_posts_branch(tmp_path: Path) -> None:
     write_with_posts(out, posts, [newer, cleared])
     links = (out / "topic" / "x" / "links.txt").read_text().splitlines()
     assert links == [cleared.url, newer.url]
+
+
+def test_search_box_weights_match_the_index(tmp_path: Path) -> None:
+    from indexer import search
+
+    out = tmp_path / "o"
+    write_output(out, [feed(1, "x")], top=None, generated=NOW, success_days=60, item_years=5)
+    index = (out / "docs" / "index.html").read_text()
+    weights = re.search(r"WEIGHTS = \[([^\]]*)\]", index)
+    assert weights and [float(w) for w in weights[1].split(",")] == list(search.WEIGHTS)
