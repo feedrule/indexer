@@ -43,8 +43,9 @@ A feed is listed when:
 - it was fetched and read successfully at least once in the last 6 months, and
 - its newest post is less than a year old.
 
-English feeds get up to 5 of about 6,000 topics, chosen from the text of their posts. Feeds in
-other languages get no topic yet, but you can still find them with the search box.
+English feeds get topics from the text of their recent posts: up to 3 per post, so up to 9 per
+feed, out of a few thousand. Feeds in other languages get no topic yet, but you can still find
+them with the search box.
 
 Titles and descriptions come from the feeds themselves and are not edited. Being listed means a
 feed is alive, not that anyone vouches for its content.
