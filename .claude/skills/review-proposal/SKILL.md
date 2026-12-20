@@ -25,21 +25,27 @@ answer lines only.
    Start one `proposal-reviewer` subagent per path (model: haiku, the agent's default), many in
    one message (up to 20 at a time), each with only this task: `Review the feed in <path>.`
    Each answers one line, `id: <8 hex> | reason: … | score: N`.
-   Write every answer line, as given, one per line, to
-   `review-traces/<yyyymm>-<dd-HHMMSS>.first.answers.txt`. Then:
+   Append each batch's answer lines, as given, one per line, to
+   `review-traces/<yyyymm>-<dd-HHMMSS>.first.answers.txt` as soon as the batch returns, before
+   starting the next. Then:
    `uv run indexer review-cycle FILE --apply first --answers <that file> --trailer "…"`
    (the session's commit trailers, one `--trailer` each).
 
 3. **Second step, Opus:** `uv run indexer review-cycle FILE --prepare second` prints the paths of
    three passes (folders `semi`, `full`, `rejects`; some may be empty). Start one
-   `proposal-reviewer` subagent per path **with model: opus**, gather every line of the three
-   passes into one file, `review-traces/<yyyymm>-<dd-HHMMSS>.second.answers.txt`, and run
+   `proposal-reviewer` subagent per path **with model: opus**, appending each batch's lines of
+   the three passes, as soon as it returns, to one file, `review-traces/<yyyymm>-<dd-HHMMSS>.second.answers.txt`, and run
    `--apply second --answers <it>` with the same trailers.
 
 4. **Report:** the two commit lines `--apply` printed, then
    `uv run python scripts/proposal_auc.py FILE`. Don't merge into `proposals`: that stays by hand.
 
 ## When something fails
+
+- **Resuming a pass** (after the context was compacted, or a restart): don't prepare again. The
+  answers file holds what is done. List each prepared file's id with
+  `grep -m1 '^review_id:' <file>` (that line only, never the rest of the file) and start
+  reviewers only for the files whose id is not yet in the answers file.
 
 - **A reply not in the format, or no reply:** start that path's subagent again, once. If it
   fails again, stop and tell the user; don't write a line for it yourself.
