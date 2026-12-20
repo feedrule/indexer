@@ -772,6 +772,14 @@ def test_wordpress_sample_post() -> None:
     assert rejection(row, Rules(NOW, 365)) == "sample_post"
 
 
+def test_podcasts_are_dropped() -> None:
+    row = checked("https://s.example/feed/", 3)
+    row.media_type = "podcast"
+    assert rejection(row, Rules(NOW, 365)) == "podcast"
+    row.media_type = "text"
+    assert rejection(row, Rules(NOW, 365)) is None
+
+
 def test_free_domains_are_dropped_unchecked() -> None:
     links = [feed_link("https://maps.example.tk/rss.xml"), feed_link("https://a.example/feed/")]
     assert filter_page_links("https://a.example/", links) == ["https://a.example/feed/"]

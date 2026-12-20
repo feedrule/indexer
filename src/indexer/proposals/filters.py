@@ -6,6 +6,8 @@ are in feed_links.py).
     inactive     no item from the last `active_days` days
     not_english  English is not the only language detected on its items
     untitled     the feed has no title
+    podcast      at least half its items carry audio (check.feed's media_type): Podcast Index
+                 already covers podcasts
     keyword      an excluded keyword (`[commoncrawl] exclude_keywords`) in its title, or 3 in its
                  subtitle and posts
     business     its title or description names a business or an organisation (_BUSINESS:
@@ -51,6 +53,7 @@ type Reason = Literal[
     "inactive",
     "not_english",
     "untitled",
+    "podcast",
     "keyword",
     "business",
     "job_board",
@@ -104,6 +107,8 @@ def rejection(row: CheckRow, rules: Rules) -> Reason | None:
         return "not_english"
     if not row.title:
         return "untitled"
+    if row.media_type == "podcast":
+        return "podcast"
     if _has_keyword(row, rules.keywords):
         return "keyword"
     if _BUSINESS.search(f"{row.title} {row.subtitle}"):

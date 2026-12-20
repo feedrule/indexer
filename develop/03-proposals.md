@@ -18,7 +18,8 @@ fresh crawl can't tell you.
    rejected, under any URL of the same feed (see Duplicates in [Inputs](02-inputs.md)).
 4. Check the rest, one feed per site, and keep those that pass the content filters
    (`proposals/filters.py`): alive, posting recently, in English, served over https, with enough
-   real text to judge, and no signs of spam or a business site.
+   real text to judge, not a podcast (Podcast Index covers those), and no signs of spam or a
+   business site.
 5. Write the proposal and push it to its own branch.
 
 ## Where proposals live

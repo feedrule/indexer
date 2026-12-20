@@ -109,6 +109,7 @@ _WIDTH = 60  # characters per line of a post's description, for phones
 # The rules' rejection counters and how the run summary names them, in rule order.
 REJECTIONS: tuple[tuple[Reason, str], ...] = (
     ("untitled", "without a title"),
+    ("podcast", "podcasts"),
     ("keyword", "with an excluded keyword"),
     ("business", "businesses or organisations"),
     ("job_board", "job boards"),
