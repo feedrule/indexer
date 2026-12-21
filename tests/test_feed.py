@@ -7,6 +7,7 @@ from conftest import FIXTURES
 from indexer.check.feed import (
     MAX_POST_DESCRIPTION_LEN,
     MAX_POST_LINK_LEN,
+    MAX_STORED_DESCRIPTION_LEN,
     MAX_SUBTITLE_LEN,
     MAX_TEXT_LEN,
     FeedInfo,
@@ -14,6 +15,8 @@ from indexer.check.feed import (
     clean_url,
     parse_date,
     parse_feed,
+    read_stored_post,
+    stored_post,
 )
 from indexer.errors import CheckError, ErrorCode
 
@@ -329,6 +332,10 @@ def test_recent_posts_have_a_title_and_the_start_of_the_description() -> None:
     long = f'<rss version="2.0"><channel>{item}</channel></rss>'
     (post,) = parse_feed(long.encode()).recent_posts
     assert post.description is not None and len(post.description) == MAX_POST_DESCRIPTION_LEN
+    # The topics read all of it; only the start is stored (and so published).
+    stored = stored_post(post)["description"]
+    assert stored == post.description[:MAX_STORED_DESCRIPTION_LEN]
+    assert read_stored_post(stored_post(post)).description == stored
 
 
 def test_script_and_style_contents_are_not_text() -> None:

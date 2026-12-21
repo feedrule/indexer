@@ -230,7 +230,7 @@ def test_topic_page_rows_open_their_posts_about_the_topic() -> None:
     details = '<details class="fposts" name="posts"><summary>Posts</summary></details>'
     # every row, "Show more"'s template included; one name: one open at a time
     assert html.count(details) == PAGE_ROWS + 1
-    assert 'POSTS = "https://p.example/posts/", EXCERPT = 1000' in html
+    assert 'POSTS = "https://p.example/posts/", EXCERPT = 500' in html
     assert "${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json" in html
     assert "post.topics.includes(TOPIC)" in html  # only the posts about the page's topic
     # preloaded once the pointer rests on a summary (or focus reaches it), fetched once per row

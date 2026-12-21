@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 import nh3
 
 MAX_SOURCE = 100_000  # characters of the feed's HTML read: the text kept is the start of it
-MAX_TEXT = 1000  # as much text as a stored description (`feed.MAX_POST_DESCRIPTION_LEN`)
+MAX_TEXT = 500  # as much text as a stored description (`feed.MAX_STORED_DESCRIPTION_LEN`)
 MAX_IMAGES = 3
 # Longer HTML (characters, so every script counts alike) is not kept at all: real posts stay well
 # under it; markup that carries no text (thousands of empty links, unclosed tags, a URL of

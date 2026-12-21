@@ -49,7 +49,8 @@ MAX_ITEM_TAGS = 50  # categories kept per item (topics ignore an item with more 
 MAX_TAG_LEN = 100
 MAX_RECENT_POSTS = 3  # the most recent items, for reviewing proposals (not stored)
 MAX_POST_LINK_LEN = 600
-MAX_POST_DESCRIPTION_LEN = 1000
+MAX_POST_DESCRIPTION_LEN = 1000  # read per post, for the topics
+MAX_STORED_DESCRIPTION_LEN = 500  # stored and published per post: a preview, not a copy
 AUDIO_EXTENSIONS = (".mp3", ".m4a", ".aac", ".ogg", ".oga", ".opus", ".wav", ".flac")
 VIDEO_EXTENSIONS = (".mp4", ".m4v", ".webm", ".mov", ".mkv")
 _TAG = re.compile(r"<[^>]*>")
@@ -103,8 +104,11 @@ STORED_POST_FIELDS = ("link", "title", "description", "date")
 
 
 def stored_post(post: RecentPost) -> dict[str, Any]:
-    """A recent post as health_checks.recent_posts stores it."""
+    """A recent post as health_checks.recent_posts stores it: its description cut to
+    MAX_STORED_DESCRIPTION_LEN (the topics read more, before it is stored)."""
     stored: dict[str, Any] = {k: getattr(post, k) for k in STORED_POST_FIELDS}
+    if post.description:
+        stored["description"] = post.description[:MAX_STORED_DESCRIPTION_LEN].rstrip()
     if post.topics is not None:
         stored["topics"] = list(post.topics)
     if post.description_html is not None:

@@ -42,7 +42,7 @@ per feed at `data/posts/<h:2>/<h>.json`, holding the latest posts seen:
 
 - `url`: the feed URL.
 - `posts`: up to 3 of its most recent posts, newest first, each with `link`, `title`,
-  `description` (the start of the post) and `date` (`YYYY-MM-DD`, UTC). Any of them may be `null`.
+  `description` (the start of the post, at most 500 characters) and `date` (`YYYY-MM-DD`, UTC). Any of them may be `null`.
   - `topics`: the post's own topic names, at most 3, the main one first. Empty if it has none or is
     not in English. Missing from files written before December 2026 and not updated since: the
     post's topics are unknown.

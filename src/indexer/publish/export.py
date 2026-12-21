@@ -36,6 +36,7 @@ from xml.sax.saxutils import escape as xml_escape
 from xml.sax.saxutils import quoteattr
 
 from indexer.check import post_html
+from indexer.check.feed import MAX_STORED_DESCRIPTION_LEN
 from indexer.publish import site
 
 MARKER = ".indexer-output"
@@ -299,7 +300,8 @@ def _post(post: Mapping[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {
         "link": site.safe_href(link) if isinstance(link, str) else None,
         "title": text("title"),
-        "description": text("description"),
+        # Cut again: checks stored before the cut was 500 hold up to 1000 characters.
+        "description": (text("description") or "")[:MAX_STORED_DESCRIPTION_LEN].rstrip() or None,
         "date": day if isinstance(day, str) and DAY.fullmatch(day) else None,
     }
     if isinstance(topics, list):
