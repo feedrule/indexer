@@ -44,7 +44,8 @@ scheme, credential and port rules.
   migration. It never looks at posts: the same blog on two domains is not caught, and nothing
   already in the table is removed.
 - **Exclusions.** Feeds on the registrable domains in `data/excluded-domains.txt` (and their
-  subdomains) are never loaded or proposed.
+  subdomains) are never loaded, proposed or checked, not even from a URL file like
+  `data/recheck.txt`.
 - **Failures.** A source that fails (file gone, malformed) is skipped and reported, and the
   others still load. In GitHub Actions a skipped source is a warning annotation on the run; the
   command fails only if no source could be read.

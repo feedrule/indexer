@@ -11,13 +11,29 @@ from indexer.check.runner import CheckRow
 from indexer.cli import parser
 from indexer.cli.cleanup import render_report
 from indexer.cli.load_inputs import print_failures, sources_exit_code
-from indexer.cli.run import log_failure
+from indexer.cli.run import log_failure, skip_excluded
 from indexer.db.database import DatabaseSize
 
 
 def test_run_from_file() -> None:
     args = parser().parse_args(["run", "data/urls.txt"])
     assert str(args.file) == "data/urls.txt" and not args.from_inputs
+
+
+def test_run_skips_excluded_domains() -> None:
+    assert parser().parse_args(["run", "x.txt"]).sources == Path("data/sources.toml")
+    urls = [
+        "https://removed.example/feed.xml",
+        "https://www.youtube.com/feeds/videos.xml?channel_id=x",
+        "https://notremoved.example/feed",  # another domain, not a subdomain
+        "https://blog.example/rss",
+    ]
+    exclude = frozenset({"removed.example", "youtube.com"})
+    assert skip_excluded(urls, exclude) == (
+        ["https://notremoved.example/feed", "https://blog.example/rss"],
+        2,
+    )
+    assert skip_excluded(urls, frozenset()) == (urls, 0)
 
 
 def test_run_from_inputs_defaults() -> None:

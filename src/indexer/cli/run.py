@@ -1,4 +1,8 @@
-"""indexer run: check a URL file, or the most outdated inputs, and record one row per URL."""
+"""indexer run: check a URL file, or the most outdated inputs, and record one row per URL.
+
+URLs on an excluded domain (excluded-domains.txt, next to --sources) are skipped either way: a
+URL file (recheck.txt, urls.txt) is not filtered by the input load, and an input stays in the
+table until undo deletes it, so neither may bring back a feed whose domain was excluded."""
 
 import argparse
 import logging
@@ -6,10 +10,18 @@ import random
 import sys
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from indexer.check.runner import CheckRow, Previous, run_checks
-from indexer.cli.common import add_database_url, database, language_model, topic_model
+from indexer.cli.common import (
+    add_database_url,
+    database,
+    language_model,
+    sources_config,
+    topic_model,
+)
 from indexer.net.fetch import FetchConfig, open_fetcher
+from indexer.net.urls import drop_excluded
 from indexer.net.validate import read_url_file
 
 NAME = "run"
@@ -45,6 +57,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help="with --from-inputs, send a feed's ETag and Last-Modified back (a 304 means unchanged)"
         " unless it was last parsed more than this many days ago; 0 never does (default 30)",
     )
+    parser.add_argument(
+        "--sources",
+        type=Path,
+        default=Path("data/sources.toml"),
+        help="its excluded-domains.txt: URLs to skip (default data/sources.toml)",
+    )
     parser.add_argument("--concurrency", type=int, default=20, help="fetches at once (default 20)")
     parser.add_argument("--per-host", type=int, default=2, help="fetches per host (default 2)")
     parser.add_argument("--deadline", type=float, default=7.0, help="seconds per fetch (default 7)")
@@ -62,6 +80,8 @@ async def run(args: argparse.Namespace) -> int:
             " not negative",
             file=sys.stderr,
         )
+        return 2
+    if (sources := sources_config(args.sources)) is None:
         return 2
     if (languages := language_model()) is None or (model := topic_model()) is None:
         return 2
@@ -83,6 +103,12 @@ async def run(args: argparse.Namespace) -> int:
                 previous = await db.previous_checks(urls, args.refresh_days)
         else:
             urls = read_url_file(args.file)
+        urls, skipped = skip_excluded(urls, sources.exclude_domains)
+        if skipped:
+            print(f"skipped {skipped} URLs on excluded domains")
+        if not urls:
+            print("nothing to check")
+            return 0
         # Checks start in this order: shuffled, so a file's or a batch's runs of URLs on one
         # host (which wait on --per-host) are spread across the run.
         random.shuffle(urls)
@@ -124,6 +150,13 @@ async def run(args: argparse.Namespace) -> int:
         print(f"  {failed_writes} results could not be stored", file=sys.stderr)
         return 1
     return 0
+
+
+def skip_excluded(urls: list[str], exclude: frozenset[str]) -> tuple[list[str], int]:
+    """The URLs not on an excluded domain (or its subdomains), in order, and how many were
+    skipped."""
+    kept, skipped = drop_excluded([(u, urlsplit(u).hostname or "") for u in urls], exclude)
+    return [u for u, _ in kept], skipped
 
 
 def log_failure(row: CheckRow) -> None:
