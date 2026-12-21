@@ -43,7 +43,8 @@ const Posts = (() => {
     const img = el("img");
     img.alt = node.getAttribute("alt") || "";
     img.loading = "lazy";
-    img.referrerPolicy = "no-referrer";
+    // The browser's default referrer (this site's origin, never the page or the query): the
+    // image's site sees where it is shown, and its hotlink protection applies.
     img.addEventListener("error", () => img.remove());  // gone or refused (hotlinking)
     img.src = src;
     return img;

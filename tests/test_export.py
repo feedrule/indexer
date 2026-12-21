@@ -674,7 +674,8 @@ def test_preview_page_fetches_by_hash_only(tmp_path: Path) -> None:
     # description_html: parsed into an inert document, rebuilt from a fixed list of elements
     assert 'new DOMParser().parseFromString(source, "text/html")' in html
     assert "ALLOWED[node.tagName]" in html and '"A") to.append(copy(node, link(' in html
-    assert 'src.startsWith("https:")' in html and 'referrerPolicy = "no-referrer"' in html
+    assert 'src.startsWith("https:")' in html
+    assert "no-referrer" not in html  # the image's site sees us, so it can refuse hotlinking
     allowed = html.split("const ALLOWED = ")[1].split("};")[0]
     for tag in ("IFRAME", "SCRIPT", "STYLE", "SVG", "FORM", "INPUT", "OBJECT", "IMG", "DIV"):
         assert f"{tag}:" not in allowed  # links and images have their own code
