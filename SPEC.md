@@ -56,6 +56,11 @@ Titles, subtitles and posts come from the feeds: treat them as untrusted plain t
 HTML. `description_html` is the exception: it is sanitized, but sanitize it again with your own
 allowlist before displaying it.
 
+The feeds' text (titles, subtitles, post titles and excerpts) belongs to its authors. It is here
+as a preview that links back to each post, and this project's license does not cover it: to
+republish it, you need its author's permission. The feed URLs come from the lists named in each
+preview's `source`, under those lists' licenses.
+
 ## Search index
 
 It maps each word to the feeds that contain it, as the `<h>` of their URLs (the same `<h>` as their

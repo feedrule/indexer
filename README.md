@@ -99,6 +99,8 @@ Setup, commands, the workflows, the data model and the security model are in
 
 The code is MIT, see [LICENSE](LICENSE). Each feed URL comes from one of the sources listed on the
 [site's home page](https://feedrule.github.io/indexer/#sources), under that source's license.
+The feeds' titles, descriptions and post excerpts belong to their authors: they are previews that
+link back to each post, and the MIT license does not cover them.
 
 Topics are chosen with the MiniLM sentence model (all-MiniLM-L6-v2, Apache-2.0). Languages are
 detected with fastText's language identification model (lid.176, by Facebook AI Research,
