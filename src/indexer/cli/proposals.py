@@ -41,7 +41,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         "--config",
         type=Path,
         default=Path("data/sources.toml"),
-        help="for [exclude] domains and the [licenses] ranking (default data/sources.toml)",
+        help="the [licenses] ranking, excluded-domains.txt beside it (default data/sources.toml)",
     )
     parser.add_argument(
         "--years-ago", type=int, default=5, help="age of the crawl to sample (default 5)"

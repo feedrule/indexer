@@ -93,7 +93,7 @@ _SEO_FOOTER = re.compile(r"appeared\s+first\s+on|first\s+appeared\s+on", re.IGNO
 class Rules:
     now: datetime
     active_days: int  # the newest item must be at most this old
-    exclude: frozenset[str] = frozenset()  # excluded domains (`[exclude] domains`)
+    exclude: frozenset[str] = frozenset()  # excluded domains (data/excluded-domains.txt)
     keywords: frozenset[str] = frozenset()  # excluded title words, lower case
 
 

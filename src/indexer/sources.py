@@ -12,7 +12,8 @@ defusedxml (OPML), as plain lines, or as proposal files (YAML, read with yaml.sa
 feeds marked `accept: true` count).
 
 collect_inputs() turns the downloaded lists into rows for the `inputs` table: every valid URL
-(the same scheme, credential and port rules as a check), minus excluded domains, each credited
+(the same scheme, credential and port rules as a check), minus the excluded domains (the
+registrable domains listed in excluded-domains.txt, next to the config file), each credited
 to the most permissive source it was found in (by the [licenses] ranking; on a tie, the source
 listed first in the config). skip_known() then leaves out the new URLs of feeds we already have
 under another URL.
@@ -33,11 +34,15 @@ import yaml
 from defusedxml import DefusedXmlException
 from defusedxml import ElementTree as SafeET
 
+from indexer.net.domains import registrable_domain
 from indexer.net.urls import KnownFeeds, drop_excluded, valid_urls
 
 type Fetch = Callable[[str], Awaitable[bytes]]
 _XML_URL_ATTR = re.compile(rb"""\bxmlUrl\s*=\s*(?:"([^"<]*)"|'([^'<]*)')""")
 Format = Literal["opml", "lines", "proposals"]
+# Next to the config file: one registrable domain per line, `#` starts a comment. Feeds on these
+# domains and their subdomains are never loaded or proposed.
+EXCLUDED_DOMAINS = "excluded-domains.txt"
 FORMATS: tuple[Format, ...] = ("opml", "lines", "proposals")
 
 
@@ -67,7 +72,7 @@ class SourcesConfig:
     # SPDX id -> tier; a lower tier is more permissive. Every source's license is listed.
     license_tiers: Mapping[str, int] = field(default_factory=dict)
     base_dir: Path = Path()  # the config file's directory; `files` are relative to it
-    # Registrable domains whose feeds are never loaded (e.g. youtube.com, reddit.com).
+    # Registrable domains whose feeds are never loaded (EXCLUDED_DOMAINS).
     exclude_domains: frozenset[str] = frozenset()
     # [commoncrawl] exclude_keywords: whole words (lower case) that keep proposals from proposing
     # a feed with them in its title. Common Crawl only; the lists are not filtered.
@@ -86,7 +91,7 @@ class InputsResult:
     rows: list[InputRow]
     found: Counter[str] = field(default_factory=Counter)  # valid unique URLs per source
     invalid: Counter[str] = field(default_factory=Counter)
-    excluded: Counter[str] = field(default_factory=Counter)  # dropped by [exclude] domains
+    excluded: Counter[str] = field(default_factory=Counter)  # dropped by the excluded domains
     attributed: Counter[str] = field(default_factory=Counter)  # rows credited to each source
 
 
@@ -133,10 +138,8 @@ def load_config(path: Path) -> SourcesConfig:
     if len({s.name for s in sources}) != len(sources):
         raise SourceError(f"{path}: source names must be unique")
     tiers = _license_tiers(data.get("licenses"), path)
-    exclude = data.get("exclude", {})
-    domains = exclude.get("domains", []) if isinstance(exclude, dict) else None
-    if not isinstance(domains, list) or not all(isinstance(d, str) and d for d in domains):
-        raise SourceError(f"{path}: [exclude] domains must be a list of domain names")
+    if "exclude" in data:
+        raise SourceError(f"{path}: [exclude] domains moved to {EXCLUDED_DOMAINS}")
     commoncrawl = data.get("commoncrawl", {})
     keywords = commoncrawl.get("exclude_keywords", []) if isinstance(commoncrawl, dict) else None
     if not isinstance(keywords, list) or not all(
@@ -150,9 +153,29 @@ def load_config(path: Path) -> SourcesConfig:
         tuple(sources),
         tiers,
         path.parent,
-        frozenset(d.strip().lower().rstrip(".") for d in domains),
+        _excluded_domains(path.parent / EXCLUDED_DOMAINS),
         frozenset(k.strip().lower() for k in keywords),
     )
+
+
+def _excluded_domains(path: Path) -> frozenset[str]:
+    """The domains in an EXCLUDED_DOMAINS file (none if it is missing). Each must be a registrable
+    domain: a subdomain would never match, since URLs are compared by their registrable domain."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return frozenset()
+    except OSError as exc:
+        raise SourceError(f"{path}: {exc}") from exc
+    domains = set()
+    for n, line in enumerate(text.splitlines(), 1):
+        domain = line.partition("#")[0].strip().lower().rstrip(".")
+        if not domain:
+            continue
+        if registrable_domain(domain) != domain:
+            raise SourceError(f"{path}:{n}: not a registrable domain: {domain}")
+        domains.add(domain)
+    return frozenset(domains)
 
 
 def extract_urls(body: bytes, fmt: Format) -> list[str]:

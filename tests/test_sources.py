@@ -6,6 +6,7 @@ import pytest
 
 from indexer.net.urls import KnownFeeds, valid_urls
 from indexer.sources import (
+    EXCLUDED_DOMAINS,
     InputRow,
     Source,
     SourceError,
@@ -116,8 +117,7 @@ def test_load_config(tmp_path: Path) -> None:
         ('ranking = [["CC0-1.0"], ["MIT", "ISC"]]', 'ranking = [["MIT"], ["MIT"]]', "twice"),
         ('ranking = [["CC0-1.0"], ["MIT", "ISC"]]', 'ranking = ["MIT"]', "lists of strings"),
         ('ranking = [["CC0-1.0"], ["MIT", "ISC"]]', "", "ranking"),
-        ("[[source]]", '[exclude]\ndomains = "youtube.com"\n\n[[source]]', "exclude"),
-        ("[[source]]", "[exclude]\ndomains = [1]\n\n[[source]]", "exclude"),
+        ("[[source]]", '[exclude]\ndomains = ["youtube.com"]\n\n[[source]]', "moved"),
     ],
 )
 def test_bad_config(tmp_path: Path, old: str, new: str, message: str) -> None:
@@ -375,8 +375,14 @@ def test_repo_config_excludes_adult_keywords() -> None:
 
 
 def test_exclude_domains_loaded(tmp_path: Path) -> None:
-    text = GOOD.replace("[[source]]", '[exclude]\ndomains = ["YouTube.com."]\n\n[[source]]', 1)
-    assert load_config(write(tmp_path, text)).exclude_domains == {"youtube.com"}
+    assert load_config(write(tmp_path, GOOD)).exclude_domains == frozenset()  # no file
+    (tmp_path / EXCLUDED_DOMAINS).write_text(
+        "# platforms\nYouTube.com.  # channels\n\nreddit.com\n"
+    )
+    assert load_config(write(tmp_path, GOOD)).exclude_domains == {"youtube.com", "reddit.com"}
+    (tmp_path / EXCLUDED_DOMAINS).write_text("reddit.com\nsomeone.substack.com\n")
+    with pytest.raises(SourceError, match=":2: not a registrable domain"):
+        load_config(write(tmp_path, GOOD))
 
 
 def test_skip_known_keeps_one_url_per_feed() -> None:
