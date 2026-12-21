@@ -91,6 +91,12 @@ const Posts = (() => {
         p.append(mark(cut(text, excerpt)));
         item.append(p);
       }
+      // the rest of the post is on the author's site: a link to it, by its domain
+      const page = href(post.link);
+      if (page) {
+        const more = link(page, `Continue reading on ${new URL(page).hostname.replace(/^www\./, "")} →`, "pmore");
+        item.append(more);
+      }
       extra(post, item);
       out.append(item);
     }

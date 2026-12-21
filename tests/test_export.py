@@ -1090,3 +1090,14 @@ def test_search_box_weights_match_the_index(tmp_path: Path) -> None:
     index = (out / "docs" / "index.html").read_text()
     weights = re.search(r"WEIGHTS = \[([^\]]*)\]", index)
     assert weights and [float(w) for w in weights[1].split(",")] == list(search.WEIGHTS)
+
+
+def test_old_description_html_is_cut_to_the_current_length() -> None:
+    from indexer.check.post_html import MAX_TEXT
+    from indexer.publish.export import _post
+
+    # a row checked before the 500-character cap: 1,000 characters of text
+    old = "<p>" + "word " * 200 + "</p>"
+    rich = _post({"link": "https://x.example/p", "description_html": old})["description_html"]
+    text = rich.removeprefix("<p>").removesuffix("</p>")
+    assert text.endswith("…") and len(text) <= MAX_TEXT + 1

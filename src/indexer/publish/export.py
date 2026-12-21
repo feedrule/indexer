@@ -306,8 +306,12 @@ def _post(post: Mapping[str, Any]) -> dict[str, Any]:
     }
     if isinstance(topics, list):
         out["topics"] = _safe_topics(t for t in topics if isinstance(t, str))
-    if isinstance(rich := post.get("description_html"), str) and (rich := post_html.clean(rich)):
-        out["description_html"] = rich  # cleaned again: the database is not trusted either
+    # Cleaned and cut again: the database is not trusted either, and rows checked before the
+    # 500-character cap hold up to 1,000 characters of text.
+    if isinstance(rich := post.get("description_html"), str) and (
+        rich := post_html.description_html(rich, None)
+    ):
+        out["description_html"] = rich
     return out
 
 
