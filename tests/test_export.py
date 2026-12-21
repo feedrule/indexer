@@ -208,7 +208,11 @@ def test_topic_rows_link_the_newsletter_page() -> None:
     assert '<a class="title" href="https://f1.example/" rel="nofollow">T</a>' in html
     # one cell per feed: the domain under the title; the date; at the bottom, Site, Feed, Preview
     # and Newsletter on one line with Posts; links repeated for every feed are nofollow
-    assert '>T</a>\n<span class="meta host">f1.example</span>\n' in html
+    # the domain, then Report (the report page: removal requests and problems)
+    assert (
+        '>T</a>\n<span class="meta host"><span class="hostname">f1.example</span>'
+        f' · <a class="report" href="../../report/?sha={digest}" rel="nofollow">Report</a></span>\n'
+    ) in html
     assert (
         '<span class="meta links">'
         '<a class="site" href="https://f1.example/" rel="nofollow">Site</a>'
@@ -328,6 +332,7 @@ def test_write_output(tmp_path: Path) -> None:
         "newsletter",
         "og.png",
         "preview",
+        "report",
         "review",
         "sitemap.xml",
         "style.css",
@@ -714,6 +719,42 @@ def test_newsletter_page_says_who_runs_the_digest(tmp_path: Path) -> None:
     # every Newsletter link and the search results' icon lead here, never straight to the form
     index = (out / "docs" / "index.html").read_text()
     assert "digest.href = `newsletter/?sha=${sha}`" in index and "feedrule.com/?feed" not in index
+
+
+def test_report_page_offers_email_and_a_github_issue(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    write_output(
+        out,
+        [feed(1, "x")],
+        top=1,
+        generated=NOW,
+        success_days=180,
+        item_years=5,
+        site_url=SITE,
+        data_url=DATA,
+        posts_url="https://p.example/posts/",
+    )
+    html = (out / "docs" / "report" / "index.html").read_text()
+    assert '<meta name="robots" content="noindex">' in html
+    assert f'<link rel="canonical" href="{SITE}report/">' in html
+    assert "report" not in (out / "docs" / "sitemap.xml").read_text()
+    assert "/^[0-9a-f]{64}$/.test(sha)" in html  # the feed: a SHA-256, so only listed feeds
+    assert f'DATA = "{DATA}", EMAIL = "support@feedrule.com"' in html
+    assert 'ISSUE = "https://github.com/feedrule/indexer/issues/new"' in html
+    # both prefilled with the feed's URL, each value encoded on its own
+    assert "mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}" in html
+    assert "?template=report.yml&title=${encodeURIComponent(subject)}" in html
+    assert "&feed=${encodeURIComponent(url.href)}" in html
+    assert "If it's your feed, we'll remove it." in html
+    assert 'actions.append(issue, " ", mail, " ", back)' in html  # the issue first
+    assert 'href="mailto:support@feedrule.com"' in html  # without JavaScript too
+    for unsafe in ("innerHTML", "insertAdjacentHTML", "outerHTML", "document.write", "setHTML"):
+        assert unsafe not in html
+    # the preview page and the search results link it next to the feed's domain
+    index = (out / "docs" / "index.html").read_text()
+    assert "report.href = `report/?sha=${sha}`" in index
+    preview = (out / "docs" / "preview" / "index.html").read_text()
+    assert "report.href = `../report/?sha=${sha}`" in preview
 
 
 def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None:

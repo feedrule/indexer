@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block body %}
+<nav class="crumbs"><a href="../">All topics</a> / Report</nav>
+<article class="pv nl" id="report">
+<h1 id="title">Report a feed</h1>
+<p id="status" class="lead">Loading…</p>
+<noscript><p class="lead">This page needs JavaScript to load the feed. You can still write to
+<a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p></noscript>
+</article>
+<script>
+// Behind each feed's Report link: how to report it or ask for its removal, by email or with a
+// GitHub issue (the report.yml form), both prefilled with the feed's URL. ?sha=<SHA-256 of the
+// feed's URL, 64 hex> names the feed's preview (output branch), so only listed feeds get a page.
+// The preview is untrusted: its text only goes in through textContent, and the links are built
+// from its http(s) URL, encoded as one query value.
+(() => {
+  const DATA = {{ data_url|tojson }}, EMAIL = {{ support_email|tojson }}, ISSUE = {{ issue_url|tojson }};
+  const sha = new URLSearchParams(location.search).get("sha") || "";
+  const page = document.getElementById("report"), status = document.getElementById("status");
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const http = (url) => {
+    try { return ["http:", "https:"].includes(new URL(url).protocol) ? new URL(url) : null; } catch { return null; }
+  };
+
+  const show = (feed, url) => {
+    const title = String(feed.title ?? "").replace(/\s+/g, " ").trim() || url.hostname;
+    document.title = `Report ${title}`;
+    document.getElementById("title").textContent = `Report ${title}`;
+    status.remove();
+    page.append(
+      el("p", "host", url.href),
+      el("p", "lead", "Something wrong with this listing? Tell us: for example, it's your feed and "
+        + "you'd like it removed, its topics are wrong, it's spam or "
+        + "reposted content, or it's broken."),
+      el("p", null, "If it's your feed, we'll remove it."));
+    const subject = `Report: ${url.href}`;
+    const body = `Feed: ${url.href}\n\nWhat's wrong (for example: it's my feed and I'd like it removed, `
+      + "wrong topics, spam or reposted content, broken):\n\n";
+    const actions = el("p", "actions");
+    const mail = el("a", "button ghost", `Email ${EMAIL}`);
+    mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const issue = el("a", "button", "Open a GitHub issue");
+    issue.href = `${ISSUE}?template=report.yml&title=${encodeURIComponent(subject)}`
+      + `&feed=${encodeURIComponent(url.href)}`;
+    issue.rel = "nofollow noopener";
+    // back to wherever the reader came from on this site; the home page when they came from elsewhere
+    const back = el("a", "button ghost", "Back");
+    back.href = "../";
+    back.addEventListener("click", (event) => {
+      if (!document.referrer.startsWith(location.origin + "/")) return;
+      event.preventDefault();
+      history.back();
+    });
+    actions.append(issue, " ", mail, " ", back);
+    page.append(actions);
+  };
+
+  if (!/^[0-9a-f]{64}$/.test(sha)) {
+    status.textContent = "This link doesn't name a feed.";
+    return;
+  }
+  fetch(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`)
+    .then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then((feed) => {
+      const url = feed && http(feed.url);
+      if (!url) status.textContent = "This feed is not listed any more.";
+      else show(feed, url);
+    })
+    .catch(() => { status.textContent = "The page could not be loaded. Try again later."; });
+})();
+</script>
+{% endblock %}

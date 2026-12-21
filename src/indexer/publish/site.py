@@ -1,18 +1,20 @@
-"""The published website: static HTML pages in output/docs/, served by GitHub Pages from the
-output branch's /docs folder. An index of the topics, one page per topic (its most recently
-active feeds), one preview page (preview/?sha=<SHA-256 of a feed URL>: a script fetches that
-feed's preview and posts files and shows them), one newsletter page (newsletter/?sha=...: who
-runs the email digest, before feedrule.com's form), one review page (review/?p=<yyyymmdd-HHMMSS>:
-a script lists the open proposal branches, loads a proposal file and lets the operator decide
-feed by feed, then downloads the edited file), a stylesheet, feedrule.com's icon, a sitemap
-and .nojekyll. The data files (links.txt, OPML, previews) stay outside docs/ and are linked on
-raw.githubusercontent.com, so they don't count toward the Pages size limit.
+"""The published website: static HTML pages in output/docs/, served by GitHub Pages from the output
+branch's /docs folder. An index of the topics, one page per topic (its most recently active
+feeds), one preview page (preview/?sha=<SHA-256 of a feed URL>: a script fetches that feed's
+preview and posts files and shows them), one newsletter page (newsletter/?sha=...: who runs the
+email digest, before feedrule.com's form), one report page (report/?sha=...: how to report a
+feed or ask for its removal, by email or a GitHub issue), one review page
+(review/?p=<yyyymmdd-HHMMSS>: a script lists the open proposal branches, loads a proposal file
+and lets the operator decide feed by feed, then downloads the edited file), a stylesheet,
+feedrule.com's icon, a sitemap and .nojekyll. The data files (links.txt, OPML, previews) stay
+outside docs/ and are linked on raw.githubusercontent.com, so they don't count toward the Pages
+size limit.
 
 The pages are Jinja templates (publish/templates/) with autoescaping on, so every value from
 a feed is escaped unless marked safe (nothing is). Escaping does not make a URL safe, so a link
 is only written for an http(s) URL (`safe_href`: a feed's site URL could be `javascript:`).
 Links repeated for every feed (the feed, its site, the email digest) are rel="nofollow". The
-preview and newsletter pages' scripts take only a 64-hex parameter, build the page with
+preview, newsletter and report pages' scripts take only a 64-hex parameter, build the page with
 textContent (never HTML) and link only http(s) URLs. The review page does the same with the
 proposal file it loads (parsed with the vendored js-yaml, JS_YAML), and edits only the file's
 accept, learn and reason lines, as `proposals.review` does.
@@ -37,7 +39,7 @@ PAGE_ROWS = 20  # feeds in a topic page's HTML (its links.txt's first); "Show mo
 # The row "Show more" copies per feed it adds: every part present, set or removed by the script.
 TEMPLATE_ROW = {
     "label": "", "subtitle": "-", "feed": "", "site": "", "host": "", "newsletter": "",
-    "preview": "", "topics": [("-", None)], "date": "-", "source": "",
+    "report": "", "preview": "", "topics": [("-", None)], "date": "-", "source": "",
 }  # fmt: skip
 UNKNOWN_SOURCE = "Unknown"  # the source selector's name for a feed not in SOURCES (or inputs)
 SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
@@ -48,6 +50,7 @@ FILTER_MATCHES = 100  # topics the filter box shows at most
 SEARCH_CARDS = 5  # matching feeds the search box shows at first, and adds per "Show more"
 FEEDRULE = "https://feedrule.com/"
 FEEDRULE_FORM = "https://feedrule.com/?feed="  # the email-digest form, prefilled with a feed
+SUPPORT_EMAIL = "support@feedrule.com"  # where the report page sends reports and removal requests
 REPO = "https://github.com/feedrule/indexer"
 FILES = files("indexer.publish")  # the templates, stylesheet and icon sit next to this module
 ICON = "feedrule.svg"
@@ -354,6 +357,32 @@ def render_newsletter_page(
     )
 
 
+def render_report_page(
+    generated: datetime,
+    *,
+    site_url: str,
+    data_url: str,
+    index_dates: Mapping[str, str] | None = None,
+) -> str:
+    """The one report page (docs/report/index.html), behind each feed's Report link: its script
+    reads ?sha=<64 hex>, fetches the feed's preview from `data_url`, and offers an email to
+    SUPPORT_EMAIL or a GitHub issue (the report.yml form), both prefilled with the feed's URL.
+    noindex and not in the sitemap."""
+    return _env.get_template("report.html").render(
+        title="Report a feed",
+        description="Report a feed listed by Feedrule Indexer, or ask for its removal.",
+        canonical=f"{site_url}report/",
+        site_url=site_url,
+        root="../",
+        generated=generated,
+        index_dates=index_dates,
+        data_url=data_url,
+        support_email=SUPPORT_EMAIL,
+        issue_url=f"{REPO}/issues/new",
+        noindex=True,
+    )
+
+
 def render_review_page(
     generated: datetime,
     *,
@@ -547,6 +576,7 @@ def _row(feed: ListedFeed, current: str, published: Mapping[str, str]) -> dict[s
         "site": site,
         "host": urlsplit(site).hostname or "",
         "newsletter": f"newsletter/?sha={url_hash(feed.url)}",
+        "report": f"report/?sha={url_hash(feed.url)}",
         "preview": f"preview/?sha={url_hash(feed.url)}",
         "topics": other_topics(feed, current, published),
         "date": feed.last_item_date.date().isoformat() if feed.last_item_date else "",

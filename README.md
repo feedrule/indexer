@@ -63,6 +63,13 @@ Open a pull request that adds the feed's URL to [`data/submissions.txt`](data/su
 one URL per line. Once it is merged, the feed is checked in one of the next runs (feeds never
 checked go first) and listed under its topics if it passes the rules above.
 
+## Report or remove a feed
+
+Something wrong with a feed, or want yours removed? Click **Report** next to the feed's domain
+(on its topic pages, in search results or on its preview), then write to
+[support@feedrule.com](mailto:support@feedrule.com) or open a GitHub issue. If it's your feed, we'll
+remove it.
+
 ## For developers
 
 Everything the site shows is in plain files you can use from your own code, with no key and no

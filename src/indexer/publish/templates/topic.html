@@ -5,7 +5,7 @@
 <tr data-source="{{ row.source }}">
 <td class="feed">
 <a class="title" href="{{ row.site }}" rel="nofollow">{{ row.label }}</a>
-<span class="meta host">{{ row.host }}</span>
+<span class="meta host"><span class="hostname">{{ row.host }}</span> · <a class="report" href="../../{{ row.report }}" rel="nofollow">Report</a></span>
 {% if row.subtitle %}
 <span class="sub">{{ row.subtitle }}</span>
 {% endif %}
@@ -83,7 +83,8 @@ with keyword filters and no account.</span></p>
     const site = http(feed.site) || `${url.protocol}//${url.host}/`;
     tr.dataset.source = feed.source?.name || UNKNOWN;
     Object.assign(at(".title"), { href: site, textContent: label });
-    at(".host").textContent = new URL(site).hostname;
+    at(".hostname").textContent = new URL(site).hostname;
+    at(".report").href = `../../report/?sha=${sha}`;
     at(".site").href = site;
     at(".rss").href = feed.url;
     at(".preview").href = `../../preview/?sha=${sha}`;

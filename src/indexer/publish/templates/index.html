@@ -211,7 +211,11 @@ async function card(id, td) {
   const title = line(feed.title) || u.hostname, subtitle = line(feed.subtitle);
   const titleLink = link(site, "", "title");
   titleLink.append(marked(title, hits(title)));
-  td.replaceChildren(titleLink, el("span", "meta host", new URL(site).hostname));
+  const host = el("span", "meta host", `${new URL(site).hostname} · `), report = el("a", "report", "Report");
+  report.href = `report/?sha=${sha}`;
+  report.rel = "nofollow";
+  host.append(report);
+  td.replaceChildren(titleLink, host);
   if (subtitle && subtitle.toLowerCase() !== title.toLowerCase()) {
     const sub = el("span", "sub"), shown = cut(subtitle, SUBTITLE);
     sub.append(marked(shown, hits(shown)));

@@ -65,7 +65,11 @@
     status.remove();
     const feedUrl = new URL(feed.url);
     const site = href(feed.site) || `${feedUrl.protocol}//${feedUrl.host}/`;
-    page.append(el("p", "host", new URL(site).hostname));
+    const host = el("p", "host", `${new URL(site).hostname} · `), report = el("a", "report", "Report");
+    report.href = `../report/?sha=${sha}`;
+    report.rel = "nofollow";
+    host.append(report);
+    page.append(host);
     const subtitle = line(feed.subtitle);
     if (subtitle && subtitle.toLowerCase() !== title.toLowerCase()) {
       const sub = el("p", "sub");
