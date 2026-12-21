@@ -11,12 +11,18 @@ schedule. A URL checked very recently is never picked again right away.
 
 ## What a check does
 
-1. Fetch the feed with the guarded fetcher, which only connects to public addresses and enforces
+1. Fetch the site's robots.txt, every time (no cache), and read it as Google does: the group for
+   `Feedrule-Indexer`, else `*`, the longest matching rule winning (protego). A missing one (4xx)
+   or one that can't be read has no rules. If it disallows the feed, the check stops there with
+   `robots_disallowed`, and publish unlists the feed while that is its latest check. If it is
+   unreachable (5xx, 429, a timeout or a network error), the check stops with that error and the
+   feed waits for its next check. Rules for other bots (GPTBot, CCBot…) don't apply to us.
+2. Fetch the feed with the guarded fetcher, which only connects to public addresses and enforces
    strict limits (see [Security model](08-security.md)).
-2. Parse it as RSS or Atom, and read the title, the site, the newest item's date and a few recent
+3. Parse it as RSS or Atom, and read the title, the site, the newest item's date and a few recent
    posts.
-3. Work out the languages and, for English feeds, the topics.
-4. Store one row in `health_checks`, with an error identifier if anything failed.
+4. Work out the languages and, for English feeds, the topics.
+5. Store one row in `health_checks`, with an error identifier if anything failed.
 
 A failure never stops the run, and each result is written as soon as it is ready, so an
 interrupted run keeps what it did.

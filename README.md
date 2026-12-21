@@ -40,8 +40,9 @@ A few popular topics: [ai](https://feedrule.github.io/indexer/topic/ai/) ·
 
 A feed is listed when:
 
-- it was fetched and read successfully at least once in the last 6 months, and
-- its newest post is less than a year old.
+- it was fetched and read successfully at least once in the last 6 months,
+- its newest post is less than a year old, and
+- its site's robots.txt lets us fetch it.
 
 English feeds get topics from the text of their recent posts: up to 3 per post, so up to 9 per
 feed, out of a few thousand. Feeds in other languages get no topic yet, but you can still find
@@ -69,6 +70,9 @@ Something wrong with a feed, or want yours removed? Click **Report** next to the
 (on its topic pages, in search results or on its preview), then write to
 [support@feedrule.com](mailto:support@feedrule.com) or open a GitHub issue. If it's your feed, we'll
 remove it.
+
+We also honor robots.txt: our user agent is `Feedrule-Indexer`, and a feed your robots.txt
+disallows (for us or for all robots) is unlisted at its next check.
 
 ## For developers
 

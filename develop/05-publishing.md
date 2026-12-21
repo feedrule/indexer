@@ -7,7 +7,8 @@ writes to two git branches. There is no server.
 ## What gets published
 
 A feed is listed when it has a recent successful check and a recent post (the exact rules are in
-the [README](../README.md#which-feeds-are-listed)). Everything below is built from the listed
+the [README](../README.md#which-feeds-are-listed)); not while its latest check found it
+disallowed by robots.txt. Everything below is built from the listed
 feeds only.
 
 - **Data files** (`indexer export`): per topic, an OPML file and a plain list of feed URLs; the

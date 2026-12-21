@@ -26,6 +26,7 @@ from indexer.check.feed import RecentPost, parse_feed
 from indexer.errors import CheckError, ErrorCode
 from indexer.net.domains import parent_domain_of
 from indexer.net.fetch import FetchResult
+from indexer.net.robots import UNREACHABLE, allows, robots_url
 from indexer.text.language import feed_languages
 
 log = logging.getLogger(__name__)
@@ -157,6 +158,17 @@ async def check_one(
     row = CheckRow(url=url, checked_at=datetime.now(UTC))
     try:
         row.parent_domain = parent_domain_of(url)
+        # The site's robots.txt first: unreachable, the feed waits for its next check (with the
+        # robots.txt fetch's error); disallowing it, the feed is not fetched.
+        # Connection: close, so the feed gets a connection of its own: its address is noted
+        # when its socket is created (a reused connection would leave ip_address empty).
+        robots = await fetcher.fetch(robots_url(url), {"Connection": "close"})
+        if robots.error in UNREACHABLE:
+            row.error, row.detail = str(robots.error), f"robots.txt: {robots.detail}"
+            return row
+        if not allows(robots.body if robots.error is None else None, url):
+            row.error = str(ErrorCode.ROBOTS_DISALLOWED)
+            return row
         conditional = previous.headers() if previous is not None else {}
         res = await fetcher.fetch(url, conditional or None)
         row.final_url = res.final_url

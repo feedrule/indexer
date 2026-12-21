@@ -275,6 +275,7 @@ async def test_listed_feeds_rules() -> None:
                 url=base + "stale-item", checked_at=now, last_item_date=old_item
             ),
             "no-success": CheckRow(url=base + "no-success", checked_at=now, error="timeout"),
+            "blocked": CheckRow(url=base + "blocked", checked_at=now, last_item_date=now),
         }
         for row in cases.values():
             await db.insert_check(run_id, row)
@@ -289,9 +290,11 @@ async def test_listed_feeds_rules() -> None:
         )
         # a later failed check: still listed, and its date is the feed's latest check
         failed = now + timedelta(minutes=1)
-        await db.insert_check(
-            await db.start_run(), CheckRow(url=base + "ok", checked_at=failed, error="timeout")
-        )
+        later = await db.start_run()
+        await db.insert_check(later, CheckRow(url=base + "ok", checked_at=failed, error="timeout"))
+        # robots.txt now disallows it: unlisted at once, despite the success
+        blocked = CheckRow(url=base + "blocked", checked_at=failed, error="robots_disallowed")
+        await db.insert_check(later, blocked)
         listed = {f.url: f for f in await db.listed_feeds(60, 5) if f.url.startswith(base)}
         assert set(listed) == {base + "ok"}
         ok = listed[base + "ok"]

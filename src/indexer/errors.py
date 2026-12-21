@@ -25,6 +25,9 @@ class ErrorCode(StrEnum):
     DECODE_ERROR = "decode_error"  # corrupt or truncated gzip/deflate stream
     NOT_A_FEED = "not_a_feed"  # parsed, but not RSS/Atom (HTML, other XML, JSON...)
     PARSE_ERROR = "parse_error"  # looks like XML but is malformed or uses DTD entities
+    # The site's robots.txt disallows fetching the feed (net.robots): not fetched, and not
+    # listed while it is the latest check's outcome.
+    ROBOTS_DISALLOWED = "robots_disallowed"
     INTERNAL_ERROR = "internal_error"  # a bug in indexer; the run continues
 
 

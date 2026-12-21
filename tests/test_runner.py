@@ -9,6 +9,7 @@ from conftest import url
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow, Previous, check_one, run_checks
+from indexer.errors import ErrorCode
 from indexer.net.domains import registrable_domain
 from indexer.net.fetch import FetchResult
 
@@ -217,6 +218,8 @@ async def test_at_most_in_flight_urls_are_checked_at_once() -> None:
             self, raw_url: str, headers: Mapping[str, str] | None = None
         ) -> FetchResult:
             nonlocal now, peak
+            if raw_url.endswith("/robots.txt"):  # before each feed: counted with it
+                return FetchResult(url=raw_url, http_status=404, error=ErrorCode.HTTP_4XX)
             now += 1
             peak = max(peak, now)
             await asyncio.sleep(0.01)
