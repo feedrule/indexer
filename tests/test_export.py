@@ -716,9 +716,14 @@ def test_newsletter_page_says_who_runs_the_digest(tmp_path: Path) -> None:
     assert "document.referrer.startsWith(location.origin" in html and "history.back()" in html
     for unsafe in ("innerHTML", "insertAdjacentHTML", "outerHTML", "document.write", "setHTML"):
         assert unsafe not in html
-    # every Newsletter link and the search results' icon lead here, never straight to the form
+    # every Newsletter link (topic, preview, search results) leads here, never to the form
     index = (out / "docs" / "index.html").read_text()
     assert "digest.href = `newsletter/?sha=${sha}`" in index and "feedrule.com/?feed" not in index
+    # search results: the topic rows' links (Site, Feed, Preview, Newsletter) and Posts, no icon
+    assert 'link(site, "Site", "site")' in index and 'el("a", "digest", "Newsletter")' in index
+    assert 'el("details", "fposts")' in index and 'details.name = "posts"' in index
+    assert "const Posts = (() => {" in index and "Posts.list(posts, { mark:" in index
+    assert "corner" not in index and "Website" not in index
 
 
 def test_report_page_offers_email_and_a_github_issue(tmp_path: Path) -> None:

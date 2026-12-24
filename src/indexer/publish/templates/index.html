@@ -17,9 +17,9 @@
 {% endfor %}
 </ul>
 </section>
-<p class="tip after"><img src="{{ icon }}" width="20" height="20" alt=""><span data-nosnippet>Follow any feed by email:
-click the icon next to it for a free digest from <a href="{{ feedrule }}">feedrule.com</a>, with
-keyword filters and no account.</span></p>
+<p class="tip after"><img src="{{ icon }}" width="20" height="20" alt=""><span data-nosnippet>Click Newsletter
+on a feed to get its new posts by email: a free digest from <a href="{{ feedrule }}">feedrule.com</a>,
+with keyword filters and no account.</span></p>
 <script type="application/json" id="topics">{{ topics|tojson }}</script>
 
 <h2 id="sources">Where the feeds come from</h2>
@@ -136,6 +136,8 @@ async function matches(query) {
   return { terms, ids };
 }
 
+// posts.js: a feed's posts as a list, as the topic and preview pages show them ("Posts" below)
+{% include "posts.js" %}
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -228,11 +230,6 @@ async function card(id, td) {
   get(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`)
     .then((stored) => { const x = postExcerpt(stored); if (x) holder.replaceWith(x); })
     .catch(() => {});
-  const meta = el("span", "meta"), preview = el("a", "preview", "Preview");
-  // the preview page highlights the query's words (?highlight=)
-  preview.href = `preview/?sha=${sha}&highlight=${encodeURIComponent(searched)}`;
-  meta.append(link(site, "Website", "site"), " · ", link(feedUrl, "Feed", "rss"), " · ", preview);
-  td.append(meta);
   if (feed.last) {
     const date = el("span", "meta", "Last indexed post: "), t = el("time", null, feed.last);
     t.dateTime = feed.last;
@@ -249,13 +246,41 @@ async function card(id, td) {
     }
     td.append(ft);
   }
-  const digest = el("a", "digest corner"), icon = el("img");
+  // The links, then the feed's posts behind "Posts", as on topic pages (one open at a time)
+  const meta = el("span", "meta links"), preview = el("a", "preview", "Preview");
+  // the preview page highlights the query's words (?highlight=)
+  preview.href = `preview/?sha=${sha}&highlight=${encodeURIComponent(searched)}`;
+  const digest = el("a", "digest", "Newsletter");
   digest.href = `newsletter/?sha=${sha}`;  // who runs it, before feedrule.com's form
   digest.rel = "nofollow";
   digest.title = "Email digest by Feedrule: get this feed's new posts by email";
-  Object.assign(icon, { src: {{ icon|tojson }}, width: 20, height: 20, alt: "Email digest by Feedrule" });
-  digest.append(icon);
-  td.append(digest);
+  meta.append(link(site, "Site", "site"), " · ", link(feedUrl, "Feed", "rss"), " · ", preview,
+    " · ", digest, " ·");
+  const details = el("details", "fposts");
+  details.name = "posts";
+  details.append(el("summary", null, "Posts"));
+  details.addEventListener("toggle", () => { if (details.open) openPosts(details, sha); });
+  td.append(meta, details);
+}
+
+// A result's posts, from its posts file (already fetched for the excerpt, so usually cached), the
+// query's words marked; a failed fetch can be retried by closing and opening again.
+async function openPosts(details, sha) {
+  details.querySelector("summary").scrollIntoView({ block: "nearest" });
+  if (details.dataset.state) return;  // loading or loaded
+  details.dataset.state = "loading";
+  const status = el("p", "muted status", "Loading…");
+  details.append(status);
+  try {
+    const stored = await get(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`);
+    const posts = Array.isArray(stored?.posts) ? stored.posts : [];
+    status.replaceWith(posts.length ? Posts.list(posts, { mark: (text) => marked(text, hits(text)) })
+      : el("p", "muted", "No recent posts."));
+    details.dataset.state = "loaded";
+  } catch {
+    status.textContent = "The posts could not be loaded. Close and open again to retry.";
+    delete details.dataset.state;
+  }
 }
 
 let ids = [], shown = 0, run = 0, timer = 0, inView = false;
