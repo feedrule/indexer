@@ -300,7 +300,7 @@ async function allFeeds(button) {
         const sha = (await get(`${SEARCH}ids/${Math.floor(list[i] / IDS_PER_FILE)}.json`))[list[i] % IDS_PER_FILE];
         if (!/^[0-9a-f]{64}$/.test(sha)) continue;
         const feed = await get(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`), url = href(feed.url);
-        if (url) feeds[i] = { url, title: line(feed.title) || new URL(url).hostname, site: href(feed.site) };
+        if (url) feeds[i] = { url, title: line(feed.title) || new URL(url).hostname, subtitle: line(feed.subtitle), site: href(feed.site) };
       } catch { /* a failed preview is left out */ }
       button.textContent = `${++done} of ${list.length}…`;
     }
@@ -321,7 +321,9 @@ const xml = (s) => s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&":
 const fileName = () => `feeds-${words(searched).join("-").slice(0, 60) || "search"}`;
 allTxt.addEventListener("click", async () => {
   const feeds = await allFeeds(allTxt);
-  download(`${fileName()}.txt`, "text/plain", feeds.map((f) => f.url).join("\n") + "\n");
+  // Each URL after its title and description as # comments (no description line if it has none).
+  download(`${fileName()}.txt`, "text/plain", feeds.map((f) =>
+    `# Title: ${f.title}\n${f.subtitle ? `# Description: ${f.subtitle}\n` : ""}${f.url}\n`).join("\n"));
 });
 allOpml.addEventListener("click", async () => {
   const feeds = await allFeeds(allOpml);
