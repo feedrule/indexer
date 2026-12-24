@@ -226,6 +226,7 @@ def test_topic_rows_link_the_newsletter_page() -> None:
     assert html.count("<td") == html.count('<td class="feed">') == 1
     assert 'Last indexed post: <time datetime="' in html
     assert 'href="https://feedrule.com/" rel' not in html
+    assert "Click Newsletter" not in html  # no promotional tip box above the feeds
 
 
 def test_topic_page_rows_open_their_posts_about_the_topic() -> None:
@@ -724,6 +725,7 @@ def test_newsletter_page_says_who_runs_the_digest(tmp_path: Path) -> None:
     assert 'el("details", "fposts")' in index and 'details.name = "posts"' in index
     assert "const Posts = (() => {" in index and "Posts.list(posts, { mark:" in index
     assert "corner" not in index and "Website" not in index
+    assert "Click Newsletter" not in index
 
 
 def test_report_page_offers_email_and_a_github_issue(tmp_path: Path) -> None:
