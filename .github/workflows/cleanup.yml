@@ -1,6 +1,7 @@
 # Daily, on Supabase: keeps each feed's latest successful check and 8 months of failed checks,
-# clears recent posts older than 3 days, then reports the database's size. Over LIMIT_MB, it opens
-# an issue with the report (unless one with the same title is open). The token stays on the
+# clears recent posts older than 3 days (posts_days when run by hand), then reports the
+# database's size. Over LIMIT_MB, it opens an issue with the report (unless one with the same
+# title is open). The token stays on the
 # runner: the cleanup container only writes the report file. Uses the same SUPABASE_DB_* secrets
 # as input.yml.
 name: cleanup
@@ -9,6 +10,11 @@ on:
   schedule:
     - cron: "47 1 * * *" # daily, between two check runs (00:23, 03:23)
   workflow_dispatch:
+    inputs:
+      posts_days:
+        description: Clear the recent posts of checks older than this many days (0 clears them all)
+        type: number
+        default: 3
 
 permissions:
   contents: read
@@ -44,10 +50,14 @@ jobs:
         run: docker compose run --rm --no-deps -T liquibase
 
       - name: Delete old checks, report the size
+        env:
+          # the schedule has no inputs; 0 must stay 0 (|| alone would turn it into 3)
+          POSTS_DAYS: ${{ github.event_name == 'schedule' && 3 || inputs.posts_days }}
         run: |
           mkdir -p report
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T cleanup \
-            cleanup --months 8 --report-over-mb "$LIMIT_MB" --report report/database-size.md
+            cleanup --months 8 --posts-days "$POSTS_DAYS" --report-over-mb "$LIMIT_MB" \
+            --report report/database-size.md
 
       - name: Open an issue if the database is too big
         env:
