@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -74,7 +75,10 @@ def test_points_and_their_lists() -> None:
         subtitle="All about Rust",
         host="rust.example",
         topics=["rust", "rust-books"],  # once for all the topics
-        posts=[("Rust books", "rust, rust and more rust"), ("Other", "rust")],
+        posts=[
+            ("Rust books", search.read_word_counts(search.word_counts("rust, rust and more rust"))),
+            ("Other", Counter(rust=1)),
+        ],
     )
     points = search.points(feed)
     # title 5, host 5, topics 5, subtitle 3, a post title 3, then 1 for each time in a description
@@ -91,7 +95,30 @@ def test_old_posts_files_with_description_lists(tmp_path: Path) -> None:
         [{"title": "Notes", "description": ["about", "zig"]}],  # type: ignore[list-item]
     )
     (feed,) = search.read_feeds(tmp_path / "previews", tmp_path / "posts")
-    assert feed.posts == [("Notes", "about zig")]
+    assert feed.posts == [("Notes", Counter(about=1, zig=1))]
+
+
+def test_word_counts_by_count_then_where_each_count_starts() -> None:
+    made = search.word_counts("Rust: borrow, rust & futures. Rust borrow async rust")
+    assert made == {"_words": "rust borrow async futures", "_counts": {"0": 4, "1": 2, "2": 1}}
+    assert search.read_word_counts(made) == Counter(rust=4, borrow=2, futures=1, **{"async": 1})
+    assert search.word_counts("... !") == {"_words": "", "_counts": {}}
+    # untrusted: a count that is not a positive int, or keys that are not indexes, are ignored
+    bad = {"_words": "a b c", "_counts": {"0": 3, "x": 9, "2": "7", "1": -1}}
+    assert search.read_word_counts(bad) == Counter(a=3, b=3, c=3)
+    assert search.read_word_counts({"_words": "a b", "_counts": {"1": 2}}) == Counter(a=1, b=2)
+    assert search.read_word_counts({"description": "a"}) is None
+
+
+def test_posts_with_word_counts_are_indexed_by_them_not_by_the_description(tmp_path: Path) -> None:
+    _feed(
+        tmp_path,
+        "a" * 64,
+        {"url": "https://a.example/f", "title": "A", "last": "2026-01-01"},
+        [{"title": "Notes", "description": "Short…", "_words": "zig short", "_counts": {"0": 1}}],
+    )
+    (feed,) = search.read_feeds(tmp_path / "previews", tmp_path / "posts")
+    assert feed.posts == [("Notes", Counter(zig=1, short=1))]
 
 
 def test_ranks_by_the_query_words_a_feed_is_about(tmp_path: Path) -> None:

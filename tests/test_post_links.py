@@ -100,4 +100,5 @@ def test_links_are_never_stored() -> None:
     stored = _health_check(1, row).recent_posts
     assert stored == [
         {"link": "https://a.example/1", "title": "T", "description": "D", "date": "2026-11-20"}
+        | {"_words": "d", "_counts": {"0": 1}}
     ]

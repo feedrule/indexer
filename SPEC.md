@@ -42,15 +42,19 @@ per feed at `data/posts/<h:2>/<h>.json`, holding the latest posts seen:
 
 - `url`: the feed URL.
 - `posts`: up to 3 of its most recent posts, newest first, each with `link`, `title`,
-  `description` (the start of the post, at most 500 characters) and `date` (`YYYY-MM-DD`, UTC). Any of them may be `null`.
+  `description` (the start of the post, at most 250 characters and at most a third of the post's
+  text in the feed, ending in "…" when cut) and `date` (`YYYY-MM-DD`, UTC). Any of them may be
+  `null`.
   - `topics`: the post's own topic names, at most 3, the main one first. Empty if it has none or is
     not in English. Missing from files written before December 2026 and not updated since: the
     post's topics are unknown.
   - `description_html`: the start of the post as sanitized HTML: paragraphs, headings, lists,
-    quotes, code, tables, links (`href`), up to 3 images (`src` and `alt`), bold, italic and
-    underline; no other element or attribute, and http(s) URLs only. Cut after about as much text
+    quotes, code, tables, links (`href`), bold, italic and underline; no images, no other
+    element or attribute, and http(s) URLs only. Cut after about as much text
     as `description`, with "…". Missing when the post has none, its HTML would be too long, or
     the file was written before December 2026 and not updated since.
+
+Fields not described here are internal: they may change or disappear without notice.
 
 Titles, subtitles and posts come from the feeds: treat them as untrusted plain text, never as
 HTML. `description_html` is the exception: it is sanitized, but sanitize it again with your own

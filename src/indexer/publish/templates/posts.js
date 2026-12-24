@@ -25,30 +25,14 @@ const Posts = (() => {
     return a;
   };
   const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
-  // A description of n characters or more was cut when the feed was checked (mid-word): end it
-  // at its last whole word, with an ellipsis.
-  const cut = (text, n) => (text.length >= n
-    ? (text.slice(0, n).replace(/\s*\S*$/, "") || text.slice(0, n - 1)) + "…" : text);
   // Only these elements are made again (every heading as h4, below the post's title), with
-  // createElement and textContent; links and https images keep only their URL (and alt);
-  // anything else keeps only its text, script and style not even that.
+  // createElement and textContent; links keep only their URL; anything else keeps only its
+  // text, script and style not even that (images: nothing).
   const ALLOWED = { P: "p", H1: "h4", H2: "h4", H3: "h4", H4: "h4", H5: "h4", H6: "h4", UL: "ul",
     OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", PRE: "pre", CODE: "code", STRONG: "strong",
     B: "strong", EM: "em", I: "em", U: "u", TABLE: "table", THEAD: "thead", TBODY: "tbody",
     TR: "tr", TH: "th", TD: "td", BR: "br" };
   const SKIPPED = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
-  const image = (node) => {
-    const src = href(node.getAttribute("src"));
-    if (!src || !src.startsWith("https:")) return null;  // http: blocked on an https page
-    const img = el("img");
-    img.alt = node.getAttribute("alt") || "";
-    img.loading = "lazy";
-    // The browser's default referrer (this site's origin, never the page or the query): the
-    // image's site sees where it is shown, and its hotlink protection applies.
-    img.addEventListener("error", () => img.remove());  // gone or refused (hotlinking)
-    img.src = src;
-    return img;
-  };
   // `mark` turns a text into what goes in its place (the preview marks highlighted words).
   const formatted = (source, mark) => {
     const copy = (from, to) => {
@@ -56,10 +40,7 @@ const Posts = (() => {
         if (node.nodeType === Node.TEXT_NODE) to.append(mark(node.data));
         else if (node.nodeType !== Node.ELEMENT_NODE || SKIPPED.has(node.tagName)) continue;
         else if (node.tagName === "A") to.append(copy(node, link(node.getAttribute("href"), "", null)));
-        else if (node.tagName === "IMG") {
-          const img = image(node);
-          if (img) to.append(img);
-        } else if (ALLOWED[node.tagName]) to.append(copy(node, el(ALLOWED[node.tagName])));
+        else if (ALLOWED[node.tagName]) to.append(copy(node, el(ALLOWED[node.tagName])));
         else copy(node, to);
       }
       return to;
@@ -68,8 +49,8 @@ const Posts = (() => {
     return copy(doc.body, document.createDocumentFragment());
   };
   // Each post: its title (a link), date, and description_html, or else its plain description
-  // cut at `excerpt` characters; `extra(post, item)` may add more to the item.
-  const list = (posts, { excerpt, mark = (text) => text, extra = () => {} }) => {
+  // (both cut when the feed was checked); `extra(post, item)` may add more to the item.
+  const list = (posts, { mark = (text) => text, extra = () => {} } = {}) => {
     const out = el("ol", "posts");
     for (const post of posts) {
       const item = el("li");
@@ -89,7 +70,7 @@ const Posts = (() => {
         item.append(div);
       } else if (text) {
         const p = el("p");
-        p.append(mark(cut(text, excerpt)));
+        p.append(mark(text));
         item.append(p);
       }
       // the rest of the post is on the author's site: a link to it, by its domain

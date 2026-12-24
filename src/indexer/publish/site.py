@@ -43,8 +43,6 @@ TEMPLATE_ROW = {
 }  # fmt: skip
 UNKNOWN_SOURCE = "Unknown"  # the source selector's name for a feed not in SOURCES (or inputs)
 SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
-EXCERPT_CHARS = 500  # a post's description on the preview page: all the posts branch keeps
-# (check.feed.MAX_STORED_DESCRIPTION_LEN); one that long was cut there, so it ends in an ellipsis
 INDEX_TOPICS = 20  # topics shown on the home page (the filter box searches all of them)
 FILTER_MATCHES = 100  # topics the filter box shows at most
 SEARCH_CARDS = 5  # matching feeds the search box shows at first, and adds per "Show more"
@@ -243,7 +241,6 @@ def render_topic_page(
         subtitle_chars=SUBTITLE_CHARS,
         unknown_source=UNKNOWN_SOURCE,
         posts_url=posts_url,
-        excerpt_chars=EXCERPT_CHARS,
         noindex=not indexed(topic),
     )
 
@@ -327,7 +324,6 @@ def render_preview_page(
         index_dates=index_dates,
         data_url=data_url,
         posts_url=posts_url,
-        excerpt_chars=EXCERPT_CHARS,
         noindex=True,
     )
 

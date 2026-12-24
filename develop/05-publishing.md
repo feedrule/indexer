@@ -43,7 +43,7 @@ Everything that comes from a feed is untrusted: it is escaped, only http(s) URLs
 links to feeds and their sites are `nofollow`. The scripts build pages with `textContent`, never
 HTML strings. A post's `description_html` (sanitized by nh3 in the check, and again on export) is
 the one piece of HTML: the preview and topic pages (`templates/posts.js`) parse it into an inert document and makes only the
-allowed elements again, with only links and https images keeping a URL.
+allowed elements again, with only links keeping a URL. Images are never shown.
 
 A topic lists first the feeds whose recent posts are most, and most recently, about it: each
 such post adds 0.5 ^ (its age in days / 30) to the feed's score (`topic_scores`), read from the

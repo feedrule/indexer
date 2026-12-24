@@ -14,8 +14,7 @@
 // (posts.js renders the posts, description_html included).
 {% include "posts.js" %}
 (() => {
-  const DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }},
-    EXCERPT = {{ excerpt_chars }};
+  const DATA = {{ data_url|tojson }}, POSTS = {{ posts_url|tojson }};
   const params = new URLSearchParams(location.search);
   const sha = params.get("sha") || "";
   const page = document.getElementById("preview"), status = document.getElementById("status");
@@ -114,7 +113,7 @@
     const extra = (post, item) => {
       if (Array.isArray(post.topics) && post.topics.length) item.append(chips(post.topics));
     };
-    page.append(Posts.list(posts, { excerpt: EXCERPT, mark: marked, extra }));
+    page.append(Posts.list(posts, { mark: marked, extra }));
   };
 
   if (!/^[0-9a-f]{64}$/.test(sha)) {

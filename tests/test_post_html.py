@@ -3,8 +3,9 @@ from dataclasses import replace
 
 from test_export import feed
 
+from indexer import search
 from indexer.check.feed import RecentPost, parse_feed, read_stored_post, stored_post
-from indexer.check.post_html import MAX_HTML, MAX_IMAGES, MAX_TEXT, description_html
+from indexer.check.post_html import MAX_HTML, MAX_TEXT, description_html
 from indexer.publish.export import render_posts
 
 BASE = "https://blog.example/2026/12/post.html"
@@ -36,10 +37,8 @@ def test_hostile_html_is_removed() -> None:
         '<a href="data:text/html,x">data</a> <a href="vbscript:x">vb</a></p>'
         '<!-- a comment --><object data="https://evil.example/x.swf">obj</object>'
     )
-    # <form> ends the paragraph (HTML parsing rules); src=x is a relative URL, so resolved
-    assert description_html(source, BASE) == (
-        '<p>ok<img src="https://blog.example/2026/12/x"></p><a>js</a> <a>data</a> <a>vb</a><p></p>'
-    )
+    # <form> ends the paragraph (HTML parsing rules); images are dropped
+    assert description_html(source, BASE) == ("<p>ok</p><a>js</a> <a>data</a> <a>vb</a><p></p>")
 
 
 def test_links_are_absolute_http_and_have_no_other_attributes() -> None:
@@ -57,16 +56,9 @@ def test_links_are_absolute_http_and_have_no_other_attributes() -> None:
     assert description_html('<a href="/about">about</a>', None) == "<a>about</a>"
 
 
-def test_images_keep_src_and_alt_only_and_are_capped() -> None:
-    images = "".join(
-        f'<img src="/i{n}.png" alt="image {n}" width="9" srcset="x 2x" loading="lazy">'
-        for n in range(MAX_IMAGES + 2)
-    )
-    out = description_html(f"<p>{images}text</p>", BASE)
-    kept = "".join(
-        f'<img src="https://blog.example/i{n}.png" alt="image {n}">' for n in range(MAX_IMAGES)
-    )
-    assert out == f"<p>{kept}text</p>"
+def test_images_are_dropped() -> None:
+    images = "".join(f'<img src="/i{n}.png" alt="image {n}">' for n in range(3))
+    assert description_html(f"<p>{images}text</p>", BASE) == "<p>text</p>"
 
 
 def test_cut_after_the_text_limit_closing_what_is_open() -> None:
@@ -101,27 +93,29 @@ def test_whitespace_runs_count_once() -> None:
 
 def test_nothing_to_show_is_none() -> None:
     assert description_html("<script>x()</script><div> </div><br>", BASE) is None
-    assert description_html('<img src="/a.png">', BASE) == '<img src="https://blog.example/a.png">'
+    assert description_html('<img src="/a.png" alt="a photo">', BASE) is None  # no images
 
 
 def test_feeds_give_it_from_escaped_html_or_xhtml() -> None:
     atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><title>t</title>
       <entry><title>X</title><link href="https://a.example/x"/><updated>2026-12-01T00:00:00Z</updated>
         <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><h3>Head</h3>
-          <p>A <a href="/y" onclick="z()">link</a> &amp; &lt;text&gt;</p></div></content></entry>
+          <p>A <a href="/y" onclick="z()">link</a> &amp; &lt;text&gt;</p><p>%s</p></div>
+        </content></entry>
       <entry><title>Y</title><link href="https://a.example/y"/><updated>2026-11-01T00:00:00Z</updated>
         <content type="html">&lt;p&gt;Escaped &lt;em&gt;html&lt;/em&gt;&lt;/p&gt;</content></entry>
-    </feed>"""
+    </feed>""" % (b"more " * 20)
     first, second = parse_feed(atom).recent_posts
-    assert first.description_html == (
+    assert first.description_html == (  # cut after a third of its text (113 characters)
         '<h3>Head</h3> <p>A <a href="https://a.example/y">link</a> &amp; &lt;text&gt;</p>'
+        "<p>more more more mo…</p>"
     )
-    assert second.description_html == "<p>Escaped <em>html</em></p>"
+    assert second.description_html == "<p>Esca…</p>"
 
 
 def test_stored_only_when_present() -> None:
     post = RecentPost("https://a.example/1", "T", "text", description_html="<p>text</p>")
-    assert read_stored_post(stored_post(post)) == post
+    assert read_stored_post(stored_post(post)) == post._replace(words=search.word_counts("text"))
     assert "description_html" not in stored_post(post._replace(description_html=None))
 
 

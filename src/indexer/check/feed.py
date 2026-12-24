@@ -25,6 +25,7 @@ from defusedxml import ElementTree as SafeET
 from indexer.check.post_html import description_html
 from indexer.check.post_links import PostLinks, post_links
 from indexer.errors import CheckError, ErrorCode
+from indexer.search import word_counts
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 ATOM03 = "{http://purl.org/atom/ns#}"
@@ -49,8 +50,10 @@ MAX_ITEM_TAGS = 50  # categories kept per item (topics ignore an item with more 
 MAX_TAG_LEN = 100
 MAX_RECENT_POSTS = 3  # the most recent items, for reviewing proposals (not stored)
 MAX_POST_LINK_LEN = 600
-MAX_POST_DESCRIPTION_LEN = 1000  # read per post, for the topics
-MAX_STORED_DESCRIPTION_LEN = 500  # stored and published per post: a preview, not a copy
+MAX_POST_DESCRIPTION_LEN = 1000  # read per post, for the topics and the search words
+# Stored and published per post: a preview, not a copy. At most a third of the post's text in the
+# feed (`excerpt_len`), so a short post is never shown whole.
+MAX_EXCERPT = 250
 AUDIO_EXTENSIONS = (".mp3", ".m4a", ".aac", ".ogg", ".oga", ".opus", ".wav", ".flac")
 VIDEO_EXTENSIONS = (".mp4", ".m4v", ".webm", ".mov", ".mkv")
 _TAG = re.compile(r"<[^>]*>")
@@ -96,6 +99,12 @@ class RecentPost(NamedTuple):
     topics: tuple[str, ...] | None = None
     # The start of the description as sanitized HTML (`post_html`). Stored, unless None.
     description_html: str | None = None
+    # The characters of the description's text in the feed (before any cut), for `excerpt_len`;
+    # None for a post read back from the database (already cut). Not stored.
+    length: int | None = None
+    # The description's `search.word_counts` ({"_words", "_counts"}), as stored: None until
+    # `stored_post` makes them from the description (read in full, before it is cut).
+    words: Mapping[str, Any] | None = None
 
 
 # The RecentPost fields stored in health_checks.recent_posts (and so in the posts branch), with
@@ -103,12 +112,32 @@ class RecentPost(NamedTuple):
 STORED_POST_FIELDS = ("link", "title", "description", "date")
 
 
+def excerpt_len(length: int | None) -> int:
+    """How many characters of a post's text are published: MAX_EXCERPT, or a third of its text
+    in the feed (`length`) if that is shorter."""
+    return MAX_EXCERPT if length is None else min(MAX_EXCERPT, length // 3)
+
+
+def excerpt(text: str, limit: int) -> str:
+    """`text`, or its start cut at a whole word and ended with "…": at most `limit` characters
+    in all, so a text cut once is never cut again."""
+    if len(text) <= limit:
+        return text
+    if limit < 2:
+        return ""
+    head = text[: limit - 1]
+    if not text[limit - 1].isspace() and " " in head:  # mid-word: drop the word
+        head = head.rsplit(" ", 1)[0]
+    return head.rstrip() + "…"
+
+
 def stored_post(post: RecentPost) -> dict[str, Any]:
     """A recent post as health_checks.recent_posts stores it: its description cut to
-    MAX_STORED_DESCRIPTION_LEN (the topics read more, before it is stored)."""
+    `excerpt_len`, and the word counts of all of it that was read (the search index's words)."""
     stored: dict[str, Any] = {k: getattr(post, k) for k in STORED_POST_FIELDS}
     if post.description:
-        stored["description"] = post.description[:MAX_STORED_DESCRIPTION_LEN].rstrip()
+        stored["description"] = excerpt(post.description, excerpt_len(post.length)) or None
+    stored.update(post.words if post.words is not None else word_counts(post.description or ""))
     if post.topics is not None:
         stored["topics"] = list(post.topics)
     if post.description_html is not None:
@@ -117,8 +146,14 @@ def stored_post(post: RecentPost) -> dict[str, Any]:
 
 
 def read_stored_post(stored: Mapping[str, Any]) -> RecentPost:
-    """The recent post `stored_post` stored; its topics are None if it was stored without."""
+    """The recent post `stored_post` stored; its topics are None if it was stored without, and
+    its words too (they are made again from its description)."""
     topics = stored.get("topics")
+    words = (
+        {"_words": stored["_words"], "_counts": stored.get("_counts", {})}
+        if "_words" in stored
+        else None
+    )
     return RecentPost(
         link=stored["link"],
         title=stored.get("title"),
@@ -126,6 +161,7 @@ def read_stored_post(stored: Mapping[str, Any]) -> RecentPost:
         date=stored.get("date"),
         topics=None if topics is None else tuple(topics),
         description_html=stored.get("description_html"),
+        words=words,
     )
 
 
@@ -237,8 +273,8 @@ class Description(TypedDict):
     license: str | None
 
 
-def _clean_text(value: str | None, limit: int = MAX_TEXT_LEN) -> str | None:
-    """Printable text on one line, at most `limit` characters."""
+def _clean_text(value: str | None, limit: int | None = MAX_TEXT_LEN) -> str | None:
+    """Printable text on one line, at most `limit` characters (None: all of it)."""
     if not value:
         return None
     text = " ".join("".join(c if c.isprintable() else " " for c in value).split())
@@ -405,7 +441,9 @@ def _parse_root(root: Element, base_url: str | None, latest: datetime) -> FeedIn
     raise CheckError(ErrorCode.NOT_A_FEED, f"root element {tag[:100]}")
 
 
-def _text_of(el: Element | None, *, markup: bool = False, limit: int = MAX_TEXT_LEN) -> str | None:
+def _text_of(
+    el: Element | None, *, markup: bool = False, limit: int | None = MAX_TEXT_LEN
+) -> str | None:
     """Plain text of an element. markup=True strips tags from escaped HTML (RSS descriptions,
     Atom type="html"), and the contents of script, style, noscript and template elements;
     Atom type="xhtml" content is child elements, so itertext covers it."""
@@ -518,21 +556,25 @@ def _recent_posts(
         found: list[tuple[str, Element]] = []
         for tag in description_tags:
             el = item.find(tag)
-            if text := _text_of(el, markup=True, limit=MAX_POST_DESCRIPTION_LEN):
+            if text := _text_of(el, markup=True, limit=None):
                 found.append((text, el))  # type: ignore[arg-type]  # el is not None: it has text
-        description, source = max(found, key=lambda f: len(f[0]), default=(None, None))
+        full, source = max(found, key=lambda f: len(f[0]), default=(None, None))
+        length = len(full) if full else None
         day = when.astimezone(UTC).date().isoformat() if when else None
         links = _item_links(item, description_tags, link)
         posts[link] = RecentPost(
             link,
             _text_of(item.find(title_tag), markup=True),
-            description,
+            full[:MAX_POST_DESCRIPTION_LEN] if full else None,
             day,
             links.sites,
             links.sponsored,
             description_html=(
-                None if source is None else description_html(_markup(source), clean_url(link))
+                None
+                if source is None
+                else description_html(_markup(source), clean_url(link), excerpt_len(length))
             ),
+            length=length,
         )
         if len(posts) == MAX_RECENT_POSTS:
             break

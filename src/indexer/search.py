@@ -4,10 +4,11 @@ It answers one question: which feeds (by the SHA-256 of their URL) contain every
 query. No positions and no excerpts. A feed gets points for each word (`points`): FEED_POINTS if
 the word is in its title, its URL host or its topics (each once), SUBTITLE_POINTS if in its
 subtitle, POST_TITLE_POINTS for each post title with the word and 1 for each time a post's
-description has it. Each word's feeds are kept in LEVELS lists by those points: 1, 2-3, 4-7, 8-15
-and 16 or more. Results rank by the query words' IDF (rarer words weigh more: log(1 + feeds /
-feeds with the word)) times the WEIGHTS of the feed's list for each word, summed; then newest
-first.
+description has it (its `word_counts`, made when the feed was checked from more of the post than
+the posts file shows; older posts files have only the description). Each word's feeds are kept
+in LEVELS lists by those points: 1, 2-3, 4-7, 8-15 and 16 or more. Results rank by the query
+words' IDF (rarer words weigh more: log(1 + feeds / feeds with the word)) times the WEIGHTS of
+the feed's list for each word, summed; then newest first.
 
 Input: a checkout of the output branch's `previews/` and of the posts branch's `data/posts/`
 (both `<h:2>/<h>.json`). Output, in one directory:
@@ -23,7 +24,7 @@ Input: a checkout of the output branch's `previews/` and of the posts branch's `
 
 Ids are given newest post first (the preview's `last`, then the SHA), so an ascending id list is
 already newest first. Words come from the preview's title, subtitle, topics and URL host, and the
-posts' titles and descriptions. This module imports nothing from indexer.
+posts' titles and word counts. This module imports nothing from indexer.
 """
 
 import bisect
@@ -96,6 +97,39 @@ def _letter(c: str) -> bool:
     return category[0] == "L" or category in ("Mc", "Me")
 
 
+def word_counts(text: str) -> dict[str, Any]:
+    """The words of a post's description and how many times each, as a posts file keeps them:
+    `{"_words": "rust borrow futures async", "_counts": {"0": 4, "1": 2, "3": 1}}` (internal
+    fields, hence the underscore). _words are sorted by count, most first (ties alphabetically);
+    _counts maps the index where a count starts to that count, which holds up to the next index.
+    Both empty without words."""
+    found = Counter(words(text))
+    ordered = sorted(found, key=lambda w: (-found[w], w))
+    counts: dict[str, int] = {}
+    for i, word in enumerate(ordered):
+        if not i or found[word] != found[ordered[i - 1]]:
+            counts[str(i)] = found[word]
+    return {"_words": " ".join(ordered), "_counts": counts}
+
+
+def read_word_counts(post: dict[str, Any]) -> Counter[str] | None:
+    """The word counts `word_counts` made, from a post of a posts file; None if it has none.
+    Untrusted: a malformed count counts once."""
+    text, counts = post.get("_words"), post.get("_counts")
+    if not isinstance(text, str) or not isinstance(counts, dict):
+        return None
+    starts = sorted(
+        (int(k), v)
+        for k, v in counts.items()
+        if isinstance(k, str) and k.isdecimal() and isinstance(v, int) and v > 0
+    )
+    found: Counter[str] = Counter()
+    for i, word in enumerate(text.split()):
+        n = bisect.bisect_right(starts, i, key=lambda s: s[0]) - 1
+        found[word] += starts[n][1] if n >= 0 else 1
+    return found
+
+
 @dataclass(frozen=True)
 class Feed:
     sha: str
@@ -104,7 +138,7 @@ class Feed:
     subtitle: str
     host: str
     topics: list[str]
-    posts: list[tuple[str, str]]  # each post's title and description ("" if none)
+    posts: list[tuple[str, Counter[str]]]  # each post's title ("" if none) and word counts
 
 
 def points(feed: Feed) -> Counter[str]:
@@ -120,8 +154,8 @@ def points(feed: Feed) -> Counter[str]:
     for text, value in fields:
         for word in set(words(text)):
             found[word] += value
-    for _, description in feed.posts:
-        found.update(words(description))
+    for _, counts in feed.posts:
+        found.update(counts)
     return found
 
 
@@ -149,7 +183,7 @@ def read_feeds(previews: Path, posts: Path, limit: int | None = None) -> list[Fe
                 subtitle=preview.get("subtitle") or "",
                 host=urlsplit(preview["url"]).hostname or "",
                 topics=[t for t in preview.get("topics") or [] if isinstance(t, str)],
-                posts=[(_text(i.get("title")), _text(i.get("description"))) for i in items],
+                posts=[(_text(i.get("title")), _counts(i)) for i in items],
             )
         )
         if limit is not None and len(feeds) == limit:
@@ -226,6 +260,12 @@ def weight(feeds: int, with_word: int) -> float:
 def _deltas(ids: list[int]) -> list[int]:
     """Ascending ids as the first id, then the gaps between neighbours."""
     return [b - a for a, b in zip([0, *ids], ids, strict=False)]
+
+
+def _counts(post: dict[str, Any]) -> Counter[str]:
+    """A post's word counts; from its description in posts files written before they had them."""
+    found = read_word_counts(post)
+    return Counter(words(_text(post.get("description")))) if found is None else found
 
 
 def _text(value: object) -> str:

@@ -5,14 +5,16 @@ import pytest
 from conftest import FIXTURES
 
 from indexer.check.feed import (
+    MAX_EXCERPT,
     MAX_POST_DESCRIPTION_LEN,
     MAX_POST_LINK_LEN,
-    MAX_STORED_DESCRIPTION_LEN,
     MAX_SUBTITLE_LEN,
     MAX_TEXT_LEN,
     FeedInfo,
     RecentPost,
     clean_url,
+    excerpt,
+    excerpt_len,
     parse_date,
     parse_feed,
     read_stored_post,
@@ -323,19 +325,39 @@ def test_recent_posts_have_a_title_and_the_start_of_the_description() -> None:
             "https://a.example/1",
             "First & best",
             "Hello world",
-            description_html="<p>Hello <b>world</b></p>",
+            description_html="<p>Hel…</p>",  # a third of its text
+            length=11,
         ),
         RecentPost("https://a.example/2", None, None),
     )
-    text = "x" * 3 * MAX_POST_DESCRIPTION_LEN
+    text = "word " * 3 * MAX_POST_DESCRIPTION_LEN
     item = f"<item><link>https://a.example/</link><description>{text}</description></item>"
     long = f'<rss version="2.0"><channel>{item}</channel></rss>'
     (post,) = parse_feed(long.encode()).recent_posts
     assert post.description is not None and len(post.description) == MAX_POST_DESCRIPTION_LEN
-    # The topics read all of it; only the start is stored (and so published).
-    stored = stored_post(post)["description"]
-    assert stored == post.description[:MAX_STORED_DESCRIPTION_LEN]
-    assert read_stored_post(stored_post(post)).description == stored
+    assert post.length == len(text) - 1  # without the last space
+    # The topics and the search words read 1,000 characters; only the start is stored (and so
+    # published).
+    stored = stored_post(post)
+    assert stored["description"] == "word " * (MAX_EXCERPT // 5 - 1) + "word…"
+    assert stored["_words"] == "word" and stored["_counts"] == {"0": MAX_POST_DESCRIPTION_LEN // 5}
+    again = read_stored_post(stored)  # a 304 keeps them as they are
+    assert again.description == stored["description"] and stored_post(again) == stored
+
+
+def test_excerpt_is_at_most_a_third_of_the_text_and_ends_at_a_whole_word() -> None:
+    assert [excerpt_len(n) for n in (None, 3000, 750, 600, 2)] == [MAX_EXCERPT, 250, 250, 200, 0]
+    assert excerpt("the quick brown fox", 12) == "the quick…"
+    assert excerpt("the quick brown fox", 11) == "the quick…"  # cut at a space
+    assert excerpt("the quick brown fox", 19) == "the quick brown fox"
+    assert excerpt("supercalifragilistic", 6) == "super…"  # one long word: cut inside it
+    assert excerpt("the quick…", 12) == "the quick…"  # cut once, never again
+    assert excerpt("hello", 1) == ""
+    text = "word " * 100  # 500 characters: a third of them is 166
+    post = RecentPost("https://a.example/", None, text.strip(), length=len(text))
+    description = stored_post(post)["description"]
+    assert len(description) <= 166 and description.endswith("word…")
+    assert stored_post(post)["_words"] == "word" and stored_post(post)["_counts"] == {"0": 100}
 
 
 def test_script_and_style_contents_are_not_text() -> None:

@@ -234,14 +234,14 @@ def test_topic_page_rows_open_their_posts_about_the_topic() -> None:
     details = '<details class="fposts" name="posts"><summary>Posts</summary></details>'
     # every row, "Show more"'s template included; one name: one open at a time
     assert html.count(details) == PAGE_ROWS + 1
-    assert 'POSTS = "https://p.example/posts/", EXCERPT = 500' in html
+    assert 'POSTS = "https://p.example/posts/";' in html
     assert "${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json" in html
     assert "post.topics.includes(TOPIC)" in html  # only the posts about the page's topic
     # preloaded once the pointer rests on a summary (or focus reaches it), fetched once per row
     assert '"pointerover"' in html and "setTimeout(() => load(details)" in html
     assert '"focusin"' in html and "if (!loads.has(details))" in html
     # the same renderer as the preview page: description_html rebuilt, never inserted
-    assert "const Posts = (() => {" in html and "Posts.list(posts, { excerpt: EXCERPT })" in html
+    assert "const Posts = (() => {" in html and "Posts.list(posts)" in html
     assert 'new DOMParser().parseFromString(source, "text/html")' in html
     for unsafe in ("innerHTML", "insertAdjacentHTML", "outerHTML", "document.write", "setHTML"):
         assert unsafe not in html
@@ -674,11 +674,10 @@ def test_preview_page_fetches_by_hash_only(tmp_path: Path) -> None:
     # description_html: parsed into an inert document, rebuilt from a fixed list of elements
     assert 'new DOMParser().parseFromString(source, "text/html")' in html
     assert "ALLOWED[node.tagName]" in html and '"A") to.append(copy(node, link(' in html
-    assert 'src.startsWith("https:")' in html
-    assert "no-referrer" not in html  # the image's site sees us, so it can refuse hotlinking
+    assert '"IMG"' not in html and 'el("img")' not in html  # images are never shown
     allowed = html.split("const ALLOWED = ")[1].split("};")[0]
     for tag in ("IFRAME", "SCRIPT", "STYLE", "SVG", "FORM", "INPUT", "OBJECT", "IMG", "DIV"):
-        assert f"{tag}:" not in allowed  # links and images have their own code
+        assert f"{tag}:" not in allowed  # links have their own code; images are dropped
     assert '"Imported from "' in html and 'a.href = "../#sources"' in html
     # the email digest: a Newsletter link after Website and Feed, no icon
     assert 'el("a", "digest", "Newsletter")' in html and "corner" not in html

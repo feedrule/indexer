@@ -36,7 +36,7 @@ from xml.sax.saxutils import escape as xml_escape
 from xml.sax.saxutils import quoteattr
 
 from indexer.check import post_html
-from indexer.check.feed import MAX_STORED_DESCRIPTION_LEN
+from indexer.check.feed import MAX_EXCERPT, excerpt
 from indexer.publish import site
 
 MARKER = ".indexer-output"
@@ -232,15 +232,20 @@ def render_posts(feed: ListedFeed) -> str:
 
         {"url": "https://...",
          "posts": [{"link": "https://...", "title": "...", "description": "...",
-                    "date": "2026-11-14", "topics": ["rust"]}]}
+                    "date": "2026-11-14", "topics": ["rust"],
+                    "_words": "rust borrow async", "_counts": {"0": 3, "1": 1}}]}
 
     posts are the feed's most recent posts, newest first (at most 3): link is http(s) or null,
-    title, description (the start of the post) and date (the post's newest date, a UTC day) may
-    be null. topics are the post's own, most sentences first, empty if it has none or is not
-    English; the key is missing if the feed was last read before topics were kept per post.
-    description_html, when present, is the start of the post as sanitized HTML (`post_html`:
-    structure, links, a few images, bold, italic and underline), cleaned again here. All other
-    text is untrusted plain text."""
+    title, description (the start of the post, at most MAX_EXCERPT characters) and date (the
+    post's newest date, a UTC day) may be null. topics are the post's own, most sentences first,
+    empty if it has none or is not English; the key is missing if the feed was last read before
+    topics were kept per post. _words and _counts (internal: SPEC.md leaves them out) are the
+    words of the post's description as the check read it (more than is published) and how many
+    times each (`search.word_counts`), for the search index; missing if it was checked before
+    they were kept. description_html, when
+    present, is the start of the post as sanitized HTML (`post_html`: structure, links, bold,
+    italic and underline, no images), cleaned again here. All other text is untrusted plain
+    text."""
     doc = {
         "url": feed.url,
         "posts": _posts(feed),
@@ -300,14 +305,20 @@ def _post(post: Mapping[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {
         "link": site.safe_href(link) if isinstance(link, str) else None,
         "title": text("title"),
-        # Cut again: checks stored before the cut was 500 hold up to 1000 characters.
-        "description": (text("description") or "")[:MAX_STORED_DESCRIPTION_LEN].rstrip() or None,
+        # Cut again: checks stored before the cap was MAX_EXCERPT hold up to 1,000 characters.
+        "description": excerpt(text("description") or "", MAX_EXCERPT) or None,
         "date": day if isinstance(day, str) and DAY.fullmatch(day) else None,
     }
     if isinstance(topics, list):
         out["topics"] = _safe_topics(t for t in topics if isinstance(t, str))
+    words, counts = post.get("_words"), post.get("_counts")
+    if isinstance(words, str) and isinstance(counts, dict):
+        out["_words"] = " ".join(words.split())
+        out["_counts"] = {
+            k: v for k, v in counts.items() if k.isdecimal() and type(v) is int and v > 0
+        }
     # Cleaned and cut again: the database is not trusted either, and rows checked before the
-    # 500-character cap hold up to 1,000 characters of text.
+    # MAX_EXCERPT cap hold up to 1,000 characters of text.
     if isinstance(rich := post.get("description_html"), str) and (
         rich := post_html.description_html(rich, None)
     ):
