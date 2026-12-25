@@ -341,8 +341,10 @@ def test_recent_posts_have_a_title_and_the_start_of_the_description() -> None:
     stored = stored_post(post)
     assert stored["description"] == "word " * (MAX_EXCERPT // 5 - 1) + "word…"
     assert stored["_words"] == "word" and stored["_counts"] == {"0": MAX_POST_DESCRIPTION_LEN // 5}
+    assert stored["_length"] == len(text) - 1  # the whole text's, for the statistics page
     again = read_stored_post(stored)  # a 304 keeps them as they are
     assert again.description == stored["description"] and stored_post(again) == stored
+    assert "_length" not in stored_post(read_stored_post({**stored, "_length": "12"}))
 
 
 def test_excerpt_is_at_most_a_third_of_the_text_and_ends_at_a_whole_word() -> None:

@@ -242,7 +242,8 @@ def render_posts(feed: ListedFeed) -> str:
     topics were kept per post. _words and _counts (internal: SPEC.md leaves them out) are the
     words of the post's description as the check read it (more than is published) and how many
     times each (`search.word_counts`), for the search index; missing if it was checked before
-    they were kept. description_html, when
+    they were kept. _length (internal too) is the characters of its text in the feed, before any
+    cut, for the statistics page; missing if unknown. description_html, when
     present, is the start of the post as sanitized HTML (`post_html`: structure, links, bold,
     italic and underline, no images), cleaned again here. All other text is untrusted plain
     text."""
@@ -317,6 +318,8 @@ def _post(post: Mapping[str, Any]) -> dict[str, Any]:
         out["_counts"] = {
             k: v for k, v in counts.items() if k.isdecimal() and type(v) is int and v > 0
         }
+    if type(length := post.get("_length")) is int and length >= 0:
+        out["_length"] = length
     # Cleaned and cut again: the database is not trusted either, and rows checked before the
     # MAX_EXCERPT cap hold up to 1,000 characters of text.
     if isinstance(rich := post.get("description_html"), str) and (

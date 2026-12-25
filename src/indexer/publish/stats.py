@@ -3,7 +3,7 @@ by `indexer stats` after `indexer export`, from what already exists: aggregates 
 (`DatabaseStats`, read by `Database.stats`), the export's previews and topics.txt, and the search
 index (docs/search/, written by `indexer search-index` before this), and the sizes of the
 published files (the output branch, the site in it, the search index and the posts branch's
-checkout). Nothing is fetched and no feed is named.
+checkout), and the length of the posts in that checkout. Nothing is fetched and no feed is named.
 
 Two populations, each section saying which: the listed feeds (the previews: what the site
 lists) and the working feeds (each URL's latest successful check in the last `success_days`
@@ -151,6 +151,7 @@ def compute(
         "checks_day": sum(n for _, _, n in db.outcomes),
         "checks_week": week,
         "active": _active(previews, today),
+        "post_length": _post_length(previews, posts),
         "growth": _growth(db.inputs, today),
         "checks": checks,
         "last_checked": _last_checked(db.last_checked),
@@ -219,6 +220,35 @@ def _searchable(output: Path) -> int | None:
     if not files:
         return None
     return sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in files)
+
+
+def _post_length(
+    previews: Sequence[Mapping[str, Any]], posts: Path | None
+) -> dict[str, int] | None:
+    """Percentiles of the text length (characters, in the feed, before any cut) of the listed
+    feeds' recent posts: the posts files' `_length`, which posts checked before it was kept lack.
+    None without a posts checkout or a post with one."""
+    if posts is None:
+        return None
+    lengths = []
+    for preview in previews:
+        digest = site.url_hash(preview["url"])
+        try:
+            doc = json.loads((posts / digest[:2] / f"{digest}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for post in doc.get("posts") or []:
+            n = post.get("_length") if isinstance(post, dict) else None
+            if type(n) is int and n >= 0:
+                lengths.append(n)
+    if not lengths:
+        return None
+    lengths.sort()
+    at = {f"p{p}": lengths[max(math.ceil(p / 100 * len(lengths)) - 1, 0)] for p in _PERCENTILES}
+    return {"posts": len(lengths), **at, "max": lengths[-1]}
+
+
+_PERCENTILES = (10, 25, 50, 75, 90, 99)
 
 
 def _files(output: Path, posts: Path | None) -> dict[str, Any]:

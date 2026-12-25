@@ -33,6 +33,7 @@
 <ol>
 <li><a href="#funnel">From feed URL to listed feed</a></li>
 <li><a href="#activity">How active the listed feeds are</a></li>
+<li><a href="#post-length">How long the posts are</a></li>
 <li><a href="#growth">Feed URLs added per month</a></li>
 <li><a href="#last-checked">When the feed URLs were last checked</a></li>
 <li><a href="#developers">For developers</a></li>
@@ -65,6 +66,24 @@
 <h2 id="activity">How active the listed feeds are</h2>
 <p class="note">Listed feeds whose newest post is at most this old.</p>
 {{ bars(active, s.listed) }}
+
+<h2 id="post-length">How long the posts are</h2>
+{% set pl = s.post_length %}
+{% if pl %}
+<p class="note">The text of the listed feeds' recent posts as the feed gives it, in characters: the
+full post or only a summary. {{ pl.posts|num }} posts; those not checked since this was first measured
+are left out.</p>
+<div class="scroll"><table class="pct">
+<thead><tr><th>Percentile</th><th class="num">Characters</th></tr></thead>
+<tbody>
+{% for key, label in (("p10", "10th"), ("p25", "25th"), ("p50", "Median"), ("p75", "75th"), ("p90", "90th"), ("p99", "99th"), ("max", "Longest")) %}
+<tr><td>{{ label }}</td><td class="num">{{ pl[key]|num }}</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+{% else %}
+<p class="note">Not measured yet.</p>
+{% endif %}
 
 <h2 id="growth">Feed URLs added per month</h2>
 <p class="note">When each URL was first loaded (UTC), since the first month with any.</p>

@@ -1,6 +1,6 @@
 """indexer stats: write the statistics page (output/docs/stats/) and output/stats.json into the
 output `indexer export` just wrote, from the database (aggregates only), the export's files and
-the posts branch's checkout (sizes only)."""
+the posts branch's checkout (sizes and post lengths)."""
 
 import argparse
 import sys
@@ -40,7 +40,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         "--posts-dir",
         type=Path,
         default=None,
-        help="the posts branch's data/posts/ checkout, for its size (default: none, not shown)",
+        help="the posts branch's data/posts/ checkout, for its sizes and post lengths",
     )
     parser.add_argument("--site-url", default=SITE_URL, help=f"as for export (default {SITE_URL})")
     parser.add_argument("--data-url", default=DATA_URL, help=f"as for export (default {DATA_URL})")

@@ -617,6 +617,14 @@ def test_posts_files_give_each_post_its_topics() -> None:
     assert "topics" not in out[2]  # last read before topics were kept per post: unknown
 
 
+def test_posts_files_keep_each_post_text_length() -> None:
+    post = {"link": "https://f1.example/a", "title": "A", "description": None, "date": None}
+    lengths = (1234, 0, -1, "12", True, None)
+    posts = [post if n is None else {**post, "_length": n} for n in lengths]
+    out = json.loads(render_posts(replace(feed(1), recent_posts=posts)))["posts"]
+    assert [p.get("_length") for p in out] == [1234, 0, None, None, None, None]
+
+
 def test_posts_files_change_only_with_the_posts(tmp_path: Path) -> None:
     out, posts = tmp_path / "out", tmp_path / "posts"
     posts.mkdir()

@@ -99,8 +99,9 @@ class RecentPost(NamedTuple):
     topics: tuple[str, ...] | None = None
     # The start of the description as sanitized HTML (`post_html`). Stored, unless None.
     description_html: str | None = None
-    # The characters of the description's text in the feed (before any cut), for `excerpt_len`;
-    # None for a post read back from the database (already cut). Not stored.
+    # The characters of the description's text in the feed (before any cut), for `excerpt_len`
+    # and the statistics page. Stored as `_length` (internal), unless None; None for a post
+    # stored before it was kept.
     length: int | None = None
     # The description's `search.word_counts` ({"_words", "_counts"}), as stored: None until
     # `stored_post` makes them from the description (read in full, before it is cut).
@@ -138,6 +139,8 @@ def stored_post(post: RecentPost) -> dict[str, Any]:
     if post.description:
         stored["description"] = excerpt(post.description, excerpt_len(post.length)) or None
     stored.update(post.words if post.words is not None else word_counts(post.description or ""))
+    if post.length is not None:
+        stored["_length"] = post.length
     if post.topics is not None:
         stored["topics"] = list(post.topics)
     if post.description_html is not None:
@@ -148,7 +151,7 @@ def stored_post(post: RecentPost) -> dict[str, Any]:
 def read_stored_post(stored: Mapping[str, Any]) -> RecentPost:
     """The recent post `stored_post` stored; its topics are None if it was stored without, and
     its words too (they are made again from its description)."""
-    topics = stored.get("topics")
+    topics, length = stored.get("topics"), stored.get("_length")
     words = (
         {"_words": stored["_words"], "_counts": stored.get("_counts", {})}
         if "_words" in stored
@@ -161,6 +164,7 @@ def read_stored_post(stored: Mapping[str, Any]) -> RecentPost:
         date=stored.get("date"),
         topics=None if topics is None else tuple(topics),
         description_html=stored.get("description_html"),
+        length=length if type(length) is int and length >= 0 else None,
         words=words,
     )
 

@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 from indexer.publish.export import ListedFeed, write_output
+from indexer.publish.site import url_hash
 from indexer.publish.stats import (
     MIN_GROUP,
     DatabaseStats,
@@ -254,6 +255,27 @@ def test_published_file_sizes(output: Path, tmp_path: Path) -> None:
     assert 'id="files"' in html and "2.0 KB" in html and "300 B" in html
     none = compute(db_stats(), out, NOW, 180)  # no posts checkout
     assert none["files"]["posts"] is None
+
+
+def test_post_length_percentiles_from_the_posts_files(output: Path, tmp_path: Path) -> None:
+    posts = tmp_path / "posts"
+    lengths = {1: [100, 200, 300], 2: [400, None, 500], 3: [], 4: [9_999]}  # 4 is not listed
+    for n, values in lengths.items():
+        digest = url_hash(f"https://f{n}.example/feed")
+        (posts / digest[:2]).mkdir(parents=True, exist_ok=True)
+        doc = {"posts": [{"link": None} if v is None else {"_length": v} for v in values]}
+        (posts / digest[:2] / f"{digest}.json").write_text(json.dumps(doc))
+    s = compute(db_stats(), output, NOW, 180, posts)
+    assert s["post_length"] == {
+        "posts": 5, "p10": 100, "p25": 200, "p50": 300, "p75": 400, "p90": 500, "p99": 500,
+        "max": 500,
+    }  # fmt: skip
+    write_stats(output, s, site_url=SITE, data_url=DATA)
+    html = (output / "docs" / "stats" / "index.html").read_text()
+    assert 'id="post-length"' in html and '<td>Median</td><td class="num">300</td>' in html
+    assert compute(db_stats(), output, NOW, 180)["post_length"] is None  # no posts checkout
+    write_stats(output, compute(db_stats(), output, NOW, 180), site_url=SITE, data_url=DATA)
+    assert "Not measured yet." in (output / "docs" / "stats" / "index.html").read_text()
 
 
 def test_contents_link_every_heading(output: Path) -> None:
