@@ -24,7 +24,7 @@
 </head>
 <body>
 <header class="bar"><div class="wrap" data-nosnippet>
-{% block brand %}<a class="brand" href="{{ root or './' }}"><img src="{{ root }}{{ icon }}" width="24" height="24" alt="">Search RSS feeds</a>{% endblock %}
+{% block brand %}<a class="brand" href="{{ root or './' }}"><img src="{{ root }}{{ icon }}" width="24" height="24" alt=""><span class="brand-name">Search RSS feeds</span></a>{% endblock %}
 {# every page's links but GitHub: (href, label, what it is, rel); in the bar on wide screens and under Menu on narrow ones #}
 {% set links = [
   (feedrule, "Feedrule", "Combine feeds, filter them with RSQL queries, and get email digests, for free.", None),
@@ -38,7 +38,8 @@
 <ul class="nav-bar">
 {% for href, label, what, rel in links %}<li><a href="{{ href }}"{% if rel %} rel="{{ rel }}"{% endif %} title="{{ what }}">{{ label }}</a></li>
 {% endfor %}</ul>
-<details class="nav-menu"><summary>Menu</summary>
+{# Lucide's menu and x icons (ISC): the burger opens the links, the x closes them #}
+<details class="nav-menu"><summary aria-label="Menu" title="Menu"><svg class="open-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><svg class="close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></summary>
 <ul>
 {% for href, label, what, rel in links %}<li><a href="{{ href }}"{% if rel %} rel="{{ rel }}"{% endif %}>{{ label }}</a><span>{{ what }}</span></li>
 {% endfor %}</ul>

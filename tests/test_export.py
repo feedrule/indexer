@@ -919,7 +919,8 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
         assert '<a href="https://feedrule.com/"' in links  # feedrule.com: followed
         assert '<a href="stats/"' in links and '<a href="api/"' in links
         assert 'blob/output/SPEC.md" rel="nofollow"' in links
-    assert "<summary>Menu</summary>" in menu and "RSQL queries" in menu  # with what each is
+    assert '<summary aria-label="Menu" title="Menu"><svg' in menu  # a burger, named for readers
+    assert "RSQL queries" in menu  # with what each link is
     assert "statistics</a>" not in index.split("<main")[1]  # not in the lead
     footer = index.split("<footer")[1]
     assert "See also" not in footer and "<a " not in footer

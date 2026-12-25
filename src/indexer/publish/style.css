@@ -42,9 +42,10 @@ a:hover { text-decoration: underline; }
 
 .bar { border-bottom: 1px solid var(--border); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 600; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--fg); font-weight: 600; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.bar .brand-h { margin: 0; font: inherit; letter-spacing: normal; } /* the home page's h1 */
+.bar .brand-h { min-width: 0; margin: 0; font: inherit; letter-spacing: normal; } /* the home page's h1 */
+.brand-name { overflow: hidden; text-overflow: ellipsis; } /* only if the bar has no room left */
 .button {
   display: inline-block;
   padding: 7px 14px;
@@ -156,19 +157,20 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 /* the site's links: in the bar on wide screens, under a Menu toggle (no script) on narrow ones */
 .bar .wrap { position: relative; }
 .nav ul { list-style: none; margin: 0; padding: 0; }
-.nav { display: flex; align-items: center; gap: 20px; }
+.nav { display: flex; flex: none; align-items: center; gap: 20px; }
 .nav-bar { display: flex; align-items: center; gap: 20px; }
 .nav-bar a, .nav .repo { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 500; }
 .nav-bar a:hover, .nav .repo:hover { color: var(--fg); text-decoration: none; }
 /* GitHub: a button like GitHub's own, the icon and name in one box with the star count (set_stars) */
-.nav .repo { height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.nav .repo { white-space: nowrap; height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .nav .repo:hover { border-color: var(--muted); }
 .nav-menu { display: none; }
 .nav .stars { display: flex; align-items: center; align-self: stretch; margin: 0 -10px 0 4px; padding: 0 10px; border-left: 1px solid var(--border); background: var(--card); font-variant-numeric: tabular-nums; }
-.nav-menu summary { cursor: pointer; list-style: none; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 600; }
+.nav-menu summary { display: flex; align-items: center; justify-content: center; width: 34px; height: 32px; cursor: pointer; list-style: none; border: 1px solid var(--border); border-radius: 8px; color: var(--fg); }
+.nav-menu summary:hover { border-color: var(--muted); }
+.nav-menu .close-icon, .nav-menu[open] .open-icon { display: none; }
+.nav-menu[open] .close-icon { display: block; }
 .nav-menu summary::-webkit-details-marker { display: none; }
-.nav-menu summary::after { content: " ▾"; color: var(--muted); }
-.nav-menu[open] summary::after { content: " ▴"; }
 .nav-menu ul { position: absolute; z-index: 10; top: 60px; left: 0; right: 0; padding: 8px 16px 12px; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 8px 16px rgb(0 0 0 / 0.08); }
 .nav-menu li { padding: 8px 0; border-top: 1px solid var(--border); }
 .nav-menu li:first-child { border-top: 0; }
@@ -181,6 +183,12 @@ mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: in
 }
 @media (max-width: 560px) {
   .nav .repo-name { display: none; } /* the icon and the count, beside Menu */
+}
+@media (max-width: 360px) { /* the smallest phones: everything in the bar a little closer */
+  .bar .wrap { padding: 0 12px; }
+  .bar .wrap, .nav, .brand { gap: 8px; }
+  .nav .repo { padding: 0 8px; }
+  .nav .stars { margin-right: -8px; padding: 0 8px; }
 }
 .scroll { overflow-x: auto; }
 
