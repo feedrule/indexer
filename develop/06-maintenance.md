@@ -34,14 +34,14 @@ already kept on the `clusters` branch would match, as if their centre were a sen
 on an unchanged corpus proposes next to nothing, so what it does propose is worth a look. A
 cluster's nearest can be a kept one, so a near miss can be judged by hand.
 
-The `clusters` branch keeps the clusters chosen by hand. It is never force-pushed, so hand edits
-to a cluster (its label, or the similarity from which a sentence gets it) keep their history.
-Copy the folders worth keeping from a run's branch, then delete that branch. A kept cluster's
-samples become public: check them first.
+The `clusters` branch keeps the clusters chosen by hand, in feedrule/proposals too (its samples
+include rejected proposals' text). It is never force-pushed, so hand edits to a cluster (its
+label, or the similarity from which a sentence gets it) keep their history. Copy the folders
+worth keeping from a run's branch, then delete that branch:
 
 ```sh
 git fetch proposals clusters-20261214-010643
-git switch clusters  # the first time: git switch --orphan clusters
+git switch clusters  # tracking proposals/clusters: git switch --track proposals/clusters
 git checkout FETCH_HEAD -- data/clusters/20261214-010643-0001-vibe-coding
 git commit -m "Clusters: vibe coding" && git push
 git push proposals --delete clusters-20261214-010643

@@ -35,11 +35,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out the clusters branch (the kept clusters, for the topics)
+      - name: Check out the clusters branch (the kept clusters, for the topics, from feedrule/proposals)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: feedrule/proposals
           ref: clusters
           path: kept
+          ssh-key: ${{ secrets.PROPOSALS_KEY }}
           persist-credentials: false
 
       - name: Build images

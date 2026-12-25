@@ -4,7 +4,7 @@
 # of the private repository feedrule/proposals (the PROPOSALS_KEY deploy key),
 # clusters-<yyyymmdd-HHMMSS> (the build's UTC start, the prefix of every cluster id in it):
 # data/clusters/ with posts.json, a folder per cluster, and index.md (a link to each). The
-# clusters worth keeping are copied by hand into the `clusters` branch (develop/06-maintenance.md).
+# clusters worth keeping are copied by hand into its `clusters` branch (develop/06-maintenance.md).
 # By hand only: experimental. The sentences are the post titles and descriptions of the posts
 # branch's files (written by publish.yml) and of the rejected proposals on the proposals branch;
 # their samples are why the run's branch is private.
@@ -63,11 +63,13 @@ jobs:
           # container mounts (they get proposals/data/proposals only).
           persist-credentials: true
 
-      - name: Check out the clusters branch (the kept clusters)
+      - name: Check out the clusters branch (the kept clusters, from feedrule/proposals)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: feedrule/proposals
           ref: clusters
           path: kept
+          ssh-key: ${{ secrets.PROPOSALS_KEY }}
           persist-credentials: false
 
       - name: Build image

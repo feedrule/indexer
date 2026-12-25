@@ -59,7 +59,7 @@ model means clustering again.
 Try the models on any text, without a feed or a database:
 
 ```sh
-git worktree add --detach kept origin/clusters  # the kept clusters, once (mounted from kept/)
+git fetch proposals && git worktree add --detach kept proposals/clusters  # once, mounted from kept/
 docker compose run --rm --no-deps check topics --sentences \
   "Salted Vanilla Fig Jam. A sweet and salty jam..." "How to Can Frozen Fruit. ..."
 docker compose run --rm --no-deps check languages "Ein Beitrag auf Deutsch." "A post in English."
