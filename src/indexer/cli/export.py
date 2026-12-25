@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from indexer.cli.common import add_database_url, database
+from indexer.publish import site
 from indexer.publish.export import (
     DATA_URL,
     POSTS_URL,
@@ -84,6 +85,7 @@ async def run(args: argparse.Namespace) -> int:
     async with database(args) as db:
         feeds = await db.listed_feeds(args.success_days, args.item_years)
         tracked = await db.inputs_by_source()
+    site.set_stars(site.fetch_stars())  # the header's count, or none if GitHub fails
     try:
         topics = write_output(
             args.output_dir,

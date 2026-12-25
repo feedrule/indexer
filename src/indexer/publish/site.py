@@ -23,6 +23,8 @@ accept, learn and reason lines, as `proposals.review` does.
 from __future__ import annotations
 
 import hashlib
+import json
+import urllib.request
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime
 from importlib.resources import files
@@ -30,6 +32,8 @@ from typing import TYPE_CHECKING, Any, NamedTuple
 from urllib.parse import urlsplit
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
+
+from indexer.net.fetch import USER_AGENT
 
 if TYPE_CHECKING:
     from indexer.publish.export import ListedFeed, Topic
@@ -50,6 +54,9 @@ FEEDRULE = "https://feedrule.com/"
 FEEDRULE_FORM = "https://feedrule.com/?feed="  # the email-digest form, prefilled with a feed
 SUPPORT_EMAIL = "support@feedrule.com"  # where the report page sends reports and removal requests
 REPO = "https://github.com/feedrule/indexer"
+# The repository's stargazers_count: read once per build (anonymously: 60 calls an hour per IP) and
+# shown beside the header's GitHub link, so no visitor's browser calls GitHub for it.
+REPO_API = "https://api.github.com/repos/feedrule/indexer"
 FILES = files("indexer.publish")  # the templates, stylesheet and icon sit next to this module
 ICON = "feedrule.svg"
 # Link previews (og:image): a 1200x630 image in the dark theme, made by hand: a framed screenshot
@@ -108,7 +115,27 @@ _env.globals.update(
     stats_page=STATS_PAGE,
     api_page=API_PAGE,
     noindex=False,
+    stars=None,  # the header's star count: none shown until set_stars
 )
+
+
+def fetch_stars(timeout: float = 10) -> int | None:
+    """The repository's star count, or None (no count shown) when GitHub can't be reached or
+    answers anything else: a build never fails for it."""
+    request = urllib.request.Request(
+        REPO_API, headers={"Accept": "application/vnd.github+json", "User-Agent": USER_AGENT}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            count = json.load(response).get("stargazers_count")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return count if type(count) is int and count >= 0 else None
+
+
+def set_stars(count: int | None) -> None:
+    """Show `count` beside the header's GitHub link on every page rendered after this."""
+    _env.globals["stars"] = count
 
 
 class Source(NamedTuple):

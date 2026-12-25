@@ -3,6 +3,7 @@ directory."""
 
 import hashlib
 import html
+import io
 import json
 import re
 import unicodedata
@@ -391,8 +392,15 @@ def test_header_links_the_repository(tmp_path: Path) -> None:
     index = (out / "docs" / "index.html").read_text()
     topic_page = (out / "docs" / "topic" / "css" / "index.html").read_text()
     for page in (index, topic_page):
-        bar = page.split('<ul class="nav-bar">')[1].split("</ul>")[0]
-        assert '<a href="https://github.com/feedrule/indexer" rel="nofollow"' in bar
+        nav = page.split('<nav class="nav"')[1].split("</nav>")[0]
+        # outside the bar and the Menu, so narrow screens show it too, and only once
+        before_bar = nav.split('<ul class="nav-bar">')[0]
+        assert (
+            '<a class="repo" href="https://github.com/feedrule/indexer" rel="nofollow"'
+            in before_bar
+        )
+        assert nav.count('href="https://github.com/feedrule/indexer"') == 1
+        assert 'class="stars"' not in nav  # no count until set_stars
     # a topic page links the site's own pages from two levels down
     assert '<a href="../../stats/"' in topic_page and '<a href="../../api/"' in topic_page
 
@@ -910,7 +918,6 @@ def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None
     for links in (bar, menu):
         assert '<a href="https://feedrule.com/"' in links  # feedrule.com: followed
         assert '<a href="stats/"' in links and '<a href="api/"' in links
-        assert 'rel="nofollow"' in links.split(">GitHub</a>")[0].rsplit("<a ", 1)[1]
         assert 'blob/output/SPEC.md" rel="nofollow"' in links
     assert "<summary>Menu</summary>" in menu and "RSQL queries" in menu  # with what each is
     assert "statistics</a>" not in index.split("<main")[1]  # not in the lead
@@ -1108,3 +1115,48 @@ def test_old_description_html_is_cut_to_the_current_length() -> None:
     rich = _post({"link": "https://x.example/p", "description_html": old})["description_html"]
     text = rich.removeprefix("<p>").removesuffix("</p>")
     assert text.endswith("…") and len(text) <= MAX_TEXT + 1
+
+
+def test_header_shows_the_star_count_once_set(tmp_path: Path) -> None:
+    feeds = [feed(0, "rust")]
+    try:
+        site.set_stars(1234)
+        write_output(tmp_path / "o", feeds, top=None, generated=NOW, success_days=180, item_years=5)
+        for page in ("index.html", "topic/rust/index.html", "api/index.html"):
+            nav = (tmp_path / "o" / "docs" / page).read_text().split('<nav class="nav"')[1]
+            github = nav.split('<a class="repo"')[1].split("</a>")[0]
+            assert 'aria-label="GitHub, starred 1,234 times"' in github, page
+            assert '<span class="stars" aria-hidden="true">★ 1,234</span>' in github, page
+            assert nav.split("</nav>")[0].count('class="stars"') == 1, page
+    finally:
+        site.set_stars(None)
+    write_output(tmp_path / "o", feeds, top=None, generated=NOW, success_days=180, item_years=5)
+    index = (tmp_path / "o" / "docs" / "index.html").read_text()
+    assert 'class="stars"' not in index and 'aria-label="GitHub"' in index
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        (b'{"stargazers_count": 8}', 8),
+        (b'{"stargazers_count": "8"}', None),
+        (b'{"stargazers_count": true}', None),
+        (b'{"stargazers_count": -1}', None),
+        (b'{"message": "API rate limit exceeded"}', None),
+        (b"[1]", None),
+        (b"<html>", None),
+    ],
+)
+def test_fetch_stars_takes_only_a_count(
+    monkeypatch: pytest.MonkeyPatch, body: bytes, expected: int | None
+) -> None:
+    monkeypatch.setattr(site.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(body))
+    assert site.fetch_stars() == expected
+
+
+def test_fetch_stars_is_none_when_github_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail(*args: object, **kwargs: object) -> None:
+        raise site.urllib.error.URLError("offline")
+
+    monkeypatch.setattr(site.urllib.request, "urlopen", fail)
+    assert site.fetch_stars() is None

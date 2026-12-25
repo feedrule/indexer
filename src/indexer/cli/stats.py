@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from indexer.cli.common import add_database_url, database
+from indexer.publish import site
 from indexer.publish.export import DATA_URL, MARKER, SITE_URL
 from indexer.publish.stats import compute, write_stats
 
@@ -58,6 +59,7 @@ async def run(args: argparse.Namespace) -> int:
         aggregates = await db.stats(args.success_days, args.item_years)
     generated = datetime.now(UTC)
     stats = compute(aggregates, out, generated, args.success_days, args.posts_dir)
+    site.set_stars(site.fetch_stars())  # the header's count, or none if GitHub fails
     write_stats(out, stats, site_url=args.site_url, data_url=args.data_url)
     print(
         f"stats: {stats['listed']} listed feeds, {stats['checks']['working']} working feeds;"
