@@ -17,7 +17,8 @@ Four pipelines run on a schedule in GitHub Actions:
 4. **Publish** turns the live feeds into a static website, data files and a search index. See
    [Publishing](05-publishing.md).
 
-There is no server. The state is a Postgres database (Supabase) and a few git branches. A handful of
+There is no server. The state is a Postgres database (Supabase) and a few git branches, some in the private
+repository feedrule/proposals. A handful of
 smaller pipelines clean up, undo mistakes and run experiments: see
 [Maintenance](06-maintenance.md).
 

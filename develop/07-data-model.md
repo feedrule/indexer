@@ -1,12 +1,13 @@
 # Data model
 
-The state lives in three places:
+The state lives in:
 
 - **Postgres** (Supabase in production, the compose `postgres` service locally): the feeds we
   know about and the results of checking them.
 - **The `output` and `posts` branches**: what is published (see [Publishing](05-publishing.md)).
-- **The `proposals`, `binaries` and `clusters` branches**: reviewed proposals, the trained
-  proposal filter, and the sentence clusters kept by hand (experimental).
+- **The `binaries` branch**: the trained proposal filter.
+- **The private repository feedrule/proposals**: reviewed proposals (`proposals` branch) and the
+  sentence clusters kept by hand (`clusters` branch).
 
 Liquibase owns the schema (`src/indexer/db/liquibase/changelog/`), and `src/indexer/db/models.py`
 mirrors it as dataclasses. Look there for the exact columns.

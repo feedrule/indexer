@@ -15,8 +15,9 @@ Common Crawl), check them regularly and securely, and publish the active ones by
 
 ## State
 
-The state is divided into 3 places, a Postgres instance on Supabase and the `output` and `posts`
-branches in GitHub. In local tests, use the database service in the compose file.
+The state is divided into 3 places, a Postgres instance on Supabase, the `output` and `posts`
+branches in GitHub, and the private repository `feedrule/proposals` (proposals, kept clusters).
+In local tests, use the database service in the compose file.
 
 ## Core pipelines
 
@@ -29,7 +30,7 @@ There is no other backend server.
   curated lists maintained by other projects, and two curated
   lists maintained in this project.
   - `data/submissions.txt`: User-submitted feeds.
-  - `data/proposals` from the `proposals` branch with `accept: true`.
+  - `data/proposals` from the `proposals` branch of `feedrule/proposals` with `accept: true`.
 - The `check` pipeline selects the never-checked and oldest-checked feeds from the `inputs` table,
   runs the health checks on them (live and active), and assigns them languages
   (using fastText) and topics (the labels of the kept clusters their English sentences fall in,
@@ -57,8 +58,8 @@ There is no other backend server.
 - `clusters` A pipeline that maps a random sample of the sentences of recent posts
   (posts branch and rejected proposals) into meaning vectors using MiniLM, groups them into
   unsupervised clusters with k-means, and pushes those not too close to a kept cluster to a new
-  `clusters-<timestamp>` branch. The clusters worth keeping are copied by hand into the
-  `clusters` branch, never force-pushed. The check pipeline reads that branch for topics.
+  `clusters-<timestamp>` branch of `feedrule/proposals`. The clusters worth keeping are copied by
+  hand into its `clusters` branch, never force-pushed. The check pipeline reads that branch for topics.
 - `undo` un-indexes feeds that should not have been added (a URL still in a source comes back).
 
 ## Constraints
@@ -180,8 +181,9 @@ Don't change, undo or work around any of these without asking the user.
   no-new-privileges). The local password is only in a git-ignored `.env`; settings are overridden by
   env.
 - Workflows run `docker compose run --rm --no-deps -T`.
-  - Permissions: `contents: read`, except the workflows that push (publish, proposals,
-    clusters: `write`) and cleanup (`issues: write`); `persist-credentials: false`.
+  - Permissions: `contents: read`, except the workflows that push here (publish, train:
+    `write`) and cleanup (`issues: write`); `persist-credentials: false`, except where proposals
+    and clusters push to `feedrule/proposals` (the `PROPOSALS_KEY` deploy key).
   - One shared concurrency group (`indexer-db`), except publish and proposals (read-only on the
     database, their own queued groups) and clusters (no database, its own group).
   - Supabase goes through the IPv4 session pooler.

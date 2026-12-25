@@ -8,13 +8,6 @@ added: someone reviews them first.
 Why an old crawl? A feed that existed years ago and still posts today has shown it lasts, which a
 fresh crawl can't tell you.
 
-The proposal files live in a private repository, `feedrule/proposals` (its `proposals` branch,
-and one `proposals-<timestamp>` branch per open run), because they hold recent post text from
-feeds that were never published. The workflows reach it with the `PROPOSALS_KEY` deploy key (a
-repository secret here, with write access there). In a local clone, add it as the `proposals`
-remote: `git remote add proposals git@github.com:feedrule/proposals.git`. The review page on the
-site can't read a private repository, so it doesn't work for now.
-
 ## How a run works
 
 1. Download one or more random WAT files (about 300 MB each) from a crawl a few years old. WAT files list the `<link>`
@@ -31,8 +24,9 @@ site can't read a private repository, so it doesn't work for now.
 
 ## Where proposals live
 
-All reviewed proposals are on the `proposals` branch, in `data/proposals/<yyyymm>/`. It is an
-orphan branch, so proposals never add to the size of `develop`.
+Proposals hold post text from feeds that were never published, so they live in the private
+repository `feedrule/proposals` (the `proposals` remote; the workflows use the `PROPOSALS_KEY`
+deploy key). All reviewed proposals are on its `proposals` branch, in `data/proposals/<yyyymm>/`.
 
 Each run pushes a new orphan branch, `proposals-<yyyymmdd-HHMMSS>`, holding only its own files:
 
@@ -53,11 +47,8 @@ from (one you're unsure about). What makes a good feed is written in
 You can review:
 
 - **in GitHub's editor**, on the proposal's branch;
-- **on the site**, at `review/?p=<yyyymmdd-HHMMSS>` (the summary links it), one feed at a time; it
-  saves nothing, so download the result and commit it on the branch. Feeds already rejected are
-  hidden, and so are those the model review left unsure; add `&rejected=1` or `&unsure=1` to
-  show them too. Besides the file's fields, each feed links to the site in the Wayback Machine
-  in its crawl's year and to a web search for its name;
+- **on the site**, at `review/?p=<yyyymmdd-HHMMSS>`: not working for now, as the page can't read
+  the private repository;
 - **with a model**: `indexer review FILE` asks Haiku about each feed, and `indexer review-cycle FILE`
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score
   liked best). When Opus's full read scores a feed 3 (unsure), the proposal score decides it:
@@ -96,7 +87,8 @@ merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 ## Running it locally
 
 ```sh
-git fetch proposals && git worktree add proposals proposals/proposals   # the workflow's layout
+git remote add proposals git@github.com:feedrule/proposals.git && git fetch proposals
+git worktree add proposals proposals/proposals && git worktree add kept proposals/clusters
 mkdir -p output && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm proposals \
   proposals --report output/proposals.md
 ```
