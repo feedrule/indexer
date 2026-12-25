@@ -8,6 +8,13 @@ added: someone reviews them first.
 Why an old crawl? A feed that existed years ago and still posts today has shown it lasts, which a
 fresh crawl can't tell you.
 
+The proposal files live in a private repository, `feedrule/proposals` (its `proposals` branch,
+and one `proposals-<timestamp>` branch per open run), because they hold recent post text from
+feeds that were never published. The workflows reach it with the `PROPOSALS_KEY` deploy key (a
+repository secret here, with write access there). In a local clone, add it as the `proposals`
+remote: `git remote add proposals git@github.com:feedrule/proposals.git`. The review page on the
+site can't read a private repository, so it doesn't work for now.
+
 ## How a run works
 
 1. Download one or more random WAT files (about 300 MB each) from a crawl a few years old. WAT files list the `<link>`
@@ -59,7 +66,7 @@ You can review:
   only its own file, and the command checks the answers and commits them.
 
 Then merge the branch into `proposals` and delete it, or just delete it to drop the whole
-batch:
+batch (in a clone of feedrule/proposals, where it is `origin`):
 
 ```sh
 git fetch origin && git switch proposals && git pull --ff-only
@@ -89,7 +96,7 @@ merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 ## Running it locally
 
 ```sh
-git worktree add proposals origin/proposals   # the layout the workflow uses
+git fetch proposals && git worktree add proposals proposals/proposals   # the workflow's layout
 mkdir -p output && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm proposals \
   proposals --report output/proposals.md
 ```

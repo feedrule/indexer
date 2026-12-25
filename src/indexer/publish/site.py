@@ -577,10 +577,11 @@ SOURCES = (
     Source("matthiasjost/dotnet-creators-opml",
            "https://github.com/matthiasjost/dotnet-creators-opml",
            "MIT", "", ".NET blogs", ""),
-    Source("Feedrule Indexer", f"{REPO}/tree/proposals/data/proposals",
+    # The proposal files are in a private repository: both links go to how proposals work.
+    Source("Feedrule Indexer", f"{REPO}/blob/develop/develop/03-proposals.md",
            "Common Crawl terms", "https://commoncrawl.org/terms-of-use",
            "old feeds still active today, reviewed by hand",
-           f"{REPO}/tree/proposals/data/proposals#readme", "data/proposals/"),
+           f"{REPO}/blob/develop/develop/03-proposals.md", "data/proposals/"),
     Source("data/submissions.txt", f"{REPO}/blob/develop/data/submissions.txt",
            "MIT", "", "feeds submitted to the project", ""),
 )  # fmt: skip

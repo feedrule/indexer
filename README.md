@@ -56,7 +56,7 @@ feed is alive, not that anyone vouches for its content.
 Our feeds come from the curated lists shown on the
 [home page](https://feedrule.github.io/indexer/#sources) and from our semi-automated proposal
 process. Read more about that process
-[here](https://github.com/feedrule/indexer/tree/proposals/data/proposals#readme).
+[here](develop/03-proposals.md).
 
 ## Add a feed
 

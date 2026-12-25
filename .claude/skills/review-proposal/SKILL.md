@@ -15,9 +15,11 @@ answer lines only.
 
 ## Steps
 
-1. **A checkout of the proposal's branch** `proposals-<yyyymmdd-HHMMSS>`, tracking origin, in a
-   worktree under the scratchpad (never the `proposals` worktree, never a new branch name):
-   `git worktree add --track -b proposals-<stamp> <dir> origin/proposals-<stamp>` (or reuse one).
+1. **A checkout of the proposal's branch** `proposals-<yyyymmdd-HHMMSS>`, tracking the
+   `proposals` remote (the private repository feedrule/proposals), in a worktree under the
+   scratchpad (never the `proposals` worktree, never a new branch name): `git fetch proposals`,
+   then `git worktree add --track -b proposals-<stamp> <dir> proposals/proposals-<stamp>` (or
+   reuse one).
    FILE below is the proposal's `.yaml` in it. Run every command from the repo root.
 
 2. **First step, Haiku on every feed:**

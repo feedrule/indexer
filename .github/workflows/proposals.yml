@@ -5,8 +5,10 @@
 # inserted here: the daily input job checks out the proposals branch and loads the feeds marked
 # accept: true.
 #
-# Every proposing run reads the proposals branch (to skip known URLs) and pushes its own orphan
-# branch, proposals-<UTC timestamp>: one commit with only that run's files, no history. No pull
+# The proposals live in the private repository feedrule/proposals (the PROPOSALS_KEY deploy key,
+# with write access), so post text from feeds is not published here. Every proposing run reads
+# its proposals branch (to skip known URLs) and pushes its own orphan branch there,
+# proposals-<UTC timestamp>: one commit with only that run's files, no history. No pull
 # request is opened (a PR keeps its commits on GitHub forever, so the repository could never shrink): the
 # operator reviews the file on the branch, merges it into proposals and deletes the
 # branch, as the summary file says. Reads the inputs table (to skip known URLs) with the
@@ -40,7 +42,7 @@ on:
         default: "0.3"
 
 permissions:
-  contents: write # to push the run's proposals-<timestamp> branch
+  contents: read # the run's branch goes to feedrule/proposals, with the PROPOSALS_KEY deploy key
 
 concurrency:
   group: proposals # only reads the database (known inputs), so it never waits for check or input
@@ -59,7 +61,7 @@ jobs:
         dbname=${{ secrets.SUPABASE_DB_NAME }} user=${{ secrets.SUPABASE_DB_USER }}
         sslmode=require
       PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      GH_TOKEN: ${{ github.token }}
+      PROPOSALS_REPO: https://github.com/feedrule/proposals # private: the proposal files
       # Scheduled runs have no inputs: fall back to the defaults. Passed through the
       # environment, never pasted into the script.
       WAT_FILES: ${{ inputs.wat-files || 1 }}
@@ -73,12 +75,16 @@ jobs:
           ref: develop
           persist-credentials: false
 
-      - name: Check out the proposals branch
+      - name: Check out the proposals branch (private repository, PROPOSALS_KEY deploy key)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: feedrule/proposals
           ref: proposals
           path: proposals
-          persist-credentials: false
+          ssh-key: ${{ secrets.PROPOSALS_KEY }}
+          # Kept for the push below: the key file stays in the runner's temp folder, which no
+          # container mounts (they get proposals/data/proposals only).
+          persist-credentials: true
 
       - name: Check out the clusters branch (the kept clusters, for topics and penalties)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -131,9 +137,7 @@ jobs:
             echo
             echo "**To review**"
             echo
-            echo "- [Review it on the site](https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/review/?p=$stamp)"
-            echo "  one feed at a time, download the file and upload it to the branch; or"
-            echo "  [edit the file]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/edit/$branch/$file) on the branch:"
+            echo "- [Edit the file]($PROPOSALS_REPO/edit/$branch/$file) on the branch:"
             echo "  set \`accept: true\` on each feed to keep, and commit."
             echo "- To try them in a feed reader, download [\`$(basename "$opml")\`]($(basename "$opml"))"
             echo "  and import it."
@@ -155,9 +159,6 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               -c core.hooksPath=/dev/null \
               commit -q -m "Propose feeds from Common Crawl, $stamp"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch:$branch"
-          { # the file's links are relative: they work on the branch, not on the run's page
-            echo "Review on the branch: [\`$summary\`]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$branch/$summary)"
-            echo
-            cat "$summary"
-          } >> "$GITHUB_STEP_SUMMARY"
+          git push -q origin "$branch:$branch"
+          # A link only: this repository's run pages are public, the proposals are not.
+          echo "Proposed on [\`$branch\`]($PROPOSALS_REPO/blob/$branch/$summary)." >> "$GITHUB_STEP_SUMMARY"

@@ -1,11 +1,13 @@
 # Clusters a random sample of the sentences of recent posts (input sample, 100,000 by default,
 # another sample each run) into K clusters (input k, 500 by default), leaves out those a cluster
-# kept on the `clusters` branch would match (input margin), and pushes the rest to a new branch,
+# kept on the `clusters` branch would match (input margin), and pushes the rest to a new branch
+# of the private repository feedrule/proposals (the PROPOSALS_KEY deploy key),
 # clusters-<yyyymmdd-HHMMSS> (the build's UTC start, the prefix of every cluster id in it):
 # data/clusters/ with posts.json, a folder per cluster, and index.md (a link to each). The
 # clusters worth keeping are copied by hand into the `clusters` branch (develop/06-maintenance.md).
 # By hand only: experimental. The sentences are the post titles and descriptions of the posts
-# branch's files (written by publish.yml) and of the rejected proposals on the proposals branch.
+# branch's files (written by publish.yml) and of the rejected proposals on the proposals branch;
+# their samples are why the run's branch is private.
 #
 # The container reads checked-out files only: no database, no network, no token. The push
 # happens on the runner: one orphan commit on a branch that did not exist (never a force-push).
@@ -28,7 +30,7 @@ on:
         default: 0
 
 permissions:
-  contents: write # to push the run's branch
+  contents: read # the run's branch goes to feedrule/proposals, with the PROPOSALS_KEY deploy key
 
 concurrency:
   group: clusters
@@ -50,12 +52,16 @@ jobs:
           path: published
           persist-credentials: false
 
-      - name: Check out the proposals branch
+      - name: Check out the proposals branch (private repository, PROPOSALS_KEY deploy key)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: feedrule/proposals
           ref: proposals
           path: proposals
-          persist-credentials: false
+          ssh-key: ${{ secrets.PROPOSALS_KEY }}
+          # Kept for the push below: the key file stays in the runner's temp folder, which no
+          # container mounts (they get proposals/data/proposals only).
+          persist-credentials: true
 
       - name: Check out the clusters branch (the kept clusters)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,20 +84,19 @@ jobs:
             clusters --posts posts --posts-commit "$(git -C published rev-parse HEAD)" \
             --sample "$SAMPLE" -k "$K" --known kept --margin "$MARGIN"
 
-      - name: Push to a new branch
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Push to a new branch of feedrule/proposals
+        # Private: the clusters' sample sentences include rejected proposals' post text.
         run: |
           built="$(jq -r .built_at data/clusters/posts.json)"
           branch="clusters-$(date -u -d "$built" +%Y%m%d-%H%M%S)"
-          git init -q -b "$branch" run
-          mkdir -p run/data/clusters
-          cp -R data/clusters/. run/data/clusters/
-          cd run
-          git add -A
+          cd proposals
+          git switch -q --orphan "$branch" # an empty index and work tree, no history
+          mkdir -p data/clusters
+          cp -R ../data/clusters/. data/clusters/
+          git add data/clusters
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              -c core.hooksPath=/dev/null \
               commit -q -m "Cluster the sentences of recent posts, $built"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            "$branch:refs/heads/$branch"
-          echo "Pushed $branch"
+          git push -q origin "$branch:refs/heads/$branch"
+          echo "Pushed $branch to feedrule/proposals"

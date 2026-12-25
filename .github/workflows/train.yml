@@ -27,11 +27,13 @@ jobs:
           ref: develop
           persist-credentials: false
 
-      - name: Check out the proposals branch
+      - name: Check out the proposals branch (private repository, PROPOSALS_KEY deploy key)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: feedrule/proposals
           ref: proposals
           path: proposals
+          ssh-key: ${{ secrets.PROPOSALS_KEY }}
           persist-credentials: false
 
       - name: Build image

@@ -26,7 +26,8 @@ only in the database, are lost for good.
 
 `clusters.yml` groups the sentences of recent posts into clusters. The clusters kept on the
 `clusters` branch give feeds their topics (see [Data model](07-data-model.md)). Each run pushes a new branch named after its start,
-`clusters-<yyyymmdd-HHMMSS>`, which holds `data/clusters/`: one folder per cluster (its
+`clusters-<yyyymmdd-HHMMSS>`, to the private repository feedrule/proposals (the `proposals`
+remote: its samples include rejected proposals' text), which holds `data/clusters/`: one folder per cluster (its
 `cluster.yaml` and centre), the run's description, and an index linking to each cluster.
 Each run clusters another random sample of sentences, and leaves out the clusters that one
 already kept on the `clusters` branch would match, as if their centre were a sentence: a run
@@ -35,14 +36,15 @@ cluster's nearest can be a kept one, so a near miss can be judged by hand.
 
 The `clusters` branch keeps the clusters chosen by hand. It is never force-pushed, so hand edits
 to a cluster (its label, or the similarity from which a sentence gets it) keep their history.
-Copy the folders worth keeping from a run's branch, then delete that branch:
+Copy the folders worth keeping from a run's branch, then delete that branch. A kept cluster's
+samples become public: check them first.
 
 ```sh
-git fetch origin clusters-20261214-010643
+git fetch proposals clusters-20261214-010643
 git switch clusters  # the first time: git switch --orphan clusters
 git checkout FETCH_HEAD -- data/clusters/20261214-010643-0001-vibe-coding
 git commit -m "Clusters: vibe coding" && git push
-git push origin --delete clusters-20261214-010643
+git push proposals --delete clusters-20261214-010643
 ```
 
 A cluster's id is the run's start and a counter, so clusters from different runs never collide,
