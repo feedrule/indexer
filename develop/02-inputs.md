@@ -1,11 +1,11 @@
 # Inputs
 
-The `inputs` table holds every feed URL to check, one row per URL. It only grows: nothing ever
-deletes from it, so a broken or truncated upstream list adds nothing harmful and removes
+The `inputs` table holds every feed URL to check, one row per URL. It only grows (except through
+`undo` and `drop-tables`), so a broken or truncated upstream list adds nothing harmful and removes
 nothing.
 
 - `url`: the feed URL, in the form the checker validates (primary key)
-- `source`: where it was found: the list file's URL, or the Common Crawl file
+- `source`: where it was found: the list's URL, or the Common Crawl file
 - `source_license`: that list's license (an SPDX id)
 - `first_seen_at`: when the URL was first loaded
 - `last_checked_at`: when it was last checked; `null` means never

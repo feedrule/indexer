@@ -1,8 +1,8 @@
 # Proposals: feeds that survived from an old crawl
 
-Proposals are how the index finds feeds that nobody listed. Once a week, `indexer proposals`
-reads part of an old [Common Crawl](https://commoncrawl.org), collects the feeds that pages
-advertised back then, and checks which are still alive today. The survivors are **proposed**, not
+Proposals are how the index finds feeds that nobody listed. `indexer proposals` reads part of
+an old [Common Crawl](https://commoncrawl.org), collects the feeds that pages advertised back
+then, and checks which are still alive today. The survivors are **proposed**, not
 added: someone reviews them first.
 
 Why an old crawl? A feed that existed years ago and still posts today has shown it lasts, which a

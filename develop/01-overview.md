@@ -6,7 +6,7 @@ why is in the [README](../README.md). These files explain how it works.
 
 ## How it fits together
 
-Four pipelines run on a schedule in GitHub Actions:
+Four pipelines run in GitHub Actions:
 
 1. **Input** collects candidate feed URLs from curated lists, user submissions and accepted
    proposals. See [Inputs](02-inputs.md).
@@ -56,7 +56,7 @@ stops everything (add `-v` to delete the data).
 | --- | --- | --- | --- |
 | load feed URLs from the sources | `indexer load-inputs data/sources.toml` | `input` | `input.yml` |
 | propose feeds from an old crawl | `indexer proposals` | `proposals` | `proposals.yml` |
-| review a proposal with a model | `indexer review FILE` | | |
+| review a proposal with a model | `indexer review-cycle FILE` | | |
 | train the proposal filter | `indexer train` | `train` | `train.yml` |
 | check the most outdated inputs | `indexer run --from-inputs` | `check` | `check.yml` |
 | write the site and data files | `indexer export` | `export` | `publish.yml` |

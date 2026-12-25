@@ -1,7 +1,7 @@
 # Feedrule: a directory of active RSS feeds
 
 Tens of thousands of RSS and Atom feeds, sorted by topic, that are **still alive**. Every feed is
-re-checked about every two weeks, and only feeds that work and have posted in the last year are
+re-checked regularly, and only feeds that work and have posted in the last year are
 listed. Dead feeds drop off on their own; nobody prunes the list by hand.
 
 **[Browse and search the feeds →](https://feedrule.github.io/indexer/)**
@@ -31,7 +31,7 @@ A few popular topics: [ai](https://feedrule.github.io/indexer/topic/ai/) ·
   feed reader (Feedly, Inoreader, NetNewsWire, FreshRSS, Miniflux, Thunderbird and most others
   have **Import OPML**). It holds the first 500 feeds of the topic's page, so for a big topic
   you may prefer to pick feeds from its page.
-- **Get a feed by email.** A feed's Newsletter link (an icon in search results) leads to
+- **Get a feed by email.** A feed's Newsletter link leads to
   [feedrule.com](https://feedrule.com/) with that feed filled in, through a page that says the
   digest comes from Feedrule, not the blog. Feedrule also combines feeds and
   filters them.

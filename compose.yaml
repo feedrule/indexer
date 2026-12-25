@@ -69,7 +69,7 @@ services:
     command: ["load-inputs", "data/sources.toml"]
 
   # Proposes feeds from a ~5-year-old Common Crawl crawl that are still active today: writes
-  # them to a new data/proposals/<yyyymm>/<dd-HHMMSS>.yaml (for a pull request) and
+  # them to a new data/proposals/<yyyymm>/<dd-HHMMSS>.yaml and
   # output/proposals.md. data/proposals/ is the proposals branch's, from a checkout in ./proposals
   # (its .git stays outside the container). Locally:
   #   git worktree add proposals proposals/proposals && git worktree add kept proposals/clusters
@@ -82,7 +82,7 @@ services:
       - ./proposals/data/proposals:/work/data/proposals # the proposal files, and the new one
       - ./data/models:/work/data/models:ro # the proposal filter train.yml stored (binaries branch)
       - ./kept/data/clusters:/work/kept:ro # the clusters branch's data/clusters/: topics, penalties
-      - ./output:/work/output # the pull request report
+      - ./output:/work/output # the run's report
     command: ["proposals", "--report", "output/proposals.md"]
 
   # Checks a URL file in ./data, or the most outdated inputs, and exits.
