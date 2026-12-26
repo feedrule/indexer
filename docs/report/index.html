@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a feed</title>
+<meta name="description" content="Report a feed listed by Feedrule Indexer, or ask for its removal.">
+<link rel="canonical" href="https://feedrule.github.io/indexer/report/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Report a feed">
+<meta property="og:description" content="Report a feed listed by Feedrule Indexer, or ask for its removal.">
+<meta property="og:url" content="https://feedrule.github.io/indexer/report/">
+<meta property="og:image" content="https://feedrule.github.io/indexer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The home page of Search RSS feeds: a search box and the most popular topics.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../feedrule.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=5f038e9fd790">
+</head>
+<body>
+<header class="bar"><div class="wrap" data-nosnippet>
+<a class="brand" href="../"><img src="../feedrule.svg" width="24" height="24" alt=""><span class="brand-name">Search RSS feeds</span></a><nav class="nav" aria-label="Site">
+<a class="repo" href="https://github.com/feedrule/indexer" rel="nofollow" title="The source code of this project." aria-label="GitHub, starred 8 times"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span class="repo-name">GitHub</span><span class="stars" aria-hidden="true">★ 8</span></a>
+<ul class="nav-bar">
+<li><a href="https://feedrule.com/" title="Combine feeds, filter them with RSQL queries, and get email digests, for free.">Feedrule</a></li>
+<li><a href="../stats/" title="How active the listed feeds are, how they are served and what generates them.">Statistics</a></li>
+<li><a href="../api/" title="Experimental access to the data over GitHub Pages.">API</a></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow" title="The files and fields of the published data.">Dataset</a></li>
+</ul>
+<details class="nav-menu"><summary aria-label="Menu" title="Menu"><svg class="open-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><svg class="close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></summary>
+<ul>
+<li><a href="https://feedrule.com/">Feedrule</a><span>Combine feeds, filter them with RSQL queries, and get email digests, for free.</span></li>
+<li><a href="../stats/">Statistics</a><span>How active the listed feeds are, how they are served and what generates them.</span></li>
+<li><a href="../api/">API</a><span>Experimental access to the data over GitHub Pages.</span></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow">Dataset</a><span>The files and fields of the published data.</span></li>
+</ul>
+</details>
+</nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">All topics</a> / Report</nav>
+<article class="pv nl" id="report">
+<h1 id="title">Report a feed</h1>
+<p id="status" class="lead">Loading…</p>
+<noscript><p class="lead">This page needs JavaScript to load the feed. You can still write to
+<a href="mailto:support@feedrule.com">support@feedrule.com</a>.</p></noscript>
+</article>
+<script>
+// Behind each feed's Report link: how to report it or ask for its removal, by email or with a
+// GitHub issue (the report.yml form), both prefilled with the feed's URL. ?sha=<SHA-256 of the
+// feed's URL, 64 hex> names the feed's preview (output branch), so only listed feeds get a page.
+// The preview is untrusted: its text only goes in through textContent, and the links are built
+// from its http(s) URL, encoded as one query value.
+(() => {
+  const DATA = "https://raw.githubusercontent.com/feedrule/indexer/output/", EMAIL = "support@feedrule.com", ISSUE = "https://github.com/feedrule/indexer/issues/new";
+  const sha = new URLSearchParams(location.search).get("sha") || "";
+  const page = document.getElementById("report"), status = document.getElementById("status");
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const http = (url) => {
+    try { return ["http:", "https:"].includes(new URL(url).protocol) ? new URL(url) : null; } catch { return null; }
+  };
+
+  const show = (feed, url) => {
+    const title = String(feed.title ?? "").replace(/\s+/g, " ").trim() || url.hostname;
+    document.title = `Report ${title}`;
+    document.getElementById("title").textContent = `Report ${title}`;
+    status.remove();
+    page.append(
+      el("p", "host", url.href),
+      el("p", "lead", "Something wrong with this listing? Tell us: for example, it's your feed and "
+        + "you'd like it removed, its topics are wrong, it's spam or "
+        + "reposted content, or it's broken."),
+      el("p", null, "If it's your feed, we'll remove it."));
+    const subject = `Report: ${url.href}`;
+    const body = `Feed: ${url.href}\n\nWhat's wrong (for example: it's my feed and I'd like it removed, `
+      + "wrong topics, spam or reposted content, broken):\n\n";
+    const actions = el("p", "actions");
+    const mail = el("a", "button ghost", `Email ${EMAIL}`);
+    mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const issue = el("a", "button", "Open a GitHub issue");
+    issue.href = `${ISSUE}?template=report.yml&title=${encodeURIComponent(subject)}`
+      + `&feed=${encodeURIComponent(url.href)}`;
+    issue.rel = "nofollow noopener";
+    // back to wherever the reader came from on this site; the home page when they came from elsewhere
+    const back = el("a", "button ghost", "Back");
+    back.href = "../";
+    back.addEventListener("click", (event) => {
+      if (!document.referrer.startsWith(location.origin + "/")) return;
+      event.preventDefault();
+      history.back();
+    });
+    actions.append(issue, " ", mail, " ", back);
+    page.append(actions);
+  };
+
+  if (!/^[0-9a-f]{64}$/.test(sha)) {
+    status.textContent = "This link doesn't name a feed.";
+    return;
+  }
+  fetch(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`)
+    .then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .then((feed) => {
+      const url = feed && http(feed.url);
+      if (!url) status.textContent = "This feed is not listed any more.";
+      else show(feed, url);
+    })
+    .catch(() => { status.textContent = "The page could not be loaded. Try again later."; });
+})();
+</script>
+</main>
+<footer class="wrap"><div data-nosnippet>
+<p>Checked between 19-DEC-2026 and 26-DEC-2026.</p></div></footer>
+</body>
+</html>
