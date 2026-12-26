@@ -1,6 +1,7 @@
 """Publishing lists per topic and the website: selection, escaping of untrusted text, and the output
 directory."""
 
+import base64
 import hashlib
 import html
 import io
@@ -791,8 +792,27 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert '<script src="../js-yaml.min.js"></script>' in html
     assert (out / "docs" / "js-yaml.min.js").read_text().startswith("/*! js-yaml 4.1.0 ")
     assert "/^(\\d{6})(\\d{2})-(\\d{6})$/" in html  # the only parameter: a proposal's stamp
-    assert '"https://raw.githubusercontent.com/feedrule/indexer/"' in html
-    assert "matching-refs/heads/proposals-" in html
+    # the private repository, through the API, with the typed token
+    assert '"https://api.github.com/repos/feedrule/proposals/"' in html
+    assert '"https://github.com/feedrule/proposals"' in html  # its edit and upload pages
+    assert '"git/matching-refs/heads/proposals-"' in html
+    assert "contents/${path}?ref=${b}" in html and '"application/vnd.github.raw"' in html
+    assert 'id="token" class="filter" type="password"' in html
+    assert "Authorization: `Bearer ${token()}`" in html and 'credentials: "omit"' in html
+    assert (
+        'searchParams.get("token")' not in html and 'get("token")' not in html
+    )  # never in the URL
+    # connections to GitHub's API only; the inline script runs by its hash
+    csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html)
+    assert csp is not None
+    assert "connect-src https://api.github.com;" in csp[1] and "default-src 'none'" in csp[1]
+    assert "unsafe-inline" not in csp[1]
+    scripts = re.findall(r"<script>(.*?)</script>", html, re.DOTALL)
+    assert len(scripts) == 1
+    assert "raw.githubusercontent.com" not in scripts[0] and "feedrule/indexer" not in scripts[0]
+    digest = base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode()
+    assert f"'sha256-{digest}'" in csp[1]
+    assert "Content-Security-Policy" not in (out / "docs" / "index.html").read_text()
     assert "REASONS" not in html and "data-reason" not in html  # a reject takes no reason
     assert "schema: jsyaml.CORE_SCHEMA" in html
     # a feed already rejected (accept: false with a reason or learn: true) is not shown, but kept

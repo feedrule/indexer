@@ -4,8 +4,9 @@ feeds), one preview page (preview/?sha=<SHA-256 of a feed URL>: a script fetches
 preview and posts files and shows them), one newsletter page (newsletter/?sha=...: who runs the
 email digest, before feedrule.com's form), one report page (report/?sha=...: how to report a
 feed or ask for its removal, by email or a GitHub issue), one review page
-(review/?p=<yyyymmdd-HHMMSS>: a script lists the open proposal branches, loads a proposal file
-and lets the operator decide feed by feed, then downloads the edited file), a stylesheet,
+(review/?p=<yyyymmdd-HHMMSS>: with a GitHub token typed in the page, a script lists the open
+proposal branches of the private repository, loads a proposal file and lets the operator decide
+feed by feed, then downloads the edited file), a stylesheet,
 feedrule.com's icon, a sitemap and .nojekyll. The data files (links.txt, OPML, previews) stay
 outside docs/ and are linked on raw.githubusercontent.com, so they don't count toward the Pages
 size limit.
@@ -22,8 +23,10 @@ accept, learn and reason lines, as `proposals.review` does.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
+import re
 import urllib.request
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime
@@ -67,9 +70,19 @@ GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
 # js-yaml 4.1.0 (MIT), dist/js-yaml.min.js of the npm package, whose sha512 integrity was checked:
 # the review page parses proposal files with it. Pinned: replace the file to update it.
 JS_YAML = "js-yaml.min.js"
-RAW_REPO = "https://raw.githubusercontent.com/feedrule/indexer/"  # + <branch>/<path>
-# open proposal branches: listed anonymously (CORS allowed, 60 calls an hour per IP)
-PROPOSAL_REFS = "https://api.github.com/repos/feedrule/indexer/git/matching-refs/heads/proposals-"
+# The proposals' private repository: the review page reads its branches and files through the API
+# (+ git/matching-refs/..., contents/<path>?ref=<branch>) with a token the reviewer types, and
+# links its edit and upload pages.
+PROPOSALS_REPO = "https://github.com/feedrule/proposals"
+PROPOSALS_API = "https://api.github.com/repos/feedrule/proposals/"
+# The review page's Content-Security-Policy: it connects only to GitHub's API (where the token
+# goes), loads only its own files, and runs only its own scripts (the inline one by its hash).
+REVIEW_CSP = (
+    "default-src 'none'; script-src 'self' {hashes}; style-src 'self'; img-src 'self'; "
+    "connect-src https://api.github.com; base-uri 'none'; form-action 'none'"
+)
+_CSP_SLOT = "@@CSP@@"
+_INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.DOTALL)
 STYLE = "style.css"
 # Pages link the stylesheet as style.css?v=<hash of its content>: GitHub Pages lets browsers
 # cache it for 10 minutes, and a new URL makes them load a changed stylesheet right away.
@@ -413,12 +426,13 @@ def render_review_page(
     data_url: str,
     index_dates: Mapping[str, str] | None = None,
 ) -> str:
-    """The proposal review page (docs/review/index.html): its script lists the open proposals-*
-    branches, loads one's file from raw.githubusercontent.com (or a merged one from the
-    proposals branch), shows one feed at a time to accept, reject (no reason: a reject drops
-    any reason line) or mark unsure, and downloads the file with those decisions. Nothing is
-    stored. noindex and not in the sitemap."""
-    return _env.get_template("review.html").render(
+    """The proposal review page (docs/review/index.html): with a GitHub token typed in the page,
+    its script lists the open proposals-* branches of the private repository, loads one's file
+    through the API (or a merged one from the proposals branch), shows one feed at a time to
+    accept, reject (no reason: a reject drops any reason line) or mark unsure, and downloads the
+    file with those decisions. Nothing is stored, not even the token. Its CSP allows connections
+    to api.github.com only, and its inline script by hash. noindex and not in the sitemap."""
+    html = _env.get_template("review.html").render(
         title="Review proposals",
         description="Review proposed feeds one at a time.",
         canonical=f"{site_url}review/",
@@ -427,12 +441,17 @@ def render_review_page(
         generated=generated,
         index_dates=index_dates,
         data_url=data_url,
-        raw_repo=RAW_REPO,
-        proposal_refs=PROPOSAL_REFS,
-        repo_url=REPO,
+        proposals_api=PROPOSALS_API,
+        repo_url=PROPOSALS_REPO,
         js_yaml=JS_YAML,
         noindex=True,
+        csp=_CSP_SLOT,
     )
+    hashes = " ".join(
+        "'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode() + "'"
+        for m in _INLINE_SCRIPT.finditer(html)
+    )
+    return html.replace(_CSP_SLOT, REVIEW_CSP.format(hashes=hashes), 1)
 
 
 def render_api_page(

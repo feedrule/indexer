@@ -47,8 +47,11 @@ from (one you're unsure about). What makes a good feed is written in
 You can review:
 
 - **in GitHub's editor**, on the proposal's branch;
-- **on the site**, at `review/?p=<yyyymmdd-HHMMSS>`: not working for now, as the page can't read
-  the private repository;
+- **on the site**, at `review/?p=<yyyymmdd-HHMMSS>`: the page reads the private repository with
+  a GitHub token you type in it (a fine-grained token that can only read its contents). The token
+  stays in the page: it isn't stored, goes only to GitHub's API, and the page can't connect
+  anywhere else. You download or copy the file with your decisions, then upload it or paste it on
+  the branch;
 - **with a model**: `indexer review FILE` asks Haiku about each feed, and `indexer review-cycle FILE`
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score
   liked best). When Opus's full read scores a feed 3 (unsure), the proposal score decides it:
