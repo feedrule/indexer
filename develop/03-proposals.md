@@ -48,9 +48,9 @@ You can review:
 
 - **in GitHub's editor**, on the proposal's branch;
 - **on the site**, at `review/?p=<yyyymmdd-HHMMSS>`: the page reads the private repository with
-  a GitHub token you type in it (a fine-grained token that can only read its contents). The token
-  stays in the page: it isn't stored, goes only to GitHub's API, and the page can't connect
-  anywhere else. You download or copy the file with your decisions, then upload it or paste it on
+  a GitHub token you type in it (a fine-grained token that can only read its contents). Once it works,
+  the browser keeps it for later visits until you click "Forget token". It goes only to GitHub's
+  API, and the page can't connect anywhere else. You download or copy the file with your decisions, then upload it or paste it on
   the branch;
 - **with a model**: `indexer review FILE` asks Haiku about each feed, and `indexer review-cycle FILE`
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score

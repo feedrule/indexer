@@ -430,8 +430,9 @@ def render_review_page(
     its script lists the open proposals-* branches of the private repository, loads one's file
     through the API (or a merged one from the proposals branch), shows one feed at a time to
     accept, reject (no reason: a reject drops any reason line) or mark unsure, and downloads the
-    file with those decisions. Nothing is stored, not even the token. Its CSP allows connections
-    to api.github.com only, and its inline script by hash. noindex and not in the sitemap."""
+    file with those decisions. Only the token is stored, in the browser, once it works. Its CSP
+    allows connections to api.github.com only, and its inline script by hash. noindex and not in
+    the sitemap."""
     html = _env.get_template("review.html").render(
         title="Review proposals",
         description="Review proposed feeds one at a time.",

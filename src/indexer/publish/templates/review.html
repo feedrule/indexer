@@ -7,11 +7,12 @@
 <input id="stamp" class="filter" placeholder="or a proposal, e.g. 20261128-161818" aria-label="Proposal" autocomplete="off">
 <input id="token" class="filter" type="password" placeholder="GitHub token" aria-label="GitHub token" autocomplete="off" spellcheck="false">
 <button class="button" type="submit">Load</button>
+<button id="forget" class="button ghost" type="button" hidden title="Remove the token saved in this browser">Forget token</button>
 </form>
 <p class="muted rv-note">The proposals are in the private repository feedrule/proposals: give a
 <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener" target="_blank">fine-grained token</a>
-with read access to its contents only, and an expiry date. The token stays in this page: it is
-never stored (a reload asks for it again) and goes only to api.github.com.</p>
+with read access to its contents only, and an expiry date. Once it works, this browser keeps it
+for your next visits (Forget token removes it); it goes only to api.github.com.</p>
 <p id="status" class="lead"></p>
 <noscript><p class="lead">This page needs JavaScript.</p></noscript>
 <section id="review" hidden>
@@ -36,9 +37,10 @@ never stored (a reload asks for it again) and goes only to api.github.com.</p>
 <script>
 // Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml) of the private repository
 // feedrule/proposals: from its proposals-<stamp> branch, else (merged) from the proposals branch,
-// read through GitHub's API with the token typed in the page. The token is only in the input
-// field: never stored, never in the URL, sent only to api.github.com (the page's CSP allows no
-// other connection) and never shown in a message. The file is untrusted text: it is parsed with
+// read through GitHub's API with the token typed in the page. A token that lists the proposals is
+// kept in localStorage and filled in on the next visit (Forget token, or a 401, removes it). It is
+// never in the URL, sent only to api.github.com (the page's CSP allows no other connection) and
+// never shown in a message. The file is untrusted text: it is parsed with
 // js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
 // URLs become links. The download (or copy) is the original text with, for each decided feed, its
 // accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
@@ -47,7 +49,7 @@ never stored (a reload asks for it again) and goes only to api.github.com.</p>
 // a feed the review cycle left unsure (learn: false and no reason), unless it has ?unsure=1. A
 // hidden feed's text is kept as it is in the download.
 // The feeds are shown lowest score first; the download keeps the file's order.
-// Nothing is stored: a reload starts over.
+// Nothing else is stored: a reload starts the review over.
 (() => {
   const API = {{ proposals_api|tojson }}, REPO = {{ repo_url|tojson }};
   const STAMP = /^(\d{6})(\d{2})-(\d{6})$/, KEYS = ["accept", "learn", "reason"];
@@ -400,7 +402,7 @@ never stored (a reload asks for it again) and goes only to api.github.com.</p>
   addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
   // The open proposals: the proposals-<stamp> branches (each is deleted once merged), listed once
-  // a token is typed.
+  // a token is typed or found in storage.
   const wanted = new URLSearchParams(location.search).get("p") || "";
   const option = (text) => Object.assign(el("option", null, text), { value: "" });
   let listed = "";
@@ -413,11 +415,14 @@ never stored (a reload asks for it again) and goes only to api.github.com.</p>
       const pending = api("git/matching-refs/heads/proposals-", "application/vnd.github+json");
       if (!pending) { open.replaceChildren(option("Open proposals: type a token")); return; }
       const r = await pending;
+      if (r.status === 401) forget();
       if (!r.ok) {
         open.replaceChildren(option("Open proposals unavailable"));
         status.textContent = `Could not list the open proposals. ${refused(r)}`;
         return;
       }
+      localStorage.setItem(SAVED, token());
+      $("forget").hidden = false;
       const refs = await r.json();
       const stamps = (Array.isArray(refs) ? refs : [])
         .map((x) => /^refs\/heads\/proposals-(\d{8}-\d{6})$/.exec(x && x.ref)?.[1])
@@ -430,11 +435,25 @@ never stored (a reload asks for it again) and goes only to api.github.com.</p>
       status.textContent = `Could not list the open proposals (${e.message}): type one.`;
     }
   };
+  const SAVED = "review-token";
+  const forget = () => {
+    localStorage.removeItem(SAVED);
+    $("forget").hidden = true;
+  };
+  $("forget").addEventListener("click", () => {
+    forget();
+    $("token").value = "";
+    listed = "";
+    $("open").replaceChildren(option("Open proposals: type a token"));
+  });
   $("open").replaceChildren(option("Open proposals: type a token"));
   $("token").addEventListener("change", list);
+  $("token").value = localStorage.getItem(SAVED) || "";
+  if (token()) list();
   if (wanted) {
     $("stamp").value = wanted;
-    status.textContent = "Type a GitHub token to load this proposal.";
+    if (token()) load(wanted);
+    else status.textContent = "Type a GitHub token to load this proposal.";
   }
 })();
 </script>

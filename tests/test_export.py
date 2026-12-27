@@ -819,7 +819,11 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert 'feed.accept === false && (line(feed.reason) !== "" || feed.learn === true)' in html
     assert "score(feeds[x]) - score(feeds[y]) || x - y" in html  # lowest score first
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
-    assert "localStorage" not in html and "sessionStorage" not in html  # nothing is stored
+    # only the token is stored, once it has listed the proposals; a 401 or Forget removes it
+    assert (
+        html.count("localStorage.setItem(") == 1 and "localStorage.setItem(SAVED, token())" in html
+    )
+    assert "localStorage.removeItem(SAVED)" in html and "sessionStorage" not in html
     # links to the site in its crawl's year in the Wayback Machine, and to a search for its name
     assert 'https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}' in html
     assert "https://duckduckgo.com/?q=${encodeURIComponent(" in html
