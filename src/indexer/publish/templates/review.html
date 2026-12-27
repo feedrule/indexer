@@ -14,9 +14,9 @@
 <p id="stats" class="rv-stats"></p>
 <span class="rv-out">
 <button id="reset" class="button ghost" type="button" title="Forget the Seen marks and changes kept in this browser for this proposal">Reset</button>
-<button id="copy" class="button ghost" type="button" title="Copy the file with your decisions, to paste on GitHub's edit page">Copy the file</button>
-<button id="download" class="button ghost" type="button">Download the file</button>
-<button id="commit" class="button" type="button" title="Commit the file with your changes to the proposal's branch on GitHub (the token needs write access)">Commit to the branch</button>
+<button id="copy" class="button ghost" type="button" title="Copy the file with your decisions, to paste on GitHub's edit page">Copy</button>
+<button id="download" class="button ghost" type="button" title="Download the file with your decisions">Download</button>
+<button id="commit" class="button" type="button" title="Commit the file with your changes to the proposal's branch on GitHub (the token needs write access)">Push</button>
 </span>
 </div>
 <p id="saved" class="muted rv-note"></p>
@@ -54,7 +54,7 @@
 // URLs become links. Each feed has a Seen, an Accept and a Learn checkbox; Accept and Learn start
 // from the file. Next marks the feed seen and moves on; unticking Seen moves on without marking it.
 // The Seen marks and the changed boxes are kept in localStorage per proposal (Reset forgets them),
-// so a reload or another visit resumes the review. "Commit to the branch" puts the file with the
+// so a reload or another visit resumes the review. "Push" commits the file with the
 // changes on the proposal's branch through the API (open proposals only), naming the file's blob as
 // loaded so GitHub refuses it if the file changed meanwhile; it needs a token with write access. The filters apply when the list is rebuilt (on
 // load or when one changes), so a feed just marked seen stays reachable with Previous. The download (or copy) is the original text with, for each feed whose
@@ -237,7 +237,7 @@
     stats.textContent = `${n} feeds · ${seen.size} seen · ${accepted} accepted · ${edits} changed`
       + (hidden ? ` · ${hidden} not shown` : "");
     $("saved").textContent = edits
-      ? "The changes are kept in this browser: download or copy the file to put them on GitHub." : "";
+      ? "The changes are kept in this browser until you push them (or download or copy the file)." : "";
     $("commit").hidden = !file.branch.startsWith("proposals-");
     $("prev").disabled = at === 0;
     $("next").disabled = at >= n;
@@ -261,7 +261,7 @@
     }
     if (at >= n) {
       page.append(el("h2", null, `End of the list: ${edits} feeds changed.`));
-      const p = el("p", null, "Commit it to the branch with the button above, or copy the file and paste it over the whole file on its ");
+      const p = el("p", null, "Push it with the button above, or copy the file and paste it over the whole file on its ");
       const ed = el("a", null, "edit page");
       ed.href = `${REPO}/edit/${file.branch}/${file.path}`;
       const up = el("a", null, "upload it");
@@ -435,7 +435,7 @@
       return;
     }
     button.textContent = "Copied";
-    setTimeout(() => { button.textContent = "Copy the file"; }, 2000);
+    setTimeout(() => { button.textContent = "Copy"; }, 2000);
   };
 
   const download = () => {
@@ -466,7 +466,7 @@
     const m = STAMP.exec(file.stamp);
     const button = $("commit");
     button.disabled = true;
-    status.textContent = "Committing…";
+    status.textContent = "Pushing…";
     try {
       const pending = api(`contents/${file.path}`, "application/vnd.github+json", {
         message: `Proposals ${m[2]}-${m[3]}: review on the site, ${edits} ${edits === 1 ? "change" : "changes"}`,
