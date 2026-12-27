@@ -85,7 +85,7 @@ async def run(args: argparse.Namespace) -> int:
     async with database(args) as db:
         feeds = await db.listed_feeds(args.success_days, args.item_years)
         tracked = await db.inputs_by_source()
-    site.set_stars(site.fetch_stars())  # the header's count, or none if GitHub fails
+    site.set_stars(site.stars())  # the header's count, or none if GitHub fails
     try:
         topics = write_output(
             args.output_dir,

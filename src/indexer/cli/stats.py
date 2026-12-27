@@ -59,7 +59,7 @@ async def run(args: argparse.Namespace) -> int:
         aggregates = await db.stats(args.success_days, args.item_years)
     generated = datetime.now(UTC)
     stats = compute(aggregates, out, generated, args.success_days, args.posts_dir)
-    site.set_stars(site.fetch_stars())  # the header's count, or none if GitHub fails
+    site.set_stars(site.stars())  # the header's count, or none if GitHub fails
     write_stats(out, stats, site_url=args.site_url, data_url=args.data_url)
     print(
         f"stats: {stats['listed']} listed feeds, {stats['checks']['working']} working feeds;"

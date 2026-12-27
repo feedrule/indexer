@@ -68,6 +68,14 @@ jobs:
           path: posts
           persist-credentials: false
 
+      # The header's star count, looked up here with the workflow's token (the containers never
+      # see a token, and anonymous calls from shared runners hit the rate limit). Empty if it
+      # fails: the pages then ask anonymously, and show no count if that fails too.
+      - name: Star count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "STARS=$(gh api repos/${{ github.repository }} -q .stargazers_count || true)" >> "$GITHUB_ENV"
+
       - name: Export
         run: |
           mkdir -p output

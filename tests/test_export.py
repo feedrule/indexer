@@ -1258,6 +1258,28 @@ def test_fetch_stars_takes_only_a_count(
     assert site.fetch_stars() == expected
 
 
+@pytest.mark.parametrize(
+    ("given", "expected"), [("9", 9), (" 12\n", 12), ("-1", None), ("x", None)]
+)
+def test_stars_takes_the_workflow_count(
+    monkeypatch: pytest.MonkeyPatch, given: str, expected: int | None
+) -> None:
+    def fail(*args: object, **kwargs: object) -> None:
+        raise AssertionError("GitHub called although STARS is set")
+
+    monkeypatch.setenv("STARS", given)
+    monkeypatch.setattr(site.urllib.request, "urlopen", fail)
+    assert site.stars() == expected
+
+
+def test_stars_asks_github_without_the_variable(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STARS", "")
+    monkeypatch.setattr(
+        site.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(b'{"stargazers_count": 8}')
+    )
+    assert site.stars() == 8
+
+
 def test_fetch_stars_is_none_when_github_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     def fail(*args: object, **kwargs: object) -> None:
         raise site.urllib.error.URLError("offline")

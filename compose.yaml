@@ -18,6 +18,7 @@ x-indexer: &indexer
     # `--no-deps` so the local database never starts.
     DATABASE_URL: ${DATABASE_URL:-postgresql://indexer@postgres:5432/indexer}
     PGPASSWORD: ${PGPASSWORD:-${POSTGRES_PASSWORD:-}}
+    STARS: ${STARS:-} # the header's star count, set by publish.yml; empty: asked anonymously
   read_only: true
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]

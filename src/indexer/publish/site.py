@@ -26,7 +26,9 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 import re
+import sys
 import urllib.request
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime
@@ -148,6 +150,18 @@ def fetch_stars(timeout: float = 10) -> int | None:
     except (OSError, ValueError, AttributeError):
         return None
     return count if type(count) is int and count >= 0 else None
+
+
+def stars() -> int | None:
+    """The header's star count: `STARS` when the workflow set it (looked up with its token, so
+    no anonymous rate limit), otherwise an anonymous `fetch_stars`. A missing count is logged."""
+    given = os.environ.get("STARS", "").strip()
+    count = (
+        (int(given) if given.isascii() and given.isdigit() else None) if given else fetch_stars()
+    )
+    if count is None:
+        print("No star count: the header shows none", file=sys.stderr)
+    return count
 
 
 def set_stars(count: int | None) -> None:
