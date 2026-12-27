@@ -3,10 +3,8 @@
 <nav class="crumbs"><a href="../">All topics</a> / Review proposals</nav>
 <h1>Review proposals</h1>
 <form id="pick" class="rv-pick">
-<select id="open" aria-label="Open proposals"><option value="">Looking for open proposals…</option></select>
-<input id="stamp" class="filter" placeholder="or a proposal, e.g. 20261128-161818" aria-label="Proposal" autocomplete="off">
+<select id="open" aria-label="Proposal"><option value="">Type a GitHub token</option></select>
 <input id="token" class="filter" type="password" placeholder="GitHub token" aria-label="GitHub token" autocomplete="off" spellcheck="false">
-<button class="button" type="submit">Load</button>
 <button id="forget" class="button ghost" type="button" hidden title="Remove the token saved in this browser">Forget token</button>
 </form>
 <p id="status" class="lead"></p>
@@ -175,6 +173,7 @@
   };
 
   let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
+  let mergedStamps = new Set(); // the merged proposals, once listed: only on the proposals branch
   let at = 0, dirty = false;
 
   const render = () => {
@@ -346,13 +345,16 @@
   const load = async (stamp) => {
     const m = STAMP.exec(stamp);
     if (!m) { status.textContent = "A proposal looks like 20261128-161818."; return; }
-    if (dirty && !confirm("Your decisions on this file are not downloaded or copied. Load another one?")) return;
+    if (dirty && !confirm("Your decisions on this file are not downloaded or copied. Load another one?")) {
+      $("open").value = file ? file.stamp : "";
+      return;
+    }
     const path = `data/proposals/${m[1]}/${m[2]}-${m[3]}.yaml`;
     status.textContent = "Loading…";
     review.hidden = true;
     try {
       let text = null, branch = null;
-      for (const b of [`proposals-${stamp}`, "proposals"]) {
+      for (const b of mergedStamps.has(stamp) ? ["proposals"] : [`proposals-${stamp}`, "proposals"]) {
         const pending = api(`contents/${path}?ref=${b}`, "application/vnd.github.raw");
         if (!pending) return;
         const r = await pending;
@@ -374,6 +376,7 @@
       at = 0;
       dirty = false;
       history.replaceState(null, "", `?p=${stamp}`);
+      $("open").value = stamp;
       status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}.`;
       review.hidden = false;
       render();
@@ -405,10 +408,12 @@
     });
   }
   $("copy").addEventListener("click", copy);
-  $("pick").addEventListener("submit", (e) => {
-    e.preventDefault();
-    list();
-    load($("stamp").value.trim() || $("open").value);
+  // Enter in the token field lists the proposals; picking one loads it.
+  $("pick").addEventListener("submit", (e) => { e.preventDefault(); list(); });
+  $("open").addEventListener("change", (e) => {
+    const stamp = e.target.value;
+    e.target.blur(); // the keys (a, r, u) are ignored while a select has the focus
+    if (stamp) load(stamp);
   });
   addEventListener("keydown", (e) => {
     if (!file || review.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -423,38 +428,56 @@
   });
   addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
-  // The open proposals: the proposals-<stamp> branches (each is deleted once merged), listed once
-  // a token is typed or found in storage.
+  // One list of proposals, once a token is typed or found in storage: the open ones (the
+  // proposals-<stamp> branches, each deleted once merged), then the merged ones (their files on the
+  // proposals branch), newest first.
   const wanted = new URLSearchParams(location.search).get("p") || "";
-  const option = (text) => Object.assign(el("option", null, text), { value: "" });
+  const option = (text, value = "") => Object.assign(el("option", null, text), { value });
+  const group = (label, stamps) => {
+    const g = el("optgroup");
+    g.label = label;
+    g.append(...stamps.map((s) => option(when(s), s)));
+    return g;
+  };
   let listed = "";
   const list = async () => {
     if (!token() || token() === listed) return;
     listed = token();
     const open = $("open");
-    open.replaceChildren(option("Looking for open proposals…"));
+    open.replaceChildren(option("Looking for proposals…"));
     try {
-      const pending = api("git/matching-refs/heads/proposals-", "application/vnd.github+json");
-      if (!pending) { open.replaceChildren(option("Open proposals: type a token")); return; }
-      const r = await pending;
-      if (r.status === 401) forget();
-      if (!r.ok) {
-        open.replaceChildren(option("Open proposals unavailable"));
-        status.textContent = `Could not list the open proposals. ${refused(r)}`;
+      const pending = [
+        api("git/matching-refs/heads/proposals-", "application/vnd.github+json"),
+        api("git/trees/proposals?recursive=1", "application/vnd.github+json"),
+      ];
+      if (!pending[0] || !pending[1]) { open.replaceChildren(option("Type a GitHub token")); return; }
+      const [refs, tree] = await Promise.all(pending);
+      if (refs.status === 401) forget();
+      const bad = [refs, tree].find((r) => !r.ok);
+      if (bad) {
+        open.replaceChildren(option("Proposals unavailable"));
+        status.textContent = `Could not list the proposals. ${refused(bad)}`;
         return;
       }
       localStorage.setItem(SAVED, token());
       $("forget").hidden = false;
-      const refs = await r.json();
-      const stamps = (Array.isArray(refs) ? refs : [])
-        .map((x) => /^refs\/heads\/proposals-(\d{8}-\d{6})$/.exec(x && x.ref)?.[1])
-        .filter((s) => s && STAMP.test(s)).sort().reverse();
-      open.replaceChildren(...(stamps.length
-        ? stamps.map((s) => { const o = el("option", null, when(s)); o.value = s; return o; })
-        : [option("No open proposals")]));
+      const newest = (a) => a.filter((s) => s && STAMP.test(s)).sort().reverse();
+      const refList = await refs.json(), treeBody = await tree.json();
+      const opened = newest((Array.isArray(refList) ? refList : [])
+        .map((x) => /^refs\/heads\/proposals-(\d{8}-\d{6})$/.exec(x && x.ref)?.[1]));
+      const merged = newest((Array.isArray(treeBody && treeBody.tree) ? treeBody.tree : [])
+        .map((x) => /^data\/proposals\/(\d{6})\/(\d{2})-(\d{6})\.yaml$/.exec(x && x.path))
+        .map((m) => (m ? `${m[1]}${m[2]}-${m[3]}` : null)))
+        .filter((s) => !opened.includes(s));
+      mergedStamps = new Set(merged);
+      open.replaceChildren(
+        option(`Choose a proposal (${opened.length} open, ${merged.length} merged)`),
+        ...(opened.length ? [group("Open", opened)] : []),
+        ...(merged.length ? [group("Merged", merged)] : []));
+      open.value = file ? file.stamp : wanted;
     } catch (e) {
-      open.replaceChildren(option("Open proposals unavailable"));
-      status.textContent = `Could not list the open proposals (${e.message}): type one.`;
+      open.replaceChildren(option("Proposals unavailable"));
+      status.textContent = `Could not list the proposals (${e.message}).`;
     }
   };
   const SAVED = "review-token";
@@ -466,14 +489,12 @@
     forget();
     $("token").value = "";
     listed = "";
-    $("open").replaceChildren(option("Open proposals: type a token"));
+    $("open").replaceChildren(option("Type a GitHub token"));
   });
-  $("open").replaceChildren(option("Open proposals: type a token"));
   $("token").addEventListener("change", list);
   $("token").value = localStorage.getItem(SAVED) || "";
   if (token()) list();
   if (wanted) {
-    $("stamp").value = wanted;
     if (token()) load(wanted);
     else status.textContent = "Type a GitHub token to load this proposal.";
   }

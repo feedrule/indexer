@@ -796,6 +796,8 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert '"https://api.github.com/repos/feedrule/proposals/"' in html
     assert '"https://github.com/feedrule/proposals"' in html  # its edit and upload pages
     assert '"git/matching-refs/heads/proposals-"' in html
+    assert '"git/trees/proposals?recursive=1"' in html  # the merged ones, in the same list
+    assert 'id="stamp"' not in html and 'type="submit"' not in html  # one drop-down, no Load
     assert "contents/${path}?ref=${b}" in html and '"application/vnd.github.raw"' in html
     assert 'id="token" class="filter" type="password"' in html
     assert "Authorization: `Bearer ${token()}`" in html and 'credentials: "omit"' in html
