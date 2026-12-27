@@ -72,6 +72,8 @@ git push origin proposals && git push origin --delete proposals-20261119-041105
 ```
 
 The next input run loads the accepted feeds, and from then on they're checked like any other feed.
+Those that are listed are published in `feedrule-indexer.txt` on the `output` branch: the
+public list of this source, since the proposals themselves are private.
 Rejected feeds stay in their file, so they're never proposed again.
 
 ## Model review

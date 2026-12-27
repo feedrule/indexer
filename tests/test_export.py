@@ -1123,6 +1123,26 @@ def test_source_selector_lists_every_source_on_every_topic_page() -> None:
     assert re.findall(r'<option value="([^"]*)">([^<]*)</option>', page(single)) == every
 
 
+def test_feedrule_indexer_txt_lists_the_listed_proposals(tmp_path: Path) -> None:
+    repo = "https://github.com/feedrule/indexer"
+    feeds = [
+        replace(feed(3), source=f"{repo}/tree/proposals/data/proposals"),
+        replace(feed(1), source=f"{repo}/tree/develop/data/survivors"),  # before the move
+        replace(feed(2), source="https://raw.githubusercontent.com/kagisearch/smallweb/main/x.txt"),
+        feed(4),  # not in inputs
+    ]
+    out = tmp_path / "out"
+    write_output(out, feeds, top=None, generated=NOW, success_days=60, item_years=5)
+    # the listed feeds from accepted proposals only, sorted
+    assert (out / "feedrule-indexer.txt").read_text() == (
+        "https://f1.example/feed\nhttps://f3.example/feed\n"
+    )
+    # the sources table links the source's name to it, on github.com
+    index = (out / "docs" / "index.html").read_text()
+    github = "https://github.com/feedrule/indexer/blob/output/feedrule-indexer.txt"
+    assert f'<a href="{github}">Feedrule Indexer</a>' in index
+
+
 def test_preview_source_names_the_list() -> None:
     def source(url: str | None, license: str | None = None) -> object:
         doc = json.loads(render_preview(replace(feed(1), source=url, source_license=license)))

@@ -83,6 +83,10 @@ REVIEW_CSP = (
 )
 _CSP_SLOT = "@@CSP@@"
 _INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.DOTALL)
+# The listed feeds that came from accepted proposals, one URL per line, at the top of the output
+# (export writes it): the public face of the private proposals repository.
+PROPOSALS_LIST = "feedrule-indexer.txt"
+DATA = "https://raw.githubusercontent.com/feedrule/indexer/output/"  # the output branch, raw
 STYLE = "style.css"
 # Pages link the stylesheet as style.css?v=<hash of its content>: GitHub Pages lets browsers
 # cache it for 10 minutes, and a new URL makes them load a changed stylesheet right away.
@@ -597,14 +601,17 @@ SOURCES = (
     Source("matthiasjost/dotnet-creators-opml",
            "https://github.com/matthiasjost/dotnet-creators-opml",
            "MIT", "", ".NET blogs", ""),
-    # The proposal files are in a private repository: both links go to how proposals work.
-    Source("Feedrule Indexer", f"{REPO}/blob/develop/develop/03-proposals.md",
+    # The proposal files are in a private repository: the name links to the public list of the
+    # accepted proposals that are listed (PROPOSALS_LIST, written by export), the rest to how
+    # proposals work.
+    Source("Feedrule Indexer", f"{REPO}/blob/output/{PROPOSALS_LIST}",
            "Common Crawl terms", "https://commoncrawl.org/terms-of-use",
            "old feeds still active today, reviewed by hand",
            f"{REPO}/blob/develop/develop/03-proposals.md", "data/proposals/"),
     Source("data/submissions.txt", f"{REPO}/blob/develop/data/submissions.txt",
            "MIT", "", "feeds submitted to the project", ""),
 )  # fmt: skip
+PROPOSALS_SOURCE = next(s for s in SOURCES if s.name == "Feedrule Indexer")
 
 
 def _row(feed: ListedFeed, current: str, published: Mapping[str, str]) -> dict[str, object]:

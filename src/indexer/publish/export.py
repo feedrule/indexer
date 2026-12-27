@@ -1,8 +1,9 @@
 """Write the published output: data files at the top (output/topic/<topic>/{links.txt,feeds.opml},
 the topic names in output/topic/topics.txt (most feeds first), every listed feed in
 output/all/{links.txt,feeds.opml} (with a topic or not), one small JSON preview per listed feed in
-output/previews/ (for a search page, see `preview_path` and `render_preview`), a copy of the
-repository's SPEC.md), and the website in output/docs/ (see `indexer.publish.site`).
+output/previews/ (for a search page, see `preview_path` and `render_preview`), the listed feeds
+from accepted proposals in output/feedrule-indexer.txt, a copy of the repository's SPEC.md),
+and the website in output/docs/ (see `indexer.publish.site`).
 
 The feeds' recent posts are not in the output: they go to a checkout of the `posts` branch
 (`write_posts`, one file per feed at `posts_path`), which keeps them after the database clears
@@ -48,7 +49,7 @@ LINKS_MAX = 50_000  # links.txt (~35 bytes a line: ~1.7 MB at most)
 OPML_MAX = 500  # feeds.opml
 # Where the output branch is served: docs/ by GitHub Pages, the data files from raw.
 SITE_URL = "https://feedrule.github.io/indexer/"
-DATA_URL = "https://raw.githubusercontent.com/feedrule/indexer/output/"
+DATA_URL = site.DATA
 POSTS_URL = "https://raw.githubusercontent.com/feedrule/indexer/posts/"  # the posts branch
 HALF_LIFE_DAYS = 30  # a recent post's weight in its feed's topic scores halves every 30 days
 
@@ -329,6 +330,13 @@ def _post(post: Mapping[str, Any]) -> dict[str, Any]:
     return out
 
 
+def render_proposals_list(feeds: Iterable[ListedFeed]) -> str:
+    """site.PROPOSALS_LIST: the listed feeds that came from accepted proposals, one URL per line,
+    sorted. Only listed ones: a proposal whose feed died drops out."""
+    urls = {f.url for f in feeds if site.source_of(f.source) is site.PROPOSALS_SOURCE}
+    return "".join(f"{url}\n" for url in sorted(urls))
+
+
 def _source(feed: ListedFeed) -> dict[str, str | None] | None:
     if not feed.source:
         return None
@@ -447,6 +455,9 @@ def write_output(
     (path / "all" / "links.txt").write_text(render_links(everything, None), encoding="utf-8")
     (path / "all" / "feeds.opml").write_text(
         render_opml(everything, generated, None, "All active feeds"), encoding="utf-8"
+    )
+    (path / site.PROPOSALS_LIST).write_text(
+        render_proposals_list(everything.feeds), encoding="utf-8"
     )
     for feed in everything.feeds:
         preview = path / preview_path(feed.url)
