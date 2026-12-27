@@ -19,6 +19,7 @@
 </span>
 </div>
 <p id="saved" class="muted rv-note"></p>
+<details id="changes" class="rv-changes" hidden><summary id="changes-title"></summary><ul id="changes-list"></ul></details>
 <div class="rv-filters">
 <select id="show-rejected" aria-label="Feeds the file already rejects">
 <option value="hide">Hide rejected</option><option value="only">Only rejected</option><option value="all">Include rejected</option>
@@ -231,6 +232,7 @@
     }
     $("seen").checked = at < n && isSeen(file.feeds[i]);
     $("seen").disabled = at >= n;
+    changes();
     page.replaceChildren();
     if (!n) {
       page.append(el("h2", null, "No feed matches these filters."));
@@ -321,6 +323,41 @@
       list.append(item);
     }
     page.append(list);
+  };
+
+  // The changes so far, in the file's order: what the download will rewrite, one line per feed,
+  // with its title (to jump to it, unless the filters hide it) and Undo (back to the file).
+  const changes = () => {
+    const edited = file.values.flatMap((_, x) => (changed(x) ? [x] : []));
+    $("changes").hidden = !edited.length;
+    $("changes-title").textContent = `${edited.length} ${edited.length === 1 ? "change" : "changes"}`;
+    const button = (text, title, onclick) => {
+      const b = el("button", "rv-link", text);
+      b.type = "button";
+      if (title) b.title = title;
+      b.addEventListener("click", onclick);
+      return b;
+    };
+    $("changes-list").replaceChildren(...edited.map((x) => {
+      const feed = file.feeds[x], was = fromFile(feed), now = file.values[x];
+      const what = ["accept", "learn"].filter((k) => was[k] !== now[k]).map((k) => `${k} ${was[k]} → ${now[k]}`);
+      if (was.accept !== now.accept && line(feed.reason)) what.push("reason dropped");
+      const k = file.shown.indexOf(x);
+      const go = button(line(feed.title) || feed.url, k < 0 ? "Hidden by the filters" : "Show this feed", () => {
+        at = k;
+        render();
+        document.querySelector(".rv-actions").scrollIntoView();
+      });
+      go.disabled = k < 0;
+      const undo = button("Undo", "Back to the file's values", () => {
+        file.values[x] = fromFile(feed);
+        save();
+        render();
+      });
+      const item = el("li");
+      item.append(go, `: ${what.join(", ")} · `, undo);
+      return item;
+    }));
   };
 
   // A box ticked or unticked (by a click or its key) on the feed on screen.

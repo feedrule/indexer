@@ -861,6 +861,10 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert '<input id="seen" type="checkbox">' in html
     assert '<option value="hide">Hide seen</option>' in html
     assert "if (value) render(); else step(1);" in html
+    # the changes so far: one line per feed the download rewrites, with a jump and an Undo
+    assert '<details id="changes" class="rv-changes" hidden>' in html
+    assert "`${k} ${was[k]} → ${now[k]}`" in html and '"reason dropped"' in html
+    assert "file.values[x] = fromFile(feed);" in html
     # links to the site in its crawl's year in the Wayback Machine, and to a search for its name
     assert 'https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}' in html
     assert "https://duckduckgo.com/?q=${encodeURIComponent(" in html
