@@ -15,7 +15,8 @@
 <span class="rv-out">
 <button id="reset" class="button ghost" type="button" title="Forget the Seen marks and changes kept in this browser for this proposal">Reset</button>
 <button id="copy" class="button ghost" type="button" title="Copy the file with your decisions, to paste on GitHub's edit page">Copy the file</button>
-<button id="download" class="button" type="button">Download the file</button>
+<button id="download" class="button ghost" type="button">Download the file</button>
+<button id="commit" class="button" type="button" title="Commit the file with your changes to the proposal's branch on GitHub (the token needs write access)">Commit to the branch</button>
 </span>
 </div>
 <p id="saved" class="muted rv-note"></p>
@@ -53,7 +54,9 @@
 // URLs become links. Each feed has a Seen, an Accept and a Learn checkbox; Accept and Learn start
 // from the file. Next marks the feed seen and moves on; unticking Seen moves on without marking it.
 // The Seen marks and the changed boxes are kept in localStorage per proposal (Reset forgets them),
-// so a reload or another visit resumes the review. The filters apply when the list is rebuilt (on
+// so a reload or another visit resumes the review. "Commit to the branch" puts the file with the
+// changes on the proposal's branch through the API (open proposals only), naming the file's blob as
+// loaded so GitHub refuses it if the file changed meanwhile; it needs a token with write access. The filters apply when the list is rebuilt (on
 // load or when one changes), so a feed just marked seen stays reachable with Previous. The download (or copy) is the original text with, for each feed whose
 // boxes differ from the file, its accept and learn lines replaced (and its reason line dropped if
 // accept changed: the reason was for the other verdict), every edited feed read back and checked
@@ -72,15 +75,32 @@
   // GitHub tokens are letters, digits and underscores (ghp_..., github_pat_...).
   const token = () => $("token").value.trim();
   const TOKEN = /^[A-Za-z0-9_]{20,255}$/;
-  // A GET on the repository's API with the token; null and a message in the status line if the
-  // token is missing or malformed.
-  const api = (path, accept) => {
+  // A request to the repository's API with the token (a GET, unless `body` is given: a PUT of it as
+  // JSON); null and a message in the status line if the token is missing or malformed.
+  const api = (path, accept, body) => {
     if (!token()) { status.textContent = "Type a GitHub token first."; return null; }
     if (!TOKEN.test(token())) { status.textContent = "That does not look like a GitHub token."; return null; }
+    const headers = { Accept: accept, Authorization: `Bearer ${token()}` };
+    if (body) headers["Content-Type"] = "application/json";
     return fetch(API + path, {
-      headers: { Accept: accept, Authorization: `Bearer ${token()}` },
+      method: body ? "PUT" : "GET", headers, body: body ? JSON.stringify(body) : undefined,
       cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
     });
+  };
+  // Git's id of a file's bytes (its blob SHA-1): a commit names it, so GitHub refuses one made
+  // over a file that changed since it was loaded.
+  const blobSha = async (bytes) => {
+    const head = new TextEncoder().encode(`blob ${bytes.length}\0`);
+    const all = new Uint8Array(head.length + bytes.length);
+    all.set(head);
+    all.set(bytes, head.length);
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-1", all));
+    return [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
+  };
+  const base64 = (bytes) => {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
   };
   // Why GitHub said no, without the token.
   const refused = (r) => (r.status === 401
@@ -192,7 +212,7 @@
     }
   };
 
-  let file = null; // {stamp, branch, path, header, pieces, feeds, values, shown: indexes into feeds}
+  let file = null; // {stamp, branch, path, sha, header, pieces, feeds, values, shown: indexes into feeds}
   let mergedStamps = new Set(); // the merged proposals, once listed: only on the proposals branch
   let at = 0;
   // The review kept in this browser: {seen: [url], values: {url: {accept, learn}}} (changed only).
@@ -218,6 +238,7 @@
       + (hidden ? ` · ${hidden} not shown` : "");
     $("saved").textContent = edits
       ? "The changes are kept in this browser: download or copy the file to put them on GitHub." : "";
+    $("commit").hidden = !file.branch.startsWith("proposals-");
     $("prev").disabled = at === 0;
     $("next").disabled = at >= n;
     const jump = $("jump");
@@ -240,7 +261,7 @@
     }
     if (at >= n) {
       page.append(el("h2", null, `End of the list: ${edits} feeds changed.`));
-      const p = el("p", null, "Copy the file and paste it over the whole file on its ");
+      const p = el("p", null, "Commit it to the branch with the button above, or copy the file and paste it over the whole file on its ");
       const ed = el("a", null, "edit page");
       ed.href = `${REPO}/edit/${file.branch}/${file.path}`;
       const up = el("a", null, "upload it");
@@ -429,21 +450,78 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   };
 
-  const load = async (stamp) => {
+  // Commit the file with the changes to its proposal branch (never to proposals: merged files are
+  // not edited here), then read it back: the kept changes then match the file and drop out.
+  const commitFile = async () => {
+    if (!file) return;
+    if (!file.branch.startsWith("proposals-")) {
+      status.textContent = "A merged proposal is not committed from here: download the file instead.";
+      return;
+    }
+    const edits = file.values.filter((_, x) => changed(x)).length;
+    if (!edits) { status.textContent = "Nothing to commit: no feed differs from the file."; return; }
+    const text = output("committed");
+    if (text == null) return;
+    if (!confirm(`Commit ${edits} ${edits === 1 ? "change" : "changes"} to the branch ${file.branch}?`)) return;
+    const m = STAMP.exec(file.stamp);
+    const button = $("commit");
+    button.disabled = true;
+    status.textContent = "Committing…";
+    try {
+      const pending = api(`contents/${file.path}`, "application/vnd.github+json", {
+        message: `Proposals ${m[2]}-${m[3]}: review on the site, ${edits} ${edits === 1 ? "change" : "changes"}`,
+        content: base64(new TextEncoder().encode(text)),
+        sha: file.sha,
+        branch: file.branch,
+      });
+      if (!pending) return;
+      const r = await pending;
+      if (r.status === 409) {
+        status.textContent = "The file changed on GitHub since it was loaded: pick the proposal again"
+          + " (your changes are kept in this browser), check them, and commit again.";
+        return;
+      }
+      if (r.status === 403 || r.status === 404) {
+        status.textContent = `GitHub refused the commit (HTTP ${r.status}): the token needs read and write`
+          + " access to the contents of feedrule/proposals.";
+        return;
+      }
+      if (!r.ok) { status.textContent = `The commit failed. ${refused(r)}`; return; }
+      const done = await r.json();
+      const commit = String(done && done.commit && done.commit.sha || "");
+      if (!/^[0-9a-f]{40}$/.test(commit)) { status.textContent = "Committed, but GitHub's answer was unexpected: reload."; return; }
+      await load(file.stamp, commit);
+      save();
+      render();
+      status.textContent = `Committed ${edits} ${edits === 1 ? "change" : "changes"} to ${file.branch}`
+        + ` (${commit.slice(0, 7)}).`;
+    } catch (e) {
+      status.textContent = `The commit failed: ${e.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  // `commit`: read the file at that commit of its branch (right after the page committed it).
+  const load = async (stamp, commit = null) => {
     const m = STAMP.exec(stamp);
     if (!m) { status.textContent = "A proposal looks like 20261128-161818."; return; }
     const path = `data/proposals/${m[1]}/${m[2]}-${m[3]}.yaml`;
     status.textContent = "Loading…";
     review.hidden = true;
     try {
-      let text = null, branch = null;
-      for (const b of mergedStamps.has(stamp) ? ["proposals"] : [`proposals-${stamp}`, "proposals"]) {
-        const pending = api(`contents/${path}?ref=${b}`, "application/vnd.github.raw");
+      let text = null, branch = null, sha = null;
+      const branches = commit ? [file.branch]
+        : mergedStamps.has(stamp) ? ["proposals"] : [`proposals-${stamp}`, "proposals"];
+      for (const b of branches) {
+        const pending = api(`contents/${path}?ref=${commit || b}`, "application/vnd.github.raw");
         if (!pending) return;
         const r = await pending;
         if (r.status === 404) continue;
         if (!r.ok) { status.textContent = refused(r); return; }
-        text = await r.text();
+        const bytes = new Uint8Array(await r.arrayBuffer());
+        text = new TextDecoder().decode(bytes);
+        sha = await blobSha(bytes);
         branch = b;
         break;
       }
@@ -466,7 +544,7 @@
         return v;
       });
       label(feeds);
-      file = { stamp, branch, path, header, pieces, feeds, values, shown: order(feeds) };
+      file = { stamp, branch, path, sha, header, pieces, feeds, values, shown: order(feeds) };
       at = 0;
       history.replaceState(null, "", `?p=${stamp}`);
       $("open").value = stamp;
@@ -500,6 +578,7 @@
     render();
   });
   $("download").addEventListener("click", download);
+  $("commit").addEventListener("click", commitFile);
   // A filter changed: the same feed stays on screen if it is still shown, else the same position.
   for (const [id] of FILTERS) {
     $(id).addEventListener("change", (e) => {

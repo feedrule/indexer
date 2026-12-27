@@ -798,7 +798,7 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert '"git/matching-refs/heads/proposals-"' in html
     assert '"git/trees/proposals?recursive=1"' in html  # the merged ones, in the same list
     assert 'id="stamp"' not in html and 'type="submit"' not in html  # one drop-down, no Load
-    assert "contents/${path}?ref=${b}" in html and '"application/vnd.github.raw"' in html
+    assert "contents/${path}?ref=${commit || b}" in html and '"application/vnd.github.raw"' in html
     assert 'id="token" class="filter" type="password"' in html
     assert "Authorization: `Bearer ${token()}`" in html and 'credentials: "omit"' in html
     assert (
@@ -865,6 +865,12 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert '<details id="changes" class="rv-changes" hidden>' in html
     assert "`${k} ${was[k]} → ${now[k]}`" in html and '"reason dropped"' in html
     assert "file.values[x] = fromFile(feed);" in html
+    # Commit to the branch: a PUT of the file, naming the blob loaded (409 if it changed), on an
+    # open proposal's branch only
+    assert 'id="commit"' in html and 'method: body ? "PUT" : "GET"' in html
+    assert "sha: file.sha," in html and "branch: file.branch," in html
+    assert 'if (!file.branch.startsWith("proposals-")) {' in html
+    assert "r.status === 409" in html
     # links to the site in its crawl's year in the Wayback Machine, and to a search for its name
     assert 'https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}' in html
     assert "https://duckduckgo.com/?q=${encodeURIComponent(" in html

@@ -50,8 +50,10 @@ You can review:
 - **on the site**, at `review/?p=<yyyymmdd-HHMMSS>`: the page reads the private repository with
   a GitHub token you type in it (a fine-grained token that can only read its contents). Once it works,
   the browser keeps it for later visits until you click "Forget token". It goes only to GitHub's
-  API, and the page can't connect anywhere else. You download or copy the file with your decisions, then upload it or paste it on
-  the branch;
+  API, and the page can't connect anywhere else. Your progress stays in the browser. With a token that can also write, "Commit to
+  the branch" puts your decisions on the proposal's branch, and GitHub refuses the commit if the
+  file changed since you loaded it; otherwise download or copy the file and upload it or paste it
+  on the branch;
 - **with a model**: `indexer review FILE` asks Haiku about each feed, and `indexer review-cycle FILE`
   then has Opus double-check where it matters most (Haiku's accepts, and the rejects the score
   liked best). When Opus's full read scores a feed 3 (unsure), the proposal score decides it:
