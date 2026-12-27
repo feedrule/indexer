@@ -588,19 +588,24 @@ def render_sitemap(topics: Iterable[Topic], generated: datetime, site_url: str) 
 # The source lists and their licenses, shown on the index. Update with data/sources.toml.
 SOURCES = (
     Source("kagisearch/smallweb", "https://github.com/kagisearch/smallweb",
-           "MIT", "", "personal sites", ""),
+           "MIT", "https://github.com/kagisearch/smallweb/blob/main/LICENSE", "personal sites", ""),
     Source("outcoldman/hackernews-personal-blogs",
            "https://github.com/outcoldman/hackernews-personal-blogs",
-           "MIT", "", "Hacker News users' blogs", ""),
+           "MIT", "https://github.com/outcoldman/hackernews-personal-blogs/blob/master/LICENSE",
+           "Hacker News users' blogs", ""),
     Source("simevidas/web-dev-feeds", "https://github.com/simevidas/web-dev-feeds",
-           "MIT", "", "web development blogs", ""),
+           "MIT", "https://github.com/simevidas/web-dev-feeds/blob/master/LICENSE",
+           "web development blogs", ""),
     Source("plenaryapp/awesome-rss-feeds", "https://github.com/plenaryapp/awesome-rss-feeds",
-           "CC0-1.0", "", "by topic, and news sites by country", ""),
+           "CC0-1.0", "https://github.com/plenaryapp/awesome-rss-feeds/blob/master/LICENSE",
+           "by topic, and news sites by country", ""),
     Source("tuan3w/awesome-tech-rss", "https://github.com/tuan3w/awesome-tech-rss",
-           "CC0-1.0", "", "startups, science, technology", ""),
+           "CC0-1.0", "https://github.com/tuan3w/awesome-tech-rss/blob/main/LICENSE",
+           "startups, science, technology", ""),
     Source("matthiasjost/dotnet-creators-opml",
            "https://github.com/matthiasjost/dotnet-creators-opml",
-           "MIT", "", ".NET blogs", ""),
+           "MIT", "https://github.com/matthiasjost/dotnet-creators-opml/blob/main/LICENSE",
+           ".NET blogs", ""),
     # The proposal files are in a private repository: the name links to the public list of the
     # accepted proposals that are listed (PROPOSALS_LIST, written by export), the rest to how
     # proposals work.
@@ -611,7 +616,7 @@ SOURCES = (
            "old feeds found in Common Crawl, still active today, reviewed by hand",
            f"{REPO}/blob/develop/develop/03-proposals.md", "data/proposals/"),
     Source("data/submissions.txt", f"{REPO}/blob/develop/data/submissions.txt",
-           "MIT", "", "feeds submitted to the project", ""),
+           "MIT", f"{REPO}/blob/develop/LICENSE", "feeds submitted to the project", ""),
 )  # fmt: skip
 PROPOSALS_SOURCE = next(s for s in SOURCES if s.name == "Feedrule Indexer")
 

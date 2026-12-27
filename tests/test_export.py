@@ -1053,7 +1053,8 @@ def test_index_lists_the_sources_and_licenses(tmp_path: Path) -> None:
     assert '<h2 id="sources">Where the feeds come from</h2>' in index
     assert (
         '<tr><td><a href="https://github.com/kagisearch/smallweb">kagisearch/smallweb</a></td>'
-        '<td>MIT</td><td class="num">1</td></tr>' in index
+        '<td><a href="https://github.com/kagisearch/smallweb/blob/main/LICENSE">MIT</a></td>'
+        '<td class="num">1</td></tr>' in index
     )  # exact counts, not "~44,000": 1 listed
     assert '<tr><td>Unknown</td><td></td><td class="num">1</td></tr>' in index
     assert "~" not in index.split('id="sources"')[1]
@@ -1141,6 +1142,10 @@ def test_feedrule_indexer_txt_lists_the_listed_proposals(tmp_path: Path) -> None
     index = (out / "docs" / "index.html").read_text()
     github = "https://github.com/feedrule/indexer/blob/output/feedrule-indexer.txt"
     assert f'<a href="{github}">Feedrule Indexer</a>' in index
+
+
+def test_every_source_links_its_license() -> None:
+    assert all(s.license_url.startswith("https://") for s in SOURCES)
 
 
 def test_preview_source_names_the_list() -> None:
