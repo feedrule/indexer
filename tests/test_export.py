@@ -816,6 +816,16 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert f"'sha256-{digest}'" in csp[1]
     assert "Content-Security-Policy" not in (out / "docs" / "index.html").read_text()
     assert "REASONS" not in html and "data-reason" not in html  # a reject takes no reason
+    # an Accept and a Learn checkbox per feed, set from the file; Previous and Next buttons
+    assert (
+        '<input id="accept" type="checkbox">' in html
+        and '<input id="learn" type="checkbox">' in html
+    )
+    assert 'id="prev"' in html and 'id="next"' in html and "data-verdict" not in html
+    assert "({ accept: feed.accept === true, learn: feed.learn !== false })" in html
+    # only a feed whose boxes differ is rewritten; its reason goes only if accept changed
+    assert "(changed(i) ? edit(p, file.values[i]) : p)" in html
+    assert "const dropReason = keys.accept !== fromFile(original).accept;" in html
     assert "schema: jsyaml.CORE_SCHEMA" in html
     # a feed already rejected (accept: false with a reason or learn: true) is not shown, but kept
     # (learn: true counts only in a reviewed file: a fresh proposal has it on every feed)

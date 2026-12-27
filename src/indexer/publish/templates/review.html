@@ -29,9 +29,9 @@
 <select id="jump" class="rv-jump" aria-label="Jump to a feed"></select>
 <div class="rv-actions">
 <button id="prev" class="button ghost" type="button" title="Previous (←)">← Previous</button>
-<button data-verdict="accept" class="button" type="button" title="Accept (a)">Accept <kbd>a</kbd></button>
-<button data-verdict="reject" class="button ghost" type="button" title="Reject (r)">Reject <kbd>r</kbd></button>
-<button data-verdict="unsure" class="button ghost" type="button" title="Unsure (u)">Unsure <kbd>u</kbd></button>
+<label class="rv-check" title="accept: true (a)"><input id="accept" type="checkbox"> Accept <kbd>a</kbd></label>
+<label class="rv-check" title="learn: true: the proposal filter learns from this decision (l)"><input id="learn" type="checkbox"> Learn <kbd>l</kbd></label>
+<button id="next" class="button" type="button" title="Next (→)">Next →</button>
 </div>
 <article id="feed" class="pv rv-feed"></article>
 </section>
@@ -44,9 +44,11 @@
 // never in the URL, sent only to api.github.com (the page's CSP allows no other connection) and
 // never shown in a message. The file is untrusted text: it is parsed with
 // js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
-// URLs become links. The download (or copy) is the original text with, for each decided feed, its
-// accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
-// edited feed read back and checked to differ only in those keys. Two drop-downs hide, keep only,
+// URLs become links. Each feed has an Accept and a Learn checkbox, set from the file; Previous and
+// Next move between feeds. The download (or copy) is the original text with, for each feed whose
+// boxes differ from the file, its accept and learn lines replaced (and its reason line dropped if
+// accept changed: the reason was for the other verdict), every edited feed read back and checked
+// to differ only in those keys. Two drop-downs hide, keep only,
 // or include the feeds the file already rejects (accept: false with a reason or learn: true) and
 // those the review cycle left unsure (learn: false and no reason); both start at hide. A hidden
 // feed's text is kept as it is in the download, and changing a filter keeps the decisions.
@@ -121,25 +123,30 @@
     }
     return feed;
   };
-  const keysOf = (d) => ({ accept: d.verdict === "accept", learn: d.verdict !== "unsure" });
+  // A feed's values in the file: accept: true, and learn unless learn: false (older files have none).
+  const fromFile = (feed) => ({ accept: feed.accept === true, learn: feed.learn !== false });
   const without = (feed) => {
     const rest = { ...feed };
     for (const k of KEYS) delete rest[k];
     return rest;
   };
-  // A feed's piece with its review keys removed and the decision's written after its url line.
-  const edit = (piece, d) => {
-    const lines = piece.split(/(?<=\n)/).filter((l) => !/^(accept|learn|reason):/.test(l));
+  // A feed's piece with its accept and learn lines (and its reason line, if accept changes)
+  // replaced by the boxes' values, written after its url line.
+  const edit = (piece, keys) => {
+    const original = parse(piece);
+    const dropReason = keys.accept !== fromFile(original).accept;
+    const drop = dropReason ? /^(accept|learn|reason):/ : /^(accept|learn):/;
+    const lines = piece.split(/(?<=\n)/).filter((l) => !drop.test(l));
     const at = lines.findIndex((l) => l.startsWith("url:"));
     if (at < 0) throw new Error("a feed without a url line");
     if (!lines[at].endsWith("\n")) lines[at] += "\n";
-    const keys = keysOf(d);
     lines.splice(at + 1, 0, Object.entries(keys).map(([k, v]) => `${k}: ${v}\n`).join(""));
     const edited = lines.join("");
     // read back: the edited feed must be the original apart from those keys
     const canon = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, o[k]]));
     const got = parse(edited);
-    if (canon(got) !== canon({ ...without(parse(piece)), ...keys })) {
+    const kept = !dropReason && "reason" in original ? { reason: original.reason } : {};
+    if (canon(got) !== canon({ ...without(original), ...kept, ...keys })) {
       throw new Error(`${got.url}: the edit would change more than accept, learn and reason`);
     }
     return edited;
@@ -174,31 +181,34 @@
     }
   };
 
-  let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
+  let file = null; // {stamp, branch, path, header, pieces, feeds, values, shown: indexes into feeds}
   let mergedStamps = new Set(); // the merged proposals, once listed: only on the proposals branch
   let at = 0, dirty = false;
 
+  // A feed whose boxes differ from the file: the download rewrites it.
+  const changed = (x) => {
+    const v = file.values[x], f = fromFile(file.feeds[x]);
+    return v.accept !== f.accept || v.learn !== f.learn;
+  };
+
   const render = () => {
-    const n = file.shown.length, d = file.decisions, i = file.shown[at];
+    const n = file.shown.length, v = file.values, i = file.shown[at];
     const hidden = file.feeds.length - n;
-    const tally = { accept: 0, reject: 0, unsure: 0 };
-    for (const x of file.shown) if (d[x]) tally[d[x].verdict]++;
-    const left = n - tally.accept - tally.reject - tally.unsure;
-    stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`
+    const accepted = file.shown.filter((x) => v[x].accept).length;
+    const edits = file.values.filter((_, x) => changed(x)).length;
+    stats.textContent = `${n} feeds · ${accepted} accepted · ${edits} changed`
       + (hidden ? ` · ${hidden} not shown` : "");
-    $("saved").textContent = dirty
-      ? `${left ? `${left} undecided feeds keep their lines as in the file (accept: false counts as rejected). ` : ""}Not downloaded or copied yet.`
-      : "";
+    $("saved").textContent = dirty ? "Not downloaded or copied yet." : "";
     $("prev").disabled = at === 0;
-    const jump = $("jump"), marks = { accept: "✓ ", reject: "✗ ", unsure: "? " };
-    jump.replaceChildren(...file.shown.map((x, k) => {
-      const mark = d[x] ? marks[d[x].verdict] : "";
-      return el("option", null, `${k + 1}. ${mark}${line(file.feeds[x].title) || file.feeds[x].url}`);
-    }));
+    $("next").disabled = at >= n;
+    const jump = $("jump");
+    jump.replaceChildren(...file.shown.map((x, k) => el("option", null,
+      `${k + 1}. ${v[x].accept ? "✓" : "✗"}${v[x].learn ? "" : " (no learn)"}${changed(x) ? " *" : ""} `
+      + (line(file.feeds[x].title) || file.feeds[x].url))));
     jump.selectedIndex = at < n ? at : -1;
-    for (const b of document.querySelectorAll("[data-verdict]")) {
-      b.classList.toggle("on", Boolean(d[i] && d[i].verdict === b.dataset.verdict));
-      b.disabled = at >= n;
+    for (const key of ["accept", "learn"]) {
+      $(key).checked = at < n && v[i][key];
+      $(key).disabled = at >= n;
     }
     page.replaceChildren();
     if (!n) {
@@ -206,7 +216,7 @@
       return;
     }
     if (at >= n) {
-      page.append(el("h2", null, left ? `End of the file: ${left} feeds left undecided.` : "All feeds reviewed."));
+      page.append(el("h2", null, `End of the list: ${edits} feeds changed.`));
       const p = el("p", null, "Copy the file and paste it over the whole file on its ");
       const ed = el("a", null, "edit page");
       ed.href = `${REPO}/edit/${file.branch}/${file.path}`;
@@ -292,11 +302,18 @@
     page.append(list);
   };
 
-  const decide = (verdict) => {
+  // A box ticked or unticked (by a click or its key) on the feed on screen.
+  const set = (key, value) => {
     if (!file || at >= file.shown.length) return;
-    file.decisions[file.shown[at]] = { verdict };
+    file.values[file.shown[at]][key] = value;
     dirty = true;
-    at++;
+    render();
+  };
+  const step = (delta) => {
+    if (!file) return;
+    const to = at + delta;
+    if (to < 0 || to > file.shown.length) return;
+    at = to;
     render();
     // The next feed starts under the buttons: scroll only if they are out of sight (a key pressed
     // further down), and only up to them, so a click leaves the page where it is.
@@ -307,7 +324,7 @@
   // The file with the decisions, or null (and why, in the status line) if an edit fails its check.
   const output = (what) => {
     try {
-      return file.header + file.pieces.map((p, i) => (file.decisions[i] ? edit(p, file.decisions[i]) : p)).join("");
+      return file.header + file.pieces.map((p, i) => (changed(i) ? edit(p, file.values[i]) : p)).join("");
     } catch (e) {
       status.textContent = `Not ${what}: ${e.message}`;
       return null;
@@ -375,7 +392,7 @@
       const feeds = pieces.map(parse);
       reviewed = feeds.some((f) => f.accept === true || f.learn === false);
       label(feeds);
-      file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown: order(feeds) };
+      file = { stamp, branch, path, header, pieces, feeds, values: feeds.map(fromFile), shown: order(feeds) };
       at = 0;
       dirty = false;
       history.replaceState(null, "", `?p=${stamp}`);
@@ -388,20 +405,21 @@
     }
   };
 
-  for (const b of document.querySelectorAll("[data-verdict]")) {
-    b.addEventListener("click", () => decide(b.dataset.verdict));
+  for (const key of ["accept", "learn"]) {
+    $(key).addEventListener("change", (e) => set(key, e.target.checked));
   }
-  $("prev").addEventListener("click", () => { if (at > 0) { at--; render(); } });
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
   $("jump").addEventListener("change", (e) => {
     at = e.target.selectedIndex;
-    e.target.blur(); // the keys (a, r, u) are ignored while a select has the focus
+    e.target.blur(); // the keys (a, l, arrows) are ignored while a select has the focus
     render();
   });
   $("download").addEventListener("click", download);
   // A filter changed: the same feed stays on screen if it is still shown, else the same position.
   for (const [id] of FILTERS) {
     $(id).addEventListener("change", (e) => {
-      e.target.blur(); // the keys (a, r, u) are ignored while a select has the focus
+      e.target.blur(); // the keys (a, l, arrows) are ignored while a select has the focus
       if (!file) return;
       const current = file.shown[at];
       file.shown = order(file.feeds);
@@ -415,17 +433,17 @@
   $("pick").addEventListener("submit", (e) => { e.preventDefault(); list(); });
   $("open").addEventListener("change", (e) => {
     const stamp = e.target.value;
-    e.target.blur(); // the keys (a, r, u) are ignored while a select has the focus
+    e.target.blur(); // the keys (a, l, arrows) are ignored while a select has the focus
     if (stamp) load(stamp);
   });
   addEventListener("keydown", (e) => {
     if (!file || review.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.closest("input, select, textarea")) return;
-    const k = e.key.toLowerCase();
-    if (k === "a") decide("accept");
-    else if (k === "r") decide("reject");
-    else if (k === "u") decide("unsure");
-    else if (k === "arrowleft" && at > 0) { at--; render(); }
+    if (e.target.closest("select, textarea, input:not([type=checkbox])")) return;
+    const k = e.key.toLowerCase(), i = file.shown[at];
+    if (k === "a" && i != null) set("accept", !file.values[i].accept);
+    else if (k === "l" && i != null) set("learn", !file.values[i].learn);
+    else if (k === "arrowright") step(1);
+    else if (k === "arrowleft") step(-1);
     else return;
     e.preventDefault();
   });
