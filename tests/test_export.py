@@ -818,7 +818,12 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert "REASONS" not in html and "data-reason" not in html  # a reject takes no reason
     assert "schema: jsyaml.CORE_SCHEMA" in html
     # a feed already rejected (accept: false with a reason or learn: true) is not shown, but kept
-    assert 'feed.accept === false && (line(feed.reason) !== "" || feed.learn === true)' in html
+    # (learn: true counts only in a reviewed file: a fresh proposal has it on every feed)
+    assert (
+        'feed.accept === false && (line(feed.reason) !== "" || (reviewed && feed.learn === true))'
+        in html
+    )
+    assert "reviewed = feeds.some((f) => f.accept === true || f.learn === false);" in html
     assert "score(feeds[x]) - score(feeds[y]) || x - y" in html  # lowest score first
     # rejected and unsure feeds: a drop-down each (hide, only, include), hidden at first; no query
     # parameter but the proposal's stamp

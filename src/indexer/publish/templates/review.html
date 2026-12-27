@@ -145,11 +145,13 @@
     return edited;
   };
 
-  // Already rejected: accept: false with a reason or learn: true (a model's or a person's reject;
-  // a model gives none). A file just proposed has accept: false and neither on every feed; an
-  // unsure feed has learn: false.
+  // Already rejected: accept: false with a reason, or with learn: true in a reviewed file (a
+  // model's reject gives no reason). A file just proposed has accept: false and learn: true on
+  // every feed, like a model's reject, so a file counts as reviewed once a feed has accept: true or
+  // learn: false (every review leaves some). An unsure feed has learn: false.
+  let reviewed = false; // the file loaded last, as defined above
   const rejected = (feed) =>
-    feed.accept === false && (line(feed.reason) !== "" || feed.learn === true);
+    feed.accept === false && (line(feed.reason) !== "" || (reviewed && feed.learn === true));
   // Unsure: the review cycle's two readings disagreed; it writes accept: false, learn: false, no reason.
   const unsure = (feed) => feed.accept === false && feed.learn === false && line(feed.reason) === "";
   // A filter's value: hide the feeds of its kind, keep only them, or include them (all).
@@ -371,6 +373,7 @@
       }
       const { header, pieces } = split(text);
       const feeds = pieces.map(parse);
+      reviewed = feeds.some((f) => f.accept === true || f.learn === false);
       label(feeds);
       file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown: order(feeds) };
       at = 0;
