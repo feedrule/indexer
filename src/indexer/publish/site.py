@@ -604,9 +604,11 @@ SOURCES = (
     # The proposal files are in a private repository: the name links to the public list of the
     # accepted proposals that are listed (PROPOSALS_LIST, written by export), the rest to how
     # proposals work.
+    # The list is this project's work (found in Common Crawl, reviewed by hand): CC BY 4.0, so
+    # reuse credits it. Shown here only: sources.toml keeps the Common Crawl terms for ranking.
     Source("Feedrule Indexer", f"{REPO}/blob/output/{PROPOSALS_LIST}",
-           "Common Crawl terms", "https://commoncrawl.org/terms-of-use",
-           "old feeds still active today, reviewed by hand",
+           "CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/",
+           "old feeds found in Common Crawl, still active today, reviewed by hand",
            f"{REPO}/blob/develop/develop/03-proposals.md", "data/proposals/"),
     Source("data/submissions.txt", f"{REPO}/blob/develop/data/submissions.txt",
            "MIT", "", "feeds submitted to the project", ""),

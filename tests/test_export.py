@@ -1149,7 +1149,7 @@ def test_preview_source_names_the_list() -> None:
         return doc["source"]
 
     repo = "https://github.com/feedrule/indexer"
-    proposals = {"name": "Feedrule Indexer", "license": "Common Crawl terms"}
+    proposals = {"name": "Feedrule Indexer", "license": "CC-BY-4.0"}
     branch = f"{repo}/tree/proposals/data/proposals"
     assert source(branch, "LicenseRef-CommonCrawl-ToU") == proposals
     # loaded before the proposals moved to their branch: their old folder and file
