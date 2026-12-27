@@ -629,8 +629,9 @@ SOURCES = (
            "CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/",
            "old feeds found in Common Crawl, still active today, reviewed by hand",
            f"{REPO}/blob/develop/develop/03-proposals.md", "data/proposals/"),
-    Source("data/submissions.txt", f"{REPO}/blob/develop/data/submissions.txt",
-           "MIT", f"{REPO}/blob/develop/LICENSE", "feeds submitted to the project", ""),
+    Source("Feedrule Submissions", f"{REPO}/blob/develop/data/submissions.txt",
+           "MIT", f"{REPO}/blob/develop/LICENSE", "feeds submitted to the project", "",
+           "data/submissions.txt"),
 )  # fmt: skip
 PROPOSALS_SOURCE = next(s for s in SOURCES if s.name == "Feedrule Indexer")
 
