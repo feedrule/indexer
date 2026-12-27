@@ -818,6 +818,16 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     # a feed already rejected (accept: false with a reason or learn: true) is not shown, but kept
     assert 'feed.accept === false && (line(feed.reason) !== "" || feed.learn === true)' in html
     assert "score(feeds[x]) - score(feeds[y]) || x - y" in html  # lowest score first
+    # rejected and unsure feeds: a drop-down each (hide, only, include), hidden at first; no query
+    # parameter but the proposal's stamp
+    for kind in ("rejected", "unsure"):
+        assert (
+            f'<option value="hide">Hide {kind}</option><option value="only">Only {kind}</option>'
+            f'<option value="all">Include {kind}</option>' in html
+        )
+    assert 'return v === "all" || (v === "only") === is(f);' in html
+    assert 'history.replaceState(null, "", `?p=${stamp}`);' in html
+    assert 'get("rejected")' not in html and 'get("unsure")' not in html
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
     # only the token is stored, once it has listed the proposals; a 401 or Forget removes it
     assert (

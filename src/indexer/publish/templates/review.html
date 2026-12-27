@@ -24,6 +24,14 @@ for your next visits (Forget token removes it); it goes only to api.github.com.<
 </span>
 </div>
 <p id="saved" class="muted rv-note"></p>
+<div class="rv-filters">
+<select id="show-rejected" aria-label="Feeds the file already rejects">
+<option value="hide">Hide rejected</option><option value="only">Only rejected</option><option value="all">Include rejected</option>
+</select>
+<select id="show-unsure" aria-label="Feeds the review cycle left unsure">
+<option value="hide">Hide unsure</option><option value="only">Only unsure</option><option value="all">Include unsure</option>
+</select>
+</div>
 <select id="jump" class="rv-jump" aria-label="Jump to a feed"></select>
 <div class="rv-actions">
 <button id="prev" class="button ghost" type="button" title="Previous (←)">← Previous</button>
@@ -44,10 +52,10 @@ for your next visits (Forget token removes it); it goes only to api.github.com.<
 // js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
 // URLs become links. The download (or copy) is the original text with, for each decided feed, its
 // accept/learn/reason lines replaced (a reject gets no reason: any reason line is dropped), every
-// edited feed read back and checked to differ only in those keys. A feed the file already rejects
-// (accept: false with a reason or learn: true) is not shown, unless the page has ?rejected=1, nor is
-// a feed the review cycle left unsure (learn: false and no reason), unless it has ?unsure=1. A
-// hidden feed's text is kept as it is in the download.
+// edited feed read back and checked to differ only in those keys. Two drop-downs hide, keep only,
+// or include the feeds the file already rejects (accept: false with a reason or learn: true) and
+// those the review cycle left unsure (learn: false and no reason); both start at hide. A hidden
+// feed's text is kept as it is in the download, and changing a filter keeps the decisions.
 // The feeds are shown lowest score first; the download keeps the file's order.
 // Nothing else is stored: a reload starts the review over.
 (() => {
@@ -150,15 +158,24 @@ for your next visits (Forget token removes it); it goes only to api.github.com.<
     feed.accept === false && (line(feed.reason) !== "" || feed.learn === true);
   // Unsure: the review cycle's two readings disagreed; it writes accept: false, learn: false, no reason.
   const unsure = (feed) => feed.accept === false && feed.learn === false && line(feed.reason) === "";
-  const params = new URLSearchParams(location.search);
-  const showRejected = params.get("rejected") === "1", showUnsure = params.get("unsure") === "1";
-  const hiddenFeed = (f) => (rejected(f) && !showRejected) || (unsure(f) && !showUnsure);
-  // "3 already rejected, 2 unsure, not shown", or "" when nothing is hidden
-  const hiddenText = (feeds) => {
-    const r = showRejected ? 0 : feeds.filter(rejected).length;
-    const u = showUnsure ? 0 : feeds.filter(unsure).length;
-    const parts = [r ? `${r} already rejected` : "", u ? `${u} unsure` : ""].filter(Boolean);
-    return parts.length ? `${parts.join(", ")}, not shown` : "";
+  // A filter's value: hide the feeds of its kind, keep only them, or include them (all).
+  const FILTERS = [["show-rejected", rejected], ["show-unsure", unsure]];
+  const visible = (f) => FILTERS.every(([id, is]) => {
+    const v = $(id).value;
+    return v === "all" || (v === "only") === is(f);
+  });
+  // The feeds shown, lowest score first (the most likely rejects); a feed without one goes last.
+  const order = (feeds) => {
+    const score = (f) => (typeof f.score === "number" ? f.score : Infinity);
+    return feeds.flatMap((f, i) => (visible(f) ? [i] : []))
+      .sort((x, y) => score(feeds[x]) - score(feeds[y]) || x - y);
+  };
+  // Each option names its count in the file: "Hide rejected (78)".
+  const label = (feeds) => {
+    for (const [id, is] of FILTERS) {
+      const n = feeds.filter(is).length;
+      for (const o of $(id).options) o.textContent = `${o.textContent.replace(/ \(\d+\)$/, "")} (${n})`;
+    }
   };
 
   let file = null; // {stamp, branch, path, header, pieces, feeds, decisions, shown: indexes into feeds}
@@ -166,12 +183,12 @@ for your next visits (Forget token removes it); it goes only to api.github.com.<
 
   const render = () => {
     const n = file.shown.length, d = file.decisions, i = file.shown[at];
-    const hidden = hiddenText(file.feeds);
+    const hidden = file.feeds.length - n;
     const tally = { accept: 0, reject: 0, unsure: 0 };
-    for (const x of d) if (x) tally[x.verdict]++;
+    for (const x of file.shown) if (d[x]) tally[d[x].verdict]++;
     const left = n - tally.accept - tally.reject - tally.unsure;
     stats.textContent = `${left} of ${n} left · ${tally.accept} accepted · ${tally.reject} rejected · ${tally.unsure} unsure`
-      + (hidden ? ` · ${hidden}` : "");
+      + (hidden ? ` · ${hidden} not shown` : "");
     $("saved").textContent = dirty
       ? `${left ? `${left} undecided feeds keep their lines as in the file (accept: false counts as rejected). ` : ""}Not downloaded or copied yet.`
       : "";
@@ -187,6 +204,10 @@ for your next visits (Forget token removes it); it goes only to api.github.com.<
       b.disabled = at >= n;
     }
     page.replaceChildren();
+    if (!n) {
+      page.append(el("h2", null, "No feed matches these filters."));
+      return;
+    }
     if (at >= n) {
       page.append(el("h2", null, left ? `End of the file: ${left} feeds left undecided.` : "All feeds reviewed."));
       const p = el("p", null, "Copy the file and paste it over the whole file on its ");
@@ -352,19 +373,12 @@ for your next visits (Forget token removes it); it goes only to api.github.com.<
       }
       const { header, pieces } = split(text);
       const feeds = pieces.map(parse);
-      // Lowest score first (the feeds most likely to be rejected); a feed without one goes last.
-      const score = (f) => (typeof f.score === "number" ? f.score : Infinity);
-      const shown = feeds
-        .flatMap((f, i) => (hiddenFeed(f) ? [] : [i]))
-        .sort((x, y) => score(feeds[x]) - score(feeds[y]) || x - y);
-      file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown };
+      label(feeds);
+      file = { stamp, branch, path, header, pieces, feeds, decisions: feeds.map(() => null), shown: order(feeds) };
       at = 0;
       dirty = false;
-      history.replaceState(null, "",
-        `?p=${stamp}${showRejected ? "&rejected=1" : ""}${showUnsure ? "&unsure=1" : ""}`);
-      const hidden = hiddenText(feeds);
-      status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}`
-        + (hidden ? `; ${hidden} (the file keeps them as they are).` : ".");
+      history.replaceState(null, "", `?p=${stamp}`);
+      status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}.`;
       review.hidden = false;
       render();
     } catch (e) {
@@ -382,6 +396,18 @@ for your next visits (Forget token removes it); it goes only to api.github.com.<
     render();
   });
   $("download").addEventListener("click", download);
+  // A filter changed: the same feed stays on screen if it is still shown, else the same position.
+  for (const [id] of FILTERS) {
+    $(id).addEventListener("change", (e) => {
+      e.target.blur(); // the keys (a, r, u) are ignored while a select has the focus
+      if (!file) return;
+      const current = file.shown[at];
+      file.shown = order(file.feeds);
+      const k = file.shown.indexOf(current);
+      at = k >= 0 ? k : Math.min(at, file.shown.length);
+      render();
+    });
+  }
   $("copy").addEventListener("click", copy);
   $("pick").addEventListener("submit", (e) => {
     e.preventDefault();
