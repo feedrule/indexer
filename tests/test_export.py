@@ -846,11 +846,21 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert 'history.replaceState(null, "", `?p=${stamp}`);' in html
     assert 'get("rejected")' not in html and 'get("unsure")' not in html
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
-    # only the token is stored, once it has listed the proposals; a 401 or Forget removes it
+    # stored: the token, once it has listed the proposals (a 401 or Forget removes it), and per
+    # proposal the Seen marks and the changed boxes (Reset removes them)
     assert (
-        html.count("localStorage.setItem(") == 1 and "localStorage.setItem(SAVED, token())" in html
+        html.count("localStorage.setItem(") == 2 and "localStorage.setItem(SAVED, token())" in html
+    )
+    assert (
+        "localStorage.setItem(stored(file.stamp), JSON.stringify({ seen: [...seen], values }))"
+        in html
     )
     assert "localStorage.removeItem(SAVED)" in html and "sessionStorage" not in html
+    assert "localStorage.removeItem(stored(file.stamp))" in html
+    # Seen: a checkbox and a filter (hidden at first); Next marks seen, unticking moves on
+    assert '<input id="seen" type="checkbox">' in html
+    assert '<option value="hide">Hide seen</option>' in html
+    assert "if (value) render(); else step(1);" in html
     # links to the site in its crawl's year in the Wayback Machine, and to a search for its name
     assert 'https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}' in html
     assert "https://duckduckgo.com/?q=${encodeURIComponent(" in html
