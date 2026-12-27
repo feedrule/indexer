@@ -438,8 +438,7 @@ def test_all_lists_every_feed_with_a_topic_or_not(tmp_path: Path) -> None:
     assert [o.get("xmlUrl") for o in root.findall("./body/outline")] == urls
     index = (out / "docs" / "index.html").read_text()
     assert "Search 4 feeds by any word or topic" in index
-    assert "lists 4 active RSS and Atom feeds in 1 topics" in index
-    assert "works and has posted in the last 5 years." in index
+    assert '<th>List</th><th>License</th><th class="num">Active</th>' in index
     assert "all/links.txt" not in index and "all/feeds.opml" not in index  # too big to offer
     assert not (out / "topic" / "all").exists()  # all/ is outside topic/: no clash
 
