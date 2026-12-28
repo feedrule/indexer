@@ -426,6 +426,7 @@ def write_output(
     published = {t.name: t.slug for t in topics}
     recent = (p for f in unique for p in posts.get(f.url, f.recent_posts or ()))
     similar = similar_topics(list(published), recent, known)
+    by_name = {t.name: t for t in topics}
     checked = [f.last_checked_at for f in unique if f.last_checked_at is not None]
     index_dates = site.indexed_dates((min(checked), max(checked)) if checked else None)
     docs = path / "docs"
@@ -450,7 +451,7 @@ def write_output(
                 opml_max=OPML_MAX,
                 links_max=LINKS_MAX,
                 published=published,
-                similar=similar[topic.name],
+                similar=[by_name[name] for name in similar[topic.name]],
                 index_dates=index_dates,
             ),
             encoding="utf-8",

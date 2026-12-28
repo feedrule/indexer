@@ -1300,5 +1300,5 @@ def test_topic_pages_link_similar_topics(tmp_path: Path) -> None:
     write_output(out, feeds, top=None, generated=NOW, success_days=60, item_years=5)
     docs = out / "docs" / "topic"
     rust = (docs / "rust" / "index.html").read_text()
-    assert '<b id="similar">Similar topics</b><a href="../cplusplus/">c++</a></nav>' in rust
+    assert 'Similar topics</b><a href="../cplusplus/">c++<span class="n">1</span></a></nav>' in rust
     assert "Similar topics" not in (docs / "birds" / "index.html").read_text()  # none: no row
