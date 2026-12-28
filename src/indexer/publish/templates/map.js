@@ -204,6 +204,8 @@ const HOLD = 1250; // ms around the smallest size: a pulse's first topic lights
 const SWELL = 0.1; // how much bigger the cloud is at its largest
 const CALMING = 350; // ms: how fast breathing starts and stops
 const REST = 2000; // ms: how long everything waits after the mouse moved
+const SLEEP_AFTER = 180000; // ms without any input: an unwatched map should cost nothing
+const FALLING_ASLEEP = 2000; // ms
 const REACH = 60; // px: how close to the cloud the mouse has to be for that
 
 let breathing = !reducedMotion;
@@ -213,6 +215,7 @@ let pulsing = !reducedMotion;
 let clock = 0;
 let pace = 1; // of the clock: 0 stopped, 1 full speed
 let mouseMovedAt = -Infinity;
+let usedAt = performance.now(); // the latest input of any kind
 let cloudSize = 1;
 let breathDepth = reducedMotion ? 0 : 1;
 let breathedAt = 0;
@@ -952,7 +955,10 @@ function frame(now) {
   noticeSlowness(sinceLast);
 
   const isPaused = hovered || pointers.size > 0 || now - mouseMovedAt < REST;
-  pace = isPaused ? 0 : Math.min(1, pace + elapsed / 800);
+  const isUnused = now - usedAt > SLEEP_AFTER;
+  if (isPaused) pace = 0;
+  else if (isUnused) pace = Math.max(0, pace - elapsed / FALLING_ASLEEP);
+  else pace = Math.min(1, pace + elapsed / 800);
   clock += elapsed * pace;
 
   const wasMoving = isMoving;
@@ -969,7 +975,16 @@ function frame(now) {
   isOutdated = false;
 
   const isAnimated = isRotating || breathDepth > 0 || ((breathing || pulsing) && !selected);
-  if (viewMoves || changing || layoutIsOld || isAnimated) askFrame();
+  const isAsleep = isUnused && pace === 0;
+  if (viewMoves || changing || layoutIsOld || (isAnimated && !isAsleep)) askFrame();
+}
+
+function wake() {
+  usedAt = performance.now();
+  askFrame();
+}
+for (const type of ["pointermove", "pointerdown", "wheel", "keydown", "visibilitychange"]) {
+  addEventListener(type, wake, { capture: true, passive: true });
 }
 
 // A device that is slow for a while gets fewer links (drawLinks) and pixels (sharpness).
