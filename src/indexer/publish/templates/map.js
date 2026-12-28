@@ -30,7 +30,6 @@ for (const name of ["bg", "fg", "muted", "dot", "accent", "line"]) {
 // ---------------------------------------------------------------------------------- the topics
 
 const SPHERE_RADIUS = 0.926;
-const SHORT_LINKS = 0.75; // the share of the links drawn: the longest only clutter
 
 // By the number of feeds, levelling off, or a few huge topics would cover the others.
 function dotSize(feeds) {
@@ -98,9 +97,8 @@ function distanceBetween(a, b) {
   return Math.hypot(...a.position.map((coordinate, axis) => coordinate - b.position[axis]));
 }
 
-const shortLinks = [...links]
-  .sort((a, b) => distanceBetween(...a) - distanceBetween(...b))
-  .slice(0, Math.floor(links.length * SHORT_LINKS));
+const shortestLinks = [...links].sort((a, b) => distanceBetween(...a) - distanceBetween(...b));
+let linksDrawn = 0.75; // the share of them, the shortest first: the longest only clutter
 
 
 // ---------------------------------------------------------------------- the view and the screen
@@ -492,12 +490,12 @@ function isLinkVisible(from, to) {
   return !beside && !aboveOrBelow;
 }
 
-// The short links, in groups of the same opacity: much faster than one by one. The faintest are
+// The shortest links, in groups of the same opacity: much faster than one by one. The faintest are
 // left out (hardly seen), and more of them on a slow device.
 function drawLinks() {
   const least = isSlow ? 0.7 : 0.5;
   const groups = LINK_OPACITIES.map(() => []);
-  for (const [from, to] of shortLinks) {
+  for (const [from, to] of shortestLinks.slice(0, linksDrawn * links.length)) {
     const opacity = from.opacity + to.opacity;
     if (opacity < least || !isLinkVisible(from, to)) continue;
     groups[Math.min(groups.length - 1, Math.floor(opacity * 2))].push([from, to]);
@@ -1452,6 +1450,9 @@ onSlide("roundness", (value) => {
 });
 onSlide("sway", (value) => {
   swayDistance = value * LONGEST_SWAY;
+});
+onSlide("lines", (value) => {
+  linksDrawn = value;
 });
 onSlide("sharpness", (value) => {
   sharpnessByHand = value;
