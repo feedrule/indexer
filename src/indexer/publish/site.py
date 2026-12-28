@@ -52,7 +52,6 @@ TEMPLATE_ROW = {
 }  # fmt: skip
 UNKNOWN_SOURCE = "Unknown"  # the source selector's name for a feed not in SOURCES (or inputs)
 SUBTITLE_CHARS = 200  # a feed's subtitle on its row, cut beyond this
-INDEX_TOPICS = 20  # topics shown on the home page (the filter box searches all of them)
 FILTER_MATCHES = 100  # topics the filter box shows at most
 SEARCH_CARDS = 5  # matching feeds the search box shows at first, and adds per "Show more"
 FEEDRULE = "https://feedrule.com/"
@@ -93,10 +92,11 @@ STYLE = "style.css"
 # Pages link the stylesheet as style.css?v=<hash of its content>: GitHub Pages lets browsers
 # cache it for 10 minutes, and a new URL makes them load a changed stylesheet right away.
 STYLE_VERSION = hashlib.sha256(FILES.joinpath(STYLE).read_bytes()).hexdigest()[:12]
-# The topics listed in the sitemap, one slug per line, hand-picked: those whose
-# page matches its name well, niche ones above all; at most SITEMAP_MAX_TOPICS.
-SITEMAP_TOPICS = "sitemap-topics.txt"
-SITEMAP_MAX_TOPICS = 100
+# The topics in the sitemap, one slug per line, hand-picked: those whose
+# page matches its name well, niche ones above all; at most PICKED_MAX.
+PICKED_TOPICS = "picked-topics.txt"
+PICKED_MAX = 100
+PICKED_SHOWN = 24  # the home page shows the first ones, in the file's order
 # Topic pages with fewer feeds are published (and linked) but marked noindex and left out of the
 # sitemap: near-empty pages would count as thin content against the whole site. A page loses the
 # mark on its own once its topic grows.
@@ -334,6 +334,7 @@ def render_index(
     """`sources`: the sources table's rows (`source_counts`). The search box reads the matching
     feeds' previews from `data_url` and their posts files (for excerpts) from `posts_url`."""
     entries = [(t.name, t.slug, len(t.feeds)) for t in topics]
+    by_slug = {entry[1]: entry for entry in entries}
     return _env.get_template("index.html").render(
         title="RSS feed directory and search: active feeds by topic",
         description=(
@@ -352,7 +353,7 @@ def render_index(
         listed=listed,
         success_days=success_days,
         item_years=item_years,
-        popular=entries[:INDEX_TOPICS],
+        picked=[by_slug[s] for s in picked_topics()[:PICKED_SHOWN] if s in by_slug],
         topics=entries,  # all of them, for the filter box (tojson escapes </script>)
         filter_matches=FILTER_MATCHES,
         search_cards=SEARCH_CARDS,
@@ -583,19 +584,19 @@ def render_stats_page(stats: Mapping[str, Any], *, site_url: str, data_url: str)
     )
 
 
-def sitemap_topics() -> list[str]:
-    """The hand-picked topic slugs listed in the sitemap, in order (SITEMAP_TOPICS)."""
-    text = FILES.joinpath(SITEMAP_TOPICS).read_text(encoding="utf-8")
+def picked_topics() -> list[str]:
+    """The hand-picked topic slugs in the sitemap, the home page's first (PICKED_TOPICS)."""
+    text = FILES.joinpath(PICKED_TOPICS).read_text(encoding="utf-8")
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
 def render_sitemap(topics: Iterable[Topic], generated: datetime, site_url: str) -> str:
     """The index, the stats page (written by `indexer stats` after the export: publish.yml fails
-    before pushing if it does not), the API page and the hand-picked topics (SITEMAP_TOPICS)
+    before pushing if it does not), the API page and the hand-picked topics (PICKED_TOPICS)
     that are published and indexed. Other topic pages are left to crawlers following links."""
     urls = [site_url, f"{site_url}{STATS_PAGE}", f"{site_url}{API_PAGE}"]
     by_slug = {t.slug: t for t in topics if indexed(t)}
-    urls += [f"{site_url}topic/{s}/" for s in sitemap_topics() if s in by_slug]
+    urls += [f"{site_url}topic/{s}/" for s in picked_topics() if s in by_slug]
     return _env.get_template("sitemap.xml").render(urls=urls, day=generated.date().isoformat())
 
 

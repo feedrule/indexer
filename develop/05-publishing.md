@@ -55,7 +55,7 @@ rests on it (150 ms) or focus reaches it, or else when it opens. One row is open
 
 Small topic pages are `noindex` and left out of the sitemap, so search engines don't see thin
 pages. The sitemap itself lists only the main pages and a hand-picked set of topics
-(`src/indexer/publish/sitemap-topics.txt`).
+(`src/indexer/publish/picked-topics.txt`). The home page shows the first ones.
 
 ## Running it locally
 

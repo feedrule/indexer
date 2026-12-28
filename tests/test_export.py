@@ -36,7 +36,6 @@ from indexer.publish.export import (
     write_output,
 )
 from indexer.publish.site import (
-    INDEX_TOPICS,
     MIN_INDEXED_FEEDS,
     PAGE_ROWS,
     SOURCES,
@@ -491,7 +490,8 @@ def test_index_sorted_by_feed_count(tmp_path: Path) -> None:
     # topic/topics.txt: the published topics, most feeds first, ties by name (b and d have 1)
     assert (tmp_path / "o" / "topic" / "topics.txt").read_text() == "c\na\nb\n"
     index = (tmp_path / "o" / "docs" / "index.html").read_text()
-    assert chips(index) == ["c", "a", "b"]  # 3, 2, 1 feeds
+    data = re.search(r'id="topics">(.*?)</script>', index)
+    assert data and [t[0] for t in json.loads(data[1])] == ["c", "a", "b"]  # 3, 2, 1 feeds
 
 
 def test_previews(tmp_path: Path) -> None:
@@ -970,20 +970,21 @@ def test_repository_spec_matches_the_output() -> None:
     assert "`data/posts/<h:2>/<h>.json`" in spec  # the posts branch's files
 
 
-def test_index_shows_the_largest_topics_and_searches_all(tmp_path: Path) -> None:
-    feeds = [feed(i, f"t{i:03d}") for i in range(INDEX_TOPICS + 20)] + [feed(999, "t000, c#")]
+def test_index_shows_the_picked_topics_and_searches_all(tmp_path: Path) -> None:
+    feeds = [feed(1, "rust, c#"), feed(2, "birds, c++, c#"), feed(3, "c#")]
     write_output(tmp_path / "o", feeds, top=1000, generated=NOW, success_days=180, item_years=5)
     index = (tmp_path / "o" / "docs" / "index.html").read_text()
-    shown = chips(index)
-    assert len(shown) == INDEX_TOPICS and shown[0] == "t000"  # the largest first
+    # the file's order, not size: c# is the largest but not picked, and c++ is only in the sitemap
+    shown = site.picked_topics()[: site.PICKED_SHOWN]
+    assert "csharp" not in site.picked_topics() and "cplusplus" not in shown
+    assert chips(index) == sorted(["birds", "rust"], key=shown.index)
+    assert "<h2>Featured topics</h2>" in index  # not all of them
     topics = json.loads(
         re.search(r'<script type="application/json" id="topics">(.*?)</script>', index).group(1)
     )  # type: ignore[union-attr]
-    assert len(topics) == INDEX_TOPICS + 21 and topics[0] == ["t000", "t000", 2]
-    assert ["c#", "csharp", 1] in topics  # name, slug (the filter links to topic/<slug>/), feeds
-    last = f"t{INDEX_TOPICS + 19:03d}"  # not on the home page, but published
-    assert last not in shown
-    assert (tmp_path / "o" / "docs" / "topic" / last / "index.html").exists()
+    assert len(topics) == 4
+    assert topics[0] == ["c#", "csharp", 3]  # name, slug (the filter links to topic/<slug>/), feeds
+    assert (tmp_path / "o" / "docs" / "topic" / "csharp" / "index.html").exists()
     # the same box searches the feeds: search/ (indexer search-index) and the previews
     assert 'SEARCH = "search/"' in index and "previews/" in index
     assert "CARDS = 5," in index
@@ -1170,7 +1171,7 @@ def test_preview_source_names_the_list() -> None:
 
 def test_sitemap_lists_only_the_hand_picked_topics(tmp_path: Path) -> None:
     out = tmp_path / "out"
-    picked = site.sitemap_topics()
+    picked = site.picked_topics()
     small = MIN_INDEXED_FEEDS - 1
     names = [picked[0]] * MIN_INDEXED_FEEDS + [picked[1]] * small + ["unpicked"] * MIN_INDEXED_FEEDS
     feeds = [feed(i, name) for i, name in enumerate(names, 1)]
@@ -1182,9 +1183,9 @@ def test_sitemap_lists_only_the_hand_picked_topics(tmp_path: Path) -> None:
     assert locs == [SITE, f"{SITE}stats/", f"{SITE}api/", f"{SITE}topic/{picked[0]}/"]
 
 
-def test_sitemap_topics_are_few_and_unique() -> None:
-    picked = site.sitemap_topics()
-    assert 0 < len(picked) <= site.SITEMAP_MAX_TOPICS
+def test_picked_topics_are_few_and_unique() -> None:
+    picked = site.picked_topics()
+    assert 0 < len(picked) <= site.PICKED_MAX
     assert len(set(picked)) == len(picked)
 
 
