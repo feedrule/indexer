@@ -1201,9 +1201,30 @@ function shuffled(items) {
 
 const isEnlarged = (topic) => topic.enlarged > 1;
 
-// The topic at a point of the screen: the circle seen on top there, or else the one with the
-// closest edge within reach.
+// The topic at a point of the screen: the one whose name is there, as names are drawn over the
+// circles, or else whose circle is there or near.
 function topicAt(x, y, reach = 14) {
+  return topicNamedAt(x, y) || topicCircledAt(x, y, reach);
+}
+
+function topicNamedAt(x, y) {
+  let top = null;
+  for (const topic of topics) {
+    if (!isNameAt(topic, x, y)) continue;
+    if (!top || topic.nameWanted > top.nameWanted) top = topic;
+  }
+  return top;
+}
+
+function isNameAt(topic, x, y) {
+  if (!topic.nameWanted || topic.nameShown < 0.1 || !isInSight(topic)) return false;
+  const size = nameSize(topic);
+  const halfWidth = (nameWidth(topic) * size) / 2 + 3;
+  return Math.abs(x - topic.x) < halfWidth && Math.abs(y - nameY(topic)) < size * 0.62;
+}
+
+// The circle seen on top at a point, or else the one with the closest edge within reach.
+function topicCircledAt(x, y, reach) {
   let top = null;
   let nearest = null;
   let nearestGap = reach;
