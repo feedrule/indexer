@@ -93,10 +93,10 @@ STYLE = "style.css"
 # Pages link the stylesheet as style.css?v=<hash of its content>: GitHub Pages lets browsers
 # cache it for 10 minutes, and a new URL makes them load a changed stylesheet right away.
 STYLE_VERSION = hashlib.sha256(FILES.joinpath(STYLE).read_bytes()).hexdigest()[:12]
-# The topics listed in the sitemap, one slug per line, hand-picked: at most SITEMAP_MAX_TOPICS,
-# so the sitemap stays at 25 URLs with the index, stats and API pages.
+# The topics listed in the sitemap, one slug per line, hand-picked: those whose
+# page matches its name well, niche ones above all; at most SITEMAP_MAX_TOPICS.
 SITEMAP_TOPICS = "sitemap-topics.txt"
-SITEMAP_MAX_TOPICS = 22
+SITEMAP_MAX_TOPICS = 100
 # Topic pages with fewer feeds are published (and linked) but marked noindex and left out of the
 # sitemap: near-empty pages would count as thin content against the whole site. A page loses the
 # mark on its own once its topic grows.

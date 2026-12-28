@@ -364,18 +364,18 @@ def test_write_output(tmp_path: Path) -> None:
 
 def test_small_topics_are_published_but_not_indexed(tmp_path: Path) -> None:
     out = tmp_path / "out"
-    feeds = [feed(i, "css" if i <= MIN_INDEXED_FEEDS else "rust") for i in range(1, 6)]
+    feeds = [feed(i, "unpicked" if i <= MIN_INDEXED_FEEDS else "rust") for i in range(1, 6)]
     topics = write_output(
         out, feeds, top=None, generated=NOW, success_days=60, item_years=5, site_url=SITE
     )
-    assert [t.name for t in topics] == ["css", "rust"]  # no cap: every topic gets a page
+    assert [t.name for t in topics] == ["unpicked", "rust"]  # no cap: every topic gets a page
     docs = out / "docs"
-    css = (docs / "topic" / "css" / "index.html").read_text()
+    unpicked = (docs / "topic" / "unpicked" / "index.html").read_text()
     rust = (docs / "topic" / "rust" / "index.html").read_text()
-    assert "noindex" not in css and '<meta name="robots" content="noindex">' in rust
+    assert "noindex" not in unpicked and '<meta name="robots" content="noindex">' in rust
     sitemap = (docs / "sitemap.xml").read_text()
-    assert "topic/css/" not in sitemap  # indexed, but not hand-picked for the sitemap
-    assert "topic/rust/" not in sitemap
+    assert "topic/unpicked/" not in sitemap  # indexed, but not hand-picked for the sitemap
+    assert "topic/rust/" not in sitemap  # hand-picked, but too few feeds
     index = (docs / "index.html").read_text()
     assert 'href="topic/rust/"' in index  # still linked and searchable
 
@@ -1172,19 +1172,19 @@ def test_sitemap_lists_only_the_hand_picked_topics(tmp_path: Path) -> None:
     out = tmp_path / "out"
     picked = site.sitemap_topics()
     small = MIN_INDEXED_FEEDS - 1
-    names = [picked[0]] * MIN_INDEXED_FEEDS + [picked[1]] * small + ["css"] * MIN_INDEXED_FEEDS
+    names = [picked[0]] * MIN_INDEXED_FEEDS + [picked[1]] * small + ["unpicked"] * MIN_INDEXED_FEEDS
     feeds = [feed(i, name) for i, name in enumerate(names, 1)]
     write_output(out, feeds, top=None, generated=NOW, success_days=60, item_years=5, site_url=SITE)
     sitemap = SafeET.fromstring((out / "docs" / "sitemap.xml").read_bytes())
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     locs = [u.findtext(f"{ns}loc") for u in sitemap]
-    # picked[1] has too few feeds (noindex), css is not picked, the rest are not published
+    # picked[1] has too few feeds (noindex), unpicked is not picked, the rest are not published
     assert locs == [SITE, f"{SITE}stats/", f"{SITE}api/", f"{SITE}topic/{picked[0]}/"]
 
 
-def test_sitemap_topics_stay_within_25_urls() -> None:
+def test_sitemap_topics_are_few_and_unique() -> None:
     picked = site.sitemap_topics()
-    assert 0 < len(picked) <= site.SITEMAP_MAX_TOPICS == 22
+    assert 0 < len(picked) <= site.SITEMAP_MAX_TOPICS
     assert len(set(picked)) == len(picked)
 
 
