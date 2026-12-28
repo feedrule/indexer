@@ -92,7 +92,7 @@ function setRoundness(value) {
     topic.linkPoints.clear();
   }
 }
-setRoundness(0.4);
+setRoundness(0.9);
 
 function distanceBetween(a, b) {
   return Math.hypot(...a.position.map((coordinate, axis) => coordinate - b.position[axis]));
@@ -124,10 +124,20 @@ const viewport = { width: 0, height: 0, x: 0, y: 0, radius: 1 }; // x, y: where 
 let selected = null;
 let hovered = null;
 
+const LEAST_SHARP = 0.5; // of the screen's own pixels
+let sharpnessByHand = null; // 0-1, once its slider is moved
+
 // The canvas's pixels for each px. Phones have up to 3, but painting them all is slow, above all
-// in Firefox, and hardly looks better.
+// in Firefox, and hardly looks better: they are only used when asked for.
 function sharpness() {
-  return Math.min(devicePixelRatio || 1, isSlow ? 1.5 : 2);
+  const full = devicePixelRatio || 1;
+  if (sharpnessByHand === null) return Math.min(full, isSlow ? 1.5 : 2);
+  return full * (LEAST_SHARP + (1 - LEAST_SHARP) * sharpnessByHand);
+}
+
+function showSharpness() {
+  const share = sharpness() / (devicePixelRatio || 1);
+  showSlider("sharpness", (100 * (share - LEAST_SHARP)) / (1 - LEAST_SHARP));
 }
 
 function resize() {
@@ -142,6 +152,7 @@ function resize() {
   viewport.x = viewport.width / 2;
   viewport.y = top + height / 2;
   viewport.radius = Math.max(120, Math.min(viewport.width - 28, height - 24) / 2);
+  if (sharpnessByHand === null) showSharpness();
   redraw();
 }
 
@@ -714,7 +725,7 @@ const pictures = new Map();
 function namePicture(topic, size, color) {
   const fontSize = PICTURE_SIZES.find((step) => size < step) || PICTURE_SIZES.at(-1);
   const heavy = isNameHeavy(topic);
-  const ratio = Math.min(2, devicePixelRatio || 1);
+  const ratio = sharpness();
   const key = [topic.name, fontSize, heavy, color, ratio].join("|");
   if (!pictures.has(key)) {
     if (pictures.size > MAX_PICTURES) pictures.clear();
@@ -1420,12 +1431,17 @@ byId("show-explainer").onchange = (event) => {
   updateExplainer();
 };
 
+function showSlider(id, percent) {
+  const slider = byId(id);
+  slider.value = percent;
+  slider.style.setProperty("--at", slider.value + "%");
+}
+
 // Calls `change` with the slider's new value (0-1).
 function onSlide(id, change) {
   byId(id).oninput = (event) => {
-    const percent = event.target.value;
-    event.target.style.setProperty("--at", percent + "%");
-    change(percent / 100);
+    showSlider(id, event.target.value);
+    change(event.target.value / 100);
     redraw();
   };
 }
@@ -1436,6 +1452,10 @@ onSlide("roundness", (value) => {
 });
 onSlide("sway", (value) => {
   swayDistance = value * LONGEST_SWAY;
+});
+onSlide("sharpness", (value) => {
+  sharpnessByHand = value;
+  resize();
 });
 
 // If the view is centred on the selected topic, or on its way there, it stays so.
