@@ -91,14 +91,14 @@ function setRoundness(value) {
     topic.linkPoints.clear();
   }
 }
-setRoundness(0.8);
+setRoundness(0.25);
 
 function distanceBetween(a, b) {
   return Math.hypot(...a.position.map((coordinate, axis) => coordinate - b.position[axis]));
 }
 
 const MOST_LINKS = 0.6 * links.length; // about as many are in view, from outside the cloud
-let linksDrawn = 0.5 * MOST_LINKS; // at most, the closest to the viewer
+let linksDrawn = 0.4 * MOST_LINKS; // at most, the closest to the viewer
 
 
 // ---------------------------------------------------------------------- the view and the screen
