@@ -97,8 +97,8 @@ function distanceBetween(a, b) {
   return Math.hypot(...a.position.map((coordinate, axis) => coordinate - b.position[axis]));
 }
 
-const shortestLinks = [...links].sort((a, b) => distanceBetween(...a) - distanceBetween(...b));
-let linksDrawn = 0.75; // the share of them, the shortest first: the longest only clutter
+const MOST_LINKS = 0.6 * links.length; // about as many are in view, from outside the cloud
+let linksDrawn = 0.5 * MOST_LINKS; // at most, the closest to the viewer
 
 
 // ---------------------------------------------------------------------- the view and the screen
@@ -493,15 +493,31 @@ function isLinkVisible(from, to) {
   return !beside && !aboveOrBelow;
 }
 
-// The shortest links, in groups of the same opacity: much faster than one by one. The faintest are
-// left out (hardly seen), and more of them on a slow device.
-function drawLinks() {
+const linkDistance = ([from, to]) => from.restDistance + to.restDistance;
+
+// The links that can be seen: the faintest are left out, and more of them on a slow device.
+function visibleLinks() {
   const least = isSlow ? 0.7 : 0.5;
+  return links.filter(
+    ([from, to]) => from.opacity + to.opacity >= least && isLinkVisible(from, to),
+  );
+}
+
+// Draws the links closest to the viewer, whatever their length, in groups of the same opacity:
+// much faster than one by one. The last tenths of them are the faintest, so that links come and
+// go gently while the cloud turns.
+function drawLinks() {
   const groups = LINK_OPACITIES.map(() => []);
-  for (const [from, to] of shortestLinks.slice(0, linksDrawn * links.length)) {
-    const opacity = from.opacity + to.opacity;
-    if (opacity < least || !isLinkVisible(from, to)) continue;
-    groups[Math.min(groups.length - 1, Math.floor(opacity * 2))].push([from, to]);
+  const visible = visibleLinks();
+  const distances = Float64Array.from(visible, linkDistance).sort();
+  const count = Math.min(visible.length, Math.floor(linksDrawn));
+  const limits = groups.map((_, i) => distances[Math.floor(count * (1 - i / 10)) - 1]);
+  for (const link of visible) {
+    const distance = linkDistance(link);
+    if (!(distance <= limits[0])) continue;
+    let group = Math.min(groups.length - 1, Math.floor((link[0].opacity + link[1].opacity) * 2));
+    while (group > 0 && distance > limits[group]) group--;
+    groups[group].push(link);
   }
   context.lineWidth = 1;
   context.strokeStyle = colors.line;
@@ -1469,7 +1485,7 @@ onSlide("sway", (value) => {
   swayDistance = value * LONGEST_SWAY;
 });
 onSlide("lines", (value) => {
-  linksDrawn = value;
+  linksDrawn = value * MOST_LINKS;
 });
 onSlide("sharpness", (value) => {
   sharpnessByHand = value;
