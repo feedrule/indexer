@@ -173,7 +173,8 @@ def read_known(directory: Path) -> Known:
         ids.append(found.group())
         rows.append(np.load(path, allow_pickle=False).astype(np.float32))
         try:
-            cluster = yaml.safe_load((path.parent / "cluster.yaml").read_text(encoding="utf-8"))
+            text = (path.parent / "cluster.yaml").read_text(encoding="utf-8")
+            cluster = yaml.load(text, Loader=yaml.CSafeLoader)  # safe_load, much faster
             match.append(float(cluster["match"]["similarity"]))
             labels.append(str(cluster["label"]))
             action = cluster.get("action")

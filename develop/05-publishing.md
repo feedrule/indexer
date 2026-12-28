@@ -53,6 +53,11 @@ topic's `links.txt` once and builds the next rows from the feeds' previews. Each
 shows the feed's posts about the topic, from its posts file, fetched once: when the pointer
 rests on it (150 ms) or focus reaches it, or else when it opens. One row is open at a time.
 
+Each topic page links the topics similar to it (`publish/similar.py`): first those whose kept
+clusters are closest in meaning, then, for the places left, those that often share posts with it.
+They are worked out at each export from the `clusters` branch and the posts files, and only topic
+names are published. A topic with nothing close enough shows none.
+
 Small topic pages are `noindex` and left out of the sitemap, so search engines don't see thin
 pages. The sitemap itself lists only the main pages and a hand-picked set of topics
 (`src/indexer/publish/picked-topics.txt`). The home page shows the first ones.

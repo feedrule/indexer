@@ -39,6 +39,8 @@ from xml.sax.saxutils import quoteattr
 from indexer.check import post_html
 from indexer.check.feed import MAX_EXCERPT, excerpt
 from indexer.publish import site
+from indexer.publish.similar import similar_topics
+from indexer.text.clusters import Known
 
 MARKER = ".indexer-output"
 SLUG = re.compile(r"[a-z0-9_-]{1,100}")
@@ -397,13 +399,15 @@ def write_output(
     posts_dir: Path | None = None,
     posts_url: str = POSTS_URL,
     tracked: Mapping[str, int] | None = None,
+    known: Known | None = None,
 ) -> list[Topic]:
     """Write everything to `path` (cleared first), with a copy of `spec` (SPEC.md) if given:
     the data files at the top, the website in docs/. With `posts_dir` (a checkout of the posts
     branch, served at `posts_url`), the feeds' posts files are written there first
     (`write_posts`) and each preview links to its feed's file; without it, no preview has a
     posts_url. `tracked` (inputs per inputs.source) gives the index's sources table its tracked
-    counts. `site_url`, `data_url` and `posts_url` end with '/'."""
+    counts. `known`, the kept clusters, gives each topic page its similar topics (without it, only
+    those sharing posts). `site_url`, `data_url` and `posts_url` end with '/'."""
     if spec is not None and not spec.is_file():
         raise ExportError(f"{spec} not found: the output's SPEC.md is copied from it")
     if posts_dir is not None and not posts_dir.is_dir():
@@ -420,6 +424,8 @@ def write_output(
         posts = stored_posts(posts_dir, unique)
     topics = top_topics(feeds, top, posts=posts, now=generated)
     published = {t.name: t.slug for t in topics}
+    recent = (p for f in unique for p in posts.get(f.url, f.recent_posts or ()))
+    similar = similar_topics(list(published), recent, known)
     checked = [f.last_checked_at for f in unique if f.last_checked_at is not None]
     index_dates = site.indexed_dates((min(checked), max(checked)) if checked else None)
     docs = path / "docs"
@@ -444,6 +450,7 @@ def write_output(
                 opml_max=OPML_MAX,
                 links_max=LINKS_MAX,
                 published=published,
+                similar=similar[topic.name],
                 index_dates=index_dates,
             ),
             encoding="utf-8",

@@ -35,6 +35,7 @@ from indexer.publish.export import (
     topic_slug,
     write_output,
 )
+from indexer.publish.similar import MIN_SHARED_POSTS
 from indexer.publish.site import (
     MIN_INDEXED_FEEDS,
     PAGE_ROWS,
@@ -1287,3 +1288,17 @@ def test_fetch_stars_is_none_when_github_fails(monkeypatch: pytest.MonkeyPatch) 
 
     monkeypatch.setattr(site.urllib.request, "urlopen", fail)
     assert site.fetch_stars() is None
+
+
+def test_topic_pages_link_similar_topics(tmp_path: Path) -> None:
+    shared = [
+        {"link": f"https://x.example/{i}", "topics": ["c++", "rust"]}
+        for i in range(MIN_SHARED_POSTS)
+    ]
+    feeds = [replace(feed(1, "rust, c++"), recent_posts=shared), feed(2, "birds")]
+    out = tmp_path / "out"
+    write_output(out, feeds, top=None, generated=NOW, success_days=60, item_years=5)
+    docs = out / "docs" / "topic"
+    rust = (docs / "rust" / "index.html").read_text()
+    assert '<b id="similar">Similar topics</b><a href="../cplusplus/">c++</a></nav>' in rust
+    assert "Similar topics" not in (docs / "birds" / "index.html").read_text()  # none: no row

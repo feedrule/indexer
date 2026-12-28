@@ -268,10 +268,12 @@ def render_topic_page(
     opml_max: int,
     links_max: int,
     published: Mapping[str, str] | None = None,
+    similar: Sequence[str] = (),
     index_dates: Mapping[str, str] | None = None,
 ) -> str:
     """`published` maps the name of each topic with a page to its slug (a feed's other topics
-    link to theirs). A row's "Recent posts" read its posts file from `posts_url`."""
+    link to theirs); `similar` names the similar topics, all with a page. A row's "Recent posts"
+    read its posts file from `posts_url`."""
     total = len(topic.feeds)
     rows = [_row(f, topic.name, published or {}) for f in topic.feeds[:PAGE_ROWS]]
     return _env.get_template("topic.html").render(
@@ -293,6 +295,7 @@ def render_topic_page(
         opml_max=opml_max,
         links_max=links_max,
         rows=rows,
+        similar=[(name, (published or {})[name]) for name in similar],
         listed=min(total, links_max),  # the feeds of links.txt
         sources=[s.name for s in SOURCES],  # the same on every page (Unknown only under All)
         template_row=TEMPLATE_ROW,
