@@ -335,6 +335,7 @@ def test_write_output(tmp_path: Path) -> None:
         "index.html",
         "js-yaml.min.js",
         "newsletter",
+        "og-topics.png",
         "og.png",
         "preview",
         "report",
@@ -1219,6 +1220,7 @@ def test_map_page_places_the_published_topics(tmp_path: Path) -> None:
     assert sorted(data["others"]) == [["birds", "birds", 1], ["not-kept", "not-kept", 1]]
     assert f'<link rel="canonical" href="{SITE}topics">' in page
     assert '<meta name="color-scheme" content="dark">' in page
+    assert f'<meta property="og:image" content="{SITE}og-topics.png">' in page
     assert '<li><a href="topics">See more...</a></li>' in (out / "docs" / "index.html").read_text()
 
 

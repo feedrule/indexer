@@ -66,6 +66,8 @@ ICON = "feedrule.svg"
 # Link previews (og:image): a 1200x630 image in the dark theme, made by hand: a framed screenshot
 # of the top of the home page, with a 40px margin that X's 2:1 crop does not reach.
 OG_IMAGE = "og.png"
+# The topic map's own: sites crop it to a square or less, so all that matters is in the middle.
+MAP_OG_IMAGE = "og-topics.png"
 # Google Search Console's ownership proof for the site: it must stay at docs/<name>.
 GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
 # js-yaml 4.1.0 (MIT), dist/js-yaml.min.js of the npm package, whose sha512 integrity was checked:
@@ -129,6 +131,7 @@ _env.policies["json.dumps_kwargs"] = {"separators": (",", ":")}  # compact topic
 _env.globals.update(
     icon=ICON,
     og_image=OG_IMAGE,
+    og_image_alt="The home page of Search RSS feeds: a search box and the most popular topics.",
     style=f"{STYLE}?v={STYLE_VERSION}",
     feedrule=FEEDRULE,
     repo=REPO,
@@ -533,6 +536,9 @@ def render_map_page(
         description="An interactive 3D map of the topics blogs write about: similar topics are "
         "close to each other, and each one leads to its active RSS feeds.",
         canonical=f"{site_url}{MAP_PAGE}",
+        og_image=MAP_OG_IMAGE,
+        og_image_alt="A cloud of topics joined by thin lines, with hiking and its similar topics"
+        " lit up in orange. What blogs write about, in 3D.",
         site_url=site_url,
         root="",
         scheme="dark",
