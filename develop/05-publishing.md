@@ -16,7 +16,8 @@ feeds only.
   `SPEC.md` describes them for developers and is copied into the output.
 - **The website** (`docs/`): the home page (largest topics, a search box, the sources), one page
   per topic, a preview page for any feed, a newsletter page (who runs a feed's email digest,
-  before feedrule.com's form), the proposal review page (with a token for the private repository), the statistics page and the API tutorial.
+  before feedrule.com's form), the proposal review page (with a token for the private repository), the statistics page, the API tutorial and
+  the topic map.
 - **The search index** (`indexer search-index`, `docs/search/`): a static index, sharded into small
   JSON files, so the home page can search feeds without a backend.
 - **Statistics** (`indexer stats`): a snapshot of the database and of the published files, as a page
@@ -57,6 +58,15 @@ Each topic page links the topics similar to it (`publish/similar.py`): first tho
 clusters are closest in meaning, then, for the places left, those that often share posts with it.
 They are worked out at each export from the `clusters` branch and the posts files, and only topic
 names are published. A topic with nothing close enough shows none.
+
+The topic map (`docs/topics.html`) shows the topics in 3D, similar ones close to each other, on a
+plain canvas. The lines join the same similar topics as the topic pages. A topic apart from the
+others is not drawn, but the map's search box leads to its page. A selected topic can show two of
+its blogs, picked at random from those on its page, which the map fetches. The positions are worked
+out at each export (`publish/layout.py`), and there is no layout to store: the kept clusters put the
+topics in groups around a sphere, then the lines pull, and all topics push each other away, until
+they settle. New posts change a few lines, so the topics move a little from one export to the next,
+but the groups stay where they are until the kept clusters change.
 
 Small topic pages are `noindex` and left out of the sitemap, so search engines don't see thin
 pages. The sitemap itself lists only the main pages and a hand-picked set of topics

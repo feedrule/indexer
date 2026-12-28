@@ -6,7 +6,7 @@ email digest, before feedrule.com's form), one report page (report/?sha=...: how
 feed or ask for its removal, by email or a GitHub issue), one review page
 (review/?p=<yyyymmdd-HHMMSS>: with a GitHub token typed in the page, a script lists the open
 proposal branches of the private repository, loads a proposal file and lets the operator decide
-feed by feed, then downloads the edited file), a stylesheet,
+feed by feed, then downloads the edited file), a 3D map of the topics (topics.html), a stylesheet,
 feedrule.com's icon, a sitemap and .nojekyll. The data files (links.txt, OPML, previews) stay
 outside docs/ and are linked on raw.githubusercontent.com, so they don't count toward the Pages
 size limit.
@@ -103,6 +103,7 @@ PICKED_SHOWN = 24  # the home page shows the first ones, in the file's order
 MIN_INDEXED_FEEDS = 3
 STATS_PAGE = "stats/"  # docs/stats/index.html, written by `indexer stats` after the export
 API_PAGE = "api/"  # docs/api/index.html: a tutorial on using the data files and the search index
+MAP_PAGE = "topics"  # docs/topics.html: GitHub Pages serves it without .html too
 
 
 _env = Environment(
@@ -133,6 +134,8 @@ _env.globals.update(
     repo=REPO,
     stats_page=STATS_PAGE,
     api_page=API_PAGE,
+    map_page=MAP_PAGE,
+    scheme="light dark",
     noindex=False,
     stars=None,  # the header's star count: none shown until set_stars
 )
@@ -494,6 +497,51 @@ def render_api_page(
     )
 
 
+def map_data(
+    topics: Iterable[Topic],
+    similar: Mapping[str, Sequence[str]],
+    positions: Mapping[str, tuple[float, float, float]],
+) -> dict[str, list[Any]]:
+    """What the map page needs: the topics with a position, as [name, slug, feeds, x, y, z]; the
+    links between similar ones, as pairs of indexes; and the other topics, as [name, slug, feeds],
+    which only its search box shows."""
+    topics = list(topics)
+    placed = [t for t in topics if t.name in positions]
+    index = {t.name: i for i, t in enumerate(placed)}
+    links: set[tuple[int, int]] = set()
+    for name, i in index.items():
+        others = [index[other] for other in similar.get(name, ()) if other in index]
+        links.update((min(i, other), max(i, other)) for other in others)
+    return {
+        "topics": [[t.name, t.slug, len(t.feeds), *positions[t.name]] for t in placed],
+        "links": [list(link) for link in sorted(links)],
+        "others": [[t.name, t.slug, len(t.feeds)] for t in topics if t.name not in positions],
+    }
+
+
+def render_map_page(
+    data: Mapping[str, list[Any]],
+    generated: datetime,
+    *,
+    site_url: str,
+    index_dates: Mapping[str, str] | None = None,
+) -> str:
+    """The topic map (docs/topics.html) of `map_data`, drawn on a canvas by its own script;
+    #<topic name> opens it at a topic."""
+    return _env.get_template("map.html").render(
+        title="Topic map: blog topics in 3D",
+        description="An interactive 3D map of the topics blogs write about: similar topics are "
+        "close to each other, and each one leads to its active RSS feeds.",
+        canonical=f"{site_url}{MAP_PAGE}",
+        site_url=site_url,
+        root="",
+        scheme="dark",
+        generated=generated,
+        index_dates=index_dates,
+        map=data,
+    )
+
+
 # The stats page's names for the two successful outcomes; failures show their error identifier.
 OUTCOME_LABELS = {"ok": "OK (fetched)", "not_modified": "OK (no updates)"}
 
@@ -595,9 +643,9 @@ def picked_topics() -> list[str]:
 
 def render_sitemap(topics: Iterable[Topic], generated: datetime, site_url: str) -> str:
     """The index, the stats page (written by `indexer stats` after the export: publish.yml fails
-    before pushing if it does not), the API page and the hand-picked topics (PICKED_TOPICS)
+    before pushing if it does not), the API page, the map and the hand-picked topics (PICKED_TOPICS)
     that are published and indexed. Other topic pages are left to crawlers following links."""
-    urls = [site_url, f"{site_url}{STATS_PAGE}", f"{site_url}{API_PAGE}"]
+    urls = [site_url, f"{site_url}{STATS_PAGE}", f"{site_url}{API_PAGE}", f"{site_url}{MAP_PAGE}"]
     by_slug = {t.slug: t for t in topics if indexed(t)}
     urls += [f"{site_url}topic/{s}/" for s in picked_topics() if s in by_slug]
     return _env.get_template("sitemap.xml").render(urls=urls, day=generated.date().isoformat())

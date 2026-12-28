@@ -10,7 +10,7 @@ Source layout (`src/indexer/`):
 - `db/models.py`: the tables as dataclasses, checked against the migrated schema by a test
 - `db/liquibase/`: the schema: Liquibase's changelog (`changelog/changes/NNN-*.yaml`) and its Dockerfile; not Python, left out of the wheel and the app image
 - `errors.py`: the error identifiers
-- `publish/`: the output: `export.py` (the published lists, data files) and `site.py` (the website in `output/docs/`: prepares the data for the Jinja templates in `templates/`; `style.css`, `feedrule.svg`)
+- `publish/`: the output: `export.py` (the published lists, data files), `similar.py` and `layout.py` (the similar topics, and their places on the map) and `site.py` (the website in `output/docs/`: prepares the data for the Jinja templates in `templates/`; `style.css`, `feedrule.svg`)
 - `sources.py`: data/sources.toml and loading the lists into inputs
 - `net/`: fetching untrusted URLs: `fetch.py` (the guarded fetcher), `validate.py` (URL rules, URL files), `resolver.py`, `ippolicy.py`, `urls.py`, `domains.py`
 - `check/`: `runner.py` (one check per URL), `feed.py` (parsing RSS/Atom)

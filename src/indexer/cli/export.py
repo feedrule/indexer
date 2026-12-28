@@ -74,8 +74,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--kept",
         type=Path,
-        help="the kept clusters (the clusters branch's data/clusters/), for the topic pages'"
-        " similar topics (default: only those sharing posts)",
+        help="the kept clusters (the clusters branch's data/clusters/), for the similar"
+        " topics (default: only those sharing posts) and the topic map (default: empty)",
     )
     add_database_url(parser)
 

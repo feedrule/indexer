@@ -1,4 +1,4 @@
-"""The topics similar to each topic, linked on its page.
+"""The topics similar to each topic, linked on its page and on the topic map.
 
     similar_topics(["hiking", "trails", ...], posts, known)  # -> {"hiking": ["trails", ...], ...}
 
@@ -16,8 +16,10 @@ from itertools import combinations
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 
 from indexer.text.clusters import Known
+from indexer.text.topics import FILLER
 
 SHOWN = 6  # similar topics per topic, at most
 MIN_SIMILARITY = 0.6  # between two topics' clusters
@@ -37,16 +39,27 @@ def similar_topics(
     }
 
 
-def _by_meaning(names: Sequence[str], known: Known) -> dict[str, list[str]]:
+def topic_centres(known: Known) -> tuple[list[str], npt.NDArray[np.float32]]:
+    """The kept topics, sorted, and the unit centre of each: the mean of its clusters'."""
     rows: defaultdict[str, list[int]] = defaultdict(list)
     for i, label in enumerate(known.labels):
-        rows[label].append(i)
-    found = sorted(name for name in set(names) if name in rows)
-    if not found:
+        if not label.startswith(FILLER):
+            rows[label].append(i)
+    names = sorted(rows)
+    if not names:
+        return [], np.empty((0, known.centres.shape[1]), dtype=np.float32)
+    centres = np.stack([known.centres[rows[name]].mean(axis=0) for name in names])
+    return names, centres / np.linalg.norm(centres, axis=1, keepdims=True)
+
+
+def _by_meaning(names: Sequence[str], known: Known) -> dict[str, list[str]]:
+    kept, centres = topic_centres(known)
+    published = set(names)
+    chosen = [i for i, name in enumerate(kept) if name in published]
+    if not chosen:
         return {}
-    centres = np.stack([known.centres[rows[name]].mean(axis=0) for name in found])
-    centres /= np.linalg.norm(centres, axis=1, keepdims=True)
-    similarity = centres @ centres.T
+    found = [kept[i] for i in chosen]
+    similarity = centres[chosen] @ centres[chosen].T
     np.fill_diagonal(similarity, -1)
     return {
         name: [

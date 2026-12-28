@@ -12,6 +12,7 @@ from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
+import numpy as np
 import pytest
 from defusedxml import ElementTree as SafeET
 
@@ -47,6 +48,7 @@ from indexer.publish.site import (
     safe_href,
     source_counts,
 )
+from indexer.text.clusters import Known
 
 SITE = "https://s.example/feeds/"
 DATA = "https://d.example/out/"
@@ -340,6 +342,7 @@ def test_write_output(tmp_path: Path) -> None:
         "sitemap.xml",
         "style.css",
         "topic",
+        "topics.html",
     ]
     assert (docs / "feedrule.svg").read_bytes().startswith(b"<svg ")
     index = (docs / "index.html").read_text()
@@ -359,7 +362,12 @@ def test_write_output(tmp_path: Path) -> None:
     sitemap = SafeET.fromstring((docs / "sitemap.xml").read_bytes())
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     # no topic has 3 feeds; the stats page is written later, by indexer stats
-    assert [u.findtext(f"{ns}loc") for u in sitemap] == [SITE, f"{SITE}stats/", f"{SITE}api/"]
+    assert [u.findtext(f"{ns}loc") for u in sitemap] == [
+        SITE,
+        f"{SITE}stats/",
+        f"{SITE}api/",
+        f"{SITE}topics",
+    ]
 
 
 def test_small_topics_are_published_but_not_indexed(tmp_path: Path) -> None:
@@ -1181,7 +1189,57 @@ def test_sitemap_lists_only_the_hand_picked_topics(tmp_path: Path) -> None:
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     locs = [u.findtext(f"{ns}loc") for u in sitemap]
     # picked[1] has too few feeds (noindex), unpicked is not picked, the rest are not published
-    assert locs == [SITE, f"{SITE}stats/", f"{SITE}api/", f"{SITE}topic/{picked[0]}/"]
+    assert locs == [
+        SITE,
+        f"{SITE}stats/",
+        f"{SITE}api/",
+        f"{SITE}topics",
+        f"{SITE}topic/{picked[0]}/",
+    ]
+
+
+def test_map_page_places_the_published_topics(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    centres = np.array([[1, 0, 0], [1, 0.1, 0], [0, 1, 0], [1, 0.2, 0]], dtype=np.float32)
+    centres /= np.linalg.norm(centres, axis=1, keepdims=True)
+    labels = ["c++", "rust", "birds", "unpublished"]
+    known = Known(labels, centres, np.ones(4, dtype=np.float32), labels)
+    feeds = [feed(1, "rust"), feed(2, "c++"), feed(3, "rust, birds"), feed(4, "not-kept")]
+    write_output(
+        out, feeds, top=None, generated=NOW, success_days=60, item_years=5, site_url=SITE,
+        known=known,
+    )  # fmt: skip
+    page = (out / "docs" / "topics.html").read_text()
+    data = json.loads(page.split('id="map-data">')[1].split("</script>")[0])
+    # the topics with a similar one, with their slugs and counts, each at a point
+    assert [t[:3] for t in data["topics"]] == [["rust", "rust", 2], ["c++", "cplusplus", 1]]
+    assert all(len(t) == 6 for t in data["topics"])
+    assert data["links"] == [[0, 1]]
+    # the search box still finds the others: without a similar topic, or not kept
+    assert sorted(data["others"]) == [["birds", "birds", 1], ["not-kept", "not-kept", 1]]
+    assert f'<link rel="canonical" href="{SITE}topics">' in page
+    assert '<meta name="color-scheme" content="dark">' in page
+    assert '<li><a href="topics">See more...</a></li>' in (out / "docs" / "index.html").read_text()
+
+
+def test_topic_pages_have_what_the_map_reads(tmp_path: Path) -> None:
+    # map.js (fetchBlogs) finds the blogs of a topic with these selectors
+    out = tmp_path / "out"
+    write_output(out, [feed(1, "rust")], top=None, generated=NOW, success_days=60, item_years=5)
+    page = (out / "docs" / "topic" / "rust" / "index.html").read_text()
+    row = page.split('<table class="feeds">')[1].split("<tbody>")[1].split("</tr>")[0]
+    assert '<a class="title" href="https://f1.example' in row
+    assert '<span class="hostname">f1.example</span>' in row
+    script = (site.FILES / "templates" / "map.js").read_text()
+    for selector in (".feeds tbody tr", ".title", ".hostname"):
+        assert f'"{selector}"' in script
+
+
+def test_map_page_is_empty_without_the_kept_clusters(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    write_output(out, [feed(1, "rust")], top=None, generated=NOW, success_days=60, item_years=5)
+    page = (out / "docs" / "topics.html").read_text()
+    assert 'id="map-data">{"topics":[],"links":[],"others":[["rust","rust",1]]}</script>' in page
 
 
 def test_picked_topics_are_few_and_unique() -> None:

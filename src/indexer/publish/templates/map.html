@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{# A 3D map of the topics on a plain canvas: map.css and map.js, only used here. The topics'
+   positions are layout.py's. #}
+{% block head %}
+<meta name="theme-color" content="#1d2026">
+<style>
+{% include "map.css" %}
+</style>
+{% endblock %}
+{% block body %}
+<h1 class="sr">Topic map</h1>
+<ol class="sr" id="explainer-lines">
+<li>imagine a meaning space</li>
+<li>where ideas live as vectors</li>
+<li>and geometric distance is roughly...</li>
+<li>conceptual distance</li>
+<li>a space of hundreds of dimensions</li>
+<li>more than what our eyes can see</li>
+<li>but still a fraction...</li>
+<li>of what we can read</li>
+<li>rss is alive</li>
+</ol>
+<canvas id="canvas" aria-label="3D map of blog topics. Use the search box to reach a topic."></canvas>
+<div id="explainer" class="off" aria-hidden="true"><span></span></div>
+
+<div id="top-row">
+  <div id="search-box">
+    <input id="search" type="text" role="combobox" placeholder="Search topic" aria-label="Search topic"
+      aria-expanded="false" aria-controls="matches" aria-autocomplete="list"
+      autocomplete="off" autocapitalize="off" spellcheck="false">
+    <ul id="matches" role="listbox" aria-label="Topics" hidden></ul>
+  </div>
+  <div id="card" aria-live="polite" hidden></div>
+</div>
+
+<div id="tools">
+  <div id="options" hidden>
+    <label class="tick"><input type="checkbox" id="show-names" autocomplete="off">Labels</label>
+    <label class="tick"><input type="checkbox" id="show-breathing" autocomplete="off">Breathing</label>
+    <label class="tick"><input type="checkbox" id="show-pulses" autocomplete="off">Signals</label>
+    <label class="tick"><input type="checkbox" id="show-explainer" autocomplete="off" checked>Explainer</label>
+    <label>Cloud<input type="range" id="roundness" min="0" max="100" value="40" autocomplete="off"
+      style="--at: 40%"
+      aria-label="Shape, from cloud to sphere">Sphere</label>
+    <label>Sway<input type="range" id="sway" min="0" max="100" value="35" autocomplete="off"
+      style="--at: 35%" aria-label="Sway distance"></label>
+    <div id="zoom">
+      Zoom
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <button id="options-button" type="button" aria-expanded="false" aria-controls="options">
+    Options
+    <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg>
+  </button>
+</div>
+
+<button id="go-home" type="button" aria-label="See the whole cloud" title="See the whole cloud">⌂</button>
+
+<script type="application/json" id="map-data">{{ map|tojson }}</script>
+<script>
+{% include "map.js" %}
+</script>
+{% endblock %}

@@ -21,9 +21,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The home page of Search RSS feeds: a search box and the most popular topics.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="{{ scheme }}">
 <link rel="icon" href="{{ root }}{{ icon }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ root }}{{ style }}">
+{% block head %}{% endblock %}
 </head>
 <body>
 <header class="bar"><div class="wrap" data-nosnippet>
@@ -31,6 +32,7 @@
 {# every page's links but GitHub: (href, label, what it is, rel); in the bar on wide screens and under Menu on narrow ones #}
 {% set links = [
   (feedrule, "Feedrule", "Combine feeds, filter them with RSQL queries, and get email digests, for free.", None),
+  (root ~ map_page, "Topics", "A 3D map of the topics, similar ones close to each other.", None),
   (root ~ stats_page, "Statistics", "How active the listed feeds are, how they are served and what generates them.", None),
   (root ~ api_page, "API", "Experimental access to the data over GitHub Pages.", None),
   (repo ~ "/blob/output/SPEC.md", "Dataset", "The files and fields of the published data.", "nofollow"),

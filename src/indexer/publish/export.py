@@ -39,6 +39,7 @@ from xml.sax.saxutils import quoteattr
 from indexer.check import post_html
 from indexer.check.feed import MAX_EXCERPT, excerpt
 from indexer.publish import site
+from indexer.publish.layout import lay_out
 from indexer.publish.similar import similar_topics
 from indexer.text.clusters import Known
 
@@ -406,8 +407,9 @@ def write_output(
     branch, served at `posts_url`), the feeds' posts files are written there first
     (`write_posts`) and each preview links to its feed's file; without it, no preview has a
     posts_url. `tracked` (inputs per inputs.source) gives the index's sources table its tracked
-    counts. `known`, the kept clusters, gives each topic page its similar topics (without it, only
-    those sharing posts). `site_url`, `data_url` and `posts_url` end with '/'."""
+    counts. `known`, the kept clusters, gives each topic page its similar topics and each topic
+    its place on the map (without it, similar topics are only those sharing posts, and the map
+    is empty). `site_url`, `data_url` and `posts_url` end with '/'."""
     if spec is not None and not spec.is_file():
         raise ExportError(f"{spec} not found: the output's SPEC.md is copied from it")
     if posts_dir is not None and not posts_dir.is_dir():
@@ -518,6 +520,18 @@ def write_output(
         encoding="utf-8",
     )
     ranked = by_popularity(topics)
+    positions = {}
+    if known is not None:
+        positions = lay_out(known, similar, {t.name: len(t.feeds) for t in ranked})
+    (docs / f"{site.MAP_PAGE}.html").write_text(
+        site.render_map_page(
+            site.map_data(ranked, similar, positions),
+            generated,
+            site_url=site_url,
+            index_dates=index_dates,
+        ),
+        encoding="utf-8",
+    )
     (docs / "index.html").write_text(
         site.render_index(
             ranked,
