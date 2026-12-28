@@ -91,7 +91,7 @@ function setRoundness(value) {
     topic.linkPoints.clear();
   }
 }
-setRoundness(0.9);
+setRoundness(0.8);
 
 function distanceBetween(a, b) {
   return Math.hypot(...a.position.map((coordinate, axis) => coordinate - b.position[axis]));
@@ -1062,9 +1062,11 @@ function glideCentre(now) {
   return part < 1;
 }
 
+// The whole cloud, with the selected topic in front.
 function flyHome() {
+  const { lon, lat } = selected || HOME;
   moveCentre(CLOUD_CENTRE);
-  flyTo({ lon: HOME.lon, lat: HOME.lat, distance: HOME_DISTANCE });
+  flyTo({ lon, lat, distance: HOME_DISTANCE });
 }
 
 // Turns around the whole cloud again. A viewer close to a topic stays about as far from the
