@@ -124,8 +124,14 @@ const viewport = { width: 0, height: 0, x: 0, y: 0, radius: 1 }; // x, y: where 
 let selected = null;
 let hovered = null;
 
+// The canvas's pixels for each px. Phones have up to 3, but painting them all is slow, above all
+// in Firefox, and hardly looks better.
+function sharpness() {
+  return Math.min(devicePixelRatio || 1, isSlow ? 1.5 : 2);
+}
+
 function resize() {
-  const ratio = devicePixelRatio || 1;
+  const ratio = sharpness();
   viewport.width = innerWidth;
   viewport.height = innerHeight;
   canvas.width = viewport.width * ratio;
@@ -327,7 +333,7 @@ let changing = false; // a name is fading, or a circle growing
 let changedAt = 0;
 
 function draw() {
-  const ratio = devicePixelRatio || 1;
+  const ratio = sharpness();
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, viewport.width, viewport.height);
   turn();
@@ -476,9 +482,9 @@ function isLinkVisible(from, to) {
 }
 
 // The short links, in groups of the same opacity: much faster than one by one. The faintest are
-// left out (hardly seen), and more of them on a slow computer while the map moves.
+// left out (hardly seen), and more of them on a slow device.
 function drawLinks() {
-  const least = isSlow && isMoving ? 1 : 0.5;
+  const least = isSlow ? 0.7 : 0.5;
   const groups = LINK_OPACITIES.map(() => []);
   for (const [from, to] of shortLinks) {
     const opacity = from.opacity + to.opacity;
@@ -957,11 +963,13 @@ function frame(now) {
   if (viewMoves || changing || layoutIsOld || isAnimated) askFrame();
 }
 
-// A computer that is slow for a while gets fewer links while the map moves (drawLinks).
+// A device that is slow for a while gets fewer links (drawLinks) and pixels (sharpness).
 function noticeSlowness(sinceLast) {
   if (isSlow || !hasDrawn || sinceLast >= 500) return;
-  slowFrames = Math.max(0, slowFrames + (sinceLast > SLOW_FRAME ? 1 : -1));
+  const slowness = sinceLast > SLOW_FRAME ? Math.min(3, sinceLast / SLOW_FRAME) : -1;
+  slowFrames = Math.max(0, slowFrames + slowness);
   isSlow = slowFrames > 20;
+  if (isSlow) resize();
 }
 
 // Moves the view by one frame, and says whether it goes on.
