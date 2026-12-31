@@ -14,8 +14,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import yaml
 from defusedxml import ElementTree as SafeET
 
+from indexer.net.robots import TOKEN
 from indexer.publish import site
 from indexer.publish.export import (
     LINKS_MAX,
@@ -777,9 +779,19 @@ def test_report_page_offers_email_and_a_github_issue(tmp_path: Path) -> None:
     # both prefilled with the feed's URL, each value encoded on its own
     assert "mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}" in html
     assert "?template=report.yml&title=${encodeURIComponent(subject)}" in html
-    assert "&feed=${encodeURIComponent(url.href)}" in html
-    assert "If it's your feed, we'll remove it." in html
-    assert 'actions.append(issue, " ", mail, " ", back)' in html  # the issue first
+    assert "&feed=${encodeURIComponent(url.href)}&reason=${encodeURIComponent(reason)}" in html
+    # the owner's own way: robots.txt, with the name our check obeys; writing to us comes after
+    assert f'ROBOT = "{TOKEN}"' in html
+    assert "`User-agent: ${ROBOT}\\nDisallow: /`" in html
+    assert "the next daily publish removes the feed" in html
+    assert (
+        html.index("rules,") < html.index("I can't edit robots.txt") < html.index("contact(mine)")
+    )
+    # a section per reason of the issue form, in its order and words
+    form = yaml.safe_load((ROOT / ".github/ISSUE_TEMPLATE/report.yml").read_text())
+    reasons = next(f for f in form["body"] if f.get("id") == "reason")["attributes"]["options"]
+    places = [html.index(f'"{reason}"') for reason in reasons]
+    assert places == sorted(places)
     assert 'href="mailto:support@feedrule.com"' in html  # without JavaScript too
     for unsafe in ("innerHTML", "insertAdjacentHTML", "outerHTML", "document.write", "setHTML"):
         assert unsafe not in html

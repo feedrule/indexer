@@ -39,6 +39,7 @@ from urllib.parse import urlsplit
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
 from indexer.net.fetch import USER_AGENT
+from indexer.net.robots import TOKEN
 
 if TYPE_CHECKING:
     from indexer.publish.export import ListedFeed, Topic
@@ -429,8 +430,9 @@ def render_report_page(
     index_dates: Mapping[str, str] | None = None,
 ) -> str:
     """The one report page (docs/report/index.html), behind each feed's Report link: its script
-    reads ?sha=<64 hex>, fetches the feed's preview from `data_url`, and offers an email to
-    SUPPORT_EMAIL or a GitHub issue (the report.yml form), both prefilled with the feed's URL.
+    reads ?sha=<64 hex>, fetches the feed's preview from `data_url`, and shows a section per
+    reason of the report.yml form: the robots.txt lines that remove the feed (our TOKEN) for its
+    owner, an email to SUPPORT_EMAIL or a GitHub issue for the rest, both prefilled.
     noindex and not in the sitemap."""
     return _env.get_template("report.html").render(
         title="Report a feed",
@@ -443,6 +445,7 @@ def render_report_page(
         data_url=data_url,
         support_email=SUPPORT_EMAIL,
         issue_url=f"{REPO}/issues/new",
+        robot=TOKEN,
         noindex=True,
     )
 

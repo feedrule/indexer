@@ -8,13 +8,16 @@
 <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p></noscript>
 </article>
 <script>
-// Behind each feed's Report link: how to report it or ask for its removal, by email or with a
-// GitHub issue (the report.yml form), both prefilled with the feed's URL. ?sha=<SHA-256 of the
+// Behind each feed's Report link: one expandable section per reason (the report.yml form's). An
+// owner who wants the feed removed sees the robots.txt lines; the other sections, and the owner
+// who can't edit robots.txt, get an email and a GitHub issue link, both prefilled with the feed's
+// URL and the reason. ?sha=<SHA-256 of the
 // feed's URL, 64 hex> names the feed's preview (output branch), so only listed feeds get a page.
 // The preview is untrusted: its text only goes in through textContent, and the links are built
 // from its http(s) URL, encoded as one query value.
 (() => {
-  const DATA = {{ data_url|tojson }}, EMAIL = {{ support_email|tojson }}, ISSUE = {{ issue_url|tojson }};
+  const DATA = {{ data_url|tojson }}, EMAIL = {{ support_email|tojson }}, ISSUE = {{ issue_url|tojson }},
+    ROBOT = {{ robot|tojson }};
   const sha = new URLSearchParams(location.search).get("sha") || "";
   const page = document.getElementById("report"), status = document.getElementById("status");
   const el = (tag, cls, text) => {
@@ -32,22 +35,49 @@
     document.title = `Report ${title}`;
     document.getElementById("title").textContent = `Report ${title}`;
     status.remove();
-    page.append(
-      el("p", "host", url.href),
-      el("p", "lead", "Something wrong with this listing? Tell us: for example, it's your feed and "
-        + "you'd like it removed, its topics are wrong, it's spam or "
-        + "reposted content, or it's broken."),
-      el("p", null, "If it's your feed, we'll remove it."));
-    const subject = `Report: ${url.href}`;
-    const body = `Feed: ${url.href}\n\nWhat's wrong (for example: it's my feed and I'd like it removed, `
-      + "wrong topics, spam or reposted content, broken):\n\n";
-    const actions = el("p", "actions");
-    const mail = el("a", "button ghost", `Email ${EMAIL}`);
-    mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const issue = el("a", "button", "Open a GitHub issue");
-    issue.href = `${ISSUE}?template=report.yml&title=${encodeURIComponent(subject)}`
-      + `&feed=${encodeURIComponent(url.href)}`;
-    issue.rel = "nofollow noopener";
+    page.append(el("p", "host", url.href), el("p", "lead", "What's wrong with this listing?"));
+
+    const section = (cls, name, ...content) => {
+      const details = el("details", cls);
+      details.append(el("summary", null, name), ...content);
+      return details;
+    };
+    // the two ways to write to us, prefilled with the feed's URL and the reason
+    const contact = (reason) => {
+      const subject = `Report: ${url.href}`, body = `Feed: ${url.href}\nReason: ${reason}\n\nDetails:\n`;
+      const issue = el("a", "button", "Open a GitHub issue");
+      issue.href = `${ISSUE}?template=report.yml&title=${encodeURIComponent(subject)}`
+        + `&feed=${encodeURIComponent(url.href)}&reason=${encodeURIComponent(reason)}`;
+      issue.rel = "nofollow noopener";
+      const mail = el("a", "button ghost", `Email ${EMAIL}`);
+      mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const actions = el("p", "actions");
+      actions.append(issue, " ", mail);
+      return actions;
+    };
+
+    // one section per reason of the report.yml form, in its order and words
+    const how = el("p", null, "Add these lines to "), robots = el("a", null, `${url.host}/robots.txt`);
+    robots.href = `${url.origin}/robots.txt`;
+    robots.rel = "nofollow noopener";
+    how.append(robots, ":");
+    const rules = el("pre", "code");
+    rules.append(el("code", null, `User-agent: ${ROBOT}\nDisallow: /`));
+    const mine = "It's my feed and I'd like it removed";
+    page.append(section("cause", mine, how, rules,
+      el("p", null, "We read robots.txt each time we check a feed, usually about every "
+        + "10 days. After that check, the next daily publish removes the feed."),
+      section("sub", "I can't edit robots.txt",
+        el("p", null, "Write to us and we'll remove the feed for you."), contact(mine))));
+    for (const [reason, text] of [
+      ["Its topics are wrong", "Tell us which topics don't fit, or which ones are missing."],
+      ["It's spam, a shop or reposted content", "Tell us what you noticed. If the posts are copied, "
+        + "a link to the original helps."],
+      ["It's broken or no longer active", "Tell us what happens when you open it, or the feed's new "
+        + "address if it moved."],
+      ["Something else", "Tell us what's wrong."],
+    ]) page.append(section("cause", reason, el("p", null, text), contact(reason)));
+
     // back to wherever the reader came from on this site; the home page when they came from elsewhere
     const back = el("a", "button ghost", "Back");
     back.href = "../";
@@ -56,7 +86,8 @@
       event.preventDefault();
       history.back();
     });
-    actions.append(issue, " ", mail, " ", back);
+    const actions = el("p", "actions");
+    actions.append(back);
     page.append(actions);
   };
 
