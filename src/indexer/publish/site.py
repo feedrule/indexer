@@ -38,8 +38,7 @@ from urllib.parse import urlsplit
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
-from indexer.net.fetch import USER_AGENT
-from indexer.net.robots import TOKEN
+from indexer.net.fetch import TOKEN, USER_AGENT
 
 if TYPE_CHECKING:
     from indexer.publish.export import ListedFeed, Topic

@@ -31,7 +31,7 @@ from typing import Any
 
 from publicsuffixlist import PublicSuffixList
 
-from indexer.net.fetch import FetchConfig
+from indexer.net.fetch import fetch_config
 from indexer.publish import site
 
 MIN_GROUP = 20  # Generators, By domain: a group is shown only with at least this many feeds
@@ -40,7 +40,7 @@ TOP_GROUPS = 15  # generators, hosting domains shown at most
 HOSTING_SHARE = 0.005  # a hosting domain is shown only with at least this share of working feeds
 # Common Crawl's inputs (data/sources.toml): stored under the URL they redirect to
 CRAWL_LICENSE = "LicenseRef-CommonCrawl-ToU"
-_FETCH = FetchConfig()  # the limits every check runs with (check.yml changes only concurrency)
+_FETCH = fetch_config()  # the limits every check runs with (check.yml changes only concurrency)
 ACTIVE_DAYS = (7, 30, 90, 365)  # listed feeds with a post within each
 NAME_CHARS = 40  # a generator's name, cut beyond this
 DATABASE_LIMIT = 500_000_000  # bytes: Supabase's free tier (CLAUDE.md: a hard limit)

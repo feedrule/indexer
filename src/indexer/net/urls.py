@@ -2,11 +2,12 @@
 
 import re
 from collections.abc import Iterable
+from pathlib import Path
 from urllib.parse import unquote, urlsplit, urlunsplit
 
-from indexer.errors import CheckError
+from feedrule_rss_client import FetchError, validate_url
+
 from indexer.net.domains import registrable_domain
-from indexer.net.validate import validate_url
 
 SESSION_PARAMS = frozenset({"sid", "phpsessid", "jsessionid", "sessionid", "session_id"})
 _PATH_SESSION = re.compile(r";jsessionid=[^/?#]*", re.IGNORECASE)
@@ -23,6 +24,19 @@ _FORMAT_PARAM = re.compile(
 )
 
 
+def read_url_file(path: Path) -> list[str]:
+    """One URL per line; blank lines and lines starting with # are skipped; duplicates dropped."""
+    seen: set[str] = set()
+    urls: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        url = line.strip()
+        if not url or url.startswith("#") or url in seen:
+            continue
+        seen.add(url)
+        urls.append(url)
+    return urls
+
+
 def valid_urls(urls: Iterable[str]) -> tuple[list[tuple[str, str]], int]:
     """(canonical URL, lower-case host) pairs, in order and de-duplicated, for the URLs that
     pass the same scheme, credential, port and IP-literal rules as a check; plus how many
@@ -33,7 +47,7 @@ def valid_urls(urls: Iterable[str]) -> tuple[list[tuple[str, str]], int]:
     for raw in urls:
         try:
             url = validate_url(raw)
-        except CheckError:
+        except FetchError:
             invalid += 1
             continue
         canonical = str(url)

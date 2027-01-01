@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from indexer.cli.common import add_database_url, body_fetch, database, sources_config
-from indexer.net.fetch import FetchConfig
+from indexer.net.fetch import fetch_config
 from indexer.sources import SourceError, collect_inputs, download, skip_known
 
 NAME = "load-inputs"
@@ -22,8 +22,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 async def run(args: argparse.Namespace) -> int:
     if (config := sources_config(args.config)) is None:
         return 2
-    fetch_config = FetchConfig(deadline=120, max_body_bytes=32 * 1024 * 1024)  # large lists
-    async with body_fetch(fetch_config, SourceError) as fetch:
+    settings = fetch_config(deadline=120, max_body_bytes=32 * 1024 * 1024)  # large lists
+    async with body_fetch(settings, SourceError) as fetch:
         downloaded, failures = await download(config, fetch)
     if len(failures) == len(config.sources):
         print_failures(failures)

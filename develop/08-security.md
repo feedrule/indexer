@@ -1,12 +1,14 @@
 # Security model
 
-Every URL is untrusted. indexer:
+Every URL is untrusted. They are fetched with
+[feedrule-rss-client](https://github.com/feedrule/rss-client), our library, which has the fetching
+rules and their tests. indexer:
 
 - accepts only `http`/`https`, rejects credentials in the URL, and allows ports 80 and 443 only;
 - connects only to public IP addresses. Private, loopback, link-local (including
   169.254.169.254), Azure's platform address 168.63.129.16 (reachable from GitHub-hosted
   runners), CGNAT, multicast, reserved, documentation, ULA and similar ranges are blocked,
-  including their IPv4-mapped, NAT64 and 6to4 forms (`src/indexer/net/ippolicy.py`);
+  including their IPv4-mapped, NAT64 and 6to4 forms (the library's `ippolicy.py`);
 - is safe against DNS rebinding: the address check runs inside aiohttp's connector, on the exact
   addresses the socket then connects to (`GuardedResolver`, DNS cache off), and again in the
   socket factory right before each socket is created. There is no second lookup;

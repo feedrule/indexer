@@ -3,7 +3,7 @@
 The CPU work (parsing, fastText, MiniLM) runs in its own small thread pool (`_cpu`), never on
 the event loop nor in asyncio's default pool: while the loop is busy, every fetch's clock (its
 deadline and response time) keeps running, and DNS lookups have a pool of their own
-(`indexer.net.resolver`).
+(`feedrule_rss_client.resolver`).
 
 A URL with a `Previous` check (its stored ETag or Last-Modified) is fetched conditionally: a 304
 Not Modified answer is a success that parses nothing, and its row carries everything the previous
@@ -22,11 +22,13 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
 
+from feedrule_rss_client import FetchResult
+from feedrule_rss_client.robots import UNREACHABLE, allows, robots_url
+
 from indexer.check.feed import RecentPost, parse_feed
 from indexer.errors import CheckError, ErrorCode
 from indexer.net.domains import parent_domain_of
-from indexer.net.fetch import FetchResult
-from indexer.net.robots import UNREACHABLE, allows, robots_url
+from indexer.net.fetch import TOKEN
 from indexer.text.language import feed_languages
 
 log = logging.getLogger(__name__)
@@ -166,7 +168,7 @@ async def check_one(
         if robots.error in UNREACHABLE:
             row.error, row.detail = str(robots.error), f"robots.txt: {robots.detail}"
             return row
-        if not allows(robots.body if robots.error is None else None, url):
+        if not allows(robots.body if robots.error is None else None, url, TOKEN):
             row.error = str(ErrorCode.ROBOTS_DISALLOWED)
             return row
         conditional = previous.headers() if previous is not None else {}

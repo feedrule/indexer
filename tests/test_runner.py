@@ -6,12 +6,11 @@ from datetime import UTC, datetime
 
 from aiohttp.test_utils import TestServer
 from conftest import url
+from feedrule_rss_client import ErrorCode, FetchResult
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow, Previous, check_one, run_checks
-from indexer.errors import ErrorCode
 from indexer.net.domains import registrable_domain
-from indexer.net.fetch import FetchResult
 
 
 class ExplodingFetcher:

@@ -7,6 +7,8 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
+from feedrule_rss_client import open_fetcher
+
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow, english_posts, run_checks
 from indexer.cli.common import (
@@ -17,7 +19,7 @@ from indexer.cli.common import (
     sources_config,
     topic_model,
 )
-from indexer.net.fetch import FetchConfig, open_fetcher
+from indexer.net.fetch import fetch_config
 from indexer.proposals import files
 from indexer.proposals import run as proposals_run
 from indexer.proposals.scoring import scorer, sort_by_score
@@ -112,7 +114,7 @@ async def run(args: argparse.Namespace) -> int:
     if (languages := language_model()) is None or (topics := topic_model()) is None:
         return 2
     started = datetime.now(UTC)
-    download = FetchConfig(deadline=900, max_body_bytes=_MAX_WAT_BYTES)
+    download = fetch_config(deadline=900, max_body_bytes=_MAX_WAT_BYTES)
     in_file = files.known_urls(args.dir)
     # The model the train workflow stored (never trained here: it is slow); none, no score.
     show_training_log()
@@ -122,7 +124,7 @@ async def run(args: argparse.Namespace) -> int:
         async with (
             database(args) as db,
             body_fetch(download, CommonCrawlError) as fetch_once,
-            open_fetcher(FetchConfig()) as checker,
+            open_fetcher(fetch_config()) as checker,
         ):
 
             async def check(urls: Sequence[str]) -> list[CheckRow]:

@@ -17,7 +17,7 @@ import pytest
 import yaml
 from defusedxml import ElementTree as SafeET
 
-from indexer.net.robots import TOKEN
+from indexer.net.fetch import TOKEN
 from indexer.publish import site
 from indexer.publish.export import (
     LINKS_MAX,

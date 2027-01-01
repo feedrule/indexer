@@ -8,8 +8,9 @@ import sys
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from pathlib import Path
 
+from feedrule_rss_client import FetchConfig, open_fetcher
+
 from indexer.db import DEFAULT_DATABASE_URL, Database
-from indexer.net.fetch import FetchConfig, open_fetcher
 from indexer.sources import SourceError, SourcesConfig, load_config
 from indexer.text.clusters import ClustersError
 from indexer.text.language import MODEL_ENV, LanguageModel

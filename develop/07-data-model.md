@@ -31,7 +31,9 @@ reads `health_checks` for freshness and `feeds` for what to show.
 
 Everything that comes from a feed is untrusted. Text is stripped of markup and capped, URLs are
 kept only if they are absolute http(s), and no URL found in a feed is ever fetched. Errors are
-stored as fixed identifiers, listed in `src/indexer/errors.py`.
+stored as fixed identifiers, listed in `src/indexer/errors.py`, and
+for a failed fetch in
+[feedrule-rss-client](https://github.com/feedrule/rss-client/blob/main/src/feedrule_rss_client/errors.py).
 
 ## Languages and topics
 

@@ -6,12 +6,12 @@ from datetime import UTC, datetime, timedelta
 from typing import get_args, get_type_hints
 
 import pytest
+from feedrule_rss_client import FetchResult
 
 from indexer.check.feed import RecentPost
 from indexer.check.runner import CheckRow, check_one
 from indexer.db import Database
 from indexer.db.models import JSON, MODELS, IPAddress, columns
-from indexer.net.fetch import FetchResult
 from indexer.sources import InputRow
 
 DSN = os.environ.get("INDEXER_TEST_DATABASE_URL")

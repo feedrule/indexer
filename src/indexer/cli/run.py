@@ -12,6 +12,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from feedrule_rss_client import open_fetcher
+
 from indexer.check.runner import CheckRow, Previous, run_checks
 from indexer.cli.common import (
     add_database_url,
@@ -20,9 +22,8 @@ from indexer.cli.common import (
     sources_config,
     topic_model,
 )
-from indexer.net.fetch import FetchConfig, open_fetcher
-from indexer.net.urls import drop_excluded
-from indexer.net.validate import read_url_file
+from indexer.net.fetch import fetch_config
+from indexer.net.urls import drop_excluded, read_url_file
 
 NAME = "run"
 HELP = "check every URL in FILE, or the most outdated inputs"
@@ -85,7 +86,7 @@ async def run(args: argparse.Namespace) -> int:
         return 2
     if (languages := language_model()) is None or (model := topic_model()) is None:
         return 2
-    config = FetchConfig(
+    config = fetch_config(
         deadline=args.deadline,
         concurrency=args.concurrency,
         per_host=args.per_host,

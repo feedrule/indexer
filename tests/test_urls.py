@@ -1,8 +1,17 @@
 """Shared candidate-URL handling: validation, de-duplication and domain exclusion."""
 
+from pathlib import Path
+
 import pytest
 
-from indexer.net.urls import KnownFeeds, drop_excluded, feed_key, strip_session, valid_urls
+from indexer.net.urls import (
+    KnownFeeds,
+    drop_excluded,
+    feed_key,
+    read_url_file,
+    strip_session,
+    valid_urls,
+)
 
 
 def test_valid_urls_canonicalizes_dedupes_and_counts_invalid() -> None:
@@ -101,3 +110,13 @@ def test_known_feeds_finds_the_url_we_have() -> None:
     known.add("http://b.example/feed", works=False)
     assert known.find("http://b.example/feed") == "http://b.example/feed"
     assert known.find("https://b.example/feed") is None  # a dead URL keeps no other one out
+
+
+def test_read_url_file(tmp_path: Path) -> None:
+    path = tmp_path / "urls.txt"
+    path.write_text(
+        "# comment\n\nhttps://a.example/feed\n   \n  https://b.example/rss  \n"
+        "#https://commented.example/\nhttps://a.example/feed\nnot a url\n",
+        encoding="utf-8",
+    )
+    assert read_url_file(path) == ["https://a.example/feed", "https://b.example/rss", "not a url"]

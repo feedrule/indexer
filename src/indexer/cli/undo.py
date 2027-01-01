@@ -4,10 +4,11 @@ import argparse
 import sys
 from pathlib import Path
 
+from feedrule_rss_client import FetchError, validate_url
+
 from indexer.cli.common import add_database_url, database
 from indexer.db import UNDO_TABLES
-from indexer.errors import CheckError
-from indexer.net.validate import read_url_file, validate_url
+from indexer.net.urls import read_url_file
 
 NAME = "undo"
 HELP = (
@@ -55,6 +56,6 @@ def _forms(url: str) -> list[str]:
     """The URL as written, and as inputs stores it (canonical) when that differs."""
     try:
         canonical = str(validate_url(url))
-    except CheckError:
+    except FetchError:
         return [url]
     return [url] if canonical == url else [url, canonical]
