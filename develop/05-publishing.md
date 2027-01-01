@@ -1,7 +1,7 @@
 # Publishing
 
 Publishing turns the database into what visitors see: data files, a static website and a search
-index. It runs in `publish.yml`, after each successful check run. It only reads the database and
+index. It runs in `publish.yml`, once a day and when the site's code changes. It only reads the database and
 writes to two git branches. There is no server.
 
 ## What gets published

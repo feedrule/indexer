@@ -1,10 +1,10 @@
-# Publishes the lists after every successful check or recheck run, on a push to develop that changes
-# the publish package (src/indexer/publish/), weekly as a fallback, or by hand:
+# Publishes the lists once a day, on a push to develop that changes the publish package
+# (src/indexer/publish/) or the search, or by hand. Not after each check: every publish reads all
+# the listed feeds from Supabase, whose free plan limits the data read per month. It
 # regenerates output/ from Supabase (feeds with a successful check in
 # the last 6 months and a post in the last year, every topic), adds the statistics page
 # (indexer stats) and force-pushes it as a single
 # fresh commit to the `output` branch. The branch has no history: each publish replaces it.
-# workflow_run triggers only use this file as it is on the default branch.
 #
 # The feeds' recent posts go to the `posts` branch instead (one file per feed, written when its
 # posts change; the previews link to it), pushed first and normally: files are never deleted
@@ -17,16 +17,13 @@ name: publish
 
 on:
   schedule:
-    - cron: "17 5 * * 1" # Mondays
+    - cron: "17 5 * * *" # daily, between two check runs (03:23, 06:23)
   push: # a change to what is published or how the site looks
     branches: [develop]
     paths:
       - src/indexer/publish/**
       - src/indexer/search.py
   workflow_dispatch:
-  workflow_run: # right after a check run, so the published lists follow the database
-    workflows: [check, recheck]
-    types: [completed]
 
 permissions:
   contents: write # to push the output and posts branches
@@ -37,8 +34,6 @@ concurrency:
 
 jobs:
   publish:
-    # Not after a failed or cancelled check run.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
