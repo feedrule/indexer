@@ -59,15 +59,9 @@ class PostLinks(NamedTuple):
     sponsored: bool = False
 
 
-def post_links(
-    fragments: Iterable[str],
-    base: str | None,
-    anchors: Iterable[tuple[str, str]] = (),
-    text: str = "",
-) -> PostLinks:
-    """The links of a post: those of its HTML fragments (escaped HTML, as in an RSS description)
-    plus `anchors`, (href, rel) pairs already parsed (Atom XHTML content), with `text`. Relative
-    links are resolved against `base` (the post's link); links to its own site are left out."""
+def post_links(fragments: Iterable[str], base: str | None) -> PostLinks:
+    """The links of a post, from its HTML fragments. Relative links are resolved against `base`
+    (the post's link); links to its own site are left out."""
     parser = _Anchors()
     for fragment in fragments:
         try:
@@ -76,10 +70,10 @@ def post_links(
         except (AssertionError, ValueError):  # malformed markup: keep what was read
             pass
         parser.reset()
-    return links_of([*parser.anchors, *anchors], f"{parser.text} {text}", base)
+    return _links_of(parser.anchors, parser.text, base)
 
 
-def links_of(anchors: Iterable[tuple[str, str]], text: str, base: str | None) -> PostLinks:
+def _links_of(anchors: Iterable[tuple[str, str]], text: str, base: str | None) -> PostLinks:
     """`anchors`: (href, rel) pairs; `text`: the post's text, for a disclosure."""
     own = _domain(base)
     sites: Counter[str] = Counter()

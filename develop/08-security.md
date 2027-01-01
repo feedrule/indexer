@@ -2,7 +2,7 @@
 
 Every URL is untrusted. They are fetched with
 [feedrule-rss-client](https://github.com/feedrule/rss-client), our library, which has the fetching
-rules and their tests. indexer:
+rules, the feed parser and their tests. indexer:
 
 - accepts only `http`/`https`, rejects credentials in the URL, and allows ports 80 and 443 only;
 - connects only to public IP addresses. Private, loopback, link-local (including

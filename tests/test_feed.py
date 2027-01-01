@@ -3,6 +3,7 @@ from html import escape as html_escape
 
 import pytest
 from conftest import FIXTURES
+from feedrule_rss_client import ErrorCode, FeedError, clean_url, parse_date
 
 from indexer.check.feed import (
     MAX_EXCERPT,
@@ -12,15 +13,12 @@ from indexer.check.feed import (
     MAX_TEXT_LEN,
     FeedInfo,
     RecentPost,
-    clean_url,
     excerpt,
     excerpt_len,
-    parse_date,
     parse_feed,
     read_stored_post,
     stored_post,
 )
-from indexer.errors import CheckError, ErrorCode
 
 
 def parse(name: str):
@@ -28,7 +26,7 @@ def parse(name: str):
 
 
 def error_of(body: bytes) -> ErrorCode:
-    with pytest.raises(CheckError) as info:
+    with pytest.raises(FeedError) as info:
         parse_feed(body)
     return info.value.code
 

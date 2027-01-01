@@ -22,11 +22,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
 
-from feedrule_rss_client import FetchResult
+from feedrule_rss_client import FeedError, FetchResult
 from feedrule_rss_client.robots import UNREACHABLE, allows, robots_url
 
 from indexer.check.feed import RecentPost, parse_feed
-from indexer.errors import CheckError, ErrorCode
+from indexer.errors import ErrorCode
 from indexer.net.domains import parent_domain_of
 from indexer.net.fetch import TOKEN
 from indexer.text.language import feed_languages
@@ -201,7 +201,7 @@ async def check_one(
         row.file_size = len(body)
         try:
             info = await _cpu(parse_feed, body, res.final_url)
-        except CheckError as exc:
+        except FeedError as exc:
             row.error, row.detail = str(exc.code), exc.detail
             return row
         row.item_count = info.item_count
