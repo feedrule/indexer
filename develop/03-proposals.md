@@ -24,9 +24,8 @@ fresh crawl can't tell you.
 
 ## Where proposals live
 
-Proposals hold post text from feeds that were never published, so they live in the private
-repository `feedrule/proposals` (the `proposals` remote; the workflows use the `PROPOSALS_KEY`
-deploy key). All reviewed proposals are on its `proposals` branch, in `data/proposals/<yyyymm>/`.
+Proposals hold post text from feeds that were never listed, so they are not published. The reviewed
+ones are together on one branch, `proposals`, in `data/proposals/<yyyymm>/`.
 
 Each run pushes a new orphan branch, `proposals-<yyyymmdd-HHMMSS>`, holding only its own files:
 
@@ -47,7 +46,7 @@ from (one you're unsure about). What makes a good feed is written in
 You can review:
 
 - **in GitHub's editor**, on the proposal's branch;
-- **on the site**, at `review/?p=<yyyymmdd-HHMMSS>`: the page reads the private repository with
+- **on the site**, at `review/?p=<yyyymmdd-HHMMSS>`: the page reads the proposals with
   a GitHub token you type in it (a fine-grained token that can only read its contents). Once it works,
   the browser keeps it for later visits until you click "Forget token". It goes only to GitHub's
   API, and the page can't connect anywhere else. Your progress stays in the browser. With a token that can also
@@ -62,7 +61,7 @@ You can review:
   only its own file, and the command checks the answers and commits them.
 
 Then merge the branch into `proposals` and delete it, or just delete it to drop the whole
-batch (in a clone of feedrule/proposals, where it is `origin`):
+batch:
 
 ```sh
 git fetch origin && git switch proposals && git pull --ff-only
@@ -73,7 +72,7 @@ git push origin proposals && git push origin --delete proposals-20261119-041105
 
 The next input run loads the accepted feeds, and from then on they're checked like any other feed.
 Those that are listed are published in `feedrule-indexer.txt` on the `output` branch: the
-public list of this source, since the proposals themselves are private.
+public list of this source, since the proposals themselves are not published.
 Rejected feeds stay in their file, so they're never proposed again.
 
 ## Model review
@@ -94,9 +93,9 @@ merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 ## Running it locally
 
 ```sh
-git remote add proposals git@github.com:feedrule/proposals.git && git fetch proposals
-git worktree add proposals proposals/proposals && git worktree add --detach kept origin/clusters
-mkdir -p output && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm proposals \
+git worktree add --detach kept origin/clusters  # the kept clusters, for the topics
+mkdir -p output data/models proposals/data/proposals  # the new proposal goes in the last one
+HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm proposals \
   proposals --report output/proposals.md
 ```
 

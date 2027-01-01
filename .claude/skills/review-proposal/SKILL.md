@@ -16,7 +16,7 @@ answer lines only.
 ## Steps
 
 1. **A checkout of the proposal's branch** `proposals-<yyyymmdd-HHMMSS>`, tracking the
-   `proposals` remote (the private repository feedrule/proposals), in a worktree under the
+   `proposals` remote, in a worktree under the
    scratchpad (never the `proposals` worktree, never a new branch name): `git fetch proposals`,
    then `git worktree add --track -b proposals-<stamp> <dir> proposals/proposals-<stamp>` (or
    reuse one).

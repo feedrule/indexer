@@ -29,6 +29,5 @@ public `clusters` branch: a folder per cluster, with its centre, its label and h
 must be to get it. To change a label or that similarity, edit the cluster's `cluster.yaml` there.
 The branch is never force-pushed, so the edits keep their history.
 
-New clusters are made in the private repository feedrule/proposals, from a sample of the listed
-feeds, because they come with sample sentences. Those worth keeping are copied here by hand, without
-the sentences; the steps are in that repository's README.
+Each centre only makes sense for the MiniLM that made it, and for sentences split the way the
+topics split them (`tests/fixtures/sentences.json` has the cases).

@@ -4,9 +4,8 @@ similar meaning, each cluster a folder data/clusters/<id>-<slug>/ with
     centre.npy    its unit centre, 384 float16
     cluster.yaml  label, and match.similarity: how close to the centre a sentence must be
 
-They are made elsewhere (develop/06-maintenance.md), by the same MiniLM as here, from sentences
-split by the same rule (MIN_WORDS, SENTENCE_END: tests/fixtures/sentences.json has the cases
-both sides test).
+They were made with the same MiniLM as here, from sentences split by the same rule (MIN_WORDS,
+SENTENCE_END): keep it as tests/fixtures/sentences.json has it.
 """
 
 import re

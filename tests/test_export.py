@@ -813,7 +813,7 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert '<script src="../js-yaml.min.js"></script>' in html
     assert (out / "docs" / "js-yaml.min.js").read_text().startswith("/*! js-yaml 4.1.0 ")
     assert "/^(\\d{6})(\\d{2})-(\\d{6})$/" in html  # the only parameter: a proposal's stamp
-    # the private repository, through the API, with the typed token
+    # the proposals, through the API, with the typed token
     assert '"https://api.github.com/repos/feedrule/proposals/"' in html
     assert '"https://github.com/feedrule/proposals"' in html  # its edit and upload pages
     assert '"git/matching-refs/heads/proposals-"' in html

@@ -5,7 +5,7 @@ preview and posts files and shows them), one newsletter page (newsletter/?sha=..
 email digest, before feedrule.com's form), one report page (report/?sha=...: how to report a
 feed or ask for its removal, by email or a GitHub issue), one review page
 (review/?p=<yyyymmdd-HHMMSS>: with a GitHub token typed in the page, a script lists the open
-proposal branches of the private repository, loads a proposal file and lets the operator decide
+proposal branches, loads a proposal file and lets the operator decide
 feed by feed, then downloads the edited file), a 3D map of the topics (topics.html), a stylesheet,
 feedrule.com's icon, a sitemap and .nojekyll. The data files (links.txt, OPML, previews) stay
 outside docs/ and are linked on raw.githubusercontent.com, so they don't count toward the Pages
@@ -73,7 +73,7 @@ GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
 # js-yaml 4.1.0 (MIT), dist/js-yaml.min.js of the npm package, whose sha512 integrity was checked:
 # the review page parses proposal files with it. Pinned: replace the file to update it.
 JS_YAML = "js-yaml.min.js"
-# The proposals' private repository: the review page reads its branches and files through the API
+# Where the proposals are: the review page reads its branches and files through the API
 # (+ git/matching-refs/..., contents/<path>?ref=<branch>) with a token the reviewer types, and
 # links its edit and upload pages.
 PROPOSALS_REPO = "https://github.com/feedrule/proposals"
@@ -87,7 +87,7 @@ REVIEW_CSP = (
 _CSP_SLOT = "@@CSP@@"
 _INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.DOTALL)
 # The listed feeds that came from accepted proposals, one URL per line, at the top of the output
-# (export writes it): the public face of the private proposals repository.
+# (export writes it): the public face of the proposals, which are not published.
 PROPOSALS_LIST = "feedrule-indexer.txt"
 DATA = "https://raw.githubusercontent.com/feedrule/indexer/output/"  # the output branch, raw
 STYLE = "style.css"
@@ -457,7 +457,7 @@ def render_review_page(
     index_dates: Mapping[str, str] | None = None,
 ) -> str:
     """The proposal review page (docs/review/index.html): with a GitHub token typed in the page,
-    its script lists the open proposals-* branches of the private repository, loads one's file
+    its script lists the open proposals-* branches, loads one's file
     through the API (or a merged one from the proposals branch), shows one feed at a time to
     accept, reject (no reason: a reject drops any reason line) or mark unsure, and downloads the
     file with those decisions. Only the token is stored, in the browser, once it works. Its CSP
@@ -680,7 +680,7 @@ SOURCES = (
            "https://github.com/matthiasjost/dotnet-creators-opml",
            "MIT", "https://github.com/matthiasjost/dotnet-creators-opml/blob/main/LICENSE",
            ".NET blogs", ""),
-    # The proposal files are in a private repository: the name links to the public list of the
+    # The proposal files are not published: the name links to the public list of the
     # accepted proposals that are listed (PROPOSALS_LIST, written by export), the rest to how
     # proposals work.
     # The list is this project's work (found in Common Crawl, reviewed by hand): CC BY 4.0, so

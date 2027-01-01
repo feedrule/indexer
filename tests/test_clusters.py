@@ -1,5 +1,5 @@
-"""Reading the kept clusters (indexer.text.clusters), and the sentence rule the repository that
-makes them shares: no MiniLM, no network."""
+"""Reading the kept clusters (indexer.text.clusters), and the sentence rule they were made
+with: no MiniLM, no network."""
 
 import json
 from collections.abc import Sequence
@@ -49,7 +49,7 @@ def test_read_known_refuses_an_empty_directory(tmp_path: Path) -> None:
         read_known(tmp_path)
 
 
-def test_sentences_are_split_as_where_the_clusters_are_made() -> None:
+def test_sentences_are_split_as_the_clusters_were_made() -> None:
     for text, expected in json.loads((FIXTURES / "sentences.json").read_text("utf-8")):
         found = [s for s in sentences(text) if len(s.split()) >= MIN_WORDS]
         assert found == expected, text

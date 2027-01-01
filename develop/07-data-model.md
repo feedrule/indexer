@@ -6,8 +6,8 @@ The state lives in:
   know about and the results of checking them.
 - **The `output` and `posts` branches**: what is published (see [Publishing](05-publishing.md)).
 - **The `binaries` branch**: the trained proposal filter.
-- **The private repository feedrule/proposals**: reviewed proposals (`proposals` branch) and the
-  sentence clusters kept by hand (`clusters` branch).
+- **The `clusters` branch**: the sentence clusters kept by hand, which give feeds their topics.
+- **The proposals**: the reviewed candidates, not published (see [Proposals](03-proposals.md)).
 
 Liquibase owns the schema (`src/indexer/db/liquibase/changelog/`), and `src/indexer/db/models.py`
 mirrors it as dataclasses. Look there for the exact columns.

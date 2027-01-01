@@ -48,8 +48,8 @@
 </section>
 <script src="../{{ js_yaml }}"></script>
 <script>
-// Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml) of the private repository
-// feedrule/proposals: from its proposals-<stamp> branch, else (merged) from the proposals branch,
+// Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml):
+// from its proposals-<stamp> branch, else (merged) from the proposals branch,
 // read through GitHub's API with the token typed in the page. A token that lists the proposals is
 // kept in localStorage and filled in on the next visit (Forget token, or a 401, removes it). It is
 // never in the URL, sent only to api.github.com (the page's CSP allows no other connection) and
@@ -485,7 +485,7 @@
       }
       if (r.status === 403 || r.status === 404) {
         status.textContent = `GitHub refused the commit (HTTP ${r.status}): the token needs read and write`
-          + " access to the contents of feedrule/proposals.";
+          + " access to the contents of the proposals' repository.";
         return;
       }
       if (!r.ok) { status.textContent = `The commit failed. ${refused(r)}`; return; }
@@ -529,7 +529,7 @@
       }
       if (text == null) {
         status.textContent = `No proposal ${stamp} on its branch or on proposals`
-          + " (or the token cannot read feedrule/proposals).";
+          + " (or the token cannot read the proposals).";
         return;
       }
       const { header, pieces } = split(text);
