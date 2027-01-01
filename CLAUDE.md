@@ -187,9 +187,11 @@ Don't change, undo or work around any of these without asking the user.
   - Supabase goes through the IPv4 session pooler.
 - All DB writes share one connection; `Database` serializes them with a lock.
 - `SPEC.md` is copied into the output; keep it in sync with export (a test checks it).
-- `error` identifiers live in `src/indexer/errors.py`, and a failed fetch's in the fetching library.
-- The guarded fetcher is our library `feedrule-rss-client` (github.com/feedrule/rss-client), pinned to
-  a release. Fetch with `net/fetch.py`'s `fetch_config`, which sets our User-Agent.
+- `error` identifiers live in `src/indexer/errors.py`, and those of a failed fetch or a body that is
+  not a feed in the library.
+- The guarded fetcher and the feed parser are our library `feedrule-rss-client`
+  (github.com/feedrule/rss-client), pinned to a release. The library reports what a feed says; our
+  rules on it (caps, future dates, excerpts) stay in `check/feed.py`. Fetch with `net/fetch.py`'s `fetch_config`, which sets our User-Agent.
 
 ## Security rules (all URLs are untrusted)
 
@@ -235,4 +237,4 @@ Don't change, undo or work around any of these without asking the user.
 
 Each blocked IP range; the DNS rebinding case (public IP first, private IP on the next call, and no connection
 is ever made to the private IP); too many redirects; a redirect to a private IP; an oversized body; a gzip bomb;
-the scheme, port and credentials checks. They are in `feedrule-rss-client`, with the code they test.
+the scheme, port and credentials checks; XML with entity declarations or external references. They are in `feedrule-rss-client`, with the code they test.
