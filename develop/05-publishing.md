@@ -2,7 +2,7 @@
 
 Publishing turns the database into what visitors see: data files, a static website and a search
 index. It runs in `publish.yml`, once a day and when the site's code changes. It only reads the database and
-writes to two git branches. There is no server.
+the feeds' posts, and writes to the `output` branch. There is no server.
 
 ## What gets published
 
@@ -28,11 +28,10 @@ feeds only.
 - **`output`** holds the data files and the site. GitHub Pages serves its `docs/` folder. Each run
   replaces it with a single fresh commit, so it never builds up history. The pages link the data
   files on raw.githubusercontent.com, so they don't count toward the Pages size limit.
-- **`posts`** holds one file per feed with its recent posts. The database keeps posts only for a
-  few days, so this branch is where they live. Export never deletes a posts file, and the same
-  posts produce the same bytes, so unchanged feeds make no commit. It is pushed normally, before
-  `output`, so a preview never links a missing file. `compact-posts.yml` squashes its history
-  daily and deletes the files of feeds that are no longer listed.
+- **`posts`** holds one file per feed with its recent posts. They are kept only here, never in
+  the database: each check pushes the files of the feeds it read, and publishing only reads them.
+  The same posts produce the same bytes, so unchanged feeds make no commit. `compact-posts.yml`
+  squashes its history daily and deletes the files of feeds that are no longer listed.
 
 ## The website
 
@@ -79,6 +78,9 @@ mkdir -p output posts && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run 
 HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm search-index
 HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm stats
 ```
+
+The previews, the search and the order of a topic's feeds use the posts in `posts/`: what a local
+check wrote (see [Checking](04-checking.md)), or a checkout of the `posts` branch.
 
 Export clears the output folder first, but only if it is empty or one it wrote before, so a wrong
 path can't wipe anything else. Open `output/docs/index.html` to see the site.

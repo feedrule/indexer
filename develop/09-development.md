@@ -11,6 +11,7 @@ Source layout (`src/indexer/`):
 - `db/liquibase/`: the schema: Liquibase's changelog (`changelog/changes/NNN-*.yaml`) and its Dockerfile; not Python, left out of the wheel and the app image
 - `errors.py`: the error identifiers of a check (a failed fetch, or a body that is not a feed, has the library's)
 - `publish/`: the output: `export.py` (the published lists, data files), `similar.py` and `layout.py` (the similar topics, and their places on the map) and `site.py` (the website in `output/docs/`: prepares the data for the Jinja templates in `templates/`; `style.css`, `feedrule.svg`)
+- `posts.py`: the feeds' posts files (the `posts` branch), which the check writes and publishing reads
 - `sources.py`: data/sources.toml and loading the lists into inputs
 - `net/`: `fetch.py` (our User-Agent and fetch settings), `urls.py` (URL files, duplicates), `domains.py`. The guarded fetcher and the feed parser are a library, [feedrule-rss-client](https://github.com/feedrule/rss-client): a fix there is a new release, then its new URL in `pyproject.toml` and `uv lock`
 - `check/`: `runner.py` (one check per URL), `feed.py` (what is kept of a feed the library read)

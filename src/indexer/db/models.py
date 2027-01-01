@@ -61,7 +61,7 @@ class HealthCheck:
     last_modified: str | None = None
     first_redirect_status: int | None = None
     ip_address: IPAddress | None = None
-    recent_posts: JSON | None = None  # cleared after a few days (cleanup)
+    recent_posts: JSON | None = None  # not used any more: posts go to the posts branch
     oldest_item_date: datetime | None = None  # a 304 carries the previous check's
 
 

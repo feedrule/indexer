@@ -22,7 +22,9 @@ schedule. A URL checked very recently is never picked again right away.
 3. Parse it as RSS or Atom, and read the title, the site, the newest item's date and a few recent
    posts.
 4. Work out the languages and, for English feeds, the topics.
-5. Store one row in `health_checks`, with an error identifier if anything failed.
+5. Write the recent posts of an active feed to its file, which the workflow pushes to the `posts`
+   branch when the run ends, even if it failed.
+6. Store one row in `health_checks`, with an error identifier if anything failed.
 
 A failure never stops the run, and each result is written as soon as it is ready, so an
 interrupted run keeps what it did.
@@ -31,7 +33,7 @@ interrupted run keeps what it did.
 
 Like a feed reader, the checker sends back the `ETag` and `Last-Modified` from the feed's last
 successful check. An unchanged feed answers `304 Not Modified` with no body, which costs both sides
-almost nothing. A 304 counts as a success and carries over what the previous check found.
+almost nothing. A 304 counts as a success and carries over what the previous check found. The feed's posts file stays as it is.
 
 Every so often a feed is fetched in full anyway, so changes to the parser or the models still reach
 every feed, even on servers whose validators never change.
@@ -41,6 +43,7 @@ every feed, even on servers whose validators never change.
 ```sh
 uv run indexer run FILE                # every URL in a text file, one per line
 uv run indexer run --from-inputs -v    # the most outdated inputs, printing each failure
+mkdir -p posts && uv run indexer run FILE --posts-dir posts    # keep the recent posts too
 ```
 
 `data/urls.txt` is a small sample of feeds for quick runs. Run `indexer run --help` for the options.

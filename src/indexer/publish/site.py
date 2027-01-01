@@ -39,6 +39,7 @@ from urllib.parse import urlsplit
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 
 from indexer.net.fetch import TOKEN, USER_AGENT
+from indexer.posts import safe_href, url_hash
 
 if TYPE_CHECKING:
     from indexer.publish.export import ListedFeed, Topic
@@ -224,20 +225,6 @@ def source_counts(feeds: Iterable[ListedFeed], tracked: Mapping[str, int]) -> li
     if inputs.get(None) or listed.get(None):
         rows.append(SourceCount(None, inputs.get(None, 0), listed.get(None, 0)))
     return rows
-
-
-def safe_href(url: str | None) -> str | None:
-    """An untrusted URL usable as a link (the template escapes it), or None unless it is
-    http(s)."""
-    if not url or urlsplit(url.strip()).scheme.lower() not in ("http", "https"):
-        return None
-    return url.strip()
-
-
-def url_hash(url: str) -> str:
-    """The SHA-256 (hex) of a feed URL in UTF-8: its preview's and posts file's name, and the
-    preview page's parameter."""
-    return hashlib.sha256(url.encode("utf-8")).hexdigest()
 
 
 def other_topics(

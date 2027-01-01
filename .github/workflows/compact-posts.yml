@@ -1,11 +1,12 @@
 # Daily: replaces the `posts` branch with one commit holding its files, minus the posts files of
-# feeds that are no longer listed (no preview on the `output` branch). Nothing reads its history:
+# feeds that are no longer listed (no preview on the `output` branch). Files written since the last
+# publish stay: a new feed is checked before it is first listed. Nothing reads its history:
 # previews, search and clusters use the tip. GitHub frees the old objects later, by its own
 # garbage collection. If more than 5% of the posts files would go, it stops and changes nothing.
 #
 # Only git, no container and no database. It shares publish's concurrency group, so the output
 # branch is the latest publish's, and the push is --force-with-lease on the fetched tip, so posts
-# pushed by publish are never lost.
+# pushed by a check meanwhile are never lost: it then leaves everything to the next run.
 name: compact-posts
 
 on:
@@ -17,7 +18,7 @@ permissions:
   contents: write # to force-push the posts branch
 
 concurrency:
-  group: publish # publish pushes to posts: never both at once
+  group: publish # publish pushes output: never both at once
   cancel-in-progress: false
 
 jobs:
@@ -33,11 +34,15 @@ jobs:
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git init -q --bare posts.git
           cd posts.git
-          git fetch -q --no-tags --depth=2 "$remote" posts:refs/heads/posts
+          git fetch -q --no-tags "$remote" posts:refs/heads/posts
           git fetch -q --no-tags --depth=1 --filter=blob:none "$remote" output:refs/heads/output
           git ls-tree -r --name-only posts data/posts/ | sed 's|^data/posts/||' | sort > ../posts.txt
           git ls-tree -r --name-only output previews/ | sed 's|^previews/||' | sort > ../listed.txt
-          comm -23 ../posts.txt ../listed.txt > ../dangling.txt
+          # an hour before the publish ended: it had read the database by then
+          since="$(($(git log -1 --format=%ct output) - 3600))"
+          git log --since="@$since" --format= --name-only --root posts -- data/posts/ \
+            | sed 's|^data/posts/||' | sort -u > ../recent.txt
+          comm -23 ../posts.txt ../listed.txt | comm -23 - ../recent.txt > ../dangling.txt
           total="$(wc -l < ../posts.txt)" dangling="$(wc -l < ../dangling.txt)"
           echo "$dangling of $total posts files belong to feeds no longer listed"
           if [ "$((dangling * 20))" -gt "$total" ]; then
@@ -57,5 +62,9 @@ jobs:
           new="$(git -c user.name="github-actions[bot]" \
                      -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
                      commit-tree "$tree" -m "Recent posts, compacted $(date -u +%F)")"
-          git push -q --force-with-lease="refs/heads/posts:$old" "$remote" "$new:refs/heads/posts"
+          if ! git push -q --force-with-lease="refs/heads/posts:$old" "$remote" "$new:refs/heads/posts"; then
+            [ "$(git ls-remote "$remote" refs/heads/posts | cut -f1)" != "$old" ] || exit 1
+            echo "a check pushed posts meanwhile: nothing changed, the next run compacts them"
+            exit 0
+          fi
           echo "posts compacted, $dangling files deleted ($old -> $new)"

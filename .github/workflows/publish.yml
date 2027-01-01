@@ -6,11 +6,8 @@
 # (indexer stats) and force-pushes it as a single
 # fresh commit to the `output` branch. The branch has no history: each publish replaces it.
 #
-# The feeds' recent posts go to the `posts` branch instead (one file per feed, written when its
-# posts change; the previews link to it), pushed first and normally: files are never deleted
-# or rewritten from scratch. Only compact-posts.yml force-pushes that branch, in this
-# concurrency group. Publishes queue (one concurrency group) so two pushes never race. The container gets the branch's files without
-# its .git directory (moved aside), so nothing it writes runs on the runner.
+# The feeds' recent posts are read from the `posts` branch, which the checks push to. Publishes
+# queue (one concurrency group) so two pushes never race.
 #
 # It reads the database and writes text; it never fetches feeds. Uses the same SUPABASE_DB_* secrets as input.yml.
 name: publish
@@ -26,7 +23,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # to push the output and posts branches
+  contents: write # to push the output branch
 
 concurrency:
   group: publish
@@ -81,7 +78,7 @@ jobs:
       - name: Export
         run: |
           mkdir -p output
-          mv posts/.git posts.git
+          rm -rf posts/.git
           HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T export
 
       # The search index (proof of concept), into the site: output/docs/search/.
@@ -93,22 +90,6 @@ jobs:
       # if this fails, nothing is pushed.
       - name: Stats
         run: HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose run --rm --no-deps -T stats
-
-      - name: Push to the posts branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          rm -rf posts/.git
-          git() { command git --git-dir=posts.git --work-tree=posts "$@"; }
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No posts changed"
-          else
-            git -c user.name="github-actions[bot]" \
-                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-                commit -q -m "Recent posts, $(date -u +%F)"
-            git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:posts
-          fi
 
       - name: Force-push to the output branch
         env:

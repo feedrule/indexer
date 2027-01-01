@@ -1,5 +1,4 @@
-"""indexer export: write the published lists (output/topic/...), the website (output/docs/) and
-the feeds' posts files (into a checkout of the posts branch)."""
+"""indexer export: write the published lists (output/topic/...) and the website (output/docs/)."""
 
 import argparse
 import sys
@@ -48,8 +47,8 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--posts-dir",
         type=Path,
-        help="a checkout of the posts branch: each feed's posts file is written there when its"
-        " posts changed, and the previews link to it (default: none, no preview has a posts_url)",
+        help="a checkout of the posts branch, only read: the previews link to its files"
+        " (default: none, no preview has a posts_url)",
     )
     parser.add_argument(
         "--posts-url",

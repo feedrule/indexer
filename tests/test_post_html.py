@@ -1,12 +1,5 @@
-import json
-from dataclasses import replace
-
-from test_export import feed
-
-from indexer import search
-from indexer.check.feed import RecentPost, parse_feed, read_stored_post, stored_post
+from indexer.check.feed import RecentPost, parse_feed, stored_post
 from indexer.check.post_html import MAX_HTML, MAX_TEXT, description_html
-from indexer.publish.export import render_posts
 
 BASE = "https://blog.example/2026/12/post.html"
 
@@ -115,16 +108,5 @@ def test_feeds_give_it_from_escaped_html_or_xhtml() -> None:
 
 def test_stored_only_when_present() -> None:
     post = RecentPost("https://a.example/1", "T", "text", description_html="<p>text</p>")
-    assert read_stored_post(stored_post(post)) == post._replace(words=search.word_counts("text"))
+    assert stored_post(post)["description_html"] == "<p>text</p>"
     assert "description_html" not in stored_post(post._replace(description_html=None))
-
-
-def test_posts_files_clean_it_again() -> None:
-    stored = {
-        "link": "https://a.example/1",
-        "title": "T",
-        "description": "x",
-        "description_html": '<p onclick="x()">x<script>y()</script></p>',  # a tampered row
-    }
-    doc = json.loads(render_posts(replace(feed(1), recent_posts=[stored])))
-    assert doc["posts"][0]["description_html"] == "<p>x</p>"

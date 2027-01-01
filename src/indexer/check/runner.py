@@ -8,7 +8,8 @@ deadline and response time) keeps running, and DNS lookups have a pool of their 
 A URL with a `Previous` check (its stored ETag or Last-Modified) is fetched conditionally: a 304
 Not Modified answer is a success that parses nothing, and its row carries everything the previous
 check found in the feed's content (`Previous`), since it has not changed: the latest successful
-check stays the source of truth, whatever its status. What describes the request itself (status,
+check stays the source of truth, whatever its status. Its posts are not: their file on the posts
+branch stays as it is. What describes the request itself (status,
 final URL, redirects, address, times) is this check's own."""
 
 import asyncio
@@ -86,7 +87,6 @@ class Previous:
     file_size: int | None = None
     ttl: int | None = None
     oldest_item_date: datetime | None = None
-    recent_posts: tuple[RecentPost, ...] = ()  # as stored: none once cleanup cleared them
 
     def headers(self) -> dict[str, str]:
         """If-None-Match and If-Modified-Since, from the validators the feed sent."""
@@ -136,7 +136,7 @@ class CheckRow:
     logo: str | None = None
     rights: str | None = None
     license: str | None = None
-    recent_posts: tuple[RecentPost, ...] = ()  # stored for a few days (cleanup)
+    recent_posts: tuple[RecentPost, ...] = ()  # for its file on the posts branch (indexer.posts)
     item_texts: tuple[str, ...] = ()  # the newest posts' title and start: not stored
     not_modified: bool = False  # a 304 to a conditional fetch: stored as http_status 304
     detail: str | None = None  # logged, not stored
@@ -184,10 +184,7 @@ async def check_one(
             row.last_modified = res.last_modified or previous.last_modified
             row.last_item_date, row.item_count = previous.last_item_date, previous.item_count
             row.file_size, row.ttl = previous.file_size, previous.ttl
-            row.oldest_item_date, row.recent_posts = (
-                previous.oldest_item_date,
-                previous.recent_posts,
-            )
+            row.oldest_item_date = previous.oldest_item_date
             return row
         body = res.body or b""
         row.file_size = len(body)

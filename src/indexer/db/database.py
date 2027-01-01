@@ -14,11 +14,9 @@ from typing import Any, Self
 import psycopg
 from psycopg import sql
 from psycopg.rows import class_row, dict_row
-from psycopg.types.json import Jsonb
 
-from indexer.check.feed import read_stored_post, stored_post
 from indexer.check.runner import CheckRow, Previous
-from indexer.db.models import Feed, HealthCheck, Input, IPAddress, Model, Run, columns, values
+from indexer.db.models import Feed, HealthCheck, IPAddress, Model, Run, columns, values
 from indexer.net.urls import KnownFeeds
 from indexer.publish.export import ListedFeed
 from indexer.publish.stats import CRAWL_LICENSE, DatabaseStats
@@ -74,7 +72,11 @@ class Database:
         await self._conn.close()
 
     async def start_run(self) -> int:
-        return (await self._insert(Run(started_at=datetime.now(UTC)))).id
+        query = _insert_sql(Run, None) + sql.SQL(" RETURNING id")
+        cur = await self._conn.execute(query, values(Run(started_at=datetime.now(UTC))))
+        (run_id,) = await cur.fetchone() or (None,)
+        assert isinstance(run_id, int)
+        return run_id
 
     async def finish_run(self, run_id: int) -> None:
         params = {"finished_at": datetime.now(UTC), "run_id": run_id}
@@ -94,7 +96,7 @@ class Database:
         params = {"urls": list(urls), "refresh_days": refresh_days}
         cur = await self._conn.execute(_query("previous_checks"), params)
         found = {}
-        for url, etag, modified, newest, items, size, ttl, oldest, posts in await cur.fetchall():
+        for url, etag, modified, newest, items, size, ttl, oldest in await cur.fetchall():
             found[url] = Previous(
                 etag=etag,
                 last_modified=modified,
@@ -103,7 +105,6 @@ class Database:
                 file_size=size,
                 ttl=ttl,
                 oldest_item_date=oldest,
-                recent_posts=tuple(read_stored_post(p) for p in posts or []),
             )
         return found
 
@@ -264,18 +265,11 @@ class Database:
         posts_checks, posts_bytes = await cur.fetchone() or (0, 0)
         return DatabaseSize(total, sizes, posts_checks, posts_bytes)
 
-    async def _insert[R: (Run, HealthCheck, Input, Feed)](
-        self, row: R, *, replace_on: str | None = None
-    ) -> R:
-        """Store `row` and return it as stored, with the columns the database fills (ids,
-        defaults). With `replace_on`, a row that already has that column's value is replaced."""
-        cur = self._conn.cursor(row_factory=class_row(type(row)))
-        # A list is a JSONB column's value (models.JSON); psycopg would send it as an array.
-        params = {k: Jsonb(v) if isinstance(v, list) else v for k, v in values(row).items()}
-        await cur.execute(_insert_sql(type(row), replace_on), params)
-        stored = await cur.fetchone()
-        assert stored is not None
-        return stored
+    async def _insert(self, row: HealthCheck | Feed, *, replace_on: str | None = None) -> None:
+        """Store `row`. With `replace_on`, a row that already has that column's value is
+        replaced. Nothing is read back: what the database sends counts against Supabase's
+        monthly egress."""
+        await self._conn.execute(_insert_sql(type(row), replace_on), values(row))
 
 
 @functools.cache
@@ -286,7 +280,7 @@ def _query(name: str) -> str:
 
 def _insert_sql(model: Model, replace_on: str | None) -> sql.Composed:
     """INSERT INTO <table> (<writable columns>) VALUES (%(column)s, ...)
-    [ON CONFLICT (<replace_on>) DO UPDATE SET <column> = EXCLUDED.<column>, ...] RETURNING *"""
+    [ON CONFLICT (<replace_on>) DO UPDATE SET <column> = EXCLUDED.<column>, ...]"""
     cols = columns(model, writable=True)
     stmt = sql.SQL("INSERT INTO {} ({}) VALUES ({})").format(
         sql.Identifier(model.TABLE),
@@ -302,7 +296,7 @@ def _insert_sql(model: Model, replace_on: str | None) -> sql.Composed:
                 if c != replace_on
             ),
         )
-    return stmt + sql.SQL(" RETURNING *")
+    return stmt
 
 
 def _inet(value: str | None) -> IPAddress | None:
@@ -314,10 +308,7 @@ def _inet(value: str | None) -> IPAddress | None:
 
 def _health_check(run_id: int, row: CheckRow) -> HealthCheck:
     fields = {name: getattr(row, name) for name in _CHECK_FIELDS}
-    posts = [stored_post(p) for p in row.recent_posts] if row.error is None else []
-    return HealthCheck(
-        run_id=run_id, ip_address=_inet(row.ip_address), recent_posts=posts or None, **fields
-    )
+    return HealthCheck(run_id=run_id, ip_address=_inet(row.ip_address), **fields)
 
 
 def _feed(row: CheckRow) -> Feed:

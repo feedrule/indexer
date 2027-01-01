@@ -1,7 +1,7 @@
 # By hand, or on a push to develop that changes data/recheck.txt: checks every URL in it in full
 # (no ETag or Last-Modified, so no 304), whenever it was last checked, so their posts and topics
-# are worked out again. Publish follows a successful run. Results go to Supabase Postgres, as with
-# check.yml.
+# are worked out again. Results go to Supabase Postgres and the `posts` branch, as with check.yml;
+# the next publish shows them.
 name: recheck
 
 on:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read # this job fetches untrusted content; it never needs to write to the repo
+  contents: write # to push the posts branch; the container that fetches never sees the token
 
 concurrency:
   group: indexer-db
@@ -49,4 +49,13 @@ jobs:
         run: docker compose run --rm --no-deps -T liquibase
 
       - name: Check data/recheck.txt
-        run: docker compose run --rm --no-deps -T check run data/recheck.txt --concurrency 50 -v
+        run: |
+          mkdir posts
+          docker compose run --rm --no-deps -T --user "$(id -u):$(id -g)" -v "$PWD/posts:/work/posts" check \
+            run data/recheck.txt --concurrency 50 --posts-dir posts -v
+
+      - name: Push the posts
+        if: always() # a check that failed or ran out of time has written some
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/push-posts.sh

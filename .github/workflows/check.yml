@@ -1,6 +1,7 @@
 # Checks the 500 most outdated inputs, 8 times a day: never checked first, then the longest since
 # their last check; none checked in the last day. 8 runs x 500 URLs = 4,000 a day: each of the
-# ~47,000 inputs comes round about every 12 days. Results go to Supabase Postgres.
+# ~47,000 inputs comes round about every 12 days. Results go to Supabase Postgres,
+# and the feeds' recent posts to the `posts` branch (push-posts.sh).
 #
 # Uses the same repository secrets as input.yml (SUPABASE_DB_*); see that file.
 name: check
@@ -24,7 +25,7 @@ on:
         default: 30
 
 permissions:
-  contents: read # this job fetches untrusted content; it never needs to write to the repo
+  contents: write # to push the posts branch; the container that fetches never sees the token
 
 concurrency:
   group: indexer-db
@@ -69,7 +70,14 @@ jobs:
         run: docker compose run --rm --no-deps -T liquibase
 
       - name: Check a batch
-        run: >-
-          docker compose run --rm --no-deps -T check
-          run --from-inputs --batch "$BATCH" --check-cooldown-minutes "$COOLDOWN_MINUTES"
-          --refresh-days "$REFRESH_DAYS" --concurrency 50 -v
+        run: |
+          mkdir posts
+          docker compose run --rm --no-deps -T --user "$(id -u):$(id -g)" -v "$PWD/posts:/work/posts" check \
+            run --from-inputs --batch "$BATCH" --check-cooldown-minutes "$COOLDOWN_MINUTES" \
+            --refresh-days "$REFRESH_DAYS" --concurrency 50 --posts-dir posts -v
+
+      - name: Push the posts
+        if: always() # a check that failed or ran out of time has written some
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/push-posts.sh

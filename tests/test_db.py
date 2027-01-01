@@ -69,7 +69,7 @@ async def test_run_and_row_round_trip() -> None:
             "SELECT recent_posts FROM health_checks WHERE run_id = %s", (run_id,)
         )
         assert await cur.fetchone() == (
-            [{"link": "https://example.com/a", "title": "A", "description": None, "date": None}],
+            None,  # posts go to the posts branch, never through the database
         )
         cur = await conn.execute(
             "SELECT parsed_at, feed_kind, generator, title,"
@@ -269,7 +269,6 @@ async def test_listed_feeds_rules() -> None:
                 checked_at=now,
                 last_item_date=now,
                 title="ok",
-                recent_posts=(RecentPost(base + "ok/1", "One", "First post"),),
             ),
             "stale-item": CheckRow(
                 url=base + "stale-item", checked_at=now, last_item_date=old_item
@@ -302,9 +301,6 @@ async def test_listed_feeds_rules() -> None:
         assert ok.last_checked_at == failed
         oldest, newest = (await db.stats(60, 5)).indexed or (None, None)
         assert oldest is not None and newest is not None and oldest <= failed <= newest
-        assert ok.recent_posts == [
-            {"link": base + "ok/1", "title": "One", "description": "First post", "date": None}
-        ]
         await conn.execute("DELETE FROM inputs WHERE url LIKE %s", (base + "%",))
         await conn.execute("DELETE FROM health_checks WHERE run_id = %s", (run_id,))
         await conn.execute("DELETE FROM runs WHERE id = %s", (run_id,))
@@ -320,7 +316,6 @@ async def test_delete_old_checks() -> None:
     assert DSN is not None
     url = "https://indexer-cleanup.example/feed"
     lone = "https://indexer-cleanup.example/lone"  # only an old success: kept
-    posts = (RecentPost("https://indexer-cleanup.example/p", "P", "d"),)
     db = await Database.connect(DSN)
     conn = db._conn
     now = datetime.now(UTC)
@@ -334,21 +329,22 @@ async def test_delete_old_checks() -> None:
         old_run = await db.start_run()
         await conn.execute("UPDATE runs SET started_at = %s WHERE id = %s", (old, old_run))
         await db.insert_check(old_run, CheckRow(url=url, checked_at=old, title="old"))
-        await db.insert_check(old_run, CheckRow(url=lone, checked_at=old, recent_posts=posts))
+        await db.insert_check(old_run, CheckRow(url=lone, checked_at=old))
         failed_old = await db.start_run()
         await conn.execute("UPDATE runs SET started_at = %s WHERE id = %s", (old, failed_old))
         await db.insert_check(failed_old, CheckRow(url=url, checked_at=old, error="timeout"))
         ok_run = await db.start_run()
-        await db.insert_check(
-            ok_run, CheckRow(url=url, checked_at=week, title="week", recent_posts=posts)
-        )
+        await db.insert_check(ok_run, CheckRow(url=url, checked_at=week, title="week"))
         new_run = await db.start_run()
-        await db.insert_check(
-            new_run, CheckRow(url=url, checked_at=now, title="new", recent_posts=posts)
-        )
+        await db.insert_check(new_run, CheckRow(url=url, checked_at=now, title="new"))
         failed_new = await db.start_run()
         await db.insert_check(failed_new, CheckRow(url=url, checked_at=now, error="timeout"))
 
+        # posts stored before the check wrote them to the posts branch
+        await conn.execute(
+            "UPDATE health_checks SET recent_posts = '[]' WHERE url = ANY(%s) AND error IS NULL",
+            ([url, lone],),
+        )
         checks, runs, cleared = await db.delete_old_checks(8, 3)
         assert checks >= 3 and runs >= 1 and cleared >= 1
         cur = await conn.execute(
@@ -575,8 +571,6 @@ async def test_conditional_check_keeps_the_feed() -> None:
         run_id = await db.start_run()
         parsed = datetime.now(UTC) - timedelta(days=2)
         newest = datetime(2026, 11, 20, tzinfo=UTC)
-        post = RecentPost("https://indexer-304.example/p", "P", "D", "2026-11-20")
-        posts = (post._replace(topics=("rust", "c++")), post._replace(topics=()), post)
         for u in (url, stale, plain):
             validators = (None, None) if u == plain else ('"v1"', "Mon, 01 Dec 2026 10:00:00 GMT")
             row = CheckRow(
@@ -591,14 +585,12 @@ async def test_conditional_check_keeps_the_feed() -> None:
                 last_modified=validators[1],
                 title="Kept",
                 oldest_item_date=datetime(2026, 9, 1, tzinfo=UTC),
-                recent_posts=posts,
             )
             await db.insert_check(run_id, row)
         await conn.execute(
             "UPDATE feeds SET parsed_at = now() - interval '40 days' WHERE url = %s", (stale,)
         )
         previous = await db.previous_checks([url, stale, plain], 30)
-        assert previous[url].recent_posts == posts  # topics included, or None if not assigned
         assert set(previous) == {url}  # stale: parsed too long ago; plain: no validators
         assert previous[url].headers() == {
             "If-None-Match": '"v1"',
@@ -620,7 +612,7 @@ async def test_conditional_check_keeps_the_feed() -> None:
         assert await cur.fetchone() == ("Kept", parsed)  # not replaced by the 304
         content = (
             "etag, last_modified, last_item_date, item_count, file_size, ttl, oldest_item_date,"
-            " recent_posts, error"
+            " error"
         )
         cur = await conn.execute(
             f"SELECT http_status, {content} FROM health_checks WHERE url = %s ORDER BY checked_at",
@@ -629,7 +621,7 @@ async def test_conditional_check_keeps_the_feed() -> None:
         full, cached = await cur.fetchall()
         assert (full[0], cached[0]) == (200, 304)
         assert cached[1:] == full[1:]  # the 304 row stands on its own
-        assert cached[-2] and cached[-3] == datetime(2026, 9, 1, tzinfo=UTC)
+        assert cached[-2] == datetime(2026, 9, 1, tzinfo=UTC)
         listed = {f.url: f for f in await db.listed_feeds(180, 1)}
         assert listed[url].title == "Kept" and listed[url].last_item_date == newest
         outcomes = {o: week for o, week, _ in (await db.stats(180, 1)).outcomes}

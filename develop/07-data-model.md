@@ -17,9 +17,8 @@ mirrors it as dataclasses. Look there for the exact columns.
   [Inputs](02-inputs.md).
 - **`runs`**: one row per check run, with its start and end time.
 - **`health_checks`**: one row per URL per run, recording what that check found: the status,
-  redirects, timings, the error if any, the newest item's date, and the feed's few most recent
-  posts. Rows are kept small because there are many of them. `cleanup` deletes old ones,
-  keeping each feed's latest success, and clears the posts after a few days.
+  redirects, timings, the error if any, and the newest item's date. Rows are kept small because there are many of them. `cleanup` deletes old ones,
+  keeping each feed's latest success.
 - **`feeds`**: one row per feed with its latest metadata (title, subtitle, site, languages,
   topics, ...). A check that parses the feed replaces the row; a failed check leaves it as it was,
   so a feed that is down for a while keeps its title. Descriptive fields use Atom's names.
@@ -49,7 +48,7 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
   the whole post, embedded as one text, is also near that label, so the post's context rules
   out a word's other senses. A post's topics are its few labels with the most sentences. A
   feed's topics are its posts' topics put together, each once, with no further rule. Each post
-  keeps its own in `recent_posts`, and so in its feed's file on the `posts` branch. Nothing
+  keeps its own in its feed's file on the `posts` branch. Nothing
   else is used: not the feed's own title, nor the authors' tags.
 
 To change the topics, edit the clusters: relabel one, raise its match similarity, or add a new

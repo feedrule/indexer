@@ -9,6 +9,7 @@ import logging
 import random
 import sys
 from collections import Counter
+from datetime import timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -24,11 +25,14 @@ from indexer.cli.common import (
 )
 from indexer.net.fetch import fetch_config
 from indexer.net.urls import drop_excluded, read_url_file
+from indexer.posts import write_posts
 
 NAME = "run"
 HELP = "check every URL in FILE, or the most outdated inputs"
 
 log = logging.getLogger("indexer")
+# A feed is listed if its newest item is less than a year old (indexer export --item-years).
+ACTIVE = timedelta(days=366)
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
@@ -64,6 +68,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         default=Path("data/sources.toml"),
         help="its excluded-domains.txt: URLs to skip (default data/sources.toml)",
     )
+    parser.add_argument(
+        "--posts-dir",
+        type=Path,
+        help="write the recent posts of each feed that was read here, one file per feed, laid out"
+        " as on the posts branch (default: they are not kept)",
+    )
     parser.add_argument("--concurrency", type=int, default=20, help="fetches at once (default 20)")
     parser.add_argument("--per-host", type=int, default=2, help="fetches per host (default 2)")
     parser.add_argument("--deadline", type=float, default=7.0, help="seconds per fetch (default 7)")
@@ -83,6 +93,9 @@ async def run(args: argparse.Namespace) -> int:
         )
         return 2
     if (sources := sources_config(args.sources)) is None:
+        return 2
+    if args.posts_dir is not None and not args.posts_dir.is_dir():
+        print(f"error: --posts-dir: {args.posts_dir} is not a directory", file=sys.stderr)
         return 2
     if (languages := language_model()) is None or (model := topic_model()) is None:
         return 2
@@ -121,6 +134,9 @@ async def run(args: argparse.Namespace) -> int:
             if args.verbose:
                 log_failure(row)
             try:
+                # First: a feed whose posts could not be written is not recorded as checked.
+                if args.posts_dir is not None and has_posts_to_keep(row):
+                    write_posts(args.posts_dir, row.url, row.recent_posts)
                 await db.insert_check(run_id, row)
             except Exception:
                 failed_writes += 1
@@ -158,6 +174,13 @@ def skip_excluded(urls: list[str], exclude: frozenset[str]) -> tuple[list[str], 
     skipped."""
     kept, skipped = drop_excluded([(u, urlsplit(u).hostname or "") for u in urls], exclude)
     return [u for u, _ in kept], skipped
+
+
+def has_posts_to_keep(row: CheckRow) -> bool:
+    """Whether the check read posts and the feed is active enough to be listed. A feed with no
+    posts file to write keeps the one it has."""
+    newest = row.last_item_date
+    return bool(row.recent_posts) and newest is not None and row.checked_at - newest < ACTIVE
 
 
 def log_failure(row: CheckRow) -> None:

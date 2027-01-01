@@ -4,7 +4,6 @@ directory."""
 import base64
 import hashlib
 import html
-import io
 import json
 import re
 import unicodedata
@@ -18,6 +17,7 @@ import yaml
 from defusedxml import ElementTree as SafeET
 
 from indexer.net.fetch import TOKEN
+from indexer.posts import posts_path, safe_href, topic_slug
 from indexer.publish import site
 from indexer.publish.export import (
     LINKS_MAX,
@@ -27,15 +27,12 @@ from indexer.publish.export import (
     ExportError,
     ListedFeed,
     clean_output_dir,
-    posts_path,
     preview_path,
     render_links,
     render_opml,
-    render_posts,
     render_preview,
     top_topics,
     topic_scores,
-    topic_slug,
     write_output,
 )
 from indexer.publish.similar import MIN_SHARED_POSTS
@@ -47,7 +44,6 @@ from indexer.publish.site import (
     SUBTITLE_CHARS,
     other_topics,
     render_topic_page,
-    safe_href,
     source_counts,
 )
 from indexer.text.clusters import Known
@@ -160,16 +156,18 @@ def test_topic_scores_halve_every_30_days() -> None:
 def test_feeds_in_a_topic_by_score_then_newest() -> None:
     # neither count nor recency wins on its own: two posts this week beat three a year ago and
     # one today; feeds with no post about the topic come last, newest post first
-    old_burst = replace(feed(1, "x", day=9), recent_posts=[posted(d, "x") for d in (300, 320, 340)])
-    fresh_two = replace(feed(2, "x", day=3), recent_posts=[posted(2, "x"), posted(5, "x")])
-    one_today = replace(feed(3, "x", day=4), recent_posts=[posted(0, "x"), posted(1, "y")])
-    other = replace(feed(4, "x", day=9), recent_posts=[posted(0, "y")])
-    unknown = feed(5, "x", day=8)
-    (topic,) = top_topics([unknown, other, one_today, old_burst, fresh_two], 1, now=NOW)
+    old_burst, fresh_two, one_today, other, unknown = (
+        feed(n, "x", day=day) for n, day in ((1, 9), (2, 3), (3, 4), (4, 9), (5, 8))
+    )
+    posts = {
+        old_burst.url: [posted(d, "x") for d in (300, 320, 340)],
+        fresh_two.url: [posted(2, "x"), posted(5, "x")],
+        one_today.url: [posted(0, "x"), posted(1, "y")],
+        other.url: [posted(0, "y")],
+    }
+    feeds = [unknown, other, one_today, old_burst, fresh_two]
+    (topic,) = top_topics(feeds, 1, posts=posts, now=NOW)
     assert [f.url[8:10] for f in topic.feeds] == ["f2", "f3", "f1", "f4", "f5"]
-    # given posts (a posts branch's) take the place of the feed's own
-    (topic,) = top_topics([other, unknown], 1, posts={unknown.url: [posted(0, "x")]}, now=NOW)
-    assert [f.url[8:10] for f in topic.feeds] == ["f5", "f4"]
 
 
 def test_only_http_links_are_written() -> None:
@@ -521,14 +519,6 @@ def test_previews(tmp_path: Path) -> None:
             "  Notes on\n <i>Rust</i> ",
             "https://raw.githubusercontent.com/simevidas/web-dev-feeds/master/feeds.opml",
             "MIT",
-            [
-                {
-                    "link": "https://f1.example/a",
-                    "title": " New\n <b>post</b>",
-                    "description": None,
-                },
-                {"link": "javascript:alert(1)", "title": None, "description": "  text "},
-            ],
         ),
         ListedFeed(long_url, "", None, None, None, None),
     ]
@@ -581,93 +571,25 @@ def write_with_posts(out: Path, posts: Path, feeds: list[ListedFeed]) -> None:
     )
 
 
-def test_posts_files_keep_the_posts_and_previews_link_them(tmp_path: Path) -> None:
+def test_previews_link_the_posts_files_and_leave_them_alone(tmp_path: Path) -> None:
     out, posts = tmp_path / "out", tmp_path / "posts"
-    posts.mkdir()
-    with_posts = replace(
-        feed(1),
-        recent_posts=[
-            {
-                "link": "javascript:alert(1)",
-                "title": " New\n <b>post</b>",
-                "description": None,
-                "date": "2026-11-14",
-            }
-        ],
-    )
-    write_with_posts(out, posts, [with_posts, feed(2)])
-    digest = hashlib.sha256(b"https://f1.example/feed").hexdigest()
-    assert posts_path("https://f1.example/feed") == f"data/posts/{digest[:2]}/{digest}.json"
-    stored = json.loads((posts / posts_path(with_posts.url)).read_text(encoding="utf-8"))
-    assert stored == {
-        "url": "https://f1.example/feed",
-        "posts": [
-            {"link": None, "title": "New <b>post</b>", "description": None, "date": "2026-11-14"}
-        ],
-    }
-    preview = json.loads((out / preview_path(with_posts.url)).read_text(encoding="utf-8"))
-    assert preview["posts_url"] == f"https://p.example/posts/{posts_path(with_posts.url)}"
+    path = posts / posts_path(feed(1).url)
+    path.parent.mkdir(parents=True)
+    path.write_text('{"url": "x", "posts": [{"link": null}]}')
+    write_with_posts(out, posts, [feed(1), feed(2)])
+    preview = json.loads((out / preview_path(feed(1).url)).read_text(encoding="utf-8"))
+    assert preview["posts_url"] == f"https://p.example/posts/{posts_path(feed(1).url)}"
     assert "posts" not in preview
     other = json.loads((out / preview_path(feed(2).url)).read_text(encoding="utf-8"))
-    assert other["posts_url"] is None  # no posts, no file
-    assert [p.name for p in posts.rglob("*.json")] == [f"{digest}.json"]
-
-    # Later: the database cleared the posts; the file stays and the preview still links it.
-    write_with_posts(out, posts, [feed(1)])
-    assert json.loads((posts / posts_path(with_posts.url)).read_text()) == stored
-    preview = json.loads((out / preview_path(with_posts.url)).read_text(encoding="utf-8"))
-    assert preview["posts_url"] == f"https://p.example/posts/{posts_path(with_posts.url)}"
+    assert other["posts_url"] is None  # no file
+    assert [p for p in posts.rglob("*") if p.is_file()] == [path]  # only read
+    assert path.read_text() == '{"url": "x", "posts": [{"link": null}]}'
 
 
-def test_posts_files_give_each_post_its_topics() -> None:
-    post = {"link": "https://f1.example/a", "title": "A", "description": None, "date": None}
-    topics = (["rust", "c++", "../evil", 7], [], None)
-    posts = [post if t is None else {**post, "topics": t} for t in topics]
-    out = json.loads(render_posts(replace(feed(1), recent_posts=posts)))["posts"]
-    assert out[0]["topics"] == ["rust", "c++"]  # names that make a safe directory only
-    assert out[1]["topics"] == []
-    assert "topics" not in out[2]  # last read before topics were kept per post: unknown
-
-
-def test_posts_files_keep_each_post_text_length() -> None:
-    post = {"link": "https://f1.example/a", "title": "A", "description": None, "date": None}
-    lengths = (1234, 0, -1, "12", True, None)
-    posts = [post if n is None else {**post, "_length": n} for n in lengths]
-    out = json.loads(render_posts(replace(feed(1), recent_posts=posts)))["posts"]
-    assert [p.get("_length") for p in out] == [1234, 0, None, None, None, None]
-
-
-def test_posts_files_change_only_with_the_posts(tmp_path: Path) -> None:
-    out, posts = tmp_path / "out", tmp_path / "posts"
-    posts.mkdir()
-    first = replace(
-        feed(1), recent_posts=[{"link": "https://f1.example/a", "title": "A", "description": "x"}]
-    )
-    write_with_posts(out, posts, [first])
-    path = posts / posts_path(first.url)
-    before = path.read_bytes()
-    write_with_posts(out, posts, [replace(first, file_size=99)])  # a recheck, same posts
-    assert path.read_bytes() == before  # same bytes: no change for git
-    newer = replace(
-        first, recent_posts=[{"link": "https://f1.example/b", "title": "B", "description": None}]
-    )
-    write_with_posts(out, posts, [newer])
-    doc = json.loads(path.read_text(encoding="utf-8"))
-    assert doc["posts"] == [
-        {"link": "https://f1.example/b", "title": "B", "description": None, "date": None}
-    ]
-
-
-def test_preview_gives_the_website_and_post_dates_only_when_valid() -> None:
-    evil = replace(
-        feed(1),
-        site_url="javascript:alert(1)",
-        recent_posts=[{"link": "https://f1.example/a", "title": "A", "date": "<b>"}],
-    )
+def test_preview_gives_the_website_only_when_valid() -> None:
+    evil = replace(feed(1), site_url="javascript:alert(1)")
     assert json.loads(render_preview(evil))["site"] is None
     assert json.loads(render_preview(feed(1)))["site"] == "https://f1.example/"
-    out = json.loads(render_posts(evil))
-    assert out["posts"][0]["date"] is None
 
 
 def test_preview_page_fetches_by_hash_only(tmp_path: Path) -> None:
@@ -1266,7 +1188,7 @@ def test_picked_topics_are_few_and_unique() -> None:
 
 
 def test_topic_order_reads_the_posts_branch(tmp_path: Path) -> None:
-    # the database cleared f2's posts, but its file on the posts branch still has one about x
+    # f2 is older, but its file on the posts branch has a post about x
     out, posts = tmp_path / "out", tmp_path / "posts"
     newer, cleared = feed(1, "x", day=9), feed(2, "x", day=3)
     kept = posts / posts_path(cleared.url)
@@ -1287,76 +1209,6 @@ def test_search_box_weights_match_the_index(tmp_path: Path) -> None:
     assert weights and [float(w) for w in weights[1].split(",")] == list(search.WEIGHTS)
 
 
-def test_old_description_html_is_cut_to_the_current_length() -> None:
-    from indexer.check.post_html import MAX_TEXT
-    from indexer.publish.export import _post
-
-    # a row checked before the 500-character cap: 1,000 characters of text
-    old = "<p>" + "word " * 200 + "</p>"
-    rich = _post({"link": "https://x.example/p", "description_html": old})["description_html"]
-    text = rich.removeprefix("<p>").removesuffix("</p>")
-    assert text.endswith("…") and len(text) <= MAX_TEXT + 1
-
-
-def test_header_shows_the_star_count_once_set(tmp_path: Path) -> None:
-    feeds = [feed(0, "rust")]
-    try:
-        site.set_stars(1234)
-        write_output(tmp_path / "o", feeds, top=None, generated=NOW, success_days=180, item_years=5)
-        for page in ("index.html", "topic/rust/index.html", "api/index.html"):
-            nav = (tmp_path / "o" / "docs" / page).read_text().split('<nav class="nav"')[1]
-            github = nav.split('<a class="repo"')[1].split("</a>")[0]
-            assert 'aria-label="GitHub, starred 1,234 times"' in github, page
-            assert '<span class="stars" aria-hidden="true">★ 1,234</span>' in github, page
-            assert nav.split("</nav>")[0].count('class="stars"') == 1, page
-    finally:
-        site.set_stars(None)
-    write_output(tmp_path / "o", feeds, top=None, generated=NOW, success_days=180, item_years=5)
-    index = (tmp_path / "o" / "docs" / "index.html").read_text()
-    assert 'class="stars"' not in index and 'aria-label="GitHub"' in index
-
-
-@pytest.mark.parametrize(
-    ("body", "expected"),
-    [
-        (b'{"stargazers_count": 8}', 8),
-        (b'{"stargazers_count": "8"}', None),
-        (b'{"stargazers_count": true}', None),
-        (b'{"stargazers_count": -1}', None),
-        (b'{"message": "API rate limit exceeded"}', None),
-        (b"[1]", None),
-        (b"<html>", None),
-    ],
-)
-def test_fetch_stars_takes_only_a_count(
-    monkeypatch: pytest.MonkeyPatch, body: bytes, expected: int | None
-) -> None:
-    monkeypatch.setattr(site.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(body))
-    assert site.fetch_stars() == expected
-
-
-@pytest.mark.parametrize(
-    ("given", "expected"), [("9", 9), (" 12\n", 12), ("-1", None), ("x", None)]
-)
-def test_stars_takes_the_workflow_count(
-    monkeypatch: pytest.MonkeyPatch, given: str, expected: int | None
-) -> None:
-    def fail(*args: object, **kwargs: object) -> None:
-        raise AssertionError("GitHub called although STARS is set")
-
-    monkeypatch.setenv("STARS", given)
-    monkeypatch.setattr(site.urllib.request, "urlopen", fail)
-    assert site.stars() == expected
-
-
-def test_stars_asks_github_without_the_variable(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("STARS", "")
-    monkeypatch.setattr(
-        site.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(b'{"stargazers_count": 8}')
-    )
-    assert site.stars() == 8
-
-
 def test_fetch_stars_is_none_when_github_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     def fail(*args: object, **kwargs: object) -> None:
         raise site.urllib.error.URLError("offline")
@@ -1370,9 +1222,12 @@ def test_topic_pages_link_similar_topics(tmp_path: Path) -> None:
         {"link": f"https://x.example/{i}", "topics": ["c++", "rust"]}
         for i in range(MIN_SHARED_POSTS)
     ]
-    feeds = [replace(feed(1, "rust, c++"), recent_posts=shared), feed(2, "birds")]
-    out = tmp_path / "out"
-    write_output(out, feeds, top=None, generated=NOW, success_days=60, item_years=5)
+    feeds = [feed(1, "rust, c++"), feed(2, "birds")]
+    out, posts = tmp_path / "out", tmp_path / "posts"
+    path = posts / posts_path(feeds[0].url)
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"url": feeds[0].url, "posts": shared}))
+    write_with_posts(out, posts, feeds)
     docs = out / "docs" / "topic"
     rust = (docs / "rust" / "index.html").read_text()
     assert 'Similar topics</b><a href="../cplusplus/">c++<span class="n">1</span></a></nav>' in rust

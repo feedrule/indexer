@@ -4,8 +4,7 @@ Smaller pipelines that keep the database in shape, fix mistakes, or run experime
 
 ## Cleanup
 
-`cleanup.yml` runs daily. It deletes old checks, keeping each feed's latest success, and clears the
-stored posts of older checks, which take most of the space. When the database grows past its size
+`cleanup.yml` runs daily. It deletes old checks, keeping each feed's latest success. When the database grows past its size
 limit, it opens a GitHub issue. That issue is the project's only alert, so don't ignore it.
 
 ## Removing feeds that shouldn't be there

@@ -32,6 +32,7 @@ from typing import Any
 from publicsuffixlist import PublicSuffixList
 
 from indexer.net.fetch import fetch_config
+from indexer.posts import url_hash
 from indexer.publish import site
 
 MIN_GROUP = 20  # Generators, By domain: a group is shown only with at least this many feeds
@@ -232,7 +233,7 @@ def _post_length(
         return None
     lengths = []
     for preview in previews:
-        digest = site.url_hash(preview["url"])
+        digest = url_hash(preview["url"])
         try:
             doc = json.loads((posts / digest[:2] / f"{digest}.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
