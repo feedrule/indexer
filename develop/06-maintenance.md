@@ -12,7 +12,7 @@ limit, it opens a GitHub issue. That issue is the project's only alert, so don't
 
 Add the URLs to `data/undo.txt` and push to `develop`: `undo.yml` deletes them from every table
 and reports what it found. A URL that is still in a source (a list in `data/sources.toml`,
-`data/submissions.txt`, or an accepted proposal) comes back with the next input load, so remove
+`data/submissions.txt` or `data/commoncrawl.txt`) comes back with the next input load, so remove
 it there too.
 
 ## Starting over

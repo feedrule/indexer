@@ -5,8 +5,6 @@
 # on their own. A source that fails is skipped and reported; the rest still load. The inputs
 # table only grows, so a broken or truncated upstream file removes nothing.
 #
-# The proposals source below is filled by `indexer proposals` through reviewed pull requests.
-#
 # To add a source, add a [[source]] block with an openly licensed list. Lists without a
 # license are not used (e.g. kilimchoi/engineering-blogs, peterc/engblogs).
 
@@ -19,32 +17,9 @@ ranking = [
     ["Apache-2.0"],
     ["CC-BY-4.0"],
     ["CC-BY-SA-4.0"],
-    # Feeds found in Common Crawl by `indexer proposals` (its terms of use, not an open
+    # Feeds found in Common Crawl (its terms of use, not an open
     # license). Last, so a curated list that has the same feed takes the credit.
     ["LicenseRef-CommonCrawl-ToU"],
-]
-
-[commoncrawl]
-# Common Crawl only (indexer proposals), not the lists below: a feed whose title contains one of
-# these as a whole word, or whose subtitle and newest posts contain 3 or more, (case ignored; "porn" matches "Porn Passwords" and
-# "porn-videos", not "pornography": list each form) is never proposed. Adult and sexual-violence
-# content found in old crawls, gambling spam (added 2026-11-17 after casino feeds in a sample),
-# warez and sponsored posts. Accents are ignored ("casino" matches "Casinò").
-exclude_keywords = [
-  "porn", "porno", "pornography", "pornstar", "pornstars", "xxx", "nsfw",
-  "spanking", "spanked", "otk", # added 2026-11-21 after a spanking site in a proposal
-  "sex", "sexy", "nude", "nudes", "nudity", "naked", "erotic", "erotica", "hentai",
-  "fetish", "fetishes", "bdsm", "milf", "milfs", "escort", "escorts", "camgirl", "camgirls",
-  "onlyfans", "anal", "blowjob", "handjob", "cumshot", "creampie", "pussy", "boobs", "tits",
-  "gangbang", "incest", "rape", "stripper", "strippers", "hookup", "hookups",
-  # gambling
-  "casino", "casinos", "online casino", "gambling", "betting", "sportsbook", "bookmaker",
-  "poker", "baccarat", "roulette", "blackjack", "slots", "slot online", "slot gacor", "gacor",
-  "judi", "judi online", "togel", "sbobet", "maxwin", "bettor", "bettors",
-  # pirated software and films (added 2026-11-21 after a warez feed)
-  "crack", "cracked", "keygen", "torrent", "torrents", "camrip", "yify", "activated", "serial key",
-  # sponsored posts (added 2026-11-21)
-  "collab", "sponsored", "#ad",
 ]
 
 [[source]]
@@ -173,14 +148,14 @@ urls = [
 ]
 
 [[source]]
-name = "proposals"
+name = "commoncrawl"
 license = "LicenseRef-CommonCrawl-ToU"
-format = "proposals" # YAML, one document per feed; only feeds with accept: true are loaded
-# Not a working link any more (the proposals are not published): it identifies these feeds in inputs.source.
+format = "lines"
+# Not a working link any more: it identifies these feeds in inputs.source, so it stays as it was.
 # The public list of the listed ones is feedrule-indexer.txt on the output branch.
 homepage = "https://github.com/feedrule/indexer/tree/proposals/data/proposals"
-notes = "Feeds from a ~5-year-old Common Crawl crawl that are still active, proposed by the proposals workflow and reviewed before they are added. Read from the proposal files, mounted as data/proposals/. The homepage is the inputs.source of the feeds loaded from here, so it stays as it was."
-files = ["proposals/*/*.yaml"] # relative to this file: proposals/<yyyymm>/<dd-HHMMSS>.yaml, one per run
+notes = "Feeds found in old Common Crawl crawls that are still active, each reviewed before it was added."
+files = ["commoncrawl.txt"] # relative to this file
 
 [[source]]
 name = "submissions"

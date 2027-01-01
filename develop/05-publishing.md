@@ -16,7 +16,7 @@ feeds only.
   `SPEC.md` describes them for developers and is copied into the output.
 - **The website** (`docs/`): the home page (largest topics, a search box, the sources), one page
   per topic, a preview page for any feed, a newsletter page (who runs a feed's email digest,
-  before feedrule.com's form), the proposal review page (for the reviewers: it needs a token), the statistics page, the API tutorial and
+  before feedrule.com's form), a review page (for the reviewers of new feeds: it needs a token), the statistics page, the API tutorial and
   the topic map.
 - **The search index** (`indexer search-index`, `docs/search/`): a static index, sharded into small
   JSON files, so the home page can search feeds without a backend.

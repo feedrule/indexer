@@ -6,15 +6,13 @@ why is in the [README](../README.md). These files explain how it works.
 
 ## How it fits together
 
-Four pipelines run in GitHub Actions:
+Three pipelines run in GitHub Actions:
 
-1. **Input** collects candidate feed URLs from curated lists, user submissions and accepted
-   proposals. See [Inputs](02-inputs.md).
-2. **Proposals** finds new candidates in an old Common Crawl and puts them up for review. See
-   [Proposals](03-proposals.md).
-3. **Check** fetches the candidates that have waited longest and records whether each is alive,
+1. **Input** collects candidate feed URLs from curated lists, user submissions and a
+   reviewed list of feeds [found in Common Crawl](03-proposals.md). See [Inputs](02-inputs.md).
+2. **Check** fetches the candidates that have waited longest and records whether each is alive,
    what it's about and what language it's in. See [Checking](04-checking.md).
-4. **Publish** turns the live feeds into a static website, data files and a search index. See
+3. **Publish** turns the live feeds into a static website, data files and a search index. See
    [Publishing](05-publishing.md).
 
 There is no server. The state is a Postgres database (Supabase) and a few git branches. A handful of
@@ -23,8 +21,7 @@ smaller pipelines clean up, undo mistakes and run experiments: see
 
 The rest of the documentation:
 
-- [Data model](07-data-model.md): the tables, how languages and topics are found, the proposal
-  filter
+- [Data model](07-data-model.md): the tables, how languages and topics are found
 - [Security model](08-security.md): how untrusted URLs and feeds are handled
 - [Development](09-development.md): code layout, tests and the schema
 
@@ -54,9 +51,6 @@ stops everything (add `-v` to delete the data).
 | what | command | compose service | workflow |
 | --- | --- | --- | --- |
 | load feed URLs from the sources | `indexer load-inputs data/sources.toml` | `input` | `input.yml` |
-| propose feeds from an old crawl | `indexer proposals` | `proposals` | `proposals.yml` |
-| review a proposal with a model | `indexer review-cycle FILE` | | |
-| train the proposal filter | `indexer train` | `train` | `train.yml` |
 | check the most outdated inputs | `indexer run --from-inputs` | `check` | `check.yml` |
 | write the site and data files | `indexer export` | `export` | `publish.yml` |
 | build the search index | `indexer search-index` | `search-index` | `publish.yml` |

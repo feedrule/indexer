@@ -2,7 +2,6 @@
 
 Commands, in pipeline order:
   load-inputs  load the feed URLs from the lists in data/sources.toml into the inputs table
-  proposals    propose feeds from a ~5-year-old Common Crawl crawl still active today
   run          check a URL file, or the most outdated inputs, and record one row per URL
   export       write the published lists (output/topic/<topic>/...) and website (output/docs/)
   stats        write the statistics page and stats.json into export's output
@@ -10,9 +9,6 @@ Commands, in pipeline order:
   drop-tables  delete every table of this project (all data); needs --yes
   topics       the topics of some text (no feed, no database): to try the topic model
   languages    the languages of some text (no feed, no database): to try the language model
-  train        train the proposal filter on the reviewed proposals (data/proposals/)
-  review       apply a model's review (prompts/review-proposals.md) to a proposal file
-  review-cycle Haiku reviews a proposal file, then Opus double-checks it; each pass pushed
   search-index build the sharded JSON search index from previews and posts (proof of concept)
 """
 
@@ -28,14 +24,10 @@ from indexer.cli import (
     export,
     languages,
     load_inputs,
-    proposals,
-    review,
-    review_cycle,
     run,
     search_index,
     stats,
     topics,
-    train,
     undo,
 )
 
@@ -54,7 +46,6 @@ class Command(Protocol):
 # In the order `indexer --help` lists them.
 COMMANDS: tuple[Command, ...] = (
     load_inputs,
-    proposals,
     run,
     export,
     stats,
@@ -62,9 +53,6 @@ COMMANDS: tuple[Command, ...] = (
     undo,
     drop_tables,
     topics,
-    train,
-    review,
-    review_cycle,
     languages,
     search_index,
 )

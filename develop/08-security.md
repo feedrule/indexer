@@ -20,7 +20,7 @@ rules, the feed parser and their tests. indexer:
   and ignores `Content-Type`;
 - runs 20 fetches at once by default (50 in check.yml), at most 2 per host; a failure never stops the run.
 
-Lists and Common Crawl files are downloaded through the same fetcher (with larger size limits).
+Lists are downloaded through the same fetcher (with a larger size limit).
 Text from feeds is escaped wherever it is published. The User-Agent is
 `Feedrule-Indexer/<version> (+https://github.com/feedrule/indexer)`: it names the project and links
 to it, so a site's operator can see who is polling and how to reach us.

@@ -5,7 +5,7 @@ The `inputs` table holds every feed URL to check, one row per URL. It only grows
 nothing.
 
 - `url`: the feed URL, in the form the checker validates (primary key)
-- `source`: where it was found: the list's URL, or the Common Crawl file
+- `source`: where it was found: the list's URL, or the Common Crawl file for some older rows
 - `source_license`: that list's license (an SPDX id)
 - `first_seen_at`: when the URL was first loaded
 - `last_checked_at`: when it was last checked; `null` means never
@@ -18,7 +18,7 @@ nothing.
 [[source]]
 name = "kagi-smallweb"
 license = "MIT"
-format = "lines"                    # or "opml", or "proposals" (the proposal YAML files)
+format = "lines"                    # or "opml"
 homepage = "https://github.com/kagisearch/smallweb"
 urls = ["https://raw.githubusercontent.com/kagisearch/smallweb/main/smallweb.txt"]
 ```
@@ -44,7 +44,7 @@ scheme, credential and port rules.
   migration. It never looks at posts: the same blog on two domains is not caught, and nothing
   already in the table is removed.
 - **Exclusions.** Feeds on the registrable domains in `data/excluded-domains.txt` (and their
-  subdomains) are never loaded, proposed or checked, not even from a URL file like
+  subdomains) are never loaded or checked, not even from a URL file like
   `data/recheck.txt`.
 - **Failures.** A source that fails (file gone, malformed) is skipped and reported, and the
   others still load. In GitHub Actions a skipped source is a warning annotation on the run; the

@@ -56,7 +56,6 @@ def test_atom_description() -> None:
     assert info.title == "A tiny blog"
     assert info.subtitle == "Short notes"
     assert info.item_texts == ("t",)
-    assert info.item_tags == ((),)  # the feed's own categories are not an item's
     assert info.icon == "https://a.example/favicon.ico"
     assert info.logo == "https://a.example/logo.svg"
     assert info.rights == "CC BY-SA"
@@ -124,34 +123,3 @@ def test_item_texts_capped_in_number_and_length() -> None:
     texts = parse_feed(f"<rss><channel>{items}</channel></rss>".encode()).item_texts
     assert len(texts) == MAX_TEXT_ITEMS and texts[0].startswith("0 ")
     assert all(len(t) <= MAX_ITEM_TEXT_LEN for t in texts)
-
-
-def test_item_tags_per_item_as_written() -> None:
-    body = b"""<rss xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
-      <item><title>A</title><category>Web Dev, CSS</category><dc:subject>css</dc:subject>
-        <category>  </category><category>CSS</category></item>
-      <item><title>B</title></item>
-    </channel></rss>"""
-    info = parse_feed(body)
-    assert info.item_tags == (("Web Dev", "CSS", "css"), ())  # split, trimmed, distinct as written
-    atom = b"""<feed xmlns="http://www.w3.org/2005/Atom">
-      <entry><title>t</title><category term="rust"/><category label="WebAssembly"/></entry>
-    </feed>"""
-    assert parse_feed(atom).item_tags == (("rust", "WebAssembly"),)
-
-
-def test_item_authors_names_only() -> None:
-    body = b"""<rss xmlns:dc="http://purl.org/dc/elements/1.1/"
-        xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel>
-      <item><title>A</title><author>noreply@blogger.com (Jo Bloggs)</author></item>
-      <item><title>B</title><dc:creator><![CDATA[ admin ]]></dc:creator></item>
-      <item><title>C</title><author>jo@example.org</author></item>
-      <item><title>D</title><itunes:author>The Show</itunes:author></item>
-      <item><title>E</title></item>
-    </channel></rss>"""
-    assert parse_feed(body).item_authors == ("Jo Bloggs", "admin", None, "The Show", None)
-    atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><author><name>Feed Owner</name></author>
-      <entry><title>t</title><author><name>Ann</name><email>a@x.org</email></author></entry>
-      <entry><title>u</title></entry>
-    </feed>"""
-    assert parse_feed(atom).item_authors == ("Ann", "Feed Owner")  # an entry inherits the feed's

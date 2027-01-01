@@ -68,11 +68,6 @@ def _english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) 
     return {i: t for (i, t), code in zip(recent.items(), codes, strict=True) if code == "en"}
 
 
-def english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> dict[int, str]:
-    """The texts of the English recent posts, by their position in `posts` (`_english_posts`)."""
-    return _english_posts(languages, posts)
-
-
 class SupportsFetch(Protocol):
     async def fetch(
         self, raw_url: str, headers: Mapping[str, str] | None = None
@@ -142,10 +137,7 @@ class CheckRow:
     rights: str | None = None
     license: str | None = None
     recent_posts: tuple[RecentPost, ...] = ()  # stored for a few days (cleanup)
-    item_texts: tuple[str, ...] = ()  # the newest posts' title and start: proposals, not stored
-    item_tags: tuple[tuple[str, ...], ...] = ()  # each of item_texts' categories: proposals only
-    item_authors: tuple[str | None, ...] = ()  # each of item_texts' author: proposals only
-    future_dated: bool = False  # some item dated in the future (ignored): proposals only
+    item_texts: tuple[str, ...] = ()  # the newest posts' title and start: not stored
     not_modified: bool = False  # a 304 to a conditional fetch: stored as http_status 304
     detail: str | None = None  # logged, not stored
 
@@ -217,9 +209,6 @@ async def check_one(
         row.subtitle = info.subtitle
         row.recent_posts = info.recent_posts
         row.item_texts = info.item_texts
-        row.item_tags = info.item_tags
-        row.item_authors = info.item_authors
-        row.future_dated = info.future_dated
         if languages is not None:
             per_post = await _cpu(_post_languages, languages, info.item_texts)
             labels = feed_languages(per_post)

@@ -99,7 +99,7 @@ def feed_key(url: str) -> str:
 
 class KnownFeeds:
     """The feeds we already have: the one answer to "is this feed in the list?" for the input
-    and proposals pipelines. A feed is known under its exact URL or another URL with the same
+    pipeline. A feed is known under its exact URL or another URL with the same
     feed_key()."""
 
     def __init__(self, urls: Iterable[str] = ()) -> None:

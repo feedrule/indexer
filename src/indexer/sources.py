@@ -2,14 +2,13 @@
 
 A source is a name, a license and one or more list files: `urls` (usually raw.githubusercontent.com
 URLs on a branch) and/or `files` (paths in this repository, relative to the config file, read from
-disk; a path may be a glob pattern like `survivors/*/*.yaml`), so each load reads the lists as they
+disk; a path may be a glob pattern like `lists/*.txt`), so each load reads the lists as they
 are today: nothing is pinned, and new feeds added upstream arrive on their own. A source that fails
 (file gone, malformed) is skipped and reported; the other sources still load. Since the inputs
 table is append-only, a broken or truncated upstream file adds nothing harmful and removes nothing.
 
 Files are downloaded with the same guarded fetcher as the health checks and parsed with
-defusedxml (OPML), as plain lines, or as proposal files (YAML, read with yaml.safe_load_all: only
-feeds marked `accept: true` count).
+defusedxml (OPML) or as plain lines.
 
 collect_inputs() turns the downloaded lists into rows for the `inputs` table: every valid URL
 (the same scheme, credential and port rules as a check), minus the excluded domains (the
@@ -30,7 +29,6 @@ from pathlib import Path
 from typing import Any, Literal
 from xml.etree.ElementTree import ParseError
 
-import yaml
 from defusedxml import DefusedXmlException
 from defusedxml import ElementTree as SafeET
 
@@ -39,11 +37,11 @@ from indexer.net.urls import KnownFeeds, drop_excluded, valid_urls
 
 type Fetch = Callable[[str], Awaitable[bytes]]
 _XML_URL_ATTR = re.compile(rb"""\bxmlUrl\s*=\s*(?:"([^"<]*)"|'([^'<]*)')""")
-Format = Literal["opml", "lines", "proposals"]
+Format = Literal["opml", "lines"]
 # Next to the config file: one registrable domain per line, `#` starts a comment. Feeds on these
-# domains and their subdomains are never loaded or proposed.
+# domains and their subdomains are never loaded.
 EXCLUDED_DOMAINS = "excluded-domains.txt"
-FORMATS: tuple[Format, ...] = ("opml", "lines", "proposals")
+FORMATS: tuple[Format, ...] = ("opml", "lines")
 
 
 # (source, where the list was found, feed URLs). "Where" is the file's URL, or for a file in
@@ -74,9 +72,6 @@ class SourcesConfig:
     base_dir: Path = Path()  # the config file's directory; `files` are relative to it
     # Registrable domains whose feeds are never loaded (EXCLUDED_DOMAINS).
     exclude_domains: frozenset[str] = frozenset()
-    # [commoncrawl] exclude_keywords: whole words (lower case) that keep proposals from proposing
-    # a feed with them in its title. Common Crawl only; the lists are not filtered.
-    commoncrawl_exclude_keywords: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True, slots=True)
@@ -140,12 +135,6 @@ def load_config(path: Path) -> SourcesConfig:
     tiers = _license_tiers(data.get("licenses"), path)
     if "exclude" in data:
         raise SourceError(f"{path}: [exclude] domains moved to {EXCLUDED_DOMAINS}")
-    commoncrawl = data.get("commoncrawl", {})
-    keywords = commoncrawl.get("exclude_keywords", []) if isinstance(commoncrawl, dict) else None
-    if not isinstance(keywords, list) or not all(
-        isinstance(k, str) and k.strip() for k in keywords
-    ):
-        raise SourceError(f"{path}: [commoncrawl] exclude_keywords must be a list of words")
     unranked = sorted({s.license for s in sources} - tiers.keys())
     if unranked:
         raise SourceError(f"{path}: licenses missing from [licenses] ranking: {unranked}")
@@ -154,7 +143,6 @@ def load_config(path: Path) -> SourcesConfig:
         tiers,
         path.parent,
         _excluded_domains(path.parent / EXCLUDED_DOMAINS),
-        frozenset(k.strip().lower() for k in keywords),
     )
 
 
@@ -179,10 +167,7 @@ def _excluded_domains(path: Path) -> frozenset[str]:
 
 
 def extract_urls(body: bytes, fmt: Format) -> list[str]:
-    """Feed URLs from one file: OPML xmlUrl attributes, one URL per line, or the accepted feeds
-    of a proposal file."""
-    if fmt == "proposals":
-        return [str(d["url"]) for d in proposal_documents(body) if d.get("accept") is True]
+    """Feed URLs from one file: OPML xmlUrl attributes, or one URL per line."""
     if fmt == "opml":
         try:
             root = SafeET.fromstring(body, forbid_dtd=True)
@@ -195,21 +180,6 @@ def extract_urls(body: bytes, fmt: Format) -> list[str]:
         return [u.strip() for el in root.iter("outline") if (u := el.get("xmlUrl"))]
     text = body.decode("utf-8", errors="replace")
     return [s for line in text.splitlines() if (s := line.strip()) and not s.startswith("#")]
-
-
-def proposal_documents(body: bytes) -> list[dict[str, Any]]:
-    """The feeds of a proposal file (data/survivors/, written by proposals/files.py): one
-    YAML document per feed, each a mapping with at least a `url`. Read with safe_load_all, which
-    builds only plain values (no tags, no objects). SourceError if it isn't such a file."""
-    try:
-        documents = list(yaml.safe_load_all(body.decode("utf-8", errors="replace")))
-    except yaml.YAMLError as exc:
-        raise SourceError(f"malformed proposal file: {exc}") from exc
-    feeds = [d for d in documents if d is not None]  # a comment-only header is no document
-    for d in feeds:
-        if not isinstance(d, dict) or not isinstance(d.get("url"), str):
-            raise SourceError("malformed proposal file: every feed needs a url")
-    return feeds
 
 
 async def download(config: SourcesConfig, fetch: Fetch) -> tuple[Downloaded, dict[str, str]]:

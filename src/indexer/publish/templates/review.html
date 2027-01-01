@@ -3,7 +3,8 @@
 <nav class="crumbs"><a href="../">All topics</a> / Review proposals</nav>
 <h1>Review proposals</h1>
 <form id="pick" class="rv-pick">
-<select id="open" aria-label="Proposal"><option value="">Type a GitHub token</option></select>
+<select id="open" aria-label="Proposal"><option value="">Type the repository and a token</option></select>
+<input id="repo" class="filter" type="text" placeholder="owner/repository" aria-label="GitHub repository of the proposals" autocomplete="off" autocapitalize="off" spellcheck="false">
 <input id="token" class="filter" type="password" placeholder="GitHub token" aria-label="GitHub token" autocomplete="off" spellcheck="false">
 <button id="forget" class="button ghost" type="button" hidden title="Remove the token saved in this browser">Forget token</button>
 </form>
@@ -50,8 +51,8 @@
 <script>
 // Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml):
 // from its proposals-<stamp> branch, else (merged) from the proposals branch,
-// read through GitHub's API with the token typed in the page. A token that lists the proposals is
-// kept in localStorage and filled in on the next visit (Forget token, or a 401, removes it). It is
+// read through GitHub's API with the repository and the token typed in the page. Once they list the
+// proposals, they are kept in localStorage and filled in on the next visit (Forget token, or a 401, removes it). It is
 // never in the URL, sent only to api.github.com (the page's CSP allows no other connection) and
 // never shown in a message. The file is untrusted text: it is parsed with
 // js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
@@ -71,22 +72,25 @@
 // The feeds are shown lowest score first; the download keeps the file's order.
 // Nothing else is stored.
 (() => {
-  const API = {{ proposals_api|tojson }}, REPO = {{ repo_url|tojson }};
   const STAMP = /^(\d{6})(\d{2})-(\d{6})$/, KEYS = ["accept", "learn", "reason"];
   const $ = (id) => document.getElementById(id);
   const status = $("status"), review = $("review"), page = $("feed"), stats = $("stats");
 
+  // The proposals' repository, typed in the page: owner/name.
+  const repo = () => $("repo").value.trim();
+  const REPO = /^[A-Za-z0-9-]{1,39}\/(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/;
   // GitHub tokens are letters, digits and underscores (ghp_..., github_pat_...).
   const token = () => $("token").value.trim();
   const TOKEN = /^[A-Za-z0-9_]{20,255}$/;
   // A request to the repository's API with the token (a GET, unless `body` is given: a PUT of it as
   // JSON); null and a message in the status line if the token is missing or malformed.
   const api = (path, accept, body) => {
+    if (!REPO.test(repo())) { status.textContent = "Type the proposals' repository first, as owner/name."; return null; }
     if (!token()) { status.textContent = "Type a GitHub token first."; return null; }
     if (!TOKEN.test(token())) { status.textContent = "That does not look like a GitHub token."; return null; }
     const headers = { Accept: accept, Authorization: `Bearer ${token()}` };
     if (body) headers["Content-Type"] = "application/json";
-    return fetch(API + path, {
+    return fetch(`https://api.github.com/repos/${repo()}/${path}`, {
       method: body ? "PUT" : "GET", headers, body: body ? JSON.stringify(body) : undefined,
       cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
     });
@@ -267,9 +271,9 @@
       page.append(el("h2", null, `End of the list: ${edits} feeds changed.`));
       const p = el("p", null, "Push it with the button above, or copy the file and paste it over the whole file on its ");
       const ed = el("a", null, "edit page");
-      ed.href = `${REPO}/edit/${file.branch}/${file.path}`;
+      ed.href = `https://github.com/${file.repo}/edit/${file.branch}/${file.path}`;
       const up = el("a", null, "upload it");
-      up.href = `${REPO}/upload/${file.branch}/${file.path.slice(0, file.path.lastIndexOf("/"))}`;
+      up.href = `https://github.com/${file.repo}/upload/${file.branch}/${file.path.slice(0, file.path.lastIndexOf("/"))}`;
       for (const a of [ed, up]) { a.rel = "noopener"; a.target = "_blank"; }
       p.append(ed, `, or download it and `, up, ` to the branch ${file.branch} (same name: it replaces`,
         " the file); then merge the branch as its summary says.");
@@ -455,6 +459,7 @@
   // Commit the file with the changes to its proposal branch (never to proposals: merged files are
   // not edited here), then read it back: the kept changes then match the file and drop out.
   const commitFile = async () => {
+    if (file && file.repo !== repo()) { status.textContent = `This proposal is from ${file.repo}: type that repository to push it.`; return; }
     if (!file) return;
     if (!file.branch.startsWith("proposals-")) {
       status.textContent = "A merged proposal is not committed from here: download the file instead.";
@@ -546,7 +551,7 @@
         return v;
       });
       label(feeds);
-      file = { stamp, branch, path, sha, header, pieces, feeds, values, shown: order(feeds) };
+      file = { stamp, repo: repo(), branch, path, sha, header, pieces, feeds, values, shown: order(feeds) };
       at = 0;
       history.replaceState(null, "", `?p=${stamp}`);
       $("open").value = stamp;
@@ -628,8 +633,10 @@
   };
   let listed = "";
   const list = async () => {
-    if (!token() || token() === listed) return;
-    listed = token();
+    const typed = `${repo()} ${token()}`;
+    if (!repo() || !token() || typed === listed) return;
+    listed = typed;
+    if (!file) status.textContent = "";
     const open = $("open");
     open.replaceChildren(option("Looking for proposals…"));
     try {
@@ -637,7 +644,7 @@
         api("git/matching-refs/heads/proposals-", "application/vnd.github+json"),
         api("git/trees/proposals?recursive=1", "application/vnd.github+json"),
       ];
-      if (!pending[0] || !pending[1]) { open.replaceChildren(option("Type a GitHub token")); return; }
+      if (!pending[0] || !pending[1]) { open.replaceChildren(option("Type the repository and a token")); return; }
       const [refs, tree] = await Promise.all(pending);
       if (refs.status === 401) forget();
       const bad = [refs, tree].find((r) => !r.ok);
@@ -647,6 +654,7 @@
         return;
       }
       localStorage.setItem(SAVED, token());
+      localStorage.setItem(SAVED_REPO, repo());
       $("forget").hidden = false;
       const newest = (a) => a.filter((s) => s && STAMP.test(s)).sort().reverse();
       const refList = await refs.json(), treeBody = await tree.json();
@@ -667,7 +675,7 @@
       status.textContent = `Could not list the proposals (${e.message}).`;
     }
   };
-  const SAVED = "review-token";
+  const SAVED = "review-token", SAVED_REPO = "review-repo";
   const forget = () => {
     localStorage.removeItem(SAVED);
     $("forget").hidden = true;
@@ -676,14 +684,16 @@
     forget();
     $("token").value = "";
     listed = "";
-    $("open").replaceChildren(option("Type a GitHub token"));
+    $("open").replaceChildren(option("Type the repository and a token"));
   });
   $("token").addEventListener("change", list);
+  $("repo").addEventListener("change", list);
+  $("repo").value = localStorage.getItem(SAVED_REPO) || "";
   $("token").value = localStorage.getItem(SAVED) || "";
-  if (token()) list();
+  if (repo() && token()) list();
   if (wanted) {
-    if (token()) load(wanted);
-    else status.textContent = "Type a GitHub token to load this proposal.";
+    if (repo() && token()) load(wanted);
+    else status.textContent = "Type the repository and a GitHub token to load this proposal.";
   }
 })();
 </script>

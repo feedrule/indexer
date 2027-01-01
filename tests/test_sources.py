@@ -15,7 +15,6 @@ from indexer.sources import (
     download,
     extract_urls,
     load_config,
-    proposal_documents,
     skip_known,
 )
 
@@ -210,35 +209,6 @@ def test_extract_lines() -> None:
     assert extract_urls(body, "lines") == ["https://a.example/feed", "https://b.example/rss"]
 
 
-def test_extract_proposals_reads_only_accepted_feeds() -> None:
-    body = (
-        b"# header\n---\nurl: https://a.example/feed\naccept: true\n"
-        b"---\nurl: https://b.example/rss\naccept: false\n"
-        b"---\nurl: https://c.example/rss\naccept: 'true'\n"  # a string, not a yes
-        b"---\nurl: https://d.example/rss\n"  # not reviewed
-    )
-    assert extract_urls(body, "proposals") == ["https://a.example/feed"]
-    assert [f["url"] for f in proposal_documents(body)][1:] == [
-        "https://b.example/rss",
-        "https://c.example/rss",
-        "https://d.example/rss",
-    ]
-
-
-@pytest.mark.parametrize(
-    "body",
-    [
-        b"---\nurl: [unclosed\n",
-        b"---\n- a list\n",
-        b"---\ntitle: no url\n",
-        b"---\nurl: !!python/object/apply:os.system [echo]\n",  # safe_load refuses tags
-    ],
-)
-def test_a_malformed_proposal_file_is_refused(body: bytes) -> None:
-    with pytest.raises(SourceError):
-        extract_urls(body, "proposals")
-
-
 # --- inputs ----------------------------------------------------------------------------------
 
 
@@ -283,16 +253,14 @@ def test_submissions_file_is_valid() -> None:
     assert source is config.sources[-1]  # listed last: other lists keep credit on ties
 
 
-def test_proposals_source_reads_the_proposals_branch() -> None:
-    """Accepted proposals load from the proposal files of a checkout of the proposals branch
-    (mounted as data/proposals/), only those with accept: true."""
+def test_commoncrawl_source_keeps_the_address_its_feeds_are_stored_under() -> None:
     config = load_config(REPO_CONFIG)
-    (source,) = [s for s in config.sources if s.name == "proposals"]
-    assert source.files == ("proposals/*/*.yaml",) and not source.urls
-    assert source.format == "proposals"
+    (source,) = [s for s in config.sources if s.name == "commoncrawl"]
+    assert source.files == ("commoncrawl.txt",) and not source.urls
     assert source.homepage == "https://github.com/feedrule/indexer/tree/proposals/data/proposals"
     assert source.license == "LicenseRef-CommonCrawl-ToU"
-    assert not (REPO_CONFIG.parent / "survivors").exists()  # moved to the proposals branch
+    urls = extract_urls((REPO_CONFIG.parent / "commoncrawl.txt").read_bytes(), "lines")
+    assert len(urls) > 2000 and valid_urls(urls)[1] == 0
 
 
 async def test_local_file_source(tmp_path: Path) -> None:
@@ -358,20 +326,6 @@ def test_collect_inputs_skips_excluded_domains() -> None:
     result = collect_inputs(config, [(a, raw("a"), PLATFORM_URLS + LOOKALIKES)])
     assert sorted(r.url for r in result.rows) == sorted(LOOKALIKES)
     assert result.excluded["a"] == 3 and result.found["a"] == 3
-
-
-def test_commoncrawl_exclude_keywords_loaded(tmp_path: Path) -> None:
-    text = GOOD.replace(
-        "[[source]]", '[commoncrawl]\nexclude_keywords = [" Porn "]\n\n[[source]]', 1
-    )
-    assert load_config(write(tmp_path, text)).commoncrawl_exclude_keywords == {"porn"}
-    bad = GOOD.replace("[[source]]", '[commoncrawl]\nexclude_keywords = "porn"\n\n[[source]]', 1)
-    with pytest.raises(SourceError, match="keywords"):
-        load_config(write(tmp_path, bad))
-
-
-def test_repo_config_excludes_adult_keywords() -> None:
-    assert {"porn", "rape", "fetish"} <= load_config(REPO_CONFIG).commoncrawl_exclude_keywords
 
 
 def test_exclude_domains_loaded(tmp_path: Path) -> None:

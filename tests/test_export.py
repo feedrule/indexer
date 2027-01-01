@@ -813,9 +813,11 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert '<script src="../js-yaml.min.js"></script>' in html
     assert (out / "docs" / "js-yaml.min.js").read_text().startswith("/*! js-yaml 4.1.0 ")
     assert "/^(\\d{6})(\\d{2})-(\\d{6})$/" in html  # the only parameter: a proposal's stamp
-    # the proposals, through the API, with the typed token
-    assert '"https://api.github.com/repos/feedrule/proposals/"' in html
-    assert '"https://github.com/feedrule/proposals"' in html  # its edit and upload pages
+    # the proposals, through the API, with the typed repository and token
+    assert "`https://api.github.com/repos/${repo()}/${path}`" in html
+    assert "if (!REPO.test(repo())) {" in html and 'id="repo" class="filter" type="text"' in html
+    assert "https://github.com/${file.repo}/edit/" in html
+    assert "if (file && file.repo !== repo()) {" in html  # pushed only where it came from
     assert '"git/matching-refs/heads/proposals-"' in html
     assert '"git/trees/proposals?recursive=1"' in html  # the merged ones, in the same list
     assert 'id="stamp"' not in html and 'type="submit"' not in html  # one drop-down, no Load
@@ -832,7 +834,7 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert "unsafe-inline" not in csp[1]
     scripts = re.findall(r"<script>(.*?)</script>", html, re.DOTALL)
     assert len(scripts) == 1
-    assert "raw.githubusercontent.com" not in scripts[0] and "feedrule/indexer" not in scripts[0]
+    assert "raw.githubusercontent.com" not in scripts[0] and "feedrule/" not in scripts[0]
     digest = base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode()
     assert f"'sha256-{digest}'" in csp[1]
     assert "Content-Security-Policy" not in (out / "docs" / "index.html").read_text()
@@ -867,15 +869,16 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     assert 'history.replaceState(null, "", `?p=${stamp}`);' in html
     assert 'get("rejected")' not in html and 'get("unsure")' not in html
     assert "innerHTML" not in html and "insertAdjacentHTML" not in html  # text only
-    # stored: the token, once it has listed the proposals (a 401 or Forget removes it), and per
-    # proposal the Seen marks and the changed boxes (Reset removes them)
+    # stored: the repository and the token, once they have listed the proposals (a 401 or Forget
+    # removes the token), and per proposal the Seen marks and the changed boxes (Reset removes them)
     assert (
-        html.count("localStorage.setItem(") == 2 and "localStorage.setItem(SAVED, token())" in html
+        html.count("localStorage.setItem(") == 3 and "localStorage.setItem(SAVED, token())" in html
     )
     assert (
         "localStorage.setItem(stored(file.stamp), JSON.stringify({ seen: [...seen], values }))"
         in html
     )
+    assert "localStorage.setItem(SAVED_REPO, repo())" in html
     assert "localStorage.removeItem(SAVED)" in html and "sessionStorage" not in html
     assert "localStorage.removeItem(stored(file.stamp))" in html
     # Seen: a checkbox and a filter (hidden at first); Next marks seen, unticking moves on

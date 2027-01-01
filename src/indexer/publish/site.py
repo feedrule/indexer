@@ -18,7 +18,7 @@ Links repeated for every feed (the feed, its site, the email digest) are rel="no
 preview, newsletter and report pages' scripts take only a 64-hex parameter, build the page with
 textContent (never HTML) and link only http(s) URLs. The review page does the same with the
 proposal file it loads (parsed with the vendored js-yaml, JS_YAML), and edits only the file's
-accept, learn and reason lines, as `proposals.review` does.
+accept, learn and reason lines.
 """
 
 from __future__ import annotations
@@ -73,11 +73,6 @@ GOOGLE_VERIFICATION = "googleb49cf20fcade157e.html"
 # js-yaml 4.1.0 (MIT), dist/js-yaml.min.js of the npm package, whose sha512 integrity was checked:
 # the review page parses proposal files with it. Pinned: replace the file to update it.
 JS_YAML = "js-yaml.min.js"
-# Where the proposals are: the review page reads its branches and files through the API
-# (+ git/matching-refs/..., contents/<path>?ref=<branch>) with a token the reviewer types, and
-# links its edit and upload pages.
-PROPOSALS_REPO = "https://github.com/feedrule/proposals"
-PROPOSALS_API = "https://api.github.com/repos/feedrule/proposals/"
 # The review page's Content-Security-Policy: it connects only to GitHub's API (where the token
 # goes), loads only its own files, and runs only its own scripts (the inline one by its hash).
 REVIEW_CSP = (
@@ -189,8 +184,8 @@ def source_of(url: str | None) -> Source | None:
     """The entry of SOURCES an inputs.source URL belongs to: the first whose path (else name,
     without a trailing slash) is in the URL's path. That matches a list's raw file URLs
     (raw.githubusercontent.com/kagisearch/smallweb/...) and this repository's files under any
-    branch or old name (.../data/survivors.txt). Feeds loaded from data/survivors/ (the proposals
-    before they moved to the proposals branch) keep that source: they belong to data/proposals/.
+    branch or old name (.../data/survivors.txt). Feeds loaded from data/survivors/ (an older
+    home of these feeds) keep that source: they belong to data/proposals/.
     None if no entry matches."""
     path = urlsplit(url).path if url else ""
     for old, new in _OLD_NAMES.items():
@@ -456,11 +451,11 @@ def render_review_page(
     data_url: str,
     index_dates: Mapping[str, str] | None = None,
 ) -> str:
-    """The proposal review page (docs/review/index.html): with a GitHub token typed in the page,
-    its script lists the open proposals-* branches, loads one's file
+    """The proposal review page (docs/review/index.html): with the repository and a
+    GitHub token typed in the page, its script lists the open proposals-* branches, loads one's file
     through the API (or a merged one from the proposals branch), shows one feed at a time to
     accept, reject (no reason: a reject drops any reason line) or mark unsure, and downloads the
-    file with those decisions. Only the token is stored, in the browser, once it works. Its CSP
+    file with those decisions. Only these two are stored, in the browser, once they work. Its CSP
     allows connections to api.github.com only, and its inline script by hash. noindex and not in
     the sitemap."""
     html = _env.get_template("review.html").render(
@@ -472,8 +467,6 @@ def render_review_page(
         generated=generated,
         index_dates=index_dates,
         data_url=data_url,
-        proposals_api=PROPOSALS_API,
-        repo_url=PROPOSALS_REPO,
         js_yaml=JS_YAML,
         noindex=True,
         csp=_CSP_SLOT,
@@ -680,9 +673,8 @@ SOURCES = (
            "https://github.com/matthiasjost/dotnet-creators-opml",
            "MIT", "https://github.com/matthiasjost/dotnet-creators-opml/blob/main/LICENSE",
            ".NET blogs", ""),
-    # The proposal files are not published: the name links to the public list of the
-    # accepted proposals that are listed (PROPOSALS_LIST, written by export), the rest to how
-    # proposals work.
+    # The name links to the public list of those that are listed (PROPOSALS_LIST, written by
+    # export), the rest to how they were found.
     # The list is this project's work (found in Common Crawl, reviewed by hand): CC BY 4.0, so
     # reuse credits it. Shown here only: sources.toml keeps the Common Crawl terms for ranking.
     Source("Feedrule Indexer", f"{REPO}/blob/output/{PROPOSALS_LIST}",

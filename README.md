@@ -54,8 +54,8 @@ feed is alive, not that anyone vouches for its content.
 ## Where the feeds come from
 
 Our feeds come from the curated lists shown on the
-[home page](https://feedrule.github.io/indexer/#sources) and from our semi-automated proposal
-process. Read more about that process
+[home page](https://feedrule.github.io/indexer/#sources) and from old Common Crawl
+crawls, where we look for feeds that are still active today. Read more about that
 [here](develop/03-proposals.md).
 
 ## Add a feed

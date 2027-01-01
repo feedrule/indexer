@@ -12,16 +12,13 @@ import feedrule_rss_client
 from feedrule_rss_client import Item, clean_url
 
 from indexer.check.post_html import description_html
-from indexer.check.post_links import post_links
 from indexer.search import word_counts
 
 MAX_TEXT_LEN = 200
 MAX_SUBTITLE_LEN = 500
 MAX_TEXT_ITEMS = 30  # items whose text is kept for language detection (first in the feed)
 MAX_ITEM_TEXT_LEN = 300  # title and the start of the description, per item
-MAX_ITEM_TAGS = 50  # categories kept per item (topics ignore an item with more than a few)
-MAX_TAG_LEN = 100
-MAX_RECENT_POSTS = 3  # the most recent items, for reviewing proposals (not stored)
+MAX_RECENT_POSTS = 3  # the most recent items
 MAX_POST_LINK_LEN = 600
 MAX_POST_DESCRIPTION_LEN = 1000  # read per post, for the topics and the search words
 # Stored and published per post: a preview, not a copy. At most a third of the post's text in the
@@ -32,23 +29,18 @@ MAX_INT32 = 2**31 - 1  # the ttl column
 # An item dated further ahead than this (time zones, clocks) has a made-up date: a "pinned" post
 # dated 2099 or 9999, a theme's default, a typo. Such dates are ignored: the feed's last item date
 # and each post's date come from the real ones, so a pinned post can neither keep a dead feed
-# listed nor put it first. The feed is only flagged (FeedInfo.future_dated), never penalised.
+# listed nor put it first. The feed is never penalised.
 FUTURE_MARGIN = timedelta(days=1)
 
 
 class RecentPost(NamedTuple):
-    """One of a feed's most recent items, shown to reviewers of proposals. Untrusted text: the
+    """One of a feed's most recent items, as published. Untrusted text: the
     link is as written in the feed (not resolved or validated) and never fetched."""
 
     link: str
     title: str | None
     description: str | None
     date: str | None = None  # the item's newest date (published or updated), YYYY-MM-DD in UTC
-    # Not stored (STORED_POST_FIELDS): the other sites its HTML links to (registrable domains,
-    # with counts, most linked first) and whether it has affiliate or sponsored links
-    # (`post_links`). Untrusted, never fetched.
-    links: tuple[tuple[str, int], ...] = ()
-    sponsored: bool = False
     # Its topics (`indexer.text.topics`), set by the check: empty if it has none or is not
     # English, None if topics were not assigned. Stored, unless None.
     topics: tuple[str, ...] | None = None
@@ -147,15 +139,6 @@ class FeedInfo:
     # Plain text (title and the start of the description) of the first MAX_TEXT_ITEMS items, for
     # language detection: untrusted, never stored.
     item_texts: tuple[str, ...] = ()
-    # The categories of each of item_texts' items, as written (split on commas, trimmed, capped):
-    # untrusted, never stored; only used as evidence for topics.
-    item_tags: tuple[tuple[str, ...], ...] = ()
-    # The author of each of item_texts' items (`_item_author`: a name, never an email address),
-    # or None: untrusted, never stored; shown to reviewers of proposals.
-    item_authors: tuple[str | None, ...] = ()
-    # Some item is dated more than FUTURE_MARGIN ahead (that date is ignored): shown to reviewers
-    # of proposals, never stored.
-    future_dated: bool = False
     # The oldest item date not in the future, like last_item_date: stored, used by nothing yet.
     oldest_item_date: datetime | None = None
 
@@ -168,15 +151,12 @@ def parse_feed(
     ignored."""
     feed = feedrule_rss_client.parse_feed(body, base_url)
     latest = (now or datetime.now(UTC)) + FUTURE_MARGIN
-    dates = [d for item in feed.items for d in item.dates]
-    past = [d for d in dates if d <= latest]
-    texts = [(text, item) for item in feed.items[:MAX_TEXT_ITEMS] if (text := _item_text(item))]
+    dates = [d for item in feed.items for d in item.dates if d <= latest]
     return FeedInfo(
         kind=feed.kind,
         item_count=len(feed.items),
-        last_item_date=max(past, default=None),
-        oldest_item_date=min(past, default=None),
-        future_dated=len(past) < len(dates),
+        last_item_date=max(dates, default=None),
+        oldest_item_date=min(dates, default=None),
         ttl=feed.ttl if feed.ttl is not None and feed.ttl <= MAX_INT32 else None,
         generator=_cap(feed.generator),
         site_url=feed.site_url,
@@ -190,9 +170,7 @@ def parse_feed(
         logo=feed.logo,
         rights=_cap(feed.rights),
         license=feed.license,
-        item_texts=tuple(text for text, _item in texts),
-        item_tags=tuple(_item_tags(item) for _text, item in texts),
-        item_authors=tuple(_cap(item.author, MAX_TAG_LEN) for _text, item in texts),
+        item_texts=tuple(filter(None, map(_item_text, feed.items[:MAX_TEXT_ITEMS]))),
     )
 
 
@@ -233,24 +211,16 @@ def _recent_post(item: Item, link: str, when: datetime | None) -> RecentPost:
     """`when`: its newest date, kept as a day in UTC."""
     content, base = item.content, clean_url(link)
     length = len(content.text) if content else None
-    links = post_links([c.html for c in item.contents], base)
     return RecentPost(
         link,
         _cap(item.title),
         content.text[:MAX_POST_DESCRIPTION_LEN] if content else None,
         when.astimezone(UTC).date().isoformat() if when else None,
-        links.sites,
-        links.sponsored,
         description_html=(
             description_html(content.html, base, excerpt_len(length)) if content else None
         ),
         length=length,
     )
-
-
-def _item_tags(item: Item) -> tuple[str, ...]:
-    """Its categories, each capped at MAX_TAG_LEN; at most MAX_ITEM_TAGS, in order, distinct."""
-    return tuple(dict.fromkeys(c[:MAX_TAG_LEN] for c in item.categories))[:MAX_ITEM_TAGS]
 
 
 def _item_text(item: Item) -> str:

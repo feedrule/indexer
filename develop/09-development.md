@@ -14,7 +14,6 @@ Source layout (`src/indexer/`):
 - `sources.py`: data/sources.toml and loading the lists into inputs
 - `net/`: `fetch.py` (our User-Agent and fetch settings), `urls.py` (URL files, duplicates), `domains.py`. The guarded fetcher and the feed parser are a library, [feedrule-rss-client](https://github.com/feedrule/rss-client): a fix there is a new release, then its new URL in `pyproject.toml` and `uv lock`
 - `check/`: `runner.py` (one check per URL), `feed.py` (what is kept of a feed the library read)
-- `proposals/`: `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`, `<meta>` and `<script>` elements and the links of each HTML page in a WAT file; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (ordering proposals by the trained model's score), `training.py` (training that model on reviewed proposals), `review.py` (a model's review of a proposal file), `cycle.py` (`review-cycle`: Haiku, then Opus, each pass committed and pushed)
 - `text/`: models on plain text: `topics.py`, `language.py` (fastText), `embeddings.py` (MiniLM), `clusters.py` (reading the kept clusters)
 
 ```sh

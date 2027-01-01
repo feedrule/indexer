@@ -126,7 +126,7 @@ async def test_topics_come_from_the_english_items_only() -> None:
     (plain,) = await run_checks(urls, OneFeedFetcher())
     assert plain.language is None and plain.topics is None  # no language model: neither runs
     assert [p.topics for p in plain.recent_posts] == [None] * 3  # not assigned: unknown
-    assert plain.item_texts[0].startswith("Rust tips.")  # kept on the row for proposals
+    assert plain.item_texts[0].startswith("Rust tips.")
 
 
 async def test_no_english_items_no_topics() -> None:

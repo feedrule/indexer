@@ -5,9 +5,7 @@ The state lives in:
 - **Postgres** (Supabase in production, the compose `postgres` service locally): the feeds we
   know about and the results of checking them.
 - **The `output` and `posts` branches**: what is published (see [Publishing](05-publishing.md)).
-- **The `binaries` branch**: the trained proposal filter.
 - **The `clusters` branch**: the sentence clusters kept by hand, which give feeds their topics.
-- **The proposals**: the reviewed candidates, not published (see [Proposals](03-proposals.md)).
 
 Liquibase owns the schema (`src/indexer/db/liquibase/changelog/`), and `src/indexer/db/models.py`
 mirrors it as dataclasses. Look there for the exact columns.
@@ -67,24 +65,3 @@ docker compose run --rm --no-deps check topics --sentences \
   "Salted Vanilla Fig Jam. A sweet and salty jam..." "How to Can Frozen Fruit. ..."
 docker compose run --rm --no-deps check languages "Ein Beitrag auf Deutsch." "A post in English."
 ```
-
-## Proposal filter
-
-The `score` on each proposed feed comes from a small text classifier (TF-IDF and logistic
-regression, in numpy) trained on past review decisions.
-
-- **Training data**: every proposal file on the `proposals` branch, since a file only gets there
-  once it is reviewed. `data/proposals/training.toml` names the few to leave out. Each feed in
-  them is an example, accepted or rejected, unless marked `learn: false`. The model sees the same
-  text the reviewer saw.
-- **Training** is its own workflow, `train.yml`, started by hand after merging reviews. It stores
-  the model on the `binaries` branch, where the proposals workflow picks it up. If reviews were
-  merged since, the old model is still used and a warning says to retrain.
-- **Measuring**: `scripts/proposal_auc.py FILE` gives the AUC of the scores against the review
-  decisions. The scores were written before the review, so it is an honest held-out measure.
-
-The score only orders the proposals, best first. It never drops a feed, because a feed it dropped
-would never be reviewed, and its mistakes could never be measured.
-
-Locally: `docker compose run --rm train` (after `mkdir -p data/models`), or fetch a trained model
-with `git checkout origin/binaries -- data/models`.
