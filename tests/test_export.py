@@ -895,7 +895,7 @@ def test_review_page_loads_proposals_and_shows_text_only(tmp_path: Path) -> None
     # links to the site in its crawl's year in the Wayback Machine, and to a search for its name
     assert 'https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}' in html
     assert "https://duckduckgo.com/?q=${encodeURIComponent(" in html
-    assert "Penalties: " in html and "posts in the feed" in html
+    assert "Penalties: " not in html and "posts in the feed" in html
     assert "feed.topics" not in html and "post.topics" in html  # each post's, not the feed's
     assert "review" not in (out / "docs" / "sitemap.xml").read_text()
 

@@ -30,7 +30,6 @@ reviewer needs:
     topics:
       - budgeting
       - children
-    penalties: 2
     found_in: https://data.commoncrawl.org/crawl-data/CC-MAIN-2021-49/.../...warc.wat.gz
     recent_posts:
       - link: https://missfrugalmommy.com/ten-ways/
@@ -61,10 +60,8 @@ characters, for reading on a phone.
 
 `topics` are the labels the check pipeline would give the feed (from its English recent posts and
 the kept clusters, `indexer.text.topics`), its posts' put together; each post's own are in its
-`topics` (left out when it has none: no match, or not English), and `penalties` counts its
-sentences that fall in a cluster marked `action: penalty` (promotional, SEO, press-release and
-organisation-news text).
-Both are recorded to be measured against reviewed proposals later: the reviewing model is not
+`topics` (left out when it has none: no match, or not English).
+They are recorded to be measured against reviewed proposals later: the reviewing model is not
 shown them (`review.REVIEWER_FIELDS`) and the proposal score doesn't read them.
 
 A reviewer sets `accept: true` on each feed they want (optionally `reason: <reason>` on a
@@ -186,8 +183,6 @@ def _entry(s: Proposal) -> dict[str, Any]:
             entry["authors"] = authors
     if s.topics is not None:
         entry["topics"] = [_one_line(t, 50) for t in s.topics]
-    if s.penalties is not None:
-        entry["penalties"] = s.penalties
     entry["found_in"] = s.wat_url
     posts = []
     for post in s.recent_posts:

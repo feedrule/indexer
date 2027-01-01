@@ -22,18 +22,12 @@ nor the authors' tags. Agreed 2026-12-15 on 80 random English feeds (237 posts):
 the topics right, 82% of the posts and every feed with a topic; the former feed rule (a label in
 2 of the 3 posts) gave about 90% right but topics to 39% of the feeds.
 
-`TopicModel.assess` also counts a feed's penalties for proposals: its distinct sentences whose
-nearest kept cluster is marked `action: {name: penalty}` and within that cluster's match
-similarity (no context rule, filler clusters included). Recorded only, to be measured against
-reviewed proposals; nothing uses it yet.
-
 The centres only make sense for the MiniLM that built them: changing the model means
 clustering again (see the Dockerfile).
 """
 
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -54,47 +48,31 @@ def sentences(text: str) -> list[str]:
     return parts[:1] + [p for p in parts[1:] if len(p.split()) >= MIN_WORDS]
 
 
-@dataclass(frozen=True, slots=True)
-class Assessment:
-    """Each post's topics (as `post_topics`), and the feed's penalty sentences."""
-
-    post_topics: list[list[str]]
-    penalties: int
-
-
-def assess(texts: Sequence[str], embed: Embed, kept: Known) -> Assessment:
-    """Each post's topics (one text per post) and the feed's penalties. All the sentences and
-    posts are embedded in one call."""
+def post_topics(texts: Sequence[str], embed: Embed, kept: Known) -> list[list[str]]:
+    """Each post's topics (one text per post), most sentences first, at most TOP each. All the
+    sentences and posts are embedded in one call."""
     split = [sentences(text) for text in texts]
     whole = [" ".join(text.split()) for text in texts]
     flat = [s for parts in split for s in parts]
     if not flat:
-        return Assessment([[] for _ in texts], 0)
+        return [[] for _ in texts]
     similarity = embed_all(flat + whole, embed) @ kept.centres.T
     sentence_rows, post_rows = similarity[: len(flat)], similarity[len(flat) :]
     out: list[list[str]] = []
-    penalized: set[str] = set()
     start = 0
     for parts, post in zip(split, post_rows, strict=True):
         context = {kept.labels[j] for j in np.argsort(-post, kind="stable")[:CONTEXT]}
         counts: Counter[str] = Counter()  # in order of first appearance, for ties
-        for sentence, row in zip(parts, sentence_rows[start : start + len(parts)], strict=True):
+        for row in sentence_rows[start : start + len(parts)]:
             j = int(np.argmax(row))
             if row[j] < kept.match[j]:
                 continue
-            if kept.ids[j] in kept.penalty:
-                penalized.add(sentence)
             label = kept.labels[j]
             if not label.startswith(FILLER) and label in context:
                 counts[label] += 1
         start += len(parts)
         out.append(sorted(counts, key=lambda label: -counts[label])[:TOP])  # stable for ties
-    return Assessment(out, len(penalized))
-
-
-def post_topics(texts: Sequence[str], embed: Embed, kept: Known) -> list[list[str]]:
-    """Each post's topics (one text per post), most sentences first, at most TOP each."""
-    return assess(texts, embed, kept).post_topics
+    return out
 
 
 def feed_topics(texts: Sequence[str], embed: Embed, kept: Known) -> list[str]:
@@ -131,12 +109,6 @@ class TopicModel:
     def topics(self, texts: Sequence[str]) -> list[str]:
         """The feed's topics from its English posts' texts: each post's, in order, each once."""
         return feed_topics(texts, self.embed, self.kept)
-
-    def assess(self, texts: Sequence[str]) -> tuple[list[list[str]], int]:
-        """Each post's topics (as `post_topics`) and the feed's penalties, from one embedding
-        pass."""
-        found = assess(texts, self.embed, self.kept)
-        return found.post_topics, found.penalties
 
 
 def nearest_labels(texts: Sequence[str], embed: Embed, kept: Known) -> list[tuple[str, str]]:

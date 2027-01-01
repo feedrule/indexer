@@ -4,7 +4,6 @@ $INDEXER_MINILM_MODEL and $INDEXER_MINILM_TOKENIZER (`model_paths`). The kept cl
 only make sense for this model: changing it means clustering again.
 """
 
-import hashlib
 import os
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -16,17 +15,12 @@ MODEL_ENV = "INDEXER_MINILM_MODEL"  # the Docker image sets both
 TOKENIZER_ENV = "INDEXER_MINILM_TOKENIZER"
 DEFAULT_MODEL = Path("/opt/minilm.onnx")
 DEFAULT_TOKENIZER = Path("/opt/minilm-tokenizer.json")
-MODEL_NAME = "Xenova/all-MiniLM-L6-v2 (quantized)"
 MAX_TOKENS = 128  # per text (an item's text is up to 300 characters, about 70 tokens)
 BATCH = 256  # texts embedded at a time
 
 Vectors = npt.NDArray[np.float32]
 # Texts -> one unit-length row per text.
 Embed = Callable[[Sequence[str]], Vectors]
-
-
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def model_paths(model: Path | None, tokenizer: Path | None) -> tuple[Path, Path]:

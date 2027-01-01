@@ -965,7 +965,7 @@ def _one_file(feeds: int) -> Fetch:
     return fetch
 
 
-def test_with_topics_assesses_each_proposal_from_its_recent_posts() -> None:
+def test_with_topics_reads_each_proposal_from_its_recent_posts() -> None:
     post = RecentPost("https://a.example/1", "Rust tips", "Async rust.", "2026-11-12")
     other = RecentPost("https://a.example/2", "Le C", "En français.", "2026-11-11")
     third = RecentPost("https://a.example/3", "C and Rust", "Both.", "2026-11-10")
@@ -974,11 +974,11 @@ def test_with_topics_assesses_each_proposal_from_its_recent_posts() -> None:
     feeds = [Proposal("https://a.example/feed", "w", "A", "en", when, recent_posts=posts)]
     seen: list[tuple[RecentPost, ...]] = []
 
-    def assess(posts: Sequence[RecentPost]) -> tuple[list[list[str]], int]:
+    def post_topics(posts: Sequence[RecentPost]) -> list[list[str]]:
         seen.append(tuple(posts))
-        return [["rust"], [], ["c", "rust"]], 3
+        return [["rust"], [], ["c", "rust"]]
 
-    (out,) = with_topics(feeds, assess)
-    assert (out.topics, out.penalties) == (("rust", "c"), 3) and seen == [posts]
+    (out,) = with_topics(feeds, post_topics)
+    assert out.topics == ("rust", "c") and seen == [posts]
     assert [p.topics for p in out.recent_posts] == [("rust",), (), ("c", "rust")]
     assert feeds[0].topics is None and post.topics is None  # the input is left as it was

@@ -15,7 +15,7 @@ Source layout (`src/indexer/`):
 - `net/`: `fetch.py` (our User-Agent and fetch settings), `urls.py` (URL files, duplicates), `domains.py`. The guarded fetcher is a library, [feedrule-rss-client](https://github.com/feedrule/rss-client): a fix there is a new release, then its new URL in `pyproject.toml` and `uv lock`
 - `check/`: `runner.py` (one check per URL), `feed.py` (parsing RSS/Atom)
 - `proposals/`: `run.py` (the pipeline, steps 1–5), `wat.py` (reading Common Crawl: the `<link>`, `<meta>` and `<script>` elements and the links of each HTML page in a WAT file; imports nothing from indexer), `feed_links.py` (the URL rules before checking: `scan_wat`, `filter_page_links`), `filters.py` (the rules after checking), `files.py` (the data/proposals/ files, their OPML, the run summary for the summary file), `scoring.py` (ordering proposals by the trained model's score), `training.py` (training that model on reviewed proposals), `review.py` (a model's review of a proposal file), `cycle.py` (`review-cycle`: Haiku, then Opus, each pass committed and pushed)
-- `text/`: models on plain text: `topics.py`, `language.py` (fastText), `embeddings.py` (MiniLM), `clusters.py` (the sentence clusters)
+- `text/`: models on plain text: `topics.py`, `language.py` (fastText), `embeddings.py` (MiniLM), `clusters.py` (reading the kept clusters)
 
 ```sh
 uv run pytest            # no network needed: local test server and fake DNS

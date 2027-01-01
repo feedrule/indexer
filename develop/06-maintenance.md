@@ -22,30 +22,13 @@ tab and type `delete all tables` to confirm. The next workflow run recreates the
 the input job reloads the URLs from their sources. The check history, and any inputs that exist
 only in the database, are lost for good.
 
-## Clusters (experimental)
+## Clusters
 
-`clusters.yml` groups the sentences of recent posts into clusters. The clusters kept on the
-`clusters` branch give feeds their topics (see [Data model](07-data-model.md)). Each run pushes a new branch named after its start,
-`clusters-<yyyymmdd-HHMMSS>`, to the private repository feedrule/proposals (the `proposals`
-remote: its samples include rejected proposals' text), which holds `data/clusters/`: one folder per cluster (its
-`cluster.yaml` and centre), the run's description, and an index linking to each cluster.
-Each run clusters another random sample of sentences, and leaves out the clusters that one
-already kept on the `clusters` branch would match, as if their centre were a sentence: a run
-on an unchanged corpus proposes next to nothing, so what it does propose is worth a look. A
-cluster's nearest can be a kept one, so a near miss can be judged by hand.
+The kept clusters give feeds their topics (see [Data model](07-data-model.md)). They live on the
+public `clusters` branch: a folder per cluster, with its centre, its label and how close a sentence
+must be to get it. To change a label or that similarity, edit the cluster's `cluster.yaml` there.
+The branch is never force-pushed, so the edits keep their history.
 
-The `clusters` branch keeps the clusters chosen by hand, in feedrule/proposals too (its samples
-include rejected proposals' text). It is never force-pushed, so hand edits to a cluster (its
-label, or the similarity from which a sentence gets it) keep their history. Copy the folders
-worth keeping from a run's branch, then delete that branch:
-
-```sh
-git fetch proposals clusters-20261214-010643
-git switch clusters  # tracking proposals/clusters: git switch --track proposals/clusters
-git checkout FETCH_HEAD -- data/clusters/20261214-010643-0001-vibe-coding
-git commit -m "Clusters: vibe coding" && git push
-git push proposals --delete clusters-20261214-010643
-```
-
-A cluster's id is the run's start and a counter, so clusters from different runs never collide,
-but the same topic can come from two runs: keep it from one.
+New clusters are made in the private repository feedrule/proposals, from a sample of the listed
+feeds, because they come with sample sentences. Those worth keeping are copied here by hand, without
+the sentences; the steps are in that repository's README.

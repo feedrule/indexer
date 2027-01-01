@@ -152,14 +152,14 @@ async def run(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    def assess(posts: Sequence[RecentPost]) -> tuple[list[list[str]], int]:
-        # Each post's topics (none for a post that isn't English) and the feed's penalties.
+    def post_topics(posts: Sequence[RecentPost]) -> list[list[str]]:
+        # Each post's topics: none for a post that isn't English.
         english = english_posts(languages, posts)
-        found, penalties = topics.assess(list(english.values())) if english else ([], 0)
+        found = topics.post_topics(list(english.values())) if english else []
         by_post = dict(zip(english, found, strict=True))
-        return [by_post.get(i, []) for i in range(len(posts))], penalties
+        return [by_post.get(i, []) for i in range(len(posts))]
 
-    new = proposals_run.with_topics(result.rows, assess)
+    new = proposals_run.with_topics(result.rows, post_topics)
     steps = files.funnel(result, args.active_days)
     rejected = files.rejections(result)
     if new:

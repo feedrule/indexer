@@ -73,7 +73,6 @@ class Proposal:
     # From the English recent posts and the kept clusters (`with_topics`), for people only: to
     # measure later against reviewed proposals; the reviewing model and the score don't see them.
     topics: tuple[str, ...] | None = None  # as the check pipeline assigns them; None: not run
-    penalties: int | None = None  # sentences in clusters marked `action: penalty`
 
 
 @dataclass(slots=True)
@@ -246,21 +245,21 @@ def _judge(row: CheckRow, rules: Rules, result: ProposalsResult) -> Proposal | N
 
 def with_topics(
     proposals: Iterable[Proposal],
-    assess: Callable[[Sequence[RecentPost]], tuple[list[list[str]], int]],
+    post_topics: Callable[[Sequence[RecentPost]], list[list[str]]],
 ) -> list[Proposal]:
-    """The proposals with each recent post's topics, the feed's (its posts' put together, in
-    order, each once) and its penalties, as `assess` finds them (the CLI's: the English posts,
-    through `TopicModel.assess`; one list per post). Run on the proposals only, never on every
+    """The proposals with each recent post's topics and the feed's (its posts' put together, in
+    order, each once), as `post_topics` finds them (the CLI's: the English posts, through
+    `TopicModel.post_topics`; one list per post). Run on the proposals only, never on every
     checked feed: MiniLM is slow."""
     out = []
     for p in proposals:
-        per_post, penalties = assess(p.recent_posts)
+        per_post = post_topics(p.recent_posts)
         posts = tuple(
             post._replace(topics=tuple(ts))
             for post, ts in zip(p.recent_posts, per_post, strict=True)
         )
         topics = tuple(dict.fromkeys(t for ts in per_post for t in ts))
-        out.append(replace(p, recent_posts=posts, topics=topics, penalties=penalties))
+        out.append(replace(p, recent_posts=posts, topics=topics))
     return out
 
 

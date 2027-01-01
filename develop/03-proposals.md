@@ -95,7 +95,7 @@ merging reviews; see "Proposal filter" in [Data model](07-data-model.md).
 
 ```sh
 git remote add proposals git@github.com:feedrule/proposals.git && git fetch proposals
-git worktree add proposals proposals/proposals && git worktree add kept proposals/clusters
+git worktree add proposals proposals/proposals && git worktree add --detach kept origin/clusters
 mkdir -p output && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm proposals \
   proposals --report output/proposals.md
 ```
