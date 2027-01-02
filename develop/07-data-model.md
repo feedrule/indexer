@@ -39,8 +39,9 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
 
 - **Language**: fastText guesses the language of each recent post. A language becomes one of the
   feed's labels when enough posts are in it.
-- **Topics**: only for feeds with English posts, and only from their recent posts: the same text
-  the `posts` branch publishes, so a feed's topics can be checked against it. Each post's title
+- **Topics**: only for feeds with English posts, and only from their recent posts. The check reads
+  more of each post than the `posts` branch publishes, so a topic can come from text that isn't
+  in the published excerpt. Each post's title
   and sentences are embedded with MiniLM, and each sentence takes the label of the cluster
   it falls in (the `clusters` branch, see [Maintenance](06-maintenance.md)), if it is close
   enough to that cluster's centre. Filler clusters take the asides and boilerplate every blog

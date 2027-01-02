@@ -209,8 +209,8 @@ async def check_one(
             per_post = await _cpu(_post_languages, languages, info.item_texts)
             labels = feed_languages(per_post)
             row.language = ", ".join(labels) or None
-            # Topics come from the recent posts, the text the posts branch publishes, so they can
-            # be checked against it. The clusters and MiniLM are English: only English posts count.
+            # Topics come from the recent posts, from more of their text than the posts branch
+            # publishes. The clusters and MiniLM are English: only English posts count.
             if topics is not None:
                 english = await _cpu(_english_posts, languages, info.recent_posts)
                 found = await _cpu(topics.topics, list(english.values())) if english else []
