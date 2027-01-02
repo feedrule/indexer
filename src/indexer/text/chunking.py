@@ -1,4 +1,4 @@
-"""Chunking: a post's text as named groups of pieces, to be embedded (`embeddings`) and then
+"""Chunking: a post's text as named groups of pieces, to be embedded (`embedding`) and then
 given a role by name when the topics are voted (`voting`).
 
     chunk_post("Rust 2.0 is out. It is fast. Yes.")

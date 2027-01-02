@@ -11,7 +11,7 @@ from conftest import FIXTURES
 
 from indexer.text.chunking import MIN_WORDS, sentences
 from indexer.text.clusters import ClustersError, read_clusters
-from indexer.text.embeddings import embed_all
+from indexer.text.embedding import embed_all
 
 
 def write(directory: Path, name: str, centre: list[float], yaml: str) -> None:

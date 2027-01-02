@@ -4,7 +4,7 @@ on the clusters."""
 import argparse
 
 from indexer.cli.common import topic_model
-from indexer.text.topics import nearest_labels
+from indexer.text.topics import feed_topics
 
 NAME = "topics"
 HELP = (
@@ -26,9 +26,9 @@ async def run(args: argparse.Namespace) -> int:
     if (model := topic_model()) is None:
         return 2
     if args.sentences:
-        for sentence, label in nearest_labels(args.text, model.embed, model.clusters):
+        for sentence, label in model.sentence_labels(args.text):
             print(f"{label or '-'}\t{sentence}")
         print()
-    for topic in model.topics(args.text):
+    for topic in feed_topics(model.post_topics(args.text)):
         print(topic)
     return 0

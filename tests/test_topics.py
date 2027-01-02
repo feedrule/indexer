@@ -10,14 +10,12 @@ import yaml
 
 from indexer.text.chunking import sentences
 from indexer.text.clusters import Clusters, ClustersError, read_clusters
-from indexer.text.embeddings import Vectors
+from indexer.text.embedding import Vectors
 from indexer.text.topics import (
     CONTEXT,
     TOP,
     TopicModel,
     feed_topics,
-    nearest_labels,
-    post_topics,
 )
 
 AXES = ("rust", "python", "food", "music", "cars", "film", "art", "thanks")
@@ -47,6 +45,10 @@ def make_clusters(*clusters: tuple[str, str, float]) -> Clusters:
     )
 
 
+def model(clusters: Clusters) -> TopicModel:
+    return TopicModel(clusters, fake_embed)
+
+
 CLUSTERS = make_clusters(
     ("rust", "rust", 0.5),
     ("python", "python", 0.5),
@@ -71,20 +73,20 @@ def test_sentences_keep_the_title_and_the_longer_sentences() -> None:
 
 def test_each_post_gets_its_labels_most_sentences_first() -> None:
     texts = ["Rust tips. Rust is fast here. Python is slow here.", "Food post. Food again here."]
-    assert post_topics(texts, fake_embed, CLUSTERS) == [["rust", "python"], ["cooking"]]
+    assert model(CLUSTERS).post_topics(texts) == [["rust", "python"], ["cooking"]]
 
 
 def test_one_sentence_is_enough() -> None:
-    assert post_topics(["Rust post."], fake_embed, CLUSTERS) == [["rust"]]
+    assert model(CLUSTERS).post_topics(["Rust post."]) == [["rust"]]
 
 
 def test_the_feed_puts_its_posts_topics_together_each_once() -> None:
     texts = ["Rust tips. Python is slow here.", "Food post.", "Rust news. Music for us here."]
-    assert feed_topics(texts, fake_embed, CLUSTERS) == ["rust", "python", "cooking", "music"]
+    assert feed_topics(model(CLUSTERS).post_topics(texts)) == ["rust", "python", "cooking", "music"]
 
 
 def test_ties_keep_the_order_of_first_appearance() -> None:
-    assert post_topics(["Python one. Rust one here."], fake_embed, CLUSTERS) == [["python", "rust"]]
+    assert model(CLUSTERS).post_topics(["Python one. Rust one here."]) == [["python", "rust"]]
 
 
 def test_a_label_counts_only_if_the_whole_post_is_near_it() -> None:
@@ -98,41 +100,40 @@ def test_a_label_counts_only_if_the_whole_post_is_near_it() -> None:
     )
     text = "Rust here. Food is good. Food is great."
     # "Rust here." is nearest "rust" (1.0), but "rust" is not among the post's CONTEXT nearest
-    assert post_topics([text], fake_embed, clusters) == [["rust-food"]]
-    assert post_topics([text], fake_embed, make_clusters(("rust", "rust", 0.5))) == [["rust"]]
+    assert model(clusters).post_topics([text]) == [["rust-food"]]
+    assert model(make_clusters(("rust", "rust", 0.5))).post_topics([text]) == [["rust"]]
 
 
 def test_a_repeated_sentence_counts_in_each_post() -> None:
     texts = ["Food post here.", "Rust post. Food post here."]
-    assert post_topics(texts, fake_embed, CLUSTERS) == [["cooking"], ["rust", "cooking"]]
+    assert model(CLUSTERS).post_topics(texts) == [["cooking"], ["rust", "cooking"]]
 
 
 def test_fillers_are_never_topics() -> None:
     texts = ["Thanks all. Thanks for reading this.", "Thanks again. Many thanks to you."]
-    assert feed_topics(texts, fake_embed, CLUSTERS) == []
+    assert feed_topics(model(CLUSTERS).post_topics(texts)) == []
 
 
 def test_a_sentence_below_its_cluster_match_gets_no_label() -> None:
     strict = make_clusters(("rust", "rust", 0.9), ("python", "python", 0.5))
-    assert feed_topics(["Rust only."], fake_embed, strict) == ["rust"]  # 1.0 from rust's centre
+    # 1.0 from rust's centre
+    assert model(strict).post_topics(["Rust only."]) == [["rust"]]
     # 0.71 from both, rust's first: only the nearest counts, and it is < 0.9
-    assert feed_topics(["Rust and python."], fake_embed, strict) == []
+    assert model(strict).post_topics(["Rust and python."]) == [[]]
 
 
 def test_at_most_top_topics_per_post() -> None:
     text = ". ".join(f"{axis} is here" for axis in AXES[:7])
-    assert len(post_topics([text], fake_embed, CLUSTERS)[0]) == TOP == 3
+    assert len(model(CLUSTERS).post_topics([text])[0]) == TOP == 3
 
 
 def test_no_text_no_topics() -> None:
-    assert feed_topics([], fake_embed, CLUSTERS) == []
-    assert post_topics(["", "  "], fake_embed, CLUSTERS) == [[], []]
+    assert feed_topics(model(CLUSTERS).post_topics([])) == []
+    assert model(CLUSTERS).post_topics(["", "  "]) == [[], []]
 
 
-def test_nearest_labels_show_each_sentence() -> None:
-    assert nearest_labels(
-        ["Rust post. Nothing known here.", "Rust post."], fake_embed, CLUSTERS
-    ) == [
+def test_sentence_labels_show_each_sentence() -> None:
+    assert model(CLUSTERS).sentence_labels(["Rust post. Nothing known here.", "Rust post."]) == [
         ("Rust post.", "rust"),
         ("Nothing known here.", ""),
     ]
@@ -154,8 +155,8 @@ def test_the_model_reads_the_clusters_on_the_fly(
     found = read_clusters(tmp_path / "clusters")
     assert found.labels == ["rust", "filler-thanks"]
     monkeypatch.setattr("indexer.text.topics.load_embedder", lambda model, tokenizer: fake_embed)
-    model = TopicModel.load(tmp_path / "clusters", tmp_path / "m", tmp_path / "t")
+    loaded = TopicModel.load(tmp_path / "clusters", tmp_path / "m", tmp_path / "t")
     texts = ["Rust one. Thanks for reading.", "Rust two here."]
-    assert model.topics(texts) == ["rust"] and model.post_topics(texts) == [["rust"], ["rust"]]
+    assert loaded.post_topics(texts) == [["rust"], ["rust"]]
     with pytest.raises(ClustersError):
         TopicModel.load(tmp_path / "missing", tmp_path / "m", tmp_path / "t")

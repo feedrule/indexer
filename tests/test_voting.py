@@ -1,4 +1,4 @@
-"""Chunks, their vectors, and the vote (indexer.text.chunking, embeddings, voting) with made-up
+"""Chunks, their vectors, and the vote (indexer.text.chunking, embedding, voting) with made-up
 vectors: no MiniLM, no network."""
 
 from collections.abc import Sequence
@@ -8,7 +8,7 @@ import pytest
 
 from indexer.text.chunking import chunk_post
 from indexer.text.clusters import Clusters
-from indexer.text.embeddings import Vectors, embed_groups
+from indexer.text.embedding import Vectors, embed_groups
 from indexer.text.voting import Role, vote
 
 # One cluster per axis.

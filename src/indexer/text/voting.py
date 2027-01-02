@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from indexer.text.clusters import FILLER, Clusters
-from indexer.text.embeddings import Vectors
+from indexer.text.embedding import Vectors
 
 
 @dataclass(frozen=True)

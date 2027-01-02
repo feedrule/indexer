@@ -31,6 +31,7 @@ from indexer.errors import ErrorCode
 from indexer.net.domains import parent_domain_of
 from indexer.net.fetch import TOKEN
 from indexer.text.language import feed_languages
+from indexer.text.topics import feed_topics
 
 log = logging.getLogger(__name__)
 CPU_THREADS = min(4, os.cpu_count() or 1)
@@ -221,8 +222,7 @@ async def check_one(
                     post._replace(topics=tuple(by_post.get(i, ())))
                     for i, post in enumerate(info.recent_posts)
                 )
-                # The feed's: its posts' put together, in order, each once.
-                row.topics = ", ".join(dict.fromkeys(t for ts in found for t in ts)) or None
+                row.topics = ", ".join(feed_topics(found)) or None
         row.media_type = info.media_type
         row.icon = info.icon
         row.logo = info.logo
