@@ -1,0 +1,58 @@
+{
+  "url": "https://ilukes.com/feed.xml",
+  "posts": [
+    {
+      "link": "https://ilukes.com/blog/2026/kubernetes-probe-design-zh/",
+      "title": "如何设计 Kubernetes 的启动、就绪和存活探针",
+      "description": "结算服务用同一个健康接口检查数据库。数据库变慢时，所有 Pod 开始得到相同的失败结果。如果就绪和存活探针都用它，Service 会失去后端，kubelet 也会重启容器。新容器又会在同一次故障中建立一批数据库连接。设置探针前，先决定这个结果需要触发什么恢复动作。 分开判断三种状态 探针 应用要回答的问题 连续失败后的动作 启动 容器是否已初始化到可以开始常规检查？ kubelet 终止容器，后续遵循重启策略。 就绪 这个实例现在能否接收新请求？ 状态传播后，普通 Service…",
+      "date": "2026-12-25",
+      "topics": [],
+      "_words": "service kubelet pod http worker 后续遵循重启策略 的 终止容器 200 503 endpointslice publishnotreadyaddresses ready 不再选择未就绪的 也会重启容器 会失去后端 会有意暴露未就绪地址 何时更新 例如仅在 例如配置已经载入 依赖就绪来控流前 保持探针响应开销低 先决定这个结果需要触发什么恢复动作 分开判断三种状态 则应定义后端全部不可用时的行为 卡死时 另外两类探针才开始运行 只有单个副本的连接池坏了 可以把它从流量中摘除 可体现在就绪检查里 可让真正依赖数据库的请求在有限时间内返回错误 启动 启动完成后 启动探针可检查本地里程碑 启动探针首次成功后 和已经建立的连接有各自的生命周期 哪些预热必须在首个用户请求之前完成 在每个就绪探针中做深度检查可能会让仍可提供的功能一起消失 如果健康接口在独立线程里运行 如果就绪和存活探针都用它 如果数据库是共享依赖 存活 存活探针检查进程是否还能推进工作 它仍可能返回成功 定义每个端点检查什么 实际 容器是否已初始化到可以开始常规检查 就绪 就绪探针持续失败时容器可以继续运行 就绪状态仍会变化 并演练恢复 应核对这一设置 应用要回答的问题 开始得到相同的失败结果 慢初始化因此可以有独立的时间预算 所有 探针 探针可能把它视为成功响应 故障消失后可以重新就绪 数据库变慢时 新容器又会在同一次故障中建立一批数据库连接 普通 服务已初始化 条件未满足时返回 核对 检查可在成功时返回 每次容器启动时 状态传播后 状态和对应的 状态明确 用实际耗时设 直接请求目标接口 直连 结算服务用同一个健康接口检查数据库 而且部分请求不需要它 能推进任务时才更新的心跳 若服务每项操作都依赖数据库 若路径被重定向到登录页面 要同时考虑移除一个实例和移除所有实例的影响 观察 让 设置了 设置探针前 设计就绪探针时 路由与应用进程分别处理状态变化 这个实例现在能否接收新请求 这类服务可让健康接口读取廉价的进度信号 连续失败后的动作 重启是否有望恢复本地处理能力",
+      "_counts": {
+        "0": 5,
+        "1": 4,
+        "3": 2,
+        "8": 1
+      },
+      "_length": 2133,
+      "description_html": "<p>结算服务用同一个健康接口检查数据库。数据库变慢时，所有 Pod 开始得到相同的失败结果。如果就绪和存活探针都用它，Service 会失去后端，kubelet 也会重启容器。新容器又会在同一次故障中建立一批数据库连接。设置探针前，先决定这个结果需要触发什么恢复动作。</p> <h2>分开判断三种状态</h2> <table> <thead> <tr> <th>探针</th> <th>应用要回答的问题</th> <th>连续失败后的动作</th> </tr> </thead> <tbody> <tr> <td>启动</td> <td>容器是否已初始化到可以开始常规检查？</td> <td>kubelet 终止容器，后续遵循重启策略。</td> </tr> <tr> <td>就绪</td> <td>这个实例现在能否接收新请求？</td> <td>状态传播后，普通 Service 不再选择未就绪…</td></tr></tbody></table>"
+    },
+    {
+      "link": "https://ilukes.com/blog/2026/kubernetes-probe-design-en/",
+      "title": "Designing Kubernetes Startup, Readiness, and Liveness Probes",
+      "description": "A checkout service exposes one health endpoint that pings its database. When the database slows down, every Pod begins failing the same check. If that endpoint drives both readiness and liveness, the Service loses backends while kubelets restart…",
+      "date": "2026-12-25",
+      "topics": [
+        "kubernetes",
+        "containers"
+      ],
+      "_words": "the a restart service container database probe applicable containers endpoint follows for health its kubelet liveness new pod policy readiness same should startup terminates that this to action actually after an and application backends begins both change check checkout checks connections consequence correspond decisions down drives during each enough every exposes failing failure far fresh gates has if incident independently initialized instance is kubelets likely local loses make normal of one open ordinary other pings progress propagates question receive recovery repeated requests restore selecting slows stops then three through two unready until want when while you",
+      "_counts": {
+        "0": 17,
+        "1": 4,
+        "4": 3,
+        "7": 2,
+        "27": 1
+      },
+      "_length": 5252,
+      "description_html": "<p>A checkout service exposes one health endpoint that pings its database. When the database slows down, every Pod begins failing the same check. If that endpoint drives both readiness and liveness, the Service loses backends while kubelets restart cont…</p>"
+    },
+    {
+      "link": "https://ilukes.com/blog/2026/csv-import-validation-staging-zh/",
+      "title": "从逐行校验到事务提交的 CSV 导入",
+      "description": "一份库存文件里，商品编号是 000042 ，数量为零，备注里有逗号和换行。导入后应保留这些值。按行和逗号直接切分会多出行列，自动猜测字段类型又可能把编号改成 42 。接收文件前，应先约定文件格式、列规则和写入正式数据的条件。 规定输入格式 为每套模板约定编码和方言。这里接受 UTF-8 以及可选的开头字节顺序标记（BOM），使用逗号分隔、双引号包围字段。RFC 4180 描述了引号内的逗号、成对双引号和换行如何表示。Python 的 csv.reader…",
+      "date": "2026-12-22",
+      "topics": [],
+      "_words": "reader csv header record 8 ascii id import item note quantity source utf 000042 2 4180 42 at bom def dialect encoding ending enumerate excel expected f fields for if in inventory line location newline next none python r raise re rfc rows seen set sig start strict true try valueerror 一份库存文件里 为每套模板约定编码和方言 以及可选的开头字节顺序标记 使用逗号分隔 保留原有空白与换行 保留文本形式 先按字符串读取 公开准确的列名 再应用列规则 列规则和写入正式数据的条件 双引号包围字段 可以另提供模板或让用户明确选择 哪些空格或前导零属于原值 商品编号是 在解释记录之前就拒绝 备注允许为空 备注里有逗号和换行 导入后应保留这些值 小文件可能没有足够内容让程序可靠识别分隔符 并交给 并显示所需列名 应先约定文件格式 应告诉用户模板要求的编码 成对双引号和换行如何表示 打开文件时指定 按行和逗号直接切分会多出行列 换用其他数据源时 接收文件前 描述了引号内的逗号 数字 数字组成 数量为零 数量允许一到六个 有分号分隔需求时 校验后转成整数 每个商品在文件内只能出现一次 由解码器消费可选的起始标记 的 空数量无效 能把跨多行的字段读入同一条记录 自动猜测字段类型又可能把编号改成 表头与所选模板不匹配时 规定输入格式 解析器处理换行 这份库存快照要求编号由六个 这里接受 遇到解码错误时 零是有效库存 需要根据对应模板明确哪些字段能留空 顺序和样例文件",
+      "_counts": {
+        "0": 5,
+        "1": 4,
+        "2": 3,
+        "4": 2,
+        "13": 1
+      },
+      "_length": 2363,
+      "description_html": "<p>一份库存文件里，商品编号是 <code>000042</code>，数量为零，备注里有逗号和换行。导入后应保留这些值。按行和逗号直接切分会多出行列，自动猜测字段类型又可能把编号改成 <code>42</code>。接收文件前，应先约定文件格式、列规则和写入正式数据的条件。</p> <h2>规定输入格式</h2> <p>为每套模板约定编码和方言。这里接受 UTF-8 以及可选的开头字节顺序标记（BOM），使用逗号分隔、双引号包围字段。RFC 4180 描述了引号内的逗号、成对双引号和换行如何表示。Python 的 <code>csv.reader</code> 能把跨多行的字段读入同一条记录。打开文件时指…</p>"
+    }
+  ]
+}
