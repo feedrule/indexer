@@ -9,12 +9,12 @@ from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from pathlib import Path
 
 from feedrule_rss_client import FetchConfig, open_fetcher
+from feedrule_topic import ClustersError, TopicModel
 
 from indexer.db import DEFAULT_DATABASE_URL, Database
 from indexer.sources import SourceError, SourcesConfig, load_config
-from indexer.text.clusters import ClustersError
 from indexer.text.language import MODEL_ENV, LanguageModel
-from indexer.text.topics import CLUSTERS_DIR, TopicModel
+from indexer.text.topics import CLUSTERS_DIR, Post, load_topic_model
 
 type BodyFetch = Callable[..., Awaitable[bytes]]  # fetch(url, headers=None) -> body
 
@@ -69,10 +69,10 @@ def language_model() -> LanguageModel | None:
         return None
 
 
-def topic_model() -> TopicModel | None:
+def topic_model() -> TopicModel[Post] | None:
     """The topic model, or None after printing why it could not be loaded."""
     try:
-        return TopicModel.load()
+        return load_topic_model()
     except (OSError, ValueError, RuntimeError, ClustersError) as exc:
         print(
             f"error: cannot load the topic model or the clusters ({CLUSTERS_DIR}/): {exc}",

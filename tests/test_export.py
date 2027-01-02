@@ -15,6 +15,7 @@ import numpy as np
 import pytest
 import yaml
 from defusedxml import ElementTree as SafeET
+from feedrule_topic import Clusters
 
 from indexer.net.fetch import TOKEN
 from indexer.posts import posts_path, safe_href, topic_slug
@@ -46,7 +47,6 @@ from indexer.publish.site import (
     render_topic_page,
     source_counts,
 )
-from indexer.text.clusters import Clusters
 
 SITE = "https://s.example/feeds/"
 DATA = "https://d.example/out/"

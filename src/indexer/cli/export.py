@@ -5,6 +5,8 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from feedrule_topic import ClustersError, read_clusters
+
 from indexer.cli.common import add_database_url, database
 from indexer.publish import site
 from indexer.publish.export import (
@@ -14,7 +16,6 @@ from indexer.publish.export import (
     ExportError,
     write_output,
 )
-from indexer.text.clusters import ClustersError, read_clusters
 
 NAME = "export"
 HELP = "write the data files (output/topic/<topic>/...) and the website (output/docs/)"

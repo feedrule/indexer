@@ -1,1 +1,1 @@
-"""Reading plain text with models: MiniLM embeddings, topics and languages (fastText)."""
+"""Reading plain text with models: topics (feedrule-topic) and languages (fastText)."""

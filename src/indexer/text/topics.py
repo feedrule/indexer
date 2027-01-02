@@ -1,16 +1,13 @@
-"""The topics of a feed's posts: the labels of the sentence clusters their sentences fall in.
-Plain text only: no RSS parsing, no language detection, no database.
+"""The topics of a feed's posts, by the library feedrule-topic (github.com/feedrule/topics) with its
+functions for RSS: `feedrule_rss_chunking` and `feedrule_rss_voting`. Here are only where the
+clusters and MiniLM are, and the rule that puts a feed's posts together.
 
-    model = TopicModel.load()  # the clusters (a checkout of the clusters branch), MiniLM
-    posts = model.post_topics([Post("Async Rust", "Futures are..."), ...])  # -> [["rust"], ...]
-    feed_topics(posts)  # -> ["rust", ...]
+    model = load_topic_model()
+    posts = model.topics([{"title": "Async Rust", "description": "Futures are..."}, ...])
+    feed_topics(posts)  # [["rust"], ...] -> ["rust", ...]
 
-The caller passes English posts, as plain text (the checker: the feed's recent posts). Three steps,
-each in its own module: `chunking` cuts a post into named groups, `embedding` turns each piece into
-a vector (with `minilm`), and `voting` picks the topics, by rules it explains. This module is our
-recipe: which chunks, and what each group is for (ROLES). A feed's topics are its posts' put
-together, with no further rule. The feed's own title and subtitle are not used, nor the authors'
-tags.
+The caller passes English posts, as plain text (the checker: the feed's recent posts). The feed's
+own title and subtitle are not used, nor the authors' tags.
 
 Agreed 2026-12-15 on 80 random English feeds (237 posts): about 88% of the topics right, 82% of the
 posts and every feed with a topic; the former feed rule (a label in 2 of the 3 posts) gave about 90%
@@ -20,63 +17,30 @@ The centres only make sense for the MiniLM that built them: changing the model m
 clustering again (see the Dockerfile).
 """
 
-from collections.abc import Iterable, Sequence
+import os
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
-from indexer.text.chunking import Post, chunk_post
-from indexer.text.clusters import Clusters, read_clusters
-from indexer.text.embedding import Embed, embed_all, embed_groups
-from indexer.text.minilm import load_embedder, model_paths
-from indexer.text.voting import Role, matched_labels, vote
+from feedrule_topic import TopicModel, feedrule_rss_chunking, feedrule_rss_voting
 
 # The clusters branch's data/clusters/, as the check service mounts it.
 CLUSTERS_DIR = Path("clusters")
-TOP = 3  # topics per post, at most
-CONTEXT = 5  # a label counts if one of its clusters is among this many nearest the whole post
-ROLES = {  # of the groups of `chunk_post`
-    "title": Role(votes=1),
-    "post": Role(votes=1),
-    "opening": Role(context=CONTEXT),
-}
+
+# A post's "title" and "description".
+type Post = Mapping[str, str]
+
+
+def load_topic_model() -> TopicModel[Post]:
+    """ClustersError if the clusters can't be read. The Docker image has MiniLM's files."""
+    return TopicModel.load(
+        clusters=CLUSTERS_DIR,
+        model=os.environ.get("INDEXER_MINILM_MODEL") or "/opt/minilm.onnx",
+        tokenizer=os.environ.get("INDEXER_MINILM_TOKENIZER") or "/opt/minilm-tokenizer.json",
+        chunking=feedrule_rss_chunking,
+        voting=feedrule_rss_voting,
+    )
 
 
 def feed_topics(posts: Iterable[Iterable[str]]) -> list[str]:
     """A feed's topics, from each of its posts' topics: in order, each once."""
     return list(dict.fromkeys(topic for topics in posts for topic in topics))
-
-
-class TopicModel:
-    """MiniLM and the clusters, loaded once; `post_topics` is safe to call from several
-    threads."""
-
-    def __init__(self, clusters: Clusters, embed: Embed) -> None:
-        self.clusters = clusters
-        self.embed = embed
-
-    @classmethod
-    def load(
-        cls,
-        directory: Path = CLUSTERS_DIR,
-        model: Path | None = None,
-        tokenizer: Path | None = None,
-    ) -> "TopicModel":
-        """The clusters in `directory` (ClustersError if there are none); MiniLM from `model`
-        and `tokenizer`, else $INDEXER_MINILM_MODEL and $INDEXER_MINILM_TOKENIZER, else the image's
-        defaults."""
-        clusters = read_clusters(directory)
-        model, tokenizer = model_paths(model, tokenizer)
-        return cls(clusters, load_embedder(model, tokenizer))
-
-    def post_topics(self, posts: Sequence[Post]) -> list[list[str]]:
-        """Each English post's topics, most sentences first, at most TOP."""
-        chunks = embed_groups([chunk_post(post) for post in posts], self.embed)
-        return [vote(groups, self.clusters, ROLES, TOP) for groups in chunks]
-
-    def sentence_labels(self, post: Post) -> list[tuple[str, str]]:
-        """Each text of `post` that votes, with the label it gets ("" if none matches): to see why
-        the post has its topics."""
-        texts = [t for name, group in chunk_post(post).items() if ROLES[name].votes for t in group]
-        if not texts:
-            return []
-        labels = matched_labels(embed_all(texts, self.embed), self.clusters)
-        return [(text, label or "") for text, label in zip(texts, labels, strict=True)]

@@ -30,9 +30,8 @@ from indexer.check.feed import RecentPost, parse_feed
 from indexer.errors import ErrorCode
 from indexer.net.domains import parent_domain_of
 from indexer.net.fetch import TOKEN
-from indexer.text.chunking import Post
 from indexer.text.language import feed_languages
-from indexer.text.topics import feed_topics
+from indexer.text.topics import Post, feed_topics
 
 log = logging.getLogger(__name__)
 CPU_THREADS = min(4, os.cpu_count() or 1)
@@ -58,11 +57,14 @@ def _post_languages(model: "SupportsLanguages", texts: Sequence[str]) -> list[st
 def _english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> dict[int, Post]:
     """The recent posts that fastText calls English, as the topics read them, by their position in
     `posts`: the clusters and MiniLM are English."""
-    read = {i: Post(p.title or "", p.description or "") for i, p in enumerate(posts)}
-    read = {i: post for i, post in read.items() if post.text}
-    if not read:
-        return {}
-    codes = _post_languages(languages, [post.text for post in read.values()])
+    read: dict[int, Post] = {}
+    texts = []
+    for i, post in enumerate(posts):
+        title, description = (post.title or "").strip(), (post.description or "").strip()
+        if title or description:
+            read[i] = {"title": title, "description": description}
+            texts.append(". ".join(text for text in (title, description) if text))
+    codes = _post_languages(languages, texts) if texts else []
     return {i: post for (i, post), code in zip(read.items(), codes, strict=True) if code == "en"}
 
 
@@ -95,8 +97,8 @@ class SupportsLanguages(Protocol):  # indexer.text.language.LanguageModel
     def post_languages(self, texts: Sequence[str]) -> list[str | None]: ...
 
 
-class SupportsTopics(Protocol):  # indexer.text.topics.TopicModel
-    def post_topics(self, posts: Sequence[Post]) -> list[list[str]]: ...
+class SupportsTopics(Protocol):  # feedrule_topic.TopicModel
+    def topics(self, items: Sequence[Post]) -> list[list[str]]: ...
 
 
 @dataclass(slots=True)
@@ -211,7 +213,7 @@ async def check_one(
             # be checked against it. The clusters and MiniLM are English: only English posts count.
             if topics is not None:
                 english = await _cpu(_english_posts, languages, info.recent_posts)
-                found = await _cpu(topics.post_topics, list(english.values())) if english else []
+                found = await _cpu(topics.topics, list(english.values())) if english else []
                 by_post = dict(zip(english, found, strict=True))
                 row.recent_posts = tuple(
                     post._replace(topics=tuple(by_post.get(i, ())))

@@ -34,6 +34,8 @@ from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 from xml.sax.saxutils import quoteattr
 
+from feedrule_topic import Clusters
+
 from indexer.posts import (
     DAY,
     SLUG,
@@ -47,7 +49,6 @@ from indexer.posts import (
 from indexer.publish import site
 from indexer.publish.layout import lay_out
 from indexer.publish.similar import similar_topics
-from indexer.text.clusters import Clusters
 
 MARKER = ".indexer-output"
 # Per-topic caps. Each file keeps a topic's first feeds (`top_topics`), so the topic page

@@ -1,8 +1,8 @@
 import numpy as np
+from feedrule_topic import Clusters
 
 from indexer.publish.layout import EDGE, NUDGE, _separate, lay_out
 from indexer.publish.similar import similar_topics
-from indexer.text.clusters import Clusters
 
 GROUPS = 6
 PER_GROUP = 10

@@ -2,7 +2,7 @@
 
     lay_out(clusters, similar, feeds)  # -> {"hiking": (0.31, -0.52, 0.44), ...}
 
-The meanings have 384 dimensions (`indexer.text.clusters`). Three can't keep every distance, so
+The meanings have 384 dimensions (the library's `Clusters`). Three can't keep every distance, so
 this keeps what the map shows, the groups of topics and the links between similar ones:
 
 1. The topics are put in groups of close meanings, and the groups all around a sphere.
@@ -18,12 +18,12 @@ from collections.abc import Mapping, Sequence
 
 import numpy as np
 import numpy.typing as npt
+from feedrule_topic import Clusters
 from scipy.cluster.hierarchy import fcluster, linkage
 from scipy.sparse import coo_array
 from scipy.sparse.csgraph import connected_components
 
 from indexer.publish.similar import topic_centres
-from indexer.text.clusters import Clusters
 
 GROUPS = 40
 SPREADING_STEPS = 200

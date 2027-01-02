@@ -4,7 +4,6 @@ clusters."""
 import argparse
 
 from indexer.cli.common import topic_model
-from indexer.text.chunking import Post
 
 NAME = "topics"
 HELP = (
@@ -29,11 +28,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 async def run(args: argparse.Namespace) -> int:
     if (model := topic_model()) is None:
         return 2
-    post = Post(args.title, args.description)
+    post = {"title": args.title, "description": args.description}
     if args.sentences:
-        for sentence, label in model.sentence_labels(post):
+        explained = model.explain(post)
+        for sentence, label in explained["title"] + explained["sentences"]:
             print(f"{label or '-'}\t{sentence}")
         print()
-    for topic in model.post_topics([post])[0]:
+    for topic in model.topics([post])[0]:
         print(topic)
     return 0

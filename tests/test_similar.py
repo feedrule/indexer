@@ -1,7 +1,7 @@
 import numpy as np
+from feedrule_topic import Clusters
 
 from indexer.publish.similar import MIN_SHARED_POSTS, SHOWN, similar_topics
-from indexer.text.clusters import Clusters
 
 
 def make_clusters(**centres: list[tuple[float, float]]) -> Clusters:

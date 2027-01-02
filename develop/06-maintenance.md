@@ -29,5 +29,4 @@ close a sentence must be to get the label), and `centres.npz`, with their centre
 or a threshold, edit its line in `clusters.tsv`; to remove a cluster, delete its line.
 The branch is never force-pushed, so the edits keep their history.
 
-Each centre only makes sense for the MiniLM that made it, and for sentences split the way the
-topics split them (`tests/fixtures/sentences.json` has the cases).
+Each centre only makes sense for the MiniLM that made it.

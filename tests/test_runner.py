@@ -10,7 +10,7 @@ from feedrule_rss_client import ErrorCode, FetchResult
 
 from indexer.check.runner import CheckRow, Previous, check_one, run_checks
 from indexer.net.domains import registrable_domain
-from indexer.text.chunking import Post
+from indexer.text.topics import Post
 
 
 class ExplodingFetcher:
@@ -108,8 +108,8 @@ async def test_topics_come_from_the_english_items_only() -> None:
         def __init__(self) -> None:
             self.seen: list[Post] = []
 
-        def post_topics(self, posts: Sequence[Post]) -> list[list[str]]:
-            self.seen.extend(posts)
+        def topics(self, items: Sequence[Post]) -> list[list[str]]:
+            self.seen.extend(items)
             return [["rust"], ["python", "rust"]]
 
     model = Model()
@@ -118,7 +118,10 @@ async def test_topics_come_from_the_english_items_only() -> None:
     assert row.language == "de, en"  # from every item
     # topics: from the recent posts (the 3 the posts branch publishes), the English ones only
     assert [p.title for p in row.recent_posts] == ["Rust tips", "Hallo Welt", "Rust news"]
-    assert model.seen == [Post(t, "words " * 9 + "words") for t in ("Rust tips", "Rust news")]
+    assert model.seen == [
+        {"title": title, "description": "words " * 9 + "words"}
+        for title in ("Rust tips", "Rust news")
+    ]
     assert row.topics == "rust, python"  # the posts', each once, stored comma separated
     # each post keeps its own; the German one between them has none
     assert [p.topics for p in row.recent_posts] == [("rust",), (), ("python", "rust")]
@@ -135,7 +138,7 @@ async def test_no_english_items_no_topics() -> None:
             return ["de" for _ in texts]
 
     class Model:
-        def post_topics(self, posts: Sequence[Post]) -> list[list[str]]:
+        def topics(self, items: Sequence[Post]) -> list[list[str]]:
             raise AssertionError("not called without English items")
 
     (row,) = await run_checks(

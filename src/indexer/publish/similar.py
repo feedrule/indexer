@@ -17,8 +17,8 @@ from typing import Any
 
 import numpy as np
 import numpy.typing as npt
-
-from indexer.text.clusters import FILLER, Clusters
+from feedrule_topic import Clusters
+from feedrule_topic.clusters import FILLER
 
 SHOWN = 6  # similar topics per topic, at most
 MIN_SIMILARITY = 0.6  # between two topics' clusters
