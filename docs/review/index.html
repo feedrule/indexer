@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-u7yCNytX9dlu+NZd3q1tmm9wnFdWOCoUdit10X4MXxY='; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review proposals</title>
+<meta name="description" content="Review proposed feeds one at a time.">
+<link rel="canonical" href="https://feedrule.github.io/indexer/review/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Review proposals">
+<meta property="og:description" content="Review proposed feeds one at a time.">
+<meta property="og:url" content="https://feedrule.github.io/indexer/review/">
+<meta property="og:image" content="https://feedrule.github.io/indexer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The home page of Search RSS feeds: a search box and the most popular topics.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../feedrule.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=ae2677a223b5">
+</head>
+<body>
+<header class="bar"><div class="wrap" data-nosnippet>
+<a class="brand" href="../"><img src="../feedrule.svg" width="24" height="24" alt=""><span class="brand-name">Search RSS feeds</span></a><nav class="nav" aria-label="Site">
+<a class="repo" href="https://github.com/feedrule/indexer" rel="nofollow" title="The source code of this project." aria-label="GitHub, starred 10 times"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span class="repo-name">GitHub</span><span class="stars" aria-hidden="true">★ 10</span></a>
+<ul class="nav-bar">
+<li><a href="https://feedrule.com/" title="Combine feeds, filter them with RSQL queries, and get email digests, for free.">Feedrule</a></li>
+<li><a href="../topics" title="A 3D map of the topics, similar ones close to each other.">Topics</a></li>
+<li><a href="../stats/" title="How active the listed feeds are, how they are served and what generates them.">Statistics</a></li>
+<li><a href="../api/" title="Experimental access to the data over GitHub Pages.">API</a></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow" title="The files and fields of the published data.">Dataset</a></li>
+</ul>
+<details class="nav-menu"><summary aria-label="Menu" title="Menu"><svg class="open-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><svg class="close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></summary>
+<ul>
+<li><a href="https://feedrule.com/">Feedrule</a><span>Combine feeds, filter them with RSQL queries, and get email digests, for free.</span></li>
+<li><a href="../topics">Topics</a><span>A 3D map of the topics, similar ones close to each other.</span></li>
+<li><a href="../stats/">Statistics</a><span>How active the listed feeds are, how they are served and what generates them.</span></li>
+<li><a href="../api/">API</a><span>Experimental access to the data over GitHub Pages.</span></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow">Dataset</a><span>The files and fields of the published data.</span></li>
+</ul>
+</details>
+</nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="../">All topics</a> / Review proposals</nav>
+<h1>Review proposals</h1>
+<form id="pick" class="rv-pick">
+<select id="open" aria-label="Proposal"><option value="">Type the repository and a token</option></select>
+<input id="repo" class="filter" type="text" placeholder="owner/repository" aria-label="GitHub repository of the proposals" autocomplete="off" autocapitalize="off" spellcheck="false">
+<input id="token" class="filter" type="password" placeholder="GitHub token" aria-label="GitHub token" autocomplete="off" spellcheck="false">
+<button id="forget" class="button ghost" type="button" hidden title="Remove the token saved in this browser">Forget token</button>
+</form>
+<p id="status" class="lead"></p>
+<noscript><p class="lead">This page needs JavaScript.</p></noscript>
+<section id="review" hidden>
+<div class="rv-bar">
+<p id="stats" class="rv-stats"></p>
+<span class="rv-out">
+<button id="reset" class="button ghost" type="button" title="Forget the Seen marks and changes kept in this browser for this proposal">Reset</button>
+<button id="copy" class="button ghost" type="button" title="Copy the file with your decisions, to paste on GitHub's edit page">Copy</button>
+<button id="download" class="button ghost" type="button" title="Download the file with your decisions">Download</button>
+<button id="commit" class="button" type="button" title="Commit the file with your changes to the proposal's branch on GitHub (the token needs write access)">Push</button>
+</span>
+</div>
+<p id="saved" class="muted rv-note"></p>
+<details id="changes" class="rv-changes" hidden><summary id="changes-title"></summary><ul id="changes-list"></ul></details>
+<div class="rv-filters">
+<select id="show-rejected" aria-label="Feeds the file already rejects">
+<option value="hide">Hide rejected</option><option value="only">Only rejected</option><option value="all">Include rejected</option>
+</select>
+<select id="show-unsure" aria-label="Feeds the review cycle left unsure">
+<option value="hide">Hide unsure</option><option value="only">Only unsure</option><option value="all">Include unsure</option>
+</select>
+<select id="show-seen" aria-label="Feeds marked seen">
+<option value="hide">Hide seen</option><option value="only">Only seen</option><option value="all">Include seen</option>
+</select>
+</div>
+<select id="jump" class="rv-jump" aria-label="Jump to a feed"></select>
+<div class="rv-actions">
+<div class="rv-row">
+<label class="rv-check" title="Seen; unticking it moves to the next feed (s)"><input id="seen" type="checkbox"> Seen <kbd>s</kbd></label>
+<label class="rv-check" title="accept: true (a)"><input id="accept" type="checkbox"> Accept <kbd>a</kbd></label>
+<label class="rv-check" title="learn: true: the proposal filter learns from this decision (l)"><input id="learn" type="checkbox"> Learn <kbd>l</kbd></label>
+</div>
+<div class="rv-row">
+<button id="prev" class="button ghost" type="button" title="Previous (←)">← Previous</button>
+<button id="next" class="button" type="button" title="Mark seen and go to the next feed (→)">Next →</button>
+</div>
+</div>
+<article id="feed" class="pv rv-feed"></article>
+</section>
+<script src="../js-yaml.min.js"></script>
+<script>
+// Reviews one proposal file (data/proposals/<yyyymm>/<dd-HHMMSS>.yaml):
+// from its proposals-<stamp> branch, else (merged) from the proposals branch,
+// read through GitHub's API with the repository and the token typed in the page. Once they list the
+// proposals, they are kept in localStorage and filled in on the next visit (Forget token, or a 401, removes it). It is
+// never in the URL, sent only to api.github.com (the page's CSP allows no other connection) and
+// never shown in a message. The file is untrusted text: it is parsed with
+// js-yaml's core schema (no custom types), shown only through textContent, and only http(s)
+// URLs become links. Each feed has a Seen, an Accept and a Learn checkbox; Accept and Learn start
+// from the file. Next marks the feed seen and moves on; unticking Seen moves on without marking it.
+// The Seen marks and the changed boxes are kept in localStorage per proposal (Reset forgets them),
+// so a reload or another visit resumes the review. "Push" commits the file with the
+// changes on the proposal's branch through the API (open proposals only), naming the file's blob as
+// loaded so GitHub refuses it if the file changed meanwhile; it needs a token with write access. The filters apply when the list is rebuilt (on
+// load or when one changes), so a feed just marked seen stays reachable with Previous. The download (or copy) is the original text with, for each feed whose
+// boxes differ from the file, its accept and learn lines replaced (and its reason line dropped if
+// accept changed: the reason was for the other verdict), every edited feed read back and checked
+// to differ only in those keys. Two drop-downs hide, keep only,
+// or include the feeds the file already rejects (accept: false with a reason or learn: true) and
+// those the review cycle left unsure (learn: false and no reason); both start at hide. A hidden
+// feed's text is kept as it is in the download, and changing a filter keeps the decisions.
+// The feeds are shown lowest score first; the download keeps the file's order.
+// Nothing else is stored.
+(() => {
+  const STAMP = /^(\d{6})(\d{2})-(\d{6})$/, KEYS = ["accept", "learn", "reason"];
+  const $ = (id) => document.getElementById(id);
+  const status = $("status"), review = $("review"), page = $("feed"), stats = $("stats");
+
+  // The proposals' repository, typed in the page: owner/name.
+  const repo = () => $("repo").value.trim();
+  const REPO = /^[A-Za-z0-9-]{1,39}\/(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/;
+  // GitHub tokens are letters, digits and underscores (ghp_..., github_pat_...).
+  const token = () => $("token").value.trim();
+  const TOKEN = /^[A-Za-z0-9_]{20,255}$/;
+  // A request to the repository's API with the token (a GET, unless `body` is given: a PUT of it as
+  // JSON); null and a message in the status line if the token is missing or malformed.
+  const api = (path, accept, body) => {
+    if (!REPO.test(repo())) { status.textContent = "Type the proposals' repository first, as owner/name."; return null; }
+    if (!token()) { status.textContent = "Type a GitHub token first."; return null; }
+    if (!TOKEN.test(token())) { status.textContent = "That does not look like a GitHub token."; return null; }
+    const headers = { Accept: accept, Authorization: `Bearer ${token()}` };
+    if (body) headers["Content-Type"] = "application/json";
+    return fetch(`https://api.github.com/repos/${repo()}/${path}`, {
+      method: body ? "PUT" : "GET", headers, body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
+    });
+  };
+  // Git's id of a file's bytes (its blob SHA-1): a commit names it, so GitHub refuses one made
+  // over a file that changed since it was loaded.
+  const blobSha = async (bytes) => {
+    const head = new TextEncoder().encode(`blob ${bytes.length}\0`);
+    const all = new Uint8Array(head.length + bytes.length);
+    all.set(head);
+    all.set(bytes, head.length);
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-1", all));
+    return [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
+  };
+  const base64 = (bytes) => {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  };
+  // Why GitHub said no, without the token.
+  const refused = (r) => (r.status === 401
+    ? "GitHub refused the token (HTTP 401): it may have expired."
+    : r.status === 403
+      ? "GitHub refused the request (HTTP 403): the token lacks access, or the rate limit is reached."
+      : `GitHub answered HTTP ${r.status}.`);
+
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const href = (url) => {
+    try {
+      const u = new URL(String(url));
+      return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+    } catch { return null; }
+  };
+  const link = (url, text, cls) => {
+    const h = href(url);
+    if (!h) return el("span", cls, text);
+    const a = el("a", cls, text);
+    a.href = h;
+    a.rel = "nofollow noopener noreferrer";
+    a.target = "_blank";
+    return a;
+  };
+  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  const counts = (map) => (map && typeof map === "object" && !Array.isArray(map)
+    ? Object.entries(map).map(([k, n]) => `${k} (${n})`).join(", ") : "");
+  const when = (stamp) => {
+    const m = STAMP.exec(stamp), t = m[3];
+    return `${m[1].slice(0, 4)}-${m[1].slice(4)}-${m[2]} ${t.slice(0, 2)}:${t.slice(2, 4)}:${t.slice(4)} UTC`;
+  };
+
+  // The file cut as proposals/review.py cuts it: the header, then one piece per "---" line.
+  const split = (text) => {
+    const starts = [...text.matchAll(/^---[ \t]*$/gm)].map((m) => m.index);
+    if (!starts.length) throw new Error("no feed in the file");
+    const pieces = starts.map((s, i) => text.slice(s, starts[i + 1] ?? text.length));
+    return { header: text.slice(0, starts[0]), pieces };
+  };
+  const parse = (piece) => {
+    const feed = jsyaml.load(piece, { schema: jsyaml.CORE_SCHEMA });
+    if (!feed || typeof feed !== "object" || Array.isArray(feed) || typeof feed.url !== "string") {
+      throw new Error("a feed without a url");
+    }
+    return feed;
+  };
+  // A feed's values in the file: accept: true, and learn unless learn: false (older files have none).
+  const fromFile = (feed) => ({ accept: feed.accept === true, learn: feed.learn !== false });
+  const without = (feed) => {
+    const rest = { ...feed };
+    for (const k of KEYS) delete rest[k];
+    return rest;
+  };
+  // A feed's piece with its accept and learn lines (and its reason line, if accept changes)
+  // replaced by the boxes' values, written after its url line.
+  const edit = (piece, keys) => {
+    const original = parse(piece);
+    const dropReason = keys.accept !== fromFile(original).accept;
+    const drop = dropReason ? /^(accept|learn|reason):/ : /^(accept|learn):/;
+    const lines = piece.split(/(?<=\n)/).filter((l) => !drop.test(l));
+    const at = lines.findIndex((l) => l.startsWith("url:"));
+    if (at < 0) throw new Error("a feed without a url line");
+    if (!lines[at].endsWith("\n")) lines[at] += "\n";
+    lines.splice(at + 1, 0, Object.entries(keys).map(([k, v]) => `${k}: ${v}\n`).join(""));
+    const edited = lines.join("");
+    // read back: the edited feed must be the original apart from those keys
+    const canon = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, o[k]]));
+    const got = parse(edited);
+    const kept = !dropReason && "reason" in original ? { reason: original.reason } : {};
+    if (canon(got) !== canon({ ...without(original), ...kept, ...keys })) {
+      throw new Error(`${got.url}: the edit would change more than accept, learn and reason`);
+    }
+    return edited;
+  };
+
+  // Already rejected: accept: false with a reason, or with learn: true in a reviewed file (a
+  // model's reject gives no reason). A file just proposed has accept: false and learn: true on
+  // every feed, like a model's reject, so a file counts as reviewed once a feed has accept: true or
+  // learn: false (every review leaves some). An unsure feed has learn: false.
+  let reviewed = false; // the file loaded last, as defined above
+  const rejected = (feed) =>
+    feed.accept === false && (line(feed.reason) !== "" || (reviewed && feed.learn === true));
+  // Unsure: the review cycle's two readings disagreed; it writes accept: false, learn: false, no reason.
+  const unsure = (feed) => feed.accept === false && feed.learn === false && line(feed.reason) === "";
+  let seen = new Set(); // the urls of the feeds marked seen, in the proposal loaded last
+  const isSeen = (feed) => seen.has(feed.url);
+  // A filter's value: hide the feeds of its kind, keep only them, or include them (all).
+  const FILTERS = [["show-rejected", rejected], ["show-unsure", unsure], ["show-seen", isSeen]];
+  const visible = (f) => FILTERS.every(([id, is]) => {
+    const v = $(id).value;
+    return v === "all" || (v === "only") === is(f);
+  });
+  // The feeds shown, lowest score first (the most likely rejects); a feed without one goes last.
+  const order = (feeds) => {
+    const score = (f) => (typeof f.score === "number" ? f.score : Infinity);
+    return feeds.flatMap((f, i) => (visible(f) ? [i] : []))
+      .sort((x, y) => score(feeds[x]) - score(feeds[y]) || x - y);
+  };
+  // Each option names its count in the file: "Hide rejected (78)".
+  const label = (feeds) => {
+    for (const [id, is] of FILTERS) {
+      const n = feeds.filter(is).length;
+      for (const o of $(id).options) o.textContent = `${o.textContent.replace(/ \(\d+\)$/, "")} (${n})`;
+    }
+  };
+
+  let file = null; // {stamp, branch, path, sha, header, pieces, feeds, values, shown: indexes into feeds}
+  let mergedStamps = new Set(); // the merged proposals, once listed: only on the proposals branch
+  let at = 0;
+  // The review kept in this browser: {seen: [url], values: {url: {accept, learn}}} (changed only).
+  const stored = (stamp) => `review:${stamp}`;
+  const save = () => {
+    const values = {};
+    file.values.forEach((v, x) => { if (changed(x)) values[file.feeds[x].url] = v; });
+    localStorage.setItem(stored(file.stamp), JSON.stringify({ seen: [...seen], values }));
+  };
+
+  // A feed whose boxes differ from the file: the download rewrites it.
+  const changed = (x) => {
+    const v = file.values[x], f = fromFile(file.feeds[x]);
+    return v.accept !== f.accept || v.learn !== f.learn;
+  };
+
+  const render = () => {
+    const n = file.shown.length, v = file.values, i = file.shown[at];
+    const hidden = file.feeds.length - n;
+    const accepted = file.shown.filter((x) => v[x].accept).length;
+    const edits = file.values.filter((_, x) => changed(x)).length;
+    stats.textContent = `${n} feeds · ${seen.size} seen · ${accepted} accepted · ${edits} changed`
+      + (hidden ? ` · ${hidden} not shown` : "");
+    $("saved").textContent = edits
+      ? "The changes are kept in this browser until you push them (or download or copy the file)." : "";
+    $("commit").hidden = !file.branch.startsWith("proposals-");
+    $("prev").disabled = at === 0;
+    $("next").disabled = at >= n;
+    const jump = $("jump");
+    jump.replaceChildren(...file.shown.map((x, k) => el("option", null,
+      `${k + 1}. ${v[x].accept ? "✓" : "✗"}${v[x].learn ? "" : " (no learn)"}${changed(x) ? " *" : ""}`
+      + `${isSeen(file.feeds[x]) ? " (seen)" : ""} `
+      + (line(file.feeds[x].title) || file.feeds[x].url))));
+    jump.selectedIndex = at < n ? at : -1;
+    for (const key of ["accept", "learn"]) {
+      $(key).checked = at < n && v[i][key];
+      $(key).disabled = at >= n;
+    }
+    $("seen").checked = at < n && isSeen(file.feeds[i]);
+    $("seen").disabled = at >= n;
+    changes();
+    page.replaceChildren();
+    if (!n) {
+      page.append(el("h2", null, "No feed matches these filters."));
+      return;
+    }
+    if (at >= n) {
+      page.append(el("h2", null, `End of the list: ${edits} feeds changed.`));
+      const p = el("p", null, "Push it with the button above, or copy the file and paste it over the whole file on its ");
+      const ed = el("a", null, "edit page");
+      ed.href = `https://github.com/${file.repo}/edit/${file.branch}/${file.path}`;
+      const up = el("a", null, "upload it");
+      up.href = `https://github.com/${file.repo}/upload/${file.branch}/${file.path.slice(0, file.path.lastIndexOf("/"))}`;
+      for (const a of [ed, up]) { a.rel = "noopener"; a.target = "_blank"; }
+      p.append(ed, `, or download it and `, up, ` to the branch ${file.branch} (same name: it replaces`,
+        " the file); then merge the branch as its summary says.");
+      page.append(p);
+      return;
+    }
+    show(file.feeds[i], at, n);
+  };
+
+  const show = (feed, i, n) => {
+    const title = line(feed.title) || feed.url;
+    page.append(el("p", "meta", `Feed ${i + 1} of ${n}` + (typeof feed.score === "number" ? ` · score ${feed.score}` : "")));
+    page.append(el("h2", "rv-title", title));
+    const feedUrl = href(feed.url);
+    const site = href(feed.site) || (feedUrl ? `${new URL(feedUrl).origin}/` : null);
+    if (site) page.append(el("p", "host", new URL(site).hostname));
+    const about = line(feed.about);
+    if (about && about.toLowerCase() !== title.toLowerCase()) page.append(el("p", "sub", about));
+    const meta = el("p", "meta");
+    meta.append(link(site, "Website"), " · ", link(feed.url, "Feed"));
+    if (site) {
+      // The site in the Wayback Machine in its crawl's year, and a search for its name elsewhere.
+      const host = new URL(site).hostname, crawl = /CC-MAIN-(\d{4})-/.exec(line(feed.found_in));
+      meta.append(" · ", link(`https://web.archive.org/web/${crawl ? crawl[1] : ""}*/${host}`,
+        crawl ? `Wayback ${crawl[1]}` : "Wayback"));
+      const domain = host.replace(/^www\./, ""), name = title === feed.url ? domain : `"${title}"`;
+      meta.append(" · ", link(`https://duckduckgo.com/?q=${encodeURIComponent(`${name} -site:${domain}`)}`,
+        "Search"));
+    }
+    page.append(meta);
+    const facts = [];
+    if (feed.language) facts.push(`Language: ${line(feed.language)}`);
+    if (feed.last_post) facts.push(`Last post: ${line(feed.last_post)}`);
+    if (feed.item_count != null) {
+      facts.push(`${line(feed.item_count)} posts in the feed` +
+        (feed.oldest_post ? `, the oldest ${line(feed.oldest_post)}` : ""));
+    }
+    if (feed.posts_read != null) facts.push(`${line(feed.posts_read)} posts read`);
+    if (feed.future_dated === true) facts.push("some posts dated in the future");
+    if (facts.length) page.append(el("p", "meta", facts.join(" · ")));
+    // What the crawled pages said (not shown to the model that reviews the file).
+    const wat = feed.wat && typeof feed.wat === "object" ? feed.wat : {};
+    const crawled = [];
+    if (wat.generator) crawled.push(`Generator: ${line(wat.generator)}`);
+    if (wat.theme) crawled.push(`Theme: ${line(wat.theme)}`);
+    if (wat.og_type) crawled.push(`og:type: ${line(wat.og_type)}`);
+    if (crawled.length) page.append(el("p", "meta", `In the crawl: ${crawled.join(" · ")}`));
+    const cats = counts(feed.categories), authors = counts(feed.authors);
+    if (cats) page.append(el("p", "meta", `Categories: ${cats}`));
+    if (authors) page.append(el("p", "meta", `Authors: ${authors}`));
+    const was = [];
+    if (feed.accept === true) was.push("accept: true");
+    else if (rejected(feed)) was.push("accept: false");
+    if (feed.learn === false) was.push("learn: false");
+    if (feed.reason) was.push(`reason: ${line(feed.reason)}`);
+    if (was.length) page.append(el("p", "meta rv-was", `In the file now: ${was.join(", ")}`));
+
+    page.append(el("h3", null, "Recent posts"));
+    const posts = Array.isArray(feed.recent_posts) ? feed.recent_posts : [];
+    if (!posts.length) { page.append(el("p", "muted", "No posts.")); return; }
+    const list = el("ol", "posts");
+    for (const post of posts) {
+      if (!post || typeof post !== "object") continue;
+      const item = el("li");
+      item.append(link(post.link, line(post.title) || line(post.link) || "Untitled", "ptitle"));
+      const bits = [post.date ? line(post.date) : "", post.sponsored === true ? "sponsored" : ""].filter(Boolean);
+      if (bits.length) item.append(el("time", null, bits.join(" · ")));
+      const text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
+      if (text) item.append(el("p", null, text));
+      const links = counts(post.links);
+      if (links) item.append(el("p", "meta", `Links to: ${links}`));
+      const topics = Array.isArray(post.topics) ? post.topics.map(line).filter(Boolean) : [];
+      if (topics.length) item.append(el("p", "meta", `Topics: ${topics.join(", ")}`));
+      list.append(item);
+    }
+    page.append(list);
+  };
+
+  // The changes so far, in the file's order: what the download will rewrite, one line per feed,
+  // with its title (to jump to it, unless the filters hide it) and Undo (back to the file).
+  const changes = () => {
+    const edited = file.values.flatMap((_, x) => (changed(x) ? [x] : []));
+    $("changes").hidden = !edited.length;
+    $("changes-title").textContent = `${edited.length} ${edited.length === 1 ? "change" : "changes"}`;
+    const button = (text, title, onclick) => {
+      const b = el("button", "rv-link", text);
+      b.type = "button";
+      if (title) b.title = title;
+      b.addEventListener("click", onclick);
+      return b;
+    };
+    $("changes-list").replaceChildren(...edited.map((x) => {
+      const feed = file.feeds[x], was = fromFile(feed), now = file.values[x];
+      const what = ["accept", "learn"].filter((k) => was[k] !== now[k]).map((k) => `${k} ${was[k]} → ${now[k]}`);
+      if (was.accept !== now.accept && line(feed.reason)) what.push("reason dropped");
+      const k = file.shown.indexOf(x);
+      const go = button(line(feed.title) || feed.url, k < 0 ? "Hidden by the filters" : "Show this feed", () => {
+        at = k;
+        render();
+        document.querySelector(".rv-actions").scrollIntoView();
+      });
+      go.disabled = k < 0;
+      const undo = button("Undo", "Back to the file's values", () => {
+        file.values[x] = fromFile(feed);
+        save();
+        render();
+      });
+      const item = el("li");
+      item.append(go, `: ${what.join(", ")} · `, undo);
+      return item;
+    }));
+  };
+
+  // A box ticked or unticked (by a click or its key) on the feed on screen.
+  const set = (key, value) => {
+    if (!file || at >= file.shown.length) return;
+    file.values[file.shown[at]][key] = value;
+    save();
+    render();
+  };
+  // Seen: ticking marks the feed on screen; unticking unmarks it and moves on.
+  const setSeen = (value) => {
+    if (!file || at >= file.shown.length) return;
+    const url = file.feeds[file.shown[at]].url;
+    if (value) seen.add(url); else seen.delete(url);
+    save();
+    if (value) render(); else step(1);
+  };
+  const next = () => {
+    if (!file || at >= file.shown.length) return;
+    seen.add(file.feeds[file.shown[at]].url);
+    save();
+    step(1);
+  };
+  const step = (delta) => {
+    if (!file) return;
+    const to = at + delta;
+    if (to < 0 || to > file.shown.length) return;
+    at = to;
+    render();
+    // The next feed starts under the buttons: scroll only if they are out of sight (a key pressed
+    // further down), and only up to them, so a click leaves the page where it is.
+    const actions = document.querySelector(".rv-actions");
+    if (actions.getBoundingClientRect().top < 0) actions.scrollIntoView();
+  };
+
+  // The file with the decisions, or null (and why, in the status line) if an edit fails its check.
+  const output = (what) => {
+    try {
+      return file.header + file.pieces.map((p, i) => (changed(i) ? edit(p, file.values[i]) : p)).join("");
+    } catch (e) {
+      status.textContent = `Not ${what}: ${e.message}`;
+      return null;
+    }
+  };
+
+  const copy = async () => {
+    const text = output("copied");
+    if (text == null) return;
+    const button = $("copy");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      status.textContent = "The browser did not allow copying: download the file instead.";
+      return;
+    }
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = "Copy"; }, 2000);
+  };
+
+  const download = () => {
+    const text = output("downloaded");
+    if (text == null) return;
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/yaml" }));
+    a.download = file.path.slice(file.path.lastIndexOf("/") + 1);
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  };
+
+  // Commit the file with the changes to its proposal branch (never to proposals: merged files are
+  // not edited here), then read it back: the kept changes then match the file and drop out.
+  const commitFile = async () => {
+    if (file && file.repo !== repo()) { status.textContent = `This proposal is from ${file.repo}: type that repository to push it.`; return; }
+    if (!file) return;
+    if (!file.branch.startsWith("proposals-")) {
+      status.textContent = "A merged proposal is not committed from here: download the file instead.";
+      return;
+    }
+    const edits = file.values.filter((_, x) => changed(x)).length;
+    if (!edits) { status.textContent = "Nothing to commit: no feed differs from the file."; return; }
+    const text = output("committed");
+    if (text == null) return;
+    if (!confirm(`Commit ${edits} ${edits === 1 ? "change" : "changes"} to the branch ${file.branch}?`)) return;
+    const m = STAMP.exec(file.stamp);
+    const button = $("commit");
+    button.disabled = true;
+    status.textContent = "Pushing…";
+    try {
+      const pending = api(`contents/${file.path}`, "application/vnd.github+json", {
+        message: `Proposals ${m[2]}-${m[3]}: review on the site, ${edits} ${edits === 1 ? "change" : "changes"}`,
+        content: base64(new TextEncoder().encode(text)),
+        sha: file.sha,
+        branch: file.branch,
+      });
+      if (!pending) return;
+      const r = await pending;
+      if (r.status === 409) {
+        status.textContent = "The file changed on GitHub since it was loaded: pick the proposal again"
+          + " (your changes are kept in this browser), check them, and commit again.";
+        return;
+      }
+      if (r.status === 403 || r.status === 404) {
+        status.textContent = `GitHub refused the commit (HTTP ${r.status}): the token needs read and write`
+          + " access to the contents of the proposals' repository.";
+        return;
+      }
+      if (!r.ok) { status.textContent = `The commit failed. ${refused(r)}`; return; }
+      const done = await r.json();
+      const commit = String(done && done.commit && done.commit.sha || "");
+      if (!/^[0-9a-f]{40}$/.test(commit)) { status.textContent = "Committed, but GitHub's answer was unexpected: reload."; return; }
+      await load(file.stamp, commit);
+      save();
+      render();
+      status.textContent = `Committed ${edits} ${edits === 1 ? "change" : "changes"} to ${file.branch}`
+        + ` (${commit.slice(0, 7)}).`;
+    } catch (e) {
+      status.textContent = `The commit failed: ${e.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  // `commit`: read the file at that commit of its branch (right after the page committed it).
+  const load = async (stamp, commit = null) => {
+    const m = STAMP.exec(stamp);
+    if (!m) { status.textContent = "A proposal looks like 20261128-161818."; return; }
+    const path = `data/proposals/${m[1]}/${m[2]}-${m[3]}.yaml`;
+    status.textContent = "Loading…";
+    review.hidden = true;
+    try {
+      let text = null, branch = null, sha = null;
+      const branches = commit ? [file.branch]
+        : mergedStamps.has(stamp) ? ["proposals"] : [`proposals-${stamp}`, "proposals"];
+      for (const b of branches) {
+        const pending = api(`contents/${path}?ref=${commit || b}`, "application/vnd.github.raw");
+        if (!pending) return;
+        const r = await pending;
+        if (r.status === 404) continue;
+        if (!r.ok) { status.textContent = refused(r); return; }
+        const bytes = new Uint8Array(await r.arrayBuffer());
+        text = new TextDecoder().decode(bytes);
+        sha = await blobSha(bytes);
+        branch = b;
+        break;
+      }
+      if (text == null) {
+        status.textContent = `No proposal ${stamp} on its branch or on proposals`
+          + " (or the token cannot read the proposals).";
+        return;
+      }
+      const { header, pieces } = split(text);
+      const feeds = pieces.map(parse);
+      reviewed = feeds.some((f) => f.accept === true || f.learn === false);
+      // the review kept in this browser, if any (a malformed entry is ignored)
+      let kept = {};
+      try { kept = JSON.parse(localStorage.getItem(stored(stamp)) || "{}") || {}; } catch { kept = {}; }
+      seen = new Set(Array.isArray(kept.seen) ? kept.seen.filter((u) => typeof u === "string") : []);
+      const values = feeds.map((f) => {
+        const k = kept.values && typeof kept.values === "object" ? kept.values[f.url] : null;
+        const v = fromFile(f);
+        if (k && typeof k.accept === "boolean" && typeof k.learn === "boolean") Object.assign(v, k);
+        return v;
+      });
+      label(feeds);
+      file = { stamp, repo: repo(), branch, path, sha, header, pieces, feeds, values, shown: order(feeds) };
+      at = 0;
+      history.replaceState(null, "", `?p=${stamp}`);
+      $("open").value = stamp;
+      status.textContent = `${when(stamp)}, ${feeds.length} feeds, from the branch ${branch}.`;
+      review.hidden = false;
+      render();
+    } catch (e) {
+      status.textContent = `The proposal could not be loaded: ${e.message}`;
+    }
+  };
+
+  for (const key of ["accept", "learn"]) {
+    $(key).addEventListener("change", (e) => set(key, e.target.checked));
+  }
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", next);
+  $("seen").addEventListener("change", (e) => setSeen(e.target.checked));
+  $("reset").addEventListener("click", () => {
+    if (!file || !confirm("Forget the Seen marks and changes kept in this browser for this proposal?")) return;
+    localStorage.removeItem(stored(file.stamp));
+    seen = new Set();
+    file.values = file.feeds.map(fromFile);
+    label(file.feeds);
+    file.shown = order(file.feeds);
+    at = 0;
+    render();
+  });
+  $("jump").addEventListener("change", (e) => {
+    at = e.target.selectedIndex;
+    e.target.blur(); // the keys (s, a, l, arrows) are ignored while a select has the focus
+    render();
+  });
+  $("download").addEventListener("click", download);
+  $("commit").addEventListener("click", commitFile);
+  // A filter changed: the same feed stays on screen if it is still shown, else the same position.
+  for (const [id] of FILTERS) {
+    $(id).addEventListener("change", (e) => {
+      e.target.blur(); // the keys (s, a, l, arrows) are ignored while a select has the focus
+      if (!file) return;
+      const current = file.shown[at];
+      label(file.feeds);
+      file.shown = order(file.feeds);
+      const k = file.shown.indexOf(current);
+      at = k >= 0 ? k : Math.min(at, file.shown.length);
+      render();
+    });
+  }
+  $("copy").addEventListener("click", copy);
+  // Enter in the token field lists the proposals; picking one loads it.
+  $("pick").addEventListener("submit", (e) => { e.preventDefault(); list(); });
+  $("open").addEventListener("change", (e) => {
+    const stamp = e.target.value;
+    e.target.blur(); // the keys (s, a, l, arrows) are ignored while a select has the focus
+    if (stamp) load(stamp);
+  });
+  addEventListener("keydown", (e) => {
+    if (!file || review.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("select, textarea, input:not([type=checkbox])")) return;
+    const k = e.key.toLowerCase(), i = file.shown[at];
+    if (k === "a" && i != null) set("accept", !file.values[i].accept);
+    else if (k === "l" && i != null) set("learn", !file.values[i].learn);
+    else if (k === "s" && i != null) setSeen(!isSeen(file.feeds[i]));
+    else if (k === "arrowright") next();
+    else if (k === "arrowleft") step(-1);
+    else return;
+    e.preventDefault();
+  });
+
+  // One list of proposals, once a token is typed or found in storage: the open ones (the
+  // proposals-<stamp> branches, each deleted once merged), then the merged ones (their files on the
+  // proposals branch), newest first.
+  const wanted = new URLSearchParams(location.search).get("p") || "";
+  const option = (text, value = "") => Object.assign(el("option", null, text), { value });
+  const group = (label, stamps) => {
+    const g = el("optgroup");
+    g.label = label;
+    g.append(...stamps.map((s) => option(when(s), s)));
+    return g;
+  };
+  let listed = "";
+  const list = async () => {
+    const typed = `${repo()} ${token()}`;
+    if (!repo() || !token() || typed === listed) return;
+    listed = typed;
+    if (!file) status.textContent = "";
+    const open = $("open");
+    open.replaceChildren(option("Looking for proposals…"));
+    try {
+      const pending = [
+        api("git/matching-refs/heads/proposals-", "application/vnd.github+json"),
+        api("git/trees/proposals?recursive=1", "application/vnd.github+json"),
+      ];
+      if (!pending[0] || !pending[1]) { open.replaceChildren(option("Type the repository and a token")); return; }
+      const [refs, tree] = await Promise.all(pending);
+      if (refs.status === 401) forget();
+      const bad = [refs, tree].find((r) => !r.ok);
+      if (bad) {
+        open.replaceChildren(option("Proposals unavailable"));
+        status.textContent = `Could not list the proposals. ${refused(bad)}`;
+        return;
+      }
+      localStorage.setItem(SAVED, token());
+      localStorage.setItem(SAVED_REPO, repo());
+      $("forget").hidden = false;
+      const newest = (a) => a.filter((s) => s && STAMP.test(s)).sort().reverse();
+      const refList = await refs.json(), treeBody = await tree.json();
+      const opened = newest((Array.isArray(refList) ? refList : [])
+        .map((x) => /^refs\/heads\/proposals-(\d{8}-\d{6})$/.exec(x && x.ref)?.[1]));
+      const merged = newest((Array.isArray(treeBody && treeBody.tree) ? treeBody.tree : [])
+        .map((x) => /^data\/proposals\/(\d{6})\/(\d{2})-(\d{6})\.yaml$/.exec(x && x.path))
+        .map((m) => (m ? `${m[1]}${m[2]}-${m[3]}` : null)))
+        .filter((s) => !opened.includes(s));
+      mergedStamps = new Set(merged);
+      open.replaceChildren(
+        option(`Choose a proposal (${opened.length} open, ${merged.length} merged)`),
+        ...(opened.length ? [group("Open", opened)] : []),
+        ...(merged.length ? [group("Merged", merged)] : []));
+      open.value = file ? file.stamp : wanted;
+    } catch (e) {
+      open.replaceChildren(option("Proposals unavailable"));
+      status.textContent = `Could not list the proposals (${e.message}).`;
+    }
+  };
+  const SAVED = "review-token", SAVED_REPO = "review-repo";
+  const forget = () => {
+    localStorage.removeItem(SAVED);
+    $("forget").hidden = true;
+  };
+  $("forget").addEventListener("click", () => {
+    forget();
+    $("token").value = "";
+    listed = "";
+    $("open").replaceChildren(option("Type the repository and a token"));
+  });
+  $("token").addEventListener("change", list);
+  $("repo").addEventListener("change", list);
+  $("repo").value = localStorage.getItem(SAVED_REPO) || "";
+  $("token").value = localStorage.getItem(SAVED) || "";
+  if (repo() && token()) list();
+  if (wanted) {
+    if (repo() && token()) load(wanted);
+    else status.textContent = "Type the repository and a GitHub token to load this proposal.";
+  }
+})();
+</script>
+</main>
+<footer class="wrap"><div data-nosnippet>
+<p>Checked between 25-DEC-2026 and 02-JAN-2027.</p></div></footer>
+</body>
+</html>

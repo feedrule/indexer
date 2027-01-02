@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSS feed directory and search: active feeds by topic</title>
+<meta name="description" content="Search and browse 39,038 working RSS and Atom feeds in 2,358 topics, checked regularly. Download them as OPML, or get any of them by email.">
+<link rel="canonical" href="https://feedrule.github.io/indexer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RSS feed directory and search: active feeds by topic">
+<meta property="og:description" content="Search and browse 39,038 working RSS and Atom feeds in 2,358 topics, checked regularly. Download them as OPML, or get any of them by email.">
+<meta property="og:url" content="https://feedrule.github.io/indexer/">
+<meta property="og:image" content="https://feedrule.github.io/indexer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The home page of Search RSS feeds: a search box and the most popular topics.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="feedrule.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=ae2677a223b5">
+</head>
+<body>
+<header class="bar"><div class="wrap" data-nosnippet>
+<h1 class="brand-h"><a class="brand" href="./"><img src="feedrule.svg" width="24" height="24" alt=""><span class="brand-name">Search RSS feeds</span></a></h1><nav class="nav" aria-label="Site">
+<a class="repo" href="https://github.com/feedrule/indexer" rel="nofollow" title="The source code of this project." aria-label="GitHub, starred 10 times"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span class="repo-name">GitHub</span><span class="stars" aria-hidden="true">★ 10</span></a>
+<ul class="nav-bar">
+<li><a href="https://feedrule.com/" title="Combine feeds, filter them with RSQL queries, and get email digests, for free.">Feedrule</a></li>
+<li><a href="topics" title="A 3D map of the topics, similar ones close to each other.">Topics</a></li>
+<li><a href="stats/" title="How active the listed feeds are, how they are served and what generates them.">Statistics</a></li>
+<li><a href="api/" title="Experimental access to the data over GitHub Pages.">API</a></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow" title="The files and fields of the published data.">Dataset</a></li>
+</ul>
+<details class="nav-menu"><summary aria-label="Menu" title="Menu"><svg class="open-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><svg class="close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></summary>
+<ul>
+<li><a href="https://feedrule.com/">Feedrule</a><span>Combine feeds, filter them with RSQL queries, and get email digests, for free.</span></li>
+<li><a href="topics">Topics</a><span>A 3D map of the topics, similar ones close to each other.</span></li>
+<li><a href="stats/">Statistics</a><span>How active the listed feeds are, how they are served and what generates them.</span></li>
+<li><a href="api/">API</a><span>Experimental access to the data over GitHub Pages.</span></li>
+<li><a href="https://github.com/feedrule/indexer/blob/output/SPEC.md" rel="nofollow">Dataset</a><span>The files and fields of the published data.</span></li>
+</ul>
+</details>
+</nav>
+</div></header>
+<main class="wrap">
+<input id="q" class="filter big" type="search" placeholder="Search 39,038 feeds by any word or topic" aria-label="Search feeds by any word or topic" hidden>
+<p id="status" class="note" role="status" hidden></p>
+<table class="feeds" id="results" hidden><tbody></tbody></table>
+<p class="more"><button id="more" class="button ghost" type="button" hidden>Show more</button>
+<button id="all-opml" class="button ghost" type="button" hidden>All (OPML)</button>
+<button id="all-txt" class="button ghost" type="button" hidden>All (TXT)</button></p>
+<ul id="found" class="topics" hidden></ul>
+<section id="picked">
+<h2>Featured topics</h2>
+<ul class="topics">
+<li><a href="topic/books/">books<span class="n">508</span></a></li>
+<li><a href="topic/photography/">photography<span class="n">528</span></a></li>
+<li><a href="topic/linux/">linux<span class="n">307</span></a></li>
+<li><a href="topic/hiking/">hiking<span class="n">211</span></a></li>
+<li><a href="topic/music/">music<span class="n">1,158</span></a></li>
+<li><a href="topic/rust/">rust<span class="n">504</span></a></li>
+<li><a href="topic/recipes/">recipes<span class="n">214</span></a></li>
+<li><a href="topic/astronomy/">astronomy<span class="n">150</span></a></li>
+<li><a href="topic/open-source/">open-source<span class="n">303</span></a></li>
+<li><a href="topic/comics/">comics<span class="n">134</span></a></li>
+<li><a href="topic/birds/">birds<span class="n">191</span></a></li>
+<li><a href="topic/css/">css<span class="n">208</span></a></li>
+<li><a href="topic/poetry/">poetry<span class="n">265</span></a></li>
+<li><a href="topic/retro-gaming/">retro-gaming<span class="n">227</span></a></li>
+<li><a href="topic/cycling/">cycling<span class="n">186</span></a></li>
+<li><a href="topic/postgresql/">postgresql<span class="n">196</span></a></li>
+<li><a href="topic/railways/">railways<span class="n">146</span></a></li>
+<li><a href="topic/genealogy/">genealogy<span class="n">78</span></a></li>
+<li><a href="topic/accessibility/">accessibility<span class="n">134</span></a></li>
+<li><a href="topic/quilting/">quilting<span class="n">27</span></a></li>
+<li><a href="topic/retro-computing/">retro-computing<span class="n">64</span></a></li>
+<li><a href="topic/crime-fiction/">crime-fiction<span class="n">93</span></a></li>
+<li><a href="topic/ancient-history/">ancient-history<span class="n">55</span></a></li>
+<li><a href="topic/theatre/">theatre<span class="n">105</span></a></li>
+<li><a href="topics">See more...</a></li>
+</ul>
+</section>
+<script type="application/json" id="topics">[["ai-coding","ai-coding",2547],["ai-agents","ai-agents",2204],["ai","ai",2002],["llms","llms",1823],["christmas","christmas",1310],["gaming","gaming",1241],["using-ai","using-ai",1181],["music","music",1158],["ai-business","ai-business",1053],["reading","reading",717],["writing","writing",687],["movies","movies",616],["security","security",616],["book-reviews","book-reviews",597],["software","software",592],["photography","photography",528],["books","books",508],["rust","rust",504],["git","git",497],["apps","apps",491],["ai-writing","ai-writing",489],["programming","programming",486],["testing","testing",476],["year-in-review","year-in-review",447],["travel","travel",437],["python","python",433],["email","email",421],["blogging","blogging",420],["ai-and-jobs","ai-and-jobs",411],["art","art",397],["programming-languages","programming-languages",390],["ai-risks","ai-risks",384],["claude-code","claude-code",370],["chatbots","chatbots",369],["videos","videos",365],["ai-security","ai-security",363],["mac","mac",359],["social-media","social-media",345],["albums","albums",341],["claude","claude",336],["software-engineering","software-engineering",322],["machine-learning","machine-learning",320],["vibe-coding","vibe-coding",314],["bugs","bugs",307],["linux","linux",307],["open-source","open-source",303],["sports","sports",297],["smartphones","smartphones",290],["conferences","conferences",288],["docker","docker",286],["poetry","poetry",265],["cryptography","cryptography",264],["math","math",263],["christianity","christianity",261],["browsers","browsers",255],["radio","radio",252],["podcasts","podcasts",250],["apple","apple",247],["careers","careers",245],["github","github",244],["personal-websites","personal-websites",244],["authentication","authentication",242],["rss","rss",241],["colors","colors",240],["images","images",240],["audio","audio",239],["software-releases","software-releases",239],["performance","performance",238],["mcp","mcp",235],["food","food",233],["mental-health","mental-health",233],["teams","teams",233],["search","search",228],["retro-gaming","retro-gaming",227],["databases","databases",226],["holidays","holidays",224],["self-hosting","self-hosting",224],["cameras","cameras",223],["elections","elections",223],["aws","aws",222],["weather","weather",219],["kubernetes","kubernetes",218],["recipes","recipes",214],["the-web","the-web",214],["javascript","javascript",212],["productivity","productivity",212],["hiking","hiking",211],["benchmarks","benchmarks",209],["css","css",208],["gpu","gpu",208],["security-vulnerabilities","security-vulnerabilities",207],["winter","winter",207],["files","files",206],["churches","churches",204],["robotics","robotics",204],["cloud","cloud",202],["golang","golang",202],["containers","containers",197],["ssh","ssh",197],["postgresql","postgresql",196],["side-projects","side-projects",196],["cars","cars",195],["openai","openai",194],["open-source-ai","open-source-ai",193],["startups","startups",193],["birds","birds",191],["education","education",191],["networking","networking",191],["ai-and-books","ai-and-books",188],["tls","tls",188],["cycling","cycling",186],["china","china",185],["actors","actors",184],["ai-regulation","ai-regulation",184],["religion","religion",184],["virtualization","virtualization",183],["bible","bible",179],["running","running",179],["christmas-books","christmas-books",178],["events","events",176],["building-with-ai","building-with-ai",174],["cpus","cpus",174],["emotions","emotions",171],["parenting","parenting",170],["command-line","command-line",167],["maps","maps",167],["google","google",165],["ios","ios",164],["sleep","sleep",164],["compilers","compilers",163],["keyboards","keyboards",162],["llm-tokens","llm-tokens",162],["php","php",162],["love","love",161],["computers","computers",160],["japan","japan",160],["musicians","musicians",157],["android","android",156],["health","health",156],["teaching","teaching",155],["songs","songs",154],["chatgpt","chatgpt",153],["linux-kernel","linux-kernel",153],["internet","internet",152],["learning","learning",152],["engineering-careers","engineering-careers",151],["journaling","journaling",151],["logging","logging",151],["astronomy","astronomy",150],["fonts","fonts",150],["note-taking","note-taking",150],["nvidia","nvidia",150],["ai-in-education","ai-in-education",148],["cloudflare","cloudflare",148],["ai-and-the-mind","ai-and-the-mind",147],["apis","apis",147],["data","data",147],["personal-life","personal-life",146],["railways","railways",146],["bots","bots",145],["c++","cplusplus",143],["philosophy","philosophy",143],["cats","cats",142],["investing","investing",141],["leadership","leadership",141],["economics","economics",140],["healthcare","healthcare",139],["html","html",139],["gifts","gifts",138],["prompt-engineering","prompt-engineering",138],["ruby","ruby",138],["web-development","web-development",138],["ai-art","ai-art",137],["death","death",137],["fitness","fitness",137],["markdown","markdown",137],["air-travel","air-travel",135],["dns","dns",135],["accessibility","accessibility",134],["comics","comics",134],["india","india",134],["memory-management","memory-management",134],["react","react",134],["dogs","dogs",133],["hardware","hardware",133],["post-quantum","post-quantum",133],["smart-home","smart-home",133],["nix","nix",130],["trees","trees",130],["coffee","coffee",129],["authors","authors",128],["calendars","calendars",128],["design","design",128],["domain-names","domain-names",128],["meaning-of-life","meaning-of-life",128],["privacy","privacy",128],["ai-slop","ai-slop",126],["grief","grief",126],["memories","memories",125],["schools","schools",123],["television","television",123],["wifi","wifi",123],["websites","websites",122],["ai-and-the-web","ai-and-the-web",121],["cve","cve",121],["pc-hardware","pc-hardware",121],["restaurants","restaurants",121],["cities","cities",120],["climate-change","climate-change",119],["ruby-on-rails","ruby-on-rails",119],["book-releases","book-releases",117],["laptops","laptops",116],["ai-hype","ai-hype",115],["birthdays","birthdays",115],["clothing","clothing",115],["github-actions","github-actions",115],["java","java",115],["software-industry","software-industry",115],["displays","displays",114],["journalism","journalism",114],["chrome","chrome",113],["literature","literature",113],["obituaries","obituaries",113],["concurrency","concurrency",112],["debugging","debugging",112],["product-management","product-management",112],["spirituality","spirituality",112],["tools","tools",112],["trump","trump",112],["passwords","passwords",111],["consciousness","consciousness",110],["creativity","creativity",109],["digital-life","digital-life",109],["drawing","drawing",109],["gemini","gemini",109],["fantasy","fantasy",108],["painting","painting",108],["pull-requests","pull-requests",108],["type-systems","type-systems",108],["horror","horror",107],["newsletters","newsletters",107],["quantum","quantum",107],["reflection","reflection",107],["backups","backups",106],["indie-games","indie-games",106],["vpn","vpn",106],["windows","windows",106],["card-games","card-games",105],["data-storage","data-storage",105],["servers","servers",105],["theatre","theatre",105],["driving","driving",104],["malware","malware",104],["management","management",104],["ai-and-math","ai-and-math",103],["friendship","friendship",103],["json","json",103],["tv-series","tv-series",103],["universities","universities",103],["concerts","concerts",102],["dotnet","dotnet",102],["dreams","dreams",102],["youtube","youtube",102],["stock-market","stock-market",101],["voice-interfaces","voice-interfaces",101],["wealth","wealth",101],["relationships","relationships",100],["website-redesign","website-redesign",100],["work-life-balance","work-life-balance",99],["geometry","geometry",98],["3d-graphics","3d-graphics",97],["code-review","code-review",97],["interviews","interviews",97],["leaving-jobs","leaving-jobs",97],["anime","anime",96],["australia","australia",96],["multiplayer-games","multiplayer-games",96],["package-managers","package-managers",96],["wildlife","wildlife",96],["3d-printing","3d-printing",95],["community","community",95],["iran","iran",95],["lighting","lighting",95],["military","military",95],["canada","canada",94],["crime","crime",94],["japan-travel","japan-travel",94],["prices","prices",94],["computer-vision","computer-vision",93],["crime-fiction","crime-fiction",93],["cookies","cookies",92],["electric-vehicles","electric-vehicles",92],["parks","parks",92],["physics","physics",92],["reverse-engineering","reverse-engineering",92],["terminals","terminals",92],["mastodon","mastodon",91],["speech-to-text","speech-to-text",91],["thanksgiving","thanksgiving",91],["taxes","taxes",90],["women","women",90],["electricity","electricity",89],["festivals","festivals",89],["typescript","typescript",89],["fundraising","fundraising",88],["gadgets","gadgets",88],["http","http",88],["politics","politics",88],["textiles","textiles",88],["architecture","architecture",87],["azure","azure",87],["batteries","batteries",87],["homelab","homelab",87],["iphone","iphone",87],["math-proofs","math-proofs",87],["operating-systems","operating-systems",87],["russia","russia",87],["data-breaches","data-breaches",86],["data-privacy","data-privacy",86],["firefox","firefox",86],["forests","forests",86],["game-development","game-development",86],["illness","illness",86],["playlists","playlists",86],["sql","sql",86],["superheroes","superheroes",86],["visualization","visualization",86],["documentation","documentation",85],["moon","moon",85],["plants","plants",85],["watches","watches",85],["wordpress","wordpress",85],["advertising","advertising",84],["computer-memory","computer-memory",84],["cryptocurrency","cryptocurrency",84],["letters","letters",84],["medications","medications",84],["scalability","scalability",84],["subscriptions","subscriptions",84],["swift","swift",84],["voting","voting",84],["workflows","workflows",84],["build-systems","build-systems",83],["caching","caching",83],["companies","companies",83],["computer-history","computer-history",83],["flowers","flowers",83],["ghosts","ghosts",83],["links","links",83],["pandemics","pandemics",83],["snow","snow",83],["american-football","american-football",82],["autumn","autumn",82],["cardmaking","cardmaking",82],["developer-bios","developer-bios",82],["firmware","firmware",82],["germany","germany",82],["sewing","sewing",82],["bsd","bsd",81],["nas","nas",81],["ui-components","ui-components",81],["ai-search","ai-search",80],["animation","animation",80],["app-development","app-development",80],["blog-migration","blog-migration",80],["light","light",80],["fiction","fiction",79],["hardware-repair","hardware-repair",79],["holiday-crafts","holiday-crafts",79],["oceans","oceans",79],["roads","roads",79],["security-keys","security-keys",79],["algorithms","algorithms",78],["c-programming","c-programming",78],["genealogy","genealogy",78],["history-of-science","history-of-science",78],["museums","museums",78],["presentations","presentations",78],["publishing","publishing",78],["trails","trails",78],["weapons","weapons",78],["animals","animals",77],["baking","baking",77],["baseball","baseball",77],["clocks","clocks",77],["compute-clusters","compute-clusters",77],["macbooks","macbooks",77],["music-software","music-software",77],["reinforcement-learning","reinforcement-learning",77],["selling","selling",77],["folders","folders",76],["pricing","pricing",76],["visual-studio-code","visual-studio-code",76],["challenges","challenges",75],["emacs","emacs",75],["games-industry","games-industry",75],["holiday-food","holiday-food",75],["london","london",75],["shopping","shopping",75],["spotify","spotify",75],["story","story",75],["trust","trust",75],["work","work",75],["bands","bands",74],["book-sales","book-sales",74],["design-systems","design-systems",74],["exhibitions","exhibitions",74],["goals","goals",74],["history","history",74],["job-interviews","job-interviews",74],["photo-management","photo-management",74],["sandboxing","sandboxing",74],["software-libraries","software-libraries",74],["zig","zig",74],["debian","debian",73],["homes","homes",73],["life-choices","life-choices",73],["meditation","meditation",73],["optimization","optimization",73],["usb","usb",73],["water","water",73],["academia","academia",72],["home-networking","home-networking",72],["instagram","instagram",72],["lakes","lakes",72],["short-stories","short-stories",72],["themes","themes",72],["boats","boats",71],["browser-tabs","browser-tabs",71],["digital-policy","digital-policy",71],["distributed-systems","distributed-systems",71],["electronics","electronics",71],["formal-verification","formal-verification",71],["marriage","marriage",71],["migrations","migrations",71],["spam","spam",71],["summer","summer",71],["sunsets","sunsets",71],["art-history","art-history",70],["mountains","mountains",70],["multi-threading","multi-threading",70],["neuroscience","neuroscience",70],["solar-power","solar-power",70],["ai-games","ai-games",69],["functions","functions",69],["gui","gui",69],["housing","housing",69],["intelligence","intelligence",69],["language-learning","language-learning",69],["rpg","rpg",69],["saas","saas",69],["streets","streets",69],["uk-politics","uk-politics",69],["bags","bags",68],["cancer","cancer",68],["chat","chat",68],["chess","chess",68],["dinner","dinner",68],["drawing-tools","drawing-tools",68],["etymology","etymology",68],["football","football",68],["ireland","ireland",68],["journeys","journeys",68],["laravel","laravel",68],["money","money",68],["pdfs","pdfs",68],["sound","sound",68],["costs","costs",67],["customers","customers",67],["ebooks","ebooks",67],["engineering-teams","engineering-teams",67],["graphs","graphs",67],["ideas","ideas",67],["languages","languages",67],["movie-reviews","movie-reviews",67],["packaging","packaging",67],["printing","printing",67],["twitter","twitter",67],["uk-towns","uk-towns",67],["computer-memories","computer-memories",66],["gta","gta",66],["haskell","haskell",66],["housework","housework",66],["job-search","job-search",66],["landscapes","landscapes",66],["libraries","libraries",66],["photo-storage","photo-storage",66],["recording","recording",66],["terraform","terraform",66],["africa","africa",65],["aging","aging",65],["booting","booting",65],["classical-music","classical-music",65],["conference-talks","conference-talks",65],["creative-coding","creative-coding",65],["data-centers","data-centers",65],["database-performance","database-performance",65],["family","family",65],["hugo","hugo",65],["immigration","immigration",65],["markets","markets",65],["novel-plots","novel-plots",65],["npm","npm",65],["racing","racing",65],["stress","stress",65],["age-milestones","age-milestones",64],["artists","artists",64],["banking","banking",64],["bear-blog","bear-blog",64],["legislation","legislation",64],["mythology","mythology",64],["news","news",64],["outages","outages",64],["pens-and-pencils","pens-and-pencils",64],["protests","protests",64],["retro-computing","retro-computing",64],["reviewing","reviewing",64],["software-factories","software-factories",64],["suspend-and-wake","suspend-and-wake",64],["transformers","transformers",64],["us-politics","us-politics",64],["web-performance","web-performance",64],["cs-education","cs-education",63],["home-heating","home-heating",63],["jobs","jobs",63],["notifications","notifications",63],["protocols","protocols",63],["public-transit","public-transit",63],["rivers","rivers",63],["science","science",63],["song-lyrics","song-lyrics",63],["sqlite","sqlite",63],["unicode","unicode",63],["archiving","archiving",62],["automation","automation",62],["basketball","basketball",62],["hacking","hacking",62],["halloween","halloween",62],["new-year-resolutions","new-year-resolutions",62],["parsing","parsing",62],["pcb-design","pcb-design",62],["programming-books","programming-books",62],["queries","queries",62],["singing","singing",62],["software-installation","software-installation",62],["tailscale","tailscale",62],["book-series","book-series",61],["bootloaders","bootloaders",61],["children","children",61],["cooking","cooking",61],["decision-making","decision-making",61],["flavours","flavours",61],["italy","italy",61],["keybindings","keybindings",61],["payments","payments",61],["rendering","rendering",61],["sensors","sensors",61],["simulations","simulations",61],["smart-tvs","smart-tvs",61],["trading","trading",61],["ai-music","ai-music",60],["clojure","clojure",60],["compression","compression",60],["fashion","fashion",60],["medicine","medicine",60],["microsoft","microsoft",60],["obsidian","obsidian",60],["research","research",60],["tech-industry","tech-industry",60],["transportation","transportation",60],["walking","walking",60],["awards","awards",59],["bluetooth","bluetooth",59],["board-games","board-games",59],["bookmarks","bookmarks",59],["communication","communication",59],["dark-mode","dark-mode",59],["django","django",59],["esp32","esp32",59],["filesystems","filesystems",59],["gratitude","gratitude",59],["happiness","happiness",59],["hard-drives","hard-drives",59],["life-changes","life-changes",59],["messaging-apps","messaging-apps",59],["natural-language-processing","natural-language-processing",59],["printers","printers",59],["tech-and-society","tech-and-society",59],["ai-infrastructure","ai-infrastructure",58],["app-stores","app-stores",58],["dependency-management","dependency-management",58],["game-design","game-design",58],["geopolitics","geopolitics",58],["hashing","hashing",58],["linkedin","linkedin",58],["numbers","numbers",58],["oauth","oauth",58],["openclaw","openclaw",58],["seafaring","seafaring",58],["statistics","statistics",58],["vim","vim",58],["analytics","analytics",57],["bash","bash",57],["bookshops","bookshops",57],["childhood","childhood",57],["depression","depression",57],["devops","devops",57],["energy-transition","energy-transition",57],["magic","magic",57],["mobile-networks","mobile-networks",57],["neovim","neovim",57],["research-studies","research-studies",57],["static-site-generators","static-site-generators",57],["urls","urls",57],["collecting","collecting",56],["college-sports","college-sports",56],["discord","discord",56],["emulators","emulators",56],["error-handling","error-handling",56],["ink","ink",56],["japanese","japanese",56],["kde","kde",56],["localization","localization",56],["marketing","marketing",56],["perception","perception",56],["police","police",56],["reliability","reliability",56],["s3-storage","s3-storage",56],["shaders","shaders",56],["swiftui","swiftui",56],["technology-critique","technology-critique",56],["tmux","tmux",56],["translation","translation",56],["ad-blocking","ad-blocking",55],["ancient-history","ancient-history",55],["beer","beer",55],["data-pipelines","data-pipelines",55],["english-literature","english-literature",55],["internet-speed","internet-speed",55],["israel","israel",55],["israel-palestine","israel-palestine",55],["jev","jev",55],["public-key-crypto","public-key-crypto",55],["async-programming","async-programming",54],["binaries","binaries",54],["capitalism","capitalism",54],["cpu-architectures","cpu-architectures",54],["data-platforms","data-platforms",54],["e-readers","e-readers",54],["evolution","evolution",54],["exams","exams",54],["germany-history","germany-history",54],["infectious-diseases","infectious-diseases",54],["latin-america","latin-america",54],["password-managers","password-managers",54],["reviews","reviews",54],["scams","scams",54],["software-developers","software-developers",54],["software-patches","software-patches",54],["telephony","telephony",54],["ui","ui",54],["uk-heritage","uk-heritage",54],["asian-food","asian-food",53],["aviation","aviation",53],["data-science","data-science",53],["eu-policy","eu-policy",53],["fear","fear",53],["guitars","guitars",53],["humanity","humanity",53],["ipv6","ipv6",53],["knitting","knitting",53],["local-events","local-events",53],["puzzles","puzzles",53],["scotland","scotland",53],["shows","shows",53],["static-sites","static-sites",53],["tea","tea",53],["transgender","transgender",53],["california","california",52],["desserts","desserts",52],["dragons","dragons",52],["game-ai","game-ai",52],["generative-art","generative-art",52],["gitlab","gitlab",52],["hardware-troubleshooting","hardware-troubleshooting",52],["https","https",52],["icons","icons",52],["local-government","local-government",52],["metrics","metrics",52],["prayer","prayer",52],["revolutions","revolutions",52],["shoes","shoes",52],["svg","svg",52],["technology","technology",52],["beaches","beaches",51],["bread","bread",51],["credentials","credentials",51],["dance","dance",51],["floating-point","floating-point",51],["gender","gender",51],["headphones","headphones",51],["lisp","lisp",51],["marathons","marathons",51],["meeting-people","meeting-people",51],["naming","naming",51],["pharma","pharma",51],["proxies","proxies",51],["proxmox","proxmox",51],["theology","theology",51],["xcode","xcode",51],["advent","advent",50],["advent-of-code","advent-of-code",50],["anxiety","anxiety",50],["astrojs","astrojs",50],["biography","biography",50],["court-cases","court-cases",50],["elliptic-curves","elliptic-curves",50],["emoji","emoji",50],["espionage","espionage",50],["europe","europe",50],["game-consoles","game-consoles",50],["gardening","gardening",50],["labor-market","labor-market",50],["lgbtq+","lgbtqplus",50],["life-reflections","life-reflections",50],["linguistics","linguistics",50],["messaging","messaging",50],["mobile-apps","mobile-apps",50],["mothers","mothers",50],["predictions","predictions",50],["singers","singers",50],["small-business","small-business",50],["weeknotes","weeknotes",50],["anniversaries","anniversaries",49],["digital-color","digital-color",49],["disney","disney",49],["dune","dune",49],["film-photography","film-photography",49],["game-graphics","game-graphics",49],["genetics","genetics",49],["hot-sauce","hot-sauce",49],["kindle","kindle",49],["marine-life","marine-life",49],["monarchy","monarchy",49],["new-year","new-year",49],["planning","planning",49],["profiling","profiling",49],["quotes","quotes",49],["safety","safety",49],["sports-drafts","sports-drafts",49],["ukraine-war","ukraine-war",49],["war","war",49],["web-video","web-video",49],["wikis","wikis",49],["zelda","zelda",49],["ai-evals","ai-evals",48],["arch-linux","arch-linux",48],["chocolate","chocolate",48],["consumerism","consumerism",48],["courts","courts",48],["dungeons","dungeons",48],["embeddings","embeddings",48],["engineering","engineering",48],["france","france",48],["hate","hate",48],["health-tracking","health-tracking",48],["jekyll","jekyll",48],["low-level-programming","low-level-programming",48],["meetings","meetings",48],["queues","queues",48],["random-numbers","random-numbers",48],["seasons","seasons",48],["software-architecture","software-architecture",48],["syntax","syntax",48],["systemd","systemd",48],["the-future","the-future",48],["the-self","the-self",48],["wine","wine",48],["agile","agile",47],["babies","babies",47],["bluesky","bluesky",47],["buddhism","buddhism",47],["deployment","deployment",47],["desire","desire",47],["hacker-culture","hacker-culture",47],["islands","islands",47],["knowledge","knowledge",47],["lean-prover","lean-prover",47],["making-money","making-money",47],["nginx","nginx",47],["playstation","playstation",47],["routers","routers",47],["secrets-management","secrets-management",47],["site-updates","site-updates",47],["sorting","sorting",47],["terrorism","terrorism",47],["typing","typing",47],["world-cup","world-cup",47],["adhd","adhd",46],["blogs","blogs",46],["code","code",46],["cosmology","cosmology",46],["culture","culture",46],["curves","curves",46],["designers","designers",46],["drinks","drinks",46],["film-festivals","film-festivals",46],["frontend","frontend",46],["fruit","fruit",46],["gps","gps",46],["hobbies","hobbies",46],["ipad","ipad",46],["jokes","jokes",46],["kids-online-safety","kids-online-safety",46],["lawsuits","lawsuits",46],["monitoring","monitoring",46],["online-communities","online-communities",46],["phishing","phishing",46],["retirement","retirement",46],["ships","ships",46],["streaming-services","streaming-services",46],["synthesizers","synthesizers",46],["task-management","task-management",46],["vegan","vegan",46],["web-scraping","web-scraping",46],["website-security","website-security",46],["3d-vision","3d-vision",45],["audits","audits",45],["binary-bits","binary-bits",45],["catholicism","catholicism",45],["censorship","censorship",45],["charts","charts",45],["climbing","climbing",45],["context-windows","context-windows",45],["dashboards","dashboards",45],["disk-encryption","disk-encryption",45],["enterprise-it","enterprise-it",45],["event-driven-architecture","event-driven-architecture",45],["facebook","facebook",45],["fragrances","fragrances",45],["hospitals","hospitals",45],["illustration","illustration",45],["industry","industry",45],["latency","latency",45],["netherlands","netherlands",45],["notebooks","notebooks",45],["silence","silence",45],["solvers","solvers",45],["thinking","thinking",45],["witches","witches",45],["branding","branding",44],["business-books","business-books",44],["church-history","church-history",44],["code-quality","code-quality",44],["computer-mice","computer-mice",44],["computing","computing",44],["conversations","conversations",44],["copyright","copyright",44],["debt","debt",44],["disk-space","disk-space",44],["graphics-programming","graphics-programming",44],["image-processing","image-processing",44],["lego","lego",44],["masculinity","masculinity",44],["matrices","matrices",44],["moon-missions","moon-missions",44],["pointers","pointers",44],["seo","seo",44],["startup-funding","startup-funding",44],["technical-debt","technical-debt",44],["time-perception","time-perception",44],["version-control","version-control",44],["attention","attention",43],["bitcoin","bitcoin",43],["carbon-emissions","carbon-emissions",43],["drones","drones",43],["endurance-sports","endurance-sports",43],["farming","farming",43],["feedback-loops","feedback-loops",43],["fpgas","fpgas",43],["fraud","fraud",43],["hardware-hacking","hardware-hacking",43],["interior-design","interior-design",43],["manuscripts","manuscripts",43],["monsters","monsters",43],["planets","planets",43],["randomness","randomness",43],["riemann-hypothesis","riemann-hypothesis",43],["satellites","satellites",43],["school-semesters","school-semesters",43],["science-fiction","science-fiction",43],["surveillance","surveillance",43],["thailand","thailand",43],["therapy","therapy",43],["tournaments","tournaments",43],["toys","toys",43],["ttrpgs","ttrpgs",43],["unix-shell","unix-shell",43],["vaccines","vaccines",43],["wargames","wargames",43],["webhooks-websockets","webhooks-websockets",43],["whatsapp","whatsapp",43],["arcade-games","arcade-games",42],["backend-performance","backend-performance",42],["business","business",42],["contests","contests",42],["ddos","ddos",42],["desktops","desktops",42],["dice","dice",42],["drums","drums",42],["innovation","innovation",42],["interest-rates","interest-rates",42],["jj-vcs","jj-vcs",42],["kafka","kafka",42],["leds","leds",42],["media","media",42],["military-history","military-history",42],["navy","navy",42],["network-protocols","network-protocols",42],["nuclear-weapons","nuclear-weapons",42],["pixel-art","pixel-art",42],["poetic-prose","poetic-prose",42],["scheduling","scheduling",42],["single-sign-on","single-sign-on",42],["software-updates","software-updates",42],["soul","soul",42],["space-exploration","space-exploration",42],["storms","storms",42],["suffering","suffering",42],["supply-chain-security","supply-chain-security",42],["tiredness","tiredness",42],["virtues","virtues",42],["web-apps","web-apps",42],["zines","zines",42],["aliens","aliens",41],["audio-problems","audio-problems",41],["behavior","behavior",41],["brazil","brazil",41],["cognition","cognition",41],["dev-environments","dev-environments",41],["game-reviews","game-reviews",41],["horses","horses",41],["hymns","hymns",41],["insects","insects",41],["ip-addresses","ip-addresses",41],["licensing","licensing",41],["mornings","mornings",41],["musical-instruments","musical-instruments",41],["new-york","new-york",41],["nextjs","nextjs",41],["page-views","page-views",41],["pipelines","pipelines",41],["platforms","platforms",41],["regex","regex",41],["rome","rome",41],["strings","strings",41],["syncing","syncing",41],["syscall-tracing","syscall-tracing",41],["thermal","thermal",41],["timers","timers",41],["violence","violence",41],["wayland","wayland",41],["amazon","amazon",40],["ancient-philosophy","ancient-philosophy",40],["archaeology","archaeology",40],["autism","autism",40],["beliefs","beliefs",40],["blog-comments","blog-comments",40],["characters","characters",40],["content-tools","content-tools",40],["credit-cards","credit-cards",40],["critical-thinking","critical-thinking",40],["data-modeling","data-modeling",40],["finance","finance",40],["freedom","freedom",40],["grants","grants",40],["graphql","graphql",40],["jrr-tolkien","jrr-tolkien",40],["paris","paris",40],["ray-tracing","ray-tracing",40],["screenshots","screenshots",40],["semantic-web","semantic-web",40],["star-wars","star-wars",40],["text-editing","text-editing",40],["waste","waste",40],["weddings","weddings",40],["agi","agi",39],["antennas","antennas",39],["blockchain","blockchain",39],["buttons","buttons",39],["camping","camping",39],["compliance","compliance",39],["container-images","container-images",39],["critters","critters",39],["diet","diet",39],["disability","disability",39],["eggs","eggs",39],["fatherhood","fatherhood",39],["magazines","magazines",39],["math-conjectures","math-conjectures",39],["network-security","network-security",39],["nonprofits","nonprofits",39],["nutrition","nutrition",39],["pronunciation","pronunciation",39],["repositories","repositories",39],["revenue","revenue",39],["risc-v","risc-v",39],["risk-management","risk-management",39],["scrolling","scrolling",39],["sexuality","sexuality",39],["shell-scripting","shell-scripting",39],["slack","slack",39],["spreadsheets","spreadsheets",39],["substack","substack",39],["tapes","tapes",39],["virtual-reality","virtual-reality",39],["vocabulary","vocabulary",39],["warfare","warfare",39],["webassembly","webassembly",39],["camera-lenses","camera-lenses",38],["celebrations","celebrations",38],["context-engineering","context-engineering",38],["decision-models","decision-models",38],["encoding-decoding","encoding-decoding",38],["fascism","fascism",38],["genomics","genomics",38],["global-economy","global-economy",38],["hotels","hotels",38],["indieweb","indieweb",38],["jazz","jazz",38],["law","law",38],["layoffs","layoffs",38],["meta-ai","meta-ai",38],["monuments","monuments",38],["pixels","pixels",38],["programming-history","programming-history",38],["real-estate","real-estate",38],["saints","saints",38],["spending","spending",38],["typography","typography",38],["american-history","american-history",37],["americans","americans",37],["black-friday","black-friday",37],["budgeting","budgeting",37],["cad","cad",37],["cafes","cafes",37],["calculators","calculators",37],["ci-cd","ci-cd",37],["cover-art","cover-art",37],["cultural-heritage","cultural-heritage",37],["currency","currency",37],["determinism","determinism",37],["ethernet","ethernet",37],["ethics","ethics",37],["file-transfer","file-transfer",37],["frameworks","frameworks",37],["hair-care","hair-care",37],["harbours","harbours",37],["joy","joy",37],["logos","logos",37],["murder","murder",37],["online-learning","online-learning",37],["pokemon","pokemon",37],["political-ideology","political-ideology",37],["pregnancy","pregnancy",37],["proteins","proteins",37],["psychology","psychology",37],["public-speaking","public-speaking",37],["ram","ram",37],["san-francisco","san-francisco",37],["skills","skills",37],["time-zones","time-zones",37],["turkey","turkey",37],["word-games","word-games",37],["zfs","zfs",37],["apocalypse","apocalypse",36],["aws-lambda","aws-lambda",36],["cakes","cakes",36],["coaching","coaching",36],["commit-stats","commit-stats",36],["copy-paste","copy-paste",36],["cuda","cuda",36],["data-processing","data-processing",36],["database-replication","database-replication",36],["deleting-accounts","deleting-accounts",36],["elixir","elixir",36],["frame-rate","frame-rate",36],["good-and-evil","good-and-evil",36],["grandparents","grandparents",36],["habits","habits",36],["insurance","insurance",36],["junior-developers","junior-developers",36],["nfl","nfl",36],["nostalgia","nostalgia",36],["phd","phd",36],["racism","racism",36],["sexual-assault","sexual-assault",36],["silicon-valley","silicon-valley",36],["sun","sun",36],["taxonomy","taxonomy",36],["texas","texas",36],["the-mind","the-mind",36],["build-times","build-times",35],["cds","cds",35],["cemeteries","cemeteries",35],["criticism","criticism",35],["drugs","drugs",35],["financial-data","financial-data",35],["formal-logic","formal-logic",35],["hockey","hockey",35],["kids-reading","kids-reading",35],["korea","korea",35],["left-and-right","left-and-right",35],["local-history","local-history",35],["network-troubleshooting","network-troubleshooting",35],["reflecting-on-the-past","reflecting-on-the-past",35],["retail","retail",35],["scandinavia","scandinavia",35],["spec-driven-development","spec-driven-development",35],["state-management","state-management",35],["strategy","strategy",35],["success","success",35],["web-crawlers","web-crawlers",35],["weight-loss","weight-loss",35],["airports","airports",34],["alcohol","alcohol",34],["amplifiers","amplifiers",34],["ansible","ansible",34],["biology","biology",34],["clang-llvm","clang-llvm",34],["csv","csv",34],["customization","customization",34],["death-tolls","death-tolls",34],["dotfiles","dotfiles",34],["gambling","gambling",34],["godot","godot",34],["greenland-iceland","greenland-iceland",34],["hackathons","hackathons",34],["infrastructure","infrastructure",34],["knives","knives",34],["kotlin","kotlin",34],["marxism","marxism",34],["mexican-food","mexican-food",34],["microphones","microphones",34],["outdoors","outdoors",34],["prosecutions","prosecutions",34],["refactoring","refactoring",34],["renting","renting",34],["repair","repair",34],["routines","routines",34],["smells","smells",34],["spain-travel","spain-travel",34],["studying","studying",34],["touchscreens","touchscreens",34],["toxic-behavior","toxic-behavior",34],["truth","truth",34],["woodworking","woodworking",34],["workshops","workshops",34],["college-costs","college-costs",33],["desks","desks",33],["disk-drives","disk-drives",33],["game-combat","game-combat",33],["human-nature","human-nature",33],["image-formats","image-formats",33],["immortality","immortality",33],["inflation","inflation",33],["job-queues","job-queues",33],["land","land",33],["lawyers","lawyers",33],["liquid-glass","liquid-glass",33],["merging","merging",33],["middle-east","middle-east",33],["nintendo-switch","nintendo-switch",33],["pgp","pgp",33],["piano","piano",33],["poisoning","poisoning",33],["problem-solving","problem-solving",33],["signage","signage",33],["siri","siri",33],["social-philosophy","social-philosophy",33],["spiders","spiders",33],["ssds","ssds",33],["static-analysis","static-analysis",33],["taiwan","taiwan",33],["time-management","time-management",33],["unix-processes","unix-processes",33],["bayesian-statistics","bayesian-statistics",32],["belongings","belongings",32],["bytes","bytes",32],["cartoons","cartoons",32],["caves","caves",32],["census-data","census-data",32],["courses","courses",32],["daylight","daylight",32],["democracy","democracy",32],["dinosaurs","dinosaurs",32],["elon-musk","elon-musk",32],["file-sizes","file-sizes",32],["fishing","fishing",32],["governance","governance",32],["hats","hats",32],["homebrew","homebrew",32],["meat","meat",32],["mobile","mobile",32],["moving-abroad","moving-abroad",32],["poland","poland",32],["political-parties","political-parties",32],["qr-codes","qr-codes",32],["sequels","sequels",32],["society","society",32],["software-features","software-features",32],["spanish","spanish",32],["sports-analytics","sports-analytics",32],["strength-training","strength-training",32],["structs","structs",32],["sustainability","sustainability",32],["swarms","swarms",32],["temples","temples",32],["university-degrees","university-degrees",32],["web-archiving","web-archiving",32],["weekend","weekend",32],["balkans","balkans",31],["beauty","beauty",31],["bees","bees",31],["chickens","chickens",31],["chinese-language","chinese-language",31],["citations","citations",31],["cocktails","cocktails",31],["cold-weather","cold-weather",31],["collaboration","collaboration",31],["complexity","complexity",31],["consumers","consumers",31],["ctf","ctf",31],["demons","demons",31],["diagrams","diagrams",31],["dictionaries","dictionaries",31],["entropy","entropy",31],["europe-travel","europe-travel",31],["fedora","fedora",31],["fiber-internet","fiber-internet",31],["firefighting","firefighting",31],["gaussians","gaussians",31],["geography","geography",31],["historic-buildings","historic-buildings",31],["hosting-costs","hosting-costs",31],["housing-market","housing-market",31],["llm-inference","llm-inference",31],["loneliness","loneliness",31],["mistakes","mistakes",31],["netflix","netflix",31],["network-configuration","network-configuration",31],["object-oriented","object-oriented",31],["personal-development","personal-development",31],["powershell","powershell",31],["relativity","relativity",31],["road-trips","road-trips",31],["speakers","speakers",31],["star-trek","star-trek",31],["steam","steam",31],["sweden","sweden",31],["systems-thinking","systems-thinking",31],["wildfires","wildfires",31],["yaml","yaml",31],["algorithm-problems","algorithm-problems",30],["assembly-language","assembly-language",30],["business-strategy","business-strategy",30],["ceos","ceos",30],["church-ministry","church-ministry",30],["darkness","darkness",30],["data-analysis","data-analysis",30],["deletion","deletion",30],["dementia-and-aging","dementia-and-aging",30],["disk-partitions","disk-partitions",30],["ecommerce","ecommerce",30],["fabrication","fabrication",30],["firewalls","firewalls",30],["food-politics","food-politics",30],["food-services","food-services",30],["forecasting","forecasting",30],["forgejo","forgejo",30],["house-buying","house-buying",30],["meetup","meetup",30],["modems","modems",30],["ocaml","ocaml",30],["oil-industry","oil-industry",30],["organizational-failure","organizational-failure",30],["outlook","outlook",30],["passion","passion",30],["personal-finance","personal-finance",30],["pilots","pilots",30],["secure-boot","secure-boot",30],["sin","sin",30],["smoking","smoking",30],["subtitles","subtitles",30],["swimming","swimming",30],["vampires","vampires",30],["verification","verification",30],["wood","wood",30],["abstraction","abstraction",29],["age-verification","age-verification",29],["atproto","atproto",29],["brightness","brightness",29],["car-accidents","car-accidents",29],["charging","charging",29],["client-work","client-work",29],["clouds","clouds",29],["disasters","disasters",29],["downloads","downloads",29],["islam","islam",29],["letterboxd","letterboxd",29],["mars","mars",29],["memorials","memorials",29],["microservices","microservices",29],["military-aviation","military-aviation",29],["motivation","motivation",29],["music-technology","music-technology",29],["mysql","mysql",29],["openstreetmap","openstreetmap",29],["parallel-computing","parallel-computing",29],["parties","parties",29],["phone-calls","phone-calls",29],["russia-ukraine","russia-ukraine",29],["screen-resolution","screen-resolution",29],["semiconductors","semiconductors",29],["sports-fans","sports-fans",29],["stamps","stamps",29],["stickers","stickers",29],["symbols","symbols",29],["tags","tags",29],["telemetry","telemetry",29],["uefi","uefi",29],["world-war-ii","world-war-ii",29],["wsl","wsl",29],["alerting","alerting",28],["audience","audience",28],["bakeries","bakeries",28],["betting","betting",28],["burnout","burnout",28],["chinese-culture","chinese-culture",28],["confidence","confidence",28],["countries","countries",28],["crafts","crafts",28],["curl","curl",28],["dairy","dairy",28],["differential-equations","differential-equations",28],["ebpf","ebpf",28],["episodes","episodes",28],["extensions","extensions",28],["file-search","file-search",28],["financial-markets","financial-markets",28],["floods","floods",28],["freelancing","freelancing",28],["funding","funding",28],["goodbyes","goodbyes",28],["grading","grading",28],["hacker-news","hacker-news",28],["heart-health","heart-health",28],["ipod","ipod",28],["joint-pain","joint-pain",28],["keyboard-shortcuts","keyboard-shortcuts",28],["labor-unions","labor-unions",28],["livestreams","livestreams",28],["login","login",28],["martial-arts","martial-arts",28],["modernity","modernity",28],["nature","nature",28],["observability","observability",28],["optics","optics",28],["paper-crafts","paper-crafts",28],["peace","peace",28],["pizza","pizza",28],["r-language","r-language",28],["remakes","remakes",28],["resumes","resumes",28],["rotation","rotation",28],["sales-deals","sales-deals",28],["seashore","seashore",28],["solar-eclipses","solar-eclipses",28],["sunshine","sunshine",28],["swords","swords",28],["tennis","tennis",28],["terminal-multiplexers","terminal-multiplexers",28],["the-odyssey","the-odyssey",28],["threats","threats",28],["wealth-inequality","wealth-inequality",28],["atari","atari",27],["auth-tokens","auth-tokens",27],["castles","castles",27],["diffusion-models","diffusion-models",27],["doors","doors",27],["duckdb","duckdb",27],["el-nino","el-nino",27],["empires","empires",27],["equality","equality",27],["eyesight","eyesight",27],["family-trips","family-trips",27],["fathers","fathers",27],["fault-tolerance","fault-tolerance",27],["film-cameras","film-cameras",27],["firearms","firearms",27],["game-jams","game-jams",27],["hunger","hunger",27],["kindness","kindness",27],["math-physics","math-physics",27],["math-sequences","math-sequences",27],["meals","meals",27],["meteors","meteors",27],["microsoft-accounts","microsoft-accounts",27],["midterms","midterms",27],["ms-dos","ms-dos",27],["mushrooms","mushrooms",27],["office-suites","office-suites",27],["pies","pies",27],["plugins","plugins",27],["projects","projects",27],["quilting","quilting",27],["reality","reality",27],["rides","rides",27],["shelves","shelves",27],["soup","soup",27],["storage-writes","storage-writes",27],["tours","tours",27],["transactions","transactions",27],["vulkan","vulkan",27],["anger","anger",26],["arrays","arrays",26],["bathrooms","bathrooms",26],["big-cats","big-cats",26],["black-holes","black-holes",26],["buffers","buffers",26],["butterflies","butterflies",26],["cables","cables",26],["certifications","certifications",26],["codebases","codebases",26],["corporate-power","corporate-power",26],["demos","demos",26],["environment-variables","environment-variables",26],["executables","executables",26],["failure","failure",26],["feedback","feedback",26],["food-diary","food-diary",26],["fuels","fuels",26],["heaven-and-hell","heaven-and-hell",26],["infinity","infinity",26],["jensen-huang","jensen-huang",26],["manga","manga",26],["mentorship","mentorship",26],["microsoft-entra","microsoft-entra",26],["monads","monads",26],["nextcloud","nextcloud",26],["numerical-methods","numerical-methods",26],["online-accounts","online-accounts",26],["patents","patents",26],["permissions","permissions",26],["players","players",26],["probability","probability",26],["research-methods","research-methods",26],["serialization","serialization",26],["shipping-software","shipping-software",26],["speed","speed",26],["t-shirts","t-shirts",26],["time-sync","time-sync",26],["unix","unix",26],["us-congress","us-congress",26],["vietnam","vietnam",26],["zsh","zsh",26],["angels","angels",25],["astrology","astrology",25],["athletics","athletics",25],["binary-encoding","binary-encoding",25],["childhood-memories","childhood-memories",25],["colonial-history","colonial-history",25],["conditionals","conditionals",25],["cooling-fans","cooling-fans",25],["crises","crises",25],["cruises","cruises",25],["distances","distances",25],["enums","enums",25],["eyewear","eyewear",25],["fighting","fighting",25],["frontend-backend","frontend-backend",25],["fuel-prices","fuel-prices",25],["geolocation","geolocation",25],["healing","healing",25],["heroes","heroes",25],["immune-system","immune-system",25],["leadership-changes","leadership-changes",25],["linting","linting",25],["lua","lua",25],["magic-spells","magic-spells",25],["mysteries","mysteries",25],["organizational-change","organizational-change",25],["screens","screens",25],["september","september",25],["shakespeare","shakespeare",25],["shops","shops",25],["supplements","supplements",25],["supply-chains","supply-chains",25],["tech-people","tech-people",25],["telegram","telegram",25],["tides","tides",25],["train-travel","train-travel",25],["trauma","trauma",25],["us-presidents","us-presidents",25],["zombies","zombies",25],["alphabet-letters","alphabet-letters",24],["batman","batman",24],["battery-life","battery-life",24],["beans","beans",24],["burial","burial",24],["casting","casting",24],["cinemas","cinemas",24],["competition-winners","competition-winners",24],["conflict","conflict",24],["cricket","cricket",24],["cto","cto",24],["diabetes","diabetes",24],["diagnosis","diagnosis",24],["employment","employment",24],["epstein-files","epstein-files",24],["explosions","explosions",24],["fees","fees",24],["filmmaking","filmmaking",24],["founders","founders",24],["geology","geology",24],["government","government",24],["identity-verification","identity-verification",24],["information","information",24],["injuries","injuries",24],["internet-providers","internet-providers",24],["inventions","inventions",24],["judaism","judaism",24],["longevity","longevity",24],["lying","lying",24],["memes","memes",24],["microsoft-365","microsoft-365",24],["movie-releases","movie-releases",24],["nobel-prize","nobel-prize",24],["notion","notion",24],["openapi","openapi",24],["openwrt","openwrt",24],["perfectionism","perfectionism",24],["policy-proposals","policy-proposals",24],["posters","posters",24],["potatoes","potatoes",24],["prime-numbers","prime-numbers",24],["privileges","privileges",24],["products","products",24],["reasoning","reasoning",24],["redis","redis",24],["regret","regret",24],["regulation","regulation",24],["scanning","scanning",24],["sdks","sdks",24],["ships-and-captains","ships-and-captains",24],["shopify","shopify",24],["singularity","singularity",24],["students","students",24],["supply-and-demand","supply-and-demand",24],["surgery","surgery",24],["tables","tables",24],["taste","taste",24],["tickets","tickets",24],["tiktok","tiktok",24],["vegetables","vegetables",24],["villages","villages",24],["windows-apps","windows-apps",24],["zip-files","zip-files",24],["affiliate-links","affiliate-links",23],["authenticity","authenticity",23],["autocomplete","autocomplete",23],["bethlehem","bethlehem",23],["chords","chords",23],["dental-care","dental-care",23],["deserts","deserts",23],["drafts","drafts",23],["eastern-europe","eastern-europe",23],["em-dashes","em-dashes",23],["gameplay","gameplay",23],["groceries","groceries",23],["guix","guix",23],["hawaii","hawaii",23],["health-insurance","health-insurance",23],["hindu-mythology","hindu-mythology",23],["iso-images","iso-images",23],["kittens","kittens",23],["linear-algebra","linear-algebra",23],["logic","logic",23],["menu-bars","menu-bars",23],["motors","motors",23],["obsession","obsession",23],["office-work","office-work",23],["optimism","optimism",23],["ownership","ownership",23],["plot-summaries","plot-summaries",23],["prometheus","prometheus",23],["prototyping","prototyping",23],["psalms","psalms",23],["ratings","ratings",23],["rejection","rejection",23],["remote-desktop","remote-desktop",23],["salads","salads",23],["stripe","stripe",23],["switzerland","switzerland",23],["tariffs","tariffs",23],["ubuntu","ubuntu",23],["uuids","uuids",23],["voice-assistants","voice-assistants",23],["warren-buffett","warren-buffett",23],["webgpu","webgpu",23],["whisky","whisky",23],["wind","wind",23],["zed-editor","zed-editor",23],["air-quality","air-quality",22],["bollywood","bollywood",22],["cancellations","cancellations",22],["chemistry","chemistry",22],["choice","choice",22],["coins","coins",22],["crowdfunding","crowdfunding",22],["cults","cults",22],["data-export","data-export",22],["energy-infrastructure","energy-infrastructure",22],["feature-flags","feature-flags",22],["fisheries","fisheries",22],["forking","forking",22],["free-time","free-time",22],["frequency","frequency",22],["fruits-and-vegetables","fruits-and-vegetables",22],["furniture","furniture",22],["furries","furries",22],["gdp","gdp",22],["indian-languages","indian-languages",22],["ingredients","ingredients",22],["lasers","lasers",22],["leaving","leaving",22],["live-performances","live-performances",22],["livestock","livestock",22],["loudness","loudness",22],["mexico","mexico",22],["mood","mood",22],["network-ports","network-ports",22],["nuclear-power","nuclear-power",22],["organizations","organizations",22],["parquet","parquet",22],["pop-music","pop-music",22],["procrastination","procrastination",22],["pubs-and-bars","pubs-and-bars",22],["pumpkins","pumpkins",22],["renovations","renovations",22],["rudeness","rudeness",22],["salaries","salaries",22],["school-memories","school-memories",22],["skiing","skiing",22],["software-tools","software-tools",22],["spain","spain",22],["surveys","surveys",22],["syntax-highlighting","syntax-highlighting",22],["trailers","trailers",22],["troubleshooting","troubleshooting",22],["trucks","trucks",22],["words","words",22],["apples","apples",21],["applied-math","applied-math",21],["b2b-marketing","b2b-marketing",21],["bacteria","bacteria",21],["bandcamp","bandcamp",21],["bass","bass",21],["bottlenecks","bottlenecks",21],["btrfs","btrfs",21],["callbacks","callbacks",21],["causal-inference","causal-inference",21],["codeberg","codeberg",21],["colorado","colorado",21],["content-creation","content-creation",21],["corruption","corruption",21],["cozy-home","cozy-home",21],["data-duplication","data-duplication",21],["device-drivers","device-drivers",21],["dolls","dolls",21],["ducks","ducks",21],["file-uploads","file-uploads",21],["financial-losses","financial-losses",21],["fireworks","fireworks",21],["forums","forums",21],["home-design","home-design",21],["laundry","laundry",21],["lawn-care","lawn-care",21],["mocks","mocks",21],["mongodb","mongodb",21],["national-security","national-security",21],["nigeria","nigeria",21],["pants","pants",21],["politicians","politicians",21],["postal-delivery","postal-delivery",21],["radar","radar",21],["rats-and-mice","rats-and-mice",21],["research-papers","research-papers",21],["retries","retries",21],["rituals","rituals",21],["savings","savings",21],["siblings","siblings",21],["software-defined-radio","software-defined-radio",21],["soviet-union","soviet-union",21],["turing","turing",21],["vibrations","vibrations",21],["volcanoes","volcanoes",21],["api-keys","api-keys",20],["apologies","apologies",20],["automata","automata",20],["bells","bells",20],["breathing","breathing",20],["christopher-nolan","christopher-nolan",20],["colonialism","colonialism",20],["competition","competition",20],["crypto-exchanges","crypto-exchanges",20],["dams","dams",20],["database-tables","database-tables",20],["dependency-injection","dependency-injection",20],["discounts","discounts",20],["dishwashing","dishwashing",20],["ears","ears",20],["european-history","european-history",20],["experiments","experiments",20],["fbi","fbi",20],["fungi","fungi",20],["gifs","gifs",20],["grafana","grafana",20],["hearing-loss","hearing-loss",20],["income-and-wealth","income-and-wealth",20],["internships","internships",20],["island-travel","island-travel",20],["kv-cache","kv-cache",20],["leaves","leaves",20],["luck","luck",20],["magnetism","magnetism",20],["maintenance","maintenance",20],["measurement","measurement",20],["ministers","ministers",20],["nfc","nfc",20],["particle-physics","particle-physics",20],["personality","personality",20],["pi","pi",20],["pinouts-connectors","pinouts-connectors",20],["poverty","poverty",20],["practice","practice",20],["spring-boot","spring-boot",20],["sudo","sudo",20],["ticketing","ticketing",20],["tumblr","tumblr",20],["webmcp","webmcp",20],["word-counts","word-counts",20],["xml","xml",20],["zx-spectrum","zx-spectrum",20],["adobe","adobe",19],["angular","angular",19],["apache-spark","apache-spark",19],["asyncio","asyncio",19],["audio-equipment","audio-equipment",19],["beta-releases","beta-releases",19],["biochemistry","biochemistry",19],["body-fat","body-fat",19],["building-things","building-things",19],["car-rental","car-rental",19],["citrus","citrus",19],["computer-graphics","computer-graphics",19],["constitutional-law","constitutional-law",19],["contracts","contracts",19],["costumes","costumes",19],["crochet","crochet",19],["crying","crying",19],["cyberattacks","cyberattacks",19],["delegation","delegation",19],["devlogs","devlogs",19],["diving","diving",19],["dopamine","dopamine",19],["earthquakes","earthquakes",19],["entrepreneurs","entrepreneurs",19],["ergonomics","ergonomics",19],["expertise","expertise",19],["fairy-tales","fairy-tales",19],["faith","faith",19],["food-prices","food-prices",19],["football-history","football-history",19],["heroku","heroku",19],["indonesia","indonesia",19],["invoicing","invoicing",19],["lectures","lectures",19],["live-shows","live-shows",19],["loans","loans",19],["logistics","logistics",19],["monkeys","monkeys",19],["nature-writing","nature-writing",19],["noses","noses",19],["nullability","nullability",19],["pain","pain",19],["passports","passports",19],["philippines","philippines",19],["plastics","plastics",19],["public-policy","public-policy",19],["punctuation","punctuation",19],["radiation","radiation",19],["refrigerators","refrigerators",19],["rhyme","rhyme",19],["seeds","seeds",19],["singapore","singapore",19],["skating","skating",19],["skincare","skincare",19],["sovereignty","sovereignty",19],["spelling","spelling",19],["system-cleanup","system-cleanup",19],["terrain","terrain",19],["tomatoes","tomatoes",19],["vehicle-maintenance","vehicle-maintenance",19],["veterans","veterans",19],["villains","villains",19],["accountability","accountability",18],["biographies","biographies",18],["blog-carnivals","blog-carnivals",18],["blue-wave","blue-wave",18],["canadian-politics","canadian-politics",18],["candles","candles",18],["cdn","cdn",18],["chairs","chairs",18],["chicago","chicago",18],["color-contrast","color-contrast",18],["configuration","configuration",18],["crops","crops",18],["dating","dating",18],["djing","djing",18],["hdr","hdr",18],["hunger-games","hunger-games",18],["judges","judges",18],["jwt","jwt",18],["malaysia","malaysia",18],["menopause","menopause",18],["network-connections","network-connections",18],["nuts","nuts",18],["open-source-contributing","open-source-contributing",18],["parades","parades",18],["parents","parents",18],["portland","portland",18],["postmortems","postmortems",18],["prioritization","prioritization",18],["professionalism","professionalism",18],["quality-assurance","quality-assurance",18],["sandwiches","sandwiches",18],["sd-cards","sd-cards",18],["sheep-and-goats","sheep-and-goats",18],["shootings","shootings",18],["speeches","speeches",18],["sugar","sugar",18],["tech-executives","tech-executives",18],["toronto","toronto",18],["trade-policy","trade-policy",18],["view-transitions","view-transitions",18],["vikings","vikings",18],["watering","watering",18],["wind-power","wind-power",18],["wiring","wiring",18],["working-solo","working-solo",18],["accounting","accounting",17],["algebra","algebra",17],["billing","billing",17],["calibration","calibration",17],["committees","committees",17],["counterculture","counterculture",17],["cpu-cores","cpu-cores",17],["demolition","demolition",17],["elder-care","elder-care",17],["errors","errors",17],["event-attendance","event-attendance",17],["evidence","evidence",17],["fourier-transforms","fourier-transforms",17],["grammar","grammar",17],["icloud","icloud",17],["income","income",17],["michael-caine","michael-caine",17],["module-imports","module-imports",17],["negotiations","negotiations",17],["ocr","ocr",17],["orders","orders",17],["paradoxes","paradoxes",17],["pets","pets",17],["phone-numbers","phone-numbers",17],["ponds","ponds",17],["proton-mail","proton-mail",17],["rate-limiting","rate-limiting",17],["recruiting","recruiting",17],["restarts","restarts",17],["rv-camping","rv-camping",17],["screen-time","screen-time",17],["soil","soil",17],["sprints","sprints",17],["stairs","stairs",17],["superman","superman",17],["tutorials","tutorials",17],["vacations","vacations",17],["weight-and-diet","weight-and-diet",17],["wisdom","wisdom",17],["agrarian-history","agrarian-history",16],["ai-hallucinations","ai-hallucinations",16],["ai-watermarking","ai-watermarking",16],["apostle-paul","apostle-paul",16],["applications","applications",16],["arithmetic","arithmetic",16],["business-partnerships","business-partnerships",16],["car-handling","car-handling",16],["cartridges","cartridges",16],["chronic-pain","chronic-pain",16],["craft","craft",16],["criminal-justice","criminal-justice",16],["debate","debate",16],["disclosure","disclosure",16],["distraction","distraction",16],["fantasy-magic","fantasy-magic",16],["feet","feet",16],["grass","grass",16],["guardrails","guardrails",16],["hip-hop","hip-hop",16],["investigations","investigations",16],["macos-releases","macos-releases",16],["macros","macros",16],["maven","maven",16],["national-identity","national-identity",16],["parking","parking",16],["physiology","physiology",16],["plex","plex",16],["pottery","pottery",16],["prophecy","prophecy",16],["terminology","terminology",16],["thesis","thesis",16],["vehicles","vehicles",16],["vmware","vmware",16],["appearance","appearance",15],["british-history","british-history",15],["consent","consent",15],["customer-service","customer-service",15],["diy-fabrication","diy-fabrication",15],["estimation","estimation",15],["framework-laptop","framework-laptop",15],["friction","friction",15],["fusion-and-plasma","fusion-and-plasma",15],["gatherings","gatherings",15],["gold","gold",15],["headaches","headaches",15],["home-life","home-life",15],["html-select","html-select",15],["inspiration","inspiration",15],["kitchens","kitchens",15],["listening","listening",15],["loss-functions","loss-functions",15],["marine-biology","marine-biology",15],["modal-dialogs","modal-dialogs",15],["morocco","morocco",15],["mortgages","mortgages",15],["oracle-database","oracle-database",15],["pendulums","pendulums",15],["perl","perl",15],["print-statements","print-statements",15],["prisons","prisons",15],["protein","protein",15],["readability","readability",15],["relocating","relocating",15],["roguelikes","roguelikes",15],["rupees","rupees",15],["sausages","sausages",15],["showers","showers",15],["sql-joins","sql-joins",15],["taking-breaks","taking-breaks",15],["teardowns","teardowns",15],["transcripts","transcripts",15],["venues","venues",15],["volunteering","volunteering",15],["zoos","zoos",15],["back-pain","back-pain",14],["bricks","bricks",14],["career-promotion","career-promotion",14],["catalogs","catalogs",14],["client-server","client-server",14],["command-line-tools","command-line-tools",14],["commute","commute",14],["deadlines","deadlines",14],["entity-framework","entity-framework",14],["equations","equations",14],["european-football","european-football",14],["file-handling","file-handling",14],["fuzzing","fuzzing",14],["ginger","ginger",14],["goblins","goblins",14],["grace","grace",14],["jellyfin","jellyfin",14],["jira","jira",14],["magic-the-gathering","magic-the-gathering",14],["manufacturers","manufacturers",14],["mining","mining",14],["plot","plot",14],["probability-distributions","probability-distributions",14],["propaganda","propaganda",14],["samba","samba",14],["segmentation","segmentation",14],["signal-processing","signal-processing",14],["sonic-the-hedgehog","sonic-the-hedgehog",14],["space-data-centers","space-data-centers",14],["sports-injuries","sports-injuries",14],["taxis","taxis",14],["topology","topology",14],["treaties","treaties",14],["trends","trends",14],["us-southeast","us-southeast",14],["yoga","yoga",14],["alpha-releases","alpha-releases",13],["averages","averages",13],["changelogs","changelogs",13],["cooperation","cooperation",13],["databricks","databricks",13],["drainage","drainage",13],["fog","fog",13],["guestbooks","guestbooks",13],["hugging-face","hugging-face",13],["jfk","jfk",13],["medical-tests","medical-tests",13],["neighbourhoods","neighbourhoods",13],["patrick-stewart","patrick-stewart",13],["peanut-butter","peanut-butter",13],["provenance","provenance",13],["pumps","pumps",13],["softmax","softmax",13],["stoicism","stoicism",13],["ancient-egypt","ancient-egypt",12],["bbq","bbq",12],["bottles","bottles",12],["building-permits","building-permits",12],["busyness","busyness",12],["crime-statistics","crime-statistics",12],["curiosity","curiosity",12],["cuteness","cuteness",12],["data-wrangling","data-wrangling",12],["deno","deno",12],["enrollment","enrollment",12],["estate-planning","estate-planning",12],["expectations","expectations",12],["farms-and-land","farms-and-land",12],["file-paths","file-paths",12],["fires","fires",12],["gemstones","gemstones",12],["genres","genres",12],["greek-language","greek-language",12],["home-organizing","home-organizing",12],["james-bond","james-bond",12],["laziness","laziness",12],["legislature","legislature",12],["linux-networking","linux-networking",12],["metaphors","metaphors",12],["milestones","milestones",12],["onions-and-garlic","onions-and-garlic",12],["orthodoxy","orthodoxy",12],["oven","oven",12],["pacific-northwest","pacific-northwest",12],["paperwork","paperwork",12],["patreon","patreon",12],["pca","pca",12],["photo-contests","photo-contests",12],["pigs","pigs",12],["pink","pink",12],["pro-wrestling","pro-wrestling",12],["readers","readers",12],["real-time","real-time",12],["rockets","rockets",12],["saturn","saturn",12],["strengths","strengths",12],["tires","tires",12],["waterfalls","waterfalls",12],["web-design","web-design",12],["wikimedia","wikimedia",12],["afghanistan","afghanistan",11],["auctions","auctions",11],["beds","beds",11],["business-careers","business-careers",11],["cups-and-mugs","cups-and-mugs",11],["definitions","definitions",11],["docking-stations","docking-stations",11],["fairness","fairness",11],["fiction-dialogue","fiction-dialogue",11],["fluid-dynamics","fluid-dynamics",11],["frustration","frustration",11],["height","height",11],["impeachment-and-pardons","impeachment-and-pardons",11],["imposter-syndrome","imposter-syndrome",11],["india-politics","india-politics",11],["israeli-politics","israeli-politics",11],["joining-groups","joining-groups",11],["jury-trials","jury-trials",11],["monthly-costs","monthly-costs",11],["n8n","n8n",11],["oatmeal","oatmeal",11],["pulp-fiction","pulp-fiction",11],["robins","robins",11],["snippets","snippets",11],["soldering","soldering",11],["spoilers","spoilers",11],["sri-lanka","sri-lanka",11],["tents","tents",11],["uae","uae",11],["us-political-history","us-political-history",11],["variable-scope","variable-scope",11],["venus","venus",11],["aesthetics","aesthetics",10],["career-profiles","career-profiles",10],["checkboxes","checkboxes",10],["crime-news","crime-news",10],["digestive-health","digestive-health",10],["education-background","education-background",10],["helmets","helmets",10],["incident-response","incident-response",10],["international-justice","international-justice",10],["kirby-cms","kirby-cms",10],["local-computing","local-computing",10],["message-queues","message-queues",10],["mixture-of-experts","mixture-of-experts",10],["pantone","pantone",10],["paragraphs","paragraphs",10],["posture","posture",10],["refugees","refugees",10],["roofs","roofs",10],["software-business","software-business",10],["united-nations","united-nations",10],["vascular-health","vascular-health",10],["word-meanings","word-meanings",10],["being-human","being-human",9],["binoculars","binoculars",9],["braille","braille",9],["campus-life","campus-life",9],["elm-language","elm-language",9],["emperors","emperors",9],["employees","employees",9],["emptiness","emptiness",9],["fermentation","fermentation",9],["ford","ford",9],["forms","forms",9],["glp-1-drugs","glp-1-drugs",9],["incidents","incidents",9],["international-business","international-business",9],["jitter","jitter",9],["lips","lips",9],["nerds","nerds",9],["nigerian-politics","nigerian-politics",9],["officials","officials",9],["receipts","receipts",9],["ruins","ruins",9],["sheds","sheds",9],["tamagotchi","tamagotchi",9],["turtles","turtles",9],["urban-development","urban-development",9],["airbnb","airbnb",8],["arrests","arrests",8],["bazel","bazel",8],["blame","blame",8],["cron","cron",8],["effort","effort",8],["features","features",8],["fractals","fractals",8],["game-mastering","game-mastering",8],["hanami","hanami",8],["headlines","headlines",8],["judgment","judgment",8],["lessons-learned","lessons-learned",8],["mud","mud",8],["proof-assistants","proof-assistants",8],["pros-and-cons","pros-and-cons",8],["puppets","puppets",8],["rooms","rooms",8],["rpg-play-reports","rpg-play-reports",8],["rust-cargo","rust-cargo",8],["school-life","school-life",8],["sweat-and-saunas","sweat-and-saunas",8],["tributes","tributes",8],["vlc","vlc",8],["business-news","business-news",7],["categories","categories",7],["cilium","cilium",7],["cosplay","cosplay",7],["embarrassment","embarrassment",7],["escape","escape",7],["hanukkah","hanukkah",7],["homeschooling","homeschooling",7],["joe-biden","joe-biden",7],["key-presses","key-presses",7],["logic-and-reasoning","logic-and-reasoning",7],["momentum","momentum",7],["nursing","nursing",7],["requirements","requirements",7],["sourdough","sourdough",7],["tapestry","tapestry",7],["worry","worry",7],["air-conditioning","air-conditioning",6],["archetypes","archetypes",6],["balloons","balloons",6],["best-practices","best-practices",6],["bigfoot","bigfoot",6],["clovers","clovers",6],["footnotes","footnotes",6],["hover-states","hover-states",6],["instructions","instructions",6],["irony","irony",6],["leverage","leverage",6],["payroll","payroll",6],["respect","respect",6],["roku","roku",6],["survival","survival",6],["thank-yous","thank-yous",6],["tiktok-shop","tiktok-shop",6],["assumptions","assumptions",5],["bali","bali",5],["baptism","baptism",5],["business-data","business-data",5],["calculations","calculations",5],["cannabis","cannabis",5],["cringe","cringe",5],["crowds","crowds",5],["crypto-puzzles","crypto-puzzles",5],["current-projects","current-projects",5],["dubbing","dubbing",5],["hype","hype",5],["okrs","okrs",5],["opinions","opinions",5],["youth-programs","youth-programs",5],["ai-centaurs","ai-centaurs",4],["business-failure","business-failure",4],["comfort","comfort",4],["feeling-proud","feeling-proud",4],["fibers","fibers",4],["food-storage","food-storage",4],["gloves","gloves",4],["google-tag-manager","google-tag-manager",4],["ipmi","ipmi",4],["legal","legal",4],["obsolescence","obsolescence",4],["potions","potions",4],["purchases","purchases",4],["qualifications","qualifications",4],["todoist","todoist",4],["cockroaches","cockroaches",3],["development","development",3],["discomfort","discomfort",3],["huawei","huawei",3],["oklahoma","oklahoma",3],["ai-coding-agents","ai-coding-agents",2],["cross-platform","cross-platform",2],["endorsements","endorsements",2],["games","games",2],["isp","isp",2],["life-story","life-story",2],["llm","llm",2],["mikrotik","mikrotik",2],["software-design","software-design",2],["activism","activism",1],["ai-economics","ai-economics",1],["ai-engineering","ai-engineering",1],["ai-tools","ai-tools",1],["air-force","air-force",1],["ancestors","ancestors",1],["ancestry","ancestry",1],["android-app","android-app",1],["anthropology","anthropology",1],["antiques","antiques",1],["apartment","apartment",1],["app-store","app-store",1],["architect","architect",1],["aspnet","aspnet",1],["astrophotography","astrophotography",1],["banks","banks",1],["book-notes","book-notes",1],["british-cinema","british-cinema",1],["broadband","broadband",1],["bugfix","bugfix",1],["calculus","calculus",1],["cambodia","cambodia",1],["celebration","celebration",1],["codex","codex",1],["connection","connection",1],["corporate","corporate",1],["corporate-culture","corporate-culture",1],["cpan","cpan",1],["creative-writing","creative-writing",1],["croatia","croatia",1],["cybercrime","cybercrime",1],["database","database",1],["deep-tech","deep-tech",1],["digital","digital",1],["disinformation","disinformation",1],["djangocon","djangocon",1],["embedded-systems","embedded-systems",1],["entertainment","entertainment",1],["entrepreneurship","entrepreneurship",1],["essay","essay",1],["ethereum","ethereum",1],["freebsd","freebsd",1],["future-of-work","future-of-work",1],["geospatial","geospatial",1],["guns","guns",1],["haiku","haiku",1],["hindi","hindi",1],["historical-fiction","historical-fiction",1],["home-improvement","home-improvement",1],["hubspot","hubspot",1],["human-computer-interaction","human-computer-interaction",1],["japanese-culture","japanese-culture",1],["jeep","jeep",1],["jetpack-compose","jetpack-compose",1],["language-design","language-design",1],["lies","lies",1],["life","life",1],["low-latency","low-latency",1],["making","making",1],["mangione","mangione",1],["mental-illness","mental-illness",1],["micro","micro",1],["mindfulness","mindfulness",1],["morning","morning",1],["motorcycle","motorcycle",1],["mozilla","mozilla",1],["national-parks","national-parks",1],["neocities","neocities",1],["new-book","new-book",1],["newsletter","newsletter",1],["noise","noise",1],["nova","nova",1],["october","october",1],["openssh","openssh",1],["personal-website","personal-website",1],["photo-essay","photo-essay",1],["podcast","podcast",1],["president","president",1],["reconciliation","reconciliation",1],["renewable-energy","renewable-energy",1],["sculpture","sculpture",1],["self-publishing","self-publishing",1],["server","server",1],["shortcuts","shortcuts",1],["solidity","solidity",1],["songwriting","songwriting",1],["sql-server","sql-server",1],["state-park","state-park",1],["storage","storage",1],["struggles","struggles",1],["sysadmin","sysadmin",1],["telescope","telescope",1],["thunderbolt","thunderbolt",1],["typewriters","typewriters",1],["ui-instructions","ui-instructions",1],["us-history","us-history",1],["webkit","webkit",1],["workshop","workshop",1],["world-news","world-news",1],["writing-craft","writing-craft",1],["z80","z80",1],["zero-trust","zero-trust",1]]</script>
+
+<h2 id="sources">Where the feeds come from</h2>
+<div class="scroll"><table class="sources">
+<thead><tr><th>List</th><th>License</th><th class="num">Active</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/kagisearch/smallweb">kagisearch/smallweb</a></td><td><a href="https://github.com/kagisearch/smallweb/blob/main/LICENSE">MIT</a></td><td class="num">35,126</td></tr>
+<tr><td><a href="https://github.com/feedrule/indexer/blob/output/feedrule-indexer.txt">Feedrule Indexer</a></td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></td><td class="num">2,184</td></tr>
+<tr><td><a href="https://github.com/outcoldman/hackernews-personal-blogs">outcoldman/hackernews-personal-blogs</a></td><td><a href="https://github.com/outcoldman/hackernews-personal-blogs/blob/master/LICENSE">MIT</a></td><td class="num">581</td></tr>
+<tr><td><a href="https://github.com/plenaryapp/awesome-rss-feeds">plenaryapp/awesome-rss-feeds</a></td><td><a href="https://github.com/plenaryapp/awesome-rss-feeds/blob/master/LICENSE">CC0-1.0</a></td><td class="num">530</td></tr>
+<tr><td><a href="https://github.com/simevidas/web-dev-feeds">simevidas/web-dev-feeds</a></td><td><a href="https://github.com/simevidas/web-dev-feeds/blob/master/LICENSE">MIT</a></td><td class="num">477</td></tr>
+<tr><td><a href="https://github.com/tuan3w/awesome-tech-rss">tuan3w/awesome-tech-rss</a></td><td><a href="https://github.com/tuan3w/awesome-tech-rss/blob/main/LICENSE">CC0-1.0</a></td><td class="num">76</td></tr>
+<tr><td><a href="https://github.com/matthiasjost/dotnet-creators-opml">matthiasjost/dotnet-creators-opml</a></td><td><a href="https://github.com/matthiasjost/dotnet-creators-opml/blob/main/LICENSE">MIT</a></td><td class="num">63</td></tr>
+<tr><td><a href="https://github.com/feedrule/indexer/blob/develop/data/submissions.txt">Feedrule Submissions</a></td><td><a href="https://github.com/feedrule/indexer/blob/develop/LICENSE">MIT</a></td><td class="num">1</td></tr>
+</tbody>
+</table></div>
+
+<script>
+const q = document.getElementById("q"), picked = document.getElementById("picked"),
+  found = document.getElementById("found"),
+  topics = JSON.parse(document.getElementById("topics").textContent);
+q.hidden = false;
+
+// The topics whose name contains the query (up to FILTER_MATCHES), below the matching feeds.
+function showTopics(v) {
+  found.replaceChildren();
+  const hits = v ? topics.filter(([t]) => t.includes(v)).slice(0, 100) : [];
+  for (const [t, slug, n] of hits) {
+    const li = document.createElement("li"), a = document.createElement("a"),
+      count = document.createElement("span");
+    a.href = `topic/${slug}/`;
+    a.textContent = t;
+    count.className = "n";
+    count.textContent = n.toLocaleString("en");
+    a.append(count);
+    li.append(a);
+    found.append(li);
+  }
+  found.hidden = !hits.length;
+}
+
+// Feed search over search/ (written by `indexer search-index`, format in SPEC.md): the feeds
+// containing every word of the query, and the last word as a prefix (3+ characters), ranked by
+// `matches`. Feed text is untrusted: it only goes in through textContent, and only
+// http(s) URLs become links.
+const SEARCH = "search/", DATA = "https://raw.githubusercontent.com/feedrule/indexer/output/", POSTS = "https://raw.githubusercontent.com/feedrule/indexer/posts/",
+  CARDS = 5, SUBTITLE = 200,
+  MAX_WORD = 40, MIN_PREFIX = 3, PREFIX_SHARDS = 3, IDS_PER_FILE = 1000, WEIGHTS = [0.2, 0.4, 0.6, 0.8, 1]; // as in search.py
+const results = document.getElementById("results"), body = results.tBodies[0],
+  status = document.getElementById("status"), more = document.getElementById("more"),
+  slugs = new Set(topics.map(([, slug]) => slug));
+const cache = new Map();
+const get = (url) => {
+  if (!cache.has(url)) {
+    cache.set(url, fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }).catch((e) => { cache.delete(url); throw e; }));
+  }
+  return cache.get(url);
+};
+// Must split text exactly as search.words does (tests/fixtures/search_words.json).
+const words = (text) => (text.normalize("NFKC").toLowerCase().normalize("NFKD")
+  .replace(/[\p{Mn}'\u2019]/gu, "").match(/[\p{L}\p{N}\p{Mc}\p{Me}]+(?:[+#]+(?![\p{L}\p{Mc}\p{Me}]))?/gu) || [])
+  .filter((w) => [...w].length <= MAX_WORD);
+const decode = (gaps) => { let id = 0; return gaps.map((g) => (id += g)); };
+// The last shard whose first word is <= word (-1 if none).
+const shardOf = (firsts, word) => {
+  let lo = 0, hi = firsts.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (firsts[mid] <= word) lo = mid + 1; else hi = mid; }
+  return lo - 1;
+};
+// A query word's feeds: `weight` (each feed's, from the strongest of its lists for the word, or
+// for the words it prefixes) and `exact` (the word itself, not only a longer one it prefixes).
+async function lookup(word, prefix) {
+  const firsts = await get(SEARCH + "shards.json"), n = shardOf(firsts, word);
+  const found = { weight: new Map(), exact: new Set() };
+  const add = (w, lists) => lists.forEach((gaps, k) => {
+    for (const id of decode(gaps)) {
+      found.weight.set(id, Math.max(found.weight.get(id) ?? 0, WEIGHTS[k]));
+      if (w === word) found.exact.add(id);
+    }
+  });
+  if (!prefix) {
+    if (n >= 0) {
+      const shard = await get(`${SEARCH}words/${n}.json`);
+      if (Object.hasOwn(shard, word)) add(word, shard[word]);
+    }
+    return found;
+  }
+  const start = Math.max(n, 0);
+  for (let i = start; i < firsts.length && i < start + PREFIX_SHARDS; i++) {
+    if (i > start && !firsts[i].startsWith(word)) break;
+    const shard = await get(`${SEARCH}words/${i}.json`);
+    for (const [w, tiers] of Object.entries(shard)) if (w.startsWith(word)) add(w, tiers);
+  }
+  return found;
+}
+// The feeds with every query word, ranked: by the words' IDF (rarer ones weigh more, as
+// search.weight) times the WEIGHTS of the feed's list for each word, summed; then matching more of
+// them exactly (not only by prefix), then most recently active (lower id).
+async function matches(query) {
+  const ws = [...new Set(words(query))];
+  if (!ws.length) return { terms: [], ids: null };
+  const last = /\s$/.test(query) ? null : ws[ws.length - 1];
+  const terms = ws.map((w) => ({ word: w, prefix: w === last && [...w].length >= MIN_PREFIX }));
+  const [found, size] = await Promise.all([
+    Promise.all(terms.map((t) => lookup(t.word, t.prefix))), get(SEARCH + "size.json")]);
+  const smallest = found.reduce((a, b) => (b.weight.size < a.weight.size ? b : a));
+  const ids = [...smallest.weight.keys()].filter((id) => found.every((f) => f.weight.has(id)));
+  const rarity = found.map((f) => Math.log1p(size.feeds / Math.max(f.weight.size, 1)));
+  const score = new Map(ids.map((id) => [id, found.reduce(
+    (sum, f, i) => sum + rarity[i] * f.weight.get(id), 0)]));
+  const exact = new Map(ids.map((id) => [id, found.filter((f) => f.exact.has(id)).length]));
+  ids.sort((a, b) => score.get(b) - score.get(a) || exact.get(b) - exact.get(a) || a - b);
+  return { terms, ids };
+}
+
+// posts.js: a feed's posts as a list, as the topic and preview pages show them ("Posts" below)
+// A feed's posts as a list (an <ol class="posts">), shared by the preview and topic pages, whose
+// scripts include this file. Everything comes from a posts file and is untrusted: text only ever
+// goes in through textContent, and only http(s) URLs become links. A post's description_html
+// (sanitized HTML) is parsed into an inert document and rebuilt element by element
+// (`formatted`), never inserted as HTML.
+const Posts = (() => {
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const href = (url) => {
+    try {
+      const u = new URL(url);
+      return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+    } catch { return null; }
+  };
+  const link = (url, text, cls) => {
+    const h = href(url);
+    if (!h) return el("span", cls, text);
+    const a = el("a", cls, text);
+    a.href = h;
+    a.rel = "nofollow noopener";
+    return a;
+  };
+  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  // Only these elements are made again (every heading as h4, below the post's title), with
+  // createElement and textContent; links keep only their URL; anything else keeps only its
+  // text, script and style not even that (images: nothing).
+  const ALLOWED = { P: "p", H1: "h4", H2: "h4", H3: "h4", H4: "h4", H5: "h4", H6: "h4", UL: "ul",
+    OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", PRE: "pre", CODE: "code", STRONG: "strong",
+    B: "strong", EM: "em", I: "em", U: "u", TABLE: "table", THEAD: "thead", TBODY: "tbody",
+    TR: "tr", TH: "th", TD: "td", BR: "br" };
+  const SKIPPED = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
+  // `mark` turns a text into what goes in its place (the preview marks highlighted words).
+  const formatted = (source, mark) => {
+    const copy = (from, to) => {
+      for (const node of from.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE) to.append(mark(node.data));
+        else if (node.nodeType !== Node.ELEMENT_NODE || SKIPPED.has(node.tagName)) continue;
+        else if (node.tagName === "A") to.append(copy(node, link(node.getAttribute("href"), "", null)));
+        else if (ALLOWED[node.tagName]) to.append(copy(node, el(ALLOWED[node.tagName])));
+        else copy(node, to);
+      }
+      return to;
+    };
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    return copy(doc.body, document.createDocumentFragment());
+  };
+  // Each post: its title (a link), date, and description_html, or else its plain description
+  // (both cut when the feed was checked); `extra(post, item)` may add more to the item.
+  const list = (posts, { mark = (text) => text, extra = () => {} } = {}) => {
+    const out = el("ol", "posts");
+    for (const post of posts) {
+      const item = el("li");
+      const ptitle = link(post.link, "", "ptitle");
+      ptitle.append(mark(line(post.title) || post.link || "Untitled"));
+      item.append(ptitle);
+      if (post.date) {
+        const t = el("time", null, post.date);
+        t.dateTime = post.date;
+        item.append(t);
+      }
+      const body = typeof post.description_html === "string" ? formatted(post.description_html, mark) : null;
+      const text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
+      if (body && body.textContent.trim()) {
+        const div = el("div", "pbody");
+        div.append(body);
+        item.append(div);
+      } else if (text) {
+        const p = el("p");
+        p.append(mark(text));
+        item.append(p);
+      }
+      // the rest of the post is on the author's site: a link to it, by its domain
+      const page = href(post.link);
+      if (page) {
+        const more = link(page, `Continue reading on ${new URL(page).hostname.replace(/^www\./, "")} →`, "pmore");
+        item.append(more);
+      }
+      extra(post, item);
+      out.append(item);
+    }
+    return out;
+  };
+  return { el, href, link, line, list };
+})();
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const href = (url) => {
+  try {
+    const u = new URL(url);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+  } catch { return null; }
+};
+const link = (url, text, cls) => {
+  const h = href(url);
+  if (!h) return el("span", cls, text);
+  const a = el("a", cls, text);
+  a.href = h;
+  a.rel = "nofollow noopener";
+  return a;
+};
+const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+const cut = (text, n) => (text.length > n ? text.slice(0, n - 1).trimEnd() + "…" : text);
+
+// Excerpts: the runs of letters, digits and marks of some text whose words match the query's,
+// as [start, end) offsets; then up to EXCERPT characters around the first one, matches in <mark>.
+let terms = [], searched = ""; // the query of the shown results
+const RUN = /[\p{L}\p{N}\p{M}]+(?:['\u2019][\p{L}\p{N}\p{M}]+)*(?:[+#]+(?![\p{L}\p{Mc}\p{Me}]))?/gu,
+  EXCERPT = 200, BEFORE = 60;
+const matching = (w) => terms.some((t) => (t.prefix ? w.startsWith(t.word) : w === t.word));
+const hits = (text) => [...text.matchAll(RUN)]
+  .filter((m) => words(m[0]).some(matching)).map((m) => [m.index, m.index + m[0].length]);
+function marked(text, spans, start = 0, end = text.length) {
+  const out = document.createDocumentFragment();
+  let at = start;
+  for (const [a, b] of spans) {
+    if (a < start || b > end) continue;
+    out.append(text.slice(at, a), el("mark", null, text.slice(a, b)));
+    at = b;
+  }
+  out.append(text.slice(at, end));
+  return out;
+}
+function excerpt(text, spans) {
+  let start = Math.max(0, spans[0][0] - BEFORE), end = Math.min(text.length, start + EXCERPT);
+  if (start > 0) { const sp = text.indexOf(" ", start); if (sp >= 0 && sp < spans[0][0]) start = sp + 1; }
+  if (end < text.length) { const sp = text.lastIndexOf(" ", end); if (sp > spans[0][1]) end = sp; }
+  const out = marked(text, spans, start, end);
+  if (start > 0) out.prepend("…");
+  if (end < text.length) out.append("…");
+  return out;
+}
+// The first post whose title or description matches: its title (a link) and an excerpt.
+function postExcerpt(stored) {
+  for (const post of Array.isArray(stored?.posts) ? stored.posts : []) {
+    const title = line(post.title), text = line(Array.isArray(post.description) ? post.description.join(" ") : post.description);
+    const inTitle = hits(title), inText = hits(text);
+    if (!inTitle.length && !inText.length) continue;
+    const span = el("span", "excerpt"), h = href(post.link), a = el(h ? "a" : "span");
+    if (h) { a.href = h; a.rel = "nofollow noopener"; }
+    a.append(marked(title || "Untitled", inTitle));
+    span.append(a);
+    if (inText.length) span.append(": ", excerpt(text, inText));
+    return span;
+  }
+  return null;
+}
+
+// One result row, filled in when the feed's preview arrives (rows keep the result order).
+async function card(id, td) {
+  const sha = (await get(`${SEARCH}ids/${Math.floor(id / IDS_PER_FILE)}.json`))[id % IDS_PER_FILE];
+  if (!/^[0-9a-f]{64}$/.test(sha)) throw new Error("bad id");
+  const feed = await get(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`), feedUrl = href(feed.url);
+  if (!feedUrl) throw new Error("bad feed");
+  const u = new URL(feedUrl), site = href(feed.site) || `${u.protocol}//${u.host}/`;
+  const title = line(feed.title) || u.hostname, subtitle = line(feed.subtitle);
+  const titleLink = link(site, "", "title");
+  titleLink.append(marked(title, hits(title)));
+  const host = el("span", "meta host", `${new URL(site).hostname} · `), report = el("a", "report", "Report");
+  report.href = `report/?sha=${sha}`;
+  report.rel = "nofollow";
+  host.append(report);
+  td.replaceChildren(titleLink, host);
+  if (subtitle && subtitle.toLowerCase() !== title.toLowerCase()) {
+    const sub = el("span", "sub"), shown = cut(subtitle, SUBTITLE);
+    sub.append(marked(shown, hits(shown)));
+    td.append(sub);
+  }
+  const holder = el("span");
+  td.append(holder);
+  get(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`)
+    .then((stored) => { const x = postExcerpt(stored); if (x) holder.replaceWith(x); })
+    .catch(() => {});
+  if (feed.last) {
+    const date = el("span", "meta", "Last indexed post: "), t = el("time", null, feed.last);
+    t.dateTime = feed.last;
+    date.append(t);
+    td.append(date);
+  }
+  const names = (feed.topics || []).filter((name) => slugs.has(String(name).replaceAll("+", "plus").replaceAll("#", "sharp")));
+  if (names.length) {
+    const ft = el("span", "ftopics");
+    for (const name of names) {
+      const a = el("a", null, name);
+      a.href = `topic/${String(name).replaceAll("+", "plus").replaceAll("#", "sharp")}/`;
+      ft.append(a);
+    }
+    td.append(ft);
+  }
+  // The links, then the feed's posts behind "Posts", as on topic pages (one open at a time)
+  const meta = el("span", "meta links"), preview = el("a", "preview", "Preview");
+  // the preview page highlights the query's words (?highlight=)
+  preview.href = `preview/?sha=${sha}&highlight=${encodeURIComponent(searched)}`;
+  const digest = el("a", "digest", "Newsletter");
+  digest.href = `newsletter/?sha=${sha}`;  // who runs it, before feedrule.com's form
+  digest.rel = "nofollow";
+  digest.title = "Email digest by Feedrule: get this feed's new posts by email";
+  meta.append(link(site, "Site", "site"), " · ", link(feedUrl, "Feed", "rss"), " · ", preview,
+    " · ", digest, " ·");
+  const details = el("details", "fposts");
+  details.name = "posts";
+  details.append(el("summary", null, "Posts"));
+  details.addEventListener("toggle", () => { if (details.open) openPosts(details, sha); });
+  td.append(meta, details);
+}
+
+// A result's posts, from its posts file (already fetched for the excerpt, so usually cached), the
+// query's words marked; a failed fetch can be retried by closing and opening again.
+async function openPosts(details, sha) {
+  details.querySelector("summary").scrollIntoView({ block: "nearest" });
+  if (details.dataset.state) return;  // loading or loaded
+  details.dataset.state = "loading";
+  const status = el("p", "muted status", "Loading…");
+  details.append(status);
+  try {
+    const stored = await get(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`);
+    const posts = Array.isArray(stored?.posts) ? stored.posts : [];
+    status.replaceWith(posts.length ? Posts.list(posts, { mark: (text) => marked(text, hits(text)) })
+      : el("p", "muted", "No recent posts."));
+    details.dataset.state = "loaded";
+  } catch {
+    status.textContent = "The posts could not be loaded. Close and open again to retry.";
+    delete details.dataset.state;
+  }
+}
+
+let ids = [], shown = 0, run = 0, timer = 0, inView = false;
+// The next CARDS results' files, fetched into the cache ahead (from when "Show more" is in view),
+// so the next click's cards fill in at once.
+function preload() {
+  for (const id of ids.slice(shown, shown + CARDS)) {
+    get(`${SEARCH}ids/${Math.floor(id / IDS_PER_FILE)}.json`).then((list) => {
+      const sha = list[id % IDS_PER_FILE];
+      if (!/^[0-9a-f]{64}$/.test(sha)) return;
+      get(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`).catch(() => {});
+      get(`${POSTS}data/posts/${sha.slice(0, 2)}/${sha}.json`).catch(() => {});
+    }).catch(() => {});
+  }
+}
+// CARDS cards for a new query, then as many again per "Show more" click.
+function showMore() {
+  for (const id of ids.slice(shown, shown + CARDS)) {
+    const tr = el("tr"), td = el("td", "feed", "Loading…");
+    tr.append(td);
+    body.append(tr);
+    card(id, td).catch(() => tr.remove());
+  }
+  shown = Math.min(ids.length, shown + CARDS);
+  more.hidden = shown >= ids.length;
+  if (inView && !more.hidden) preload();
+}
+more.addEventListener("click", showMore);
+
+// "All (OPML)" and "All (TXT)": every result's feed URL, in the results' order, as a download.
+// A feed's URL is in its preview, so each result's preview is fetched (FETCHES at a time).
+const allOpml = document.getElementById("all-opml"), allTxt = document.getElementById("all-txt"),
+  FETCHES = 8;
+async function allFeeds(button) {
+  const list = ids, label = button.textContent, feeds = new Array(list.length);
+  let next = 0, done = 0;
+  button.disabled = true;
+  const worker = async () => {
+    while (next < list.length) {
+      const i = next++;
+      try {
+        const sha = (await get(`${SEARCH}ids/${Math.floor(list[i] / IDS_PER_FILE)}.json`))[list[i] % IDS_PER_FILE];
+        if (!/^[0-9a-f]{64}$/.test(sha)) continue;
+        const feed = await get(`${DATA}previews/${sha.slice(0, 2)}/${sha}.json`), url = href(feed.url);
+        if (url) feeds[i] = { url, title: line(feed.title) || new URL(url).hostname, subtitle: line(feed.subtitle), site: href(feed.site) };
+      } catch { /* a failed preview is left out */ }
+      button.textContent = `${++done} of ${list.length}…`;
+    }
+  };
+  await Promise.all(Array.from({ length: FETCHES }, worker));
+  button.textContent = label;
+  button.disabled = false;
+  return feeds.filter(Boolean);
+}
+function download(name, type, text) {
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const xml = (s) => s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]);
+const fileName = () => `feeds-${words(searched).join("-").slice(0, 60) || "search"}`;
+allTxt.addEventListener("click", async () => {
+  const feeds = await allFeeds(allTxt);
+  // Each URL after its title and description as # comments (no description line if it has none).
+  download(`${fileName()}.txt`, "text/plain", feeds.map((f) =>
+    `# Title: ${f.title}\n${f.subtitle ? `# Description: ${f.subtitle}\n` : ""}${f.url}\n`).join("\n"));
+});
+allOpml.addEventListener("click", async () => {
+  const feeds = await allFeeds(allOpml);
+  const rows = feeds.map((f) => `    <outline type="rss" text="${xml(f.title)}" title="${xml(f.title)}" xmlUrl="${xml(f.url)}"${f.site ? ` htmlUrl="${xml(f.site)}"` : ""}/>`);
+  download(`${fileName()}.opml`, "text/x-opml", `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>${xml(`Feeds matching "${searched}" (Feedrule Indexer)`)}</title></head>
+  <body>
+${rows.join("\n")}
+  </body>
+</opml>
+`);
+});
+new IntersectionObserver((entries) => {
+  inView = entries.some((e) => e.isIntersecting);
+  if (inView) preload();
+}).observe(more);
+
+async function searchFeeds(query, mine) {
+  try {
+    const result = await matches(query);
+    if (mine !== run) return; // a newer query started
+    terms = result.terms;
+    searched = query;
+    ids = result.ids || [];
+    shown = 0;
+    body.replaceChildren();
+    results.hidden = allOpml.hidden = allTxt.hidden = !ids.length;
+    status.hidden = result.ids === null;
+    status.textContent = ids.length === 1 ? "1 feed matches." : ids.length ? `${ids.length.toLocaleString("en")} feeds match, best matches first.` : "No feed matches. Try fewer or different words, or pick a topic below.";
+    picked.hidden = ids.length > 0 || result.ids === null; // nothing found: offer the topics again
+    showMore();
+  } catch {
+    if (mine !== run) return;
+    status.hidden = false;
+    status.textContent = "Feed search is unavailable right now. Try again later.";
+  }
+}
+
+q.addEventListener("input", () => {
+  const query = q.value, v = query.trim().toLowerCase().split(/\s+/).join("-");
+  // ?q= in the address, so a search can be shared or bookmarked
+  const address = new URL(location.href);
+  if (query.trim()) address.searchParams.set("q", query);
+  else address.searchParams.delete("q");
+  history.replaceState(null, "", address);
+  picked.hidden = v !== "";
+  showTopics(v);
+  const mine = ++run;
+  clearTimeout(timer);
+  if (!v) {
+    ids = [];
+    body.replaceChildren();
+    results.hidden = status.hidden = more.hidden = allOpml.hidden = allTxt.hidden = true;
+    return;
+  }
+  timer = setTimeout(() => searchFeeds(query, mine), 200);
+});
+// A shared search: index.html?q=<query>.
+const shared = new URLSearchParams(location.search).get("q");
+if (shared) {
+  q.value = shared;
+  q.dispatchEvent(new Event("input"));
+}
+</script>
+</main>
+<footer class="wrap"><div data-nosnippet>
+<p>Checked between 25-DEC-2026 and 02-JAN-2027.</p></div></footer>
+</body>
+</html>
