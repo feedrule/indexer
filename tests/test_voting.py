@@ -6,7 +6,7 @@ from collections.abc import Sequence
 import numpy as np
 import pytest
 
-from indexer.text.chunking import chunk_post
+from indexer.text.chunking import Post, chunk_post
 from indexer.text.clusters import Clusters
 from indexer.text.embedding import Vectors, embed_groups
 from indexer.text.voting import Role, vote
@@ -28,12 +28,18 @@ def rows(*vectors: np.ndarray) -> Vectors:
 
 
 def test_chunk_post_names_the_title_the_sentences_and_the_opening() -> None:
-    assert chunk_post("It's here. Rust 2.0  is out. Yes.") == {
-        "title": ["It's here."],
-        "post": ["Rust 2.0 is out."],
-        "opening": ["It's here. Rust 2.0 is out. Yes."],
+    assert chunk_post(Post("Types vs.  classes", "Rust 2.0  is out. Yes. Is it fast?")) == {
+        "title": ["Types vs. classes."],  # whole
+        "post": ["Rust 2.0 is out.", "Is it fast?"],
+        "opening": ["Types vs. classes. Rust 2.0 is out. Yes. Is it fast?"],
     }
-    assert chunk_post("  ") == {"title": [], "post": [], "opening": []}
+    assert chunk_post(Post("Rust", " ")) == {"title": ["Rust"], "post": [], "opening": ["Rust"]}
+    assert chunk_post(Post("", "Short one. Three words here.")) == {
+        "title": [],
+        "post": ["Three words here."],
+        "opening": ["Short one. Three words here."],
+    }
+    assert chunk_post(Post(" ")) == {"title": [], "post": [], "opening": []}
 
 
 def test_embed_groups_keeps_the_groups_of_each_post() -> None:

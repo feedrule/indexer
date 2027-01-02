@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from conftest import FIXTURES
 
-from indexer.text.chunking import MIN_WORDS, sentences
+from indexer.text.chunking import sentences
 from indexer.text.clusters import ClustersError, read_clusters
 from indexer.text.embedding import embed_all
 
@@ -54,8 +54,7 @@ def test_read_clusters_refuses_an_empty_directory(tmp_path: Path) -> None:
 
 def test_sentences_are_split_as_the_clusters_were_made() -> None:
     for text, expected in json.loads((FIXTURES / "sentences.json").read_text("utf-8")):
-        found = [s for s in sentences(text) if len(s.split()) >= MIN_WORDS]
-        assert found == expected, text
+        assert sentences(text) == expected, text
 
 
 def test_embed_all_keeps_the_texts_order() -> None:

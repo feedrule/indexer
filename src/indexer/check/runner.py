@@ -30,6 +30,7 @@ from indexer.check.feed import RecentPost, parse_feed
 from indexer.errors import ErrorCode
 from indexer.net.domains import parent_domain_of
 from indexer.net.fetch import TOKEN
+from indexer.text.chunking import Post
 from indexer.text.language import feed_languages
 from indexer.text.topics import feed_topics
 
@@ -54,20 +55,15 @@ def _post_languages(model: "SupportsLanguages", texts: Sequence[str]) -> list[st
         return model.post_languages(texts)
 
 
-def _post_text(post: RecentPost) -> str:
-    """A recent post as the topics read it: its title, then its description."""
-    title, description = (post.title or "").strip(), (post.description or "").strip()
-    return f"{title}. {description}" if title and description else title or description
-
-
-def _english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> dict[int, str]:
-    """The texts the topics read (`_post_text`) of the recent posts fastText calls English, by
-    their position in `posts`: the clusters and MiniLM are English."""
-    recent = {i: text for i, p in enumerate(posts) if (text := _post_text(p))}
-    if not recent:
+def _english_posts(languages: "SupportsLanguages", posts: Sequence[RecentPost]) -> dict[int, Post]:
+    """The recent posts that fastText calls English, as the topics read them, by their position in
+    `posts`: the clusters and MiniLM are English."""
+    read = {i: Post(p.title or "", p.description or "") for i, p in enumerate(posts)}
+    read = {i: post for i, post in read.items() if post.text}
+    if not read:
         return {}
-    codes = _post_languages(languages, list(recent.values()))
-    return {i: t for (i, t), code in zip(recent.items(), codes, strict=True) if code == "en"}
+    codes = _post_languages(languages, [post.text for post in read.values()])
+    return {i: post for (i, post), code in zip(read.items(), codes, strict=True) if code == "en"}
 
 
 class SupportsFetch(Protocol):
@@ -100,7 +96,7 @@ class SupportsLanguages(Protocol):  # indexer.text.language.LanguageModel
 
 
 class SupportsTopics(Protocol):  # indexer.text.topics.TopicModel
-    def post_topics(self, texts: Sequence[str]) -> list[list[str]]: ...
+    def post_topics(self, posts: Sequence[Post]) -> list[list[str]]: ...
 
 
 @dataclass(slots=True)
@@ -215,8 +211,7 @@ async def check_one(
             # be checked against it. The clusters and MiniLM are English: only English posts count.
             if topics is not None:
                 english = await _cpu(_english_posts, languages, info.recent_posts)
-                texts = list(english.values())
-                found = await _cpu(topics.post_topics, texts) if texts else []
+                found = await _cpu(topics.post_topics, list(english.values())) if english else []
                 by_post = dict(zip(english, found, strict=True))
                 row.recent_posts = tuple(
                     post._replace(topics=tuple(by_post.get(i, ())))

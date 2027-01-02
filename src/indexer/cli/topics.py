@@ -1,34 +1,39 @@
-"""indexer topics: the topics of some posts' text (no feed, no database), to try the topic model
-on the clusters."""
+"""indexer topics: the topics of a post's text (no feed, no database), to try the topic model on the
+clusters."""
 
 import argparse
 
 from indexer.cli.common import topic_model
-from indexer.text.topics import feed_topics
+from indexer.text.chunking import Post
 
 NAME = "topics"
 HELP = (
-    "print the topics of some posts (each TEXT is one post: its title, then the start of its"
-    " description), one per line, most sentences first; nothing is fetched or stored"
+    "print the topics of a post, from its title and the start of its description, one per line,"
+    " most sentences first; nothing is fetched or stored"
 )
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("text", nargs="+", metavar="TEXT", help="a post's text, in English")
+    parser.add_argument("title", metavar="TITLE", help="the post's title, in English")
+    parser.add_argument(
+        "description", nargs="?", default="", metavar="DESCRIPTION", help="its plain text"
+    )
     parser.add_argument(
         "--sentences",
         action="store_true",
-        help="also print each sentence with the label it gets (- if none), before the topics",
+        help="also print the title and each sentence with the label it gets (- if none), before"
+        " the topics",
     )
 
 
 async def run(args: argparse.Namespace) -> int:
     if (model := topic_model()) is None:
         return 2
+    post = Post(args.title, args.description)
     if args.sentences:
-        for sentence, label in model.sentence_labels(args.text):
+        for sentence, label in model.sentence_labels(post):
             print(f"{label or '-'}\t{sentence}")
         print()
-    for topic in feed_topics(model.post_topics(args.text)):
+    for topic in model.post_topics([post])[0]:
         print(topic)
     return 0

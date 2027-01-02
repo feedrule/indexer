@@ -61,6 +61,6 @@ Try the models on any text, without a feed or a database:
 ```sh
 git fetch origin && git worktree add --detach clusters origin/clusters  # once, mounted from clusters/
 docker compose run --rm --no-deps check topics --sentences \
-  "Salted Vanilla Fig Jam. A sweet and salty jam..." "How to Can Frozen Fruit. ..."
+  "Salted Vanilla Fig Jam" "A sweet and salty jam..."  # a post's title and description
 docker compose run --rm --no-deps check languages "Ein Beitrag auf Deutsch." "A post in English."
 ```
