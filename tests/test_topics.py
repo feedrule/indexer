@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import yaml
+from conftest import write_clusters
 
 from indexer.text.chunking import Post
 from indexer.text.clusters import Clusters, ClustersError, read_clusters
@@ -144,19 +144,13 @@ def test_sentence_labels_show_what_votes() -> None:
     assert model(CLUSTERS).sentence_labels(Post()) == []
 
 
-def write_clusters(directory: Path, clusters: Sequence[tuple[str, str, float]]) -> None:
-    for i, (axis, label, match) in enumerate(clusters, 1):
-        folder = directory / f"20261214-174050-{i:04d}-{label}"
-        folder.mkdir(parents=True)
-        np.save(folder / "centre.npy", fake_embed([axis])[0].astype(np.float16))
-        cluster = {"id": folder.name[:20], "label": label, "match": {"similarity": match}}
-        (folder / "cluster.yaml").write_text(yaml.safe_dump(cluster), encoding="utf-8")
-
-
 def test_the_model_reads_the_clusters_on_the_fly(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    write_clusters(tmp_path / "clusters", [("rust", "rust", 0.5), ("thanks", "filler-thanks", 0.5)])
+    rust, thanks = fake_embed(["rust", "thanks"])
+    write_clusters(
+        tmp_path / "clusters", [("1", "rust\t0.5", rust), ("2", "filler-thanks\t0.5", thanks)]
+    )
     found = read_clusters(tmp_path / "clusters")
     assert found.labels == ["rust", "filler-thanks"]
     monkeypatch.setattr("indexer.text.topics.load_embedder", lambda model, tokenizer: fake_embed)

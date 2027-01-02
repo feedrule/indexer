@@ -24,8 +24,9 @@ only in the database, are lost for good.
 ## Clusters
 
 The clusters give feeds their topics (see [Data model](07-data-model.md)). They live on the
-public `clusters` branch: a folder per cluster, with its centre, its label and how close a sentence
-must be to get it. To change a label or that similarity, edit the cluster's `cluster.yaml` there.
+public `clusters` branch, in two files: `clusters.tsv`, with each cluster's label and threshold (how
+close a sentence must be to get the label), and `centres.npz`, with their centres. To change a label
+or a threshold, edit its line in `clusters.tsv`; to remove a cluster, delete its line.
 The branch is never force-pushed, so the edits keep their history.
 
 Each centre only makes sense for the MiniLM that made it, and for sentences split the way the

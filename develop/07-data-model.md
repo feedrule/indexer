@@ -51,7 +51,7 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
   keeps its own in its feed's file on the `posts` branch. Nothing
   else is used: not the feed's own title, nor the authors' tags.
 
-To change the topics, edit the clusters: relabel one, raise its match similarity, or add a new
+To change the topics, edit the clusters: relabel one, raise its threshold, or add a new
 one (see [Maintenance](06-maintenance.md)). Checks read the `clusters` branch as it is, so the next check of each
 feed uses the change. The clusters only make sense for the MiniLM that built them: changing the
 model means clustering again.

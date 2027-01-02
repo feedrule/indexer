@@ -11,6 +11,7 @@ import socket
 from collections.abc import AsyncIterator, Callable, Sequence
 from pathlib import Path
 
+import numpy as np
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
@@ -18,6 +19,7 @@ from feedrule_rss_client import is_public_ip, open_fetcher
 from feedrule_rss_client.ippolicy import IPAddress
 
 from indexer.net.fetch import fetch_config
+from indexer.text.clusters import CENTRES, HEADER, TABLE
 
 FIXTURES = Path(__file__).parent / "fixtures"
 STAND_IN_PUBLIC = "127.0.0.1"
@@ -130,3 +132,14 @@ def _feed_bytes(name: str) -> bytes:
 
 
 __all__ = ["local_policy", "url"]
+
+
+def write_clusters(directory: Path, clusters: Sequence[tuple[str, str, Sequence[float]]]) -> None:
+    """The files of the clusters branch: for each cluster, its id, the rest of its line, and its
+    centre."""
+    directory.mkdir(parents=True)
+    lines = [f"{cluster}\t{rest}" for cluster, rest, _ in clusters]
+    (directory / TABLE).write_text("\n".join([HEADER, *lines]) + "\n", encoding="utf-8")
+    ids = np.array([cluster for cluster, _, _ in clusters], dtype="S")
+    centres = np.array([centre for _, _, centre in clusters], dtype=np.float16)
+    np.savez(directory / CENTRES, ids=ids, centres=centres)

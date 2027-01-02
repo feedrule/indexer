@@ -60,9 +60,9 @@ class TopicModel:
         model: Path | None = None,
         tokenizer: Path | None = None,
     ) -> "TopicModel":
-        """The clusters in `directory` (read on the fly: centres, match similarities and
-        labels; ClustersError if there are none); MiniLM from `model` and `tokenizer`, else
-        $INDEXER_MINILM_MODEL and $INDEXER_MINILM_TOKENIZER, else the image's defaults."""
+        """The clusters in `directory` (ClustersError if there are none); MiniLM from `model`
+        and `tokenizer`, else $INDEXER_MINILM_MODEL and $INDEXER_MINILM_TOKENIZER, else the image's
+        defaults."""
         clusters = read_clusters(directory)
         model, tokenizer = model_paths(model, tokenizer)
         return cls(clusters, load_embedder(model, tokenizer))

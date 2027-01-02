@@ -2,7 +2,7 @@
 model here: a group of chunks is only a name, and its role says what its vectors are for.
 
 A vector with votes gives them to the label of its nearest cluster, if it is as close to it as that
-cluster asks (its match similarity). Fillers get none. If some role has a context, only the labels
+cluster asks (its threshold). Fillers get none. If some role has a context, only the labels
 of the clusters nearest those groups' vectors can get votes: the context rules out a word's other
 senses (Jazzband is not jazz). The labels with the most votes are the topics.
 """
