@@ -166,7 +166,7 @@ Don't change, undo or work around any of these without asking the user.
 - `error` identifiers live in `src/indexer/errors.py`, and those of a failed fetch or a body that is
   not a feed in the library.
 - The guarded fetcher and the feed parser are our library `feedrule-rss-client`
-  (github.com/feedrule/rss-client), pinned to a release. The library reports what a feed says; our
+  (github.com/feedrule/rss-client), not pinned: image builds take the latest of our libraries. The library reports what a feed says; our
   rules on it (caps, future dates, excerpts) stay in `check/feed.py`. Fetch with `net/fetch.py`'s `fetch_config`, which sets our User-Agent.
 
 ## Security rules (all URLs are untrusted)

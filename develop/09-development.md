@@ -13,9 +13,9 @@ Source layout (`src/indexer/`):
 - `publish/`: the output: `export.py` (the published lists, data files), `similar.py` and `layout.py` (the similar topics, and their places on the map) and `site.py` (the website in `output/docs/`: prepares the data for the Jinja templates in `templates/`; `style.css`, `feedrule.svg`)
 - `posts.py`: the feeds' posts files (the `posts` branch), which the check writes and publishing reads
 - `sources.py`: data/sources.toml and loading the lists into inputs
-- `net/`: `fetch.py` (our User-Agent and fetch settings), `urls.py` (URL files, duplicates), `domains.py`. The guarded fetcher and the feed parser are a library, [feedrule-rss-client](https://github.com/feedrule/rss-client): a fix there is a new release, then its new URL in `pyproject.toml` and `uv lock`
+- `net/`: `fetch.py` (our User-Agent and fetch settings), `urls.py` (URL files, duplicates), `domains.py`. The guarded fetcher and the feed parser are a library, [feedrule-rss-client](https://github.com/feedrule/rss-client). Our libraries aren't pinned: every image build on GitHub takes their latest commits, and `uv sync --upgrade-package <name>` does so locally
 - `check/`: `runner.py` (one check per URL), `feed.py` (what is kept of a feed the library read)
-- `text/`: models on plain text: `language.py` (fastText) and `topics.py`, which sets up our library [feedrule-topic](https://github.com/feedrule/topics) (chunking, MiniLM, clusters and voting). It isn't pinned: every image build on GitHub takes its latest commit, and `uv sync --upgrade-package feedrule-topic` does so locally
+- `text/`: models on plain text: `language.py` (fastText) and `topics.py`, which sets up our library [feedrule-topic](https://github.com/feedrule/topics) (chunking, MiniLM, clusters and voting)
 
 ```sh
 uv run pytest            # no network needed: local test server and fake DNS

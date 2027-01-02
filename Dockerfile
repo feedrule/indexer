@@ -6,14 +6,15 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT=/app/.venv
 WORKDIR /app
-# For feedrule-topic, which comes from its repository.
+# For our libraries, which come from their repositories.
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 # Dependencies first (cached until uv.lock changes), then the project itself.
 COPY pyproject.toml uv.lock .python-version README.md LICENSE ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY src ./src
-# The latest feedrule-topic, whatever uv.lock has; the rest as locked.
-RUN uv sync --no-dev --no-editable --upgrade-package feedrule-topic
+# The latest of our libraries, whatever uv.lock has; the rest as locked.
+RUN uv sync --no-dev --no-editable \
+    --upgrade-package feedrule-rss-client --upgrade-package feedrule-topic
 
 FROM python:3.13.18-slim-trixie
 RUN useradd --system --uid 10001 --no-create-home indexer
