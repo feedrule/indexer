@@ -34,7 +34,7 @@ There is no other backend server.
     develop/03-proposals.md).
 - The `check` pipeline selects the never-checked and oldest-checked feeds from the `inputs` table,
   runs the health checks on them (live and active), and assigns them languages
-  (using fastText) and topics (the labels of the kept clusters their English sentences fall in,
+  (using fastText) and topics (the labels of the clusters their English sentences fall in,
   using MiniLM).
   It inserts the check result in the `health_checks` table for each success and failure,
   and pushes the recent posts of the active feeds it read to the `posts` branch.
@@ -52,7 +52,7 @@ There is no other backend server.
   longer listed.
 - `undo` un-indexes feeds that should not have been added (a URL still in a source comes back).
 
-The `clusters` branch holds the kept clusters (centre, label and match similarity only), edited by
+The `clusters` branch holds the clusters (centre, label and match similarity only), edited by
 hand and never force-pushed. The check, recheck and publish pipelines read it.
 
 ## Constraints
@@ -95,7 +95,7 @@ Don't change, undo or work around any of these without asking the user.
 - Topics:
   - Precision first: thresholds favour right topics over more topics.
   - Topics are assigned per English recent post (the ones the posts branch publishes): a
-    non-filler label of the kept clusters that a sentence falls in, kept only if the whole post
+    non-filler label of the clusters that a sentence falls in, kept only if the whole post
     is also near it (among its 5 nearest clusters); at most 3 per post. A feed's topics are its
     posts' topics put together, each once, with no further processing (at most 9). No authors'
     tags, no feed title or subtitle, no fallback.
