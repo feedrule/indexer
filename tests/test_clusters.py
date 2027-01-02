@@ -9,8 +9,9 @@ import numpy as np
 import pytest
 from conftest import FIXTURES
 
-from indexer.text.clusters import MIN_WORDS, ClustersError, embed_all, read_known
-from indexer.text.topics import sentences
+from indexer.text.chunking import MIN_WORDS, sentences
+from indexer.text.clusters import ClustersError, read_known
+from indexer.text.embeddings import embed_all
 
 
 def write(directory: Path, name: str, centre: list[float], yaml: str) -> None:

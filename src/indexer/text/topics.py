@@ -10,69 +10,46 @@ against it). Topics are assigned per post, and a feed's topics are its posts' to
 together, in order, each once: no further rule (at most TOP per post, so 9 for the 3 recent
 posts).
 
-A post's text is split into sentences (`sentences`: the title always, then the sentences of at
-least `clusters.MIN_WORDS` words). Each sentence is embedded with MiniLM and takes the label of
-its nearest kept cluster if its similarity reaches that cluster's match similarity (cluster.yaml,
-edited by hand on the `clusters` branch). Filler clusters ("filler-..." labels) take asides and
-boilerplate and never become topics. The whole post is embedded too, and a sentence's label
-counts only if one of that label's clusters is among the CONTEXT clusters nearest the whole post:
-the post's context rules out a word's other senses (Jazzband is not jazz). A post's topics are
-those labels, most sentences first, at most TOP. The feed's own title and subtitle are not used,
-nor the authors' tags. Agreed 2026-12-15 on 80 random English feeds (237 posts): about 88% of
-the topics right, 82% of the posts and every feed with a topic; the former feed rule (a label in
-2 of the 3 posts) gave about 90% right but topics to 39% of the feeds.
+It takes three steps, each in its own module: `chunking` cuts a post's text into named groups,
+`embeddings` turns each piece into a vector, and `voting` picks the topics from the vectors and the
+kept clusters. This module is our recipe: which chunks, and the role of each (ROLES).
+
+Every sentence votes for the label of its nearest kept cluster if its similarity reaches that
+cluster's match similarity (cluster.yaml, edited by hand on the `clusters` branch). Filler clusters
+("filler-..." labels) take asides and boilerplate and never become topics. The whole post is
+embedded too, and a sentence's label counts only if one of that label's clusters is among the
+CONTEXT clusters nearest the whole post. A post's topics are those labels, most sentences first, at
+most TOP. The feed's own title and subtitle are not used, nor the authors' tags. Agreed 2026-12-15
+on 80 random English feeds (237 posts): about 88% of the topics right, 82% of the posts and every
+feed with a topic; the former feed rule (a label in 2 of the 3 posts) gave about 90% right but
+topics to 39% of the feeds.
 
 The centres only make sense for the MiniLM that built them: changing the model means
 clustering again (see the Dockerfile).
 """
 
-from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 
-import numpy as np
-
-from indexer.text.clusters import MIN_WORDS, SENTENCE_END, Known, embed_all, read_known
-from indexer.text.embeddings import Embed, load_embedder, model_paths
+from indexer.text.chunking import chunk_post, sentences
+from indexer.text.clusters import Known, read_known
+from indexer.text.embeddings import Embed, embed_all, embed_groups, load_embedder, model_paths
+from indexer.text.voting import Role, matched_labels, vote
 
 KEPT_DIR = Path("kept")  # the clusters branch's data/clusters/, as the check service mounts it
-FILLER = "filler-"  # a label starting with this is never a topic
 TOP = 3  # topics per post, at most
 CONTEXT = 5  # a label counts if one of its clusters is among this many nearest the whole post
-
-
-def sentences(text: str) -> list[str]:
-    """A post's text as sentences: the first (its title) whatever its length, then those of at
-    least MIN_WORDS words, whitespace collapsed."""
-    parts = [p for p in SENTENCE_END.split(" ".join(text.split())) if p]
-    return parts[:1] + [p for p in parts[1:] if len(p.split()) >= MIN_WORDS]
+ROLES = {  # of the groups of `chunk_post`
+    "title": Role(votes=1),
+    "post": Role(votes=1),
+    "opening": Role(context=CONTEXT),
+}
 
 
 def post_topics(texts: Sequence[str], embed: Embed, kept: Known) -> list[list[str]]:
-    """Each post's topics (one text per post), most sentences first, at most TOP each. All the
-    sentences and posts are embedded in one call."""
-    split = [sentences(text) for text in texts]
-    whole = [" ".join(text.split()) for text in texts]
-    flat = [s for parts in split for s in parts]
-    if not flat:
-        return [[] for _ in texts]
-    similarity = embed_all(flat + whole, embed) @ kept.centres.T
-    sentence_rows, post_rows = similarity[: len(flat)], similarity[len(flat) :]
-    out: list[list[str]] = []
-    start = 0
-    for parts, post in zip(split, post_rows, strict=True):
-        context = {kept.labels[j] for j in np.argsort(-post, kind="stable")[:CONTEXT]}
-        counts: Counter[str] = Counter()  # in order of first appearance, for ties
-        for row in sentence_rows[start : start + len(parts)]:
-            j = int(np.argmax(row))
-            if row[j] < kept.match[j]:
-                continue
-            label = kept.labels[j]
-            if not label.startswith(FILLER) and label in context:
-                counts[label] += 1
-        start += len(parts)
-        out.append(sorted(counts, key=lambda label: -counts[label])[:TOP])  # stable for ties
-    return out
+    """Each post's topics (one text per post), most sentences first, at most TOP each."""
+    posts = embed_groups([chunk_post(text) for text in texts], embed)
+    return [vote(groups, kept, ROLES, TOP) for groups in posts]
 
 
 def feed_topics(texts: Sequence[str], embed: Embed, kept: Known) -> list[str]:
@@ -117,9 +94,5 @@ def nearest_labels(texts: Sequence[str], embed: Embed, kept: Known) -> list[tupl
     distinct = list(dict.fromkeys(s for text in texts for s in sentences(text)))
     if not distinct:
         return []
-    similarity = embed_all(distinct, embed) @ kept.centres.T
-    out = []
-    for sentence, row in zip(distinct, similarity, strict=True):
-        j = int(np.argmax(row))
-        out.append((sentence, kept.labels[j] if row[j] >= kept.match[j] else ""))
-    return out
+    labels = matched_labels(embed_all(distinct, embed), kept)
+    return [(text, label or "") for text, label in zip(distinct, labels, strict=True)]

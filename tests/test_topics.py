@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 import yaml
 
+from indexer.text.chunking import sentences
 from indexer.text.clusters import ClustersError, Known, read_known
 from indexer.text.embeddings import Vectors
 from indexer.text.topics import (
@@ -17,7 +18,6 @@ from indexer.text.topics import (
     feed_topics,
     nearest_labels,
     post_topics,
-    sentences,
 )
 
 AXES = ("rust", "python", "food", "music", "cars", "film", "art", "thanks")

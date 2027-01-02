@@ -18,8 +18,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
-from indexer.text.clusters import Known
-from indexer.text.topics import FILLER
+from indexer.text.clusters import FILLER, Known
 
 SHOWN = 6  # similar topics per topic, at most
 MIN_SIMILARITY = 0.6  # between two topics' clusters

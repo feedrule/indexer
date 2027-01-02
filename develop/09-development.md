@@ -15,7 +15,7 @@ Source layout (`src/indexer/`):
 - `sources.py`: data/sources.toml and loading the lists into inputs
 - `net/`: `fetch.py` (our User-Agent and fetch settings), `urls.py` (URL files, duplicates), `domains.py`. The guarded fetcher and the feed parser are a library, [feedrule-rss-client](https://github.com/feedrule/rss-client): a fix there is a new release, then its new URL in `pyproject.toml` and `uv lock`
 - `check/`: `runner.py` (one check per URL), `feed.py` (what is kept of a feed the library read)
-- `text/`: models on plain text: `topics.py`, `language.py` (fastText), `embeddings.py` (MiniLM), `clusters.py` (reading the kept clusters)
+- `text/`: models on plain text: `language.py` (fastText), and `topics.py` in three steps: `chunking.py` (a post's text as named groups of pieces), `embeddings.py` (each piece as a MiniLM vector) and `voting.py` (the topics, from the vectors, the role of each group and the kept clusters, which `clusters.py` reads)
 
 ```sh
 uv run pytest            # no network needed: local test server and fake DNS
