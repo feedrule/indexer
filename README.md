@@ -17,3 +17,11 @@ Labels starting with `filler-` are never shown as topics. Several clusters can s
 The centres only work with the model that made them: all-MiniLM-L6-v2, the quantized ONNX file with
 SHA-256 `afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1` in
 [Xenova/all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2).
+
+They change without notice: topics are renamed, added and removed. If you use them, keep your own
+copy.
+
+## License
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit "Feedrule" with a link to
+https://github.com/feedrule/indexer.
