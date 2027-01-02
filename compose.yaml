@@ -78,14 +78,14 @@ services:
     <<: *indexer
     volumes:
       - ./data:/work/data:ro
-      - ./kept/data/clusters:/work/kept:ro # the clusters branch's data/clusters/: the topics
+      - ./clusters/data/clusters:/work/clusters:ro # the clusters branch's data/clusters/: the topics
     command: ["run", "data/urls.txt"]
 
   # Writes the published lists to ./output (cleared first), reading the feeds' posts in ./posts
   # (a checkout of the posts branch, or an empty directory), and exits:
   #   mkdir -p output posts && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm export
-  # The kept clusters are read from a checkout in ./kept:
-  #   git worktree add --detach kept origin/clusters
+  # The clusters are read from a checkout in ./clusters:
+  #   git worktree add --detach clusters origin/clusters
   # Runs as your user so the files are yours; create both first, or Docker creates them as root.
   export:
     <<: *indexer
@@ -93,9 +93,9 @@ services:
     volumes:
       - ./output:/work/output
       - ./posts:/work/posts:ro # a checkout of the posts branch
-      - ./kept/data/clusters:/work/kept:ro # the clusters branch's data/clusters/: similar topics and the map
+      - ./clusters/data/clusters:/work/clusters:ro # the clusters branch's data/clusters/: similar topics and the map
       - ./SPEC.md:/work/SPEC.md:ro
-    command: ["export", "--output-dir", "output", "--posts-dir", "posts", "--kept", "kept"]
+    command: ["export", "--output-dir", "output", "--posts-dir", "posts", "--clusters", "clusters"]
 
   # Writes the statistics page and stats.json into the output export just wrote: reads the
   # database (aggregates only) and output/ (with the search index). After export and search-index:

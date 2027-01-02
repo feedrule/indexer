@@ -23,7 +23,7 @@ only in the database, are lost for good.
 
 ## Clusters
 
-The kept clusters give feeds their topics (see [Data model](07-data-model.md)). They live on the
+The clusters give feeds their topics (see [Data model](07-data-model.md)). They live on the
 public `clusters` branch: a folder per cluster, with its centre, its label and how close a sentence
 must be to get it. To change a label or that similarity, edit the cluster's `cluster.yaml` there.
 The branch is never force-pushed, so the edits keep their history.

@@ -46,7 +46,7 @@ from indexer.publish.site import (
     render_topic_page,
     source_counts,
 )
-from indexer.text.clusters import Known
+from indexer.text.clusters import Clusters
 
 SITE = "https://s.example/feeds/"
 DATA = "https://d.example/out/"
@@ -1141,11 +1141,11 @@ def test_map_page_places_the_published_topics(tmp_path: Path) -> None:
     centres = np.array([[1, 0, 0], [1, 0.1, 0], [0, 1, 0], [1, 0.2, 0]], dtype=np.float32)
     centres /= np.linalg.norm(centres, axis=1, keepdims=True)
     labels = ["c++", "rust", "birds", "unpublished"]
-    known = Known(labels, centres, np.ones(4, dtype=np.float32), labels)
-    feeds = [feed(1, "rust"), feed(2, "c++"), feed(3, "rust, birds"), feed(4, "not-kept")]
+    clusters = Clusters(labels, centres, np.ones(4, dtype=np.float32), labels)
+    feeds = [feed(1, "rust"), feed(2, "c++"), feed(3, "rust, birds"), feed(4, "not-clustered")]
     write_output(
         out, feeds, top=None, generated=NOW, success_days=60, item_years=5, site_url=SITE,
-        known=known,
+        clusters=clusters,
     )  # fmt: skip
     page = (out / "docs" / "topics.html").read_text()
     data = json.loads(page.split('id="map-data">')[1].split("</script>")[0])
@@ -1153,8 +1153,8 @@ def test_map_page_places_the_published_topics(tmp_path: Path) -> None:
     assert [t[:3] for t in data["topics"]] == [["rust", "rust", 2], ["c++", "cplusplus", 1]]
     assert all(len(t) == 6 for t in data["topics"])
     assert data["links"] == [[0, 1]]
-    # the search box still finds the others: without a similar topic, or not kept
-    assert sorted(data["others"]) == [["birds", "birds", 1], ["not-kept", "not-kept", 1]]
+    # the search box still finds the others: without a similar topic, or a cluster
+    assert sorted(data["others"]) == [["birds", "birds", 1], ["not-clustered", "not-clustered", 1]]
     assert f'<link rel="canonical" href="{SITE}topics">' in page
     assert '<meta name="color-scheme" content="dark">' in page
     assert f'<meta property="og:image" content="{SITE}og-topics.png">' in page
@@ -1174,7 +1174,7 @@ def test_topic_pages_have_what_the_map_reads(tmp_path: Path) -> None:
         assert f'"{selector}"' in script
 
 
-def test_map_page_is_empty_without_the_kept_clusters(tmp_path: Path) -> None:
+def test_map_page_is_empty_without_the_clusters(tmp_path: Path) -> None:
     out = tmp_path / "out"
     write_output(out, [feed(1, "rust")], top=None, generated=NOW, success_days=60, item_years=5)
     page = (out / "docs" / "topics.html").read_text()

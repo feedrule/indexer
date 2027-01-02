@@ -41,7 +41,7 @@ or missing. The code is in `src/indexer/text/`, which knows nothing about RSS or
   feed's labels when enough posts are in it.
 - **Topics**: only for feeds with English posts, and only from their recent posts: the same text
   the `posts` branch publishes, so a feed's topics can be checked against it. Each post's title
-  and sentences are embedded with MiniLM, and each sentence takes the label of the kept cluster
+  and sentences are embedded with MiniLM, and each sentence takes the label of the cluster
   it falls in (the `clusters` branch, see [Maintenance](06-maintenance.md)), if it is close
   enough to that cluster's centre. Filler clusters take the asides and boilerplate every blog
   has, and never become topics. Topics are assigned per post: a sentence's label counts only if
@@ -59,7 +59,7 @@ model means clustering again.
 Try the models on any text, without a feed or a database:
 
 ```sh
-git fetch origin && git worktree add --detach kept origin/clusters  # once, mounted from kept/
+git fetch origin && git worktree add --detach clusters origin/clusters  # once, mounted from clusters/
 docker compose run --rm --no-deps check topics --sentences \
   "Salted Vanilla Fig Jam. A sweet and salty jam..." "How to Can Frozen Fruit. ..."
 docker compose run --rm --no-deps check languages "Ein Beitrag auf Deutsch." "A post in English."

@@ -1,4 +1,4 @@
-"""Voting: a post's topics, from the vectors of its chunks and the kept clusters. No text and no
+"""Voting: a post's topics, from the vectors of its chunks and the clusters. No text and no
 model here: a group of chunks is only a name, and its role says what its vectors are for.
 
 A vector with votes gives them to the label of its nearest cluster, if it is as close to it as that
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from indexer.text.clusters import FILLER, Known
+from indexer.text.clusters import FILLER, Clusters
 from indexer.text.embeddings import Vectors
 
 
@@ -24,7 +24,7 @@ class Role:
     context: int = 0  # the labels of this many clusters nearest each vector can be topics
 
 
-def matched_labels(vectors: Vectors, clusters: Known) -> list[str | None]:
+def matched_labels(vectors: Vectors, clusters: Clusters) -> list[str | None]:
     """The label of each vector's nearest cluster, or None if it isn't close enough to it (the
     next nearest is not tried)."""
     if not len(vectors):
@@ -32,12 +32,12 @@ def matched_labels(vectors: Vectors, clusters: Known) -> list[str | None]:
     similarity = vectors @ clusters.centres.T
     nearest = similarity.argmax(axis=1)
     return [
-        clusters.labels[j] if row[j] >= clusters.match[j] else None
+        clusters.labels[j] if row[j] >= clusters.thresholds[j] else None
         for j, row in zip(nearest, similarity, strict=True)
     ]
 
 
-def context_labels(vectors: Vectors, clusters: Known, count: int) -> set[str]:
+def context_labels(vectors: Vectors, clusters: Clusters, count: int) -> set[str]:
     """The labels of the `count` clusters nearest each vector, however far."""
     if not len(vectors):
         return set()
@@ -46,7 +46,7 @@ def context_labels(vectors: Vectors, clusters: Known, count: int) -> set[str]:
 
 
 def vote(
-    groups: Mapping[str, Vectors], clusters: Known, roles: Mapping[str, Role], top: int
+    groups: Mapping[str, Vectors], clusters: Clusters, roles: Mapping[str, Role], top: int
 ) -> list[str]:
     """The topics of one post: the labels with the most votes, at most `top`; on a tie, the one
     voted first, in the order of the groups. Every group needs a role (KeyError). With a context

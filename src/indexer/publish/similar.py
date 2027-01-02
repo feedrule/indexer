@@ -1,8 +1,8 @@
 """The topics similar to each topic, linked on its page and on the topic map.
 
-    similar_topics(["hiking", "trails", ...], posts, known)  # -> {"hiking": ["trails", ...], ...}
+    similar_topics(["hiking", ...], posts, clusters)  # -> {"hiking": ["trails", ...], ...}
 
-First by meaning: the similarity between the topics' kept clusters (the mean of a topic's centres
+First by meaning: the similarity between the topics' clusters (the mean of a topic's centres
 when it has several). MiniLM knows few technical names and takes some for others spelled alike
 (postgresql, pgp), at low similarities: MIN_SIMILARITY leaves those out. Places left go to the
 topics that most often share posts with it, relative to how common both are. Computed at each
@@ -18,7 +18,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 
-from indexer.text.clusters import FILLER, Known
+from indexer.text.clusters import FILLER, Clusters
 
 SHOWN = 6  # similar topics per topic, at most
 MIN_SIMILARITY = 0.6  # between two topics' clusters
@@ -26,11 +26,11 @@ MIN_SHARED_POSTS = 4  # fewer are often a coincidence
 
 
 def similar_topics(
-    names: Sequence[str], posts: Iterable[Mapping[str, Any]], known: Known | None = None
+    names: Sequence[str], posts: Iterable[Mapping[str, Any]], clusters: Clusters | None = None
 ) -> dict[str, list[str]]:
     """Each of `names` (the published topics) with its similar ones, also from `names`, closest
-    first: at most SHOWN, by meaning (none without `known`), then by shared posts."""
-    meaning = _by_meaning(names, known) if known is not None else {}
+    first: at most SHOWN, by meaning (none without `clusters`), then by shared posts."""
+    meaning = _by_meaning(names, clusters) if clusters is not None else {}
     shared = _by_shared_posts(names, posts)
     return {
         name: list(dict.fromkeys([*meaning.get(name, ()), *shared.get(name, ())]))[:SHOWN]
@@ -38,26 +38,26 @@ def similar_topics(
     }
 
 
-def topic_centres(known: Known) -> tuple[list[str], npt.NDArray[np.float32]]:
-    """The kept topics, sorted, and the unit centre of each: the mean of its clusters'."""
+def topic_centres(clusters: Clusters) -> tuple[list[str], npt.NDArray[np.float32]]:
+    """The topics, sorted, and the unit centre of each: the mean of its clusters'."""
     rows: defaultdict[str, list[int]] = defaultdict(list)
-    for i, label in enumerate(known.labels):
+    for i, label in enumerate(clusters.labels):
         if not label.startswith(FILLER):
             rows[label].append(i)
     names = sorted(rows)
     if not names:
-        return [], np.empty((0, known.centres.shape[1]), dtype=np.float32)
-    centres = np.stack([known.centres[rows[name]].mean(axis=0) for name in names])
+        return [], np.empty((0, clusters.centres.shape[1]), dtype=np.float32)
+    centres = np.stack([clusters.centres[rows[name]].mean(axis=0) for name in names])
     return names, centres / np.linalg.norm(centres, axis=1, keepdims=True)
 
 
-def _by_meaning(names: Sequence[str], known: Known) -> dict[str, list[str]]:
-    kept, centres = topic_centres(known)
+def _by_meaning(names: Sequence[str], clusters: Clusters) -> dict[str, list[str]]:
+    topics, centres = topic_centres(clusters)
     published = set(names)
-    chosen = [i for i, name in enumerate(kept) if name in published]
+    chosen = [i for i, name in enumerate(topics) if name in published]
     if not chosen:
         return {}
-    found = [kept[i] for i in chosen]
+    found = [topics[i] for i in chosen]
     similarity = centres[chosen] @ centres[chosen].T
     np.fill_diagonal(similarity, -1)
     return {

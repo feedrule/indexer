@@ -1,4 +1,4 @@
-"""The kept clusters (the public `clusters` branch), which give posts their topics: sentences of
+"""The sentence clusters that give posts their topics (the public `clusters` branch): sentences of
 similar meaning, each cluster a folder data/clusters/<id>-<slug>/ with
 
     centre.npy    its unit centre, 384 float16
@@ -27,20 +27,20 @@ class ClustersError(Exception):
 
 
 @dataclass
-class Known:
-    """The kept clusters: ids, unit centres, the similarity from which each matches a sentence,
+class Clusters:
+    """The clusters: ids, unit centres, the similarity from which each matches a sentence,
     and labels (as in cluster.yaml: "rust", "filler-dates")."""
 
     ids: list[str]
     centres: Matrix
-    match: npt.NDArray[np.float32]
+    thresholds: npt.NDArray[np.float32]
     labels: list[str]
 
 
-def read_known(directory: Path) -> Known:
-    """The kept clusters, from directory/<id>-<slug>/centre.npy and the match similarity and label
+def read_clusters(directory: Path) -> Clusters:
+    """The clusters, from directory/<id>-<slug>/centre.npy and the match similarity and label
     of its cluster.yaml (the `clusters` branch's data/clusters/)."""
-    ids, rows, match, labels = [], [], [], []
+    ids, rows, thresholds, labels = [], [], [], []
     for path in sorted(directory.glob("*/centre.npy")):
         found = _ID.match(path.parent.name)
         if not found:
@@ -50,16 +50,16 @@ def read_known(directory: Path) -> Known:
         try:
             text = (path.parent / "cluster.yaml").read_text(encoding="utf-8")
             cluster = yaml.load(text, Loader=yaml.CSafeLoader)  # safe_load, much faster
-            match.append(float(cluster["match"]["similarity"]))
+            thresholds.append(float(cluster["match"]["similarity"]))
             labels.append(str(cluster["label"]))
         except (OSError, yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
             raise ClustersError(f"{path.parent}: no match similarity or label: {exc}") from exc
     if not rows:
         raise ClustersError(f"{directory}: no */centre.npy")
     centres = np.vstack(rows)
-    return Known(
+    return Clusters(
         ids,
         centres / np.linalg.norm(centres, axis=1, keepdims=True),
-        np.array(match, dtype=np.float32),
+        np.array(thresholds, dtype=np.float32),
         labels,
     )

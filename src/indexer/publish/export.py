@@ -47,7 +47,7 @@ from indexer.posts import (
 from indexer.publish import site
 from indexer.publish.layout import lay_out
 from indexer.publish.similar import similar_topics
-from indexer.text.clusters import Known
+from indexer.text.clusters import Clusters
 
 MARKER = ".indexer-output"
 # Per-topic caps. Each file keeps a topic's first feeds (`top_topics`), so the topic page
@@ -87,7 +87,7 @@ class ListedFeed:
 
 @dataclass(frozen=True, slots=True)
 class Topic:
-    name: str  # a kept cluster's label: "rust" (older ones may hold + or #: "c++")
+    name: str  # a cluster's label: "rust" (older ones may hold + or #: "c++")
     feeds: tuple[ListedFeed, ...]  # highest score first (`top_topics`)
 
     @property
@@ -205,7 +205,7 @@ def render_preview(feed: ListedFeed, posts_url: str | None = None) -> str:
     website (http(s) only). title, subtitle, site,
     bytes (body size at the latest successful check) and last are null when unknown; languages
     are the languages detected on its items (sorted, empty if none); topics are its topics
-    (kept cluster labels, most sentences first, empty if none; only those in
+    (cluster labels, most sentences first, empty if none; only those in
     topic/topics.txt have a folder); source is the list the feed came from, as the site's sources
     table shows it (`site.source_of`: name and license); for a source missing from that table,
     name is null and license its SPDX id; null for a feed not in inputs. posts_url is the feed's
@@ -287,14 +287,14 @@ def write_output(
     posts_dir: Path | None = None,
     posts_url: str = POSTS_URL,
     tracked: Mapping[str, int] | None = None,
-    known: Known | None = None,
+    clusters: Clusters | None = None,
 ) -> list[Topic]:
     """Write everything to `path` (cleared first), with a copy of `spec` (SPEC.md) if given:
     the data files at the top, the website in docs/. With `posts_dir` (a checkout of the posts
     branch, served at `posts_url`), its posts order each topic's feeds and each preview links to
     its feed's file; without it, no preview has a posts_url. `tracked` (inputs per
-    inputs.source) gives the index's sources table its tracked counts. `known`, the kept
-    clusters, gives each topic page its similar topics and each topic its place on the map
+    inputs.source) gives the index's sources table its tracked counts. `clusters`, if
+    given, gives each topic page its similar topics and each topic its place on the map
     (without it, similar topics are only those sharing posts, and the map is empty). `site_url`,
     `data_url` and `posts_url` end with '/'."""
     if spec is not None and not spec.is_file():
@@ -310,7 +310,7 @@ def write_output(
     topics = top_topics(feeds, top, posts=posts, now=generated)
     published = {t.name: t.slug for t in topics}
     recent = (p for f in unique for p in posts.get(f.url, ()))
-    similar = similar_topics(list(published), recent, known)
+    similar = similar_topics(list(published), recent, clusters)
     by_name = {t.name: t for t in topics}
     checked = [f.last_checked_at for f in unique if f.last_checked_at is not None]
     index_dates = site.indexed_dates((min(checked), max(checked)) if checked else None)
@@ -411,8 +411,8 @@ def write_output(
     )
     ranked = by_popularity(topics)
     positions = {}
-    if known is not None:
-        positions = lay_out(known, similar, {t.name: len(t.feeds) for t in ranked})
+    if clusters is not None:
+        positions = lay_out(clusters, similar, {t.name: len(t.feeds) for t in ranked})
     (docs / f"{site.MAP_PAGE}.html").write_text(
         site.render_map_page(
             site.map_data(ranked, similar, positions),

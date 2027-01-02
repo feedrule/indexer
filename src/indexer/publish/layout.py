@@ -1,16 +1,16 @@
 """Where each topic is on the topic map (docs/topics.html): a point in 3D, near similar ones.
 
-    lay_out(known, similar, feeds)  # -> {"hiking": (0.31, -0.52, 0.44), ...}
+    lay_out(clusters, similar, feeds)  # -> {"hiking": (0.31, -0.52, 0.44), ...}
 
 The meanings have 384 dimensions (`indexer.text.clusters`). Three can't keep every distance, so
 this keeps what the map shows, the groups of topics and the links between similar ones:
 
-1. The kept topics are put in groups of close meanings, and the groups all around a sphere.
+1. The topics are put in groups of close meanings, and the groups all around a sphere.
 2. The links pull their two topics together, less so between two groups, and all topics push
    each other away, until they settle (a force-directed layout).
 3. Topics whose dots would cover each other are moved apart.
 
-Nothing is random or stored. The groups depend only on the kept clusters, so new posts, which
+Nothing is random or stored. The groups depend only on the clusters, so new posts, which
 change a few links, move the topics but do not rearrange the map.
 """
 
@@ -23,7 +23,7 @@ from scipy.sparse import coo_array
 from scipy.sparse.csgraph import connected_components
 
 from indexer.publish.similar import topic_centres
-from indexer.text.clusters import Known
+from indexer.text.clusters import Clusters
 
 GROUPS = 40
 SPREADING_STEPS = 200
@@ -52,20 +52,20 @@ Point = tuple[float, float, float]
 
 
 def lay_out(
-    known: Known, similar: Mapping[str, Sequence[str]], feeds: Mapping[str, int]
+    clusters: Clusters, similar: Mapping[str, Sequence[str]], feeds: Mapping[str, int]
 ) -> dict[str, Point]:
     """The x, y and z, within about 1 of the centre, of the topics linked to each other by
     `similar`. Topics apart from the others, alone or in a small set of their own, have none.
     `feeds`: how many each topic has."""
-    kept, centres = topic_centres(known)
-    names, links = _network(kept, similar)
+    topics, centres = topic_centres(clusters)
+    names, links = _network(topics, similar)
     if not names:
         return {}
     meanings = _main_directions(centres)
     groups = _groups(centres)
     start = _group_places(meanings, groups)[groups] * GROUP_DISTANCE + meanings * GROUP_SIZE
 
-    row = {name: i for i, name in enumerate(kept)}
+    row = {name: i for i, name in enumerate(topics)}
     rows = np.array([row[name] for name in names])
     room = ROOM + ROOM_BY_FEEDS * np.sqrt([feeds.get(name, 0) for name in names])
     points = _settle(start[rows], links, groups[rows])
@@ -79,10 +79,10 @@ def lay_out(
 
 
 def _network(
-    kept: Sequence[str], similar: Mapping[str, Sequence[str]]
+    topics: Sequence[str], similar: Mapping[str, Sequence[str]]
 ) -> tuple[list[str], Indexes]:
-    """The largest set of kept topics joined by links, and its links as pairs of indexes."""
-    index = {name: i for i, name in enumerate(kept)}
+    """The largest set of topics joined by links, and its links as pairs of indexes."""
+    index = {name: i for i, name in enumerate(topics)}
     pairs = {
         (min(index[name], index[other]), max(index[name], index[other]))
         for name, others in similar.items()
@@ -92,12 +92,12 @@ def _network(
     if not pairs:
         return [], np.empty((0, 2), dtype=np.intp)
     links = np.array(sorted(pairs), dtype=np.intp)
-    size = (len(kept), len(kept))
+    size = (len(topics), len(topics))
     graph = coo_array((np.ones(len(links)), (links[:, 0], links[:, 1])), shape=size)
     _, part = connected_components(graph, directed=False)
     inside = part == np.bincount(part).argmax()
     new_index = np.cumsum(inside) - 1
-    names = [name for name, is_inside in zip(kept, inside, strict=True) if is_inside]
+    names = [name for name, is_inside in zip(topics, inside, strict=True) if is_inside]
     return names, new_index[links[inside[links[:, 0]]]]
 
 

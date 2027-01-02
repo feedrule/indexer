@@ -1,5 +1,5 @@
 """indexer topics: the topics of some posts' text (no feed, no database), to try the topic model
-on the kept clusters."""
+on the clusters."""
 
 import argparse
 
@@ -26,7 +26,7 @@ async def run(args: argparse.Namespace) -> int:
     if (model := topic_model()) is None:
         return 2
     if args.sentences:
-        for sentence, label in nearest_labels(args.text, model.embed, model.kept):
+        for sentence, label in nearest_labels(args.text, model.embed, model.clusters):
             print(f"{label or '-'}\t{sentence}")
         print()
     for topic in model.topics(args.text):

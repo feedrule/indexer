@@ -1,6 +1,6 @@
 """MiniLM, for the topics (`indexer.text.topics`) and the clusters (`indexer.text.clusters`):
 all-MiniLM-L6-v2, quantized ONNX (Apache-2.0). The Docker image ships it and sets
-$INDEXER_MINILM_MODEL and $INDEXER_MINILM_TOKENIZER (`model_paths`). The kept clusters' centres
+$INDEXER_MINILM_MODEL and $INDEXER_MINILM_TOKENIZER (`model_paths`). The clusters' centres
 only make sense for this model: changing it means clustering again.
 """
 

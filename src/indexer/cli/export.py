@@ -14,7 +14,7 @@ from indexer.publish.export import (
     ExportError,
     write_output,
 )
-from indexer.text.clusters import ClustersError, read_known
+from indexer.text.clusters import ClustersError, read_clusters
 
 NAME = "export"
 HELP = "write the data files (output/topic/<topic>/...) and the website (output/docs/)"
@@ -71,9 +71,9 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
         help="list feeds whose newest item is younger than this (default 1)",
     )
     parser.add_argument(
-        "--kept",
+        "--clusters",
         type=Path,
-        help="the kept clusters (the clusters branch's data/clusters/), for the similar"
+        help="the clusters branch's data/clusters/, for the similar"
         " topics (default: only those sharing posts) and the topic map (default: empty)",
     )
     add_database_url(parser)
@@ -89,7 +89,7 @@ async def run(args: argparse.Namespace) -> int:
         )
         return 2
     try:
-        known = read_known(args.kept) if args.kept else None
+        clusters = read_clusters(args.clusters) if args.clusters else None
     except ClustersError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -111,7 +111,7 @@ async def run(args: argparse.Namespace) -> int:
             posts_dir=args.posts_dir,
             posts_url=args.posts_url,
             tracked=tracked,
-            known=known,
+            clusters=clusters,
         )
     except ExportError as exc:
         print(f"error: {exc}", file=sys.stderr)

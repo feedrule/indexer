@@ -7,12 +7,12 @@ import numpy as np
 import pytest
 
 from indexer.text.chunking import chunk_post
-from indexer.text.clusters import Known
+from indexer.text.clusters import Clusters
 from indexer.text.embeddings import Vectors, embed_groups
 from indexer.text.voting import Role, vote
 
 # One cluster per axis.
-CLUSTERS = Known(
+CLUSTERS = Clusters(
     ["1", "2", "3"],
     np.eye(3, dtype=np.float32),
     np.full(3, 0.9, dtype=np.float32),

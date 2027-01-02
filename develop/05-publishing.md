@@ -53,7 +53,7 @@ topic's `links.txt` once and builds the next rows from the feeds' previews. Each
 shows the feed's posts about the topic, from its posts file, fetched once: when the pointer
 rests on it (150 ms) or focus reaches it, or else when it opens. One row is open at a time.
 
-Each topic page links the topics similar to it (`publish/similar.py`): first those whose kept
+Each topic page links the topics similar to it (`publish/similar.py`): first those whose
 clusters are closest in meaning, then, for the places left, those that often share posts with it.
 They are worked out at each export from the `clusters` branch and the posts files, and only topic
 names are published. A topic with nothing close enough shows none.
@@ -62,10 +62,10 @@ The topic map (`docs/topics.html`) shows the topics in 3D, similar ones close to
 plain canvas. The lines join the same similar topics as the topic pages. A topic apart from the
 others is not drawn, but the map's search box leads to its page. A selected topic can show two of
 its blogs, picked at random from those on its page, which the map fetches. The positions are worked
-out at each export (`publish/layout.py`), and there is no layout to store: the kept clusters put the
+out at each export (`publish/layout.py`), and there is no layout to store: the clusters put the
 topics in groups around a sphere, then the lines pull, and all topics push each other away, until
 they settle. New posts change a few lines, so the topics move a little from one export to the next,
-but the groups stay where they are until the kept clusters change.
+but the groups stay where they are until the clusters change.
 
 Small topic pages are `noindex` and left out of the sitemap, so search engines don't see thin
 pages. The sitemap itself lists only the main pages and a hand-picked set of topics
